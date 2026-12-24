@@ -1,5 +1,8 @@
 namespace BmSDK.Engine;
 
+/// <summary>
+/// This class is a UObject class, and it will be put into an auto-generated header file, without any #if DWTRIOVIZSDK wrapper, so we must have it around for all builds/platforms
+/// </summary>
 public partial class DwTriovizImplEffect : BmSDK.Engine.PostProcessEffect, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

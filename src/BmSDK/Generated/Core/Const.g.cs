@@ -1,5 +1,8 @@
 namespace BmSDK;
 
+/// <summary>
+/// An UnrealScript constant.
+/// </summary>
 public partial class Const : BmSDK.Field, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

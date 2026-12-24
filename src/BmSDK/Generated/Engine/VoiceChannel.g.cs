@@ -1,5 +1,8 @@
 namespace BmSDK.Engine;
 
+/// <summary>
+/// This channel is responsible for passing voice data as part of our network data
+/// </summary>
 public partial class VoiceChannel : BmSDK.Engine.Channel, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

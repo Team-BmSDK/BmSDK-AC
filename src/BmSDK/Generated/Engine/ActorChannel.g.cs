@@ -1,5 +1,8 @@
 namespace BmSDK.Engine;
 
+/// <summary>
+/// A channel for exchanging actor properties.
+/// </summary>
 public partial class ActorChannel : BmSDK.Engine.Channel, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

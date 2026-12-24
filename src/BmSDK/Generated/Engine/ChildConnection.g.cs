@@ -1,5 +1,8 @@
 namespace BmSDK.Engine;
 
+/// <summary>
+/// represents a secondary splitscreen connection that reroutes calls to the parent connection
+/// </summary>
 public partial class ChildConnection : BmSDK.Engine.NetConnection, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

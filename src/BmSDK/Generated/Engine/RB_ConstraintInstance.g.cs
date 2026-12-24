@@ -95,6 +95,9 @@ public partial class RB_ConstraintInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetAngularDriveParams;
+    /// <summary>
+    /// Function for setting angular motor parameters.
+    /// </summary>
     public unsafe virtual void SetAngularDriveParams(float InSpring, float InDamping, float InForceLimit)
     {
         if (__fn_SetAngularDriveParams?.IsValid != true) __fn_SetAngularDriveParams = this.FindFunction("SetAngularDriveParams", true);
@@ -115,6 +118,9 @@ public partial class RB_ConstraintInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetAngularVelocityDrive;
+    /// <summary>
+    /// Function for turning angular velocity drive on and off.
+    /// </summary>
     public unsafe virtual void SetAngularVelocityDrive(bool bEnableSwingDrive, bool bEnableTwistDrive)
     {
         if (__fn_SetAngularVelocityDrive?.IsValid != true) __fn_SetAngularVelocityDrive = this.FindFunction("SetAngularVelocityDrive", true);
@@ -134,6 +140,9 @@ public partial class RB_ConstraintInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetAngularPositionDrive;
+    /// <summary>
+    /// Function for turning angular position drive on and off.
+    /// </summary>
     public unsafe virtual void SetAngularPositionDrive(bool bEnableSwingDrive, bool bEnableTwistDrive)
     {
         if (__fn_SetAngularPositionDrive?.IsValid != true) __fn_SetAngularPositionDrive = this.FindFunction("SetAngularPositionDrive", true);
@@ -153,6 +162,9 @@ public partial class RB_ConstraintInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetLinearVelocityDrive;
+    /// <summary>
+    /// Function for turning linear velocity drive on and off.
+    /// </summary>
     public unsafe virtual void SetLinearVelocityDrive(bool bEnableXDrive, bool bEnableYDrive, bool bEnableZDrive)
     {
         if (__fn_SetLinearVelocityDrive?.IsValid != true) __fn_SetLinearVelocityDrive = this.FindFunction("SetLinearVelocityDrive", true);
@@ -173,6 +185,9 @@ public partial class RB_ConstraintInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetLinearPositionDrive;
+    /// <summary>
+    /// Function for turning linear position drive on and off.
+    /// </summary>
     public unsafe virtual void SetLinearPositionDrive(bool bEnableXDrive, bool bEnableYDrive, bool bEnableZDrive)
     {
         if (__fn_SetLinearPositionDrive?.IsValid != true) __fn_SetLinearPositionDrive = this.FindFunction("SetLinearPositionDrive", true);
@@ -193,6 +208,10 @@ public partial class RB_ConstraintInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_TermConstraint;
+    /// <summary>
+    /// Clean up the physics engine info for this instance.
+    /// <br/>If Scene is NULL, it will always shut down physics. If an RBPhysScene is passed in, it will only shut down physics if the constraint is in that scene. Returns TRUE if physics was shut down, and FALSE otherwise.
+    /// </summary>
     public unsafe virtual void TermConstraint()
     {
         if (__fn_TermConstraint?.IsValid != true) __fn_TermConstraint = this.FindFunction("TermConstraint", true);

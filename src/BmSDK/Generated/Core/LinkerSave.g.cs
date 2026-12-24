@@ -1,5 +1,8 @@
 namespace BmSDK;
 
+/// <summary>
+/// Handles saving Unreal package files.
+/// </summary>
 public partial class LinkerSave : BmSDK.Linker, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

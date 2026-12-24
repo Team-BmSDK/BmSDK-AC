@@ -1,5 +1,8 @@
 namespace BmSDK;
 
+/// <summary>
+/// Describes an IEEE 32-bit floating point variable.
+/// </summary>
 public partial class FloatProperty : BmSDK.Property, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

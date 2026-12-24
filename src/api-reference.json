@@ -212,6 +212,822 @@
         }
       },
       "properties": {
+        "HashNext": {
+          "comment": "Next object in this hash bin."
+        },
+        "ObjectFlags": {
+          "comment": "This needs to be 8-byte aligned in 32-bit!"
+        },
+        "HashOuterNext": {
+          "comment": "Next object in the hash bin that includes outers"
+        },
+        "StateFrame": {
+          "comment": "Main script execution stack."
+        },
+        "NetIndex": {
+          "comment": "index into Outermost's NetObjects array, used for replicating references to this object\nINDEX_None means references to this object cannot be replicated"
+        },
+        "Outer": {
+          "comment": "Object this object resides in."
+        },
+        "Name": {
+          "comment": "Name of the object."
+        },
+        "Class": {
+          "comment": "Class the object belongs to."
+        },
+        "ObjectArchetype": {
+          "comment": "Object this object is based on - defaults from ObjectArchetype are copied onto this object at creation, prior to loading this object's data from disk."
+        }
+      },
+      "enums": {
+        "AlphaBlendType": {
+          "comment": "Various ways to interpolate TAlphaBlend."
+        },
+        "EAxis": {
+          "comment": "Generic axis enum.",
+          "values": {
+            "AXIS_BLANK": {
+              "comment": "= 3. Need this because AXIS enum is used as bitfield in C++..."
+            }
+          }
+        },
+        "EInterpCurveMode": {
+          "comment": "Interpolation data types."
+        },
+        "EInterpMethodType": {
+          "comment": "Interpolation data types."
+        },
+        "ETickingGroup": {
+          "comment": "Determines which ticking group an Actor/Component belongs to",
+          "values": {
+            "TG_PreAsyncWork": {
+              "comment": "Any item that needs to be updated before asynchronous work is done"
+            },
+            "TG_DuringAsyncWork": {
+              "comment": "Any item that can be run in parallel of our async work"
+            },
+            "TG_PostAsyncWork": {
+              "comment": "Any item that needs the async work to be done before being updated"
+            },
+            "TG_PostUpdateWork": {
+              "comment": "Any item that needs the update work to be done before being ticked"
+            },
+            "TG_EffectsUpdateWork": {
+              "comment": "Special effects that need to be updated last"
+            }
+          }
+        },
+        "EAutomatedRunResult": {
+          "comment": "These are the types of PerfMem RunResults you the system understands and can achieve. They are stored in the table as we will get \"valid\" numbers but we ran OOM. We want to list the numbers in the OOM case because there is probably something that jumped up to cause the OOM (e.g. vertex lighting)."
+        },
+        "EDebugBreakType": {
+          "comment": "Different modes for the DebugBreak() method.",
+          "values": {
+            "DEBUGGER_ScriptOnly": {
+              "comment": "not yet implemented"
+            },
+            "DEBUGGER_Both": {
+              "comment": "not yet implemented"
+            }
+          }
+        }
+      },
+      "functions": {
+        "Rand": {
+          "comment": "Rand will give you a value between 0 and Max -1"
+        },
+        "FCubicInterp": {
+          "comment": "Cubic Spline interpolation.",
+          "returns": "evaluated value."
+        },
+        "FInterpEaseIn": {
+          "comment": "Interpolates with ease-in (smoothly approaches B).",
+          "params": {
+            "A": "Value to interpolate from.",
+            "B": "Value to interpolate to.",
+            "Alpha": "Interpolant.",
+            "Exp": "Exponent. Higher values result in more rapid deceleration."
+          },
+          "returns": "Interpolated value."
+        },
+        "FInterpEaseOut": {
+          "comment": "Interpolates with ease-out (smoothly departs A).",
+          "params": {
+            "A": "Value to interpolate from.",
+            "B": "Value to interpolate to.",
+            "Alpha": "Interpolant.",
+            "Exp": "Exponent. Higher values result in more rapid acceleration."
+          },
+          "returns": "Interpolated value."
+        },
+        "FInterpEaseInOut": {
+          "comment": "Interpolates with both ease-in and ease-out (smoothly departs A, smoothly approaches B).",
+          "params": {
+            "A": "Value to interpolate from.",
+            "B": "Value to interpolate to.",
+            "Alpha": "Interpolant.",
+            "Exp": "Exponent. Higher values result in more rapid acceleration adn deceleration."
+          },
+          "returns": "Interpolated value."
+        },
+        "RandRange": {
+          "comment": "Return a random number within the given range."
+        },
+        "FPctByRange": {
+          "comment": "Returns the relative percentage position Value is in the range [Min,Max]. Examples:\n- GetRangeValueByPct( 2, 4, 2 ) == 0\n- GetRangeValueByPct( 2, 4, 4 ) == 1\n- GetRangeValueByPct( 2, 4, 3 ) == 0.5",
+          "params": {
+            "Value": "Value between Range."
+          },
+          "returns": "relative percentage position Value is in the range [Min,Max]."
+        },
+        "FInterpTo": {
+          "comment": "Tries to reach Target based on distance from Current position, giving a nice smooth feeling when tracking a position. (Doesn't work well when target teleports)",
+          "params": {
+            "Current": "Actual position",
+            "Target": "Target position",
+            "DeltaTime": "time since last tick",
+            "InterpSpeed": "Interpolation speed"
+          },
+          "returns": "new interpolated position"
+        },
+        "FInterpConstantTo": {
+          "comment": "Same as above, but using a constant step"
+        },
+        "VInterpTo": {
+          "comment": "Tries to reach Target based on distance from Current position, giving a nice smooth feeling when tracking a location. (Doesn't work well when target teleports)",
+          "params": {
+            "Current": "Actual location",
+            "Target": "Target location",
+            "DeltaTime": "time since last tick",
+            "InterpSpeed": "Interpolation speed"
+          },
+          "returns": "new interpolated position"
+        },
+        "ClampLength": {
+          "comment": "Clamps a vector to not be longer than MaxLength."
+        },
+        "NoZDot": {
+          "comment": "Returns dot product of two vectors while ignoring the Z component."
+        },
+        "RTransform": {
+          "comment": "Given rotation R in the space defined by RBasis, return R in \"world\" space"
+        },
+        "RInterpTo": {
+          "comment": "Tries to reach Target based on distance from Current position, giving a nice smooth feeling when tracking a position. (Doesn't work well when target teleports)",
+          "params": {
+            "Current": "Actual position",
+            "Target": "Target position",
+            "DeltaTime": "time since last tick",
+            "InterpSpeed": "Interpolation speed, if !bConstantInterpSpeed will perform a continuous lerp, otherwise will interp at constant speed"
+          },
+          "returns": "new interpolated position"
+        },
+        "NormalizeRotAxis": {
+          "comment": "Returns a Rotator axis within the [-32768,+32767] range in float",
+          "returns": "Normalized axis value, within the [-32768,+32767] range."
+        },
+        "RDiff": {
+          "comment": "Gives the rotation difference between two Rotators, taking the shortest route between them (in degrees)."
+        },
+        "RSize": {
+          "comment": "returns Rotator Size (vector definition applied to rotators)",
+          "returns": "mathematical vector length: Sqrt(Pitch^2 + Yaw^2 + Roll^2)"
+        },
+        "ClampRotAxis": {
+          "comment": "Clamp a rotation Axis.\nThe ViewAxis rotation component must be normalized (within the [-32768,+32767] range). This function will set out_DeltaViewAxis to the delta needed to bring ViewAxis within the [MinLimit,MaxLimit] range.\n\nInput: out_DeltaViewAxis Delta Rotation Axis to be added to ViewAxis rotation (from ProcessViewRotation). Set to be the Delta to bring ViewAxis within the [MinLimit,MaxLimit] range.",
+          "params": {
+            "ViewAxis": "Rotation Axis to clamp",
+            "MaxLimit": "Maximum for Clamp. ViewAxis will not exceed this.",
+            "MinLimit": "Minimum for Clamp. ViewAxis will not go below this."
+          }
+        },
+        "ClampRotAxisFromBase": {
+          "comment": "Clamp Rotator Axis.",
+          "params": {
+            "Current": "Input axis angle.",
+            "Center": "Center of allowed angle.",
+            "MaxDelta": "Maximum delta allowed."
+          },
+          "returns": "axis angle clamped between [Center-MaxDelta, Center+MaxDelta]"
+        },
+        "ClampRotAxisFromRange": {
+          "comment": "Clamp Rotator Axis.",
+          "params": {
+            "Current": "Input axis angle.",
+            "Min": "Min allowed angle.",
+            "Max": "Max allowed angle."
+          },
+          "returns": "axis angle clamped between [Min, Max]"
+        },
+        "SClampRotAxis": {
+          "comment": "Smooth clamp a rotator axis.\nThis is mainly used to bring smoothly a rotator component within a certain range [MinLimit,MaxLimit]. For example to limit smoothly the player's ViewRotation Pitch or Yaw component.\n\nInput: out_DeltaViewAxis Delta Value of Axis to be added to ViewAxis (through PlayerController::ProcessViewRotation(). This value gets modified.",
+          "params": {
+            "ViewAxis": "Rotator's Axis' current angle.",
+            "MaxLimit": "Up angle limit.",
+            "MinLimit": "Negative angle limit (value must be negative)",
+            "InterpolationSpeed": "Interpolation Speed to bring ViewAxis within the [MinLimit,MaxLimit] range."
+          }
+        },
+        "MakeRotator": {
+          "comment": "Create a Rotation from independant Pitch, Yaw, Roll"
+        },
+        "Split": {
+          "comment": "Splits Text on the first Occurrence of Split and returns the remaining part of Text."
+        },
+        "GetRightMost": {
+          "comment": "Get right most number from an actor name (ie Text == \"CoverLink_45\" returns \"45\")"
+        },
+        "JoinArray": {
+          "comment": "Create a single string from an array of strings, using the delimiter specified, optionally ignoring blank members",
+          "params": {
+            "StringArray": "the array of strings to join into the single string",
+            "out_Result": "out] will contain a single string containing all elements of the array, separated by the delimiter specified",
+            "delim": "the delimiter to insert where array elements are concatenated",
+            "bIgnoreBlanks": "TRUE to skip elements which contain emtpy strings"
+          }
+        },
+        "ParseStringIntoArray": {
+          "comment": "Breaks up a delimited string into elements of a string array.",
+          "params": {
+            "BaseString": "The string to break up",
+            "Pieces": "The array to fill with the string pieces",
+            "Delim": "The string to delimit on",
+            "bCullEmpty": "If true, empty strings are not added to the array"
+          }
+        },
+        "SplitString": {
+          "comment": "Wrapper for splitting a string into an array of strings using a single expression."
+        },
+        "PathName": {
+          "comment": "Returns the full path name of the specified object (including package and groups), ie CheckObject::GetPathName()."
+        },
+        "ClassIsChildOf": {
+          "comment": "Determine if a class is a child of another class.",
+          "returns": "TRUE if TestClass == ParentClass, or if TestClass is a child of ParentClass; FALSE otherwise, or if either the value for either parameter is 'None'."
+        },
+        "IsA": {
+          "returns": "TRUE if this object is of the specified type."
+        },
+        "QuatFindBetween": {
+          "comment": "Generate the 'smallest' (geodesic) rotation between these two vectors."
+        },
+        "GetRangeValueByPct": {
+          "comment": "Returns the value in the Range, relative to Pct. Examples:\n- GetRangeValueByPct( Range, 0.f ) == Range.X\n- GetRangeValueByPct( Range, 1.f ) == Range.Y\n- GetRangeValueByPct( Range, 0.5 ) == (Range.X+Range.Y)/2",
+          "params": {
+            "Range": "Range of values. [Range.X,Range.Y]",
+            "Pct": "Relative position in range in percentage. [0,1]"
+          },
+          "returns": "the value in the Range, relative to Pct."
+        },
+        "GetRangePctByValue": {
+          "comment": "Returns the relative percentage position Value is in the Range. Examples:\n- GetRangeValueByPct( Range, Range.X ) == 0\n- GetRangeValueByPct( Range, Range.Y ) == 1\n- GetRangeValueByPct( Range, (Range.X+Range.Y)/2 ) == 0.5",
+          "params": {
+            "Range": "Range of values. [Range.X,Range.Y]",
+            "Value": "Value between Range."
+          },
+          "returns": "relative percentage position Value is in the Range."
+        },
+        "GetMappedRangeValue": {
+          "comment": "Useful for mapping a value in one value range to a different value range. Output is clamped to the OutputRange. e.g. given that velocities [50..100] correspond to a sound volume of [0.2..1.4], find the volume for a velocity of 77."
+        },
+        "vect2d": {
+          "comment": "Construct a vector2d variable"
+        },
+        "EvalInterpCurveFloat": {
+          "comment": "Evaluate a float curve for an input of InVal"
+        },
+        "EvalInterpCurveVector": {
+          "comment": "Evaluate a vector curve for an input of InVal"
+        },
+        "EvalInterpCurveVector2D": {
+          "comment": "Evaluate a vector2D curve for an input of InVal"
+        },
+        "MakeColor": {
+          "comment": "Create a Color from independant RGBA components"
+        },
+        "LerpColor": {
+          "comment": "Util to interpolate between two colors"
+        },
+        "MakeLinearColor": {
+          "comment": "Create a LinearColor from independant RGBA components."
+        },
+        "ColorToLinearColor": {
+          "comment": "converts a color to a LinearColor",
+          "params": {
+            "OldColor": "the color to convert"
+          },
+          "returns": "the matching LinearColor"
+        },
+        "LogInternal": {
+          "comment": "Writes a message to the log. This function should never be called directly - use the `log macro instead, which has the following signature:\n\nlog( coerce string Msg, optional bool bCondition=true, optional name LogTag='ScriptLog' );"
+        },
+        "WarnInternal": {
+          "comment": "Same as calling LogInternal(SomeMsg, 'Warning'); This function should never be called directly - use the `warn macro instead, which has the following signature:\n\nwarn( coerce string Msg, optional bool bCondition=true );"
+        },
+        "ParseLocalizedPropertyPath": {
+          "comment": "given a path to a localized key of the form \"Package.Section.Name\", return the appropriate value from the localization file for the current language"
+        },
+        "ScriptTrace": {
+          "comment": "Dumps the current script function stack to the log file, useful for debugging."
+        },
+        "GetScriptTrace": {
+          "comment": "Gets the current script function stack back so you can log it to a specific log location (e.g. AILog)."
+        },
+        "DebugBreak": {
+          "comment": "Script-induced breakpoint. Useful for examining state with the debugger at a particular point in script.",
+          "params": {
+            "UserFlags": "user-defined flags to be used for e.g. indentifying different calls to DebugBreak in the same session",
+            "DebuggerType": "C++ debugger, UScript debugger, or both"
+          }
+        },
+        "GetFuncName": {
+          "comment": "Returns the current calling function's name, useful for debugging."
+        },
+        "SetUTracing": {
+          "comment": "Enables/disables script function call trace logging."
+        },
+        "IsUTracing": {
+          "comment": "Returns whether script function call trace logging is currently enabled."
+        },
+        "GotoState": {
+          "comment": "Transitions to the desired state and label if specified, generating the EndState event in the current state if applicable and BeginState in the new state, unless transitioning to the same state.",
+          "params": {
+            "NewState": "new state to transition to",
+            "Label": "optional Label to jump to",
+            "bForceEvents": "optionally force EndState/BeginState to be called even if transitioning to the same state.",
+            "bKeepStack": "prevents state stack from being cleared"
+          }
+        },
+        "IsInState": {
+          "comment": "Checks the current state and determines whether or not this object is actively in the specified state. Note: This does work with inherited states.",
+          "params": {
+            "TestState": "state to check for",
+            "bTestStateStack": "check the state stack? (does *NOT* work with inherited states in the stack)"
+          },
+          "returns": "True if currently in TestState"
+        },
+        "IsChildState": {
+          "comment": "Returns true if TestState derives from TestParentState."
+        },
+        "GetStateName": {
+          "comment": "Returns the current state name, useful for determining current state similar to IsInState. Note: This *doesn't* work with inherited states, in that it will only compare at the lowest state level.",
+          "returns": "Name of the current state"
+        },
+        "PushState": {
+          "comment": "Pushes the new state onto the state stack, setting it as the current state until a matching PopState() is called. Note that multiple states may be pushed on top of each other. You may not push the same state multiple times.\n\nThis will call PushedState when entering the state that was just pushed on the state stack. It will not call BeginState.\nSee: event PushedState\nSee: event ContinuedState",
+          "params": {
+            "NewState": "name of the state to push on the stack",
+            "NewLabel": "optional name of the state label to jump to"
+          }
+        },
+        "PopState": {
+          "comment": "Pops the current pushed state, returning execution to the previous state at the same code point. Note: PopState() will have no effect if no state has been pushed onto the stack.\n\nThis will call PoppedState when entering the state that was just pushed on the state stack. It will not call EndState.\nSee: event PoppedState\nSee: event PausedState",
+          "params": {
+            "bPopAll": "optionally pop all states on the stack to the originally executing one"
+          }
+        },
+        "DumpStateStack": {
+          "comment": "Logs the current state stack for debugging purposes."
+        },
+        "BeginState": {
+          "comment": "Called immediately when entering a state, while within the GotoState() call that caused the state change (before any state code is executed)."
+        },
+        "EndState": {
+          "comment": "Called immediately before going out of the current state, while within the GotoState() call that caused the state change, and before BeginState() is called within the new state."
+        },
+        "PushedState": {
+          "comment": "Called immediately in the new state that was pushed onto the state stack, before any state code is executed."
+        },
+        "PoppedState": {
+          "comment": "Called immediately in the current state that is being popped off of the state stack, before the new state is activated."
+        },
+        "PausedState": {
+          "comment": "Called on the state that is being paused because of a PushState()."
+        },
+        "ContinuedState": {
+          "comment": "Called on the state that is no longer paused because of a PopState()."
+        },
+        "SaveConfig": {
+          "comment": "Saves the current value for all configurable properties in this object to the .ini file. The values for any global config properties will be propagated to all child classes.",
+          "params": {
+            "bRefreshInstances": "if TRUE, all instances of this class will re-load the values for their configurable properties from the .ini. THIS WILL CLOBBER ANY EXISTING VALUES!",
+            "PropertyName": "if specified, only this property's value will be saved."
+          }
+        },
+        "StaticSaveConfig": {
+          "comment": "Saves the default values for all configurable properties in this object's class to the .ini file. The values for any global config properties will be propagated to all child classes.",
+          "params": {
+            "bRefreshInstances": "if TRUE, all instances of this class will re-load the values for their configurable properties from the .ini. THIS WILL CLOBBER ANY EXISTING VALUES!",
+            "PropertyName": "if specified, only this property's value will be saved."
+          }
+        },
+        "ImportJSON": {
+          "comment": "Import property values from JSON formatted string",
+          "params": {
+            "PropertyName": "name of the property owned by this object",
+            "JSON": "string that contains JSON format property values"
+          }
+        },
+        "ResetConfig": {
+          "comment": "Resets the values for configurable properties in this object's class back to the values in the corresponding Default*.ini file.",
+          "params": {
+            "bRefreshInstances": "if TRUE, all instances of this class will re-load the values for their configurable properties from the .ini. THIS WILL CLOBBER ANY EXISTING VALUES!",
+            "PropertyName": "if specified, only this property's value will be reset."
+          }
+        },
+        "ClearConfig": {
+          "comment": "Removes the values for all configurable properties in this object's class from the .ini file.",
+          "params": {
+            "PropertyName": "if specified, only this property's value will be removed."
+          }
+        },
+        "StaticClearConfig": {
+          "comment": "Removes the values for all configurable properties in this object's class from the .ini file.",
+          "params": {
+            "PropertyName": "if specified, only this property's value will be removed."
+          }
+        },
+        "PointDistToLine": {
+          "comment": "Calculates the distance of a given Point in world space to a given line, defined by the vector couple (Origin, Direction).",
+          "params": {
+            "Point": "point to check distance to Axis",
+            "Line": "unit vector indicating the direction to check against",
+            "Origin": "point of reference used to calculate distance",
+            "OutClosestPoint": "optional point that represents the closest point projected onto Axis"
+          },
+          "returns": "distance of Point from line defined by (Origin, Direction)"
+        },
+        "PointDistToSegment": {
+          "comment": "Returns closest distance from a point to a segment.",
+          "params": {
+            "Point": "point to check distance for",
+            "StartPoint": "StartPoint of segment",
+            "EndPoint": "EndPoint of segment",
+            "OutClosestPoint": "Closest point on segment."
+          },
+          "returns": "closest distance from Point to segment defined by (StartPoint, EndPoint)."
+        },
+        "PointDistToPlane": {
+          "comment": "Calculates the distance of a given point to the given plane. (defined by a combination of vector and rotator) Rotator.AxisX = U, Rotator.AxisY = Normal, Rotator.AxisZ = V",
+          "params": {
+            "Point": "Point to check distance to Orientation",
+            "Orientation": "Rotator indicating the direction to check against",
+            "Origin": "Point of reference used to calculate distance",
+            "out_ClosestPoint": "Optional point that represents the closest point projected onto Plane defined by the couple (Origin, Orientation)"
+          },
+          "returns": "distance of Point to plane"
+        },
+        "PointProjectToPlane": {
+          "comment": "Calculates a point's projection onto a plane",
+          "params": {
+            "Point": "point to project onto the plane",
+            "A": "point on plane",
+            "B": "point on plane",
+            "C": "point on plane"
+          },
+          "returns": "projection of point onto the plane defined by ABC"
+        },
+        "GetDotDistance": {
+          "comment": "Calculates the dotted distance of vector 'Direction' to coordinate system O(AxisX,AxisY,AxisZ).\n\nOrientation: (consider 'O' the first person view of the player, and 'Direction' a vector pointing to an enemy)\n- positive azimuth means enemy is on the right of crosshair. (negative means left).\n- positive elevation means enemy is on top of crosshair, negative means below.\n\nNote: 'Azimuth' (.X) sign is changed to represent left/right and not front/behind. front/behind is the funtion's return value.",
+          "params": {
+            "OutDotDist": "X = 'Direction' dot AxisX relative to plane (AxisX,AxisZ). (== Cos(Azimuth)) .Y = 'Direction' dot AxisX relative to plane (AxisX,AxisY). (== Sin(Elevation))",
+            "Direction": "direction of target.",
+            "AxisX": "X component of reference system.",
+            "AxisY": "Y component of reference system.",
+            "AxisZ": "Z component of reference system."
+          },
+          "returns": "true if 'Direction' is facing AxisX (Direction dot AxisX >= 0.f)"
+        },
+        "GetAngularDistance": {
+          "comment": "Calculates the angular distance of vector 'Direction' to coordinate system O(AxisX,AxisY,AxisZ).\n\nOrientation: (consider 'O' the first person view of the player, and 'Direction' a vector pointing to an enemy)\n- positive azimuth means enemy is on the right of crosshair. (negative means left).\n- positive elevation means enemy is on top of crosshair, negative means below.\n\nOutput: true if 'Direction' is facing AxisX (Direction dot AxisX >= 0.f)",
+          "params": {
+            "Direction": "Direction of target.",
+            "AxisX": "X component of reference system.",
+            "AxisY": "Y component of reference system.",
+            "AxisZ": "Z component of reference system."
+          }
+        },
+        "GetAngularFromDotDist": {
+          "comment": "Converts Dot distance to angular distance.\nSee: GetAngularDistance() and GetDotDistance().",
+          "params": {
+            "OutAngDist": "Angular distance in radians.",
+            "DotDist": "Dot distance."
+          }
+        },
+        "GetAngularDegreesFromRadians": {
+          "comment": "transforms angular distance in radians to degrees"
+        },
+        "GetHeadingAngle": {
+          "comment": "Returns world space angle (in radians) of given vector",
+          "params": {
+            "Dir": "Vector to be converted into heading angle"
+          }
+        },
+        "FindDeltaAngle": {
+          "comment": "Gets the difference in world space angles in [-PI,PI] range",
+          "params": {
+            "A1": "First angle",
+            "A2": "Second angle"
+          }
+        },
+        "FloatToByte": {
+          "comment": "Converts a float value to a 0-255 byte, assuming a range of 0.f to 1.f.",
+          "params": {
+            "inputFloat": "float to convert",
+            "bSigned": "optional, assume a range of -1.f to 1.f"
+          },
+          "returns": "byte value 0-255"
+        },
+        "ByteToFloat": {
+          "comment": "Converts a 0-255 byte to a float value, to a range of 0.f to 1.f.",
+          "params": {
+            "inputByte": "byte to convert",
+            "bSigned": "optional, spit out -1.f to 1.f instead"
+          },
+          "returns": "newly converted value"
+        },
+        "IsPendingKill": {
+          "comment": "Returns whether the object is pending kill and about to have references to it NULLed by the garbage collector.",
+          "returns": "TRUE if object is pending kill, FALSE otherwise"
+        },
+        "GetPackageName": {
+          "returns": "the name of the package this object resides in"
+        },
+        "TransformVectorByRotation": {
+          "comment": "Script hook to FRotationMatrix::TransformFVector()."
+        },
+        "TimeStamp": {
+          "comment": "Returns a string containing a system timestamp"
+        },
+        "GetSystemTime": {
+          "comment": "Return the system time components."
+        },
+        "GetEngineVersion": {
+          "returns": "the current engine version number for this build"
+        },
+        "GetBuildChangelistNumber": {
+          "returns": "the changelist number that was used when generating this build"
+        },
+        "GetLanguage": {
+          "returns": "the three character language identifier currently in use"
+        },
+        "InvalidateGuid": {
+          "comment": "Invalidate the specified Guid (sets all values to zero)",
+          "params": {
+            "InGuid": "Guid to invalidate"
+          }
+        },
+        "IsGuidValid": {
+          "comment": "Determine if the specified Guid is valid or not",
+          "params": {
+            "InGuid": "Guid to check the validity of"
+          },
+          "returns": "True if the specified Guid is valid, false if it is not"
+        },
+        "CreateGuid": {
+          "comment": "Create a new Guid"
+        },
+        "GetGuidFromString": {
+          "comment": "Construct a Guid from the specified string, if possible",
+          "params": {
+            "InGuidString": "String to construct the Guid from (should be in a format matching the output of GetStringFromGuid)"
+          },
+          "returns": "A Guid constructed from the specified string, if possible; Otherwise, an invalid Guid (all zeroes)"
+        },
+        "GetStringFromGuid": {
+          "comment": "Get the string representation of the specified Guid",
+          "params": {
+            "InGuid": "Guid to get the string representation of"
+          },
+          "returns": "The string representation of the specified Guid"
+        },
+        "ProfNodeStart": {
+          "comment": "Set the name for and begin a new profiling node"
+        },
+        "ProfNodeStop": {
+          "comment": "Stop the current profiling node"
+        },
+        "ProfNodeSetTimeThresholdSeconds": {
+          "comment": "Set the time threshold for the profiler. Any time value smaller than the threshold will not be displayed in the results"
+        },
+        "ProfNodeSetDepthThreshold": {
+          "comment": "Set the depth threshold for the profiler. Any node at a depth less than this will always be displayed regardless of how much time elapsed"
+        },
+        "ProfNodeEvent": {
+          "comment": "Inserts an event into the ProfNode output"
+        }
+      }
+    },
+    "Subsystem": {
+      "comment": "The base class all subsystems. Subsystems usually correspond to large C++ classes. The benefit of defining a C++ class as a subsystem is that you can make some of its variables script-accessible, and you can make some of its properties automatically saveable as part of the configuration.\n\nThis is a built-in Unreal class and it shouldn't be modified."
+    },
+    "Time": {
+      "comment": "Time-management class.\nNot yet implemented.\nThis is a built-in Unreal class and it shouldn't be modified.\n\nCoordinated Universal Time or UCT is the world standard time representation which is independent of time zone and daylight savings time. The UCT standard supercedes the obsolete Grenwich Mean Time (GMT).\n\nUCT is technically the time on the zeroth meridian plus 12 hours. For example, to convert UCT to EST (Eastern Standard Time), subtract 5 hours from UCT and then (??if dst).\n\nBy definition, UCT experiences a discontinuity when a leap second is reached. However, this discontinuity is never exposed while Unreal is running, as UCT is determined at startup time, and UCT is updated continuously during gameplay according to the CPU clock.\n\nUnreal time is exposed as a long (a 64-bit signed quantity) and is defined as nanoseconds elapsed since midnight (00:00:00), January 1, 1970.\n\nFor more information about UCT and time, see\n- http://www.bldrdoc.gov/timefreq/faq/faq.htm\n- http://www.boulder.nist.gov/timefreq/glossary.htm\n- http://www.jat.org/jtt/datetime.html\n- http://www.eunet.pt/ano2000/gen_8601.htm"
+    },
+    "Debugger": {
+      "comment": "Very basic abstract debugger class."
+    },
+    "TextBufferFactory": {
+      "comment": "Imports UTextBuffer objects."
+    },
+    "ObjectSerializer": {
+      "comment": "This nested class is used to provide a UObject interface between non UObject classes and the UObject system. It handles forwarding all calls of Serialize() to objects/ classes that register with it."
+    },
+    "Exporter": {
+      "comment": "An object responsible for exporting other objects to archives (files)."
+    },
+    "Field": {
+      "comment": "Base class of UnrealScript language objects."
+    },
+    "Struct": {
+      "comment": "Base class for all UObject types that contain fields."
+    },
+    "ScriptStruct": {
+      "comment": "An UnrealScript structure definition."
+    },
+    "Function": {
+      "comment": "An UnrealScript function."
+    },
+    "State": {
+      "comment": "An UnrealScript state."
+    },
+    "Enum": {
+      "comment": "An enumeration, a list of names usable by UnrealScript."
+    },
+    "Class": {
+      "comment": "An object class."
+    },
+    "Const": {
+      "comment": "An UnrealScript constant."
+    },
+    "PackageMap": {
+      "comment": "Maps objects and names to and from indices for network communication."
+    },
+    "Package": {
+      "comment": "A package."
+    },
+    "TextBuffer": {
+      "comment": "An object that holds a bunch of text. The text is contiguous and, if of nonzero length, is terminated by a NULL at the very last position."
+    },
+    "MetaData": {
+      "comment": "An object that holds a map of key/value pairs."
+    },
+    "Linker": {
+      "comment": "Manages the data associated with an Unreal package. Acts as the bridge between the file on disk and the UPackage object in memory for all Unreal package types."
+    },
+    "LinkerLoad": {
+      "comment": "Handles loading Unreal package files, including reading UObject data from disk."
+    },
+    "LinkerSave": {
+      "comment": "Handles saving Unreal package files."
+    },
+    "ObjectBase": {
+      "comment": "The Green Hills Compiler puts the vtable at the end of the class instead of the beginning, which can break the property offset matchup between native and script. Adding this class will make a vtable at the end of UObjectBase, and so then UObject will now have it at the start. This doesn't fix other classes with multiple virtual inheritance tho! It would take a bunch of property reordering at load time to fix generically, however."
+    },
+    "ObjectRedirector": {
+      "comment": "This class will redirect an object load to another object, so if an object is renamed to a different package or group, external references to the object can be found"
+    },
+    "Property": {
+      "comment": "An UnrealScript variable."
+    },
+    "ByteProperty": {
+      "comment": "Describes an unsigned byte value or 255-value enumeration variable."
+    },
+    "IntProperty": {
+      "comment": "Describes a 32-bit signed integer variable."
+    },
+    "BoolProperty": {
+      "comment": "Describes a single bit flag variable residing in a 32-bit unsigned double word."
+    },
+    "FloatProperty": {
+      "comment": "Describes an IEEE 32-bit floating point variable."
+    },
+    "ObjectProperty": {
+      "comment": "Describes a reference variable to another object which may be nil."
+    },
+    "ComponentProperty": {
+      "comment": "Describes a reference variable to another object which may be nil."
+    },
+    "ClassProperty": {
+      "comment": "Describes a reference variable to another object which may be nil."
+    },
+    "InterfaceProperty": {
+      "comment": "This variable type provides safe access to a native interface pointer. The data class for this variable is FScriptInterface, and is exported to auto-generated script header files as a TScriptInterface."
+    },
+    "NameProperty": {
+      "comment": "Describes a name variable pointing into the global name table."
+    },
+    "StrProperty": {
+      "comment": "Describes a dynamic string variable."
+    },
+    "ArrayProperty": {
+      "comment": "Describes a dynamic array."
+    },
+    "MapProperty": {
+      "comment": "Describes a dynamic map."
+    },
+    "StructProperty": {
+      "comment": "Describes a structure variable embedded in (as opposed to referenced by) an object."
+    },
+    "DelegateProperty": {
+      "comment": "Describes a pointer to a function bound to an Object."
+    },
+    "StateObject": {
+      "structs": {
+        "FColorVertexBuffer_Mirror": {
+          "comment": "needs to match FColorVertexBuffer in C++"
+        },
+        "InlinePointerArray_Mirror": {
+          "comment": "Structure mirroring an array of pointers using an inline allocator."
+        },
+        "Guid": {
+          "comment": "A globally unique identifier."
+        },
+        "Vector": {
+          "comment": "A point or direction vector in 3d space."
+        },
+        "Plane": {
+          "comment": "A plane definition in 3d space."
+        },
+        "Rotator": {
+          "comment": "An orthogonal rotation in 3d space."
+        },
+        "Quat": {
+          "comment": "Quaternion"
+        },
+        "PackedNormal": {
+          "comment": "A packed normal."
+        },
+        "IntPoint": {
+          "comment": "Screen coordinates"
+        },
+        "SHVector": {
+          "comment": "A vector of spherical harmonic coefficients."
+        },
+        "SHVectorRGB": {
+          "comment": "A vector of spherical harmonic coefficients for each color component."
+        },
+        "TPOV": {
+          "comment": "Point Of View type.",
+          "properties": {
+            "FOV": {
+              "comment": "FOV angle"
+            }
+          }
+        },
+        "TAlphaBlend": {
+          "comment": "Structure to encompass Alpha Interpolation.",
+          "properties": {
+            "AlphaIn": {
+              "comment": "Internal Lerped value for Alpha"
+            },
+            "AlphaOut": {
+              "comment": "Resulting Alpha value, between 0.f and 1.f"
+            },
+            "AlphaTarget": {
+              "comment": "Target to reach"
+            },
+            "BlendTime": {
+              "comment": "Default blend time"
+            },
+            "BlendTimeToGo": {
+              "comment": "Time left to reach target"
+            },
+            "BlendType": {
+              "comment": "Type of blending used (Linear, Cubic, etc.)"
+            }
+          }
+        },
+        "Color": {
+          "comment": "A color."
+        },
+        "LinearColor": {
+          "comment": "A linear color."
+        },
+        "Box": {
+          "comment": "A bounding box."
+        },
+        "BoxSphereBounds": {
+          "comment": "A bounding box and bounding sphere with the same origin."
+        },
+        "Matrix": {
+          "comment": "a 4x4 matrix"
+        },
+        "RawDistribution": {
+          "comment": "Base class for raw (baked out) Distribution type"
+        },
+        "RenderCommandFence": {
+          "comment": "A fence used to track rendering thread command execution."
+        },
+        "OctreeElementId": {
+          "comment": "Mirror for FElementId used in generic Octree"
+        },
+        "BoneAtom": {
+          "comment": "Bone Atom definition"
+        }
+      },
+      "properties": {
         "ObjectFlags": {
           "comment": "This needs to be 8-byte aligned in 32-bit!"
         }
@@ -773,12 +1589,6 @@
           "returns": "The string representation of the specified Guid"
         }
       }
-    },
-    "Subsystem": {
-      "comment": "The base class all subsystems. Subsystems usually correspond to large C++ classes. The benefit of defining a C++ class as a subsystem is that you can make some of its variables script-accessible, and you can make some of its properties automatically saveable as part of the configuration.\n\nThis is a built-in Unreal class and it shouldn't be modified."
-    },
-    "Time": {
-      "comment": "Time-management class.\nNot yet implemented.\nThis is a built-in Unreal class and it shouldn't be modified.\n\nCoordinated Universal Time or UCT is the world standard time representation which is independent of time zone and daylight savings time. The UCT standard supercedes the obsolete Grenwich Mean Time (GMT).\n\nUCT is technically the time on the zeroth meridian plus 12 hours. For example, to convert UCT to EST (Eastern Standard Time), subtract 5 hours from UCT and then (??if dst).\n\nBy definition, UCT experiences a discontinuity when a leap second is reached. However, this discontinuity is never exposed while Unreal is running, as UCT is determined at startup time, and UCT is updated continuously during gameplay according to the CPU clock.\n\nUnreal time is exposed as a long (a 64-bit signed quantity) and is defined as nanoseconds elapsed since midnight (00:00:00), January 1, 1970.\n\nFor more information about UCT and time, see\n- http://www.bldrdoc.gov/timefreq/faq/faq.htm\n- http://www.boulder.nist.gov/timefreq/glossary.htm\n- http://www.jat.org/jtt/datetime.html\n- http://www.eunet.pt/ano2000/gen_8601.htm"
     }
   },
   "Engine": {
@@ -1633,6 +2443,12 @@
         "SetCollision": {
           "comment": "Collision."
         },
+        "SetCollisionSize": {
+          "comment": "Set the collision cylinder size (if there is one)."
+        },
+        "SetCollisionType": {
+          "comment": "Sets new collision type and updates the collision properties based on the type"
+        },
         "Move": {
           "comment": "Movement."
         },
@@ -1647,6 +2463,12 @@
         },
         "SetRelativeRotation": {
           "comment": "SetRelativeRotation() sets the rotation relative to the actor's base"
+        },
+        "SetHardAttach": {
+          "comment": "Changes the bHardAttach value. First checks to see if this actor is based on another actor. If so, the actor is \"re-based\" so that the hard attach will take effect.",
+          "params": {
+            "bNewHardAttach": "the new hard attach setting"
+          }
         },
         "SetShadowParentOnAllAttachedComponents": {
           "comment": "This will look over the set of all attached of components that are SetBased on this Actor and then ShadowParent them to our MyPrimComp and use MyLightEnv."
@@ -1664,6 +2486,9 @@
         },
         "SetBase": {
           "comment": "Relations."
+        },
+        "SetOwner": {
+          "comment": "Change the actor's owner."
         },
         "FindBase": {
           "comment": "Attempts to find a valid base for this actor and sets it as the current base if found"
@@ -1794,6 +2619,10 @@
         "Destroyed": {
           "comment": "Major notifications."
         },
+        "Tick": {
+          "comment": "ticks the actor",
+          "returns": "TRUE if the actor was ticked, FALSE if it was aborted (e.g. because it's in stasis)"
+        },
         "Timer": {
           "comment": "Physics & world interaction."
         },
@@ -1850,6 +2679,15 @@
         "FindSpot": {
           "comment": "Tries to position a box to avoid overlapping world geometry.\nIf no overlap, the box is placed at SpotLocation, otherwise the position is adjusted\n- Parameter: BoxExtent is the collision extent (X and Y=CollisionRadius, Z=CollisionHeight)\n- Parameter: SpotLocation is the position where the box should be placed. Contains the adjusted location if it is adjusted.",
           "returns": "true if successful in finding a valid non-world geometry overlapping location"
+        },
+        "IsOverlapping": {
+          "comment": "Return whether this actor overlaps another.\nCalled normally from MoveActor, to see if we should 'untouch' things.\nNormally - the only things that can overlap an actor are volumes. However, we also use this test during ActorEncroachmentCheck, so we support Encroachers (ie. movers) overlapping actors."
+        },
+        "GetComponentsBoundingBox": {
+          "comment": "Adds up the bounding box from each primitive component to give an aggregate bounding box for this actor."
+        },
+        "GetBoundingCylinder": {
+          "comment": "Get height/radius of big cylinder around this actors colliding components."
         },
         "IsBlockedBy": {
           "returns": "whether this Actor may be blocked by any primitive of Other"
@@ -3651,6 +4489,15 @@
         "EditorActiveChildIndex": {
           "comment": "ActiveChildIndex for use in editor only, to debug transitions"
         }
+      },
+      "functions": {
+        "SetActiveChild": {
+          "comment": "The the child to blend up to full Weight (1.0)",
+          "params": {
+            "ChildIndex": "Index of child node to ramp in. If outside range of children, will set child 0 to active.",
+            "BlendTime": "How long for child to take to reach weight of 1.0."
+          }
+        }
       }
     },
     "AnimNodeBlendMultiBone": {
@@ -4930,6 +5777,12 @@
         }
       },
       "functions": {
+        "FindSkelControl": {
+          "comment": "Utility for find a SkelControl in an AnimTree by name."
+        },
+        "FindMorphNode": {
+          "comment": "Utility for find a MorphNode in an AnimTree by name."
+        },
         "SetUseSavedPose": {
           "comment": "When passing in TRUE, will cause tree to evaluate and then save resulting pose. From then on will continue to use that saved pose instead of re-evaluating the tree This feature is turned off when the SkeletalMesh changes"
         },
@@ -5613,6 +6466,12 @@
         }
       },
       "functions": {
+        "Play": {
+          "comment": "Start a sound cue playing on an audio component"
+        },
+        "Stop": {
+          "comment": "Stop an audio component playing its sound cue, issue any delegates if needed"
+        },
         "IsPlaying": {
           "returns": "TRUE if this component is currently playing a SoundCue."
         },
@@ -6054,6 +6913,9 @@
     },
     "BrushComponent": {
       "properties": {
+        "Brush": {
+          "comment": "Source brush data. Can be NULL with cooked data, where the collision or convex data should be used instead."
+        },
         "BrushAggGeom": {
           "comment": "Simplified collision data for the mesh."
         },
@@ -7096,7 +7958,27 @@
     },
     "CheatManager": {
       "comment": "Object within playercontroller that manages \"cheat\" commands only spawned in single player mode",
+      "properties": {
+        "DebugCameraControllerRef": {
+          "comment": "Debug camera - used to have independent camera without stopping gameplay"
+        }
+      },
       "functions": {
+        "ToggleDebugCamera": {
+          "comment": "Toggle between debug camera/player camera without locking gameplay and with locking local player controller input."
+        },
+        "TeleportPawnToCamera": {
+          "comment": "Teleport the player's pawn to the location of the debug camera (and, by default, toggle the debug camera off). If not in the \"Debug Camera\" mode, print an error message and give up."
+        },
+        "EnableDebugCamera": {
+          "comment": "Switch controller to debug camera without locking gameplay and with locking local player controller input"
+        },
+        "TestHttp": {
+          "comment": "Simple function to illustrate the use of the HttpRequest system."
+        },
+        "OnRequestComplete": {
+          "comment": "Delegate to use for HttpResponses."
+        },
         "FXPlay": {
           "comment": "Finds the nearest pawn of the given class (excluding the owner's pawn) and plays the specified FaceFX animation."
         },
@@ -7199,12 +8081,6 @@
         },
         "OnReceivedLocalNotificationDebug": {
           "comment": "Debug params from a local notification that was processed"
-        },
-        "TestHttp": {
-          "comment": "Simple function to illustrate the use of the HttpRequest system."
-        },
-        "OnRequestComplete": {
-          "comment": "Delegate to use for HttpResponses."
         },
         "SendAnalyticsEvent": {
           "comment": "Debug function to send an arbitrary analytics event."
@@ -8632,6 +9508,9 @@
             "RBStrength": "strength to apply to fractureable parts",
             "DamageType": "DamageType to use as the fracturable pulse, potentially ignored by certain fractureable objects"
           }
+        },
+        "AddCoverSlot": {
+          "comment": "Creates a new slot at the specified location/rotation and either inserts it at the specified index or appends it to the end. Also rebuilds the slot information if not currently in game."
         }
       }
     },
@@ -9861,7 +10740,8 @@
         "Height": {
           "comment": "Height of quad face"
         }
-      }
+      },
+      "comment": "Utility component for drawing a textured quad face. Origin is at the component location, frustum points down position X axis."
     },
     "DroppedPickup": {
       "comment": "Pickup items.\n\nPickupFactory should be used to place items in the level. This class is for dropped inventory, which should attach itself to this pickup, and set the appropriate mesh",
@@ -13222,6 +14102,9 @@
         "ForceKickPlayer": {
           "comment": "This will kick any player, even if they are an admin."
         },
+        "GetNetworkNumber": {
+          "comment": "Network"
+        },
         "CanUnpause": {
           "comment": "Default delegate that provides an implementation for those that don't have special needs other than a toggle"
         },
@@ -13309,6 +14192,9 @@
             "bSpectator": "Whether we should check against player or spectator limits"
           },
           "returns": "TRUE if the server is full, FALSE otherwise"
+        },
+        "GetNextPlayerID": {
+          "returns": "A new unique player ID"
         },
         "SpawnPlayerController": {
           "comment": "spawns a PlayerController at the specified location; split out from Login()/HandleSeamlessTravelPlayer() for easier overriding"
@@ -14202,24 +15088,25 @@
     "GameplayEventsWriter": {
       "comment": "Streams gameplay events recorded during a session to disk",
       "functions": {
-        "ResolvePlayerIndex": {
-          "comment": "Turns a controller into a player index, possibly adding new information to the player array"
+        "IsSessionInProgress": {
+          "comment": "Returns whether or not a logging session has been started"
         },
-        "OpenStatsFile": {
-          "comment": "Creates the archive that we are going to write to",
-          "params": {
-            "Filename": "name of the file that will be open for serialization"
-          },
-          "returns": "TRUE if successful, else FALSE"
+        "StartPolling": {
+          "comment": "Start timer for heartbeat polling"
         },
-        "CloseStatsFile": {
-          "comment": "Closes and deletes the archive that was being written to clearing all data stored within"
+        "StopPolling": {
+          "comment": "Stop timer for heartbeat polling"
         },
-        "SerializeHeader": {
-          "comment": "Serialize the contents of the file header"
+        "Poll": {
+          "comment": "Heartbeat function to record various stats (player location, etc)"
         },
-        "SerializeFooter": {
-          "comment": "Serialize the contents of the file footer"
+        "GetGameTypeId": {
+          "comment": "Get the Id for the gametype the game is using",
+          "returns": "Id related to the game specific game type being played"
+        },
+        "GetPlaylistId": {
+          "comment": "Get the playlist id the game is using",
+          "returns": "Id related to the game specific playlist id in use"
         },
         "StartLogging": {
           "comment": "Mark a new session, clear existing events, etc",
@@ -14386,8 +15273,38 @@
         "LogSystemPollEvents": {
           "comment": "Log various system properties like memory usage, network usage, etc."
         },
+        "RecordAIPathFail": {
+          "comment": "AI pathfinding failure event"
+        },
+        "RecordCoverLinkFireLinks": {
+          "comment": "Coverlink fire event"
+        },
+        "ResolvePlayerIndex": {
+          "comment": "Turns a controller into a player index, possibly adding new information to the player array"
+        },
+        "OpenStatsFile": {
+          "comment": "Creates the archive that we are going to write to",
+          "params": {
+            "Filename": "name of the file that will be open for serialization"
+          },
+          "returns": "TRUE if successful, else FALSE"
+        },
+        "CloseStatsFile": {
+          "comment": "Closes and deletes the archive that was being written to clearing all data stored within"
+        },
+        "SerializeHeader": {
+          "comment": "Serialize the contents of the file header"
+        },
+        "SerializeFooter": {
+          "comment": "Serialize the contents of the file footer"
+        },
         "GetGenericParamListEntry": {
           "comment": "will return a generic param list entry that can then have params set on it before commiting to disk"
+        }
+      },
+      "properties": {
+        "Game": {
+          "comment": "Reference to the game (set by StartLogging/EndLogging)"
         }
       }
     },
@@ -17902,11 +18819,65 @@
         }
       },
       "properties": {
+        "LandscapeGuid": {
+          "comment": "Guid for LandscapeEditorInfo"
+        },
+        "MaxLODLevel": {
+          "comment": "Max LOD level to use when rendering"
+        },
+        "DefaultPhysMaterial": {
+          "comment": "Default physical material, used when no per-layer values physical materials"
+        },
+        "StreamingDistanceMultiplier": {
+          "comment": "Allows artists to adjust the distance where textures using UV 0 are streamed in/out. 1.0 is the default, whereas a higher value increases the streamed-in resolution."
+        },
+        "LandscapeMaterial": {
+          "comment": "Combined material used to render the landscape"
+        },
+        "LandscapeComponents": {
+          "comment": "The array of LandscapeComponent that are used by the landscape"
+        },
+        "CollisionComponents": {
+          "comment": "Array of LandscapeHeightfieldCollisionComponent"
+        },
+        "MaterialInstanceConstantMap": {
+          "comment": "Map of material instance constants used to for the components. Key is generated with ULandscapeComponent::GetLayerAllocationKey()"
+        },
+        "WeightmapUsageMap": {
+          "comment": "Map of weightmap usage"
+        },
+        "StaticLightingResolution": {
+          "comment": "The resolution to cache lighting at, in texels/patch.\nA separate shadow-map is used for each terrain component, which is up to (MaxComponentSize * StaticLightingResolution + 1) pixels on a side. Must be a power of two, 1 <= StaticLightingResolution <= MaxTesselationLevel."
+        },
+        "bIsMovingToLevel": {
+          "comment": "Check for the Move to Current Level case"
+        },
+        "LightmassSettings": {
+          "comment": "The Lightmass settings for this object."
+        },
+        "CollisionMipLevel": {
+          "comment": "The landscape LOD level to use when generating collision data"
+        },
+        "MobileLodBias": {
+          "comment": "The first landscape LOD level to use on mobile platforms"
+        },
+        "ComponentSizeQuads": {
+          "comment": "Data set at creation time\n\nTotal number of quads in each component"
+        },
+        "SubsectionSizeQuads": {
+          "comment": "Number of quads for a subsection of a component. SubsectionSizeQuads+1 must be a power of two."
+        },
+        "NumSubsections": {
+          "comment": "Number of subsections in X and Y axis"
+        },
         "LayerNames": {
           "comment": "Layers that can be painted on the landscape"
         }
       },
       "structs": {
+        "LandscapeWeightmapUsage": {
+          "comment": "Structure storing channel usage for weightmap textures"
+        },
         "LandscapeLayerInfo": {
           "comment": "Structure storing Layer Data"
         }
@@ -18664,6 +19635,9 @@
         }
       },
       "properties": {
+        "SceneInfo": {
+          "comment": "The light's scene info."
+        },
         "LightGuid": {
           "comment": "GUID used to associate a light component with precomputed shadowing information across levels. The GUID changes whenever the light position changes."
         },
@@ -20998,10 +21972,20 @@
         "Model": {
           "comment": "These mirror the C++ side properties. I'm making a class here so ModelComponent will get the defaultprops from the PrimitiveComponent base class"
         },
+        "ZoneIndex": {
+          "comment": "The index of the zone in Model which this component represents."
+        },
         "ComponentIndex": {
           "comment": "(note that this is a WORD in C++, but alignment will make everything line up okay)"
+        },
+        "Nodes": {
+          "comment": "The nodes which this component renders."
+        },
+        "Elements": {
+          "comment": "The elements used to render the nodes."
         }
-      }
+      },
+      "comment": "Represents all the nodes in a single BSP zone."
     },
     "MorphNodeBase": {
       "properties": {
@@ -21143,7 +22127,8 @@
         "MaterialSlotId": {
           "comment": "Material Parameter control"
         }
-      }
+      },
+      "comment": "Morph target mesh"
     },
     "MorphTargetSet": {
       "properties": {
@@ -21907,6 +22892,9 @@
         }
       },
       "functions": {
+        "GetBoundingCylinder": {
+          "comment": "Get height/radius of big cylinder around this actors colliding components."
+        },
         "IsUsableAnchorFor": {
           "comment": "returns whether this NavigationPoint is valid to be considered as an Anchor (start or end) for pathfinding by the given Pawn",
           "params": {
@@ -24704,7 +25692,15 @@
       }
     },
     "OnlineMatchmakingStats": {
-      "comment": "Holds the matchmaking stats when searching for sessions. These can be converted to XML and uploaded to MCP."
+      "comment": "Holds the matchmaking stats when searching for sessions. These can be converted to XML and uploaded to MCP.",
+      "functions": {
+        "StartTimer": {
+          "comment": "Mark timer as started and store current offset in Secs"
+        },
+        "StopTimer": {
+          "comment": "Mark timer as stopped and store delta in MSecs"
+        }
+      }
     },
     "OnlineNewsInterface": {
       "comment": "This interface provides functions for reading game specific news and announcements",
@@ -31607,6 +32603,9 @@
         "OnSystemFinished": {
           "comment": "Called when the particle system is done"
         },
+        "DeactivateSystem": {
+          "comment": "Called to deactivate the particle system."
+        },
         "KillParticlesInEmitter": {
           "comment": "Kill the particles in the specified emitter(s)",
           "params": {
@@ -31731,8 +32730,35 @@
         "SetLODLevel": {
           "comment": "sets the LOD level to use for this instance."
         },
+        "SetEditorLODLevel": {
+          "comment": "Set the editor LOD level of the particle system"
+        },
         "GetLODLevel": {
           "comment": "gets the LOD level currently set."
+        },
+        "GetEditorLODLevel": {
+          "comment": "Get the editor LOD level of the particle system"
+        },
+        "SetFloatParameter": {
+          "comment": "Set a named float instance parameter on this ParticleSystemComponent. Updates the parameter if it already exists, or creates a new entry if not."
+        },
+        "SetFloatRandParameter": {
+          "comment": "Set a named random float instance parameter on this ParticleSystemComponent. Updates the parameter if it already exists, or creates a new entry if not."
+        },
+        "SetVectorParameter": {
+          "comment": "Set a named vector instance parameter on this ParticleSystemComponent. Updates the parameter if it already exists, or creates a new entry if not."
+        },
+        "SetVectorRandParameter": {
+          "comment": "Set a named random vector instance parameter on this ParticleSystemComponent. Updates the parameter if it already exists, or creates a new entry if not."
+        },
+        "SetColorParameter": {
+          "comment": "Set a named color instance parameter on this ParticleSystemComponent. Updates the parameter if it already exists, or creates a new entry if not."
+        },
+        "SetActorParameter": {
+          "comment": "Set a named actor instance parameter on this ParticleSystemComponent. Updates the parameter if it already exists, or creates a new entry if not."
+        },
+        "SetMaterialParameter": {
+          "comment": "Set a named material instance parameter on this ParticleSystemComponent. Updates the parameter if it already exists, or creates a new entry if not."
         },
         "GetFloatParameter": {
           "comment": "Retrieve the Float parameter value for the given name.",
@@ -32454,6 +33480,9 @@
         "AnimSetListUpdated": {
           "comment": "Called after UpdateAnimSetList does its job"
         },
+        "RestoreAnimSetsToDefault": {
+          "comment": "Restore Mesh's AnimSets to defaults, as defined in the default properties"
+        },
         "BeginAnimControl": {
           "comment": "Called when we start an AnimControl track operating on this Actor. Supplied is the set of AnimSets we are going to want to play from."
         },
@@ -32549,6 +33578,9 @@
           "params": {
             "NewRemoteViewPitch": "Pitch component to replicate to remote (non owned) clients."
           }
+        },
+        "SetPushesRigidBodies": {
+          "comment": "Create/destroy sensor body that is used to detect overlaps to push rigid body actors around."
         },
         "InitRagdoll": {
           "comment": "Does the following:\n- Assign the SkeletalMeshComponent 'Mesh' to the CollisionComponent\n- Call InitArticulated on the SkeletalMeshComponent.\n- Change the physics mode to PHYS_RigidBody"
@@ -33339,6 +34371,12 @@
         }
       },
       "functions": {
+        "SetLinearDriveScale": {
+          "comment": "Function to scale strength of all linear motors in the constraint instance."
+        },
+        "SetAngularDriveScale": {
+          "comment": "Function to scale strength of all angular motors in the constraint instance."
+        },
         "GetTotalMassBelowBone": {
           "comment": "Utility which returns total mass of all bones below the supplied one in the hierarchy (including this one)."
         },
@@ -34184,6 +35222,21 @@
         "SetAudioGroupVolume": {
           "comment": "Sets the Audio Group to this the value passed in"
         },
+        "ClientConvolve": {
+          "comment": "Used to respond to a product key auth request. Uses the product key to create a response that can be verified on the GameSpy (etc) backend",
+          "params": {
+            "Challenge": "the string sent by the backend/server"
+          }
+        },
+        "ServerProcessConvolve": {
+          "comment": "Forwards the client's response to the GameSpy (etc) backend for authorization",
+          "params": {
+            "Response": "the string sent by the cleint in response to the challenge message"
+          }
+        },
+        "CheckSpeedHack": {
+          "comment": "Tries to determine if a player is cheating by running his local client's clock faster than the server clock Since we don't synchronize clocks, this can only be approximate\nAlso, have to be careful not to flag false positives caused by packets getting backed up on the network. Lots of servermove packets arriving at once looks a lot like a speed hack Returns TRUE if no issue was detected"
+        },
         "FindStairRotation": {
           "comment": "returns an integer to use as a pitch to orient player view along current ground (flat, up, or down)"
         },
@@ -34746,6 +35799,9 @@
         "IsLocalController": {
           "comment": "returns whether this controller is a local controller.",
           "returns": "true if NM_Standalone, or is local playercontroller"
+        },
+        "SetViewTarget": {
+          "comment": "Set the player controller to treat NewTarget as its new view target."
         },
         "SetViewTargetWithBlend": {
           "comment": "Wrapper to SetViewTarget with useful defaults"
@@ -37255,6 +38311,9 @@
         },
         "NotifyPathChanged": {
           "comment": "this event is called when an edge is deleted that this handle is actively using"
+        },
+        "PostBeginPlay": {
+          "comment": "overidden to set pathsrebuild off if the version has gotten out of date"
         }
       }
     },
@@ -37304,6 +38363,27 @@
       "functions": {
         "SetMaterial": {
           "comment": "Accessors"
+        },
+        "SetBlurScale": {
+          "comment": "Set new blur scale. And reattach component.",
+          "params": {
+            "InBlurScale": "Scale for the overall blur vectors"
+          }
+        },
+        "SetBlurFalloffExponent": {
+          "comment": "Set new blur falloff exponent. And reattach component.",
+          "params": {
+            "InBlurFalloffExponent": "Exponent for falloff rate of blur vectors"
+          }
+        },
+        "SetBlurOpacity": {
+          "comment": "Set new blur opacity. And reattach component.",
+          "params": {
+            "InBlurOpacity": "Amount to alpha blend the blur effect with the existing scene"
+          }
+        },
+        "SetEnabled": {
+          "comment": "Toggle if rendering is enabled. And reattach component."
         },
         "OnUpdatePropertyBlurScale": {
           "comment": "Called from matinee code when BlurScale property changes."
@@ -37556,6 +38636,12 @@
         }
       },
       "functions": {
+        "InitConstraint": {
+          "comment": "- Spawn an RB_ConstraintActor\n- Fill in the ConstraintActor1 and ConstraintActor2, as well as ConstraintBone1/ConstraintBone2 in the ConstraintSetup if you attaching to bones of a skeletal mesh.\n- Once everything is in correct locations, call ARB_ConstraintActor::PostEditMove to update the relative reference frame (Pos1, PriAxis1 etc).\n- Then call InitRBPhys on the ConstraintActor, to start the joint up.\n- If you want to make it breakable, set bLinearBreakable/ LinearBreakThreshold before calling InitRBPhys."
+        },
+        "TermConstraint": {
+          "comment": "Shut down the constraint - breaking it."
+        },
         "OnDestroy": {
           "comment": "When destroyed using Kismet, break the constraint."
         },
@@ -37604,11 +38690,44 @@
         "InitConstraint": {
           "comment": "Create physics engine constraint.\nIf bMakeKinForBody1 is TRUE, then a non-colliding kinematic body is created for Body1 and used instead."
         },
+        "TermConstraint": {
+          "comment": "Clean up the physics engine info for this instance.\nIf Scene is NULL, it will always shut down physics. If an RBPhysScene is passed in, it will only shut down physics if the constraint is in that scene. Returns TRUE if physics was shut down, and FALSE otherwise."
+        },
         "GetPhysicsAssetInstance": {
           "comment": "Returns the PhysicsAssetInstance that owns this RB_ConstraintInstance (if there is one)"
         },
         "GetConstraintLocation": {
           "comment": "Get the position of this constraint in world space."
+        },
+        "SetLinearPositionDrive": {
+          "comment": "Function for turning linear position drive on and off."
+        },
+        "SetLinearVelocityDrive": {
+          "comment": "Function for turning linear velocity drive on and off."
+        },
+        "SetAngularPositionDrive": {
+          "comment": "Function for turning angular position drive on and off."
+        },
+        "SetAngularVelocityDrive": {
+          "comment": "Function for turning angular velocity drive on and off."
+        },
+        "SetLinearPositionTarget": {
+          "comment": "Function for setting linear position target."
+        },
+        "SetLinearVelocityTarget": {
+          "comment": "Function for setting linear velocity target."
+        },
+        "SetLinearDriveParams": {
+          "comment": "Function for setting angular motor parameters."
+        },
+        "SetAngularPositionTarget": {
+          "comment": "Function for setting target angular position."
+        },
+        "SetAngularVelocityTarget": {
+          "comment": "Function for setting target angular velocity."
+        },
+        "SetAngularDriveParams": {
+          "comment": "Function for setting angular motor parameters."
         },
         "SetAngularDOFLimitScale": {
           "comment": "Scale Angular Limit Constraints (as defined in RB_ConstraintSetup)"
@@ -37940,6 +39059,22 @@
         "DampMaxForce": {
           "comment": "Maximum velocity damping force applied between sprung bodies."
         }
+      },
+      "functions": {
+        "SetComponents": {
+          "comment": "Create a spring between the 2 supplied Components (and possibly bones within those Components in the case of a SkeletalMesh).",
+          "params": {
+            "InComponent1": "Component to attach to one end of the spring.",
+            "InBoneName1": "If InComponent1 is a SkeletalMeshComponent, this specified the bone within the mesh to attach the spring to.",
+            "Position1": "Position (in world space) to attach spring to body of InComponent1.",
+            "InComponent2": "Component to attach other end of spring to.",
+            "InBoneName2": "If InComponent2 is a SkeletalMeshComponent, this specified the bone within the mesh to attach the spring to.",
+            "Position2": "Position (in world space) to attach spring to body of InComponent2."
+          }
+        },
+        "Clear": {
+          "comment": "Release any spring that exists."
+        }
       }
     },
     "RB_Thruster": {
@@ -38007,6 +39142,9 @@
         },
         "GetDirection": {
           "comment": "Returns direction of this reach spec (considers non-static nodes)"
+        },
+        "IsBlockedFor": {
+          "comment": "returns whether this path is currently blocked and unusable to the given pawn"
         }
       }
     },
@@ -40351,6 +41489,9 @@
         }
       },
       "functions": {
+        "CheckUnTouchActivate": {
+          "comment": "Activation handler for untouch events, checks base activation requirements as well as making sure the instigator is in TouchedList."
+        },
         "NotifyTouchingPawnDied": {
           "comment": "notification that the given Pawn has died while touching an Actor with this event connected to it",
           "params": {
@@ -40465,6 +41606,9 @@
         },
         "Reset": {
           "comment": "Reset() - reset to initial state - used when restarting level without reloading"
+        },
+        "SetEnabled": {
+          "comment": "Set the sequence enabled flag."
         }
       }
     },
@@ -41710,14 +42854,16 @@
         "InstanceIndex": {
           "comment": "Optional instance index this shadowmap is used with. If this is non-zero, this shadowmap object is temporary"
         }
-      }
+      },
+      "comment": "A 2D array of shadow-map data."
     },
     "ShadowMapTexture2D": {
       "properties": {
         "ShadowmapFlags": {
           "comment": "Bit-field of EShadowmapFlags."
         }
-      }
+      },
+      "comment": "A 2D texture used to store shadow-map data."
     },
     "SharedCloudFileInterface": {
       "comment": "Provides the interface for sharing files already on the cloud with other users",
@@ -42393,14 +43539,26 @@
         "RefSkeleton": {
           "comment": "FMeshBone"
         },
+        "SkeletalDepth": {
+          "comment": "The max hierarchy depth."
+        },
+        "NameIndexMap": {
+          "comment": "Map from bone name to bone index. Used to accelerate MatchRefBone."
+        },
         "LODModels": {
           "comment": "FStaticLODModel"
         },
         "SourceData": {
           "comment": "FSkeletalMeshSourceData"
         },
+        "RefBasesInvMatrix": {
+          "comment": "Reference skeleton precomputed bases."
+        },
         "SkelMirrorTable": {
           "comment": "List of bones that should be mirrored."
+        },
+        "Sockets": {
+          "comment": "Array of named socket locations, set up in editor and used as a shortcut instead of specifying everything explicitly to AttachComponent in the SkeletalMeshComponent."
         },
         "BoneBreakNames": {
           "comment": "Array of bone names that break for use in game/editor"
@@ -42719,6 +43877,9 @@
         },
         "StreamingDistanceMultiplier": {
           "comment": "Allows artists to adjust the distance where textures using UV 0 are streamed in/out. 1.0 is the default, whereas a higher value increases the streamed-in resolution."
+        },
+        "ReleaseResourcesFence": {
+          "comment": "A fence which is used to keep track of the rendering thread releasing the static mesh resources."
         },
         "SkelMeshRUID": {
           "comment": "Runtime UID for this SkeletalMeshm, used when linking meshes to AnimSets."
@@ -43139,11 +44300,20 @@
         "MorphTargetIndexMap": {
           "comment": "Map of morph target to name"
         },
+        "SkelControlIndex": {
+          "comment": "Array of indices into the Animations->SkelControls array. The size of this array must be equal to the number of bones in the skeleton. After the transform for bone index 'i' is calculated, if SkelControlIndex(i) is not 255, it will be looked up in Animations->SkelControls and executed."
+        },
+        "PostPhysSkelControlIndex": {
+          "comment": "As SkelControlIndex, but only for controllers flagged with bPostPhysicsController."
+        },
         "ForcedLodModel": {
           "comment": "If 0, auto-select LOD level. if >0, force to (ForcedLodModel-1)."
         },
         "MinLodModel": {
           "comment": "This is the min LOD that this component will use. (e.g. if set to 2 then only 2+ LOD Models will be used.) This is useful to set on meshes which are known to be a certain distance away and still want to have better LODs when zoomed in on them."
+        },
+        "PredictedLODLevel": {
+          "comment": "Best LOD that was 'predicted' by UpdateSkelPose.\nThis is what bones were updated based on, so we do not allow rendering at a better LOD than this."
         },
         "OldPredictedLODLevel": {
           "comment": "LOD level from previous frame, so we can detect changes in LOD to recalc required bones"
@@ -43181,8 +44351,32 @@
         "bShowPrePhysBones": {
           "comment": "Bool that enables debug drawing of the skeleton before it is passed to the physics. Useful for debugging animation-driven physics."
         },
+        "bHideSkin": {
+          "comment": "Don't bother rendering the skin."
+        },
+        "bForceRawOffset": {
+          "comment": "Forces ignoring of the mesh's offset."
+        },
+        "bIgnoreControllers": {
+          "comment": "Ignore and bone rotation controllers"
+        },
+        "bTransformFromAnimParent": {
+          "comment": "Set the LocalToWorld of this component to be the same as the ParentAnimComponent (if there is one).\nNote that this results in using RotOrigin/Origin from the ParentAnimComponent SkeletalMesh as well, as that is included in the LocalToWorld."
+        },
+        "TickTag": {
+          "comment": "Used to avoid ticking nodes in the tree multiple times. Node will only be ticked if TickTag != NodeTickTag."
+        },
+        "InitTag": {
+          "comment": "Used to trigger DeferredInitAnim call on relevant nodes"
+        },
+        "CachedAtomsTag": {
+          "comment": "Used to avoid duplicating work when calling GetBoneAtom.\nIf this is equal to a nodes NodeCachedAtomsTag, cache is up-to-date and can be used."
+        },
         "bUseSingleBodyPhysics": {
           "comment": "Only instance Root Bone rigid body for physics. Mostly used by Vehicles. Other Rigid Bodies are ignored for physics, but still considered for traces."
+        },
+        "bRequiredBonesUpToDate": {
+          "comment": "If false, indicates that on the next call to UpdateSkelPose the RequiredBones array should be recalculated."
         },
         "MinDistFactorForKinematicUpdate": {
           "comment": "If non-zero, skeletal mesh component will not update kinematic bones and bone springs when distance factor is greater than this (or has not been rendered for a while). This also turns off BlockRigidBody, so you do not get collisions with 'left behind' ragdoll setups. Items will fall through the world if you move too far away from them and they are in RigigBody."
@@ -43370,6 +44564,12 @@
         "bValidTemporarySavedAnimSets": {
           "comment": "Flag to remember if cache saved is valid or not to make sure Save/Restore always happens with a pair"
         },
+        "InstanceVertexWeightBones": {
+          "comment": "Set of bones which will be used to find vertices to switch to using instanced influence weights instead of the default skeletal mesh weighting."
+        },
+        "LODInfo": {
+          "comment": "LOD specific setup for the skeletal mesh component"
+        },
         "FrozenLocalToWorldPos": {
           "comment": "The state of the LocalToWorld pos at the point the cloth was frozen."
         },
@@ -43409,11 +44609,41 @@
         "MaxPosDampScale": {
           "comment": "Dampening scale applied to cloth particle velocity when approaching boundaries of *PosDampRange"
         },
+        "ClothSim": {
+          "comment": "Pointer to internal simulation object for cloth on this skeletal mesh."
+        },
+        "SceneIndex": {
+          "comment": "Index of physics scene that this components cloth simulation is taking place in."
+        },
+        "ClothMeshPosData": {
+          "comment": "Output vertex position data. Filled in by simulation engine when fetching results"
+        },
+        "ClothMeshNormalData": {
+          "comment": "Output vertex normal data. Filled in by simulation engine when fetching results"
+        },
+        "ClothMeshIndexData": {
+          "comment": "Output index buffer. Filled in by simulation engine when fetching results"
+        },
+        "NumClothMeshVerts": {
+          "comment": "Output number of verts in cloth mesh. Filled in by simulation engine when fetching results"
+        },
+        "NumClothMeshIndices": {
+          "comment": "Output number of indices in buffer. Filled in by simulation engine when fetching results"
+        },
         "ClothMeshParentData": {
           "comment": "Cloth parent indices contain the index of the original vertex when a vertex is created during tearing. If it is an original vertex then the parent index is the same as the vertex index."
         },
+        "NumClothMeshParentIndices": {
+          "comment": "Number of cloth parent indices provided by the physics SDK"
+        },
         "ClothMeshWeldedPosData": {
           "comment": "buffers used for reverse lookups to unweld vertices to support wrapped UVs."
+        },
+        "ClothMeshWeldedNormalData": {
+          "comment": "Replacement Output vertex normal data if welding needs to be used. Data is filled into ClothMeshPosData during rendering"
+        },
+        "ClothMeshWeldedIndexData": {
+          "comment": "Replacement Output index buffer. Since tearing is not supported these do not change anyways"
         },
         "ClothDirtyBufferFlag": {
           "comment": "flags to indicate which buffers were recently updated by the cloth simulation."
@@ -43511,6 +44741,9 @@
         "SoftBodyASVPlane": {
           "comment": "Pointer to the Novodex plane-actor used when previewing the soft-body in the AnimSet Editor."
         },
+        "LimitMaterial": {
+          "comment": "For rendering physics limits. TODO remove!"
+        },
         "RootMotionDelta": {
           "comment": "Root Motion extracted from animation."
         },
@@ -43523,11 +44756,17 @@
         "RootMotionAccelScale": {
           "comment": "Scale applied in physics when RootMotionMode == RMM_Accel"
         },
+        "RootMotionMode": {
+          "comment": "Determines whether motion should be applied immediately or... (uses ERootMotionMode)"
+        },
         "PreviousRMM": {
           "comment": "Previous Root Motion Mode, to catch changes"
         },
         "bRMMOneFrameDelay": {
           "comment": "Handle one frame delay with PendingRMM"
+        },
+        "RootMotionRotationMode": {
+          "comment": "Root Motion Rotation mode (uses ERootMotionRotationMode)"
         },
         "AnimRotationOnly": {
           "comment": "SkeletalMeshComponent settings for AnimRotationOnly"
@@ -43865,6 +45104,12 @@
             "Node": "(out) the returned AnimNode for each iteration"
           }
         },
+        "FindSkelControl": {
+          "comment": "Utility for find a USkelControl by name from the AnimTree currently being used by this SkelelalMeshComponent. Do not hold on to pointer- will become invalid when tree changes."
+        },
+        "FindMorphNode": {
+          "comment": "Utility for find a UMorphNode by name from the AnimTree currently being used by this SkelelalMeshComponent. Do not hold on to pointer- will become invalid when tree changes."
+        },
         "GetBoneQuaternion": {
           "comment": "0 == World, 1 == Local (Component)"
         },
@@ -43924,8 +45169,26 @@
           },
           "returns": "location of closest colliding bone, or (0,0,0) if there were no bodies to test"
         },
+        "SetAnimTreeTemplate": {
+          "comment": "Set the AnimTree, residing in a package, to use as the template for this SkeletalMeshComponent. The AnimTree that is passed in is copied and assigned to the Animations pointer in the SkeletalMeshComponent. NB. This will destroy the currently instanced AnimTree, so it important you don't have any references to it or nodes within it!"
+        },
+        "SetParentAnimComponent": {
+          "comment": "Change the ParentAnimComponent that this component is using as the source for its bone transforms."
+        },
+        "UpdateParentBoneMap": {
+          "comment": "Update mapping table between. Call whenever you change this or the ParentAnimComponent skeletal mesh."
+        },
+        "InitSkelControls": {
+          "comment": "Iterate over all SkelControls in the AnimTree (Animations) calling InitSkelControl. Also sets up the SkelControlIndex array indicating which SkelControl to apply when we reach certain bones."
+        },
         "InitMorphTargets": {
           "comment": "Initialize MorphSets look up table : MorphTargetIndexMap"
+        },
+        "FindConstraintIndex": {
+          "comment": "Script-exposed execFindConstraintBoneName function."
+        },
+        "FindConstraintBoneName": {
+          "comment": "Script-exposed execFindConstraintBoneName function."
         },
         "FindBodyInstanceNamed": {
           "comment": "Find a BodyInstance by BoneName"
@@ -50407,6 +51670,595 @@
           "comment": "enable SoftKill"
         }
       }
+    },
+    "DebuggerInterface": {
+      "comment": "Abstract base for classes which handle user input and data presentation for the debugger engine."
+    },
+    "EFConstantKeyLerpShared": {
+      "comment": "Base class for all Animation Encoding Formats using consistantly-spaced key interpolation."
+    },
+    "EFPerTrackCompressionCodec": {
+      "comment": "Decompression codec for the per-track compressor."
+    },
+    "EFVariableKeyLerpShared": {
+      "comment": "Base class for all Animation Encoding Formats using variably-spaced key interpolation."
+    },
+    "DemoRecConnection": {
+      "comment": "Simulated network connection for recording and playing back game sessions."
+    },
+    "DemoRecDriver": {
+      "comment": "Simulated network driver for recording and playing back game sessions."
+    },
+    "DemoPlayPendingLevel": {
+      "comment": "Class controlling a pending demo playback level."
+    },
+    "DwTriovizImplEffect": {
+      "comment": "This class is a UObject class, and it will be put into an auto-generated header file, without any #if DWTRIOVIZSDK wrapper, so we must have it around for all builds/platforms"
+    },
+    "ShaderCache": {
+      "comment": "A collection of persistent shaders and material shader maps."
+    },
+    "Channel": {
+      "comment": "Base class of communication channels."
+    },
+    "ControlChannel": {
+      "comment": "A channel for exchanging connection control messages"
+    },
+    "ActorChannel": {
+      "comment": "A channel for exchanging actor properties."
+    },
+    "FileChannel": {
+      "comment": "A channel for exchanging binary files."
+    },
+    "VoiceChannel": {
+      "comment": "This channel is responsible for passing voice data as part of our network data"
+    },
+    "GuidCache": {
+      "comment": "A package to guid cache, so that we can easily find cooked package guids"
+    },
+    "ChildConnection": {
+      "comment": "represents a secondary splitscreen connection that reroutes calls to the parent connection"
+    },
+    "FracturedStaticMesh": {
+      "comment": "A static mesh that contains additional information about how it can be split up"
+    },
+    "LevelBase": {
+      "comment": "A game level."
+    },
+    "Level": {
+      "comment": "The level object. Contains the level's actor list, Bsp information, and brush list."
+    },
+    "LightMapTexture2D": {
+      "comment": "A 2D texture containing lightmap coefficients."
+    },
+    "PackageMapSeekFree": {
+      "comment": "Temporary hack to allow seekfree loading to work in the absence of linkers or a package map replacement by serializing objects and names as strings. This is NOT meant for shipping due to the obvious performance and bandwidth impact of the approach."
+    },
+    "NetDriver": {
+      "comment": "Base class of a network driver attached to an active or pending level."
+    },
+    "Polys": {
+      "comment": "List of FPolys."
+    },
+    "NavigationMeshBase": {
+      "comment": "the primary container of the mesh itself.\nMeshes are used for multiple purposes (obstaclemesh/navigationmesh/etc.)\nMeshes contain a pool of verts, a pool of polys, and a pool of edges that represent walkable connections between polys"
+    },
+    "PendingLevel": {
+      "comment": "Class controlling a pending game level."
+    },
+    "Selection": {
+      "comment": "Manages selections of objects. Used in the editor for selecting objects in the various browser windows."
+    },
+    "ShadowMap1D": {
+      "comment": "A 1D array of shadow occlusion data."
+    },
+    "World": {
+      "comment": "UWorld is the global world abstraction containing several levels."
+    },
+    "TCReadWork": {
+      "comment": "Brief: This is an async RTC reader job used to read mipmaps"
+    },
+    "DebugCameraController": {
+      "comment": "Debug Camera Controller\n\nTo turn it on, please press Alt+C or both (left and right) analogs on xbox pad After turning:\nWASD | Left Analog - moving\nMouse | Right Analog - rotating\nShift | XBOX_KeyB - move faster\nQ/E | LT/RT - move Up/Down\nEnter | XBOX_KeyA - to call \"FreezeRendering\" console command Alt+C | LeftThumbstick - to toggle debug camera",
+      "properties": {
+        "PrimaryKey": {
+          "comment": "The key that triggers PrimarySelect()."
+        },
+        "SecondaryKey": {
+          "comment": "The key that triggers SecondarySelect()."
+        },
+        "UnselectKey": {
+          "comment": "The key that triggers Unselect()."
+        },
+        "bShowSelectedInfo": {
+          "comment": "Whether to show information about the selected actor on the debug camera HUD."
+        },
+        "bDrawDebugText": {
+          "comment": "When true the debug text is drawn. This is passed through from CheatManager's ToggleDebugCamera exec function."
+        },
+        "HUDClass": {
+          "comment": "HUD class to spawn."
+        }
+      },
+      "functions": {
+        "PrimarySelect": {
+          "comment": "Called when an actor has been selected with the primary key (e.g. left mouse button).",
+          "params": {
+            "HitLoc": "World-space position of the selection point.",
+            "HitNormal": "World-space normal of the selection point.",
+            "HitInfo": "Info struct for the selection point."
+          }
+        },
+        "SecondarySelect": {
+          "comment": "Called when an actor has been selected with the secondary key (e.g. right mouse button).",
+          "params": {
+            "HitLoc": "World-space position of the selection point.",
+            "HitNormal": "World-space normal of the selection point.",
+            "HitInfo": "Info struct for the selection point."
+          }
+        },
+        "Unselect": {
+          "comment": "Called when the user pressed the unselect key, just before the selected actor is cleared."
+        },
+        "OnActivate": {
+          "comment": "Function called on activation debug camera controller"
+        },
+        "OnDeactivate": {
+          "comment": "Function called on deactivation debug camera controller"
+        },
+        "SetFreezeRendering": {
+          "comment": "function called from key bindings command to save information about turning on/off FreezeRendering command."
+        },
+        "MoreSpeed": {
+          "comment": "function called from key bindings command"
+        },
+        "NormalSpeed": {
+          "comment": "function called from key bindings command"
+        },
+        "DisableDebugCamera": {
+          "comment": "Switch from debug camera controller to local player controller"
+        },
+        "InitDebugInputSystem": {
+          "comment": "Does any controller/input necessary initialization."
+        },
+        "NativeInputKey": {
+          "comment": "Called from DebugCameraInput\nProcess an input key event routed through unrealscript from another object. This method is assigned as the value for the OnRecievedNativeInputKey delegate so that native input events are routed to this unrealscript function.",
+          "params": {
+            "ControllerId": "the controller that generated this input key event",
+            "Key": "the name of the key which an event occured for (KEY_Up, KEY_Down, etc.)",
+            "AmountDepressed": "for analog keys, the depression percent."
+          },
+          "returns": "true to consume the key event, false to pass it on."
+        },
+        "ConsoleCommand": {
+          "comment": "Overridden to potentially pipe commands to regular PlayerController"
+        }
+      }
+    },
+    "DebugCameraInput": {
+      "functions": {
+        "InputKey": {
+          "comment": "Process an input key event routed through unrealscript from another object. This method is assigned as the value for the OnRecievedNativeInputKey delegate so that native input events are routed to this unrealscript function.",
+          "params": {
+            "ControllerId": "the controller that generated this input key event",
+            "Key": "the name of the key which an event occured for (KEY_Up, KEY_Down, etc.)",
+            "AmountDepressed": "for analog keys, the depression percent."
+          },
+          "returns": "true to consume the key event, false to pass it on."
+        }
+      }
+    },
+    "GameStateObject": {
+      "comment": "Keeps track of current state as a game stats stream is parsed",
+      "enums": {
+        "GameSessionType": {
+          "comment": "Types of game sessions the state object can handle"
+        }
+      },
+      "structs": {
+        "TeamState": {
+          "comment": "State variables related to a game team",
+          "properties": {
+            "TeamIndex": {
+              "comment": "Team Index related to team metadata array"
+            },
+            "PlayerIndices": {
+              "comment": "Array of player indices that were ever on a given team"
+            }
+          }
+        },
+        "PlayerState": {
+          "comment": "Contains the notion of player state while parsing the stats stream",
+          "properties": {
+            "PlayerIndex": {
+              "comment": "Player index related to player metadata array"
+            },
+            "CurrentTeamIndex": {
+              "comment": "Current team index (changes with TEAM_CHANGE event)"
+            },
+            "TimeSpawned": {
+              "comment": "Last time player spawned"
+            },
+            "TimeAliveSinceLastDeath": {
+              "comment": "If non-zero represents the time between a spawn and death event"
+            }
+          }
+        }
+      },
+      "properties": {
+        "TeamStates": {
+          "comment": "All teams present in the game over the course of the stream"
+        },
+        "PlayerStates": {
+          "comment": "All players present in the game over the course of the stream"
+        },
+        "SessionType": {
+          "comment": "Type of game session we are parsing"
+        },
+        "bIsMatchStarted": {
+          "comment": "Has the stream passed a match started event"
+        },
+        "bIsRoundStarted": {
+          "comment": "True if between round started and ended events"
+        },
+        "RoundNumber": {
+          "comment": "Current round number reported by the last round started event"
+        },
+        "MaxRoundNumber": {
+          "comment": "Maximum round number reported during the match"
+        }
+      },
+      "functions": {
+        "PreProcessStream": {
+          "comment": "A chance to do something before the stream starts"
+        },
+        "Reset": {
+          "comment": "Completely reset the game state object"
+        }
+      }
+    },
+    "GameStatsAggregator": {
+      "comment": "Aggregates data from a game session stored on disk",
+      "properties": {
+        "GameState": {
+          "comment": "Current game state as the game stream is parsed"
+        },
+        "AggregatesList": {
+          "comment": "Array of all aggregates that require mappings when making an aggregate run"
+        },
+        "AggregateEventsMapping": {
+          "comment": "Mapping of event ID to its aggregate equivalents (created at runtime)"
+        },
+        "AggregateEvents": {
+          "comment": "The set of aggregate events that the aggregation supports"
+        },
+        "AggregatesFound": {
+          "comment": "All aggregates generated this match"
+        },
+        "AllGameEvents": {
+          "comment": "Aggregates of all recorded events"
+        },
+        "AllTeamEvents": {
+          "comment": "Aggregates of all recorded team events"
+        },
+        "AllPlayerEvents": {
+          "comment": "Aggregates of all recorded player events"
+        },
+        "AllWeaponEvents": {
+          "comment": "Aggregates of all recorded weapon events"
+        },
+        "AllProjectileEvents": {
+          "comment": "Aggregates of all recorded projectile events"
+        },
+        "AllPawnEvents": {
+          "comment": "Aggregates of all recorded pawn events"
+        },
+        "AllDamageEvents": {
+          "comment": "Aggregates of all recorded damage events"
+        }
+      },
+      "structs": {
+        "GameEvent": {
+          "comment": "Base container for a single stat aggregated over multiple time periods"
+        },
+        "GameEvents": {
+          "comment": "Container for game event stats stored by event ID"
+        },
+        "EventsBase": {
+          "comment": "Base class for event storage"
+        },
+        "WeaponEvents": {
+          "comment": "Container for all weapon events\nStores totals across all weapons plus individually by recorded weapon class metadata"
+        },
+        "ProjectileEvents": {
+          "comment": "Container for all projectile events\nStores totals across all projectiles plus individually by recorded projectile class metadata"
+        },
+        "DamageEvents": {
+          "comment": "Container for all damage events\nStores totals across all damage plus individually by recorded damage class metadata"
+        },
+        "PawnEvents": {
+          "comment": "Container for all pawn events\nStores totals across all pawn plus individually by recorded pawn class metadata"
+        },
+        "TeamEvents": {
+          "comment": "Container for all team events\nStores totals across a single team plus all sub container types"
+        },
+        "PlayerEvents": {
+          "comment": "Container for all player events\nStores totals across a single player plus all sub container types"
+        },
+        "AggregateEventMapping": {
+          "properties": {
+            "EventID": {
+              "comment": "Recorded event ID"
+            },
+            "AggregateID": {
+              "comment": "Mapping to the main aggregate event"
+            },
+            "TargetAggregateID": {
+              "comment": "Mapping to the aggregate event for the target if applicable"
+            }
+          }
+        }
+      },
+      "functions": {
+        "PreProcessStream": {
+          "comment": "A chance to do something before the stream starts"
+        },
+        "PostProcessStream": {
+          "comment": "A chance to do something after the stream ends"
+        },
+        "Reset": {
+          "comment": "Cleanup/reset all data related to this aggregation"
+        },
+        "GetAggregateMappingIDs": {
+          "comment": "Get the mapping from an event ID to its equivalent aggregate IDs",
+          "params": {
+            "EventID": "EventID to map",
+            "AggregateID": "Aggregate ID (main/player ID)",
+            "TargetAggregateID": "AggregateID that applies to the target (if applicable)"
+          },
+          "returns": "TRUE if mapping found, FALSE otherwise"
+        }
+      }
+    },
+    "OnlineGameplayEvents": {
+      "enums": {
+        "EGameStatGroups": {
+          "comment": "Stat verbosity level"
+        }
+      },
+      "structs": {
+        "GameStatGroup": {
+          "properties": {
+            "Group": {
+              "comment": "Group stat belongs to"
+            },
+            "Level": {
+              "comment": "Level of the stat"
+            }
+          }
+        },
+        "GameplayEventsHeader": {
+          "comment": "Basic file header when writing to disk",
+          "properties": {
+            "EngineVersion": {
+              "comment": "Version of engine at the time of writing the file"
+            },
+            "StatsWriterVersion": {
+              "comment": "Version of the stats format at the time of writing the file"
+            },
+            "StreamOffset": {
+              "comment": "Offset into the file for the stream data"
+            },
+            "AggregateOffset": {
+              "comment": "Offset into the file for aggregate data"
+            },
+            "FooterOffset": {
+              "comment": "Offset into the file where the metadata is written"
+            },
+            "TotalStreamSize": {
+              "comment": "Amount of data in the stream (not including header/footer data)"
+            },
+            "FileSize": {
+              "comment": "File size on disk"
+            },
+            "FilterClass": {
+              "comment": "What filter class is being used on the data, if any"
+            },
+            "Flags": {
+              "comment": "Various settings"
+            }
+          }
+        },
+        "GameSessionInformation": {
+          "comment": "Game stats session information recorded at log start",
+          "properties": {
+            "AppTitleID": {
+              "comment": "Unique title identifier"
+            },
+            "PlatformType": {
+              "comment": "Platform the session was run on"
+            },
+            "Language": {
+              "comment": "Language the session was run in"
+            },
+            "GameplaySessionTimestamp": {
+              "comment": "Time this session was begun (real time)"
+            },
+            "GameplaySessionStartTime": {
+              "comment": "Time this session was started (game time)"
+            },
+            "GameplaySessionEndTime": {
+              "comment": "Time this session was ended (game time)"
+            },
+            "bGameplaySessionInProgress": {
+              "comment": "Is a session currently in progress"
+            },
+            "GameplaySessionID": {
+              "comment": "Unique session ID"
+            },
+            "GameClassName": {
+              "comment": "Name of the game class used"
+            },
+            "MapName": {
+              "comment": "Name of map at time of session"
+            },
+            "MapURL": {
+              "comment": "Game URL at time of session"
+            },
+            "SessionInstance": {
+              "comment": "Value used to distinguish between contiguous sections"
+            },
+            "GameTypeId": {
+              "comment": "Gametype ID"
+            },
+            "OwningNetId": {
+              "comment": "UniqueID of player logging stats"
+            },
+            "PlaylistId": {
+              "comment": "ID of the playlist in use"
+            }
+          }
+        },
+        "TeamInformation": {
+          "comment": "List of team information cached during the play session",
+          "properties": {
+            "TeamIndex": {
+              "comment": "Index of the team in game"
+            },
+            "TeamName": {
+              "comment": "Name of the team"
+            },
+            "TeamColor": {
+              "comment": "Color of the team"
+            },
+            "MaxSize": {
+              "comment": "Max size during the game"
+            }
+          }
+        },
+        "PlayerInformation": {
+          "comment": "List of player information cached in case the player logs out and GC collects the objects",
+          "properties": {
+            "ControllerName": {
+              "comment": "Name of Controller object"
+            },
+            "PlayerName": {
+              "comment": "Controller.PlayerReplicationInfo.PlayerName"
+            },
+            "UniqueId": {
+              "comment": "UniqueID of the player"
+            },
+            "bIsBot": {
+              "comment": "Whether the player is a bot or not"
+            }
+          }
+        },
+        "GameplayEventMetaData": {
+          "comment": "Holds the information describing a gameplay event",
+          "properties": {
+            "EventID": {
+              "comment": "The unique id of the event (16 bits clamped)"
+            },
+            "EventName": {
+              "comment": "Human readable name of the event"
+            },
+            "StatGroup": {
+              "comment": "Group that this stat belongs to, for filtering"
+            },
+            "EventDataType": {
+              "comment": "Type of data associated with this event"
+            }
+          }
+        },
+        "WeaponClassEventData": {
+          "comment": "Metadata describing the weapon classes recorded during gameplay",
+          "properties": {
+            "WeaponClassName": {
+              "comment": "Name of the weapon class used"
+            }
+          }
+        },
+        "DamageClassEventData": {
+          "comment": "Metadata describing the damage classes recorded during gameplay",
+          "properties": {
+            "DamageClassName": {
+              "comment": "Name of the damage class used"
+            }
+          }
+        },
+        "ProjectileClassEventData": {
+          "comment": "Metadata describing the projectile classes recorded during gameplay",
+          "properties": {
+            "ProjectileClassName": {
+              "comment": "name of the projectile class used"
+            }
+          }
+        },
+        "PawnClassEventData": {
+          "comment": "Metadata describing the pawn classes recorded during gameplay",
+          "properties": {
+            "PawnClassName": {
+              "comment": "Name of the pawn class used"
+            }
+          }
+        }
+      },
+      "properties": {
+        "Archive": {
+          "comment": "FArchive pointer to serialize the data to/from disk"
+        },
+        "StatsFileName": {
+          "comment": "The name of the file we are writing the data to (const so set only upon create natively)"
+        },
+        "Header": {
+          "comment": "Header of the gameplay events file"
+        },
+        "CurrentSessionInfo": {
+          "comment": "Information specific to the session when it was run"
+        },
+        "PlayerList": {
+          "comment": "Array of all players 'seen' by the game in this session"
+        },
+        "TeamList": {
+          "comment": "Array of all teams 'seen' by the game in this session"
+        },
+        "SupportedEvents": {
+          "comment": "The set of events that the game supports writing to disk"
+        },
+        "WeaponClassArray": {
+          "comment": "The set of weapons recorded during gameplay"
+        },
+        "DamageClassArray": {
+          "comment": "The set of damage types recorded during gameplay"
+        },
+        "ProjectileClassArray": {
+          "comment": "The set of projectiles recorded during gameplay"
+        },
+        "PawnClassArray": {
+          "comment": "The set of pawns recorded during gameplay"
+        },
+        "ActorArray": {
+          "comment": "The set of actors recorded during gameplay"
+        },
+        "SoundCueArray": {
+          "comment": "The set of sound cues encountered during gameplay"
+        }
+      },
+      "functions": {
+        "OpenStatsFile": {
+          "comment": "Creates the archive that we are going to be manipulating",
+          "params": {
+            "Filename": "name of the file that will be open for serialization"
+          },
+          "returns": "TRUE if successful, else FALSE"
+        },
+        "CloseStatsFile": {
+          "comment": "Closes and deletes the archive created clearing all data stored within"
+        },
+        "GetFilename": {
+          "comment": "Retrieve the name of the file last in use by the gameplay event serializer, possibly empty"
+        }
+      }
     }
   },
   "GFxUI": {
@@ -50920,6 +52772,9 @@
           "comment": "Time stamp set upon import (or re-import) of this Swf movie. Used to force GFx to ignore already-loaded content and use the re-imported data within a single editor session."
         }
       }
+    },
+    "GFxInput": {
+      "comment": "mapping of Unreal keys (and mouse buttons) to GFx keys"
     }
   },
   "IpDrv": {
@@ -51035,6 +52890,9 @@
         },
         "StringToIpAddr": {
           "comment": "Convert a string to an IP"
+        },
+        "GetLocalIP": {
+          "comment": "Return the local IP address"
         },
         "Resolved": {
           "comment": "Called when domain resolution is successful. The IpAddr struct Addr contains the valid address."
@@ -57306,6 +59164,9 @@
         }
       },
       "functions": {
+        "DecodeBase64": {
+          "comment": "Decode a base64 encoded string - used for HTTP authentication"
+        },
         "Dump": {
           "comment": "only works in dev mode"
         }
@@ -57358,6 +59219,15 @@
           "comment": "MC: Debug"
         }
       }
+    },
+    "HTTPDownload": {
+      "comment": "Plug-in for the download manage to use when downloading via HTTP"
+    },
+    "TcpipConnection": {
+      "comment": "Windows socket class."
+    },
+    "TcpNetDriver": {
+      "comment": "BSD sockets network driver."
     }
   },
   "OnlineSubsystemPC": {
@@ -58666,7 +60536,51 @@
       }
     },
     "HttpRequestWindows": {
-      "comment": "Default Windows implementation for HttpRequest. See HttpRequestInterface for documentation details."
+      "comment": "Default Windows implementation for HttpRequest. See HttpRequestInterface for documentation details.",
+      "functions": {
+        "GetHeader": {
+          "comment": "Passthrough to implementation class."
+        },
+        "GetHeaders": {
+          "comment": "Passthrough to implementation class."
+        },
+        "GetURLParameter": {
+          "comment": "Passthrough to implementation class."
+        },
+        "GetContentType": {
+          "comment": "Passthrough to implementation class."
+        },
+        "GetContentLength": {
+          "comment": "Passthrough to implementation class."
+        },
+        "GetURL": {
+          "comment": "Passthrough to implementation class."
+        },
+        "GetContent": {
+          "comment": "Passthrough to implementation class."
+        },
+        "GetVerb": {
+          "comment": "Passthrough to implementation class."
+        },
+        "SetVerb": {
+          "comment": "Passthrough to implementation class."
+        },
+        "SetURL": {
+          "comment": "Passthrough to implementation class."
+        },
+        "SetContent": {
+          "comment": "Passthrough to implementation class."
+        },
+        "SetContentAsString": {
+          "comment": "Passthrough to implementation class."
+        },
+        "SetHeader": {
+          "comment": "Passthrough to implementation class."
+        },
+        "ProcessRequest": {
+          "comment": "Passthrough to implementation class."
+        }
+      }
     },
     "HttpRequestWindowsMcp": {
       "comment": "MCP specific HTTP request implementation",
@@ -58685,7 +60599,45 @@
       }
     },
     "HttpResponseWindows": {
-      "comment": "Default Windows implementation for HttpResponse. See HttpResponseInterface for documentation details."
+      "comment": "Default Windows implementation for HttpResponse. See HttpResponseInterface for documentation details.",
+      "functions": {
+        "GetHeader": {
+          "comment": "Passthrough to implementation class."
+        },
+        "GetHeaders": {
+          "comment": "Passthrough to implementation class."
+        },
+        "GetURLParameter": {
+          "comment": "Passthrough to implementation class."
+        },
+        "GetContentType": {
+          "comment": "Passthrough to implementation class."
+        },
+        "GetContentLength": {
+          "comment": "Passthrough to implementation class."
+        },
+        "GetURL": {
+          "comment": "Passthrough to implementation class."
+        },
+        "GetContent": {
+          "comment": "Passthrough to implementation class."
+        },
+        "GetContentAsString": {
+          "comment": "Passthrough to implementation class."
+        },
+        "GetResponseCode": {
+          "comment": "Passthrough to implementation class."
+        }
+      }
+    },
+    "WindowsClient": {
+      "comment": "Windows-specific client code."
+    },
+    "SwrveAnalyticsWindows": {
+      "comment": "StoreKit subclass of generic MicroTrans API"
+    },
+    "XnaForceFeedbackManager": {
+      "comment": "This class manages the waveform data for a forcefeedback device, specifically for the xbox gamepads."
     }
   }
 }

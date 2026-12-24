@@ -1,5 +1,8 @@
 namespace BmSDK.WinDrv;
 
+/// <summary>
+/// This class manages the waveform data for a forcefeedback device, specifically for the xbox gamepads.
+/// </summary>
 public partial class XnaForceFeedbackManager : BmSDK.Engine.ForceFeedbackManager, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

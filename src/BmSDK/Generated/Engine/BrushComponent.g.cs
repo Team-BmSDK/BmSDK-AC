@@ -83,6 +83,9 @@ public partial class BrushComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
         }
     }
 
+    /// <summary>
+    /// Source brush data. Can be NULL with cooked data, where the collision or convex data should be used instead.
+    /// </summary>
     public unsafe BmSDK.Engine.Model Brush
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Model>(Ptr + 404); }

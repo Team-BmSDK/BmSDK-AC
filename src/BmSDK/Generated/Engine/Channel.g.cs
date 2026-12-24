@@ -1,5 +1,8 @@
 namespace BmSDK.Engine;
 
+/// <summary>
+/// Base class of communication channels.
+/// </summary>
 public partial class Channel : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

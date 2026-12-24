@@ -1,5 +1,8 @@
 namespace BmSDK;
 
+/// <summary>
+/// This nested class is used to provide a UObject interface between non UObject classes and the UObject system. It handles forwarding all calls of Serialize() to objects/ classes that register with it.
+/// </summary>
 public partial class ObjectSerializer : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

@@ -1,5 +1,8 @@
 namespace BmSDK;
 
+/// <summary>
+/// This variable type provides safe access to a native interface pointer. The data class for this variable is FScriptInterface, and is exported to auto-generated script header files as a TScriptInterface.
+/// </summary>
 public partial class InterfaceProperty : BmSDK.Property, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

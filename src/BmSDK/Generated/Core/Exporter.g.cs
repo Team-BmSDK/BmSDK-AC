@@ -1,5 +1,8 @@
 namespace BmSDK;
 
+/// <summary>
+/// An object responsible for exporting other objects to archives (files).
+/// </summary>
 public partial class Exporter : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

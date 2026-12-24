@@ -114,6 +114,9 @@ public partial class OnlineGameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
+    /// <summary>
+    /// Array of all players 'seen' by the game in this session
+    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.OnlineGameplayEvents.FPlayerInformation> PlayerList
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.OnlineGameplayEvents.FPlayerInformation>>(Ptr + 44); }
@@ -159,27 +162,42 @@ public partial class OnlineGameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
     public unsafe ref BmSDK.GameObject.FGuid GameplaySessionID
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FGuid>(Ptr + 120);
 
+    /// <summary>
+    /// List of player information cached in case the player logs out and GC collects the objects
+    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 40)]
     public partial record struct FPlayerInformation
     {
+        /// <summary>
+        /// Name of Controller object
+        /// </summary>
         public unsafe BmSDK.FString ControllerName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
+        /// <summary>
+        /// Controller.PlayerReplicationInfo.PlayerName
+        /// </summary>
         public unsafe BmSDK.FString PlayerName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
+        /// <summary>
+        /// UniqueID of the player
+        /// </summary>
         public unsafe BmSDK.Engine.OnlineSubsystem.FUniqueNetId UniqueId
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.OnlineSubsystem.FUniqueNetId>(Ptr + 24); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 24); }; }
         }
 
+        /// <summary>
+        /// Whether the player is a bot or not
+        /// </summary>
         public unsafe bool bIsBot
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 32) & 1) != 0; }; }

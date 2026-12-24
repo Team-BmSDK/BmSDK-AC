@@ -110,6 +110,12 @@ public partial class RadialBlurComponent : BmSDK.Engine.ActorComponent, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_SetBlurOpacity;
+    /// <summary>
+    /// Set new blur opacity. And reattach component.
+    /// </summary>
+    /// <param name="InBlurOpacity">
+    /// Amount to alpha blend the blur effect with the existing scene
+    /// </param>
     public unsafe virtual void SetBlurOpacity(float InBlurOpacity)
     {
         if (__fn_SetBlurOpacity?.IsValid != true) __fn_SetBlurOpacity = this.FindFunction("SetBlurOpacity", true);
@@ -128,6 +134,12 @@ public partial class RadialBlurComponent : BmSDK.Engine.ActorComponent, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_SetBlurFalloffExponent;
+    /// <summary>
+    /// Set new blur falloff exponent. And reattach component.
+    /// </summary>
+    /// <param name="InBlurFalloffExponent">
+    /// Exponent for falloff rate of blur vectors
+    /// </param>
     public unsafe virtual void SetBlurFalloffExponent(float InBlurFalloffExponent)
     {
         if (__fn_SetBlurFalloffExponent?.IsValid != true) __fn_SetBlurFalloffExponent = this.FindFunction("SetBlurFalloffExponent", true);
@@ -146,6 +158,12 @@ public partial class RadialBlurComponent : BmSDK.Engine.ActorComponent, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_SetBlurScale;
+    /// <summary>
+    /// Set new blur scale. And reattach component.
+    /// </summary>
+    /// <param name="InBlurScale">
+    /// Scale for the overall blur vectors
+    /// </param>
     public unsafe virtual void SetBlurScale(float InBlurScale)
     {
         if (__fn_SetBlurScale?.IsValid != true) __fn_SetBlurScale = this.FindFunction("SetBlurScale", true);

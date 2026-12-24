@@ -1351,6 +1351,9 @@ public partial class GameInfo : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetNextPlayerID;
+    /// <returns>
+    /// A new unique player ID
+    /// </returns>
     public unsafe virtual int GetNextPlayerID()
     {
         if (__fn_GetNextPlayerID?.IsValid != true) __fn_GetNextPlayerID = this.FindFunction("GetNextPlayerID", true);

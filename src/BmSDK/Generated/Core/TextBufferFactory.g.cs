@@ -1,5 +1,8 @@
 namespace BmSDK;
 
+/// <summary>
+/// Imports UTextBuffer objects.
+/// </summary>
 public partial class TextBufferFactory : BmSDK.Factory, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

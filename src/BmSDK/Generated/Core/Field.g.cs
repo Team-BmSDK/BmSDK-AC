@@ -1,5 +1,8 @@
 namespace BmSDK;
 
+/// <summary>
+/// Base class of UnrealScript language objects.
+/// </summary>
 public partial class Field : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

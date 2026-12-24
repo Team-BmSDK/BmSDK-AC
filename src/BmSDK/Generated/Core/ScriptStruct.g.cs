@@ -1,5 +1,8 @@
 namespace BmSDK;
 
+/// <summary>
+/// An UnrealScript structure definition.
+/// </summary>
 public partial class ScriptStruct : BmSDK.Struct, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

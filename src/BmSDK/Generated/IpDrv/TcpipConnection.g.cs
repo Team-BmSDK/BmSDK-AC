@@ -1,5 +1,8 @@
 namespace BmSDK.IpDrv;
 
+/// <summary>
+/// Windows socket class.
+/// </summary>
 public partial class TcpipConnection : BmSDK.Engine.NetConnection, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

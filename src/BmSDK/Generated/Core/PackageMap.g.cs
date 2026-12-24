@@ -1,5 +1,8 @@
 namespace BmSDK;
 
+/// <summary>
+/// Maps objects and names to and from indices for network communication.
+/// </summary>
 public partial class PackageMap : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

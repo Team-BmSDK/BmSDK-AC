@@ -1,5 +1,8 @@
 namespace BmSDK;
 
+/// <summary>
+/// An UnrealScript variable.
+/// </summary>
 public partial class Property : BmSDK.Field, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

@@ -1,5 +1,8 @@
 namespace BmSDK;
 
+/// <summary>
+/// An object that holds a bunch of text. The text is contiguous and, if of nonzero length, is terminated by a NULL at the very last position.
+/// </summary>
 public partial class TextBuffer : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

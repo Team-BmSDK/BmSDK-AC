@@ -1,5 +1,8 @@
 namespace BmSDK.Engine;
 
+/// <summary>
+/// Base class of a network driver attached to an active or pending level.
+/// </summary>
 public partial class NetDriver : BmSDK.Subsystem, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

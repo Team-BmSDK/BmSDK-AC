@@ -1,5 +1,8 @@
 namespace BmSDK.Engine;
 
+/// <summary>
+/// A 2D texture used to store shadow-map data.
+/// </summary>
 public partial class ShadowMapTexture2D : BmSDK.Engine.Texture2D, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

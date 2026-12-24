@@ -1,5 +1,8 @@
 namespace BmSDK;
 
+/// <summary>
+/// Describes a dynamic map.
+/// </summary>
 public partial class MapProperty : BmSDK.Property, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

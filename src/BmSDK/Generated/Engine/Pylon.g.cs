@@ -106,6 +106,9 @@ public partial class Pylon : BmSDK.Engine.NavigationPoint, BmSDK.Engine.EditorLi
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
+    /// <summary>
+    /// overidden to set pathsrebuild off if the version has gotten out of date
+    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");

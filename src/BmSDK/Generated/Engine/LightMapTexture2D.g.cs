@@ -1,5 +1,8 @@
 namespace BmSDK.Engine;
 
+/// <summary>
+/// A 2D texture containing lightmap coefficients.
+/// </summary>
 public partial class LightMapTexture2D : BmSDK.Engine.Texture2D, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

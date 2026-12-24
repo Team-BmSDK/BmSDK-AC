@@ -1,5 +1,8 @@
 namespace BmSDK;
 
+/// <summary>
+/// Manages the data associated with an Unreal package. Acts as the bridge between the file on disk and the UPackage object in memory for all Unreal package types.
+/// </summary>
 public partial class Linker : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

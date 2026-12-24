@@ -1,5 +1,8 @@
 namespace BmSDK.Engine;
 
+/// <summary>
+/// Class controlling a pending game level.
+/// </summary>
 public partial class PendingLevel : BmSDK.Engine.LevelBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

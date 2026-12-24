@@ -111,6 +111,9 @@ public partial class RB_ConstraintActor : BmSDK.Engine.RigidBodyBase, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_TermConstraint;
+    /// <summary>
+    /// Shut down the constraint - breaking it.
+    /// </summary>
     public unsafe virtual void TermConstraint()
     {
         if (__fn_TermConstraint?.IsValid != true) __fn_TermConstraint = this.FindFunction("TermConstraint", true);
@@ -128,6 +131,15 @@ public partial class RB_ConstraintActor : BmSDK.Engine.RigidBodyBase, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_InitConstraint;
+    /// <summary>
+    /// <list type="bullet">
+    /// <item>Spawn an RB_ConstraintActor</item>
+    /// <item>Fill in the ConstraintActor1 and ConstraintActor2, as well as ConstraintBone1/ConstraintBone2 in the ConstraintSetup if you attaching to bones of a skeletal mesh.</item>
+    /// <item>Once everything is in correct locations, call ARB_ConstraintActor::PostEditMove to update the relative reference frame (Pos1, PriAxis1 etc).</item>
+    /// <item>Then call InitRBPhys on the ConstraintActor, to start the joint up.</item>
+    /// <item>If you want to make it breakable, set bLinearBreakable/ LinearBreakThreshold before calling InitRBPhys.</item>
+    /// </list>
+    /// </summary>
     public unsafe virtual void InitConstraint(BmSDK.Engine.Actor Actor1, BmSDK.Engine.Actor Actor2, BmSDK.FName Actor1Bone = default, BmSDK.FName Actor2Bone = default, float BreakThreshold = default)
     {
         if (__fn_InitConstraint?.IsValid != true) __fn_InitConstraint = this.FindFunction("InitConstraint", true);

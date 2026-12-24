@@ -153,6 +153,9 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     private static BmSDK.Function __fn_Stop;
+    /// <summary>
+    /// Stop an audio component playing its sound cue, issue any delegates if needed
+    /// </summary>
     public unsafe virtual void Stop()
     {
         if (__fn_Stop?.IsValid != true) __fn_Stop = this.FindFunction("Stop", true);
@@ -170,6 +173,9 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     private static BmSDK.Function __fn_Play;
+    /// <summary>
+    /// Start a sound cue playing on an audio component
+    /// </summary>
     public unsafe virtual void Play()
     {
         if (__fn_Play?.IsValid != true) __fn_Play = this.FindFunction("Play", true);

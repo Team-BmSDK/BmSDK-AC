@@ -1,5 +1,8 @@
 namespace BmSDK.Engine;
 
+/// <summary>
+/// A package to guid cache, so that we can easily find cooked package guids
+/// </summary>
 public partial class GuidCache : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

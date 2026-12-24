@@ -150,6 +150,12 @@ public partial class GameplayEventsWriter : BmSDK.Engine.GameplayEvents, BmSDK.I
     }
 
     private static BmSDK.Function __fn_GetGameTypeId;
+    /// <summary>
+    /// Get the Id for the gametype the game is using
+    /// </summary>
+    /// <returns>
+    /// Id related to the game specific game type being played
+    /// </returns>
     public unsafe virtual int GetGameTypeId()
     {
         if (__fn_GetGameTypeId?.IsValid != true) __fn_GetGameTypeId = this.FindFunction("GetGameTypeId", true);
@@ -160,6 +166,9 @@ public partial class GameplayEventsWriter : BmSDK.Engine.GameplayEvents, BmSDK.I
     }
 
     private static BmSDK.FName __name_Poll;
+    /// <summary>
+    /// Heartbeat function to record various stats (player location, etc)
+    /// </summary>
     public unsafe virtual void Poll()
     {
         if (__name_Poll.Index == 0) __name_Poll = new("Poll");
@@ -170,6 +179,9 @@ public partial class GameplayEventsWriter : BmSDK.Engine.GameplayEvents, BmSDK.I
     }
 
     private static BmSDK.Function __fn_IsSessionInProgress;
+    /// <summary>
+    /// Returns whether or not a logging session has been started
+    /// </summary>
     public unsafe virtual bool IsSessionInProgress()
     {
         if (__fn_IsSessionInProgress?.IsValid != true) __fn_IsSessionInProgress = this.FindFunction("IsSessionInProgress", true);
@@ -224,6 +236,9 @@ public partial class GameplayEventsWriter : BmSDK.Engine.GameplayEvents, BmSDK.I
         return;
     }
 
+    /// <summary>
+    /// Reference to the game (set by StartLogging/EndLogging)
+    /// </summary>
     public unsafe BmSDK.Engine.GameInfo Game
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.GameInfo>(Ptr + 320); }

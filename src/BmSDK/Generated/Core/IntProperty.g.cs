@@ -1,5 +1,8 @@
 namespace BmSDK;
 
+/// <summary>
+/// Describes a 32-bit signed integer variable.
+/// </summary>
 public partial class IntProperty : BmSDK.Property, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

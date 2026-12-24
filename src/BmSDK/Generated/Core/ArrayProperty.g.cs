@@ -1,5 +1,8 @@
 namespace BmSDK;
 
+/// <summary>
+/// Describes a dynamic array.
+/// </summary>
 public partial class ArrayProperty : BmSDK.Property, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

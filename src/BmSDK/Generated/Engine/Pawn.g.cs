@@ -1995,6 +1995,9 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.Function __fn_SetPushesRigidBodies;
+    /// <summary>
+    /// Create/destroy sensor body that is used to detect overlaps to push rigid body actors around.
+    /// </summary>
     public unsafe virtual void SetPushesRigidBodies(bool NewPush)
     {
         if (__fn_SetPushesRigidBodies?.IsValid != true) __fn_SetPushesRigidBodies = this.FindFunction("SetPushesRigidBodies", true);
@@ -2498,6 +2501,9 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.Function __fn_RestoreAnimSetsToDefault;
+    /// <summary>
+    /// Restore Mesh's AnimSets to defaults, as defined in the default properties
+    /// </summary>
     public unsafe virtual bool RestoreAnimSetsToDefault()
     {
         if (__fn_RestoreAnimSetsToDefault?.IsValid != true) __fn_RestoreAnimSetsToDefault = this.FindFunction("RestoreAnimSetsToDefault", true);

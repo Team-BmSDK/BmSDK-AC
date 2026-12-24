@@ -1,5 +1,8 @@
 namespace BmSDK;
 
+/// <summary>
+/// An UnrealScript function.
+/// </summary>
 public partial class Function : BmSDK.Struct, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

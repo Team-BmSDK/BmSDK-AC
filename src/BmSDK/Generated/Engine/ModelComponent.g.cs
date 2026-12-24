@@ -1,5 +1,8 @@
 namespace BmSDK.Engine;
 
+/// <summary>
+/// Represents all the nodes in a single BSP zone.
+/// </summary>
 public partial class ModelComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,6 +82,9 @@ public partial class ModelComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 404); }
     }
 
+    /// <summary>
+    /// The index of the zone in Model which this component represents.
+    /// </summary>
     public unsafe int ZoneIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 408); }
@@ -94,12 +100,18 @@ public partial class ModelComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 412); }
     }
 
+    /// <summary>
+    /// The nodes which this component renders.
+    /// </summary>
     public unsafe BmSDK.TArray<System.IntPtr> Nodes
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<System.IntPtr>>(Ptr + 416); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 416); }
     }
 
+    /// <summary>
+    /// The elements used to render the nodes.
+    /// </summary>
     public unsafe BmSDK.TArray<System.IntPtr> Elements
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<System.IntPtr>>(Ptr + 428); }

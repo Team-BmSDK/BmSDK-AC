@@ -1,5 +1,8 @@
 namespace BmSDK;
 
+/// <summary>
+/// Describes an unsigned byte value or 255-value enumeration variable.
+/// </summary>
 public partial class ByteProperty : BmSDK.Property, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

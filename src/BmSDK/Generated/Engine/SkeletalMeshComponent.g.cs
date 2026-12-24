@@ -585,6 +585,9 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
     }
 
     private static BmSDK.Function __fn_SetParentAnimComponent;
+    /// <summary>
+    /// Change the ParentAnimComponent that this component is using as the source for its bone transforms.
+    /// </summary>
     public unsafe virtual void SetParentAnimComponent(BmSDK.Engine.SkeletalMeshComponent NewParentAnimComp)
     {
         if (__fn_SetParentAnimComponent?.IsValid != true) __fn_SetParentAnimComponent = this.FindFunction("SetParentAnimComponent", true);
@@ -603,6 +606,9 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
     }
 
     private static BmSDK.Function __fn_SetAnimTreeTemplate;
+    /// <summary>
+    /// Set the AnimTree, residing in a package, to use as the template for this SkeletalMeshComponent. The AnimTree that is passed in is copied and assigned to the Animations pointer in the SkeletalMeshComponent. NB. This will destroy the currently instanced AnimTree, so it important you don't have any references to it or nodes within it!
+    /// </summary>
     public unsafe virtual void SetAnimTreeTemplate(BmSDK.Engine.AnimTree NewTemplate)
     {
         if (__fn_SetAnimTreeTemplate?.IsValid != true) __fn_SetAnimTreeTemplate = this.FindFunction("SetAnimTreeTemplate", true);
@@ -767,6 +773,9 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
     }
 
     private static BmSDK.Function __fn_FindMorphNode;
+    /// <summary>
+    /// Utility for find a UMorphNode by name from the AnimTree currently being used by this SkelelalMeshComponent. Do not hold on to pointer- will become invalid when tree changes.
+    /// </summary>
     public unsafe virtual BmSDK.Engine.MorphNodeBase FindMorphNode(BmSDK.FName InNodeName)
     {
         if (__fn_FindMorphNode?.IsValid != true) __fn_FindMorphNode = this.FindFunction("FindMorphNode", true);
@@ -785,6 +794,9 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
     }
 
     private static BmSDK.Function __fn_FindSkelControl;
+    /// <summary>
+    /// Utility for find a USkelControl by name from the AnimTree currently being used by this SkelelalMeshComponent. Do not hold on to pointer- will become invalid when tree changes.
+    /// </summary>
     public unsafe virtual BmSDK.Engine.SkelControlBase FindSkelControl(BmSDK.FName InControlName)
     {
         if (__fn_FindSkelControl?.IsValid != true) __fn_FindSkelControl = this.FindFunction("FindSkelControl", true);
@@ -1845,12 +1857,18 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 816); }
     }
 
+    /// <summary>
+    /// Array of indices into the Animations-&gt;SkelControls array. The size of this array must be equal to the number of bones in the skeleton. After the transform for bone index 'i' is calculated, if SkelControlIndex(i) is not 255, it will be looked up in Animations-&gt;SkelControls and executed.
+    /// </summary>
     public unsafe BmSDK.TArray<byte> SkelControlIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<byte>>(Ptr + 828); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 828); }
     }
 
+    /// <summary>
+    /// As SkelControlIndex, but only for controllers flagged with bPostPhysicsController.
+    /// </summary>
     public unsafe BmSDK.TArray<byte> PostPhysSkelControlIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<byte>>(Ptr + 840); }
@@ -1878,6 +1896,10 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 880); }
     }
 
+    /// <summary>
+    /// Best LOD that was 'predicted' by UpdateSkelPose.
+    /// <br/>This is what bones were updated based on, so we do not allow rendering at a better LOD than this.
+    /// </summary>
     public unsafe int PredictedLODLevel
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 884); }
@@ -1962,42 +1984,65 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 920); }
     }
 
+    /// <summary>
+    /// Don't bother rendering the skin.
+    /// </summary>
     public unsafe int bHideSkin
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 924); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 924); }
     }
 
+    /// <summary>
+    /// Forces ignoring of the mesh's offset.
+    /// </summary>
     public unsafe int bForceRawOffset
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 928); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 928); }
     }
 
+    /// <summary>
+    /// Ignore and bone rotation controllers
+    /// </summary>
     public unsafe int bIgnoreControllers
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 932); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 932); }
     }
 
+    /// <summary>
+    /// Set the LocalToWorld of this component to be the same as the ParentAnimComponent (if there is one).
+    /// <br/>Note that this results in using RotOrigin/Origin from the ParentAnimComponent SkeletalMesh as well, as that is included in the LocalToWorld.
+    /// </summary>
     public unsafe int bTransformFromAnimParent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 936); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 936); }
     }
 
+    /// <summary>
+    /// Used to avoid ticking nodes in the tree multiple times. Node will only be ticked if TickTag != NodeTickTag.
+    /// </summary>
     public unsafe int TickTag
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 940); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 940); }
     }
 
+    /// <summary>
+    /// Used to trigger DeferredInitAnim call on relevant nodes
+    /// </summary>
     public unsafe int InitTag
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 944); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 944); }
     }
 
+    /// <summary>
+    /// Used to avoid duplicating work when calling GetBoneAtom.
+    /// <br/>If this is equal to a nodes NodeCachedAtomsTag, cache is up-to-date and can be used.
+    /// </summary>
     public unsafe int CachedAtomsTag
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 948); }
@@ -2013,6 +2058,9 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 952); }
     }
 
+    /// <summary>
+    /// If false, indicates that on the next call to UpdateSkelPose the RequiredBones array should be recalculated.
+    /// </summary>
     public unsafe int bRequiredBonesUpToDate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 956); }
@@ -2607,6 +2655,9 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1012); var newMask = value ? (currentMask | 131072) : (currentMask & ~131072); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1012); }
     }
 
+    /// <summary>
+    /// LOD specific setup for the skeletal mesh component
+    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.SkeletalMeshComponent.FSkelMeshComponentLODInfo> LODInfo
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.SkeletalMeshComponent.FSkelMeshComponentLODInfo>>(Ptr + 1016); }
@@ -2704,42 +2755,63 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
     public unsafe ref System.Numerics.Vector3 MaxPosDampScale
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 1140);
 
+    /// <summary>
+    /// Pointer to internal simulation object for cloth on this skeletal mesh.
+    /// </summary>
     public unsafe System.IntPtr ClothSim
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 1152); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1152); }
     }
 
+    /// <summary>
+    /// Index of physics scene that this components cloth simulation is taking place in.
+    /// </summary>
     public unsafe int SceneIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1156); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1156); }
     }
 
+    /// <summary>
+    /// Output vertex position data. Filled in by simulation engine when fetching results
+    /// </summary>
     public unsafe BmSDK.TArray<System.Numerics.Vector3> ClothMeshPosData
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<System.Numerics.Vector3>>(Ptr + 1160); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1160); }
     }
 
+    /// <summary>
+    /// Output vertex normal data. Filled in by simulation engine when fetching results
+    /// </summary>
     public unsafe BmSDK.TArray<System.Numerics.Vector3> ClothMeshNormalData
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<System.Numerics.Vector3>>(Ptr + 1172); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1172); }
     }
 
+    /// <summary>
+    /// Output index buffer. Filled in by simulation engine when fetching results
+    /// </summary>
     public unsafe BmSDK.TArray<int> ClothMeshIndexData
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 1184); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1184); }
     }
 
+    /// <summary>
+    /// Output number of verts in cloth mesh. Filled in by simulation engine when fetching results
+    /// </summary>
     public unsafe int NumClothMeshVerts
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1196); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1196); }
     }
 
+    /// <summary>
+    /// Output number of indices in buffer. Filled in by simulation engine when fetching results
+    /// </summary>
     public unsafe int NumClothMeshIndices
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1200); }
@@ -2755,6 +2827,9 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1204); }
     }
 
+    /// <summary>
+    /// Number of cloth parent indices provided by the physics SDK
+    /// </summary>
     public unsafe int NumClothMeshParentIndices
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1216); }
@@ -2770,12 +2845,18 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1220); }
     }
 
+    /// <summary>
+    /// Replacement Output vertex normal data if welding needs to be used. Data is filled into ClothMeshPosData during rendering
+    /// </summary>
     public unsafe BmSDK.TArray<System.Numerics.Vector3> ClothMeshWeldedNormalData
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<System.Numerics.Vector3>>(Ptr + 1232); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1232); }
     }
 
+    /// <summary>
+    /// Replacement Output index buffer. Since tearing is not supported these do not change anyways
+    /// </summary>
     public unsafe BmSDK.TArray<int> ClothMeshWeldedIndexData
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 1244); }
@@ -2915,6 +2996,9 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1340); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1340); }
     }
 
+    /// <summary>
+    /// For rendering physics limits. TODO remove!
+    /// </summary>
     public unsafe BmSDK.Engine.Material LimitMaterial
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Material>(Ptr + 1344); }
@@ -2939,6 +3023,9 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
     public unsafe ref System.Numerics.Vector3 RootMotionAccelScale
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 1404);
 
+    /// <summary>
+    /// Determines whether motion should be applied immediately or... (uses ERootMotionMode)
+    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMeshComponent.ERootMotionMode RootMotionMode
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMeshComponent.ERootMotionMode>(Ptr + 1416); }
@@ -2975,6 +3062,9 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1420); }
     }
 
+    /// <summary>
+    /// Root Motion Rotation mode (uses ERootMotionRotationMode)
+    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMeshComponent.ERootMotionRotationMode RootMotionRotationMode
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMeshComponent.ERootMotionRotationMode>(Ptr + 1424); }

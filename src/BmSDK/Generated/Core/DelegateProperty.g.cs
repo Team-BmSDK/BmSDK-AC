@@ -1,5 +1,8 @@
 namespace BmSDK;
 
+/// <summary>
+/// Describes a pointer to a function bound to an Object.
+/// </summary>
 public partial class DelegateProperty : BmSDK.Property, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

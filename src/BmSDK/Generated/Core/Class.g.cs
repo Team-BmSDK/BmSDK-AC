@@ -1,5 +1,8 @@
 namespace BmSDK;
 
+/// <summary>
+/// An object class.
+/// </summary>
 public partial class Class : BmSDK.State, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

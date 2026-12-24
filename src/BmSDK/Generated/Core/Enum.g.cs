@@ -1,5 +1,8 @@
 namespace BmSDK;
 
+/// <summary>
+/// An enumeration, a list of names usable by UnrealScript.
+/// </summary>
 public partial class Enum : BmSDK.Field, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

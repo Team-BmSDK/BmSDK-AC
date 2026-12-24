@@ -897,6 +897,9 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IsA;
+    /// <returns>
+    /// TRUE if this object is of the specified type.
+    /// </returns>
     public unsafe virtual bool IsA(BmSDK.FName ClassName)
     {
         if (__fn_IsA?.IsValid != true) __fn_IsA = this.FindFunction("IsA", true);
@@ -3915,36 +3918,54 @@ public partial class GameObject : BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }
     }
 
+    /// <summary>
+    /// Next object in this hash bin.
+    /// </summary>
     public unsafe System.IntPtr HashNext
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 16); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }
     }
 
+    /// <summary>
+    /// Next object in the hash bin that includes outers
+    /// </summary>
     public unsafe System.IntPtr HashOuterNext
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 20); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 20); }
     }
 
+    /// <summary>
+    /// Object this object resides in.
+    /// </summary>
     public unsafe BmSDK.GameObject Outer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject>(Ptr + 24); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 24); }
     }
 
+    /// <summary>
+    /// Name of the object.
+    /// </summary>
     public unsafe BmSDK.FName Name
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 28); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 28); }
     }
 
+    /// <summary>
+    /// Class the object belongs to.
+    /// </summary>
     public unsafe BmSDK.Class Class
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(Ptr + 36); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 36); }
     }
 
+    /// <summary>
+    /// Object this object is based on - defaults from ObjectArchetype are copied onto this object at creation, prior to loading this object's data from disk.
+    /// </summary>
     public unsafe BmSDK.GameObject ObjectArchetype
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject>(Ptr + 40); }

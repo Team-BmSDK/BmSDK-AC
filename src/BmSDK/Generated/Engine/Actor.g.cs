@@ -2408,6 +2408,9 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_GetBoundingCylinder;
+    /// <summary>
+    /// Get height/radius of big cylinder around this actors colliding components.
+    /// </summary>
     public unsafe virtual void GetBoundingCylinder(out float CollisionRadius, out float CollisionHeight)
     {
         if (__name_GetBoundingCylinder.Index == 0) __name_GetBoundingCylinder = new("GetBoundingCylinder");
@@ -2427,6 +2430,9 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetComponentsBoundingBox;
+    /// <summary>
+    /// Adds up the bounding box from each primitive component to give an aggregate bounding box for this actor.
+    /// </summary>
     public unsafe virtual void GetComponentsBoundingBox(out BmSDK.GameObject.FBox ActorBox)
     {
         if (__fn_GetComponentsBoundingBox?.IsValid != true) __fn_GetComponentsBoundingBox = this.FindFunction("GetComponentsBoundingBox", true);
@@ -2890,6 +2896,9 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_Tick;
+    /// <summary>
+    /// ticks the actor
+    /// </summary>
     public unsafe virtual void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -3434,6 +3443,9 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetOwner;
+    /// <summary>
+    /// Change the actor's owner.
+    /// </summary>
     public unsafe virtual void SetOwner(BmSDK.Engine.Actor NewOwner)
     {
         if (__fn_SetOwner?.IsValid != true) __fn_SetOwner = this.FindFunction("SetOwner", true);
@@ -3512,6 +3524,12 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetHardAttach;
+    /// <summary>
+    /// Changes the bHardAttach value. First checks to see if this actor is based on another actor. If so, the actor is "re-based" so that the hard attach will take effect.
+    /// </summary>
+    /// <param name="bNewHardAttach">
+    /// the new hard attach setting
+    /// </param>
     public unsafe virtual void SetHardAttach(bool bNewHardAttach = default)
     {
         if (__fn_SetHardAttach?.IsValid != true) __fn_SetHardAttach = this.FindFunction("SetHardAttach", true);
@@ -3662,6 +3680,9 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetCollisionType;
+    /// <summary>
+    /// Sets new collision type and updates the collision properties based on the type
+    /// </summary>
     public unsafe virtual void SetCollisionType(BmSDK.Engine.Actor.ECollisionType NewCollisionType)
     {
         if (__fn_SetCollisionType?.IsValid != true) __fn_SetCollisionType = this.FindFunction("SetCollisionType", true);

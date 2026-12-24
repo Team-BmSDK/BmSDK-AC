@@ -166,6 +166,9 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_GetBoundingCylinder;
+    /// <summary>
+    /// Get height/radius of big cylinder around this actors colliding components.
+    /// </summary>
     public unsafe override void GetBoundingCylinder(out float CollisionRadius, out float CollisionHeight)
     {
         if (__name_GetBoundingCylinder.Index == 0) __name_GetBoundingCylinder = new("GetBoundingCylinder");

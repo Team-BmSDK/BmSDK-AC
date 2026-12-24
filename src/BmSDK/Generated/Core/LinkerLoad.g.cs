@@ -1,5 +1,8 @@
 namespace BmSDK;
 
+/// <summary>
+/// Handles loading Unreal package files, including reading UObject data from disk.
+/// </summary>
 public partial class LinkerLoad : BmSDK.Linker, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

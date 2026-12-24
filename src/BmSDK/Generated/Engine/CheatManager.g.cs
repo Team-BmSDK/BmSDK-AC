@@ -335,6 +335,9 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_EnableDebugCamera;
+    /// <summary>
+    /// Switch controller to debug camera without locking gameplay and with locking local player controller input
+    /// </summary>
     public unsafe virtual void EnableDebugCamera()
     {
         if (__name_EnableDebugCamera.Index == 0) __name_EnableDebugCamera = new("EnableDebugCamera");
@@ -345,6 +348,9 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ToggleDebugCamera;
+    /// <summary>
+    /// Toggle between debug camera/player camera without locking gameplay and with locking local player controller input.
+    /// </summary>
     public unsafe virtual void ToggleDebugCamera(bool bDestroy = default)
     {
         if (__fn_ToggleDebugCamera?.IsValid != true) __fn_ToggleDebugCamera = this.FindFunction("ToggleDebugCamera", true);
@@ -787,6 +793,9 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    /// <summary>
+    /// Debug camera - used to have independent camera without stopping gameplay
+    /// </summary>
     public unsafe BmSDK.Engine.DebugCameraController DebugCameraControllerRef
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.DebugCameraController>(Ptr + 44); }

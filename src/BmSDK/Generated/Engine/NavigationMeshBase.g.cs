@@ -1,5 +1,10 @@
 namespace BmSDK.Engine;
 
+/// <summary>
+/// the primary container of the mesh itself.
+/// <br/>Meshes are used for multiple purposes (obstaclemesh/navigationmesh/etc.)
+/// <br/>Meshes contain a pool of verts, a pool of polys, and a pool of edges that represent walkable connections between polys
+/// </summary>
 public partial class NavigationMeshBase : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

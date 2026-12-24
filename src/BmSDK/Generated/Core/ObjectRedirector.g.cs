@@ -1,5 +1,8 @@
 namespace BmSDK;
 
+/// <summary>
+/// This class will redirect an object load to another object, so if an object is renamed to a different package or group, external references to the object can be found
+/// </summary>
 public partial class ObjectRedirector : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

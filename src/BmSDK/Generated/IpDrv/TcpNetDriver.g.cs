@@ -1,5 +1,8 @@
 namespace BmSDK.IpDrv;
 
+/// <summary>
+/// BSD sockets network driver.
+/// </summary>
 public partial class TcpNetDriver : BmSDK.Engine.NetDriver, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

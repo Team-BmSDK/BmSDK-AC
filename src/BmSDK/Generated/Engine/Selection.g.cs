@@ -1,5 +1,8 @@
 namespace BmSDK.Engine;
 
+/// <summary>
+/// Manages selections of objects. Used in the editor for selecting objects in the various browser windows.
+/// </summary>
 public partial class Selection : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

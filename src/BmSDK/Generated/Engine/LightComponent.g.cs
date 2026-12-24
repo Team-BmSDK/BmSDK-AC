@@ -284,6 +284,9 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         LAC_MAX = 5,
     }
 
+    /// <summary>
+    /// The light's scene info.
+    /// </summary>
     public unsafe System.IntPtr SceneInfo
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 72); }

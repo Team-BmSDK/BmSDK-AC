@@ -1,4 +1,6 @@
-"""Extracts the doc comments of UnrealScript sources into api-reference.json.
+"""Extracts the doc comments of the UE3 sources into api-reference.json.
+
+Members without a comment in UnrealScript get the one of their C++ declaration, if there is any.
 
 Usage: python extract_api_reference.py <UE3 dir>/Development/Src
 
@@ -30,8 +32,23 @@ IGNORED = {
     "PlayerController.DrawDebugTextList",
     "PlayerController.ReloadProfileSettings",
     # Their comment doesn't describe them
+    "AnimNotify_Scripted.Notify",
     "CameraAnim.BaseFOV",
     "GameInfo.GameClassShortName",
+    "LensFlareComponent.SetSourceColor",
+}
+
+# Classes that got their members from another class: Arkham City -> UE3
+MOVED = {
+    "Core.StateObject": "Core.Object",
+    "Engine.CheatManager": "GameFramework.GameCheatManager",
+    "Engine.DebugCameraController": "GameFramework.DebugCameraController",
+    "Engine.DebugCameraInput": "GameFramework.DebugCameraInput",
+    "Engine.GameStateObject": "GameFramework.GameStateObject",
+    "Engine.GameStatsAggregator": "GameFramework.GameStatsAggregator",
+    "Engine.GameplayEventsWriter": "Engine.GameplayEventsWriterBase",
+    "Engine.Landscape": "Engine.LandscapeProxy",
+    "Engine.OnlineGameplayEvents": "Engine.GameplayEvents",
 }
 
 TOKEN = re.compile(
@@ -42,6 +59,10 @@ TOKEN = re.compile(
     |\n|[{};,]|[^\S\n]+|[^\s{};,/"']+|.""",
     re.S | re.M | re.X,
 )
+CPP_DECLARATION = re.compile(r"""(?smx)
+    (/\*\*(?:(?!\*/).)*\*/[ ]*\n|(?:^[ ]*//[^\n]*\n)+)?
+    ^[ ]*(?:(?:class|struct)\s+(?:\w+_API\s+)?([UA](?=[A-Z]))?(\w+)[^;{}()]*\{
+    |[\w*&<>,: ]+[ *&](?:[UA](\w+)::(?:exec)?)?(\w+)\s*(?:\(([^;{}]*)\{|;))""")
 BOILERPLATE = re.compile(r"copyright|^epic =|^class declaration$", re.I)
 # Epic's own function docs start with a banner too
 EPIC_DOC = re.compile(r"/\*+\s*epic =", re.I)
@@ -344,7 +365,35 @@ def parse(text):
                 for value in split_statements(statement.body, ","):
                     value_name = re.match(r"\w+", value.header)[0]
                     entry.setdefault("values", {})[value_name] = value.doc("values", value_name)
-    return prune(result)
+    return result
+
+
+def add_cpp_docs(text, classes):
+    """Adds the C++ comments of native classes, and of members without one in UnrealScript."""
+    parent = {}
+    for match in CPP_DECLARATION.finditer(text.replace("\r\n", "\n").expandtabs(4)):
+        above, is_object, type_name, owner, name, params = match.groups(default="")
+        if type_name:
+            parent = classes.setdefault(type_name, {}) if is_object else {}
+        kind, docs = ("functions", classes.get(owner, {})) if owner else ("properties", parent)
+        entry = parent if type_name else docs.get(kind, {}).get(name)
+        if entry is not None and not entry.keys() & {"comment", "params", "returns"}:
+            doc = Statement(above.strip(), not owner, 0).doc
+            title = rf"(?:\w+::)?(?:exec)?[UA]?{type_name or name}"
+            entry.update(doc("class" if type_name else kind, title, re.findall(r"\w+", params)))
+
+
+def add_moved_docs(reference, sources):
+    for target, source in MOVED.items():
+        package, name = target.split(".")
+        source_package, source_name = source.split(".")
+        path = Path(sources, source_package, "Classes", f"{source_name}.uc")
+        own, moved = reference[package].get(name, {}), prune(parse(read_source(path)))
+        if name != source_name:
+            moved.pop("comment", None)
+        for kind, docs in moved.items():
+            own[kind] = {**docs, **prune(own.get(kind, {}))} if isinstance(docs, dict) else docs
+        reference[package][name] = own
 
 
 def inherit_struct_docs(reference):
@@ -436,7 +485,8 @@ struct Base
 `if(`notdefined(FINAL_RELEASE))
 native(12) final `{no_calls} function bool Run(optional array<int> foo[2] = 3, int Bar);
 `endif
-state S { /** In a state */ function Hidden() {} }
+state S { /** In a state */ function Ignored() {} }
+native function Hidden(int Foo);
 /** - After */
 event Last() { /* body */ }
 /* epic ==========
@@ -472,13 +522,48 @@ function Example();
 function Wrapped();
 """
     )
-    inherit_struct_docs({"Package": {"Test": result}})
+    classes = {"Test": result}
+    add_cpp_docs(
+        """/** Not a declaration */
+class UTest;
+/** Not used */
+class UTest : public UObject
+{
+    // Heading
+    INT GroupA;
+    /** From C++ */
+    INT Plain;
+    /** Not used */
+    INT Trailing;
+};
+//
+// ATest::execHidden
+// Example text.
+// @param Foo - the foo
+//
+void ATest::execHidden( INT Foo )
+{
+/** UNative - Native. */
+class UNative : public UObject
+{
+/** Not an object */
+struct FTest
+{
+    /** Not used */
+    INT GroupB;
+""",
+        classes,
+    )
+    assert classes.pop("Native") == {"comment": "Native."} and len(classes) == 1
+    inherit_struct_docs({"Package": classes})
+    result = prune(result)
     assert result == {
         "comment": "The <b>class</b>.",
         "enums": {
             "EMode": {"values": {"M_One": {"comment": "First"}, "M_Two": {"comment": "Second"}}}
         },
         "properties": {
+            "Plain": {"comment": "From C++"},
             "Trailing": {"comment": "Starts and ends"},
             "List": {"comment": "Above"},
         },
@@ -500,6 +585,7 @@ function Wrapped();
                 "params": {"foo": "the foo\non two lines", "Bar": "the bar"},
                 "returns": "the result",
             },
+            "Hidden": {"comment": "Example text.", "params": {"Foo": "the foo"}},
             "Last": {"comment": "After"},
             "Slashes": {"comment": "in a block"},
             "Example": {"comment": "Usage:\n// Comment\nRun();"},
@@ -530,7 +616,10 @@ def main():
         if not sources:
             sys.exit(f"No UnrealScript sources of {package} in {sys.argv[1]}")
         reference[package] = {path.stem: parse(read_source(path)) for path in sources}
+        for path in sorted(Path(sys.argv[1], package).rglob("*.[hc]*")):
+            add_cpp_docs(read_source(path), reference[package])
 
+    add_moved_docs(reference, sys.argv[1])
     inherit_struct_docs(reference)
     text = json.dumps(prune(reference), indent=2, ensure_ascii=False)
     OUTPUT.write_text(text + "\n", encoding="utf-8", newline="\n")

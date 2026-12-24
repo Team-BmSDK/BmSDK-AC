@@ -1,5 +1,8 @@
 namespace BmSDK.Engine;
 
+/// <summary>
+/// Temporary hack to allow seekfree loading to work in the absence of linkers or a package map replacement by serializing objects and names as strings. This is NOT meant for shipping due to the obvious performance and bandwidth impact of the approach.
+/// </summary>
 public partial class PackageMapSeekFree : BmSDK.Engine.PackageMapLevel, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

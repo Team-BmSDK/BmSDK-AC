@@ -1,5 +1,8 @@
 namespace BmSDK;
 
+/// <summary>
+/// An object that holds a map of key/value pairs.
+/// </summary>
 public partial class MetaData : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

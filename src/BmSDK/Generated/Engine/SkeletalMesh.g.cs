@@ -441,12 +441,18 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 148); }
     }
 
+    /// <summary>
+    /// The max hierarchy depth.
+    /// </summary>
     public unsafe int SkeletalDepth
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 160); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 160); }
     }
 
+    /// <summary>
+    /// Map from bone name to bone index. Used to accelerate MatchRefBone.
+    /// </summary>
     public unsafe BmSDK.TMap<object, object> /* TODO */ NameIndexMap
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TMap<object, object> /* TODO */>(Ptr + 164); }
@@ -459,6 +465,9 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     public unsafe ref BmSDK.GameObject.FIndirectArray_Mirror LODModels
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FIndirectArray_Mirror>(Ptr + 224);
 
+    /// <summary>
+    /// Reference skeleton precomputed bases.
+    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.GameObject.FBoneAtom> RefBasesInvMatrix
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.GameObject.FBoneAtom>>(Ptr + 236); }
@@ -492,6 +501,9 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 273); }
     }
 
+    /// <summary>
+    /// Array of named socket locations, set up in editor and used as a shortcut instead of specifying everything explicitly to AttachComponent in the SkeletalMeshComponent.
+    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.SkeletalMeshSocket> Sockets
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.SkeletalMeshSocket>>(Ptr + 276); }
@@ -1512,6 +1524,9 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 992); }
     }
 
+    /// <summary>
+    /// A fence which is used to keep track of the rendering thread releasing the static mesh resources.
+    /// </summary>
     public unsafe int ReleaseResourcesFence
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 996); }

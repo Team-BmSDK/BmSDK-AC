@@ -2166,6 +2166,9 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_SetViewTarget;
+    /// <summary>
+    /// Set the player controller to treat NewTarget as its new view target.
+    /// </summary>
     public unsafe virtual void SetViewTarget(BmSDK.Engine.Actor NewViewTarget, BmSDK.Engine.Camera.FViewTargetTransitionParams TransitionParams = default)
     {
         if (__fn_SetViewTarget?.IsValid != true) __fn_SetViewTarget = this.FindFunction("SetViewTarget", true);

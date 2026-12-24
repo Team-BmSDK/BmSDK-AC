@@ -1,5 +1,8 @@
 namespace BmSDK;
 
+/// <summary>
+/// Describes a dynamic string variable.
+/// </summary>
 public partial class StrProperty : BmSDK.Property, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

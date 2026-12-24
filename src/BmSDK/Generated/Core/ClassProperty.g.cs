@@ -1,5 +1,8 @@
 namespace BmSDK;
 
+/// <summary>
+/// Describes a reference variable to another object which may be nil.
+/// </summary>
 public partial class ClassProperty : BmSDK.ObjectProperty, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

@@ -1,5 +1,8 @@
 namespace BmSDK;
 
+/// <summary>
+/// An UnrealScript state.
+/// </summary>
 public partial class State : BmSDK.Struct, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

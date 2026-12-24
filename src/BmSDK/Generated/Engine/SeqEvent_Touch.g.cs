@@ -122,6 +122,9 @@ public partial class SeqEvent_Touch : BmSDK.Engine.SequenceEvent, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_CheckUnTouchActivate;
+    /// <summary>
+    /// Activation handler for untouch events, checks base activation requirements as well as making sure the instigator is in TouchedList.
+    /// </summary>
     public unsafe virtual bool CheckUnTouchActivate(BmSDK.Engine.Actor InOriginator, BmSDK.Engine.Actor InInstigator, bool bTest = default)
     {
         if (__fn_CheckUnTouchActivate?.IsValid != true) __fn_CheckUnTouchActivate = this.FindFunction("CheckUnTouchActivate", true);

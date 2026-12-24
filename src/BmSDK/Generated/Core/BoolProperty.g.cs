@@ -1,5 +1,8 @@
 namespace BmSDK;
 
+/// <summary>
+/// Describes a single bit flag variable residing in a 32-bit unsigned double word.
+/// </summary>
 public partial class BoolProperty : BmSDK.Property, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

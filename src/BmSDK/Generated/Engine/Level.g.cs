@@ -1,5 +1,8 @@
 namespace BmSDK.Engine;
 
+/// <summary>
+/// The level object. Contains the level's actor list, Bsp information, and brush list.
+/// </summary>
 public partial class Level : BmSDK.Engine.LevelBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

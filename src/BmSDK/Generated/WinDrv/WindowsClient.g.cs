@@ -1,5 +1,8 @@
 namespace BmSDK.WinDrv;
 
+/// <summary>
+/// Windows-specific client code.
+/// </summary>
 public partial class WindowsClient : BmSDK.Engine.Client, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

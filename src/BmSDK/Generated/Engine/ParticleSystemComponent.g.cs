@@ -134,6 +134,9 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     private static BmSDK.Function __fn_SetMaterialParameter;
+    /// <summary>
+    /// Set a named material instance parameter on this ParticleSystemComponent. Updates the parameter if it already exists, or creates a new entry if not.
+    /// </summary>
     public unsafe virtual void SetMaterialParameter(BmSDK.FName ParameterName, BmSDK.Engine.MaterialInterface Param)
     {
         if (__fn_SetMaterialParameter?.IsValid != true) __fn_SetMaterialParameter = this.FindFunction("SetMaterialParameter", true);
@@ -153,6 +156,9 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     private static BmSDK.Function __fn_SetVectorParameter;
+    /// <summary>
+    /// Set a named vector instance parameter on this ParticleSystemComponent. Updates the parameter if it already exists, or creates a new entry if not.
+    /// </summary>
     public unsafe virtual void SetVectorParameter(BmSDK.FName ParameterName, System.Numerics.Vector3 Param)
     {
         if (__fn_SetVectorParameter?.IsValid != true) __fn_SetVectorParameter = this.FindFunction("SetVectorParameter", true);
@@ -172,6 +178,9 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     private static BmSDK.Function __fn_SetFloatParameter;
+    /// <summary>
+    /// Set a named float instance parameter on this ParticleSystemComponent. Updates the parameter if it already exists, or creates a new entry if not.
+    /// </summary>
     public unsafe virtual void SetFloatParameter(BmSDK.FName ParameterName, float Param)
     {
         if (__fn_SetFloatParameter?.IsValid != true) __fn_SetFloatParameter = this.FindFunction("SetFloatParameter", true);
@@ -470,6 +479,9 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     private static BmSDK.Function __fn_DeactivateSystem;
+    /// <summary>
+    /// Called to deactivate the particle system.
+    /// </summary>
     public unsafe virtual void DeactivateSystem()
     {
         if (__fn_DeactivateSystem?.IsValid != true) __fn_DeactivateSystem = this.FindFunction("DeactivateSystem", true);

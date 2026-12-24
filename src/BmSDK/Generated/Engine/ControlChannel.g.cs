@@ -1,5 +1,8 @@
 namespace BmSDK.Engine;
 
+/// <summary>
+/// A channel for exchanging connection control messages
+/// </summary>
 public partial class ControlChannel : BmSDK.Engine.Channel, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

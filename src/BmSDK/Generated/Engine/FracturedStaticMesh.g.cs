@@ -1,5 +1,8 @@
 namespace BmSDK.Engine;
 
+/// <summary>
+/// A static mesh that contains additional information about how it can be split up
+/// </summary>
 public partial class FracturedStaticMesh : BmSDK.Engine.StaticMesh, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

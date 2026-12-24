@@ -1,5 +1,8 @@
 namespace BmSDK;
 
+/// <summary>
+/// Base class for all UObject types that contain fields.
+/// </summary>
 public partial class Struct : BmSDK.Field, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
