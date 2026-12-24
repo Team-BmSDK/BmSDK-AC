@@ -13,25 +13,7 @@ public static class Debug
     /// </summary>
     internal static void InitFileLog()
     {
-        try
-        {
-            var writer = new StreamWriter(
-                Path.Combine(FileUtils.GetBinariesPath(), "BmSDK.log"),
-                append: true
-            )
-            {
-                AutoFlush = true,
-            };
-
-            Trace.Listeners.Add(new FileLogListener(writer));
-        }
-        catch (SystemException e)
-        {
-            LogError(
-                $"Couldn't open BmSDK.log, continuing without it: {e.Message}",
-                skipSender: false
-            );
-        }
+        Trace.Listeners.Add(new FileLogListener());
     }
 
     public static void Log(
@@ -109,10 +91,10 @@ public static class Debug
     }
 
     /// <summary>
-    /// Reports a failed write once until writing works again, instead of throwing into the code that logged.
-    /// Later lines are still attempted, so the log recovers if the file becomes writable again.
+    /// Opens BmSDK.log on the first write. If opening or writing fails, reports it once until writing works again,
+    /// instead of throwing into the code that logged. Every line tries again, so the log recovers by itself.
     /// </summary>
-    private sealed class FileLogListener(TextWriter writer) : TextWriterTraceListener(writer)
+    private sealed class FileLogListener : TextWriterTraceListener
     {
         private bool _reported;
 
@@ -126,6 +108,13 @@ public static class Debug
         {
             try
             {
+                Writer ??= new StreamWriter(
+                    Path.Combine(FileUtils.GetBinariesPath(), "BmSDK.log"),
+                    append: true
+                )
+                {
+                    AutoFlush = true,
+                };
                 write();
                 _reported = false;
             }
