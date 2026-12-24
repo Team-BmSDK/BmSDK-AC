@@ -129,7 +129,8 @@ public static class Debug
                 // Set first, because LogError writes to this listener again.
                 _reported = true;
                 LogError(
-                    $"Couldn't write to BmSDK.log, lines may be missing: {e.Message}",
+                    $"Couldn't write to BmSDK.log, lines may be missing: {e.Message}\n"
+                        + "Check the file's permissions and that no other program is using it.",
                     skipSender: true
                 );
             }
