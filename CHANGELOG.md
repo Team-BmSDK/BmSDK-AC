@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.22.1](https://github.com/Team-BmSDK/BmSDK-AC/compare/v0.22.0...v0.22.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* Include inherited members in generated structs ([#159](https://github.com/Team-BmSDK/BmSDK-AC/issues/159)) (@Samuil1337) ([7d94ff1](https://github.com/Team-BmSDK/BmSDK-AC/commit/7d94ff187cfb24a4900235af84173c9a5769f6df))
+* Keep running when BmSDK.log isn't writable ([#164](https://github.com/Team-BmSDK/BmSDK-AC/issues/164)) (@Samuil1337) ([131a73d](https://github.com/Team-BmSDK/BmSDK-AC/commit/131a73d5a8a8371248cc088dab45493b64ff09b8))
+* Use the aligned size for generated structs ([#156](https://github.com/Team-BmSDK/BmSDK-AC/issues/156)) (@Samuil1337) ([0a6b304](https://github.com/Team-BmSDK/BmSDK-AC/commit/0a6b3044ef4046f33a72dc5daf4b512c7516d807))
+* Wrap objects created before their class is registered ([#162](https://github.com/Team-BmSDK/BmSDK-AC/issues/162)) (@Samuil1337) ([6cfa5e0](https://github.com/Team-BmSDK/BmSDK-AC/commit/6cfa5e0630d2d8961a8496eae983792c8428d127))
+
+
+### Performance Improvements
+
+* Cache function lookups in generated bindings ([#160](https://github.com/Team-BmSDK/BmSDK-AC/issues/160)) (@Samuil1337) ([6f93af4](https://github.com/Team-BmSDK/BmSDK-AC/commit/6f93af49f1089dc34394af3598f4b594f4429ff2))
+
 ## [0.22.0](https://github.com/Team-BmSDK/BmSDK-AC/compare/v0.21.0...v0.22.0) (2026-12-17)
 
 
