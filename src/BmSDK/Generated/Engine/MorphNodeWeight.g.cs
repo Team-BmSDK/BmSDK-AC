@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MorphNodeWeight<br/>
-/// (size = 108)
-/// (flags = 142606482)
-/// </summary>
 public partial class MorphNodeWeight : BmSDK.Engine.MorphNodeWeightBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,7 +72,7 @@ public partial class MorphNodeWeight : BmSDK.Engine.MorphNodeWeightBase, BmSDK.I
 
     private static BmSDK.Function __fn_SetNodeWeight;
     /// <summary>
-    /// Function: SetNodeWeight
+    /// Change the current NodeWeight of this MorphNodeWeight.
     /// </summary>
     public unsafe virtual void SetNodeWeight(float NewWeight)
     {
@@ -100,7 +92,7 @@ public partial class MorphNodeWeight : BmSDK.Engine.MorphNodeWeightBase, BmSDK.I
     }
 
     /// <summary>
-    /// FloatProperty: NodeWeight
+    /// Weight to apply to all child nodes of this one.
     /// </summary>
     public unsafe float NodeWeight
     {

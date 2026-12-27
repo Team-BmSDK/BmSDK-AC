@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSpecialMoveInstance_CustomWalk<br/>
-/// (size = 584)
-/// (flags = 8388626)
-/// </summary>
 public partial class RSpecialMoveInstance_CustomWalk : BmSDK.BmGame.RSpecialMoveInstance, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSpecialMoveInstance_CustomWalk : BmSDK.BmGame.RSpecialMove
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_UpdateSpecialMove;
-    /// <summary>
-    /// Function: UpdateSpecialMove
-    /// </summary>
     public unsafe override bool UpdateSpecialMove(float DeltaTime)
     {
         if (__name_UpdateSpecialMove.Index == 0) __name_UpdateSpecialMove = new("UpdateSpecialMove");
@@ -93,9 +82,6 @@ public partial class RSpecialMoveInstance_CustomWalk : BmSDK.BmGame.RSpecialMove
     }
 
     private static BmSDK.FName __name_FinishSpecialMove;
-    /// <summary>
-    /// Function: FinishSpecialMove
-    /// </summary>
     public unsafe override void FinishSpecialMove()
     {
         if (__name_FinishSpecialMove.Index == 0) __name_FinishSpecialMove = new("FinishSpecialMove");
@@ -106,9 +92,6 @@ public partial class RSpecialMoveInstance_CustomWalk : BmSDK.BmGame.RSpecialMove
     }
 
     private static BmSDK.FName __name_CancelSpecialMove;
-    /// <summary>
-    /// Function: CancelSpecialMove
-    /// </summary>
     public unsafe override void CancelSpecialMove(BmSDK.BmGame.RSpecialMoveConfig NextSpecialMove)
     {
         if (__name_CancelSpecialMove.Index == 0) __name_CancelSpecialMove = new("CancelSpecialMove");
@@ -120,9 +103,6 @@ public partial class RSpecialMoveInstance_CustomWalk : BmSDK.BmGame.RSpecialMove
     }
 
     private static BmSDK.FName __name_TriggerSpecialMove;
-    /// <summary>
-    /// Function: TriggerSpecialMove
-    /// </summary>
     public unsafe override void TriggerSpecialMove(BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator MoveLocation)
     {
         if (__name_TriggerSpecialMove.Index == 0) __name_TriggerSpecialMove = new("TriggerSpecialMove");
@@ -134,9 +114,6 @@ public partial class RSpecialMoveInstance_CustomWalk : BmSDK.BmGame.RSpecialMove
     }
 
     private static BmSDK.Function __fn_RemoveCustomWalkPoseFromWeaponConfig;
-    /// <summary>
-    /// Function: RemoveCustomWalkPoseFromWeaponConfig
-    /// </summary>
     public unsafe virtual void RemoveCustomWalkPoseFromWeaponConfig(BmSDK.BmGame.RWeaponConfig WeaponConfig)
     {
         if (__fn_RemoveCustomWalkPoseFromWeaponConfig?.IsValid != true) __fn_RemoveCustomWalkPoseFromWeaponConfig = this.FindFunction("RemoveCustomWalkPoseFromWeaponConfig", true);
@@ -148,9 +125,6 @@ public partial class RSpecialMoveInstance_CustomWalk : BmSDK.BmGame.RSpecialMove
     }
 
     private static BmSDK.Function __fn_AddCustomWalkPoseToWeaponConfig;
-    /// <summary>
-    /// Function: AddCustomWalkPoseToWeaponConfig
-    /// </summary>
     public unsafe virtual void AddCustomWalkPoseToWeaponConfig(BmSDK.BmGame.RWeaponConfig WeaponConfig)
     {
         if (__fn_AddCustomWalkPoseToWeaponConfig?.IsValid != true) __fn_AddCustomWalkPoseToWeaponConfig = this.FindFunction("AddCustomWalkPoseToWeaponConfig", true);
@@ -161,18 +135,12 @@ public partial class RSpecialMoveInstance_CustomWalk : BmSDK.BmGame.RSpecialMove
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: MyConfig
-    /// </summary>
     public unsafe BmSDK.BmScript.RSpecialMoveConfig_CustomWalk MyConfig
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RSpecialMoveConfig_CustomWalk>(Ptr + 576); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 576); }
     }
 
-    /// <summary>
-    /// ObjectProperty: CustomWalkPoseConfig
-    /// </summary>
     public unsafe BmSDK.BmGame.RPoseConfig CustomWalkPoseConfig
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPoseConfig>(Ptr + 580); }

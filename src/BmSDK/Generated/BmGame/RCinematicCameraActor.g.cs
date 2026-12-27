@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCinematicCameraActor<br/>
-/// (size = 868)
-/// (flags = 144704146)
-/// </summary>
 public partial class RCinematicCameraActor : BmSDK.BmGame.RCameraActor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCinematicCameraActor : BmSDK.BmGame.RCameraActor, BmSDK.IG
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetCameraView;
-    /// <summary>
-    /// Function: GetCameraView
-    /// </summary>
     public unsafe override void GetCameraView(float DeltaTime, out BmSDK.GameObject.FTPOV OutPOV)
     {
         if (__name_GetCameraView.Index == 0) __name_GetCameraView = new("GetCameraView");
@@ -93,9 +82,6 @@ public partial class RCinematicCameraActor : BmSDK.BmGame.RCameraActor, BmSDK.IG
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bDoneAspectCheck
-    /// </summary>
     public unsafe bool bDoneAspectCheck
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 864) & 1) != 0; }

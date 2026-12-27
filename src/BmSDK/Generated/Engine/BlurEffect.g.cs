@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: BlurEffect<br/>
-/// (size = 88)
-/// (flags = 134217874)
+/// Blur post process effect
 /// </summary>
 public partial class BlurEffect : BmSDK.Engine.PostProcessEffect, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class BlurEffect : BmSDK.Engine.PostProcessEffect, BmSDK.IGameObj
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// IntProperty: BlurKernelSize
+    /// Distance to blur in pixels
     /// </summary>
     public unsafe int BlurKernelSize
     {

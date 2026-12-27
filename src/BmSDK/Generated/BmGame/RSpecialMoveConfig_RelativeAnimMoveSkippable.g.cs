@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSpecialMoveConfig_RelativeAnimMoveSkippable<br/>
-/// (size = 352)
-/// (flags = 4114)
-/// </summary>
 public partial class RSpecialMoveConfig_RelativeAnimMoveSkippable : BmSDK.BmGame.RSpecialMoveConfig_RelativeAnimMove, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class RSpecialMoveConfig_RelativeAnimMoveSkippable : BmSDK.BmGame
         where TComponent : class, Framework.IScriptComponent<RSpecialMoveConfig_RelativeAnimMoveSkippable>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// FloatProperty: UnskippableTime
-    /// </summary>
     public unsafe float UnskippableTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 348); }

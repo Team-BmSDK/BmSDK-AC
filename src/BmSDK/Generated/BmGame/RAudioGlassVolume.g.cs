@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAudioGlassVolume<br/>
-/// (size = 508)
-/// (flags = 142606482)
-/// </summary>
 public partial class RAudioGlassVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RAudioGlassVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_ResetTimers;
-    /// <summary>
-    /// Function: ResetTimers
-    /// </summary>
     public unsafe virtual void ResetTimers()
     {
         if (__fn_ResetTimers?.IsValid != true) __fn_ResetTimers = this.FindFunction("ResetTimers", true);
@@ -92,9 +81,6 @@ public partial class RAudioGlassVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_UnTouch;
-    /// <summary>
-    /// Function: UnTouch
-    /// </summary>
     public unsafe override void UnTouch(BmSDK.Engine.Actor Other)
     {
         if (__name_UnTouch.Index == 0) __name_UnTouch = new("UnTouch");
@@ -106,9 +92,6 @@ public partial class RAudioGlassVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_Touch;
-    /// <summary>
-    /// Function: Touch
-    /// </summary>
     public unsafe override void Touch(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
         if (__name_Touch.Index == 0) __name_Touch = new("Touch");
@@ -122,60 +105,39 @@ public partial class RAudioGlassVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: OurWindow
-    /// </summary>
     public unsafe BmSDK.BmGame.RFractureWallBase OurWindow
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RFractureWallBase>(Ptr + 472); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 472); }
     }
 
-    /// <summary>
-    /// FloatProperty: DecayTimer
-    /// </summary>
     public unsafe float DecayTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 476); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 476); }
     }
 
-    /// <summary>
-    /// StructProperty: Loc
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 Loc
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 480);
 
-    /// <summary>
-    /// FloatProperty: Rad
-    /// </summary>
     public unsafe float Rad
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 492); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 492); }
     }
 
-    /// <summary>
-    /// FloatProperty: H
-    /// </summary>
     public unsafe float H
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 496); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 496); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSetUp
-    /// </summary>
     public unsafe bool bSetUp
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 500) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 500); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 500); }
     }
 
-    /// <summary>
-    /// ComponentProperty: CylinderComponent
-    /// </summary>
     public unsafe BmSDK.Engine.CylinderComponent CylinderComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.CylinderComponent>(Ptr + 504); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RRope2EffectsUpdater<br/>
-/// (size = 52)
-/// (flags = 142610579)
-/// </summary>
 public partial class RRope2EffectsUpdater : BmSDK.BmGame.RRope2Updater, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

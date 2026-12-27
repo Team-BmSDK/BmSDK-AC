@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: AkDrawSoundRadiusComponent<br/>
-/// (size = 428)
-/// (flags = 2290102418)
-/// </summary>
 public partial class AkDrawSoundRadiusComponent : BmSDK.Engine.DrawSphereComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class AkDrawSoundRadiusComponent : BmSDK.Engine.DrawSphereCompone
         where TComponent : class, Framework.IScriptComponent<AkDrawSoundRadiusComponent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// FloatProperty: DrawScale
-    /// </summary>
     public unsafe float DrawScale
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 424); }

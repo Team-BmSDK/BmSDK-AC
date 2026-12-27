@@ -1,12 +1,9 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SeqAct_IsInObjectList<br/>
-/// (size = 208)
-/// (flags = 134226066)
+/// A IsInObjectList Action is used to test whether an object is in the referenced object list or not.
+/// <para/>
+/// The default is to check for all objects in the list. If the CheckForAllObjects is unchecked then if ANY of the objects attached to Object(s)ToTest are found, then we will set "In List" to hot
 /// </summary>
 public partial class SeqAct_IsInObjectList : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
@@ -79,7 +76,7 @@ public partial class SeqAct_IsInObjectList : BmSDK.Engine.SequenceAction, BmSDK.
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// BoolProperty: bCheckForAllObjects
+    /// Determines whether or not we check for ALL or ANY objects referenced via Object(s)ToTest
     /// </summary>
     public unsafe bool bCheckForAllObjects
     {
@@ -87,9 +84,6 @@ public partial class SeqAct_IsInObjectList : BmSDK.Engine.SequenceAction, BmSDK.
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 204); }
     }
 
-    /// <summary>
-    /// BoolProperty: bObjectFound
-    /// </summary>
     public unsafe bool bObjectFound
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204) & 2) != 0; }

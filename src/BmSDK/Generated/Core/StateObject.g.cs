@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK;
 
-/// <summary>
-/// ABSTRACT Class: StateObject<br/>
-/// (size = 48)
-/// (flags = 134217875)
-/// </summary>
 public partial class StateObject : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class StateObject : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_Disable;
-    /// <summary>
-    /// Function: Disable
-    /// </summary>
     public unsafe virtual void Disable(BmSDK.FName ProbeFunc)
     {
         if (__fn_Disable?.IsValid != true) __fn_Disable = this.FindFunction("Disable", true);
@@ -96,7 +85,7 @@ public partial class StateObject : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_ContinuedState;
     /// <summary>
-    /// Function: ContinuedState
+    /// Called on the state that is no longer paused because of a PopState().
     /// </summary>
     public unsafe virtual void ContinuedState()
     {
@@ -109,7 +98,7 @@ public partial class StateObject : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_PausedState;
     /// <summary>
-    /// Function: PausedState
+    /// Called on the state that is being paused because of a PushState().
     /// </summary>
     public unsafe virtual void PausedState()
     {
@@ -122,7 +111,7 @@ public partial class StateObject : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_PoppedState;
     /// <summary>
-    /// Function: PoppedState
+    /// Called immediately in the current state that is being popped off of the state stack, before the new state is activated.
     /// </summary>
     public unsafe virtual void PoppedState()
     {
@@ -135,7 +124,7 @@ public partial class StateObject : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_PushedState;
     /// <summary>
-    /// Function: PushedState
+    /// Called immediately in the new state that was pushed onto the state stack, before any state code is executed.
     /// </summary>
     public unsafe virtual void PushedState()
     {
@@ -148,7 +137,7 @@ public partial class StateObject : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_EndState;
     /// <summary>
-    /// Function: EndState
+    /// Called immediately before going out of the current state, while within the GotoState() call that caused the state change, and before BeginState() is called within the new state.
     /// </summary>
     public unsafe virtual void EndState(BmSDK.FName NextStateName)
     {
@@ -162,7 +151,7 @@ public partial class StateObject : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_BeginState;
     /// <summary>
-    /// Function: BeginState
+    /// Called immediately when entering a state, while within the GotoState() call that caused the state change (before any state code is executed).
     /// </summary>
     public unsafe virtual void BeginState(BmSDK.FName PreviousStateName)
     {
@@ -176,7 +165,7 @@ public partial class StateObject : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_DumpStateStack;
     /// <summary>
-    /// Function: DumpStateStack
+    /// Logs the current state stack for debugging purposes.
     /// </summary>
     public unsafe virtual void DumpStateStack()
     {
@@ -196,8 +185,15 @@ public partial class StateObject : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_PopState;
     /// <summary>
-    /// Function: PopState
+    /// Pops the current pushed state, returning execution to the previous state at the same code point. Note: PopState() will have no effect if no state has been pushed onto the stack.
+    /// <para/>
+    /// This will call PoppedState when entering the state that was just pushed on the state stack. It will not call EndState.
+    /// <br/>See: event PoppedState
+    /// <br/>See: event PausedState
     /// </summary>
+    /// <param name="bPopAll">
+    /// optionally pop all states on the stack to the originally executing one
+    /// </param>
     public unsafe virtual void PopState(bool bPopAll = default)
     {
         if (__fn_PopState?.IsValid != true) __fn_PopState = this.FindFunction("PopState", true);
@@ -217,8 +213,18 @@ public partial class StateObject : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_PushState;
     /// <summary>
-    /// Function: PushState
+    /// Pushes the new state onto the state stack, setting it as the current state until a matching PopState() is called. Note that multiple states may be pushed on top of each other. You may not push the same state multiple times.
+    /// <para/>
+    /// This will call PushedState when entering the state that was just pushed on the state stack. It will not call BeginState.
+    /// <br/>See: event PushedState
+    /// <br/>See: event ContinuedState
     /// </summary>
+    /// <param name="NewState">
+    /// name of the state to push on the stack
+    /// </param>
+    /// <param name="NewLabel">
+    /// optional name of the state label to jump to
+    /// </param>
     public unsafe virtual void PushState(BmSDK.FName NewState, BmSDK.FName NewLabel = default)
     {
         if (__fn_PushState?.IsValid != true) __fn_PushState = this.FindFunction("PushState", true);
@@ -239,8 +245,11 @@ public partial class StateObject : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetStateName;
     /// <summary>
-    /// Function: GetStateName
+    /// Returns the current state name, useful for determining current state similar to IsInState. Note: This *doesn't* work with inherited states, in that it will only compare at the lowest state level.
     /// </summary>
+    /// <returns>
+    /// Name of the current state
+    /// </returns>
     public unsafe virtual BmSDK.FName GetStateName()
     {
         if (__fn_GetStateName?.IsValid != true) __fn_GetStateName = this.FindFunction("GetStateName", true);
@@ -259,7 +268,7 @@ public partial class StateObject : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_IsChildState;
     /// <summary>
-    /// Function: IsChildState
+    /// Returns true if TestState derives from TestParentState.
     /// </summary>
     public unsafe virtual bool IsChildState(BmSDK.FName TestState, BmSDK.FName TestParentState)
     {
@@ -281,8 +290,17 @@ public partial class StateObject : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_IsInState;
     /// <summary>
-    /// Function: IsInState
+    /// Checks the current state and determines whether or not this object is actively in the specified state. Note: This does work with inherited states.
     /// </summary>
+    /// <param name="TestState">
+    /// state to check for
+    /// </param>
+    /// <param name="bTestStateStack">
+    /// check the state stack? (does *NOT* work with inherited states in the stack)
+    /// </param>
+    /// <returns>
+    /// True if currently in TestState
+    /// </returns>
     public unsafe virtual bool IsInState(BmSDK.FName TestState, bool bTestStateStack = default)
     {
         if (__fn_IsInState?.IsValid != true) __fn_IsInState = this.FindFunction("IsInState", true);
@@ -303,8 +321,20 @@ public partial class StateObject : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GotoState;
     /// <summary>
-    /// Function: GotoState
+    /// Transitions to the desired state and label if specified, generating the EndState event in the current state if applicable and BeginState in the new state, unless transitioning to the same state.
     /// </summary>
+    /// <param name="NewState">
+    /// new state to transition to
+    /// </param>
+    /// <param name="Label">
+    /// optional Label to jump to
+    /// </param>
+    /// <param name="bForceEvents">
+    /// optionally force EndState/BeginState to be called even if transitioning to the same state.
+    /// </param>
+    /// <param name="bKeepStack">
+    /// prevents state stack from being cleared
+    /// </param>
     public unsafe virtual void GotoState(BmSDK.FName NewState = default, BmSDK.FName Label = default, bool bForceEvents = default, bool bKeepStack = default)
     {
         if (__fn_GotoState?.IsValid != true) __fn_GotoState = this.FindFunction("GotoState", true);
@@ -325,9 +355,6 @@ public partial class StateObject : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// StructProperty: StateFrame
-    /// </summary>
     public unsafe System.IntPtr StateFrame
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 44); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMCombatThrownObject_StunStickDestroyed<br/>
-/// (size = 720)
-/// (flags = 8389138)
-/// </summary>
 public partial class RBMCombatThrownObject_StunStickDestroyed : BmSDK.BmGame.RBMCombatThrownObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMCombatThrownObject_StunStickDestroyed : BmSDK.BmGame.RBM
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_DoEvent;
-    /// <summary>
-    /// Function: DoEvent
-    /// </summary>
     public unsafe override void DoEvent()
     {
         if (__name_DoEvent.Index == 0) __name_DoEvent = new("DoEvent");
@@ -92,9 +81,6 @@ public partial class RBMCombatThrownObject_StunStickDestroyed : BmSDK.BmGame.RBM
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");

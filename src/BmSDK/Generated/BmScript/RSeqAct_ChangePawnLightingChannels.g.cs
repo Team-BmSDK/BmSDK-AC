@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSeqAct_ChangePawnLightingChannels<br/>
-/// (size = 212)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_ChangePawnLightingChannels : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_ChangePawnLightingChannels : BmSDK.Engine.SequenceA
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -91,18 +80,12 @@ public partial class RSeqAct_ChangePawnLightingChannels : BmSDK.Engine.SequenceA
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: P
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMPawnAI P
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMPawnAI>(Ptr + 204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// StructProperty: LightingChannels
-    /// </summary>
     public unsafe ref BmSDK.Engine.LightComponent.FLightingChannelContainer LightingChannels
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.LightComponent.FLightingChannelContainer>(Ptr + 208);
 }

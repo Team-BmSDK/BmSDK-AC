@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RRescuePointVolume<br/>
-/// (size = 480)
-/// (flags = 8389138)
-/// </summary>
 public partial class RRescuePointVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RRescuePointVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_OnToggle;
-    /// <summary>
-    /// Function: OnToggle
-    /// </summary>
     public unsafe override void OnToggle(BmSDK.Engine.SeqAct_Toggle Action)
     {
         if (__name_OnToggle.Index == 0) __name_OnToggle = new("OnToggle");
@@ -93,9 +82,6 @@ public partial class RRescuePointVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -107,9 +93,6 @@ public partial class RRescuePointVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_UnTouch;
-    /// <summary>
-    /// Function: UnTouch
-    /// </summary>
     public unsafe override void UnTouch(BmSDK.Engine.Actor Other)
     {
         if (__name_UnTouch.Index == 0) __name_UnTouch = new("UnTouch");
@@ -121,9 +104,6 @@ public partial class RRescuePointVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_Touch;
-    /// <summary>
-    /// Function: Touch
-    /// </summary>
     public unsafe override void Touch(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
         if (__name_Touch.Index == 0) __name_Touch = new("Touch");
@@ -138,9 +118,6 @@ public partial class RRescuePointVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_UnlinkToActor;
-    /// <summary>
-    /// Function: UnlinkToActor
-    /// </summary>
     public unsafe override bool UnlinkToActor(BmSDK.Engine.Actor LinkTarget)
     {
         if (__name_UnlinkToActor.Index == 0) __name_UnlinkToActor = new("UnlinkToActor");
@@ -152,9 +129,6 @@ public partial class RRescuePointVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_LinkToActor;
-    /// <summary>
-    /// Function: LinkToActor
-    /// </summary>
     public unsafe override bool LinkToActor(BmSDK.Engine.Actor LinkTarget)
     {
         if (__name_LinkToActor.Index == 0) __name_LinkToActor = new("LinkToActor");
@@ -165,18 +139,12 @@ public partial class RRescuePointVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
-    /// <summary>
-    /// ObjectProperty: RescuePoint
-    /// </summary>
     public unsafe BmSDK.BmGame.RRescuePoint RescuePoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RRescuePoint>(Ptr + 472); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 472); }
     }
 
-    /// <summary>
-    /// BoolProperty: ClearRescuePointOnLeavingVolume
-    /// </summary>
     public unsafe bool ClearRescuePointOnLeavingVolume
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 476) & 1) != 0; }

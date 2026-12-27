@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: RAnimZip_Settings<br/>
-/// (size = 404)
-/// (flags = 134221970)
-/// </summary>
 public partial class RAnimZip_Settings : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,324 +70,198 @@ public partial class RAnimZip_Settings : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RAnimZip_Settings>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// FloatProperty: CompressionAmount
-    /// </summary>
     public unsafe float CompressionAmount
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 44); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// BoolProperty: StripTracksIfSameAsReferencePose
-    /// </summary>
     public unsafe bool StripTracksIfSameAsReferencePose
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 48); }
     }
 
-    /// <summary>
-    /// BoolProperty: EnableAdaptiveDownsample
-    /// </summary>
     public unsafe bool EnableAdaptiveDownsample
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 48); }
     }
 
-    /// <summary>
-    /// BoolProperty: ForceDownsample_Enabled
-    /// </summary>
     public unsafe bool ForceDownsample_Enabled
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 48); }
     }
 
-    /// <summary>
-    /// BoolProperty: EnableAdaptiveDownsampleEnergy
-    /// </summary>
     public unsafe bool EnableAdaptiveDownsampleEnergy
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 48); }
     }
 
-    /// <summary>
-    /// BoolProperty: EnableRotationRetargeting
-    /// </summary>
     public unsafe bool EnableRotationRetargeting
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 48); }
     }
 
-    /// <summary>
-    /// BoolProperty: ForceRotationCodec_Enabled
-    /// </summary>
     public unsafe bool ForceRotationCodec_Enabled
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48) & 32) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 48); }
     }
 
-    /// <summary>
-    /// BoolProperty: ForceTranslationScaleCodec_Enabled
-    /// </summary>
     public unsafe bool ForceTranslationScaleCodec_Enabled
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48) & 64) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48); var newMask = value ? (currentMask | 64) : (currentMask & ~64); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 48); }
     }
 
-    /// <summary>
-    /// BoolProperty: EnableCharacterOptimisations
-    /// </summary>
     public unsafe bool EnableCharacterOptimisations
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48) & 128) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48); var newMask = value ? (currentMask | 128) : (currentMask & ~128); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 48); }
     }
 
-    /// <summary>
-    /// BoolProperty: EnableCapeOptimisations
-    /// </summary>
     public unsafe bool EnableCapeOptimisations
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48) & 256) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48); var newMask = value ? (currentMask | 256) : (currentMask & ~256); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 48); }
     }
 
-    /// <summary>
-    /// BoolProperty: Log
-    /// </summary>
     public unsafe bool Log
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48) & 512) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48); var newMask = value ? (currentMask | 512) : (currentMask & ~512); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 48); }
     }
 
-    /// <summary>
-    /// ArrayProperty: AdaptiveDownsampleDivisors
-    /// </summary>
     public unsafe BmSDK.TArray<int> AdaptiveDownsampleDivisors
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 52); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 52); }
     }
 
-    /// <summary>
-    /// ArrayProperty: AdaptiveDownsampleNumbers
-    /// </summary>
     public unsafe BmSDK.TArray<int> AdaptiveDownsampleNumbers
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 64); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 64); }
     }
 
-    /// <summary>
-    /// FloatProperty: ForceDownsample
-    /// </summary>
     public unsafe float ForceDownsample
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 76); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 76); }
     }
 
-    /// <summary>
-    /// FloatProperty: AdaptiveDownsampleEnergyLowScale
-    /// </summary>
     public unsafe float AdaptiveDownsampleEnergyLowScale
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 80); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 80); }
     }
 
-    /// <summary>
-    /// FloatProperty: AdaptiveDownsampleEnergyHighScale
-    /// </summary>
     public unsafe float AdaptiveDownsampleEnergyHighScale
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 84); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 84); }
     }
 
-    /// <summary>
-    /// FloatProperty: AdaptiveDownsampleEnergyPower
-    /// </summary>
     public unsafe float AdaptiveDownsampleEnergyPower
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 88); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 88); }
     }
 
-    /// <summary>
-    /// StructProperty: DefaultTrackSettings
-    /// </summary>
     public unsafe ref BmSDK.Engine.RAnimZip_Settings.FAnimZipTrackSettings DefaultTrackSettings
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.RAnimZip_Settings.FAnimZipTrackSettings>(Ptr + 92);
 
-    /// <summary>
-    /// ArrayProperty: ForcedTrackSettings
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.RAnimZip_Settings.FAnimZipNamedTrackSettings> ForcedTrackSettings
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.RAnimZip_Settings.FAnimZipNamedTrackSettings>>(Ptr + 108); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 108); }
     }
 
-    /// <summary>
-    /// StructProperty: MotionTrackSettings
-    /// </summary>
     public unsafe ref BmSDK.Engine.RAnimZip_Settings.FAnimZipTrackSettings MotionTrackSettings
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.RAnimZip_Settings.FAnimZipTrackSettings>(Ptr + 120);
 
-    /// <summary>
-    /// ByteProperty: ForceRotationCodec
-    /// </summary>
     public unsafe BmSDK.Engine.RAnimZip_Settings.EAnimZipRotationCodec ForceRotationCodec
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RAnimZip_Settings.EAnimZipRotationCodec>(Ptr + 136); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 136); }
     }
 
-    /// <summary>
-    /// ByteProperty: ForceTranslationScaleCodec
-    /// </summary>
     public unsafe BmSDK.Engine.RAnimZip_Settings.EAnimZipTranslationScaleCodec ForceTranslationScaleCodec
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RAnimZip_Settings.EAnimZipTranslationScaleCodec>(Ptr + 137); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 137); }
     }
 
-    /// <summary>
-    /// ArrayProperty: DisableRotationCodecs
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.RAnimZip_Settings.EAnimZipRotationCodec> DisableRotationCodecs
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.RAnimZip_Settings.EAnimZipRotationCodec>>(Ptr + 140); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 140); }
     }
 
-    /// <summary>
-    /// ArrayProperty: DisableTranslationScaleCodecs
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.RAnimZip_Settings.EAnimZipTranslationScaleCodec> DisableTranslationScaleCodecs
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.RAnimZip_Settings.EAnimZipTranslationScaleCodec>>(Ptr + 152); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 152); }
     }
 
-    /// <summary>
-    /// StructProperty: CharacterTrackSettings
-    /// </summary>
     public unsafe ref BmSDK.Engine.RAnimZip_Settings.FAnimZipTrackSettings CharacterTrackSettings
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.RAnimZip_Settings.FAnimZipTrackSettings>(Ptr + 164);
 
-    /// <summary>
-    /// StructProperty: CharacterTrackSettings_Bip01
-    /// </summary>
     public unsafe ref BmSDK.Engine.RAnimZip_Settings.FAnimZipTrackSettings CharacterTrackSettings_Bip01
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.RAnimZip_Settings.FAnimZipTrackSettings>(Ptr + 180);
 
-    /// <summary>
-    /// StructProperty: CharacterTrackSettings_Pelvis
-    /// </summary>
     public unsafe ref BmSDK.Engine.RAnimZip_Settings.FAnimZipTrackSettings CharacterTrackSettings_Pelvis
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.RAnimZip_Settings.FAnimZipTrackSettings>(Ptr + 196);
 
-    /// <summary>
-    /// StructProperty: CharacterTrackSettings_Spine
-    /// </summary>
     public unsafe ref BmSDK.Engine.RAnimZip_Settings.FAnimZipTrackSettings CharacterTrackSettings_Spine
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.RAnimZip_Settings.FAnimZipTrackSettings>(Ptr + 212);
 
-    /// <summary>
-    /// StructProperty: CharacterTrackSettings_Face
-    /// </summary>
     public unsafe ref BmSDK.Engine.RAnimZip_Settings.FAnimZipTrackSettings CharacterTrackSettings_Face
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.RAnimZip_Settings.FAnimZipTrackSettings>(Ptr + 228);
 
-    /// <summary>
-    /// StructProperty: CharacterTrackSettings_Head
-    /// </summary>
     public unsafe ref BmSDK.Engine.RAnimZip_Settings.FAnimZipTrackSettings CharacterTrackSettings_Head
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.RAnimZip_Settings.FAnimZipTrackSettings>(Ptr + 244);
 
-    /// <summary>
-    /// StructProperty: CharacterTrackSettings_Clavicle
-    /// </summary>
     public unsafe ref BmSDK.Engine.RAnimZip_Settings.FAnimZipTrackSettings CharacterTrackSettings_Clavicle
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.RAnimZip_Settings.FAnimZipTrackSettings>(Ptr + 260);
 
-    /// <summary>
-    /// StructProperty: CharacterTrackSettings_Arm
-    /// </summary>
     public unsafe ref BmSDK.Engine.RAnimZip_Settings.FAnimZipTrackSettings CharacterTrackSettings_Arm
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.RAnimZip_Settings.FAnimZipTrackSettings>(Ptr + 276);
 
-    /// <summary>
-    /// StructProperty: CharacterTrackSettings_Hand
-    /// </summary>
     public unsafe ref BmSDK.Engine.RAnimZip_Settings.FAnimZipTrackSettings CharacterTrackSettings_Hand
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.RAnimZip_Settings.FAnimZipTrackSettings>(Ptr + 292);
 
-    /// <summary>
-    /// StructProperty: CharacterTrackSettings_Finger
-    /// </summary>
     public unsafe ref BmSDK.Engine.RAnimZip_Settings.FAnimZipTrackSettings CharacterTrackSettings_Finger
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.RAnimZip_Settings.FAnimZipTrackSettings>(Ptr + 308);
 
-    /// <summary>
-    /// StructProperty: CharacterTrackSettings_Gundummy
-    /// </summary>
     public unsafe ref BmSDK.Engine.RAnimZip_Settings.FAnimZipTrackSettings CharacterTrackSettings_Gundummy
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.RAnimZip_Settings.FAnimZipTrackSettings>(Ptr + 324);
 
-    /// <summary>
-    /// StructProperty: CharacterTrackSettings_Leg
-    /// </summary>
     public unsafe ref BmSDK.Engine.RAnimZip_Settings.FAnimZipTrackSettings CharacterTrackSettings_Leg
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.RAnimZip_Settings.FAnimZipTrackSettings>(Ptr + 340);
 
-    /// <summary>
-    /// StructProperty: CharacterTrackSettings_Foot
-    /// </summary>
     public unsafe ref BmSDK.Engine.RAnimZip_Settings.FAnimZipTrackSettings CharacterTrackSettings_Foot
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.RAnimZip_Settings.FAnimZipTrackSettings>(Ptr + 356);
 
-    /// <summary>
-    /// StructProperty: CharacterTrackSettings_Toe
-    /// </summary>
     public unsafe ref BmSDK.Engine.RAnimZip_Settings.FAnimZipTrackSettings CharacterTrackSettings_Toe
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.RAnimZip_Settings.FAnimZipTrackSettings>(Ptr + 372);
 
-    /// <summary>
-    /// StructProperty: CapeTrackSettings
-    /// </summary>
     public unsafe ref BmSDK.Engine.RAnimZip_Settings.FAnimZipTrackSettings CapeTrackSettings
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.RAnimZip_Settings.FAnimZipTrackSettings>(Ptr + 388);
 
-    /// <summary>
-    /// Struct: FAnimZipNamedTrackSettings
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FAnimZipNamedTrackSettings
     {
-        /// <summary>
-        /// NameProperty: TrackName
-        /// </summary>
         public unsafe BmSDK.FName TrackName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: Settings
-        /// </summary>
         public unsafe BmSDK.Engine.RAnimZip_Settings.FAnimZipTrackSettings Settings
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RAnimZip_Settings.FAnimZipTrackSettings>(Ptr + 8); }; }
@@ -403,24 +269,15 @@ public partial class RAnimZip_Settings : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FAnimZipTrackSettings
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FAnimZipTrackSettings
     {
-        /// <summary>
-        /// StructProperty: ErrorBounds
-        /// </summary>
         public unsafe BmSDK.Engine.RAnimZip_Settings.FAnimZipErrorBounds ErrorBounds
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RAnimZip_Settings.FAnimZipErrorBounds>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: AllowRotationRetargeting
-        /// </summary>
         public unsafe bool AllowRotationRetargeting
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 12) & 1) != 0; }; }
@@ -428,33 +285,21 @@ public partial class RAnimZip_Settings : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FAnimZipErrorBounds
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FAnimZipErrorBounds
     {
-        /// <summary>
-        /// FloatProperty: Rotation
-        /// </summary>
         public unsafe float Rotation
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: Translation
-        /// </summary>
         public unsafe float Translation
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: Scale
-        /// </summary>
         public unsafe float Scale
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 8); }; }
@@ -462,9 +307,6 @@ public partial class RAnimZip_Settings : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Enum: EAnimZipTranslationScaleCodec
-    /// </summary>
     public enum EAnimZipTranslationScaleCodec : byte
     {
         AZTSC_Float_128 = 0,
@@ -474,9 +316,6 @@ public partial class RAnimZip_Settings : BmSDK.GameObject, BmSDK.IGameObject
         AZTSC_MAX = 4,
     }
 
-    /// <summary>
-    /// Enum: EAnimZipRotationCodec
-    /// </summary>
     public enum EAnimZipRotationCodec : byte
     {
         AZRC_QuatMax_48 = 0,
@@ -489,9 +328,6 @@ public partial class RAnimZip_Settings : BmSDK.GameObject, BmSDK.IGameObject
         AZRC_MAX = 7,
     }
 
-    /// <summary>
-    /// Enum: EAnimZipPreset
-    /// </summary>
     public enum EAnimZipPreset : byte
     {
         AZP_Default = 0,

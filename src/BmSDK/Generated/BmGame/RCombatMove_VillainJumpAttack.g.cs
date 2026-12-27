@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCombatMove_VillainJumpAttack<br/>
-/// (size = 504)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_VillainJumpAttack : BmSDK.BmGame.RCombatMove_VillainAttack, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_VillainJumpAttack : BmSDK.BmGame.RCombatMove_Vi
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ExitMove;
-    /// <summary>
-    /// Function: ExitMove
-    /// </summary>
     public unsafe override void ExitMove()
     {
         if (__name_ExitMove.Index == 0) __name_ExitMove = new("ExitMove");
@@ -92,9 +81,6 @@ public partial class RCombatMove_VillainJumpAttack : BmSDK.BmGame.RCombatMove_Vi
     }
 
     private static BmSDK.FName __name_CanBeTargettedByPlayer;
-    /// <summary>
-    /// Function: CanBeTargettedByPlayer
-    /// </summary>
     public unsafe override bool CanBeTargettedByPlayer(BmSDK.BmGame.RPawnCombat TestPawn, BmSDK.Class DamageType)
     {
         if (__name_CanBeTargettedByPlayer.Index == 0) __name_CanBeTargettedByPlayer = new("CanBeTargettedByPlayer");
@@ -107,9 +93,6 @@ public partial class RCombatMove_VillainJumpAttack : BmSDK.BmGame.RCombatMove_Vi
     }
 
     private static BmSDK.FName __name_IsAttacking;
-    /// <summary>
-    /// Function: IsAttacking
-    /// </summary>
     public unsafe override bool IsAttacking()
     {
         if (__name_IsAttacking.Index == 0) __name_IsAttacking = new("IsAttacking");
@@ -120,9 +103,6 @@ public partial class RCombatMove_VillainJumpAttack : BmSDK.BmGame.RCombatMove_Vi
     }
 
     private static BmSDK.Function __fn_GetLandPositionAndRotation;
-    /// <summary>
-    /// Function: GetLandPositionAndRotation
-    /// </summary>
     public unsafe virtual void GetLandPositionAndRotation(out System.Numerics.Vector3 LandPosition, out BmSDK.Rotator LandRotation)
     {
         if (__fn_GetLandPositionAndRotation?.IsValid != true) __fn_GetLandPositionAndRotation = this.FindFunction("GetLandPositionAndRotation", true);
@@ -135,9 +115,6 @@ public partial class RCombatMove_VillainJumpAttack : BmSDK.BmGame.RCombatMove_Vi
     }
 
     private static BmSDK.Function __fn_BeginAttackMove;
-    /// <summary>
-    /// Function: BeginAttackMove
-    /// </summary>
     public unsafe virtual void BeginAttackMove()
     {
         if (__fn_BeginAttackMove?.IsValid != true) __fn_BeginAttackMove = this.FindFunction("BeginAttackMove", true);
@@ -148,9 +125,6 @@ public partial class RCombatMove_VillainJumpAttack : BmSDK.BmGame.RCombatMove_Vi
     }
 
     private static BmSDK.Function __fn_UpdateJumpAnim;
-    /// <summary>
-    /// Function: UpdateJumpAnim
-    /// </summary>
     public unsafe virtual void UpdateJumpAnim()
     {
         if (__fn_UpdateJumpAnim?.IsValid != true) __fn_UpdateJumpAnim = this.FindFunction("UpdateJumpAnim", true);
@@ -161,9 +135,6 @@ public partial class RCombatMove_VillainJumpAttack : BmSDK.BmGame.RCombatMove_Vi
     }
 
     private static BmSDK.Function __fn_PlayJumpAnim;
-    /// <summary>
-    /// Function: PlayJumpAnim
-    /// </summary>
     public unsafe virtual void PlayJumpAnim()
     {
         if (__fn_PlayJumpAnim?.IsValid != true) __fn_PlayJumpAnim = this.FindFunction("PlayJumpAnim", true);
@@ -174,9 +145,6 @@ public partial class RCombatMove_VillainJumpAttack : BmSDK.BmGame.RCombatMove_Vi
     }
 
     private static BmSDK.FName __name_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe override void Initialise()
     {
         if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");
@@ -186,24 +154,15 @@ public partial class RCombatMove_VillainJumpAttack : BmSDK.BmGame.RCombatMove_Vi
         return;
     }
 
-    /// <summary>
-    /// StructProperty: JumpAnimID
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId JumpAnimID
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 484);
 
-    /// <summary>
-    /// NameProperty: JumpAnimName
-    /// </summary>
     public unsafe BmSDK.FName JumpAnimName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 488); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 488); }
     }
 
-    /// <summary>
-    /// NameProperty: StrikeAnimName
-    /// </summary>
     public unsafe BmSDK.FName StrikeAnimName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 496); }

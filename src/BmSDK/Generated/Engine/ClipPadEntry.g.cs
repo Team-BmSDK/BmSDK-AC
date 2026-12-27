@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: ClipPadEntry<br/>
-/// (size = 68)
-/// (flags = 134217874)
+/// A block of text that can be pasted into the level.
 /// </summary>
 public partial class ClipPadEntry : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class ClipPadEntry : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StrProperty: Title
+    /// User specified name
     /// </summary>
     public unsafe BmSDK.FString Title
     {
@@ -88,7 +83,7 @@ public partial class ClipPadEntry : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StrProperty: Text
+    /// The text copied/pasted
     /// </summary>
     public unsafe BmSDK.FString Text
     {

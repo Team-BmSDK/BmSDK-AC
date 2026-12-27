@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: CurveEdPresetCurve<br/>
-/// (size = 68)
-/// (flags = 134222002)
+/// A preset curve data object
 /// </summary>
 public partial class CurveEdPresetCurve : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class CurveEdPresetCurve : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StrProperty: CurveName
+    /// Name of the curve
     /// </summary>
     public unsafe BmSDK.FString CurveName
     {
@@ -88,7 +83,7 @@ public partial class CurveEdPresetCurve : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: Points
+    /// The points of the curve
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.CurveEdPresetCurve.FPresetGeneratedPoint> Points
     {
@@ -97,59 +92,41 @@ public partial class CurveEdPresetCurve : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FPresetGeneratedPoint
+    /// Preset Generated Point
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FPresetGeneratedPoint
     {
-        /// <summary>
-        /// FloatProperty: KeyIn
-        /// </summary>
         public unsafe float KeyIn
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: KeyOut
-        /// </summary>
         public unsafe float KeyOut
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: TangentsValid
-        /// </summary>
         public unsafe bool TangentsValid
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 8) & 1) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 8); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: TangentIn
-        /// </summary>
         public unsafe float TangentIn
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: TangentOut
-        /// </summary>
         public unsafe float TangentOut
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 16); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: IntepMode
-        /// </summary>
         public unsafe BmSDK.GameObject.EInterpCurveMode IntepMode
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.EInterpCurveMode>(Ptr + 20); }; }

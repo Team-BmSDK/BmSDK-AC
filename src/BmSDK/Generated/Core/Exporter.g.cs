@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK;
 
 /// <summary>
-/// ABSTRACT Class: Exporter<br/>
-/// (size = 84)
-/// (flags = 268435593)
+/// An object responsible for exporting other objects to archives (files).
 /// </summary>
 public partial class Exporter : BmSDK.GameObject, BmSDK.IGameObject
 {

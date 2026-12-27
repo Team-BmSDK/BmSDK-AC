@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqVar_RandomInt<br/>
-/// (size = 140)
-/// (flags = 134217874)
-/// </summary>
 public partial class SeqVar_RandomInt : BmSDK.Engine.SeqVar_Int, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class SeqVar_RandomInt : BmSDK.Engine.SeqVar_Int, BmSDK.IGameObje
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// IntProperty: Min
+    /// Min value for randomness
     /// </summary>
     public unsafe int Min
     {
@@ -88,7 +80,7 @@ public partial class SeqVar_RandomInt : BmSDK.Engine.SeqVar_Int, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// IntProperty: Max
+    /// Max value for randomness
     /// </summary>
     public unsafe int Max
     {

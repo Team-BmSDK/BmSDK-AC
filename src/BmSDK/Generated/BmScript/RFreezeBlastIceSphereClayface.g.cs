@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RFreezeBlastIceSphereClayface<br/>
-/// (size = 476)
-/// (flags = 8389138)
-/// </summary>
 public partial class RFreezeBlastIceSphereClayface : BmSDK.BmScript.RFreezeBlastIceSphere, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

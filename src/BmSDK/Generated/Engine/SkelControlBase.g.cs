@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: SkelControlBase<br/>
-/// (size = 172)
-/// (flags = 142606483)
+/// Abstract base class for a skeletal controller.
+/// <br/>A SkelControl is a module that can modify the position or orientation of a set of bones in a skeletal mesh in some programmtic way.
 /// </summary>
 public partial class SkelControlBase : BmSDK.Engine.AnimObject, BmSDK.IGameObject
 {
@@ -75,7 +71,7 @@ public partial class SkelControlBase : BmSDK.Engine.AnimObject, BmSDK.IGameObjec
 
     private static BmSDK.FName __name_TickSkelControl;
     /// <summary>
-    /// Function: TickSkelControl
+    /// Called every tick if bShouldTickInScript is true
     /// </summary>
     public unsafe virtual void TickSkelControl(float DeltaTime, BmSDK.Engine.SkeletalMeshComponent SkelComp)
     {
@@ -89,7 +85,7 @@ public partial class SkelControlBase : BmSDK.Engine.AnimObject, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// NameProperty: ControlName
+    /// Name used to identify this SkelControl.
     /// </summary>
     public unsafe BmSDK.FName ControlName
     {
@@ -98,7 +94,7 @@ public partial class SkelControlBase : BmSDK.Engine.AnimObject, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// FloatProperty: ControlStrength
+    /// Used to control how much affect this SkelControl has. 1.0 means fully active, 0.0 means have no affect. Exactly how the control ramps up depends on the specific control type.
     /// </summary>
     public unsafe float ControlStrength
     {
@@ -107,7 +103,7 @@ public partial class SkelControlBase : BmSDK.Engine.AnimObject, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// FloatProperty: BlendInTime
+    /// When calling SetActive passing in 'true', indicates how many seconds to take to reach a ControlStrength of 1.0.
     /// </summary>
     public unsafe float BlendInTime
     {
@@ -116,7 +112,7 @@ public partial class SkelControlBase : BmSDK.Engine.AnimObject, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// FloatProperty: BlendOutTime
+    /// When calling SetActive passing in 'false', indicates how many seconds to take to reach a ControlStrength of 0.0.
     /// </summary>
     public unsafe float BlendOutTime
     {
@@ -125,7 +121,7 @@ public partial class SkelControlBase : BmSDK.Engine.AnimObject, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// ByteProperty: BlendType
+    /// Easy in/out
     /// </summary>
     public unsafe BmSDK.GameObject.AlphaBlendType BlendType
     {
@@ -134,7 +130,7 @@ public partial class SkelControlBase : BmSDK.Engine.AnimObject, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// BoolProperty: bPostPhysicsController
+    /// If TRUE, this controller will be applied AFTER physics has been run, as part of the process of blending physics into the graphics skeleton.
     /// </summary>
     public unsafe bool bPostPhysicsController
     {
@@ -143,7 +139,7 @@ public partial class SkelControlBase : BmSDK.Engine.AnimObject, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// BoolProperty: bSetStrengthFromAnimNode
+    /// If true, Strength will be the same as given AnimNode(s). This is to make transitions easier between nodes and Controllers.
     /// </summary>
     public unsafe bool bSetStrengthFromAnimNode
     {
@@ -151,9 +147,6 @@ public partial class SkelControlBase : BmSDK.Engine.AnimObject, BmSDK.IGameObjec
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 104); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 104); }
     }
 
-    /// <summary>
-    /// BoolProperty: bInitializedCachedNodeList
-    /// </summary>
     public unsafe bool bInitializedCachedNodeList
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 104) & 4) != 0; }
@@ -161,7 +154,7 @@ public partial class SkelControlBase : BmSDK.Engine.AnimObject, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// BoolProperty: bControlledByAnimMetada
+    /// if TRUE, weight default to 0, and metadata in animation will enable the node based on animation weight.
     /// </summary>
     public unsafe bool bControlledByAnimMetada
     {
@@ -170,7 +163,7 @@ public partial class SkelControlBase : BmSDK.Engine.AnimObject, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// BoolProperty: bPropagateSetActive
+    /// If true, calling SetSkelControlActive on this node will call SetSkelControlActive on the next one in the chain as well.
     /// </summary>
     public unsafe bool bPropagateSetActive
     {
@@ -179,7 +172,9 @@ public partial class SkelControlBase : BmSDK.Engine.AnimObject, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// BoolProperty: bIgnoreWhenNotRendered
+    /// whether this control should be ignored if the SkeletalMeshComponent being composed hasn't been rendered recently
+    /// <para/>
+    /// Note: this can be forced by the SkeletalMeshComponent's bIgnoreControllersWhenNotRendered flag
     /// </summary>
     public unsafe bool bIgnoreWhenNotRendered
     {
@@ -188,7 +183,7 @@ public partial class SkelControlBase : BmSDK.Engine.AnimObject, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// BoolProperty: bShouldTickInScript
+    /// Whether this skeletal controller should call the script TickSkelControl() event when ticked
     /// </summary>
     public unsafe bool bShouldTickInScript
     {
@@ -197,7 +192,7 @@ public partial class SkelControlBase : BmSDK.Engine.AnimObject, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// BoolProperty: bEnableEaseInOut
+    /// This will change to BlendType in general
     /// </summary>
     public unsafe bool bEnableEaseInOut
     {
@@ -206,7 +201,7 @@ public partial class SkelControlBase : BmSDK.Engine.AnimObject, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// FloatProperty: StrengthTarget
+    /// This is the slider bare at the bottom of the control. Strength towards which we are currently ramping. This is used in the anim tree.
     /// </summary>
     public unsafe float StrengthTarget
     {
@@ -215,7 +210,7 @@ public partial class SkelControlBase : BmSDK.Engine.AnimObject, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// FloatProperty: BlendTimeToGo
+    /// Amount of time left in the currently active blend.
     /// </summary>
     public unsafe float BlendTimeToGo
     {
@@ -224,7 +219,7 @@ public partial class SkelControlBase : BmSDK.Engine.AnimObject, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// ArrayProperty: StrengthAnimNodeNameList
+    /// List of AnimNode names, to get Strength from
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> StrengthAnimNodeNameList
     {
@@ -233,7 +228,7 @@ public partial class SkelControlBase : BmSDK.Engine.AnimObject, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// ArrayProperty: CachedNodeList
+    /// Cached list of nodes to get strength from
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.AnimNode> CachedNodeList
     {
@@ -242,7 +237,7 @@ public partial class SkelControlBase : BmSDK.Engine.AnimObject, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// FloatProperty: AnimMetadataWeight
+    /// Node weight when controlled by AnimMetadata
     /// </summary>
     public unsafe float AnimMetadataWeight
     {
@@ -251,7 +246,7 @@ public partial class SkelControlBase : BmSDK.Engine.AnimObject, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// IntProperty: AnimMetaDataUpdateTag
+    /// Tag to update MetaData
     /// </summary>
     public unsafe int AnimMetaDataUpdateTag
     {
@@ -260,7 +255,7 @@ public partial class SkelControlBase : BmSDK.Engine.AnimObject, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// FloatProperty: BoneScale
+    /// This scaling is applied to the bone that this control is acting upon.
     /// </summary>
     public unsafe float BoneScale
     {
@@ -269,7 +264,7 @@ public partial class SkelControlBase : BmSDK.Engine.AnimObject, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// IntProperty: ControlTickTag
+    /// Used to ensure we don't tick this SkelControl twice, if used in multiple different control chains. Compared against the SkeletalMeshComponent TickTag.
     /// </summary>
     public unsafe int ControlTickTag
     {
@@ -278,7 +273,7 @@ public partial class SkelControlBase : BmSDK.Engine.AnimObject, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// IntProperty: IgnoreAtOrAboveLOD
+    /// If the LOD of this skeletal mesh is at or above this LOD, then this SkelControl will not be applied.
     /// </summary>
     public unsafe int IgnoreAtOrAboveLOD
     {
@@ -287,7 +282,7 @@ public partial class SkelControlBase : BmSDK.Engine.AnimObject, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// ObjectProperty: NextControl
+    /// Next SkelControl in the linked list.
     /// </summary>
     public unsafe BmSDK.Engine.SkelControlBase NextControl
     {
@@ -296,7 +291,7 @@ public partial class SkelControlBase : BmSDK.Engine.AnimObject, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// IntProperty: ControlPosX
+    /// Used by editor.
     /// </summary>
     public unsafe int ControlPosX
     {
@@ -305,7 +300,7 @@ public partial class SkelControlBase : BmSDK.Engine.AnimObject, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// IntProperty: ControlPosY
+    /// Used by editor.
     /// </summary>
     public unsafe int ControlPosY
     {
@@ -314,17 +309,38 @@ public partial class SkelControlBase : BmSDK.Engine.AnimObject, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// Enum: EBoneControlSpace
+    /// Enum for controlling which reference frame a controller is applied in.
     /// </summary>
     public enum EBoneControlSpace : byte
     {
+        /// <summary>
+        /// Set absolute position of bone in world space.
+        /// </summary>
         BCS_WorldSpace = 0,
+        /// <summary>
+        /// Set position of bone in Actor's reference frame.
+        /// </summary>
         BCS_ActorSpace = 1,
+        /// <summary>
+        /// Set position of bone in SkeletalMeshComponent's reference frame.
+        /// </summary>
         BCS_ComponentSpace = 2,
+        /// <summary>
+        /// Set position of bone relative to parent bone.
+        /// </summary>
         BCS_ParentBoneSpace = 3,
+        /// <summary>
+        /// Set position of bone in its own reference frame.
+        /// </summary>
         BCS_BoneSpace = 4,
         BCS_BoneSpaceTranslationComponentSpaceRotation = 5,
+        /// <summary>
+        /// Set position of bone in the reference frame of another bone.
+        /// </summary>
         BCS_OtherBoneSpace = 6,
+        /// <summary>
+        /// Set position of socket/bone in Owner's Base Mesh. This is useful when this IK has to attach to the base mesh's specific location.
+        /// </summary>
         BCS_BaseMeshSpace = 7,
         BCS_MAX = 8,
     }

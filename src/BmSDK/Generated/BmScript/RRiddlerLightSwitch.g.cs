@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RRiddlerLightSwitch<br/>
-/// (size = 584)
-/// (flags = 8389138)
-/// </summary>
 public partial class RRiddlerLightSwitch : BmSDK.BmGame.RInteractableItem, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RRiddlerLightSwitch : BmSDK.BmGame.RInteractableItem, BmSDK
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_TakeDamage;
-    /// <summary>
-    /// Function: TakeDamage
-    /// </summary>
     public unsafe override void TakeDamage(int Damage, BmSDK.Engine.Controller InstigatedBy, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 Momentum, BmSDK.Class DamageType, BmSDK.Engine.Actor.FTraceHitInfo HitInfo = default, BmSDK.Engine.Actor DamageCauser = default)
     {
         if (__name_TakeDamage.Index == 0) __name_TakeDamage = new("TakeDamage");
@@ -99,9 +88,6 @@ public partial class RRiddlerLightSwitch : BmSDK.BmGame.RInteractableItem, BmSDK
     }
 
     private static BmSDK.FName __name_IsActive;
-    /// <summary>
-    /// Function: IsActive
-    /// </summary>
     public unsafe override bool IsActive(BmSDK.BmGame.RPlayerController PC)
     {
         if (__name_IsActive.Index == 0) __name_IsActive = new("IsActive");
@@ -113,9 +99,6 @@ public partial class RRiddlerLightSwitch : BmSDK.BmGame.RInteractableItem, BmSDK
     }
 
     private static BmSDK.FName __name_IsBatarangable;
-    /// <summary>
-    /// Function: IsBatarangable
-    /// </summary>
     public unsafe override bool IsBatarangable()
     {
         if (__name_IsBatarangable.Index == 0) __name_IsBatarangable = new("IsBatarangable");
@@ -126,9 +109,6 @@ public partial class RRiddlerLightSwitch : BmSDK.BmGame.RInteractableItem, BmSDK
     }
 
     private static BmSDK.FName __name_Interact;
-    /// <summary>
-    /// Function: Interact
-    /// </summary>
     public unsafe override void Interact(BmSDK.BmGame.RPlayerController PC)
     {
         if (__name_Interact.Index == 0) __name_Interact = new("Interact");
@@ -140,9 +120,6 @@ public partial class RRiddlerLightSwitch : BmSDK.BmGame.RInteractableItem, BmSDK
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -153,9 +130,6 @@ public partial class RRiddlerLightSwitch : BmSDK.BmGame.RInteractableItem, BmSDK
     }
 
     private static BmSDK.Function __fn_BeginFlash;
-    /// <summary>
-    /// Function: BeginFlash
-    /// </summary>
     public unsafe virtual void BeginFlash()
     {
         if (__fn_BeginFlash?.IsValid != true) __fn_BeginFlash = this.FindFunction("BeginFlash", true);
@@ -166,9 +140,6 @@ public partial class RRiddlerLightSwitch : BmSDK.BmGame.RInteractableItem, BmSDK
     }
 
     private static BmSDK.Function __fn_ChangeLight;
-    /// <summary>
-    /// Function: ChangeLight
-    /// </summary>
     public unsafe virtual void ChangeLight(bool bNewState)
     {
         if (__fn_ChangeLight?.IsValid != true) __fn_ChangeLight = this.FindFunction("ChangeLight", true);
@@ -179,36 +150,24 @@ public partial class RRiddlerLightSwitch : BmSDK.BmGame.RInteractableItem, BmSDK
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: STC
-    /// </summary>
     public unsafe BmSDK.BmScript.RSeqAct_RiddlerShootingRangeController STC
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RSeqAct_RiddlerShootingRangeController>(Ptr + 568); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 568); }
     }
 
-    /// <summary>
-    /// BoolProperty: bLightOn
-    /// </summary>
     public unsafe bool bLightOn
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 572) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 572); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 572); }
     }
 
-    /// <summary>
-    /// ObjectProperty: LightMat
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInstanceConstant LightMat
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInstanceConstant>(Ptr + 576); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 576); }
     }
 
-    /// <summary>
-    /// ComponentProperty: GlowDot
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystemComponent GlowDot
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystemComponent>(Ptr + 580); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: DrawPylonRadiusComponent<br/>
-/// (size = 424)
-/// (flags = 2290102418)
-/// </summary>
 public partial class DrawPylonRadiusComponent : BmSDK.Engine.DrawSphereComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

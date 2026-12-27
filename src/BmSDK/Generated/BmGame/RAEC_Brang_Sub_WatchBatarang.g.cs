@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAEC_Brang_Sub_WatchBatarang<br/>
-/// (size = 472)
-/// (flags = 8388626)
-/// </summary>
 public partial class RAEC_Brang_Sub_WatchBatarang : BmSDK.BmGame.RAlertEventCoordinatorBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RAEC_Brang_Sub_WatchBatarang : BmSDK.BmGame.RAlertEventCoor
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_AdjustWatchPointForFloor;
-    /// <summary>
-    /// Function: AdjustWatchPointForFloor
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 AdjustWatchPointForFloor(System.Numerics.Vector3 CurrentPoint)
     {
         if (__name_AdjustWatchPointForFloor.Index == 0) __name_AdjustWatchPointForFloor = new("AdjustWatchPointForFloor");
@@ -93,9 +82,6 @@ public partial class RAEC_Brang_Sub_WatchBatarang : BmSDK.BmGame.RAlertEventCoor
     }
 
     private static BmSDK.FName __name_CanDodgeProjectile;
-    /// <summary>
-    /// Function: CanDodgeProjectile
-    /// </summary>
     public unsafe override bool CanDodgeProjectile(System.Numerics.Vector3 ThrownFromPos, int CheckBatarangID)
     {
         if (__name_CanDodgeProjectile.Index == 0) __name_CanDodgeProjectile = new("CanDodgeProjectile");
@@ -108,9 +94,6 @@ public partial class RAEC_Brang_Sub_WatchBatarang : BmSDK.BmGame.RAlertEventCoor
     }
 
     private static BmSDK.Function __fn_SetWatchPoint;
-    /// <summary>
-    /// Function: SetWatchPoint
-    /// </summary>
     public unsafe virtual void SetWatchPoint(System.Numerics.Vector3 NewWatchPoint)
     {
         if (__fn_SetWatchPoint?.IsValid != true) __fn_SetWatchPoint = this.FindFunction("SetWatchPoint", true);
@@ -122,9 +105,6 @@ public partial class RAEC_Brang_Sub_WatchBatarang : BmSDK.BmGame.RAlertEventCoor
     }
 
     private static BmSDK.Function __fn_StartleForCasualtyImpact;
-    /// <summary>
-    /// Function: StartleForCasualtyImpact
-    /// </summary>
     public unsafe virtual void StartleForCasualtyImpact(System.Numerics.Vector3 NewPos)
     {
         if (__fn_StartleForCasualtyImpact?.IsValid != true) __fn_StartleForCasualtyImpact = this.FindFunction("StartleForCasualtyImpact", true);
@@ -136,9 +116,6 @@ public partial class RAEC_Brang_Sub_WatchBatarang : BmSDK.BmGame.RAlertEventCoor
     }
 
     private static BmSDK.Function __fn_StartleForImpact;
-    /// <summary>
-    /// Function: StartleForImpact
-    /// </summary>
     public unsafe virtual void StartleForImpact(System.Numerics.Vector3 NewPos, bool bTerrorShootStartle)
     {
         if (__fn_StartleForImpact?.IsValid != true) __fn_StartleForImpact = this.FindFunction("StartleForImpact", true);
@@ -151,9 +128,6 @@ public partial class RAEC_Brang_Sub_WatchBatarang : BmSDK.BmGame.RAlertEventCoor
     }
 
     private static BmSDK.Function __fn_GlanceAtImpact;
-    /// <summary>
-    /// Function: GlanceAtImpact
-    /// </summary>
     public unsafe virtual void GlanceAtImpact(System.Numerics.Vector3 GlanceLoc, float NewGlanceTime)
     {
         if (__fn_GlanceAtImpact?.IsValid != true) __fn_GlanceAtImpact = this.FindFunction("GlanceAtImpact", true);
@@ -166,9 +140,6 @@ public partial class RAEC_Brang_Sub_WatchBatarang : BmSDK.BmGame.RAlertEventCoor
     }
 
     private static BmSDK.Function __fn_AssignNewPosition;
-    /// <summary>
-    /// Function: AssignNewPosition
-    /// </summary>
     public unsafe virtual void AssignNewPosition(System.Numerics.Vector3 NewPos)
     {
         if (__fn_AssignNewPosition?.IsValid != true) __fn_AssignNewPosition = this.FindFunction("AssignNewPosition", true);
@@ -180,9 +151,6 @@ public partial class RAEC_Brang_Sub_WatchBatarang : BmSDK.BmGame.RAlertEventCoor
     }
 
     private static BmSDK.FName __name_NotifyFinished;
-    /// <summary>
-    /// Function: NotifyFinished
-    /// </summary>
     public unsafe override void NotifyFinished(BmSDK.BmGame.RBMAIController FinishedCon, BmSDK.BmGame.RBMAIAction FinishedAction)
     {
         if (__name_NotifyFinished.Index == 0) __name_NotifyFinished = new("NotifyFinished");
@@ -195,9 +163,6 @@ public partial class RAEC_Brang_Sub_WatchBatarang : BmSDK.BmGame.RAlertEventCoor
     }
 
     private static BmSDK.Function __fn_StartChild;
-    /// <summary>
-    /// Function: StartChild
-    /// </summary>
     public unsafe virtual bool StartChild(BmSDK.BmGame.RBMAIController NewCon, int NewPriority, bool bForceClaim = default)
     {
         if (__fn_StartChild?.IsValid != true) __fn_StartChild = this.FindFunction("StartChild", true);
@@ -211,9 +176,6 @@ public partial class RAEC_Brang_Sub_WatchBatarang : BmSDK.BmGame.RAlertEventCoor
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -225,9 +187,6 @@ public partial class RAEC_Brang_Sub_WatchBatarang : BmSDK.BmGame.RAlertEventCoor
     }
 
     private static BmSDK.FName __name_VillainStolen;
-    /// <summary>
-    /// Function: VillainStolen
-    /// </summary>
     public unsafe override void VillainStolen(BmSDK.BmGame.RBMAIController Stolen)
     {
         if (__name_VillainStolen.Index == 0) __name_VillainStolen = new("VillainStolen");
@@ -238,24 +197,15 @@ public partial class RAEC_Brang_Sub_WatchBatarang : BmSDK.BmGame.RAlertEventCoor
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: WatchCon
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMAIController WatchCon
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMAIController>(Ptr + 452); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
 
-    /// <summary>
-    /// StructProperty: WatchPoint
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 WatchPoint
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 456);
 
-    /// <summary>
-    /// FloatProperty: GlanceTime
-    /// </summary>
     public unsafe float GlanceTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 468); }

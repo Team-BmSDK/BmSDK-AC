@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: MaterialExpressionDynamicParameter<br/>
-/// (size = 108)
-/// (flags = 134226066)
+/// A material expression that routes particle emitter parameters to the material.
 /// </summary>
 public partial class MaterialExpressionDynamicParameter : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
@@ -79,7 +74,8 @@ public partial class MaterialExpressionDynamicParameter : BmSDK.Engine.MaterialE
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ArrayProperty: ParamNames
+    /// The names of the parameters.
+    /// <br/>These will show up in Cascade when editing a particle system that uses the material it is in...
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> ParamNames
     {
@@ -87,9 +83,6 @@ public partial class MaterialExpressionDynamicParameter : BmSDK.Engine.MaterialE
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 92); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUsedWithMeshEmitter
-    /// </summary>
     public unsafe bool bUsedWithMeshEmitter
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 104) & 1) != 0; }

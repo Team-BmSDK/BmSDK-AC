@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RSeqAct_HeadToHeadCombatSpawnerBase<br/>
-/// (size = 228)
-/// (flags = 67117075)
-/// </summary>
 public partial class RSeqAct_HeadToHeadCombatSpawnerBase : BmSDK.BmGame.RSeqAct_CombatSpawnerBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RSeqAct_HeadToHeadCombatSpawnerBase : BmSDK.BmGame.RSeqAct_
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PlayerTakesDamage;
-    /// <summary>
-    /// Function: PlayerTakesDamage
-    /// </summary>
     public unsafe virtual void PlayerTakesDamage()
     {
         if (__name_PlayerTakesDamage.Index == 0) __name_PlayerTakesDamage = new("PlayerTakesDamage");
@@ -86,9 +75,6 @@ public partial class RSeqAct_HeadToHeadCombatSpawnerBase : BmSDK.BmGame.RSeqAct_
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bDisableForensicsModes
-    /// </summary>
     public unsafe bool bDisableForensicsModes
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 224) & 1) != 0; }

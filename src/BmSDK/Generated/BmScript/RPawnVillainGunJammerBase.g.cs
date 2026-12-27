@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// ABSTRACT Class: RPawnVillainGunJammerBase<br/>
-/// (size = 3676)
-/// (flags = 10485815)
-/// </summary>
 public partial class RPawnVillainGunJammerBase : BmSDK.BmScript.RPawnVillainGun, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RPawnVillainGunJammerBase : BmSDK.BmScript.RPawnVillainGun,
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetJammerLocation;
-    /// <summary>
-    /// Function: GetJammerLocation
-    /// </summary>
     public unsafe override bool GetJammerLocation(out System.Numerics.Vector3 JammerLocation)
     {
         if (__name_GetJammerLocation.Index == 0) __name_GetJammerLocation = new("GetJammerLocation");
@@ -88,9 +77,6 @@ public partial class RPawnVillainGunJammerBase : BmSDK.BmScript.RPawnVillainGun,
     }
 
     private static BmSDK.FName __name_GetParameterInterference;
-    /// <summary>
-    /// Function: GetParameterInterference
-    /// </summary>
     public unsafe override BmSDK.Engine.AkParameterName GetParameterInterference()
     {
         if (__name_GetParameterInterference.Index == 0) __name_GetParameterInterference = new("GetParameterInterference");
@@ -101,9 +87,6 @@ public partial class RPawnVillainGunJammerBase : BmSDK.BmScript.RPawnVillainGun,
     }
 
     private static BmSDK.FName __name_GetParameterAngle;
-    /// <summary>
-    /// Function: GetParameterAngle
-    /// </summary>
     public unsafe override BmSDK.Engine.AkParameterName GetParameterAngle()
     {
         if (__name_GetParameterAngle.Index == 0) __name_GetParameterAngle = new("GetParameterAngle");
@@ -114,9 +97,6 @@ public partial class RPawnVillainGunJammerBase : BmSDK.BmScript.RPawnVillainGun,
     }
 
     private static BmSDK.FName __name_Died;
-    /// <summary>
-    /// Function: Died
-    /// </summary>
     public unsafe override bool Died(BmSDK.Engine.Controller Killer, BmSDK.Class DamageType, System.Numerics.Vector3 HitLocation)
     {
         if (__name_Died.Index == 0) __name_Died = new("Died");
@@ -130,9 +110,6 @@ public partial class RPawnVillainGunJammerBase : BmSDK.BmScript.RPawnVillainGun,
     }
 
     private static BmSDK.FName __name_AttachProps;
-    /// <summary>
-    /// Function: AttachProps
-    /// </summary>
     public unsafe override void AttachProps()
     {
         if (__name_AttachProps.Index == 0) __name_AttachProps = new("AttachProps");
@@ -143,9 +120,6 @@ public partial class RPawnVillainGunJammerBase : BmSDK.BmScript.RPawnVillainGun,
     }
 
     private static BmSDK.FName __name_RECDisableEquipment;
-    /// <summary>
-    /// Function: RECDisableEquipment
-    /// </summary>
     public unsafe override void RECDisableEquipment()
     {
         if (__name_RECDisableEquipment.Index == 0) __name_RECDisableEquipment = new("RECDisableEquipment");
@@ -155,36 +129,24 @@ public partial class RPawnVillainGunJammerBase : BmSDK.BmScript.RPawnVillainGun,
         return;
     }
 
-    /// <summary>
-    /// IntProperty: JammerIndex
-    /// </summary>
     public unsafe int JammerIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3652); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3652); }
     }
 
-    /// <summary>
-    /// ObjectProperty: TheMovieInstance
-    /// </summary>
     public unsafe BmSDK.GFxUI.SwfMovie TheMovieInstance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GFxUI.SwfMovie>(Ptr + 3656); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3656); }
     }
 
-    /// <summary>
-    /// ComponentProperty: jammerFX
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystemComponent jammerFX
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystemComponent>(Ptr + 3660); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3660); }
     }
 
-    /// <summary>
-    /// ArrayProperty: jammerMaterialConstants
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.MaterialInstanceConstant> jammerMaterialConstants
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.MaterialInstanceConstant>>(Ptr + 3664); }

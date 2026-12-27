@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionMagicUVs<br/>
-/// (size = 124)
-/// (flags = 134226066)
-/// </summary>
 public partial class MaterialExpressionMagicUVs : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,15 +70,9 @@ public partial class MaterialExpressionMagicUVs : BmSDK.Engine.MaterialExpressio
         where TComponent : class, Framework.IScriptComponent<MaterialExpressionMagicUVs>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: Scale
-    /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput Scale
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 92);
 
-    /// <summary>
-    /// FloatProperty: DefaultScale
-    /// </summary>
     public unsafe float DefaultScale
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 120); }

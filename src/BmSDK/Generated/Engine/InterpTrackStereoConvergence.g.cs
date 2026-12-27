@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: InterpTrackStereoConvergence<br/>
-/// (size = 188)
-/// (flags = 134226066)
-/// </summary>
 public partial class InterpTrackStereoConvergence : BmSDK.Engine.InterpTrackFloatBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class InterpTrackStereoConvergence : BmSDK.Engine.InterpTrackFloa
         where TComponent : class, Framework.IScriptComponent<InterpTrackStereoConvergence>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// BoolProperty: ResetConvergence
-    /// </summary>
     public unsafe bool ResetConvergence
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 184) & 1) != 0; }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSeqAct_ForceCharacterIntoRadioMode<br/>
-/// (size = 244)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_ForceCharacterIntoRadioMode : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_ForceCharacterIntoRadioMode : BmSDK.Engine.SeqAct_L
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Update;
-    /// <summary>
-    /// Function: Update
-    /// </summary>
     public unsafe override bool Update(float DeltaTime)
     {
         if (__name_Update.Index == 0) __name_Update = new("Update");
@@ -93,9 +82,6 @@ public partial class RSeqAct_ForceCharacterIntoRadioMode : BmSDK.Engine.SeqAct_L
     }
 
     private static BmSDK.FName __name_GetDialoguePSC;
-    /// <summary>
-    /// Function: GetDialoguePSC
-    /// </summary>
     public unsafe virtual bool GetDialoguePSC(out BmSDK.BmGame.RSeqAct_PlaySpeechCombined PSC)
     {
         if (__name_GetDialoguePSC.Index == 0) __name_GetDialoguePSC = new("GetDialoguePSC");
@@ -107,9 +93,6 @@ public partial class RSeqAct_ForceCharacterIntoRadioMode : BmSDK.Engine.SeqAct_L
     }
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -119,99 +102,66 @@ public partial class RSeqAct_ForceCharacterIntoRadioMode : BmSDK.Engine.SeqAct_L
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: OurConversation
-    /// </summary>
     public unsafe BmSDK.BmGame.RScriptConversation OurConversation
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RScriptConversation>(Ptr + 220); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 220); }
     }
 
-    /// <summary>
-    /// ObjectProperty: RPC
-    /// </summary>
     public unsafe BmSDK.BmGame.RPlayerController RPC
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPlayerController>(Ptr + 224); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 224); }
     }
 
-    /// <summary>
-    /// IntProperty: LineChange
-    /// </summary>
     public unsafe int LineChange
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 228); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 228); }
     }
 
-    /// <summary>
-    /// ObjectProperty: LastValidPSC
-    /// </summary>
     public unsafe BmSDK.BmGame.RSeqAct_PlaySpeechCombined LastValidPSC
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSeqAct_PlaySpeechCombined>(Ptr + 232); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 232); }
     }
 
-    /// <summary>
-    /// ObjectProperty: LastValidDialogueEvent
-    /// </summary>
     public unsafe BmSDK.Engine.RDialogueEvent LastValidDialogueEvent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RDialogueEvent>(Ptr + 236); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 236); }
     }
 
-    /// <summary>
-    /// BoolProperty: bRadioPlayed
-    /// </summary>
     public unsafe bool bRadioPlayed
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 240) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 240); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 240); }
     }
 
-    /// <summary>
-    /// BoolProperty: bFirstRadio
-    /// </summary>
     public unsafe bool bFirstRadio
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 240) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 240); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 240); }
     }
 
-    /// <summary>
-    /// BoolProperty: IsRadio
-    /// </summary>
     public unsafe bool IsRadio
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 240) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 240); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 240); }
     }
 
-    /// <summary>
-    /// BoolProperty: IsNextRadio
-    /// </summary>
     public unsafe bool IsNextRadio
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 240) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 240); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 240); }
     }
 
-    /// <summary>
-    /// BoolProperty: bActivated
-    /// </summary>
     public unsafe bool bActivated
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 240) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 240); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 240); }
     }
 
-    /// <summary>
-    /// BoolProperty: bFirstActivate
-    /// </summary>
     public unsafe bool bFirstActivate
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 240) & 32) != 0; }

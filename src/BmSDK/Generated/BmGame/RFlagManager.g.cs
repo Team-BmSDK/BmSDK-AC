@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RFlagManager<br/>
-/// (size = 116)
-/// (flags = 134217878)
-/// </summary>
 public partial class RFlagManager : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RFlagManager : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_DumpFlagList;
-    /// <summary>
-    /// Function: DumpFlagList
-    /// </summary>
     public unsafe virtual void DumpFlagList(BmSDK.FString Description = default)
     {
         if (__fn_DumpFlagList?.IsValid != true) __fn_DumpFlagList = this.FindFunction("DumpFlagList", true);
@@ -100,9 +89,6 @@ public partial class RFlagManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetFlagListForChallengeMode;
-    /// <summary>
-    /// Function: SetFlagListForChallengeMode
-    /// </summary>
     public unsafe virtual void SetFlagListForChallengeMode(out BmSDK.TArray<BmSDK.FString> flagsList)
     {
         if (__fn_SetFlagListForChallengeMode?.IsValid != true) __fn_SetFlagListForChallengeMode = this.FindFunction("SetFlagListForChallengeMode", true);
@@ -121,9 +107,6 @@ public partial class RFlagManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetFlagList;
-    /// <summary>
-    /// Function: SetFlagList
-    /// </summary>
     public unsafe virtual void SetFlagList(out BmSDK.TArray<BmSDK.FString> flagsList)
     {
         if (__fn_SetFlagList?.IsValid != true) __fn_SetFlagList = this.FindFunction("SetFlagList", true);
@@ -142,9 +125,6 @@ public partial class RFlagManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_FindSetFlagsLike;
-    /// <summary>
-    /// Function: FindSetFlagsLike
-    /// </summary>
     public unsafe virtual void FindSetFlagsLike(BmSDK.FString MatchName, out BmSDK.TArray<BmSDK.FString> MatchingFlags)
     {
         if (__fn_FindSetFlagsLike?.IsValid != true) __fn_FindSetFlagsLike = this.FindFunction("FindSetFlagsLike", true);
@@ -164,9 +144,6 @@ public partial class RFlagManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetPersistentMapName;
-    /// <summary>
-    /// Function: GetPersistentMapName
-    /// </summary>
     public unsafe virtual BmSDK.FString GetPersistentMapName()
     {
         if (__fn_GetPersistentMapName?.IsValid != true) __fn_GetPersistentMapName = this.FindFunction("GetPersistentMapName", true);
@@ -184,9 +161,6 @@ public partial class RFlagManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ClearNonSavedFlags;
-    /// <summary>
-    /// Function: ClearNonSavedFlags
-    /// </summary>
     public unsafe virtual void ClearNonSavedFlags()
     {
         if (__fn_ClearNonSavedFlags?.IsValid != true) __fn_ClearNonSavedFlags = this.FindFunction("ClearNonSavedFlags", true);
@@ -204,9 +178,6 @@ public partial class RFlagManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetGlobalFlag;
-    /// <summary>
-    /// Function: SetGlobalFlag
-    /// </summary>
     public unsafe virtual bool SetGlobalFlag(BmSDK.FString FlagName, bool Value)
     {
         if (__fn_SetGlobalFlag?.IsValid != true) __fn_SetGlobalFlag = this.FindFunction("SetGlobalFlag", true);
@@ -226,9 +197,6 @@ public partial class RFlagManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetGlobalFlag;
-    /// <summary>
-    /// Function: GetGlobalFlag
-    /// </summary>
     public unsafe virtual bool GetGlobalFlag(BmSDK.FString FlagName)
     {
         if (__fn_GetGlobalFlag?.IsValid != true) __fn_GetGlobalFlag = this.FindFunction("GetGlobalFlag", true);
@@ -247,9 +215,6 @@ public partial class RFlagManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetObjectFlag;
-    /// <summary>
-    /// Function: SetObjectFlag
-    /// </summary>
     public unsafe virtual bool SetObjectFlag(BmSDK.GameObject Obj, BmSDK.FString FlagName, bool Value)
     {
         if (__fn_SetObjectFlag?.IsValid != true) __fn_SetObjectFlag = this.FindFunction("SetObjectFlag", true);
@@ -270,9 +235,6 @@ public partial class RFlagManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetObjectFlag;
-    /// <summary>
-    /// Function: GetObjectFlag
-    /// </summary>
     public unsafe virtual bool GetObjectFlag(BmSDK.GameObject Obj, BmSDK.FString FlagName)
     {
         if (__fn_GetObjectFlag?.IsValid != true) __fn_GetObjectFlag = this.FindFunction("GetObjectFlag", true);
@@ -292,9 +254,6 @@ public partial class RFlagManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe virtual void Initialise()
     {
         if (__fn_Initialise?.IsValid != true) __fn_Initialise = this.FindFunction("Initialise", true);
@@ -311,27 +270,18 @@ public partial class RFlagManager : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// StrProperty: NonSavedFlags
-    /// </summary>
     public unsafe BmSDK.FString NonSavedFlags
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 44); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// MapProperty: Flags
-    /// </summary>
     public unsafe BmSDK.TMap<object, object> /* TODO */ Flags
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TMap<object, object> /* TODO */>(Ptr + 56); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 56); }
     }
 
-    /// <summary>
-    /// Enum: RFlagType
-    /// </summary>
     public enum RFlagType : byte
     {
         RFlagType_Global = 0,

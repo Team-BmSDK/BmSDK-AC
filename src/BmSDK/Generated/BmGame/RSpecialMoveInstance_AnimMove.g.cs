@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSpecialMoveInstance_AnimMove<br/>
-/// (size = 588)
-/// (flags = 8388626)
-/// </summary>
 public partial class RSpecialMoveInstance_AnimMove : BmSDK.BmGame.RSpecialMoveInstance, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSpecialMoveInstance_AnimMove : BmSDK.BmGame.RSpecialMoveIn
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_UpdateSpecialMove;
-    /// <summary>
-    /// Function: UpdateSpecialMove
-    /// </summary>
     public unsafe override bool UpdateSpecialMove(float DeltaTime)
     {
         if (__name_UpdateSpecialMove.Index == 0) __name_UpdateSpecialMove = new("UpdateSpecialMove");
@@ -93,9 +82,6 @@ public partial class RSpecialMoveInstance_AnimMove : BmSDK.BmGame.RSpecialMoveIn
     }
 
     private static BmSDK.FName __name_FinishSpecialMove;
-    /// <summary>
-    /// Function: FinishSpecialMove
-    /// </summary>
     public unsafe override void FinishSpecialMove()
     {
         if (__name_FinishSpecialMove.Index == 0) __name_FinishSpecialMove = new("FinishSpecialMove");
@@ -106,9 +92,6 @@ public partial class RSpecialMoveInstance_AnimMove : BmSDK.BmGame.RSpecialMoveIn
     }
 
     private static BmSDK.Function __fn_AlignRoot;
-    /// <summary>
-    /// Function: AlignRoot
-    /// </summary>
     public unsafe virtual void AlignRoot(float CollisionHeight, BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator Loc)
     {
         if (__fn_AlignRoot?.IsValid != true) __fn_AlignRoot = this.FindFunction("AlignRoot", true);
@@ -121,9 +104,6 @@ public partial class RSpecialMoveInstance_AnimMove : BmSDK.BmGame.RSpecialMoveIn
     }
 
     private static BmSDK.FName __name_TriggerSpecialMove;
-    /// <summary>
-    /// Function: TriggerSpecialMove
-    /// </summary>
     public unsafe override void TriggerSpecialMove(BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator MoveLocation)
     {
         if (__name_TriggerSpecialMove.Index == 0) __name_TriggerSpecialMove = new("TriggerSpecialMove");
@@ -134,15 +114,9 @@ public partial class RSpecialMoveInstance_AnimMove : BmSDK.BmGame.RSpecialMoveIn
         return;
     }
 
-    /// <summary>
-    /// StructProperty: Overlay
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_OverlayPlayer.FOverlayId Overlay
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_OverlayPlayer.FOverlayId>(Ptr + 576);
 
-    /// <summary>
-    /// BoolProperty: bStage2
-    /// </summary>
     public unsafe bool bStage2
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 584) & 1) != 0; }

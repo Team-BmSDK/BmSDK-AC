@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: NxRadialForceField<br/>
-/// (size = 512)
-/// (flags = 142606994)
-/// </summary>
 public partial class NxRadialForceField : BmSDK.Engine.NxForceField, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class NxRadialForceField : BmSDK.Engine.NxForceField, BmSDK.IGame
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ComponentProperty: RenderComponent
+    /// Used to preview the radius of the force.
     /// </summary>
     public unsafe BmSDK.Engine.DrawSphereComponent RenderComponent
     {
@@ -88,7 +80,7 @@ public partial class NxRadialForceField : BmSDK.Engine.NxForceField, BmSDK.IGame
     }
 
     /// <summary>
-    /// FloatProperty: ForceStrength
+    /// Strength of the force applied by this actor. Positive forces are applied outwards.
     /// </summary>
     public unsafe float ForceStrength
     {
@@ -97,7 +89,7 @@ public partial class NxRadialForceField : BmSDK.Engine.NxForceField, BmSDK.IGame
     }
 
     /// <summary>
-    /// FloatProperty: ForceRadius
+    /// Radius of influence of the force.
     /// </summary>
     public unsafe float ForceRadius
     {
@@ -106,7 +98,7 @@ public partial class NxRadialForceField : BmSDK.Engine.NxForceField, BmSDK.IGame
     }
 
     /// <summary>
-    /// ByteProperty: ForceFalloff
+    /// Way in which the force falls off as objects are further away from the location.
     /// </summary>
     public unsafe BmSDK.Engine.PrimitiveComponent.ERadialImpulseFalloff ForceFalloff
     {
@@ -115,7 +107,7 @@ public partial class NxRadialForceField : BmSDK.Engine.NxForceField, BmSDK.IGame
     }
 
     /// <summary>
-    /// StructProperty: LinearKernel
+    /// linear force field kernel
     /// </summary>
     public unsafe System.IntPtr LinearKernel
     {

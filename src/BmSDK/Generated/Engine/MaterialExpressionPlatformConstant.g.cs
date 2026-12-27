@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionPlatformConstant<br/>
-/// (size = 104)
-/// (flags = 134226066)
-/// </summary>
 public partial class MaterialExpressionPlatformConstant : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,27 +70,18 @@ public partial class MaterialExpressionPlatformConstant : BmSDK.Engine.MaterialE
         where TComponent : class, Framework.IScriptComponent<MaterialExpressionPlatformConstant>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// FloatProperty: PC
-    /// </summary>
     public unsafe float PC
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 92); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 92); }
     }
 
-    /// <summary>
-    /// FloatProperty: Ps3
-    /// </summary>
     public unsafe float Ps3
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 96); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 96); }
     }
 
-    /// <summary>
-    /// FloatProperty: XBox
-    /// </summary>
     public unsafe float XBox
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 100); }

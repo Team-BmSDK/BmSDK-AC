@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSeqAct_NinjaGroupSpawner<br/>
-/// (size = 304)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_NinjaGroupSpawner : BmSDK.BmGame.RSeqAct_CombatSpawnerBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_NinjaGroupSpawner : BmSDK.BmGame.RSeqAct_CombatSpaw
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RSeqAct_NinjaGroupSpawner : BmSDK.BmGame.RSeqAct_CombatSpaw
     }
 
     private static BmSDK.FName __name_Update;
-    /// <summary>
-    /// Function: Update
-    /// </summary>
     public unsafe override bool Update(float DeltaTime)
     {
         if (__name_Update.Index == 0) __name_Update = new("Update");
@@ -106,9 +92,6 @@ public partial class RSeqAct_NinjaGroupSpawner : BmSDK.BmGame.RSeqAct_CombatSpaw
     }
 
     private static BmSDK.Function __fn_FindAndRemoveNinjas;
-    /// <summary>
-    /// Function: FindAndRemoveNinjas
-    /// </summary>
     public unsafe virtual void FindAndRemoveNinjas()
     {
         if (__fn_FindAndRemoveNinjas?.IsValid != true) __fn_FindAndRemoveNinjas = this.FindFunction("FindAndRemoveNinjas", true);
@@ -119,9 +102,6 @@ public partial class RSeqAct_NinjaGroupSpawner : BmSDK.BmGame.RSeqAct_CombatSpaw
     }
 
     private static BmSDK.Function __fn_SpawnPawns;
-    /// <summary>
-    /// Function: SpawnPawns
-    /// </summary>
     public unsafe virtual void SpawnPawns()
     {
         if (__fn_SpawnPawns?.IsValid != true) __fn_SpawnPawns = this.FindFunction("SpawnPawns", true);
@@ -132,9 +112,6 @@ public partial class RSeqAct_NinjaGroupSpawner : BmSDK.BmGame.RSeqAct_CombatSpaw
     }
 
     private static BmSDK.Function __fn_SortSpawnPoints;
-    /// <summary>
-    /// Function: SortSpawnPoints
-    /// </summary>
     public unsafe virtual void SortSpawnPoints()
     {
         if (__fn_SortSpawnPoints?.IsValid != true) __fn_SortSpawnPoints = this.FindFunction("SortSpawnPoints", true);
@@ -145,9 +122,6 @@ public partial class RSeqAct_NinjaGroupSpawner : BmSDK.BmGame.RSeqAct_CombatSpaw
     }
 
     private static BmSDK.Function __fn_IsInFront;
-    /// <summary>
-    /// Function: IsInFront
-    /// </summary>
     public unsafe virtual bool IsInFront(BmSDK.BmGame.RPlayerController RPC, int Index)
     {
         if (__fn_IsInFront?.IsValid != true) __fn_IsInFront = this.FindFunction("IsInFront", true);
@@ -160,9 +134,6 @@ public partial class RSeqAct_NinjaGroupSpawner : BmSDK.BmGame.RSeqAct_CombatSpaw
     }
 
     private static BmSDK.Function __fn_ClearDeadPawns;
-    /// <summary>
-    /// Function: ClearDeadPawns
-    /// </summary>
     public unsafe virtual void ClearDeadPawns()
     {
         if (__fn_ClearDeadPawns?.IsValid != true) __fn_ClearDeadPawns = this.FindFunction("ClearDeadPawns", true);
@@ -173,9 +144,6 @@ public partial class RSeqAct_NinjaGroupSpawner : BmSDK.BmGame.RSeqAct_CombatSpaw
     }
 
     private static BmSDK.Function __fn_IsOffScreen;
-    /// <summary>
-    /// Function: IsOffScreen
-    /// </summary>
     public unsafe virtual bool IsOffScreen(BmSDK.BmGame.RPawn Pawn)
     {
         if (__fn_IsOffScreen?.IsValid != true) __fn_IsOffScreen = this.FindFunction("IsOffScreen", true);
@@ -187,9 +155,6 @@ public partial class RSeqAct_NinjaGroupSpawner : BmSDK.BmGame.RSeqAct_CombatSpaw
     }
 
     private static BmSDK.Function __fn_UpdateAlivePawns;
-    /// <summary>
-    /// Function: UpdateAlivePawns
-    /// </summary>
     public unsafe virtual void UpdateAlivePawns()
     {
         if (__fn_UpdateAlivePawns?.IsValid != true) __fn_UpdateAlivePawns = this.FindFunction("UpdateAlivePawns", true);
@@ -199,51 +164,33 @@ public partial class RSeqAct_NinjaGroupSpawner : BmSDK.BmGame.RSeqAct_CombatSpaw
         return;
     }
 
-    /// <summary>
-    /// Struct: FNinjaSpawns
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 20)]
     public partial record struct FNinjaSpawns
     {
-        /// <summary>
-        /// ObjectProperty: SpawnPoint
-        /// </summary>
         public unsafe BmSDK.Engine.Actor SpawnPoint
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: AnimRefPoint
-        /// </summary>
         public unsafe BmSDK.Engine.Actor AnimRefPoint
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: AnimType
-        /// </summary>
         public unsafe BmSDK.BmScript.RSeqAct_NinjaGroupSpawner.SpawnAnimTypes AnimType
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RSeqAct_NinjaGroupSpawner.SpawnAnimTypes>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: Window
-        /// </summary>
         public unsafe BmSDK.BmGame.RFractureWall Window
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RFractureWall>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: WorkingDistance
-        /// </summary>
         public unsafe float WorkingDistance
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 16); }; }
@@ -251,9 +198,6 @@ public partial class RSeqAct_NinjaGroupSpawner : BmSDK.BmGame.RSeqAct_CombatSpaw
         }
     }
 
-    /// <summary>
-    /// Enum: SpawnAnimTypes
-    /// </summary>
     public enum SpawnAnimTypes : byte
     {
         SAT_JumpLeft = 0,
@@ -265,144 +209,96 @@ public partial class RSeqAct_NinjaGroupSpawner : BmSDK.BmGame.RSeqAct_CombatSpaw
         SAT_MAX = 6,
     }
 
-    /// <summary>
-    /// ArrayProperty: ActivePawnList
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RPawn> ActivePawnList
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RPawn>>(Ptr + 224); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 224); }
     }
 
-    /// <summary>
-    /// ArrayProperty: DeadPawnList
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RPawn> DeadPawnList
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RPawn>>(Ptr + 236); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 236); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeBetweenAllDeadAndNextWave
-    /// </summary>
     public unsafe float TimeBetweenAllDeadAndNextWave
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 248); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 248); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeSinceAllDead
-    /// </summary>
     public unsafe float TimeSinceAllDead
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 252); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 252); }
     }
 
-    /// <summary>
-    /// BoolProperty: bNotifiedDead
-    /// </summary>
     public unsafe bool bNotifiedDead
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 256) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 256); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 256); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPaused
-    /// </summary>
     public unsafe bool bPaused
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 256) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 256); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 256); }
     }
 
-    /// <summary>
-    /// BoolProperty: bFlamingHead
-    /// </summary>
     public unsafe bool bFlamingHead
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 256) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 256); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 256); }
     }
 
-    /// <summary>
-    /// BoolProperty: bTeleportInsteadOfDespawn
-    /// </summary>
     public unsafe bool bTeleportInsteadOfDespawn
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 256) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 256); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 256); }
     }
 
-    /// <summary>
-    /// ObjectProperty: teleportAnimSet
-    /// </summary>
     public unsafe BmSDK.Engine.AnimSet teleportAnimSet
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(Ptr + 260); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 260); }
     }
 
-    /// <summary>
-    /// NameProperty: teleportAnim
-    /// </summary>
     public unsafe BmSDK.FName teleportAnim
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 264); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 264); }
     }
 
-    /// <summary>
-    /// ObjectProperty: teleportVFX
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystem teleportVFX
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystem>(Ptr + 272); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 272); }
     }
 
-    /// <summary>
-    /// ArrayProperty: SpawnPoints
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmScript.RSeqAct_NinjaGroupSpawner.FNinjaSpawns> SpawnPoints
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmScript.RSeqAct_NinjaGroupSpawner.FNinjaSpawns>>(Ptr + 276); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 276); }
     }
 
-    /// <summary>
-    /// IntProperty: NumNinjasMax
-    /// </summary>
     public unsafe int NumNinjasMax
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 288); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 288); }
     }
 
-    /// <summary>
-    /// IntProperty: NumNinjasMin
-    /// </summary>
     public unsafe int NumNinjasMin
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 292); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 292); }
     }
 
-    /// <summary>
-    /// IntProperty: TotalSpawnsRunningTotal
-    /// </summary>
     public unsafe int TotalSpawnsRunningTotal
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 296); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 296); }
     }
 
-    /// <summary>
-    /// IntProperty: TotalSpawns
-    /// </summary>
     public unsafe int TotalSpawns
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 300); }

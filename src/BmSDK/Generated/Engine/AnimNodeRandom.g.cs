@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: AnimNodeRandom<br/>
-/// (size = 284)
-/// (flags = 144703634)
-/// </summary>
 public partial class AnimNodeRandom : BmSDK.Engine.AnimNodeBlendList, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class AnimNodeRandom : BmSDK.Engine.AnimNodeBlendList, BmSDK.IGam
         where TComponent : class, Framework.IScriptComponent<AnimNodeRandom>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ArrayProperty: RandomInfo
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.AnimNodeRandom.FRandomAnimInfo> RandomInfo
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.AnimNodeRandom.FRandomAnimInfo>>(Ptr + 260); }
@@ -88,7 +77,7 @@ public partial class AnimNodeRandom : BmSDK.Engine.AnimNodeBlendList, BmSDK.IGam
     }
 
     /// <summary>
-    /// ObjectProperty: PlayingSeqNode
+    /// Pointer to AnimNodeSequence currently playing random animation.
     /// </summary>
     public unsafe BmSDK.Engine.AnimNodeSequence PlayingSeqNode
     {
@@ -96,32 +85,23 @@ public partial class AnimNodeRandom : BmSDK.Engine.AnimNodeBlendList, BmSDK.IGam
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 272); }
     }
 
-    /// <summary>
-    /// IntProperty: PendingChildIndex
-    /// </summary>
     public unsafe int PendingChildIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 276); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 276); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPickedPendingChildIndex
-    /// </summary>
     public unsafe bool bPickedPendingChildIndex
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 280) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 280); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 280); }
     }
 
-    /// <summary>
-    /// Struct: FRandomAnimInfo
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 32)]
     public partial record struct FRandomAnimInfo
     {
         /// <summary>
-        /// FloatProperty: Chance
+        /// Chance this child will be selected
         /// </summary>
         public unsafe float Chance
         {
@@ -130,7 +110,7 @@ public partial class AnimNodeRandom : BmSDK.Engine.AnimNodeBlendList, BmSDK.IGam
         }
 
         /// <summary>
-        /// ByteProperty: LoopCountMin
+        /// Minimum number of loops to play this animation
         /// </summary>
         public unsafe byte LoopCountMin
         {
@@ -139,7 +119,7 @@ public partial class AnimNodeRandom : BmSDK.Engine.AnimNodeBlendList, BmSDK.IGam
         }
 
         /// <summary>
-        /// ByteProperty: LoopCountMax
+        /// Maximum number of loops to play this animation
         /// </summary>
         public unsafe byte LoopCountMax
         {
@@ -148,7 +128,7 @@ public partial class AnimNodeRandom : BmSDK.Engine.AnimNodeBlendList, BmSDK.IGam
         }
 
         /// <summary>
-        /// FloatProperty: BlendInTime
+        /// Blend in time for this child
         /// </summary>
         public unsafe float BlendInTime
         {
@@ -157,7 +137,7 @@ public partial class AnimNodeRandom : BmSDK.Engine.AnimNodeBlendList, BmSDK.IGam
         }
 
         /// <summary>
-        /// StructProperty: PlayRateRange
+        /// Animation Play Rate Scale
         /// </summary>
         public unsafe System.Numerics.Vector2 PlayRateRange
         {
@@ -166,7 +146,7 @@ public partial class AnimNodeRandom : BmSDK.Engine.AnimNodeBlendList, BmSDK.IGam
         }
 
         /// <summary>
-        /// BoolProperty: bStillFrame
+        /// If it's a still frame, don't play animation. Just randomly pick one, and stick to it until we lose focus
         /// </summary>
         public unsafe bool bStillFrame
         {
@@ -175,7 +155,7 @@ public partial class AnimNodeRandom : BmSDK.Engine.AnimNodeBlendList, BmSDK.IGam
         }
 
         /// <summary>
-        /// ByteProperty: LoopCount
+        /// Number of loops left to play for this round
         /// </summary>
         public unsafe byte LoopCount
         {
@@ -184,7 +164,7 @@ public partial class AnimNodeRandom : BmSDK.Engine.AnimNodeBlendList, BmSDK.IGam
         }
 
         /// <summary>
-        /// FloatProperty: LastPosition
+        /// Keep track of last position
         /// </summary>
         public unsafe float LastPosition
         {

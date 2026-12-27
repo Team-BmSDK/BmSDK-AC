@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: AnimNode<br/>
-/// (size = 208)
-/// (flags = 142606483)
-/// </summary>
 public partial class AnimNode : BmSDK.Engine.AnimObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class AnimNode : BmSDK.Engine.AnimObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_StopAnim;
-    /// <summary>
-    /// Function: StopAnim
-    /// </summary>
     public unsafe virtual void StopAnim()
     {
         if (__name_StopAnim.Index == 0) __name_StopAnim = new("StopAnim");
@@ -94,9 +83,6 @@ public partial class AnimNode : BmSDK.Engine.AnimObject, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PlayAnim;
-    /// <summary>
-    /// Function: PlayAnim
-    /// </summary>
     public unsafe virtual void PlayAnim(bool bLoop = default, float Rate = default, float StartTime = default)
     {
         if (__name_PlayAnim.Index == 0) __name_PlayAnim = new("PlayAnim");
@@ -118,7 +104,8 @@ public partial class AnimNode : BmSDK.Engine.AnimObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_FindAnimNode;
     /// <summary>
-    /// Function: FindAnimNode
+    /// Find an Animation Node in the Animation Tree whose NodeName matches InNodeName. Will search this node and all below it.
+    /// <br/>Warning: The search is O(n^2), so for large AnimTrees, cache result.
     /// </summary>
     public unsafe virtual BmSDK.Engine.AnimNode FindAnimNode(BmSDK.FName InNodeName)
     {
@@ -139,7 +126,7 @@ public partial class AnimNode : BmSDK.Engine.AnimObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_OnCeaseRelevant;
     /// <summary>
-    /// Function: OnCeaseRelevant
+    /// Get notification that this node is no longer relevant for the final blend. ie TotalWeight is now == 0
     /// </summary>
     public unsafe virtual void OnCeaseRelevant()
     {
@@ -152,7 +139,7 @@ public partial class AnimNode : BmSDK.Engine.AnimObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_OnBecomeRelevant;
     /// <summary>
-    /// Function: OnBecomeRelevant
+    /// Get notification that this node has become relevant for the final blend. ie TotalWeight is now &gt; 0
     /// </summary>
     public unsafe virtual void OnBecomeRelevant()
     {
@@ -165,7 +152,7 @@ public partial class AnimNode : BmSDK.Engine.AnimObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_OnInit;
     /// <summary>
-    /// Function: OnInit
+    /// Called from InitAnim. Allows initialization of script-side properties of this node.
     /// </summary>
     public unsafe virtual void OnInit()
     {
@@ -177,7 +164,7 @@ public partial class AnimNode : BmSDK.Engine.AnimObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bRelevant
+    /// This node is considered 'relevant' - that is, has &gt;0 weight in the final blend.
     /// </summary>
     public unsafe bool bRelevant
     {
@@ -186,7 +173,7 @@ public partial class AnimNode : BmSDK.Engine.AnimObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bJustBecameRelevant
+    /// set to TRUE when this node became relevant this round of updates. Will be set to false on the next tick.
     /// </summary>
     public unsafe bool bJustBecameRelevant
     {
@@ -195,7 +182,7 @@ public partial class AnimNode : BmSDK.Engine.AnimObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bTickDuringPausedAnims
+    /// If TRUE, this node will be ticked, even if bPauseAnims is TRUE on the SkelMeshComp.
     /// </summary>
     public unsafe bool bTickDuringPausedAnims
     {
@@ -204,7 +191,7 @@ public partial class AnimNode : BmSDK.Engine.AnimObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bDisableCaching
+    /// Temporarily disable caching when calling Super::GetBoneAtoms so it's not done multiple times.
     /// </summary>
     public unsafe bool bDisableCaching
     {
@@ -213,7 +200,7 @@ public partial class AnimNode : BmSDK.Engine.AnimObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bCallScriptEventOnInit
+    /// Flags to control if Script Events should be called. Note that those will affect performance, so be careful!
     /// </summary>
     public unsafe bool bCallScriptEventOnInit
     {
@@ -221,18 +208,12 @@ public partial class AnimNode : BmSDK.Engine.AnimObject, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 80); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 80); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCallScriptEventOnBecomeRelevant
-    /// </summary>
     public unsafe bool bCallScriptEventOnBecomeRelevant
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 80) & 32) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 80); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 80); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCallScriptEventOnCeaseRelevant
-    /// </summary>
     public unsafe bool bCallScriptEventOnCeaseRelevant
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 80) & 64) != 0; }
@@ -240,7 +221,7 @@ public partial class AnimNode : BmSDK.Engine.AnimObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: NodeTickTag
+    /// Used to avoid ticking a node twice if it has multiple parents.
     /// </summary>
     public unsafe int NodeTickTag
     {
@@ -249,7 +230,7 @@ public partial class AnimNode : BmSDK.Engine.AnimObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: NodeInitTag
+    /// Initialization tag, for deferred InitAnim.
     /// </summary>
     public unsafe int NodeInitTag
     {
@@ -258,7 +239,7 @@ public partial class AnimNode : BmSDK.Engine.AnimObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: TickArrayIndex
+    /// Index in AnimTick Array. Serialized, because we serialize TickArrayIndex in UAnimTree.
     /// </summary>
     public unsafe int TickArrayIndex
     {
@@ -267,7 +248,7 @@ public partial class AnimNode : BmSDK.Engine.AnimObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: NodeCachedAtomsTag
+    /// Used to indicate whether the BoneAtom cache for this node is up-to-date or not.
     /// </summary>
     public unsafe int NodeCachedAtomsTag
     {
@@ -276,7 +257,7 @@ public partial class AnimNode : BmSDK.Engine.AnimObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: NodeTotalWeight
+    /// Total apparent weight this node has in the final blend of all animations.
     /// </summary>
     public unsafe float NodeTotalWeight
     {
@@ -285,7 +266,7 @@ public partial class AnimNode : BmSDK.Engine.AnimObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: ParentNodes
+    /// Array of Parent nodes, which in most cases only has 1 element.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.AnimNodeBlendBase> ParentNodes
     {
@@ -294,7 +275,7 @@ public partial class AnimNode : BmSDK.Engine.AnimObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// NameProperty: NodeName
+    /// This is the name used to find an AnimNode by name from a tree.
     /// </summary>
     public unsafe BmSDK.FName NodeName
     {
@@ -303,7 +284,7 @@ public partial class AnimNode : BmSDK.Engine.AnimObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: CachedBoneAtoms
+    /// If a node is linked to more than once in the graph, this is a cache of the results, to avoid re-evaluating the results.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.GameObject.FBoneAtom> CachedBoneAtoms
     {
@@ -312,7 +293,7 @@ public partial class AnimNode : BmSDK.Engine.AnimObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ByteProperty: CachedNumDesiredBones
+    /// Num Desired Bones used in CachedBoneAtoms. If we request something different, CachedBoneAtoms array is not going to be valid.
     /// </summary>
     public unsafe byte CachedNumDesiredBones
     {
@@ -321,13 +302,13 @@ public partial class AnimNode : BmSDK.Engine.AnimObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: CachedRootMotionDelta
+    /// Cached root motion delta, to avoid recalculating (see above).
     /// </summary>
     public unsafe ref BmSDK.GameObject.FBoneAtom CachedRootMotionDelta
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FBoneAtom>(Ptr + 144);
 
     /// <summary>
-    /// IntProperty: bCachedHasRootMotion
+    /// Cached bool indicating if node supplies root motion, to avoid recalculating (see above).
     /// </summary>
     public unsafe int bCachedHasRootMotion
     {
@@ -336,7 +317,7 @@ public partial class AnimNode : BmSDK.Engine.AnimObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: CachedCurveKeys
+    /// Cached curve keys to avoid recalculating (see above).
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.AnimNode.FCurveKey> CachedCurveKeys
     {
@@ -345,7 +326,7 @@ public partial class AnimNode : BmSDK.Engine.AnimObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: SearchTag
+    /// used when iterating over nodes via GetNodes() and related functions to skip nodes that have already been processed
     /// </summary>
     public unsafe int SearchTag
     {
@@ -354,7 +335,7 @@ public partial class AnimNode : BmSDK.Engine.AnimObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: LastUpdatedAnimMorphKeys
+    /// Array of blended curve key for editor only
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.AnimNode.FCurveKey> LastUpdatedAnimMorphKeys
     {
@@ -363,23 +344,21 @@ public partial class AnimNode : BmSDK.Engine.AnimObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FCurveKey
+    /// Curve Key
+    /// <list type="bullet">
+    /// <item>Curvename: Morph Target name to blend</item>
+    /// <item>Weight: Weight of the Morph Target</item>
+    /// </list>
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FCurveKey
     {
-        /// <summary>
-        /// NameProperty: CurveName
-        /// </summary>
         public unsafe BmSDK.FName CurveName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: Weight
-        /// </summary>
         public unsafe float Weight
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 8); }; }
@@ -388,7 +367,7 @@ public partial class AnimNode : BmSDK.Engine.AnimObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: ESliderType
+    /// Enumeration for slider types
     /// </summary>
     public enum ESliderType : byte
     {

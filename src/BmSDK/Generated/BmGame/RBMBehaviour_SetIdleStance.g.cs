@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMBehaviour_SetIdleStance<br/>
-/// (size = 404)
-/// (flags = 8210)
-/// </summary>
 public partial class RBMBehaviour_SetIdleStance : BmSDK.BmGame.RBMBehaviour, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMBehaviour_SetIdleStance : BmSDK.BmGame.RBMBehaviour, BmS
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -92,27 +81,18 @@ public partial class RBMBehaviour_SetIdleStance : BmSDK.BmGame.RBMBehaviour, BmS
         return;
     }
 
-    /// <summary>
-    /// ByteProperty: NewIdleStance
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMBehaviour_SetIdleStance.IdleStanceName NewIdleStance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMBehaviour_SetIdleStance.IdleStanceName>(Ptr + 396); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 396); }
     }
 
-    /// <summary>
-    /// BoolProperty: bWaitOneFrame
-    /// </summary>
     public unsafe bool bWaitOneFrame
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 400) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 400); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 400); }
     }
 
-    /// <summary>
-    /// Enum: IdleStanceName
-    /// </summary>
     public enum IdleStanceName : byte
     {
         ISN_Random = 0,

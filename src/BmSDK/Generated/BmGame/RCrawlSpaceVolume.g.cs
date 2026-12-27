@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCrawlSpaceVolume<br/>
-/// (size = 492)
-/// (flags = 8389138)
-/// </summary>
 public partial class RCrawlSpaceVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCrawlSpaceVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Destroyed;
-    /// <summary>
-    /// Function: Destroyed
-    /// </summary>
     public unsafe override void Destroyed()
     {
         if (__name_Destroyed.Index == 0) __name_Destroyed = new("Destroyed");
@@ -92,9 +81,6 @@ public partial class RCrawlSpaceVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -105,9 +91,6 @@ public partial class RCrawlSpaceVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_UnTouch;
-    /// <summary>
-    /// Function: UnTouch
-    /// </summary>
     public unsafe override void UnTouch(BmSDK.Engine.Actor Other)
     {
         if (__name_UnTouch.Index == 0) __name_UnTouch = new("UnTouch");
@@ -119,9 +102,6 @@ public partial class RCrawlSpaceVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_Touch;
-    /// <summary>
-    /// Function: Touch
-    /// </summary>
     public unsafe override void Touch(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
         if (__name_Touch.Index == 0) __name_Touch = new("Touch");
@@ -135,36 +115,24 @@ public partial class RCrawlSpaceVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// StrProperty: MapVentID
-    /// </summary>
     public unsafe BmSDK.FString MapVentID
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 472); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 472); }
     }
 
-    /// <summary>
-    /// IntProperty: SoundCuePriority
-    /// </summary>
     public unsafe int SoundCuePriority
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 484); }
     }
 
-    /// <summary>
-    /// IntProperty: ReturnedSound
-    /// </summary>
     public unsafe int ReturnedSound
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 488); }
     }
 
-    /// <summary>
-    /// Enum: ReverbPreset
-    /// </summary>
     public enum ReverbPreset : byte
     {
         REVERB_None = 0,

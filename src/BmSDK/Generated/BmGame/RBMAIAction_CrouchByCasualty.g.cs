@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMAIAction_CrouchByCasualty<br/>
-/// (size = 589)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMAIAction_CrouchByCasualty : BmSDK.BmGame.RBMAIAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMAIAction_CrouchByCasualty : BmSDK.BmGame.RBMAIAction, Bm
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_PlayHangingGuyBark;
-    /// <summary>
-    /// Function: PlayHangingGuyBark
-    /// </summary>
     public unsafe virtual void PlayHangingGuyBark()
     {
         if (__fn_PlayHangingGuyBark?.IsValid != true) __fn_PlayHangingGuyBark = this.FindFunction("PlayHangingGuyBark", true);
@@ -92,9 +81,6 @@ public partial class RBMAIAction_CrouchByCasualty : BmSDK.BmGame.RBMAIAction, Bm
     }
 
     private static BmSDK.Function __fn_GetAnimForGesture;
-    /// <summary>
-    /// Function: GetAnimForGesture
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RAnimConfig.FCustomAdditiveAnimConfig GetAnimForGesture(BmSDK.FString Gesture)
     {
         if (__fn_GetAnimForGesture?.IsValid != true) __fn_GetAnimForGesture = this.FindFunction("GetAnimForGesture", true);
@@ -106,9 +92,6 @@ public partial class RBMAIAction_CrouchByCasualty : BmSDK.BmGame.RBMAIAction, Bm
     }
 
     private static BmSDK.Function __fn_GetStateFromDialogueTag;
-    /// <summary>
-    /// Function: GetStateFromDialogueTag
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RBMAIAction_CrouchByCasualty.CheckManDown_OverlayState GetStateFromDialogueTag(BmSDK.FString Gesture)
     {
         if (__fn_GetStateFromDialogueTag?.IsValid != true) __fn_GetStateFromDialogueTag = this.FindFunction("GetStateFromDialogueTag", true);
@@ -120,9 +103,6 @@ public partial class RBMAIAction_CrouchByCasualty : BmSDK.BmGame.RBMAIAction, Bm
     }
 
     private static BmSDK.FName __name_HandleDialogueAnimation;
-    /// <summary>
-    /// Function: HandleDialogueAnimation
-    /// </summary>
     public unsafe override void HandleDialogueAnimation(BmSDK.FString Gesture)
     {
         if (__name_HandleDialogueAnimation.Index == 0) __name_HandleDialogueAnimation = new("HandleDialogueAnimation");
@@ -134,9 +114,6 @@ public partial class RBMAIAction_CrouchByCasualty : BmSDK.BmGame.RBMAIAction, Bm
     }
 
     private static BmSDK.Function __fn_RemoteStartCrouchAdditive;
-    /// <summary>
-    /// Function: RemoteStartCrouchAdditive
-    /// </summary>
     public unsafe virtual void RemoteStartCrouchAdditive(int AdditiveAnim)
     {
         if (__fn_RemoteStartCrouchAdditive?.IsValid != true) __fn_RemoteStartCrouchAdditive = this.FindFunction("RemoteStartCrouchAdditive", true);
@@ -148,9 +125,6 @@ public partial class RBMAIAction_CrouchByCasualty : BmSDK.BmGame.RBMAIAction, Bm
     }
 
     private static BmSDK.Function __fn_GetAdditiveAnimForIndex;
-    /// <summary>
-    /// Function: GetAdditiveAnimForIndex
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RAnimConfig.FCustomAdditiveAnimConfig GetAdditiveAnimForIndex(int Index)
     {
         if (__fn_GetAdditiveAnimForIndex?.IsValid != true) __fn_GetAdditiveAnimForIndex = this.FindFunction("GetAdditiveAnimForIndex", true);
@@ -162,9 +136,6 @@ public partial class RBMAIAction_CrouchByCasualty : BmSDK.BmGame.RBMAIAction, Bm
     }
 
     private static BmSDK.Function __fn_GetRandomAdditiveAnimIndex;
-    /// <summary>
-    /// Function: GetRandomAdditiveAnimIndex
-    /// </summary>
     public unsafe virtual int GetRandomAdditiveAnimIndex()
     {
         if (__fn_GetRandomAdditiveAnimIndex?.IsValid != true) __fn_GetRandomAdditiveAnimIndex = this.FindFunction("GetRandomAdditiveAnimIndex", true);
@@ -175,9 +146,6 @@ public partial class RBMAIAction_CrouchByCasualty : BmSDK.BmGame.RBMAIAction, Bm
     }
 
     private static BmSDK.FName __name_ActionTick;
-    /// <summary>
-    /// Function: ActionTick
-    /// </summary>
     public unsafe override BmSDK.BmGame.RBMAIAction.ActionTickResult ActionTick(float DeltaTime)
     {
         if (__name_ActionTick.Index == 0) __name_ActionTick = new("ActionTick");
@@ -189,9 +157,6 @@ public partial class RBMAIAction_CrouchByCasualty : BmSDK.BmGame.RBMAIAction, Bm
     }
 
     private static BmSDK.Function __fn_InitManUpPose;
-    /// <summary>
-    /// Function: InitManUpPose
-    /// </summary>
     public unsafe virtual void InitManUpPose()
     {
         if (__fn_InitManUpPose?.IsValid != true) __fn_InitManUpPose = this.FindFunction("InitManUpPose", true);
@@ -202,9 +167,6 @@ public partial class RBMAIAction_CrouchByCasualty : BmSDK.BmGame.RBMAIAction, Bm
     }
 
     private static BmSDK.Function __fn_StartCrouch;
-    /// <summary>
-    /// Function: StartCrouch
-    /// </summary>
     public unsafe virtual void StartCrouch(int AnimYaw, BmSDK.FName AnimName)
     {
         if (__fn_StartCrouch?.IsValid != true) __fn_StartCrouch = this.FindFunction("StartCrouch", true);
@@ -217,9 +179,6 @@ public partial class RBMAIAction_CrouchByCasualty : BmSDK.BmGame.RBMAIAction, Bm
     }
 
     private static BmSDK.FName __name_OnDeactivate;
-    /// <summary>
-    /// Function: OnDeactivate
-    /// </summary>
     public unsafe override void OnDeactivate()
     {
         if (__name_OnDeactivate.Index == 0) __name_OnDeactivate = new("OnDeactivate");
@@ -230,9 +189,6 @@ public partial class RBMAIAction_CrouchByCasualty : BmSDK.BmGame.RBMAIAction, Bm
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -243,9 +199,6 @@ public partial class RBMAIAction_CrouchByCasualty : BmSDK.BmGame.RBMAIAction, Bm
     }
 
     private static BmSDK.Function __fn_SetCasualty;
-    /// <summary>
-    /// Function: SetCasualty
-    /// </summary>
     public unsafe virtual void SetCasualty(BmSDK.BmGame.RPawnVillain NewCas)
     {
         if (__fn_SetCasualty?.IsValid != true) __fn_SetCasualty = this.FindFunction("SetCasualty", true);
@@ -256,9 +209,6 @@ public partial class RBMAIAction_CrouchByCasualty : BmSDK.BmGame.RBMAIAction, Bm
         return;
     }
 
-    /// <summary>
-    /// Enum: CheckManDown_OverlayState
-    /// </summary>
     public enum CheckManDown_OverlayState : byte
     {
         CMD_Any = 0,
@@ -267,42 +217,27 @@ public partial class RBMAIAction_CrouchByCasualty : BmSDK.BmGame.RBMAIAction, Bm
         CMD_MAX = 3,
     }
 
-    /// <summary>
-    /// ObjectProperty: Casualty
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnVillain Casualty
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnVillain>(Ptr + 572); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 572); }
     }
 
-    /// <summary>
-    /// BoolProperty: bStartedPlayConsole
-    /// </summary>
     public unsafe bool bStartedPlayConsole
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 576) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 576); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 576); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPlayedConsoleReply
-    /// </summary>
     public unsafe bool bPlayedConsoleReply
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 576) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 576); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 576); }
     }
 
-    /// <summary>
-    /// StructProperty: LastAdditiveAnim
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_OverlayPlayer.FOverlayId LastAdditiveAnim
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_OverlayPlayer.FOverlayId>(Ptr + 580);
 
-    /// <summary>
-    /// ByteProperty: CurrentOverlayState
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMAIAction_CrouchByCasualty.CheckManDown_OverlayState CurrentOverlayState
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMAIAction_CrouchByCasualty.CheckManDown_OverlayState>(Ptr + 588); }

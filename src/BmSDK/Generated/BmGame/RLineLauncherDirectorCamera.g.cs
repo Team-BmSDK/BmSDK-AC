@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RLineLauncherDirectorCamera<br/>
-/// (size = 940)
-/// (flags = 144704146)
-/// </summary>
 public partial class RLineLauncherDirectorCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RLineLauncherDirectorCamera : BmSDK.BmGame.RCameraActor, Bm
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_FindBestCentrePoint;
-    /// <summary>
-    /// Function: FindBestCentrePoint
-    /// </summary>
     public unsafe virtual void FindBestCentrePoint(out System.Numerics.Vector3 StartPoint, out System.Numerics.Vector3 EndPoint)
     {
         if (__fn_FindBestCentrePoint?.IsValid != true) __fn_FindBestCentrePoint = this.FindFunction("FindBestCentrePoint", true);
@@ -101,9 +90,6 @@ public partial class RLineLauncherDirectorCamera : BmSDK.BmGame.RCameraActor, Bm
     }
 
     private static BmSDK.Function __fn_SetupPosition;
-    /// <summary>
-    /// Function: SetupPosition
-    /// </summary>
     public unsafe virtual void SetupPosition(float DeltaTime)
     {
         if (__fn_SetupPosition?.IsValid != true) __fn_SetupPosition = this.FindFunction("SetupPosition", true);
@@ -122,9 +108,6 @@ public partial class RLineLauncherDirectorCamera : BmSDK.BmGame.RCameraActor, Bm
     }
 
     private static BmSDK.Function __fn_CameraReturn;
-    /// <summary>
-    /// Function: CameraReturn
-    /// </summary>
     public unsafe virtual void CameraReturn()
     {
         if (__fn_CameraReturn?.IsValid != true) __fn_CameraReturn = this.FindFunction("CameraReturn", true);
@@ -135,9 +118,6 @@ public partial class RLineLauncherDirectorCamera : BmSDK.BmGame.RCameraActor, Bm
     }
 
     private static BmSDK.Function __fn_FinishUp;
-    /// <summary>
-    /// Function: FinishUp
-    /// </summary>
     public unsafe virtual void FinishUp()
     {
         if (__fn_FinishUp?.IsValid != true) __fn_FinishUp = this.FindFunction("FinishUp", true);
@@ -148,9 +128,6 @@ public partial class RLineLauncherDirectorCamera : BmSDK.BmGame.RCameraActor, Bm
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -162,9 +139,6 @@ public partial class RLineLauncherDirectorCamera : BmSDK.BmGame.RCameraActor, Bm
     }
 
     private static BmSDK.Function __fn_SetupLineLauncher;
-    /// <summary>
-    /// Function: SetupLineLauncher
-    /// </summary>
     public unsafe virtual void SetupLineLauncher(System.Numerics.Vector3 StartPoint, System.Numerics.Vector3 EndPoint, BmSDK.BmGame.RPlayerController Batman)
     {
         if (__fn_SetupLineLauncher?.IsValid != true) __fn_SetupLineLauncher = this.FindFunction("SetupLineLauncher", true);
@@ -177,75 +151,48 @@ public partial class RLineLauncherDirectorCamera : BmSDK.BmGame.RCameraActor, Bm
         return;
     }
 
-    /// <summary>
-    /// FloatProperty: PivotDistMin
-    /// </summary>
     public unsafe float PivotDistMin
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 864); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 864); }
     }
 
-    /// <summary>
-    /// FloatProperty: PivotDistMax
-    /// </summary>
     public unsafe float PivotDistMax
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 868); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 868); }
     }
 
-    /// <summary>
-    /// FloatProperty: OffsetSize
-    /// </summary>
     public unsafe float OffsetSize
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 872); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 872); }
     }
 
-    /// <summary>
-    /// FloatProperty: ZVelocity
-    /// </summary>
     public unsafe float ZVelocity
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 876); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 876); }
     }
 
-    /// <summary>
-    /// StructProperty: CentrePoint
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 CentrePoint
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 880);
 
-    /// <summary>
-    /// StructProperty: Direction
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 Direction
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 892);
 
-    /// <summary>
-    /// ObjectProperty: PawnToTrack
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnPlayer PawnToTrack
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnPlayer>(Ptr + 904); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 904); }
     }
 
-    /// <summary>
-    /// IntProperty: DelayTillRevert
-    /// </summary>
     public unsafe int DelayTillRevert
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 908); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 908); }
     }
 
-    /// <summary>
-    /// StructProperty: Smoother
-    /// </summary>
     public unsafe ref BmSDK.BmGame.R3rdPersonCamera.FCameraSmoother Smoother
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.R3rdPersonCamera.FCameraSmoother>(Ptr + 912);
 }

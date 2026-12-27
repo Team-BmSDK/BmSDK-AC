@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqEvent_HitByGadget<br/>
-/// (size = 244)
-/// (flags = 134217874)
-/// </summary>
 public partial class RSeqEvent_HitByGadget : BmSDK.Engine.SequenceEvent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqEvent_HitByGadget : BmSDK.Engine.SequenceEvent, BmSDK.I
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -91,18 +80,12 @@ public partial class RSeqEvent_HitByGadget : BmSDK.Engine.SequenceEvent, BmSDK.I
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// ClassProperty: GadgetClass
-    /// </summary>
     public unsafe BmSDK.Class GadgetClass
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(Ptr + 228); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 228); }
     }
 
-    /// <summary>
-    /// StrProperty: GadgetClassAsString
-    /// </summary>
     public unsafe BmSDK.FString GadgetClassAsString
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 232); }

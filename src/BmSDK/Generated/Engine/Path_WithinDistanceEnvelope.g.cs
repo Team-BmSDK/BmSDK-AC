@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: Path_WithinDistanceEnvelope<br/>
-/// (size = 80)
-/// (flags = 134217874)
-/// </summary>
 public partial class Path_WithinDistanceEnvelope : BmSDK.Engine.PathConstraint, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class Path_WithinDistanceEnvelope : BmSDK.Engine.PathConstraint, 
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Recycle;
-    /// <summary>
-    /// Function: Recycle
-    /// </summary>
     public unsafe override void Recycle()
     {
         if (__name_Recycle.Index == 0) __name_Recycle = new("Recycle");
@@ -92,7 +81,7 @@ public partial class Path_WithinDistanceEnvelope : BmSDK.Engine.PathConstraint, 
     }
 
     /// <summary>
-    /// FloatProperty: MaxDistance
+    /// outer distance of envelope (distance from test actor)
     /// </summary>
     public unsafe float MaxDistance
     {
@@ -101,7 +90,7 @@ public partial class Path_WithinDistanceEnvelope : BmSDK.Engine.PathConstraint, 
     }
 
     /// <summary>
-    /// FloatProperty: MinDistance
+    /// inner distance of envelope (distance from test actor)
     /// </summary>
     public unsafe float MinDistance
     {
@@ -110,7 +99,7 @@ public partial class Path_WithinDistanceEnvelope : BmSDK.Engine.PathConstraint, 
     }
 
     /// <summary>
-    /// BoolProperty: bSoft
+    /// if this is on instead of throwing out nodes outside traversal distance they will be gradiently penalized the further out they are
     /// </summary>
     public unsafe bool bSoft
     {
@@ -119,7 +108,7 @@ public partial class Path_WithinDistanceEnvelope : BmSDK.Engine.PathConstraint, 
     }
 
     /// <summary>
-    /// BoolProperty: bOnlyThrowOutNodesThatLeaveEnvelope
+    /// when bSoft is false, should we throw out nodes whose start and end are both outside the envelope?
     /// </summary>
     public unsafe bool bOnlyThrowOutNodesThatLeaveEnvelope
     {
@@ -128,7 +117,7 @@ public partial class Path_WithinDistanceEnvelope : BmSDK.Engine.PathConstraint, 
     }
 
     /// <summary>
-    /// FloatProperty: SoftStartPenalty
+    /// when a path exceeds specified traversal distance this penalty will be applied, and scaled up depending on how far outside the dist it is
     /// </summary>
     public unsafe float SoftStartPenalty
     {
@@ -136,9 +125,6 @@ public partial class Path_WithinDistanceEnvelope : BmSDK.Engine.PathConstraint, 
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 64); }
     }
 
-    /// <summary>
-    /// StructProperty: EnvelopeTestPoint
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 EnvelopeTestPoint
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 68);
 }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MorphNodeMultiPose<br/>
-/// (size = 128)
-/// (flags = 142606482)
-/// </summary>
 public partial class MorphNodeMultiPose : BmSDK.Engine.MorphNodeBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class MorphNodeMultiPose : BmSDK.Engine.MorphNodeBase, BmSDK.IGam
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ArrayProperty: Targets
+    /// Cached pointer to actual MorphTarget object.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.MorphTarget> Targets
     {
@@ -88,7 +80,8 @@ public partial class MorphNodeMultiPose : BmSDK.Engine.MorphNodeBase, BmSDK.IGam
     }
 
     /// <summary>
-    /// ArrayProperty: MorphNames
+    /// Name of morph target to use for this pose node.
+    /// <br/>Actual MorphTarget is looked up by name in the MorphSets array in the SkeletalMeshComponent.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> MorphNames
     {
@@ -97,7 +90,7 @@ public partial class MorphNodeMultiPose : BmSDK.Engine.MorphNodeBase, BmSDK.IGam
     }
 
     /// <summary>
-    /// ArrayProperty: Weights
+    /// default weight is 1.f. But it can be scaled for tweaking.
     /// </summary>
     public unsafe BmSDK.TArray<float> Weights
     {

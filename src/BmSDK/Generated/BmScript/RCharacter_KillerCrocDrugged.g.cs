@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RCharacter_KillerCrocDrugged<br/>
-/// (size = 408)
-/// (flags = 18)
-/// </summary>
 public partial class RCharacter_KillerCrocDrugged : BmSDK.BmGame.RCharacter, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCharacter_KillerCrocDrugged : BmSDK.BmGame.RCharacter, BmS
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_SetupCustomPhysics;
-    /// <summary>
-    /// Function: SetupCustomPhysics
-    /// </summary>
     public unsafe static void SetupCustomPhysics(BmSDK.BmGame.RBMPawnAI Pawn)
     {
         if (__fn_SetupCustomPhysics?.IsValid != true) __fn_SetupCustomPhysics = StaticClass().DefaultObject.FindFunction("SetupCustomPhysics", true);

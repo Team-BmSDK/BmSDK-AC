@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionDistance<br/>
-/// (size = 148)
-/// (flags = 134217874)
-/// </summary>
 public partial class MaterialExpressionDistance : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,15 +70,9 @@ public partial class MaterialExpressionDistance : BmSDK.Engine.MaterialExpressio
         where TComponent : class, Framework.IScriptComponent<MaterialExpressionDistance>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: A
-    /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput A
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 92);
 
-    /// <summary>
-    /// StructProperty: B
-    /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput B
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 120);
 }

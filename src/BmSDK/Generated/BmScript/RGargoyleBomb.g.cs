@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RGargoyleBomb<br/>
-/// (size = 492)
-/// (flags = 8389138)
-/// </summary>
 public partial class RGargoyleBomb : BmSDK.BmGame.RGargoyleBombBase, BmSDK.BmGame.RXrayInterface, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RGargoyleBomb : BmSDK.BmGame.RGargoyleBombBase, BmSDK.BmGam
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_OnToggle;
-    /// <summary>
-    /// Function: OnToggle
-    /// </summary>
     public unsafe virtual void OnToggle(BmSDK.Engine.SeqAct_Toggle Action)
     {
         if (__fn_OnToggle?.IsValid != true) __fn_OnToggle = this.FindFunction("OnToggle", true);
@@ -93,9 +82,6 @@ public partial class RGargoyleBomb : BmSDK.BmGame.RGargoyleBombBase, BmSDK.BmGam
     }
 
     private static BmSDK.FName __name_ActivateBomb;
-    /// <summary>
-    /// Function: ActivateBomb
-    /// </summary>
     public unsafe override void ActivateBomb()
     {
         if (__name_ActivateBomb.Index == 0) __name_ActivateBomb = new("ActivateBomb");
@@ -106,9 +92,6 @@ public partial class RGargoyleBomb : BmSDK.BmGame.RGargoyleBombBase, BmSDK.BmGam
     }
 
     private static BmSDK.Function __fn_TurnOn;
-    /// <summary>
-    /// Function: TurnOn
-    /// </summary>
     public unsafe virtual void TurnOn()
     {
         if (__fn_TurnOn?.IsValid != true) __fn_TurnOn = this.FindFunction("TurnOn", true);
@@ -119,9 +102,6 @@ public partial class RGargoyleBomb : BmSDK.BmGame.RGargoyleBombBase, BmSDK.BmGam
     }
 
     private static BmSDK.Function __fn_Explode;
-    /// <summary>
-    /// Function: Explode
-    /// </summary>
     public unsafe virtual void Explode()
     {
         if (__fn_Explode?.IsValid != true) __fn_Explode = this.FindFunction("Explode", true);
@@ -132,9 +112,6 @@ public partial class RGargoyleBomb : BmSDK.BmGame.RGargoyleBombBase, BmSDK.BmGam
     }
 
     private static BmSDK.Function __fn_AlertThugs;
-    /// <summary>
-    /// Function: AlertThugs
-    /// </summary>
     public unsafe virtual void AlertThugs()
     {
         if (__fn_AlertThugs?.IsValid != true) __fn_AlertThugs = this.FindFunction("AlertThugs", true);
@@ -145,9 +122,6 @@ public partial class RGargoyleBomb : BmSDK.BmGame.RGargoyleBombBase, BmSDK.BmGam
     }
 
     private static BmSDK.Function __fn_PlayWarningBeep;
-    /// <summary>
-    /// Function: PlayWarningBeep
-    /// </summary>
     public unsafe virtual void PlayWarningBeep()
     {
         if (__fn_PlayWarningBeep?.IsValid != true) __fn_PlayWarningBeep = this.FindFunction("PlayWarningBeep", true);
@@ -158,9 +132,6 @@ public partial class RGargoyleBomb : BmSDK.BmGame.RGargoyleBombBase, BmSDK.BmGam
     }
 
     private static BmSDK.FName __name_BatmanOnGargoyle;
-    /// <summary>
-    /// Function: BatmanOnGargoyle
-    /// </summary>
     public unsafe override void BatmanOnGargoyle()
     {
         if (__name_BatmanOnGargoyle.Index == 0) __name_BatmanOnGargoyle = new("BatmanOnGargoyle");
@@ -171,9 +142,6 @@ public partial class RGargoyleBomb : BmSDK.BmGame.RGargoyleBombBase, BmSDK.BmGam
     }
 
     private static BmSDK.Function __fn_SetInXrayMode;
-    /// <summary>
-    /// Function: SetInXrayMode
-    /// </summary>
     public unsafe virtual void SetInXrayMode(bool On, bool bForceOff)
     {
         if (__fn_SetInXrayMode?.IsValid != true) __fn_SetInXrayMode = this.FindFunction("SetInXrayMode", true);
@@ -185,90 +153,60 @@ public partial class RGargoyleBomb : BmSDK.BmGame.RGargoyleBombBase, BmSDK.BmGam
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: ExplosionTemplate
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystem ExplosionTemplate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystem>(Ptr + 444); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 444); }
     }
 
-    /// <summary>
-    /// ComponentProperty: LightEnv
-    /// </summary>
     public unsafe BmSDK.Engine.DynamicLightEnvironmentComponent LightEnv
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.DynamicLightEnvironmentComponent>(Ptr + 448); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 448); }
     }
 
-    /// <summary>
-    /// FloatProperty: ExplodeRadius
-    /// </summary>
     public unsafe float ExplodeRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 452); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
 
-    /// <summary>
-    /// FloatProperty: ExplodeForce
-    /// </summary>
     public unsafe float ExplodeForce
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 456); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 456); }
     }
 
-    /// <summary>
-    /// ArrayProperty: BatmanDamage
-    /// </summary>
     public unsafe BmSDK.TArray<int> BatmanDamage
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 460); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 460); }
     }
 
-    /// <summary>
-    /// ObjectProperty: WarningBeep
-    /// </summary>
     public unsafe BmSDK.Engine.AkEvent WarningBeep
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 472); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 472); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ExplosionSound
-    /// </summary>
     public unsafe BmSDK.Engine.AkEvent ExplosionSound
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 476); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 476); }
     }
 
-    /// <summary>
-    /// FloatProperty: WarningBeepDuration
-    /// </summary>
     public unsafe float WarningBeepDuration
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 480); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 480); }
     }
 
-    /// <summary>
-    /// BoolProperty: XRaySet
-    /// </summary>
     public unsafe bool XRaySet
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 484); }
     }
 
-    /// <summary>
-    /// ObjectProperty: OldMaterial
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface OldMaterial
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 488); }

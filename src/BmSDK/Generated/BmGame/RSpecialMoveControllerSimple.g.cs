@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSpecialMoveControllerSimple<br/>
-/// (size = 60)
-/// (flags = 2101266)
-/// </summary>
 public partial class RSpecialMoveControllerSimple : BmSDK.BmGame.RSpecialMoveController, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

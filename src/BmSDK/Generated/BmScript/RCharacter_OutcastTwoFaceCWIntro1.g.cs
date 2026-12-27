@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RCharacter_OutcastTwoFaceCWIntro1<br/>
-/// (size = 584)
-/// (flags = 18)
-/// </summary>
 public partial class RCharacter_OutcastTwoFaceCWIntro1 : BmSDK.BmScript.RCharacter_OutcastTwoFace4Fat, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

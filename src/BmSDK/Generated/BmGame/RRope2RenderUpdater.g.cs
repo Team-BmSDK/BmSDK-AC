@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RRope2RenderUpdater<br/>
-/// (size = 76)
-/// (flags = 142610579)
-/// </summary>
 public partial class RRope2RenderUpdater : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RRope2RenderUpdater : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_SetMaterialOverride;
-    /// <summary>
-    /// Function: SetMaterialOverride
-    /// </summary>
     public unsafe virtual void SetMaterialOverride(BmSDK.Engine.MaterialInstanceConstant OverrideMat)
     {
         if (__name_SetMaterialOverride.Index == 0) __name_SetMaterialOverride = new("SetMaterialOverride");
@@ -94,60 +83,39 @@ public partial class RRope2RenderUpdater : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// ComponentProperty: RopeOwner
-    /// </summary>
     public unsafe BmSDK.BmGame.RRope2Component RopeOwner
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RRope2Component>(Ptr + 44); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// BoolProperty: bInitialised
-    /// </summary>
     public unsafe bool bInitialised
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 48); }
     }
 
-    /// <summary>
-    /// BoolProperty: bNeedsRendererUpdate
-    /// </summary>
     public unsafe bool bNeedsRendererUpdate
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 48); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIncludeEndsBeforeRenderToEnd
-    /// </summary>
     public unsafe bool bIncludeEndsBeforeRenderToEnd
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 48); }
     }
 
-    /// <summary>
-    /// BoolProperty: bInludeEndsBeforeEndWithOffset
-    /// </summary>
     public unsafe bool bInludeEndsBeforeEndWithOffset
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 48); }
     }
 
-    /// <summary>
-    /// StructProperty: RopeRenderOrientation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 RopeRenderOrientation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 52);
 
-    /// <summary>
-    /// ArrayProperty: RenderPoints
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RRope2Component.FRopeRenderPoint> RenderPoints
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RRope2Component.FRopeRenderPoint>>(Ptr + 64); }

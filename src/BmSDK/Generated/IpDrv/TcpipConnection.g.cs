@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.IpDrv;
 
 /// <summary>
-/// Class: TcpipConnection<br/>
-/// (size = 20080)
-/// (flags = 268435596)
+/// Windows socket class.
 /// </summary>
 public partial class TcpipConnection : BmSDK.Engine.NetConnection, BmSDK.IGameObject
 {

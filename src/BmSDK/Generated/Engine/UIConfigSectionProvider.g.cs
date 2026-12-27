@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: UIConfigSectionProvider<br/>
-/// (size = 88)
-/// (flags = 134217882)
-/// </summary>
 public partial class UIConfigSectionProvider : BmSDK.Engine.UIConfigProvider, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class UIConfigSectionProvider : BmSDK.Engine.UIConfigProvider, Bm
         where TComponent : class, Framework.IScriptComponent<UIConfigSectionProvider>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StrProperty: SectionName
-    /// </summary>
     public unsafe BmSDK.FString SectionName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 76); }

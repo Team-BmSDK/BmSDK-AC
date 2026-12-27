@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqAct_AndGate<br/>
-/// (size = 232)
-/// (flags = 134226066)
-/// </summary>
 public partial class SeqAct_AndGate : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class SeqAct_AndGate : BmSDK.Engine.SequenceAction, BmSDK.IGameOb
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// BoolProperty: bOpen
+    /// Is this gate currently open?
     /// </summary>
     public unsafe bool bOpen
     {
@@ -88,7 +80,7 @@ public partial class SeqAct_AndGate : BmSDK.Engine.SequenceAction, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// ArrayProperty: LinkedOutputFiredStatus
+    /// Mirrors the InputLinks array, hold data whether a specific input has fired.
     /// </summary>
     public unsafe BmSDK.TArray<bool> LinkedOutputFiredStatus
     {
@@ -97,7 +89,7 @@ public partial class SeqAct_AndGate : BmSDK.Engine.SequenceAction, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// ArrayProperty: LinkedOutputs
+    /// Cached array of linked input ops for this gate, so we can track that they have all fired.
     /// </summary>
     public unsafe BmSDK.TArray<System.IntPtr> LinkedOutputs
     {

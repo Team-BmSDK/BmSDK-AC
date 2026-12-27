@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RPoseConfig_Fundamental<br/>
-/// (size = 52)
-/// (flags = 19)
-/// </summary>
 public partial class RPoseConfig_Fundamental : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -73,18 +65,12 @@ public partial class RPoseConfig_Fundamental : BmSDK.GameObject, BmSDK.IGameObje
         where TComponent : class, Framework.IScriptComponent<RPoseConfig_Fundamental>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ObjectProperty: FundamentalPoseConfig
-    /// </summary>
     public unsafe BmSDK.BmGame.RPoseConfig FundamentalPoseConfig
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPoseConfig>(Ptr + 44); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// ObjectProperty: BasicPoseConfig
-    /// </summary>
     public unsafe BmSDK.BmGame.RPoseConfig BasicPoseConfig
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPoseConfig>(Ptr + 48); }

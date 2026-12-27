@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMBehaviour_JoinCombat<br/>
-/// (size = 412)
-/// (flags = 8210)
-/// </summary>
 public partial class RBMBehaviour_JoinCombat : BmSDK.BmGame.RBMBehaviour_Controlled, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMBehaviour_JoinCombat : BmSDK.BmGame.RBMBehaviour_Control
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_CanBlock;
-    /// <summary>
-    /// Function: CanBlock
-    /// </summary>
     public unsafe override bool CanBlock()
     {
         if (__name_CanBlock.Index == 0) __name_CanBlock = new("CanBlock");
@@ -92,9 +81,6 @@ public partial class RBMBehaviour_JoinCombat : BmSDK.BmGame.RBMBehaviour_Control
     }
 
     private static BmSDK.Function __fn_EnterCombat;
-    /// <summary>
-    /// Function: EnterCombat
-    /// </summary>
     public unsafe virtual void EnterCombat()
     {
         if (__fn_EnterCombat?.IsValid != true) __fn_EnterCombat = this.FindFunction("EnterCombat", true);
@@ -105,9 +91,6 @@ public partial class RBMBehaviour_JoinCombat : BmSDK.BmGame.RBMBehaviour_Control
     }
 
     private static BmSDK.Function __fn_AlertNearbyThugs;
-    /// <summary>
-    /// Function: AlertNearbyThugs
-    /// </summary>
     public unsafe virtual void AlertNearbyThugs()
     {
         if (__fn_AlertNearbyThugs?.IsValid != true) __fn_AlertNearbyThugs = this.FindFunction("AlertNearbyThugs", true);
@@ -118,9 +101,6 @@ public partial class RBMBehaviour_JoinCombat : BmSDK.BmGame.RBMBehaviour_Control
     }
 
     private static BmSDK.FName __name_AwareOfPlayer;
-    /// <summary>
-    /// Function: AwareOfPlayer
-    /// </summary>
     public unsafe override bool AwareOfPlayer(BmSDK.Class dmgType = default)
     {
         if (__name_AwareOfPlayer.Index == 0) __name_AwareOfPlayer = new("AwareOfPlayer");
@@ -132,9 +112,6 @@ public partial class RBMBehaviour_JoinCombat : BmSDK.BmGame.RBMBehaviour_Control
     }
 
     private static BmSDK.FName __name_OnBeginInterrupt;
-    /// <summary>
-    /// Function: OnBeginInterrupt
-    /// </summary>
     public unsafe override void OnBeginInterrupt()
     {
         if (__name_OnBeginInterrupt.Index == 0) __name_OnBeginInterrupt = new("OnBeginInterrupt");
@@ -145,9 +122,6 @@ public partial class RBMBehaviour_JoinCombat : BmSDK.BmGame.RBMBehaviour_Control
     }
 
     private static BmSDK.FName __name_OnDeactivate;
-    /// <summary>
-    /// Function: OnDeactivate
-    /// </summary>
     public unsafe override void OnDeactivate()
     {
         if (__name_OnDeactivate.Index == 0) __name_OnDeactivate = new("OnDeactivate");
@@ -158,9 +132,6 @@ public partial class RBMBehaviour_JoinCombat : BmSDK.BmGame.RBMBehaviour_Control
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -170,45 +141,30 @@ public partial class RBMBehaviour_JoinCombat : BmSDK.BmGame.RBMBehaviour_Control
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bAlertedNearbyThugs
-    /// </summary>
     public unsafe bool bAlertedNearbyThugs
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 396) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 396); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 396); }
     }
 
-    /// <summary>
-    /// BoolProperty: bFleeing
-    /// </summary>
     public unsafe bool bFleeing
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 396) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 396); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 396); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ReactionTarget
-    /// </summary>
     public unsafe BmSDK.Engine.Actor ReactionTarget
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 400); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 400); }
     }
 
-    /// <summary>
-    /// FloatProperty: DialogueTimeout
-    /// </summary>
     public unsafe float DialogueTimeout
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 404); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 404); }
     }
 
-    /// <summary>
-    /// StructProperty: RectionAnimID
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId RectionAnimID
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 408);
 }

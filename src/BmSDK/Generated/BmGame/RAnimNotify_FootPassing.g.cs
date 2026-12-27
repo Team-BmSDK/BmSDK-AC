@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAnimNotify_FootPassing<br/>
-/// (size = 45)
-/// (flags = 134230162)
-/// </summary>
 public partial class RAnimNotify_FootPassing : BmSDK.Engine.AnimNotify, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,18 +70,12 @@ public partial class RAnimNotify_FootPassing : BmSDK.Engine.AnimNotify, BmSDK.IG
         where TComponent : class, Framework.IScriptComponent<RAnimNotify_FootPassing>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ByteProperty: Passing
-    /// </summary>
     public unsafe BmSDK.BmGame.RAnimNotify_FootPassing.EFootPassing Passing
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAnimNotify_FootPassing.EFootPassing>(Ptr + 44); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// Enum: EFootPassing
-    /// </summary>
     public enum EFootPassing : byte
     {
         FOOTPASSING_Left = 0,

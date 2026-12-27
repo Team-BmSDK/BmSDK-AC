@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqAct_CheckURLParam<br/>
-/// (size = 228)
-/// (flags = 134226066)
-/// </summary>
 public partial class RSeqAct_CheckURLParam : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,18 +70,12 @@ public partial class RSeqAct_CheckURLParam : BmSDK.Engine.SequenceAction, BmSDK.
         where TComponent : class, Framework.IScriptComponent<RSeqAct_CheckURLParam>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StrProperty: URLName
-    /// </summary>
     public unsafe BmSDK.FString URLName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// StrProperty: URLValue
-    /// </summary>
     public unsafe BmSDK.FString URLValue
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 216); }

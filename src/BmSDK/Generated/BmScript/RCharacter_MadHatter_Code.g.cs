@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RCharacter_MadHatter_Code<br/>
-/// (size = 408)
-/// (flags = 67108882)
-/// </summary>
 public partial class RCharacter_MadHatter_Code : BmSDK.BmScript.RCharacter_MadHatter, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

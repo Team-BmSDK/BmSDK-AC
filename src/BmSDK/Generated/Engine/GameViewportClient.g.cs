@@ -1,12 +1,10 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: GameViewportClient<br/>
-/// (size = 280)
-/// (flags = 134217918)
+/// A game viewport (FViewport) is a high-level abstract interface for the platform specific rendering, audio, and input subsystems. GameViewportClient is the engine's interface to a game viewport. Exactly one GameViewportClient is created for each instance of the game. The only case (so far) where you might have a single instance of Engine, but multiple instances of the game (and thus multiple GameViewportClients) is when you have more than one PIE window running.
+/// <para/>
+/// Responsibilities:
+/// <br/>propagating input events to the global interactions list
 /// </summary>
 public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -80,7 +78,7 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_DebugSetUISystemEnabled;
     /// <summary>
-    /// Function: DebugSetUISystemEnabled
+    /// DEBUG: function to easily allow script to turn on / off the two UI systems for developing during the transition from the old UI to the new GFx UI
     /// </summary>
     public unsafe virtual void DebugSetUISystemEnabled(bool bOldUISystemActive, bool bGFxUISystemActive)
     {
@@ -101,9 +99,6 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetDynamicShadows;
-    /// <summary>
-    /// Function: SetDynamicShadows
-    /// </summary>
     public unsafe virtual void SetDynamicShadows(bool OnOrOff)
     {
         if (__fn_SetDynamicShadows?.IsValid != true) __fn_SetDynamicShadows = this.FindFunction("SetDynamicShadows", true);
@@ -122,9 +117,6 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ClearProgressMessages;
-    /// <summary>
-    /// Function: ClearProgressMessages
-    /// </summary>
     public unsafe virtual void ClearProgressMessages()
     {
         if (__fn_ClearProgressMessages?.IsValid != true) __fn_ClearProgressMessages = this.FindFunction("ClearProgressMessages", true);
@@ -135,9 +127,6 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetProgressTime;
-    /// <summary>
-    /// Function: SetProgressTime
-    /// </summary>
     public unsafe virtual void SetProgressTime(float T)
     {
         if (__fn_SetProgressTime?.IsValid != true) __fn_SetProgressTime = this.FindFunction("SetProgressTime", true);
@@ -150,8 +139,14 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_NotifyConnectionError;
     /// <summary>
-    /// Function: NotifyConnectionError
+    /// Notifies the player that an attempt to connect to a remote server failed, or an existing connection was dropped.
     /// </summary>
+    /// <param name="Message">
+    /// a description of why the connection was lost
+    /// </param>
+    /// <param name="Title">
+    /// the title to use in the connection failure message.
+    /// </param>
     public unsafe virtual void NotifyConnectionError(BmSDK.FString Message = default, BmSDK.FString Title = default)
     {
         if (__fn_NotifyConnectionError?.IsValid != true) __fn_NotifyConnectionError = this.FindFunction("NotifyConnectionError", true);
@@ -165,7 +160,7 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_SetProgressMessage;
     /// <summary>
-    /// Function: SetProgressMessage
+    /// handler for global state messages, generally network connection related (failures, download progress, etc)
     /// </summary>
     public unsafe virtual void SetProgressMessage(BmSDK.Engine.PlayerController.EProgressMessageType MessageType, BmSDK.FString Message, BmSDK.FString Title = default, bool bIgnoreFutureNetworkMessages = default)
     {
@@ -182,8 +177,11 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_RemoveLocalPlayer;
     /// <summary>
-    /// Function: RemoveLocalPlayer
+    /// Removes a LocalPlayer from the local and global list of Players.
     /// </summary>
+    /// <param name="ExistingPlayer">
+    /// the player to remove
+    /// </param>
     public unsafe int RemoveLocalPlayer(BmSDK.Engine.LocalPlayer ExistingPlayer)
     {
         if (__fn_RemoveLocalPlayer?.IsValid != true) __fn_RemoveLocalPlayer = StaticClass().DefaultObject.FindFunction("RemoveLocalPlayer", true);
@@ -196,8 +194,11 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_AddLocalPlayer;
     /// <summary>
-    /// Function: AddLocalPlayer
+    /// Adds a LocalPlayer to the local and global list of Players.
     /// </summary>
+    /// <param name="NewPlayer">
+    /// the player to add
+    /// </param>
     public unsafe int AddLocalPlayer(BmSDK.Engine.LocalPlayer NewPlayer)
     {
         if (__fn_AddLocalPlayer?.IsValid != true) __fn_AddLocalPlayer = StaticClass().DefaultObject.FindFunction("AddLocalPlayer", true);
@@ -210,8 +211,14 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_NotifyPlayerRemoved;
     /// <summary>
-    /// Function: NotifyPlayerRemoved
+    /// Notifies all interactions that a new player has been added to the list of active players.
     /// </summary>
+    /// <param name="PlayerIndex">
+    /// the index [into the GamePlayers array] where the player was located
+    /// </param>
+    /// <param name="RemovedPlayer">
+    /// the player that was removed
+    /// </param>
     public unsafe virtual void NotifyPlayerRemoved(int PlayerIndex, BmSDK.Engine.LocalPlayer RemovedPlayer)
     {
         if (__fn_NotifyPlayerRemoved?.IsValid != true) __fn_NotifyPlayerRemoved = this.FindFunction("NotifyPlayerRemoved", true);
@@ -225,8 +232,14 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_NotifyPlayerAdded;
     /// <summary>
-    /// Function: NotifyPlayerAdded
+    /// Notifies all interactions that a new player has been added to the list of active players.
     /// </summary>
+    /// <param name="PlayerIndex">
+    /// the index [into the GamePlayers array] where the player was inserted
+    /// </param>
+    /// <param name="AddedPlayer">
+    /// the player that was added
+    /// </param>
     public unsafe virtual void NotifyPlayerAdded(int PlayerIndex, BmSDK.Engine.LocalPlayer AddedPlayer)
     {
         if (__fn_NotifyPlayerAdded?.IsValid != true) __fn_NotifyPlayerAdded = this.FindFunction("NotifyPlayerAdded", true);
@@ -240,7 +253,7 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_DrawTransitionMessage;
     /// <summary>
-    /// Function: DrawTransitionMessage
+    /// Print a centered transition message with a drop shadow.
     /// </summary>
     public unsafe virtual void DrawTransitionMessage(BmSDK.Engine.Canvas Canvas, BmSDK.FString Message)
     {
@@ -255,8 +268,11 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_DrawTransition;
     /// <summary>
-    /// Function: DrawTransition
+    /// Displays the transition screen.
     /// </summary>
+    /// <param name="Canvas">
+    /// The canvas to use for rendering.
+    /// </param>
     public unsafe virtual void DrawTransition(BmSDK.Engine.Canvas Canvas)
     {
         if (__name_DrawTransition.Index == 0) __name_DrawTransition = new("DrawTransition");
@@ -269,8 +285,11 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_PostRender;
     /// <summary>
-    /// Function: PostRender
+    /// Called after rendering the player views and HUDs to render menus, the console, etc. This is the last rendering call in the render loop
     /// </summary>
+    /// <param name="Canvas">
+    /// The canvas to use for rendering.
+    /// </param>
     public unsafe virtual void PostRender(BmSDK.Engine.Canvas Canvas)
     {
         if (__fn_PostRender?.IsValid != true) __fn_PostRender = this.FindFunction("PostRender", true);
@@ -283,7 +302,7 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_DrawTitleSafeArea;
     /// <summary>
-    /// Function: DrawTitleSafeArea
+    /// Draw the safe area using the current TitleSafeZone settings
     /// </summary>
     public unsafe virtual void DrawTitleSafeArea(BmSDK.Engine.Canvas Canvas)
     {
@@ -297,8 +316,11 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_Tick;
     /// <summary>
-    /// Function: Tick
+    /// Called every frame to allow the game viewport to update time based state.
     /// </summary>
+    /// <param name="DeltaTime">
+    /// The time since the last call to Tick.
+    /// </param>
     public unsafe virtual void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -311,7 +333,7 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetSubtitleRegion;
     /// <summary>
-    /// Function: GetSubtitleRegion
+    /// called before rending subtitles to allow the game viewport to determine the size of the subtitle area
     /// </summary>
     public unsafe virtual void GetSubtitleRegion(out System.Numerics.Vector2 MinPos, out System.Numerics.Vector2 MaxPos)
     {
@@ -326,7 +348,7 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_LayoutPlayers;
     /// <summary>
-    /// Function: LayoutPlayers
+    /// Called before rendering to allow the game viewport to allocate subregions to players.
     /// </summary>
     public unsafe virtual void LayoutPlayers()
     {
@@ -339,7 +361,7 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_UpdateActiveSplitscreenType;
     /// <summary>
-    /// Function: UpdateActiveSplitscreenType
+    /// Sets the value of ActiveSplitscreenConfiguration based on the desired split-screen layout type, current number of players, and any other factors that might affect the way the screen should be layed out.
     /// </summary>
     public unsafe virtual void UpdateActiveSplitscreenType()
     {
@@ -351,9 +373,9 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetSplitscreenConfiguration;
-    /// <summary>
-    /// Function: GetSplitscreenConfiguration
-    /// </summary>
+    /// <returns>
+    /// the actual splitscreen type being used, taking into account the number of players.
+    /// </returns>
     public unsafe virtual BmSDK.Engine.GameViewportClient.ESplitScreenType GetSplitscreenConfiguration()
     {
         if (__fn_GetSplitscreenConfiguration?.IsValid != true) __fn_GetSplitscreenConfiguration = this.FindFunction("GetSplitscreenConfiguration", true);
@@ -365,7 +387,7 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetSplitscreenConfiguration;
     /// <summary>
-    /// Function: SetSplitscreenConfiguration
+    /// Sets the screen layout configuration that the player wishes to use when in split-screen mode.
     /// </summary>
     public unsafe virtual void SetSplitscreenConfiguration(BmSDK.Engine.GameViewportClient.ESplitScreenType SplitType)
     {
@@ -379,7 +401,7 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GameSessionEnded;
     /// <summary>
-    /// Function: GameSessionEnded
+    /// Called when the current map is being unloaded. Cleans up any references which would prevent garbage collection.
     /// </summary>
     public unsafe virtual void GameSessionEnded()
     {
@@ -392,8 +414,14 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_InsertInteraction;
     /// <summary>
-    /// Function: InsertInteraction
+    /// Inserts an interaction into the GlobalInteractions array at the specified index
     /// </summary>
+    /// <param name="NewInteraction">
+    /// the interaction that should be inserted into the array
+    /// </param>
+    /// <returns>
+    /// the position in the GlobalInteractions array where the element was placed, or -1 if the element wasn't added to the array for some reason
+    /// </returns>
     public unsafe virtual int InsertInteraction(BmSDK.Engine.Interaction NewInteraction, int InIndex = default)
     {
         if (__fn_InsertInteraction?.IsValid != true) __fn_InsertInteraction = this.FindFunction("InsertInteraction", true);
@@ -407,8 +435,14 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_CreateInitialPlayer;
     /// <summary>
-    /// Function: CreateInitialPlayer
+    /// Create the game's initial player at startup. First search for a player that is signed into the OnlineSubsystem; if none are found, create a player with a ControllerId of 0.
     /// </summary>
+    /// <param name="OutError">
+    /// receives the error string if an error occurs while creating the player.
+    /// </param>
+    /// <returns>
+    /// TRUE if a player was successfully created.
+    /// </returns>
     public unsafe virtual bool CreateInitialPlayer(out BmSDK.FString OutError)
     {
         if (__fn_CreateInitialPlayer?.IsValid != true) __fn_CreateInitialPlayer = this.FindFunction("CreateInitialPlayer", true);
@@ -421,8 +455,14 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_Init;
     /// <summary>
-    /// Function: Init
+    /// Initialize the game viewport.
     /// </summary>
+    /// <param name="OutError">
+    /// If an error occurs, returns the error description.
+    /// </param>
+    /// <returns>
+    /// False if an error occurred, true if the viewport was initialized successfully.
+    /// </returns>
     public unsafe virtual bool Init(out BmSDK.FString OutError)
     {
         if (__name_Init.Index == 0) __name_Init = new("Init");
@@ -435,8 +475,14 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_FindPlayerByControllerId;
     /// <summary>
-    /// Function: FindPlayerByControllerId
+    /// Finds a player by controller ID.
     /// </summary>
+    /// <param name="ControllerId">
+    /// The controller ID to search for.
+    /// </param>
+    /// <returns>
+    /// None or the player with matching controller ID.
+    /// </returns>
     public unsafe virtual BmSDK.Engine.LocalPlayer FindPlayerByControllerId(int ControllerId)
     {
         if (__fn_FindPlayerByControllerId?.IsValid != true) __fn_FindPlayerByControllerId = this.FindFunction("FindPlayerByControllerId", true);
@@ -449,8 +495,11 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_RemovePlayer;
     /// <summary>
-    /// Function: RemovePlayer
+    /// Removes a player.
     /// </summary>
+    /// <returns>
+    /// whether the player was successfully removed. Removal is not allowed while connected to a server.
+    /// </returns>
     public unsafe virtual bool RemovePlayer(BmSDK.Engine.LocalPlayer ExPlayer)
     {
         if (__fn_RemovePlayer?.IsValid != true) __fn_RemovePlayer = this.FindFunction("RemovePlayer", true);
@@ -463,8 +512,17 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_CreatePlayer;
     /// <summary>
-    /// Function: CreatePlayer
+    /// Adds a new player.
     /// </summary>
+    /// <param name="ControllerId">
+    /// The controller ID the player should accept input from.
+    /// </param>
+    /// <param name="OutError">
+    /// If no player is returned, OutError will contain a string describing the reason.
+    /// </param>
+    /// <returns>
+    /// The player which was created.
+    /// </returns>
     public unsafe virtual BmSDK.Engine.LocalPlayer CreatePlayer(int ControllerId, out BmSDK.FString OutError, bool bSpawnActor)
     {
         if (__fn_CreatePlayer?.IsValid != true) __fn_CreatePlayer = this.FindFunction("CreatePlayer", true);
@@ -479,7 +537,7 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetCustomInteractionObject;
     /// <summary>
-    /// Function: SetCustomInteractionObject
+    /// Passing the custom interaction object back to native code to do with it as it likes
     /// </summary>
     public unsafe virtual void SetCustomInteractionObject(BmSDK.Engine.Interaction InInteraction)
     {
@@ -500,7 +558,7 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetCustomInteractionClass;
     /// <summary>
-    /// Function: GetCustomInteractionClass
+    /// Defining the above mentioned custom interactions
     /// </summary>
     public unsafe virtual BmSDK.Class GetCustomInteractionClass(int InIndex)
     {
@@ -521,7 +579,7 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetNumCustomInteractions;
     /// <summary>
-    /// Function: GetNumCustomInteractions
+    /// Function that allow for custom numbers of interactions dictated in code
     /// </summary>
     public unsafe virtual int GetNumCustomInteractions()
     {
@@ -541,8 +599,11 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetViewportSize;
     /// <summary>
-    /// Function: GetViewportSize
+    /// Retrieve the size of the main viewport.
     /// </summary>
+    /// <param name="out_ViewportSize">
+    /// out] will be filled in with the size of the main viewport
+    /// </param>
     public unsafe virtual void GetViewportSize(out System.Numerics.Vector2 out_ViewportSize)
     {
         if (__fn_GetViewportSize?.IsValid != true) __fn_GetViewportSize = this.FindFunction("GetViewportSize", true);
@@ -562,8 +623,14 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ConsoleCommand;
     /// <summary>
-    /// Function: ConsoleCommand
+    /// Executes a console command in the context of this viewport.
     /// </summary>
+    /// <param name="Command">
+    /// The command to execute.
+    /// </param>
+    /// <returns>
+    /// The output of the command will be returned.
+    /// </returns>
     public unsafe virtual BmSDK.FString ConsoleCommand(BmSDK.FString Command)
     {
         if (__fn_ConsoleCommand?.IsValid != true) __fn_ConsoleCommand = this.FindFunction("ConsoleCommand", true);
@@ -583,8 +650,17 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_HandleInputChar;
     /// <summary>
-    /// Function: HandleInputChar
+    /// Provides script-only child classes the opportunity to handle character input (typing) events received from the viewport. This delegate is called before the character event is passed to the interactions array for processing.
     /// </summary>
+    /// <param name="ControllerId">
+    /// the controller that generated this character input event
+    /// </param>
+    /// <param name="Unicode">
+    /// the character that was typed
+    /// </param>
+    /// <returns>
+    /// return TRUE to indicate that the input event was handled. if the return value is TRUE, this input event will not be passed to the interactions array.
+    /// </returns>
     public unsafe virtual bool HandleInputChar(int ControllerId, BmSDK.FString Unicode)
     {
         if (__name_HandleInputChar.Index == 0) __name_HandleInputChar = new("HandleInputChar");
@@ -598,8 +674,26 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_HandleInputAxis;
     /// <summary>
-    /// Function: HandleInputAxis
+    /// Provides script-only child classes the opportunity to handle input axis events received from the viewport. This delegate is called before the input axis event is passed to the interactions array for processing.
     /// </summary>
+    /// <param name="ControllerId">
+    /// the controller that generated this input axis event
+    /// </param>
+    /// <param name="Key">
+    /// the name of the axis that moved (KEY_MouseX, KEY_XboxTypeS_LeftX, etc.)
+    /// </param>
+    /// <param name="Delta">
+    /// the movement delta for the axis
+    /// </param>
+    /// <param name="DeltaTime">
+    /// the time (in seconds) since the last axis update.
+    /// </param>
+    /// <param name="bGamepad">
+    /// input came from gamepad (ie xbox controller)
+    /// </param>
+    /// <returns>
+    /// return TRUE to indicate that the input event was handled. if the return value is TRUE, this input event will not be passed to the interactions array.
+    /// </returns>
     public unsafe virtual bool HandleInputAxis(int ControllerId, BmSDK.FName Key, float Delta, float DeltaTime, bool bGamepad)
     {
         if (__name_HandleInputAxis.Index == 0) __name_HandleInputAxis = new("HandleInputAxis");
@@ -616,8 +710,26 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_HandleInputKey;
     /// <summary>
-    /// Function: HandleInputKey
+    /// Provides script-only child classes the opportunity to handle input key events received from the viewport. This delegate is called before the input key event is passed to the interactions array for processing.
     /// </summary>
+    /// <param name="ControllerId">
+    /// the controller that generated this input key event
+    /// </param>
+    /// <param name="Key">
+    /// the name of the key which an event occured for (KEY_Up, KEY_Down, etc.)
+    /// </param>
+    /// <param name="EventType">
+    /// the type of event which occured (pressed, released, etc.)
+    /// </param>
+    /// <param name="AmountDepressed">
+    /// for analog keys, the depression percent.
+    /// </param>
+    /// <param name="bGamepad">
+    /// input came from gamepad (ie xbox controller)
+    /// </param>
+    /// <returns>
+    /// return TRUE to indicate that the input event was handled. if the return value is TRUE, this input event will not be passed to the interactions array.
+    /// </returns>
     public unsafe virtual bool HandleInputKey(int ControllerId, BmSDK.FName Key, BmSDK.GameObject.EInputEvent EventType, float AmountDepressed, bool bGamepad = default)
     {
         if (__name_HandleInputKey.Index == 0) __name_HandleInputKey = new("HandleInputKey");
@@ -633,13 +745,14 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FDebugDisplayProperty
+    /// debug property display functionality
+    /// <br/>to interact with this, use "display", "displayall", "displayclear"
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FDebugDisplayProperty
     {
         /// <summary>
-        /// ObjectProperty: Obj
+        /// the object whose property to display. If this is a class, all objects of that class are drawn.
         /// </summary>
         public unsafe BmSDK.GameObject Obj
         {
@@ -648,7 +761,7 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// NameProperty: PropertyName
+        /// name of the property to display
         /// </summary>
         public unsafe BmSDK.FName PropertyName
         {
@@ -657,7 +770,7 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bSpecialProperty
+        /// whether PropertyName is a "special" value not directly mapping to a real property (e.g. state name)
         /// </summary>
         public unsafe bool bSpecialProperty
         {
@@ -667,14 +780,11 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FSplitscreenData
+    /// Structure containing all the player splitscreen datas per splitscreen configuration.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FSplitscreenData
     {
-        /// <summary>
-        /// ArrayProperty: PlayerData
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.GameViewportClient.FPerPlayerSplitscreenData> PlayerData
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.GameViewportClient.FPerPlayerSplitscreenData>>(Ptr + 0); }; }
@@ -683,41 +793,29 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FPerPlayerSplitscreenData
+    /// Structure to store splitscreen data.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FPerPlayerSplitscreenData
     {
-        /// <summary>
-        /// FloatProperty: SizeX
-        /// </summary>
         public unsafe float SizeX
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: SizeY
-        /// </summary>
         public unsafe float SizeY
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: OriginX
-        /// </summary>
         public unsafe float OriginX
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: OriginY
-        /// </summary>
         public unsafe float OriginY
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 12); }; }
@@ -726,7 +824,7 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: ESafeZoneType
+    /// The 4 different kinds of safezones
     /// </summary>
     public enum ESafeZoneType : byte
     {
@@ -738,55 +836,61 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: ESplitScreenType
+    /// Enum of the different splitscreen types
     /// </summary>
     public enum ESplitScreenType : byte
     {
+        /// <summary>
+        /// No split
+        /// </summary>
         eSST_NONE = 0,
+        /// <summary>
+        /// 2 player horizontal split
+        /// </summary>
         eSST_2P_HORIZONTAL = 1,
+        /// <summary>
+        /// 2 player vertical split
+        /// </summary>
         eSST_2P_VERTICAL = 2,
+        /// <summary>
+        /// 3 Player split with 1 player on top and 2 on bottom
+        /// </summary>
         eSST_3P_FAVOR_TOP = 3,
+        /// <summary>
+        /// 3 Player split with 1 player on bottom and 2 on top
+        /// </summary>
         eSST_3P_FAVOR_BOTTOM = 4,
+        /// <summary>
+        /// 4 Player split
+        /// </summary>
         eSST_4P = 5,
         eSST_MAX = 6,
     }
 
     /// <summary>
-    /// Struct: FTitleSafeZoneArea
+    /// Max/Recommended screen viewable extents as a percentage
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FTitleSafeZoneArea
     {
-        /// <summary>
-        /// FloatProperty: MaxPercentX
-        /// </summary>
         public unsafe float MaxPercentX
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: MaxPercentY
-        /// </summary>
         public unsafe float MaxPercentY
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: RecommendedPercentX
-        /// </summary>
         public unsafe float RecommendedPercentX
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: RecommendedPercentY
-        /// </summary>
         public unsafe float RecommendedPercentY
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 12); }; }
@@ -794,18 +898,12 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// StructProperty: VfTable_FViewportClient
-    /// </summary>
     public unsafe System.IntPtr VfTable_FViewportClient
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 44); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// StructProperty: VfTable_FExec
-    /// </summary>
     public unsafe System.IntPtr VfTable_FExec
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 48); }
@@ -813,7 +911,7 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: Viewport
+    /// The platform-specific viewport which this viewport client is attached to.
     /// </summary>
     public unsafe System.IntPtr Viewport
     {
@@ -822,7 +920,7 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: ViewportFrame
+    /// The platform-specific viewport frame which this viewport is contained by.
     /// </summary>
     public unsafe System.IntPtr ViewportFrame
     {
@@ -831,7 +929,7 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: GlobalInteractions
+    /// A list of interactions which have a chance at all input before the player's interactions.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Interaction> GlobalInteractions
     {
@@ -840,7 +938,7 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ClassProperty: UIControllerClass
+    /// The class for the UI controller
     /// </summary>
     public unsafe BmSDK.Class UIControllerClass
     {
@@ -849,7 +947,7 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: UIController
+    /// The viewport's UI controller
     /// </summary>
     public unsafe BmSDK.Engine.UIInteraction UIController
     {
@@ -858,7 +956,7 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: ViewportConsole
+    /// The viewport's console. Might be null on consoles
     /// </summary>
     public unsafe BmSDK.Engine._Console ViewportConsole
     {
@@ -867,7 +965,7 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: ShowFlags
+    /// The show flags used by the viewport's players.
     /// </summary>
     public unsafe ulong ShowFlags
     {
@@ -875,45 +973,30 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 84); }
     }
 
-    /// <summary>
-    /// StrProperty: LoadingMessage
-    /// </summary>
     public unsafe BmSDK.FString LoadingMessage
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 92); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 92); }
     }
 
-    /// <summary>
-    /// StrProperty: SavingMessage
-    /// </summary>
     public unsafe BmSDK.FString SavingMessage
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 104); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 104); }
     }
 
-    /// <summary>
-    /// StrProperty: ConnectingMessage
-    /// </summary>
     public unsafe BmSDK.FString ConnectingMessage
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 116); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 116); }
     }
 
-    /// <summary>
-    /// StrProperty: PausedMessage
-    /// </summary>
     public unsafe BmSDK.FString PausedMessage
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 128); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 128); }
     }
 
-    /// <summary>
-    /// StrProperty: PrecachingMessage
-    /// </summary>
     public unsafe BmSDK.FString PrecachingMessage
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 140); }
@@ -921,7 +1004,7 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bShowTitleSafeZone
+    /// if TRUE then the title safe border is drawn
     /// </summary>
     public unsafe bool bShowTitleSafeZone
     {
@@ -929,27 +1012,18 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 152); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 152); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDisplayingUIMouseCursor
-    /// </summary>
     public unsafe bool bDisplayingUIMouseCursor
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 152) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 152); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 152); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUIMouseCaptureOverride
-    /// </summary>
     public unsafe bool bUIMouseCaptureOverride
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 152) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 152); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 152); }
     }
 
-    /// <summary>
-    /// BoolProperty: bOverrideDiffuseAndSpecular
-    /// </summary>
     public unsafe bool bOverrideDiffuseAndSpecular
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 152) & 8) != 0; }
@@ -957,7 +1031,7 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bIsPlayInEditorViewport
+    /// If TRUE, this viewport is a play in editor viewport
     /// </summary>
     public unsafe bool bIsPlayInEditorViewport
     {
@@ -966,7 +1040,7 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bShowSystemMouseCursor
+    /// If TRUE, we will show the OS mouse cursor at all times (only applies to PIE viewports)
     /// </summary>
     public unsafe bool bShowSystemMouseCursor
     {
@@ -974,9 +1048,6 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 152); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 152); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCollisionLight
-    /// </summary>
     public unsafe bool bCollisionLight
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 152) & 64) != 0; }
@@ -984,7 +1055,7 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bDisableWorldRendering
+    /// Set to disable world rendering
     /// </summary>
     public unsafe bool bDisableWorldRendering
     {
@@ -993,7 +1064,7 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bDebugNoGFxUI
+    /// DEBUG: If TRUE, the GFx UI will NOT be rendered at runtime. Note that to REMOVE GFx functionality permanently, you should compile with WITH_GFx set to 0. This bool is for debugging only.
     /// </summary>
     public unsafe bool bDebugNoGFxUI
     {
@@ -1001,9 +1072,6 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 152); var newMask = value ? (currentMask | 256) : (currentMask & ~256); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 152); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUseHardwareCursorWhenWindowed
-    /// </summary>
     public unsafe bool bUseHardwareCursorWhenWindowed
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 152) & 512) != 0; }
@@ -1011,14 +1079,11 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: TitleSafeZone
+    /// border of safe area
     /// </summary>
     public unsafe ref BmSDK.Engine.GameViewportClient.FTitleSafeZoneArea TitleSafeZone
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.GameViewportClient.FTitleSafeZoneArea>(Ptr + 156);
 
-    /// <summary>
-    /// StructProperty: CollisionLightSavedShowFlags
-    /// </summary>
     public unsafe ulong CollisionLightSavedShowFlags
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<ulong>(Ptr + 172); }
@@ -1026,7 +1091,7 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: SplitscreenInfo
+    /// Array of the screen data needed for all the different splitscreen configurations
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.GameViewportClient.FSplitscreenData> SplitscreenInfo
     {
@@ -1035,7 +1100,7 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ByteProperty: DesiredSplitscreenType
+    /// The splitscreen layout type that the player wishes to use; this value usually comes from places like the player's profile
     /// </summary>
     public unsafe BmSDK.Engine.GameViewportClient.ESplitScreenType DesiredSplitscreenType
     {
@@ -1044,7 +1109,7 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ByteProperty: ActiveSplitscreenType
+    /// The splitscreen type that is actually being used; takes into account the number of players and other factors (such as cinematic mode) that could affect the splitscreen mode that is actually used.
     /// </summary>
     public unsafe BmSDK.Engine.GameViewportClient.ESplitScreenType ActiveSplitscreenType
     {
@@ -1053,7 +1118,7 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ByteProperty: Default2PSplitType
+    /// Defaults for intances where there are multiple configs for a certain number of players
     /// </summary>
     public unsafe BmSDK.Engine.GameViewportClient.ESplitScreenType Default2PSplitType
     {
@@ -1061,58 +1126,37 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 194); }
     }
 
-    /// <summary>
-    /// ByteProperty: Default3PSplitType
-    /// </summary>
     public unsafe BmSDK.Engine.GameViewportClient.ESplitScreenType Default3PSplitType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.GameViewportClient.ESplitScreenType>(Ptr + 195); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 195); }
     }
 
-    /// <summary>
-    /// InlineArray{StrProperty}: ProgressMessage
-    /// </summary>
     public InlineArray<BmSDK.FString> ProgressMessage => new(2, Ptr + 196, 12, this);
 
-    /// <summary>
-    /// StrProperty: ProgressMessage
-    /// </summary>
     public unsafe BmSDK.FString ProgressMessage_0
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 196); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 196); }
     }
-    /// <summary>
-    /// StrProperty: ProgressMessage
-    /// </summary>
     public unsafe BmSDK.FString ProgressMessage_1
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 208); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 208); }
     }
 
-    /// <summary>
-    /// FloatProperty: ProgressTimeOut
-    /// </summary>
     public unsafe float ProgressTimeOut
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 220); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 220); }
     }
 
-    /// <summary>
-    /// FloatProperty: ProgressFadeTime
-    /// </summary>
     public unsafe float ProgressFadeTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 224); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 224); }
     }
 
-    /// <summary>
-    /// ArrayProperty: DebugProperties
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.GameViewportClient.FDebugDisplayProperty> DebugProperties
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.GameViewportClient.FDebugDisplayProperty>>(Ptr + 228); }
@@ -1120,7 +1164,7 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: ScaleformInteraction
+    /// Stores the pointer to any data needed for scaleform (if defined)
     /// </summary>
     public unsafe System.IntPtr ScaleformInteraction
     {
@@ -1128,27 +1172,18 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 240); }
     }
 
-    /// <summary>
-    /// DelegateProperty: __HandleInputKey__Delegate
-    /// </summary>
     public unsafe System.IntPtr __HandleInputKey__Delegate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 244); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 244); }
     }
 
-    /// <summary>
-    /// DelegateProperty: __HandleInputAxis__Delegate
-    /// </summary>
     public unsafe System.IntPtr __HandleInputAxis__Delegate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 256); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 256); }
     }
 
-    /// <summary>
-    /// DelegateProperty: __HandleInputChar__Delegate
-    /// </summary>
     public unsafe System.IntPtr __HandleInputChar__Delegate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 268); }

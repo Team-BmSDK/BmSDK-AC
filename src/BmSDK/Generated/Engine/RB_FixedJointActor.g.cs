@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: RB_FixedJointActor<br/>
-/// (size = 456)
-/// (flags = 10486290)
-/// </summary>
 public partial class RB_FixedJointActor : BmSDK.Engine.RB_ConstraintActor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

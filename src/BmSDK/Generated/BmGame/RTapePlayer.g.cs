@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RTapePlayer<br/>
-/// (size = 540)
-/// (flags = 142606482)
-/// </summary>
 public partial class RTapePlayer : BmSDK.BmGame.RRiddlePlayer, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RTapePlayer : BmSDK.BmGame.RRiddlePlayer, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_TickFromDialogueManager;
-    /// <summary>
-    /// Function: TickFromDialogueManager
-    /// </summary>
     public unsafe virtual void TickFromDialogueManager()
     {
         if (__fn_TickFromDialogueManager?.IsValid != true) __fn_TickFromDialogueManager = this.FindFunction("TickFromDialogueManager", true);
@@ -99,9 +88,6 @@ public partial class RTapePlayer : BmSDK.BmGame.RRiddlePlayer, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_FindValidConversation;
-    /// <summary>
-    /// Function: FindValidConversation
-    /// </summary>
     public unsafe override bool FindValidConversation(bool DoBanks, bool FromPackageLoad)
     {
         if (__name_FindValidConversation.Index == 0) __name_FindValidConversation = new("FindValidConversation");

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: NxForceFieldGenericComponent<br/>
-/// (size = 656)
-/// (flags = 2292199570)
-/// </summary>
 public partial class NxForceFieldGenericComponent : BmSDK.Engine.NxForceFieldComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class NxForceFieldGenericComponent : BmSDK.Engine.NxForceFieldCom
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// FloatProperty: RoughExtentX
+    /// the Shape's internal 3 directional radii, for level designers to know the rough size of the force field
     /// </summary>
     public unsafe float RoughExtentX
     {
@@ -87,18 +79,12 @@ public partial class NxForceFieldGenericComponent : BmSDK.Engine.NxForceFieldCom
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 488); }
     }
 
-    /// <summary>
-    /// FloatProperty: RoughExtentY
-    /// </summary>
     public unsafe float RoughExtentY
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 492); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 492); }
     }
 
-    /// <summary>
-    /// FloatProperty: RoughExtentZ
-    /// </summary>
     public unsafe float RoughExtentZ
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 496); }
@@ -106,7 +92,7 @@ public partial class NxForceFieldGenericComponent : BmSDK.Engine.NxForceFieldCom
     }
 
     /// <summary>
-    /// ByteProperty: Coordinates
+    /// Type of Coordinates to define the force field
     /// </summary>
     public unsafe BmSDK.Engine.NxForceFieldGeneric.FFG_ForceFieldCoordinates Coordinates
     {
@@ -115,79 +101,67 @@ public partial class NxForceFieldGenericComponent : BmSDK.Engine.NxForceFieldCom
     }
 
     /// <summary>
-    /// StructProperty: Constant
+    /// Constant force vector that is applied inside force volume
     /// </summary>
     public unsafe ref System.Numerics.Vector3 Constant
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 504);
 
     /// <summary>
-    /// StructProperty: PositionMultiplierX
+    /// Rows of matrix that defines force depending on position
     /// </summary>
     public unsafe ref System.Numerics.Vector3 PositionMultiplierX
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 516);
 
-    /// <summary>
-    /// StructProperty: PositionMultiplierY
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 PositionMultiplierY
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 528);
 
-    /// <summary>
-    /// StructProperty: PositionMultiplierZ
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 PositionMultiplierZ
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 540);
 
     /// <summary>
-    /// StructProperty: PositionTarget
+    /// Vector that defines force depending on position
     /// </summary>
     public unsafe ref System.Numerics.Vector3 PositionTarget
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 552);
 
     /// <summary>
-    /// StructProperty: VelocityMultiplierX
+    /// Rows of matrix that defines force depending on velocity
     /// </summary>
     public unsafe ref System.Numerics.Vector3 VelocityMultiplierX
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 564);
 
-    /// <summary>
-    /// StructProperty: VelocityMultiplierY
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 VelocityMultiplierY
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 576);
 
-    /// <summary>
-    /// StructProperty: VelocityMultiplierZ
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 VelocityMultiplierZ
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 588);
 
     /// <summary>
-    /// StructProperty: VelocityTarget
+    /// Vector that defines force depending on velocity
     /// </summary>
     public unsafe ref System.Numerics.Vector3 VelocityTarget
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 600);
 
     /// <summary>
-    /// StructProperty: Noise
+    /// Vector that scales random noise added to the force
     /// </summary>
     public unsafe ref System.Numerics.Vector3 Noise
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 612);
 
     /// <summary>
-    /// StructProperty: FalloffLinear
+    /// Linear falloff for vector in chosen coordinate system
     /// </summary>
     public unsafe ref System.Numerics.Vector3 FalloffLinear
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 624);
 
     /// <summary>
-    /// StructProperty: FalloffQuadratic
+    /// Quadratic falloff for vector in chosen coordinate system
     /// </summary>
     public unsafe ref System.Numerics.Vector3 FalloffQuadratic
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 636);
 
     /// <summary>
-    /// FloatProperty: TorusRadius
+    /// Radius of torus in case toroidal coordinate system is used
     /// </summary>
     public unsafe float TorusRadius
     {
@@ -196,7 +170,7 @@ public partial class NxForceFieldGenericComponent : BmSDK.Engine.NxForceFieldCom
     }
 
     /// <summary>
-    /// StructProperty: Kernel
+    /// linear force field kernel
     /// </summary>
     public unsafe System.IntPtr Kernel
     {

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBmStealthTakeDownStage_VentAttack<br/>
-/// (size = 1052)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBmStealthTakeDownStage_VentAttack : BmSDK.BmGame.RStealthTakeDownStage_VentAttack, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBmStealthTakeDownStage_VentAttack : BmSDK.BmGame.RStealthT
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_OverrideChosenAnim;
-    /// <summary>
-    /// Function: OverrideChosenAnim
-    /// </summary>
     public unsafe override void OverrideChosenAnim(out int Anim)
     {
         if (__name_OverrideChosenAnim.Index == 0) __name_OverrideChosenAnim = new("OverrideChosenAnim");

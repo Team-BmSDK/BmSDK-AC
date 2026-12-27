@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSwordRasBase<br/>
-/// (size = 1000)
-/// (flags = 142606514)
-/// </summary>
 public partial class RSwordRasBase : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSwordRasBase : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameO
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_ProjectileCam;
-    /// <summary>
-    /// Function: ProjectileCam
-    /// </summary>
     public unsafe virtual void ProjectileCam()
     {
         if (__fn_ProjectileCam?.IsValid != true) __fn_ProjectileCam = this.FindFunction("ProjectileCam", true);
@@ -92,9 +81,6 @@ public partial class RSwordRasBase : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_SpawnProjectile;
-    /// <summary>
-    /// Function: SpawnProjectile
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RSwordProjectile SpawnProjectile(BmSDK.Class SpawnProjectileClass, System.Numerics.Vector3 LaunchLoc, bool Managed = default)
     {
         if (__fn_SpawnProjectile?.IsValid != true) __fn_SpawnProjectile = this.FindFunction("SpawnProjectile", true);
@@ -108,9 +94,6 @@ public partial class RSwordRasBase : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_ThrowSwordHand;
-    /// <summary>
-    /// Function: ThrowSwordHand
-    /// </summary>
     public unsafe virtual void ThrowSwordHand()
     {
         if (__fn_ThrowSwordHand?.IsValid != true) __fn_ThrowSwordHand = this.FindFunction("ThrowSwordHand", true);
@@ -120,42 +103,27 @@ public partial class RSwordRasBase : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameO
         return;
     }
 
-    /// <summary>
-    /// ClassProperty: ProjectileClass
-    /// </summary>
     public unsafe BmSDK.Class ProjectileClass
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(Ptr + 968); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 968); }
     }
 
-    /// <summary>
-    /// ObjectProperty: CurrentTarget
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnCombat CurrentTarget
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnCombat>(Ptr + 972); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 972); }
     }
 
-    /// <summary>
-    /// NameProperty: TargetBoneName
-    /// </summary>
     public unsafe BmSDK.FName TargetBoneName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 976); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 976); }
     }
 
-    /// <summary>
-    /// StructProperty: TargetPosition
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 TargetPosition
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 984);
 
-    /// <summary>
-    /// ObjectProperty: SwordProjectile
-    /// </summary>
     public unsafe BmSDK.BmGame.RSwordProjectile SwordProjectile
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSwordProjectile>(Ptr + 996); }

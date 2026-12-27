@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RCinematicRobin<br/>
-/// (size = 620)
-/// (flags = 8389138)
-/// </summary>
 public partial class RCinematicRobin : BmSDK.BmGame.RCinematicBatmanBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RPlayerRI<br/>
-/// (size = 612)
-/// (flags = 142608562)
-/// </summary>
 public partial class RPlayerRI : BmSDK.Engine.PlayerReplicationInfo, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPlayerRI : BmSDK.Engine.PlayerReplicationInfo, BmSDK.IGame
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ShowChallengeStats;
-    /// <summary>
-    /// Function: ShowChallengeStats
-    /// </summary>
     public unsafe virtual void ShowChallengeStats()
     {
         if (__name_ShowChallengeStats.Index == 0) __name_ShowChallengeStats = new("ShowChallengeStats");
@@ -92,9 +81,6 @@ public partial class RPlayerRI : BmSDK.Engine.PlayerReplicationInfo, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_PublishCombatChallengeStats;
-    /// <summary>
-    /// Function: PublishCombatChallengeStats
-    /// </summary>
     public unsafe virtual void PublishCombatChallengeStats()
     {
         if (__fn_PublishCombatChallengeStats?.IsValid != true) __fn_PublishCombatChallengeStats = this.FindFunction("PublishCombatChallengeStats", true);
@@ -105,9 +91,6 @@ public partial class RPlayerRI : BmSDK.Engine.PlayerReplicationInfo, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_ClearChallengeStats;
-    /// <summary>
-    /// Function: ClearChallengeStats
-    /// </summary>
     public unsafe virtual void ClearChallengeStats()
     {
         if (__fn_ClearChallengeStats?.IsValid != true) __fn_ClearChallengeStats = this.FindFunction("ClearChallengeStats", true);
@@ -117,18 +100,12 @@ public partial class RPlayerRI : BmSDK.Engine.PlayerReplicationInfo, BmSDK.IGame
         return;
     }
 
-    /// <summary>
-    /// IntProperty: ChallengeMedal
-    /// </summary>
     public unsafe int ChallengeMedal
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 604); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 604); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHasUpdatedStats
-    /// </summary>
     public unsafe bool bHasUpdatedStats
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 608) & 1) != 0; }

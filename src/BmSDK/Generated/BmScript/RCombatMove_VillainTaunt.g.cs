@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RCombatMove_VillainTaunt<br/>
-/// (size = 476)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_VillainTaunt : BmSDK.BmGame.RCombatMove, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_VillainTaunt : BmSDK.BmGame.RCombatMove, BmSDK.
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ExitMove;
-    /// <summary>
-    /// Function: ExitMove
-    /// </summary>
     public unsafe override void ExitMove()
     {
         if (__name_ExitMove.Index == 0) __name_ExitMove = new("ExitMove");
@@ -92,9 +81,6 @@ public partial class RCombatMove_VillainTaunt : BmSDK.BmGame.RCombatMove, BmSDK.
     }
 
     private static BmSDK.FName __name_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe override void Initialise()
     {
         if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");
@@ -104,27 +90,18 @@ public partial class RCombatMove_VillainTaunt : BmSDK.BmGame.RCombatMove, BmSDK.
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: Taunter
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnCombat Taunter
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnCombat>(Ptr + 464); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 464); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Bats
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnCombat Bats
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnCombat>(Ptr + 468); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 468); }
     }
 
-    /// <summary>
-    /// FloatProperty: TauntTime
-    /// </summary>
     public unsafe float TauntTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 472); }

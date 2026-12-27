@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RTitanCrateBase<br/>
-/// (size = 564)
-/// (flags = 142606995)
-/// </summary>
 public partial class RTitanCrateBase : BmSDK.Engine.InterpActor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RTitanCrateBase : BmSDK.Engine.InterpActor, BmSDK.IGameObje
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_DestroyProximityCrates;
-    /// <summary>
-    /// Function: DestroyProximityCrates
-    /// </summary>
     public unsafe virtual void DestroyProximityCrates()
     {
         if (__fn_DestroyProximityCrates?.IsValid != true) __fn_DestroyProximityCrates = this.FindFunction("DestroyProximityCrates", true);
@@ -87,9 +76,6 @@ public partial class RTitanCrateBase : BmSDK.Engine.InterpActor, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_HitByExplosion;
-    /// <summary>
-    /// Function: HitByExplosion
-    /// </summary>
     public unsafe virtual void HitByExplosion()
     {
         if (__fn_HitByExplosion?.IsValid != true) __fn_HitByExplosion = this.FindFunction("HitByExplosion", true);
@@ -100,9 +86,6 @@ public partial class RTitanCrateBase : BmSDK.Engine.InterpActor, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_SpawnExplosionParticle;
-    /// <summary>
-    /// Function: SpawnExplosionParticle
-    /// </summary>
     public unsafe virtual void SpawnExplosionParticle()
     {
         if (__name_SpawnExplosionParticle.Index == 0) __name_SpawnExplosionParticle = new("SpawnExplosionParticle");
@@ -113,9 +96,6 @@ public partial class RTitanCrateBase : BmSDK.Engine.InterpActor, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_SetInvestigateHighlighted;
-    /// <summary>
-    /// Function: SetInvestigateHighlighted
-    /// </summary>
     public unsafe override void SetInvestigateHighlighted(BmSDK.Engine.MaterialInstanceConstant highMat, bool On)
     {
         if (__name_SetInvestigateHighlighted.Index == 0) __name_SetInvestigateHighlighted = new("SetInvestigateHighlighted");
@@ -128,9 +108,6 @@ public partial class RTitanCrateBase : BmSDK.Engine.InterpActor, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -140,51 +117,33 @@ public partial class RTitanCrateBase : BmSDK.Engine.InterpActor, BmSDK.IGameObje
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: BrokenMesh
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMesh BrokenMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMesh>(Ptr + 528); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 528); }
     }
 
-    /// <summary>
-    /// BoolProperty: bBeenGooed
-    /// </summary>
     public unsafe bool bBeenGooed
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 532); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDestroyed
-    /// </summary>
     public unsafe bool bDestroyed
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 532); }
     }
 
-    /// <summary>
-    /// FloatProperty: ProximityTimer
-    /// </summary>
     public unsafe float ProximityTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 536); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 536); }
     }
 
-    /// <summary>
-    /// StructProperty: InvestigateOffset
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 InvestigateOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 540);
 
-    /// <summary>
-    /// ArrayProperty: ProximityCrates
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RTitanCrateBase> ProximityCrates
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RTitanCrateBase>>(Ptr + 552); }

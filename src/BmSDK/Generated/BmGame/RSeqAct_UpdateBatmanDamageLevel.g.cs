@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqAct_UpdateBatmanDamageLevel<br/>
-/// (size = 220)
-/// (flags = 134226066)
-/// </summary>
 public partial class RSeqAct_UpdateBatmanDamageLevel : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_UpdateBatmanDamageLevel : BmSDK.Engine.SequenceActi
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -92,9 +81,6 @@ public partial class RSeqAct_UpdateBatmanDamageLevel : BmSDK.Engine.SequenceActi
     }
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -105,9 +91,6 @@ public partial class RSeqAct_UpdateBatmanDamageLevel : BmSDK.Engine.SequenceActi
     }
 
     private static BmSDK.Function __fn_ReleaseData;
-    /// <summary>
-    /// Function: ReleaseData
-    /// </summary>
     public unsafe virtual void ReleaseData()
     {
         if (__fn_ReleaseData?.IsValid != true) __fn_ReleaseData = this.FindFunction("ReleaseData", true);
@@ -125,9 +108,6 @@ public partial class RSeqAct_UpdateBatmanDamageLevel : BmSDK.Engine.SequenceActi
     }
 
     private static BmSDK.Function __fn_LoadData;
-    /// <summary>
-    /// Function: LoadData
-    /// </summary>
     public unsafe virtual void LoadData()
     {
         if (__fn_LoadData?.IsValid != true) __fn_LoadData = this.FindFunction("LoadData", true);
@@ -144,27 +124,18 @@ public partial class RSeqAct_UpdateBatmanDamageLevel : BmSDK.Engine.SequenceActi
         return;
     }
 
-    /// <summary>
-    /// NameProperty: PlayerCharacterName
-    /// </summary>
     public unsafe BmSDK.FName PlayerCharacterName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// IntProperty: DamageLevel
-    /// </summary>
     public unsafe int DamageLevel
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 212); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 212); }
     }
 
-    /// <summary>
-    /// IntProperty: LoadSlot
-    /// </summary>
     public unsafe int LoadSlot
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 216); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RPounceBlockingVolumeContainer<br/>
-/// (size = 56)
-/// (flags = 134221970)
-/// </summary>
 public partial class RPounceBlockingVolumeContainer : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class RPounceBlockingVolumeContainer : BmSDK.GameObject, BmSDK.IG
         where TComponent : class, Framework.IScriptComponent<RPounceBlockingVolumeContainer>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ArrayProperty: Volumes
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RPounceBlockingVolume> Volumes
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RPounceBlockingVolume>>(Ptr + 44); }

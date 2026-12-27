@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCombatArea_GuardPoint<br/>
-/// (size = 444)
-/// (flags = 8389138)
-/// </summary>
 public partial class RCombatArea_GuardPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatArea_GuardPoint : BmSDK.Engine.Actor, BmSDK.IGameObj
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_UnlockFromTimer;
-    /// <summary>
-    /// Function: UnlockFromTimer
-    /// </summary>
     public unsafe virtual void UnlockFromTimer()
     {
         if (__fn_UnlockFromTimer?.IsValid != true) __fn_UnlockFromTimer = this.FindFunction("UnlockFromTimer", true);
@@ -92,9 +81,6 @@ public partial class RCombatArea_GuardPoint : BmSDK.Engine.Actor, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_UnlockInTime;
-    /// <summary>
-    /// Function: UnlockInTime
-    /// </summary>
     public unsafe virtual void UnlockInTime(BmSDK.BmGame.RBMPawnAI OldUser, float UnlockTimer)
     {
         if (__fn_UnlockInTime?.IsValid != true) __fn_UnlockInTime = this.FindFunction("UnlockInTime", true);
@@ -107,9 +93,6 @@ public partial class RCombatArea_GuardPoint : BmSDK.Engine.Actor, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_Unlock;
-    /// <summary>
-    /// Function: Unlock
-    /// </summary>
     public unsafe virtual void Unlock(BmSDK.BmGame.RBMPawnAI OldUser)
     {
         if (__fn_Unlock?.IsValid != true) __fn_Unlock = this.FindFunction("Unlock", true);
@@ -121,9 +104,6 @@ public partial class RCombatArea_GuardPoint : BmSDK.Engine.Actor, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_LockedBy;
-    /// <summary>
-    /// Function: LockedBy
-    /// </summary>
     public unsafe virtual bool LockedBy(BmSDK.BmGame.RBMPawnAI NewUser)
     {
         if (__fn_LockedBy?.IsValid != true) __fn_LockedBy = this.FindFunction("LockedBy", true);
@@ -135,9 +115,6 @@ public partial class RCombatArea_GuardPoint : BmSDK.Engine.Actor, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_CanBeUsedBy;
-    /// <summary>
-    /// Function: CanBeUsedBy
-    /// </summary>
     public unsafe virtual bool CanBeUsedBy(BmSDK.BmGame.RBMPawnAI NewUser)
     {
         if (__fn_CanBeUsedBy?.IsValid != true) __fn_CanBeUsedBy = this.FindFunction("CanBeUsedBy", true);
@@ -149,9 +126,6 @@ public partial class RCombatArea_GuardPoint : BmSDK.Engine.Actor, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_RemoveCombatArea;
-    /// <summary>
-    /// Function: RemoveCombatArea
-    /// </summary>
     public unsafe virtual void RemoveCombatArea(BmSDK.BmGame.RCombatArea ToRemove)
     {
         if (__fn_RemoveCombatArea?.IsValid != true) __fn_RemoveCombatArea = this.FindFunction("RemoveCombatArea", true);
@@ -163,9 +137,6 @@ public partial class RCombatArea_GuardPoint : BmSDK.Engine.Actor, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_AddCombatArea;
-    /// <summary>
-    /// Function: AddCombatArea
-    /// </summary>
     public unsafe virtual void AddCombatArea(BmSDK.BmGame.RCombatArea ToAdd)
     {
         if (__fn_AddCombatArea?.IsValid != true) __fn_AddCombatArea = this.FindFunction("AddCombatArea", true);
@@ -177,9 +148,6 @@ public partial class RCombatArea_GuardPoint : BmSDK.Engine.Actor, BmSDK.IGameObj
     }
 
     private static BmSDK.FName __name_PreStreamOut;
-    /// <summary>
-    /// Function: PreStreamOut
-    /// </summary>
     public unsafe override void PreStreamOut()
     {
         if (__name_PreStreamOut.Index == 0) __name_PreStreamOut = new("PreStreamOut");
@@ -190,9 +158,6 @@ public partial class RCombatArea_GuardPoint : BmSDK.Engine.Actor, BmSDK.IGameObj
     }
 
     private static BmSDK.FName __name_Destroyed;
-    /// <summary>
-    /// Function: Destroyed
-    /// </summary>
     public unsafe override void Destroyed()
     {
         if (__name_Destroyed.Index == 0) __name_Destroyed = new("Destroyed");
@@ -203,9 +168,6 @@ public partial class RCombatArea_GuardPoint : BmSDK.Engine.Actor, BmSDK.IGameObj
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -215,18 +177,12 @@ public partial class RCombatArea_GuardPoint : BmSDK.Engine.Actor, BmSDK.IGameObj
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: User
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMPawnAI User
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMPawnAI>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// ArrayProperty: CombatAreas
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RCombatArea> CombatAreas
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RCombatArea>>(Ptr + 432); }

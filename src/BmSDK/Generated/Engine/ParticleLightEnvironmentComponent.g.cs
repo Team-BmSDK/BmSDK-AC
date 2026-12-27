@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: ParticleLightEnvironmentComponent<br/>
-/// (size = 296)
-/// (flags = 142606482)
+/// Light environment class used by particle systems.
 /// </summary>
 public partial class ParticleLightEnvironmentComponent : BmSDK.Engine.DynamicLightEnvironmentComponent, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class ParticleLightEnvironmentComponent : BmSDK.Engine.DynamicLig
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// IntProperty: ReferenceCount
+    /// Reference count used to know when this light environment can be detached and cleaned up since it may be shared by multiple particle system components.
     /// </summary>
     public unsafe int ReferenceCount
     {
@@ -88,7 +83,7 @@ public partial class ParticleLightEnvironmentComponent : BmSDK.Engine.DynamicLig
     }
 
     /// <summary>
-    /// BoolProperty: bAllowDLESharing
+    /// Whether this DLE can be shared by particle components of the same actor.
     /// </summary>
     public unsafe bool bAllowDLESharing
     {

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RStealthTakeDownStage_VentAttack<br/>
-/// (size = 1052)
-/// (flags = 8388626)
-/// </summary>
 public partial class RStealthTakeDownStage_VentAttack : BmSDK.BmGame.RStealthTakeDownStage, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RStealthTakeDownStage_VentAttack : BmSDK.BmGame.RStealthTak
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_OpenGrate;
-    /// <summary>
-    /// Function: OpenGrate
-    /// </summary>
     public unsafe virtual void OpenGrate()
     {
         if (__fn_OpenGrate?.IsValid != true) __fn_OpenGrate = this.FindFunction("OpenGrate", true);
@@ -92,9 +81,6 @@ public partial class RStealthTakeDownStage_VentAttack : BmSDK.BmGame.RStealthTak
     }
 
     private static BmSDK.FName __name_Begin;
-    /// <summary>
-    /// Function: Begin
-    /// </summary>
     public unsafe override void Begin()
     {
         if (__name_Begin.Index == 0) __name_Begin = new("Begin");
@@ -105,9 +91,6 @@ public partial class RStealthTakeDownStage_VentAttack : BmSDK.BmGame.RStealthTak
     }
 
     private static BmSDK.FName __name_GetReferencePosition;
-    /// <summary>
-    /// Function: GetReferencePosition
-    /// </summary>
     public unsafe override void GetReferencePosition(out System.Numerics.Vector3 ReferencePosition, out BmSDK.Rotator ReferenceRotation)
     {
         if (__name_GetReferencePosition.Index == 0) __name_GetReferencePosition = new("GetReferencePosition");
@@ -119,24 +102,15 @@ public partial class RStealthTakeDownStage_VentAttack : BmSDK.BmGame.RStealthTak
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bRemovedGrate
-    /// </summary>
     public unsafe bool bRemovedGrate
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1032) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1032); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1032); }
     }
 
-    /// <summary>
-    /// StructProperty: OriginalPlayerLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 OriginalPlayerLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 1036);
 
-    /// <summary>
-    /// ObjectProperty: Grate
-    /// </summary>
     public unsafe BmSDK.BmGame.RRemoveableGrate Grate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RRemoveableGrate>(Ptr + 1048); }

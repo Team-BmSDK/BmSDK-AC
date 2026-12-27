@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RXPSequence<br/>
-/// (size = 512)
-/// (flags = 8388626)
-/// </summary>
 public partial class RXPSequence : BmSDK.BmGame.RCrowdSequence, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RXPSequence : BmSDK.BmGame.RCrowdSequence, BmSDK.IGameObjec
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_EndSequence;
-    /// <summary>
-    /// Function: EndSequence
-    /// </summary>
     public unsafe override void EndSequence()
     {
         if (__name_EndSequence.Index == 0) __name_EndSequence = new("EndSequence");
@@ -92,9 +81,6 @@ public partial class RXPSequence : BmSDK.BmGame.RCrowdSequence, BmSDK.IGameObjec
     }
 
     private static BmSDK.FName __name_Destroyed;
-    /// <summary>
-    /// Function: Destroyed
-    /// </summary>
     public unsafe override void Destroyed()
     {
         if (__name_Destroyed.Index == 0) __name_Destroyed = new("Destroyed");
@@ -105,9 +91,6 @@ public partial class RXPSequence : BmSDK.BmGame.RCrowdSequence, BmSDK.IGameObjec
     }
 
     private static BmSDK.FName __name_PreStreamOut;
-    /// <summary>
-    /// Function: PreStreamOut
-    /// </summary>
     public unsafe override void PreStreamOut()
     {
         if (__name_PreStreamOut.Index == 0) __name_PreStreamOut = new("PreStreamOut");
@@ -118,9 +101,6 @@ public partial class RXPSequence : BmSDK.BmGame.RCrowdSequence, BmSDK.IGameObjec
     }
 
     private static BmSDK.FName __name_UpdateAttractors;
-    /// <summary>
-    /// Function: UpdateAttractors
-    /// </summary>
     public unsafe override void UpdateAttractors(float DeltaTime)
     {
         if (__name_UpdateAttractors.Index == 0) __name_UpdateAttractors = new("UpdateAttractors");
@@ -132,9 +112,6 @@ public partial class RXPSequence : BmSDK.BmGame.RCrowdSequence, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_AddUnbankedXP;
-    /// <summary>
-    /// Function: AddUnbankedXP
-    /// </summary>
     public unsafe virtual void AddUnbankedXP()
     {
         if (__fn_AddUnbankedXP?.IsValid != true) __fn_AddUnbankedXP = this.FindFunction("AddUnbankedXP", true);
@@ -145,9 +122,6 @@ public partial class RXPSequence : BmSDK.BmGame.RCrowdSequence, BmSDK.IGameObjec
     }
 
     private static BmSDK.FName __name_AgentAdvancedToStage;
-    /// <summary>
-    /// Function: AgentAdvancedToStage
-    /// </summary>
     public unsafe override void AgentAdvancedToStage(int NewStage)
     {
         if (__name_AgentAdvancedToStage.Index == 0) __name_AgentAdvancedToStage = new("AgentAdvancedToStage");
@@ -159,9 +133,6 @@ public partial class RXPSequence : BmSDK.BmGame.RCrowdSequence, BmSDK.IGameObjec
     }
 
     private static BmSDK.FName __name_GetIsTeeth;
-    /// <summary>
-    /// Function: GetIsTeeth
-    /// </summary>
     public unsafe virtual bool GetIsTeeth()
     {
         if (__name_GetIsTeeth.Index == 0) __name_GetIsTeeth = new("GetIsTeeth");
@@ -172,9 +143,6 @@ public partial class RXPSequence : BmSDK.BmGame.RCrowdSequence, BmSDK.IGameObjec
     }
 
     private static BmSDK.FName __name_CreateAttractors;
-    /// <summary>
-    /// Function: CreateAttractors
-    /// </summary>
     public unsafe override void CreateAttractors()
     {
         if (__name_CreateAttractors.Index == 0) __name_CreateAttractors = new("CreateAttractors");
@@ -185,9 +153,6 @@ public partial class RXPSequence : BmSDK.BmGame.RCrowdSequence, BmSDK.IGameObjec
     }
 
     private static BmSDK.FName __name_GetSpawnLocation;
-    /// <summary>
-    /// Function: GetSpawnLocation
-    /// </summary>
     public unsafe override System.Numerics.Vector3 GetSpawnLocation()
     {
         if (__name_GetSpawnLocation.Index == 0) __name_GetSpawnLocation = new("GetSpawnLocation");
@@ -198,9 +163,6 @@ public partial class RXPSequence : BmSDK.BmGame.RCrowdSequence, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_ActivateXPSequence;
-    /// <summary>
-    /// Function: ActivateXPSequence
-    /// </summary>
     public unsafe virtual void ActivateXPSequence(int NewNumXP, BmSDK.Engine.AkEvent SoundEvent, BmSDK.Engine.Actor NewTargetActor = default, float BatMultiplier = default)
     {
         if (__fn_ActivateXPSequence?.IsValid != true) __fn_ActivateXPSequence = this.FindFunction("ActivateXPSequence", true);
@@ -214,162 +176,108 @@ public partial class RXPSequence : BmSDK.BmGame.RCrowdSequence, BmSDK.IGameObjec
         return;
     }
 
-    /// <summary>
-    /// IntProperty: NumXP
-    /// </summary>
     public unsafe int NumXP
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 452); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
 
-    /// <summary>
-    /// IntProperty: FinalXP
-    /// </summary>
     public unsafe int FinalXP
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 456); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 456); }
     }
 
-    /// <summary>
-    /// ObjectProperty: TargetActor
-    /// </summary>
     public unsafe BmSDK.Engine.Actor TargetActor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 460); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 460); }
     }
 
-    /// <summary>
-    /// ObjectProperty: TargetPawn
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnCharacter TargetPawn
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnCharacter>(Ptr + 464); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 464); }
     }
 
-    /// <summary>
-    /// ObjectProperty: CylAttractor
-    /// </summary>
     public unsafe BmSDK.BmGame.RCrowdAttractor_Cylinder CylAttractor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RCrowdAttractor_Cylinder>(Ptr + 468); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 468); }
     }
 
-    /// <summary>
-    /// ObjectProperty: CamAttractor
-    /// </summary>
     public unsafe BmSDK.BmGame.RCrowdAttractor CamAttractor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RCrowdAttractor>(Ptr + 472); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 472); }
     }
 
-    /// <summary>
-    /// FloatProperty: CylClearTimer
-    /// </summary>
     public unsafe float CylClearTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 476); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 476); }
     }
 
-    /// <summary>
-    /// FloatProperty: CamClearTimer
-    /// </summary>
     public unsafe float CamClearTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 480); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 480); }
     }
 
-    /// <summary>
-    /// FloatProperty: CamUpdateTimer
-    /// </summary>
     public unsafe float CamUpdateTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 484); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 484); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAddedUnbankedXP
-    /// </summary>
     public unsafe bool bAddedUnbankedXP
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 488); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCalledAddUnbankedXP
-    /// </summary>
     public unsafe bool bCalledAddUnbankedXP
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 488); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAddedXP
-    /// </summary>
     public unsafe bool bAddedXP
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 488); }
     }
 
-    /// <summary>
-    /// BoolProperty: bShownXPBar
-    /// </summary>
     public unsafe bool bShownXPBar
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 488); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHadAgentsInFlock
-    /// </summary>
     public unsafe bool bHadAgentsInFlock
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 488); }
     }
 
-    /// <summary>
-    /// BoolProperty: bInEndSequenceCall
-    /// </summary>
     public unsafe bool bInEndSequenceCall
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488) & 32) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 488); }
     }
 
-    /// <summary>
-    /// ObjectProperty: XPSystem
-    /// </summary>
     public unsafe BmSDK.BmGame.RExperienceSystem XPSystem
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RExperienceSystem>(Ptr + 492); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 492); }
     }
 
-    /// <summary>
-    /// ObjectProperty: XPSoundEvent
-    /// </summary>
     public unsafe BmSDK.Engine.AkEvent XPSoundEvent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 496); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 496); }
     }
 
-    /// <summary>
-    /// StructProperty: XPSoundHandle
-    /// </summary>
     public unsafe ref BmSDK.Engine.AkWwise.FAkSoundHandle XPSoundHandle
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.AkWwise.FAkSoundHandle>(Ptr + 500);
 }

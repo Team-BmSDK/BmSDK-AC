@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: DynamicCameraActor<br/>
-/// (size = 852)
-/// (flags = 142606482)
+/// A CameraActor that can be spawned/deleted dynamically in-game.
 /// </summary>
 public partial class DynamicCameraActor : BmSDK.Engine.CameraActor, BmSDK.IGameObject
 {

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSnowVolume<br/>
-/// (size = 476)
-/// (flags = 142606994)
-/// </summary>
 public partial class RSnowVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class RSnowVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RSnowVolume>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ComponentProperty: RainComponent
-    /// </summary>
     public unsafe BmSDK.Engine.RRainComponent RainComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RRainComponent>(Ptr + 472); }

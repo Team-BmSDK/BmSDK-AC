@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMBehaviour_GrabHostage<br/>
-/// (size = 404)
-/// (flags = 8210)
-/// </summary>
 public partial class RBMBehaviour_GrabHostage : BmSDK.BmGame.RBMBehaviour_ActionQueue, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMBehaviour_GrabHostage : BmSDK.BmGame.RBMBehaviour_Action
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetThoughts;
-    /// <summary>
-    /// Function: GetThoughts
-    /// </summary>
     public unsafe override void GetThoughts(out BmSDK.TArray<BmSDK.Engine.Actor.FThought> ThoughtList)
     {
         if (__name_GetThoughts.Index == 0) __name_GetThoughts = new("GetThoughts");
@@ -93,9 +82,6 @@ public partial class RBMBehaviour_GrabHostage : BmSDK.BmGame.RBMBehaviour_Action
     }
 
     private static BmSDK.FName __name_OnBeginInterrupt;
-    /// <summary>
-    /// Function: OnBeginInterrupt
-    /// </summary>
     public unsafe override void OnBeginInterrupt()
     {
         if (__name_OnBeginInterrupt.Index == 0) __name_OnBeginInterrupt = new("OnBeginInterrupt");
@@ -106,9 +92,6 @@ public partial class RBMBehaviour_GrabHostage : BmSDK.BmGame.RBMBehaviour_Action
     }
 
     private static BmSDK.FName __name_OnDeactivate;
-    /// <summary>
-    /// Function: OnDeactivate
-    /// </summary>
     public unsafe override void OnDeactivate()
     {
         if (__name_OnDeactivate.Index == 0) __name_OnDeactivate = new("OnDeactivate");
@@ -119,9 +102,6 @@ public partial class RBMBehaviour_GrabHostage : BmSDK.BmGame.RBMBehaviour_Action
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -131,18 +111,12 @@ public partial class RBMBehaviour_GrabHostage : BmSDK.BmGame.RBMBehaviour_Action
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: Hostage
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnFriendly Hostage
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnFriendly>(Ptr + 396); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 396); }
     }
 
-    /// <summary>
-    /// ObjectProperty: AEC_Hostage
-    /// </summary>
     public unsafe BmSDK.BmGame.RAEC_Search_Sub_Hostage AEC_Hostage
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAEC_Search_Sub_Hostage>(Ptr + 400); }

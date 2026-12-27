@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RPawnVillainThug_Robot<br/>
-/// (size = 3568)
-/// (flags = 10485814)
-/// </summary>
 public partial class RPawnVillainThug_Robot : BmSDK.BmGame.RPawnVillainThug, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPawnVillainThug_Robot : BmSDK.BmGame.RPawnVillainThug, BmS
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_CanBlockDamageType;
-    /// <summary>
-    /// Function: CanBlockDamageType
-    /// </summary>
     public unsafe override bool CanBlockDamageType(BmSDK.BmGame.RPawnCombat Attacker, BmSDK.Class dmgType)
     {
         if (__name_CanBlockDamageType.Index == 0) __name_CanBlockDamageType = new("CanBlockDamageType");
@@ -94,9 +83,6 @@ public partial class RPawnVillainThug_Robot : BmSDK.BmGame.RPawnVillainThug, BmS
     }
 
     private static BmSDK.FName __name_PlaySound_ImpactAI;
-    /// <summary>
-    /// Function: PlaySound_ImpactAI
-    /// </summary>
     public unsafe override void PlaySound_ImpactAI(bool bIsStrike, bool bFinishingBlow, bool bIsHeadImpact, bool bIsPunch, bool bIsStrong, bool bIsBlocked, bool bCanEmote = default)
     {
         if (__name_PlaySound_ImpactAI.Index == 0) __name_PlaySound_ImpactAI = new("PlaySound_ImpactAI");
@@ -114,9 +100,6 @@ public partial class RPawnVillainThug_Robot : BmSDK.BmGame.RPawnVillainThug, BmS
     }
 
     private static BmSDK.FName __name_PlaySoundCounterKO;
-    /// <summary>
-    /// Function: PlaySoundCounterKO
-    /// </summary>
     public unsafe virtual void PlaySoundCounterKO()
     {
         if (__name_PlaySoundCounterKO.Index == 0) __name_PlaySoundCounterKO = new("PlaySoundCounterKO");
@@ -127,9 +110,6 @@ public partial class RPawnVillainThug_Robot : BmSDK.BmGame.RPawnVillainThug, BmS
     }
 
     private static BmSDK.FName __name_PlaySoundStrikeKO;
-    /// <summary>
-    /// Function: PlaySoundStrikeKO
-    /// </summary>
     public unsafe virtual void PlaySoundStrikeKO()
     {
         if (__name_PlaySoundStrikeKO.Index == 0) __name_PlaySoundStrikeKO = new("PlaySoundStrikeKO");
@@ -140,9 +120,6 @@ public partial class RPawnVillainThug_Robot : BmSDK.BmGame.RPawnVillainThug, BmS
     }
 
     private static BmSDK.FName __name_CreateWeaponConfigUnarmed;
-    /// <summary>
-    /// Function: CreateWeaponConfigUnarmed
-    /// </summary>
     public unsafe override BmSDK.BmGame.RWeaponConfig CreateWeaponConfigUnarmed(BmSDK.GameObject NewOwner)
     {
         if (__name_CreateWeaponConfigUnarmed.Index == 0) __name_CreateWeaponConfigUnarmed = new("CreateWeaponConfigUnarmed");
@@ -154,9 +131,6 @@ public partial class RPawnVillainThug_Robot : BmSDK.BmGame.RPawnVillainThug, BmS
     }
 
     private static BmSDK.FName __name_ShouldGoRagdoll;
-    /// <summary>
-    /// Function: ShouldGoRagdoll
-    /// </summary>
     public unsafe override bool ShouldGoRagdoll(BmSDK.Class dmgType, float DamageAmount)
     {
         if (__name_ShouldGoRagdoll.Index == 0) __name_ShouldGoRagdoll = new("ShouldGoRagdoll");
@@ -169,9 +143,6 @@ public partial class RPawnVillainThug_Robot : BmSDK.BmGame.RPawnVillainThug, BmS
     }
 
     private static BmSDK.FName __name_ProcessDamagedBy;
-    /// <summary>
-    /// Function: ProcessDamagedBy
-    /// </summary>
     public unsafe override BmSDK.BmGame.RPawnCombat.DamageResult ProcessDamagedBy(out BmSDK.BmGame.RPawnCombat.FDamageInfo DmgInfo)
     {
         if (__name_ProcessDamagedBy.Index == 0) __name_ProcessDamagedBy = new("ProcessDamagedBy");
@@ -183,9 +154,6 @@ public partial class RPawnVillainThug_Robot : BmSDK.BmGame.RPawnVillainThug, BmS
     }
 
     private static BmSDK.FName __name_SetHostile;
-    /// <summary>
-    /// Function: SetHostile
-    /// </summary>
     public unsafe override void SetHostile(bool bNewValue, BmSDK.FName NewNotHostileReason = default)
     {
         if (__name_SetHostile.Index == 0) __name_SetHostile = new("SetHostile");
@@ -198,9 +166,6 @@ public partial class RPawnVillainThug_Robot : BmSDK.BmGame.RPawnVillainThug, BmS
     }
 
     private static BmSDK.FName __name_CanBlock;
-    /// <summary>
-    /// Function: CanBlock
-    /// </summary>
     public unsafe override bool CanBlock()
     {
         if (__name_CanBlock.Index == 0) __name_CanBlock = new("CanBlock");
@@ -211,9 +176,6 @@ public partial class RPawnVillainThug_Robot : BmSDK.BmGame.RPawnVillainThug, BmS
     }
 
     private static BmSDK.FName __name_CanPlayBark;
-    /// <summary>
-    /// Function: CanPlayBark
-    /// </summary>
     public unsafe override bool CanPlayBark()
     {
         if (__name_CanPlayBark.Index == 0) __name_CanPlayBark = new("CanPlayBark");
@@ -224,9 +186,6 @@ public partial class RPawnVillainThug_Robot : BmSDK.BmGame.RPawnVillainThug, BmS
     }
 
     private static BmSDK.FName __name_PostInitCharacter;
-    /// <summary>
-    /// Function: PostInitCharacter
-    /// </summary>
     public unsafe override void PostInitCharacter()
     {
         if (__name_PostInitCharacter.Index == 0) __name_PostInitCharacter = new("PostInitCharacter");
@@ -237,9 +196,6 @@ public partial class RPawnVillainThug_Robot : BmSDK.BmGame.RPawnVillainThug, BmS
     }
 
     private static BmSDK.FName __name_GetSmokeBombReactionClass;
-    /// <summary>
-    /// Function: GetSmokeBombReactionClass
-    /// </summary>
     public unsafe override BmSDK.Class GetSmokeBombReactionClass()
     {
         if (__name_GetSmokeBombReactionClass.Index == 0) __name_GetSmokeBombReactionClass = new("GetSmokeBombReactionClass");
@@ -250,9 +206,6 @@ public partial class RPawnVillainThug_Robot : BmSDK.BmGame.RPawnVillainThug, BmS
     }
 
     private static BmSDK.FName __name_StartAttackingFX;
-    /// <summary>
-    /// Function: StartAttackingFX
-    /// </summary>
     public unsafe override void StartAttackingFX(int CTypeInt, BmSDK.BmGame.RPlayerController PC = default)
     {
         if (__name_StartAttackingFX.Index == 0) __name_StartAttackingFX = new("StartAttackingFX");
@@ -264,9 +217,6 @@ public partial class RPawnVillainThug_Robot : BmSDK.BmGame.RPawnVillainThug, BmS
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: EyeGlowMIC
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInstanceConstant EyeGlowMIC
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInstanceConstant>(Ptr + 3564); }

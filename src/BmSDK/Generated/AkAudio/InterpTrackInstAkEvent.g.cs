@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.AkAudio;
 
-/// <summary>
-/// Class: InterpTrackInstAkEvent<br/>
-/// (size = 60)
-/// (flags = 134217874)
-/// </summary>
 public partial class InterpTrackInstAkEvent : BmSDK.Engine.InterpTrackInst, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,18 +70,12 @@ public partial class InterpTrackInstAkEvent : BmSDK.Engine.InterpTrackInst, BmSD
         where TComponent : class, Framework.IScriptComponent<InterpTrackInstAkEvent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// FloatProperty: LastUpdatePosition
-    /// </summary>
     public unsafe float LastUpdatePosition
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 44); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// ArrayProperty: PlayingHandles
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.AkWwise.FAkSoundHandle> PlayingHandles
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.AkWwise.FAkSoundHandle>>(Ptr + 48); }

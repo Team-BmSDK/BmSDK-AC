@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RMagneticShutterDoor<br/>
-/// (size = 856)
-/// (flags = 8389138)
-/// </summary>
 public partial class RMagneticShutterDoor : BmSDK.BmScript.RMagneticDoor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RJokerBalloonsBase<br/>
-/// (size = 800)
-/// (flags = 142606995)
-/// </summary>
 public partial class RJokerBalloonsBase : BmSDK.BmGame.RBreakablePickupBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

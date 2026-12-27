@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: MaterialExpressionAbs<br/>
-/// (size = 120)
-/// (flags = 134226066)
+/// Absolute value material expression for user-defined materials
 /// </summary>
 public partial class MaterialExpressionAbs : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class MaterialExpressionAbs : BmSDK.Engine.MaterialExpression, Bm
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: Input
+    /// Link to the input expression to be evaluated
     /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput Input
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 92);

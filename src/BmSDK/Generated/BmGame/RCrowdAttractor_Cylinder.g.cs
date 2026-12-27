@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCrowdAttractor_Cylinder<br/>
-/// (size = 488)
-/// (flags = 142606994)
-/// </summary>
 public partial class RCrowdAttractor_Cylinder : BmSDK.BmGame.RCrowdAttractor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCrowdAttractor_Cylinder : BmSDK.BmGame.RCrowdAttractor, Bm
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -93,9 +82,6 @@ public partial class RCrowdAttractor_Cylinder : BmSDK.BmGame.RCrowdAttractor, Bm
     }
 
     private static BmSDK.FName __name_DrawDebug;
-    /// <summary>
-    /// Function: DrawDebug
-    /// </summary>
     public unsafe override void DrawDebug()
     {
         if (__name_DrawDebug.Index == 0) __name_DrawDebug = new("DrawDebug");
@@ -105,63 +91,42 @@ public partial class RCrowdAttractor_Cylinder : BmSDK.BmGame.RCrowdAttractor, Bm
         return;
     }
 
-    /// <summary>
-    /// FloatProperty: AttractionHeight
-    /// </summary>
     public unsafe float AttractionHeight
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 460); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 460); }
     }
 
-    /// <summary>
-    /// FloatProperty: AttractionOuterRadiusMulti
-    /// </summary>
     public unsafe float AttractionOuterRadiusMulti
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 464); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 464); }
     }
 
-    /// <summary>
-    /// FloatProperty: AttractionWaveHeight
-    /// </summary>
     public unsafe float AttractionWaveHeight
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 468); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 468); }
     }
 
-    /// <summary>
-    /// FloatProperty: AttractionWaveFreq
-    /// </summary>
     public unsafe float AttractionWaveFreq
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 472); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 472); }
     }
 
-    /// <summary>
-    /// FloatProperty: AttractionWaveOffsetSpeed
-    /// </summary>
     public unsafe float AttractionWaveOffsetSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 476); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 476); }
     }
 
-    /// <summary>
-    /// FloatProperty: AttractionWaveOffset
-    /// </summary>
     public unsafe float AttractionWaveOffset
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 480); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 480); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDrawDebug
-    /// </summary>
     public unsafe bool bDrawDebug
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484) & 1) != 0; }

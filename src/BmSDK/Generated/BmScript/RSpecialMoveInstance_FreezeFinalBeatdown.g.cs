@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSpecialMoveInstance_FreezeFinalBeatdown<br/>
-/// (size = 744)
-/// (flags = 8388626)
-/// </summary>
 public partial class RSpecialMoveInstance_FreezeFinalBeatdown : BmSDK.BmGame.RSpecialMoveInstance_RelativeAnimWithAlignment, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSpecialMoveInstance_FreezeFinalBeatdown : BmSDK.BmGame.RSp
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_ReleaseCamera;
-    /// <summary>
-    /// Function: ReleaseCamera
-    /// </summary>
     public unsafe virtual void ReleaseCamera()
     {
         if (__fn_ReleaseCamera?.IsValid != true) __fn_ReleaseCamera = this.FindFunction("ReleaseCamera", true);
@@ -92,9 +81,6 @@ public partial class RSpecialMoveInstance_FreezeFinalBeatdown : BmSDK.BmGame.RSp
     }
 
     private static BmSDK.Function __fn_SetCamera;
-    /// <summary>
-    /// Function: SetCamera
-    /// </summary>
     public unsafe virtual void SetCamera()
     {
         if (__fn_SetCamera?.IsValid != true) __fn_SetCamera = this.FindFunction("SetCamera", true);
@@ -105,9 +91,6 @@ public partial class RSpecialMoveInstance_FreezeFinalBeatdown : BmSDK.BmGame.RSp
     }
 
     private static BmSDK.FName __name_UpdateSpecialMove;
-    /// <summary>
-    /// Function: UpdateSpecialMove
-    /// </summary>
     public unsafe override bool UpdateSpecialMove(float DeltaTime)
     {
         if (__name_UpdateSpecialMove.Index == 0) __name_UpdateSpecialMove = new("UpdateSpecialMove");
@@ -119,9 +102,6 @@ public partial class RSpecialMoveInstance_FreezeFinalBeatdown : BmSDK.BmGame.RSp
     }
 
     private static BmSDK.Function __fn_DoPunch;
-    /// <summary>
-    /// Function: DoPunch
-    /// </summary>
     public unsafe virtual void DoPunch()
     {
         if (__fn_DoPunch?.IsValid != true) __fn_DoPunch = this.FindFunction("DoPunch", true);
@@ -132,9 +112,6 @@ public partial class RSpecialMoveInstance_FreezeFinalBeatdown : BmSDK.BmGame.RSp
     }
 
     private static BmSDK.Function __fn_GetRageProportion;
-    /// <summary>
-    /// Function: GetRageProportion
-    /// </summary>
     public unsafe virtual float GetRageProportion()
     {
         if (__fn_GetRageProportion?.IsValid != true) __fn_GetRageProportion = this.FindFunction("GetRageProportion", true);
@@ -145,9 +122,6 @@ public partial class RSpecialMoveInstance_FreezeFinalBeatdown : BmSDK.BmGame.RSp
     }
 
     private static BmSDK.FName __name_PunchContact;
-    /// <summary>
-    /// Function: PunchContact
-    /// </summary>
     public unsafe virtual void PunchContact()
     {
         if (__name_PunchContact.Index == 0) __name_PunchContact = new("PunchContact");
@@ -158,9 +132,6 @@ public partial class RSpecialMoveInstance_FreezeFinalBeatdown : BmSDK.BmGame.RSp
     }
 
     private static BmSDK.FName __name_HandleAction;
-    /// <summary>
-    /// Function: HandleAction
-    /// </summary>
     public unsafe override void HandleAction(BmSDK.FName ActionName)
     {
         if (__name_HandleAction.Index == 0) __name_HandleAction = new("HandleAction");
@@ -172,9 +143,6 @@ public partial class RSpecialMoveInstance_FreezeFinalBeatdown : BmSDK.BmGame.RSp
     }
 
     private static BmSDK.FName __name_IsPunchAllowed;
-    /// <summary>
-    /// Function: IsPunchAllowed
-    /// </summary>
     public unsafe virtual bool IsPunchAllowed()
     {
         if (__name_IsPunchAllowed.Index == 0) __name_IsPunchAllowed = new("IsPunchAllowed");
@@ -185,9 +153,6 @@ public partial class RSpecialMoveInstance_FreezeFinalBeatdown : BmSDK.BmGame.RSp
     }
 
     private static BmSDK.Function __fn_PlayBatmanAnim;
-    /// <summary>
-    /// Function: PlayBatmanAnim
-    /// </summary>
     public unsafe virtual void PlayBatmanAnim(BmSDK.FName TransitionAnim, BmSDK.BmGame.RPawnCharacter.FCustomIdleConfig IdleConfig = default, float TransitionScale = default, float ClipFront = default, float MeetingTime = default)
     {
         if (__fn_PlayBatmanAnim?.IsValid != true) __fn_PlayBatmanAnim = this.FindFunction("PlayBatmanAnim", true);
@@ -203,9 +168,6 @@ public partial class RSpecialMoveInstance_FreezeFinalBeatdown : BmSDK.BmGame.RSp
     }
 
     private static BmSDK.Function __fn_BeatdownConfig;
-    /// <summary>
-    /// Function: BeatdownConfig
-    /// </summary>
     public unsafe virtual BmSDK.BmScript.RSpecialMoveConfig_FreezeFinalBeatdown BeatdownConfig()
     {
         if (__fn_BeatdownConfig?.IsValid != true) __fn_BeatdownConfig = this.FindFunction("BeatdownConfig", true);
@@ -216,9 +178,6 @@ public partial class RSpecialMoveInstance_FreezeFinalBeatdown : BmSDK.BmGame.RSp
     }
 
     private static BmSDK.FName __name_TriggerSpecialMove;
-    /// <summary>
-    /// Function: TriggerSpecialMove
-    /// </summary>
     public unsafe override void TriggerSpecialMove(BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator MoveLocation)
     {
         if (__name_TriggerSpecialMove.Index == 0) __name_TriggerSpecialMove = new("TriggerSpecialMove");
@@ -230,9 +189,6 @@ public partial class RSpecialMoveInstance_FreezeFinalBeatdown : BmSDK.BmGame.RSp
     }
 
     private static BmSDK.FName __name_AnimationStarted;
-    /// <summary>
-    /// Function: AnimationStarted
-    /// </summary>
     public unsafe override void AnimationStarted()
     {
         if (__name_AnimationStarted.Index == 0) __name_AnimationStarted = new("AnimationStarted");
@@ -242,162 +198,108 @@ public partial class RSpecialMoveInstance_FreezeFinalBeatdown : BmSDK.BmGame.RSp
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: PunchCurrentlyActive
-    /// </summary>
     public unsafe bool PunchCurrentlyActive
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 680) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 680); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 680); }
     }
 
-    /// <summary>
-    /// BoolProperty: NextPunchAllowed
-    /// </summary>
     public unsafe bool NextPunchAllowed
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 680) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 680); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 680); }
     }
 
-    /// <summary>
-    /// BoolProperty: GlassBroken
-    /// </summary>
     public unsafe bool GlassBroken
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 680) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 680); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 680); }
     }
 
-    /// <summary>
-    /// ObjectProperty: FreezePawn
-    /// </summary>
     public unsafe BmSDK.BmScript.RPawnVillainFreeze FreezePawn
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RPawnVillainFreeze>(Ptr + 684); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 684); }
     }
 
-    /// <summary>
-    /// ObjectProperty: RPC
-    /// </summary>
     public unsafe BmSDK.BmGame.RPlayerController RPC
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPlayerController>(Ptr + 688); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 688); }
     }
 
-    /// <summary>
-    /// FloatProperty: NextPunchCountdownTimer
-    /// </summary>
     public unsafe float NextPunchCountdownTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 692); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 692); }
     }
 
-    /// <summary>
-    /// FloatProperty: MinInterPunchPeriod
-    /// </summary>
     public unsafe float MinInterPunchPeriod
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 696); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 696); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaxInterPunchPeriod
-    /// </summary>
     public unsafe float MaxInterPunchPeriod
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 700); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 700); }
     }
 
-    /// <summary>
-    /// FloatProperty: MinClipFrontPeriod
-    /// </summary>
     public unsafe float MinClipFrontPeriod
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 704); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 704); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaxClipFrontPeriod
-    /// </summary>
     public unsafe float MaxClipFrontPeriod
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 708); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 708); }
     }
 
-    /// <summary>
-    /// FloatProperty: MinPunchAnimScale
-    /// </summary>
     public unsafe float MinPunchAnimScale
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 712); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 712); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaxPunchAnimScale
-    /// </summary>
     public unsafe float MaxPunchAnimScale
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 716); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 716); }
     }
 
-    /// <summary>
-    /// FloatProperty: PromptCountdownTimer
-    /// </summary>
     public unsafe float PromptCountdownTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 720); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 720); }
     }
 
-    /// <summary>
-    /// FloatProperty: fTimeInSpecialMove
-    /// </summary>
     public unsafe float fTimeInSpecialMove
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 724); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 724); }
     }
 
-    /// <summary>
-    /// IntProperty: PunchCount
-    /// </summary>
     public unsafe int PunchCount
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 728); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 728); }
     }
 
-    /// <summary>
-    /// IntProperty: TotalPunchesToThrow
-    /// </summary>
     public unsafe int TotalPunchesToThrow
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 732); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 732); }
     }
 
-    /// <summary>
-    /// IntProperty: JokerSwitchPunchesLanded
-    /// </summary>
     public unsafe int JokerSwitchPunchesLanded
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 736); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 736); }
     }
 
-    /// <summary>
-    /// IntProperty: JokerSwitchPunchesToTake
-    /// </summary>
     public unsafe int JokerSwitchPunchesToTake
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 740); }

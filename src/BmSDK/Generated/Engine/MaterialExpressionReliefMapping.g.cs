@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionReliefMapping<br/>
-/// (size = 164)
-/// (flags = 134226066)
-/// </summary>
 public partial class MaterialExpressionReliefMapping : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,48 +70,30 @@ public partial class MaterialExpressionReliefMapping : BmSDK.Engine.MaterialExpr
         where TComponent : class, Framework.IScriptComponent<MaterialExpressionReliefMapping>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: UV
-    /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput UV
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 92);
 
-    /// <summary>
-    /// StructProperty: HeightMul
-    /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput HeightMul
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 120);
 
-    /// <summary>
-    /// ObjectProperty: HeightTexture
-    /// </summary>
     public unsafe BmSDK.Engine.Texture HeightTexture
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Texture>(Ptr + 148); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 148); }
     }
 
-    /// <summary>
-    /// FloatProperty: HeightMultiplier
-    /// </summary>
     public unsafe float HeightMultiplier
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 152); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 152); }
     }
 
-    /// <summary>
-    /// IntProperty: LSteps
-    /// </summary>
     public unsafe int LSteps
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 156); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 156); }
     }
 
-    /// <summary>
-    /// BoolProperty: bOffsetLimiting
-    /// </summary>
     public unsafe bool bOffsetLimiting
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 160) & 1) != 0; }

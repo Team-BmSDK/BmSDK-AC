@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqAct_ComboValueReached<br/>
-/// (size = 232)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_ComboValueReached : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_ComboValueReached : BmSDK.Engine.SeqAct_Latent, BmS
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Deactivated;
-    /// <summary>
-    /// Function: Deactivated
-    /// </summary>
     public unsafe override void Deactivated()
     {
         if (__name_Deactivated.Index == 0) __name_Deactivated = new("Deactivated");
@@ -92,9 +81,6 @@ public partial class RSeqAct_ComboValueReached : BmSDK.Engine.SeqAct_Latent, BmS
     }
 
     private static BmSDK.FName __name_Update;
-    /// <summary>
-    /// Function: Update
-    /// </summary>
     public unsafe override bool Update(float DeltaTime)
     {
         if (__name_Update.Index == 0) __name_Update = new("Update");
@@ -106,9 +92,6 @@ public partial class RSeqAct_ComboValueReached : BmSDK.Engine.SeqAct_Latent, BmS
     }
 
     private static BmSDK.Function __fn_ReachedComboValue;
-    /// <summary>
-    /// Function: ReachedComboValue
-    /// </summary>
     public unsafe virtual void ReachedComboValue(int PrevValue, int NewValue)
     {
         if (__fn_ReachedComboValue?.IsValid != true) __fn_ReachedComboValue = this.FindFunction("ReachedComboValue", true);
@@ -121,9 +104,6 @@ public partial class RSeqAct_ComboValueReached : BmSDK.Engine.SeqAct_Latent, BmS
     }
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -133,27 +113,18 @@ public partial class RSeqAct_ComboValueReached : BmSDK.Engine.SeqAct_Latent, BmS
         return;
     }
 
-    /// <summary>
-    /// IntProperty: ComboValue
-    /// </summary>
     public unsafe int ComboValue
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 220); }
     }
 
-    /// <summary>
-    /// ObjectProperty: RPCC
-    /// </summary>
     public unsafe BmSDK.BmGame.RPlayerControllerCombat RPCC
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPlayerControllerCombat>(Ptr + 224); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 224); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCurrentlyActive
-    /// </summary>
     public unsafe bool bCurrentlyActive
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 228) & 1) != 0; }

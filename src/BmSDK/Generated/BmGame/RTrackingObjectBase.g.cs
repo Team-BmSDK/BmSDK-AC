@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RTrackingObjectBase<br/>
-/// (size = 548)
-/// (flags = 142606995)
-/// </summary>
 public partial class RTrackingObjectBase : BmSDK.Engine.DynamicSMActor, BmSDK.BmGame.RBatarangableInterface, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RTrackingObjectBase : BmSDK.Engine.DynamicSMActor, BmSDK.Bm
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_HitByJammerGadgetCharge;
-    /// <summary>
-    /// Function: HitByJammerGadgetCharge
-    /// </summary>
     public unsafe virtual void HitByJammerGadgetCharge()
     {
         if (__name_HitByJammerGadgetCharge.Index == 0) __name_HitByJammerGadgetCharge = new("HitByJammerGadgetCharge");
@@ -87,9 +76,6 @@ public partial class RTrackingObjectBase : BmSDK.Engine.DynamicSMActor, BmSDK.Bm
     }
 
     private static BmSDK.Function __fn_SetNewTarget;
-    /// <summary>
-    /// Function: SetNewTarget
-    /// </summary>
     public unsafe virtual void SetNewTarget(BmSDK.Engine.Actor targActor, System.Numerics.Vector3 TargetVector)
     {
         if (__fn_SetNewTarget?.IsValid != true) __fn_SetNewTarget = this.FindFunction("SetNewTarget", true);
@@ -102,9 +88,6 @@ public partial class RTrackingObjectBase : BmSDK.Engine.DynamicSMActor, BmSDK.Bm
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -115,9 +98,6 @@ public partial class RTrackingObjectBase : BmSDK.Engine.DynamicSMActor, BmSDK.Bm
     }
 
     private static BmSDK.FName __name_CheckToInit;
-    /// <summary>
-    /// Function: CheckToInit
-    /// </summary>
     public unsafe virtual void CheckToInit()
     {
         if (__name_CheckToInit.Index == 0) __name_CheckToInit = new("CheckToInit");
@@ -128,9 +108,6 @@ public partial class RTrackingObjectBase : BmSDK.Engine.DynamicSMActor, BmSDK.Bm
     }
 
     private static BmSDK.FName __name_InitAlreadyHitByBatarang;
-    /// <summary>
-    /// Function: InitAlreadyHitByBatarang
-    /// </summary>
     public unsafe virtual void InitAlreadyHitByBatarang()
     {
         if (__name_InitAlreadyHitByBatarang.Index == 0) __name_InitAlreadyHitByBatarang = new("InitAlreadyHitByBatarang");
@@ -141,9 +118,6 @@ public partial class RTrackingObjectBase : BmSDK.Engine.DynamicSMActor, BmSDK.Bm
     }
 
     private static BmSDK.Function __fn_CheckTargetRange;
-    /// <summary>
-    /// Function: CheckTargetRange
-    /// </summary>
     public unsafe virtual void CheckTargetRange()
     {
         if (__fn_CheckTargetRange?.IsValid != true) __fn_CheckTargetRange = this.FindFunction("CheckTargetRange", true);
@@ -161,9 +135,6 @@ public partial class RTrackingObjectBase : BmSDK.Engine.DynamicSMActor, BmSDK.Bm
     }
 
     private static BmSDK.FName __name_TakeDamage;
-    /// <summary>
-    /// Function: TakeDamage
-    /// </summary>
     public unsafe override void TakeDamage(int Damage, BmSDK.Engine.Controller InstigatedBy, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 Momentum, BmSDK.Class DamageType, BmSDK.Engine.Actor.FTraceHitInfo HitInfo = default, BmSDK.Engine.Actor DamageCauser = default)
     {
         if (__name_TakeDamage.Index == 0) __name_TakeDamage = new("TakeDamage");
@@ -181,9 +152,6 @@ public partial class RTrackingObjectBase : BmSDK.Engine.DynamicSMActor, BmSDK.Bm
     }
 
     private static BmSDK.Function __fn_GetBatarangSpeedBoost;
-    /// <summary>
-    /// Function: GetBatarangSpeedBoost
-    /// </summary>
     public unsafe virtual float GetBatarangSpeedBoost()
     {
         if (__fn_GetBatarangSpeedBoost?.IsValid != true) __fn_GetBatarangSpeedBoost = this.FindFunction("GetBatarangSpeedBoost", true);
@@ -194,9 +162,6 @@ public partial class RTrackingObjectBase : BmSDK.Engine.DynamicSMActor, BmSDK.Bm
     }
 
     private static BmSDK.Function __fn_ForceHitAtEndOfFlight;
-    /// <summary>
-    /// Function: ForceHitAtEndOfFlight
-    /// </summary>
     public unsafe virtual bool ForceHitAtEndOfFlight()
     {
         if (__fn_ForceHitAtEndOfFlight?.IsValid != true) __fn_ForceHitAtEndOfFlight = this.FindFunction("ForceHitAtEndOfFlight", true);
@@ -207,9 +172,6 @@ public partial class RTrackingObjectBase : BmSDK.Engine.DynamicSMActor, BmSDK.Bm
     }
 
     private static BmSDK.Function __fn_GetBatarangPriority;
-    /// <summary>
-    /// Function: GetBatarangPriority
-    /// </summary>
     public unsafe virtual float GetBatarangPriority()
     {
         if (__fn_GetBatarangPriority?.IsValid != true) __fn_GetBatarangPriority = this.FindFunction("GetBatarangPriority", true);
@@ -220,9 +182,6 @@ public partial class RTrackingObjectBase : BmSDK.Engine.DynamicSMActor, BmSDK.Bm
     }
 
     private static BmSDK.FName __name_IsBatarangable;
-    /// <summary>
-    /// Function: IsBatarangable
-    /// </summary>
     public unsafe virtual bool IsBatarangable()
     {
         if (__name_IsBatarangable.Index == 0) __name_IsBatarangable = new("IsBatarangable");
@@ -233,9 +192,6 @@ public partial class RTrackingObjectBase : BmSDK.Engine.DynamicSMActor, BmSDK.Bm
     }
 
     private static BmSDK.Function __fn_GetBatarangTargetPosition;
-    /// <summary>
-    /// Function: GetBatarangTargetPosition
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetBatarangTargetPosition(System.Numerics.Vector3 AimLocation, System.Numerics.Vector3 AimDirection, bool bDuringTargetPhase = default)
     {
         if (__fn_GetBatarangTargetPosition?.IsValid != true) __fn_GetBatarangTargetPosition = this.FindFunction("GetBatarangTargetPosition", true);
@@ -249,9 +205,6 @@ public partial class RTrackingObjectBase : BmSDK.Engine.DynamicSMActor, BmSDK.Bm
     }
 
     private static BmSDK.FName __name_CanBeJammed;
-    /// <summary>
-    /// Function: CanBeJammed
-    /// </summary>
     public unsafe virtual bool CanBeJammed()
     {
         if (__name_CanBeJammed.Index == 0) __name_CanBeJammed = new("CanBeJammed");
@@ -261,129 +214,84 @@ public partial class RTrackingObjectBase : BmSDK.Engine.DynamicSMActor, BmSDK.Bm
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// ComponentProperty: InteractionComponent
-    /// </summary>
     public unsafe BmSDK.Engine.RInteractionComponent InteractionComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RInteractionComponent>(Ptr + 484); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 484); }
     }
 
-    /// <summary>
-    /// ObjectProperty: TargetActor
-    /// </summary>
     public unsafe BmSDK.Engine.Actor TargetActor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 488); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 488); }
     }
 
-    /// <summary>
-    /// StructProperty: TargetLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 TargetLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 492);
 
-    /// <summary>
-    /// StructProperty: NewTargetLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 NewTargetLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 504);
 
-    /// <summary>
-    /// FloatProperty: InitialRotationYaw
-    /// </summary>
     public unsafe float InitialRotationYaw
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 516); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 516); }
     }
 
-    /// <summary>
-    /// FloatProperty: InitialRotationPitch
-    /// </summary>
     public unsafe float InitialRotationPitch
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 520); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 520); }
     }
 
-    /// <summary>
-    /// BoolProperty: bStarted
-    /// </summary>
     public unsafe bool bStarted
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 524) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 524); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 524); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHitByBatarang
-    /// </summary>
     public unsafe bool bHitByBatarang
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 524) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 524); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 524); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCanEverBeJammed
-    /// </summary>
     public unsafe bool bCanEverBeJammed
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 524) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 524); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 524); }
     }
 
-    /// <summary>
-    /// BoolProperty: bJammed
-    /// </summary>
     public unsafe bool bJammed
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 524) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 524); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 524); }
     }
 
-    /// <summary>
-    /// FloatProperty: RangeY
-    /// </summary>
     public unsafe float RangeY
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 528); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 528); }
     }
 
-    /// <summary>
-    /// FloatProperty: RangeP
-    /// </summary>
     public unsafe float RangeP
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 532); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 532); }
     }
 
-    /// <summary>
-    /// FloatProperty: Speed
-    /// </summary>
     public unsafe float Speed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 536); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 536); }
     }
 
-    /// <summary>
-    /// ObjectProperty: LightMat
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInstanceConstant LightMat
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInstanceConstant>(Ptr + 540); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 540); }
     }
 
-    /// <summary>
-    /// FloatProperty: sweepPitchOffset
-    /// </summary>
     public unsafe float sweepPitchOffset
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 544); }

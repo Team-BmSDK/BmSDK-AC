@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK;
 
 /// <summary>
-/// Class: StrProperty<br/>
-/// (size = 88)
-/// (flags = 268435584)
+/// Describes a dynamic string variable.
 /// </summary>
 public partial class StrProperty : BmSDK.Property, BmSDK.IGameObject
 {

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqAct_SetPhysicsVelocity<br/>
-/// (size = 224)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_SetPhysicsVelocity : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_SetPhysicsVelocity : BmSDK.Engine.SequenceAction, B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -92,9 +81,6 @@ public partial class RSeqAct_SetPhysicsVelocity : BmSDK.Engine.SequenceAction, B
     }
 
     private static BmSDK.FName __name_SetActorVelocity;
-    /// <summary>
-    /// Function: SetActorVelocity
-    /// </summary>
     public unsafe virtual void SetActorVelocity(BmSDK.Engine.PrimitiveComponent PC)
     {
         if (__name_SetActorVelocity.Index == 0) __name_SetActorVelocity = new("SetActorVelocity");
@@ -105,24 +91,15 @@ public partial class RSeqAct_SetPhysicsVelocity : BmSDK.Engine.SequenceAction, B
         return;
     }
 
-    /// <summary>
-    /// StructProperty: Velocity
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 Velocity
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 204);
 
-    /// <summary>
-    /// ObjectProperty: SlingShotStart
-    /// </summary>
     public unsafe BmSDK.Engine.Actor SlingShotStart
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 216); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 216); }
     }
 
-    /// <summary>
-    /// ObjectProperty: SlingShotEnd
-    /// </summary>
     public unsafe BmSDK.Engine.Actor SlingShotEnd
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 220); }

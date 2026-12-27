@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RHarpoonDragBase<br/>
-/// (size = 528)
-/// (flags = 142606995)
-/// </summary>
 public partial class RHarpoonDragBase : BmSDK.Engine.InterpActor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -73,9 +65,6 @@ public partial class RHarpoonDragBase : BmSDK.Engine.InterpActor, BmSDK.IGameObj
         where TComponent : class, Framework.IScriptComponent<RHarpoonDragBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// Enum: DragMovingState
-    /// </summary>
     public enum DragMovingState : byte
     {
         DMS_Moving = 0,

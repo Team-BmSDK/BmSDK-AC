@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RHidePoint_RopePDLC<br/>
-/// (size = 996)
-/// (flags = 2155872786)
-/// </summary>
 public partial class RHidePoint_RopePDLC : BmSDK.BmScript.RHidePoint_Rope, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RHidePoint_RopePDLC : BmSDK.BmScript.RHidePoint_Rope, BmSDK
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_WillSmashIfShot;
-    /// <summary>
-    /// Function: WillSmashIfShot
-    /// </summary>
     public unsafe override bool WillSmashIfShot()
     {
         if (__name_WillSmashIfShot.Index == 0) __name_WillSmashIfShot = new("WillSmashIfShot");

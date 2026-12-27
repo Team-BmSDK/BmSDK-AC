@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: RInteractionComponent<br/>
-/// (size = 88)
-/// (flags = 134217874)
-/// </summary>
 public partial class RInteractionComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RInteractionComponent : BmSDK.Engine.ActorComponent, BmSDK.
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_RemoveRelevantInteraction;
-    /// <summary>
-    /// Function: RemoveRelevantInteraction
-    /// </summary>
     public unsafe virtual void RemoveRelevantInteraction(BmSDK.FName InteractionToRemove)
     {
         if (__fn_RemoveRelevantInteraction?.IsValid != true) __fn_RemoveRelevantInteraction = this.FindFunction("RemoveRelevantInteraction", true);
@@ -100,9 +89,6 @@ public partial class RInteractionComponent : BmSDK.Engine.ActorComponent, BmSDK.
     }
 
     private static BmSDK.Function __fn_AddRelevantInteraction;
-    /// <summary>
-    /// Function: AddRelevantInteraction
-    /// </summary>
     public unsafe virtual void AddRelevantInteraction(BmSDK.FName NewInteraction)
     {
         if (__fn_AddRelevantInteraction?.IsValid != true) __fn_AddRelevantInteraction = this.FindFunction("AddRelevantInteraction", true);
@@ -120,18 +106,12 @@ public partial class RInteractionComponent : BmSDK.Engine.ActorComponent, BmSDK.
         return;
     }
 
-    /// <summary>
-    /// ArrayProperty: RelevantInteractionClasses
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> RelevantInteractionClasses
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FName>>(Ptr + 72); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 72); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaxDistOfTargetPointFromOrigin
-    /// </summary>
     public unsafe float MaxDistOfTargetPointFromOrigin
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 84); }

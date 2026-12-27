@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSpecialMoveConfig_HazardStumble<br/>
-/// (size = 348)
-/// (flags = 4114)
-/// </summary>
 public partial class RSpecialMoveConfig_HazardStumble : BmSDK.BmGame.RSpecialMoveConfig_RelativeAnimMove, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

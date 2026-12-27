@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RPostFleePoint_Behaviour<br/>
-/// (size = 460)
-/// (flags = 8389138)
-/// </summary>
 public partial class RPostFleePoint_Behaviour : BmSDK.BmGame.RPostFleePoint, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPostFleePoint_Behaviour : BmSDK.BmGame.RPostFleePoint, BmS
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_UsedByPawn;
-    /// <summary>
-    /// Function: UsedByPawn
-    /// </summary>
     public unsafe override bool UsedByPawn(BmSDK.BmGame.RBMPawnAI NewUser, bool bInstantUse = default)
     {
         if (__name_UsedByPawn.Index == 0) __name_UsedByPawn = new("UsedByPawn");
@@ -94,9 +83,6 @@ public partial class RPostFleePoint_Behaviour : BmSDK.BmGame.RPostFleePoint, BmS
     }
 
     private static BmSDK.Function __fn_RecheckWanderBehaviour;
-    /// <summary>
-    /// Function: RecheckWanderBehaviour
-    /// </summary>
     public unsafe virtual void RecheckWanderBehaviour()
     {
         if (__fn_RecheckWanderBehaviour?.IsValid != true) __fn_RecheckWanderBehaviour = this.FindFunction("RecheckWanderBehaviour", true);
@@ -107,9 +93,6 @@ public partial class RPostFleePoint_Behaviour : BmSDK.BmGame.RPostFleePoint, BmS
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -119,9 +102,6 @@ public partial class RPostFleePoint_Behaviour : BmSDK.BmGame.RPostFleePoint, BmS
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bAttachedToWanderBehaviour
-    /// </summary>
     public unsafe bool bAttachedToWanderBehaviour
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 456) & 1) != 0; }

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK;
 
 /// <summary>
-/// Class: Function<br/>
-/// (size = 140)
-/// (flags = 268435584)
+/// An UnrealScript function.
 /// </summary>
 public partial class Function : BmSDK.Struct, BmSDK.IGameObject
 {

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqEvent_RiddlerProgressionAdvanced<br/>
-/// (size = 244)
-/// (flags = 18)
-/// </summary>
 public partial class RSeqEvent_RiddlerProgressionAdvanced : BmSDK.Engine.SequenceEvent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqEvent_RiddlerProgressionAdvanced : BmSDK.Engine.Sequenc
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RSeqEvent_RiddlerProgressionAdvanced : BmSDK.Engine.Sequenc
     }
 
     private static BmSDK.Function __fn_CheckRequiredFlags;
-    /// <summary>
-    /// Function: CheckRequiredFlags
-    /// </summary>
     public unsafe virtual bool CheckRequiredFlags(int CriterionIndex, BmSDK.BmGame.RFlagManager FlagMan)
     {
         if (__fn_CheckRequiredFlags?.IsValid != true) __fn_CheckRequiredFlags = this.FindFunction("CheckRequiredFlags", true);
@@ -107,9 +93,6 @@ public partial class RSeqEvent_RiddlerProgressionAdvanced : BmSDK.Engine.Sequenc
     }
 
     private static BmSDK.Function __fn_CheckAlreadyUnlocked;
-    /// <summary>
-    /// Function: CheckAlreadyUnlocked
-    /// </summary>
     public unsafe virtual bool CheckAlreadyUnlocked(int CriterionIndex, BmSDK.BmGame.RFlagManager FlagMan)
     {
         if (__fn_CheckAlreadyUnlocked?.IsValid != true) __fn_CheckAlreadyUnlocked = this.FindFunction("CheckAlreadyUnlocked", true);
@@ -122,9 +105,6 @@ public partial class RSeqEvent_RiddlerProgressionAdvanced : BmSDK.Engine.Sequenc
     }
 
     private static BmSDK.Function __fn_SetFlagsTrue;
-    /// <summary>
-    /// Function: SetFlagsTrue
-    /// </summary>
     public unsafe virtual void SetFlagsTrue(int CriterionIndex, BmSDK.BmGame.RFlagManager FlagMan)
     {
         if (__fn_SetFlagsTrue?.IsValid != true) __fn_SetFlagsTrue = this.FindFunction("SetFlagsTrue", true);
@@ -137,9 +117,6 @@ public partial class RSeqEvent_RiddlerProgressionAdvanced : BmSDK.Engine.Sequenc
     }
 
     private static BmSDK.Function __fn_ShouldLockdownPreventUnlock;
-    /// <summary>
-    /// Function: ShouldLockdownPreventUnlock
-    /// </summary>
     public unsafe virtual bool ShouldLockdownPreventUnlock(BmSDK.BmGame.RFlagManager FlagMan, BmSDK.BmGame.RGameRI RGRI, byte GameChapter)
     {
         if (__fn_ShouldLockdownPreventUnlock?.IsValid != true) __fn_ShouldLockdownPreventUnlock = this.FindFunction("ShouldLockdownPreventUnlock", true);
@@ -153,9 +130,6 @@ public partial class RSeqEvent_RiddlerProgressionAdvanced : BmSDK.Engine.Sequenc
     }
 
     private static BmSDK.Function __fn_SyncWithPdata;
-    /// <summary>
-    /// Function: SyncWithPdata
-    /// </summary>
     public unsafe virtual void SyncWithPdata(BmSDK.BmGame.RFlagManager FlagMan)
     {
         if (__fn_SyncWithPdata?.IsValid != true) __fn_SyncWithPdata = this.FindFunction("SyncWithPdata", true);
@@ -167,9 +141,6 @@ public partial class RSeqEvent_RiddlerProgressionAdvanced : BmSDK.Engine.Sequenc
     }
 
     private static BmSDK.Function __fn_CheckForUnlocks;
-    /// <summary>
-    /// Function: CheckForUnlocks
-    /// </summary>
     public unsafe virtual void CheckForUnlocks(BmSDK.BmGame.RPlayerController RPC, int RiddlerUnlockTotal)
     {
         if (__fn_CheckForUnlocks?.IsValid != true) __fn_CheckForUnlocks = this.FindFunction("CheckForUnlocks", true);
@@ -181,96 +152,63 @@ public partial class RSeqEvent_RiddlerProgressionAdvanced : BmSDK.Engine.Sequenc
         return;
     }
 
-    /// <summary>
-    /// ArrayProperty: Unlockables
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RSeqEvent_RiddlerProgressionAdvanced.FUnlockCriterion> Unlockables
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RSeqEvent_RiddlerProgressionAdvanced.FUnlockCriterion>>(Ptr + 228); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 228); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIsInDemo
-    /// </summary>
     public unsafe bool bIsInDemo
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 240) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 240); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 240); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSideStoryStarted
-    /// </summary>
     public unsafe bool bSideStoryStarted
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 240) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 240); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 240); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHasBeenInitialised
-    /// </summary>
     public unsafe bool bHasBeenInitialised
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 240) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 240); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 240); }
     }
 
-    /// <summary>
-    /// BoolProperty: bEverythingUnlocked
-    /// </summary>
     public unsafe bool bEverythingUnlocked
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 240) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 240); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 240); }
     }
 
-    /// <summary>
-    /// Struct: FUnlockCriterion
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 36)]
     public partial record struct FUnlockCriterion
     {
-        /// <summary>
-        /// FloatProperty: ProgressPercentageRequired
-        /// </summary>
         public unsafe float ProgressPercentageRequired
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: ProgressNumberRequired_FOR_DEMO
-        /// </summary>
         public unsafe float ProgressNumberRequired_FOR_DEMO
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// ArrayProperty: FlagsRequired
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.FString> FlagsRequired
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// ArrayProperty: FlagsToSet
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.FString> FlagsToSet
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 20); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 20); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: DO_NOT_EDIT_HasBeenSet
-        /// </summary>
         public unsafe bool DO_NOT_EDIT_HasBeenSet
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 32) & 1) != 0; }; }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSpecialMoveInstance_CwPounceOnThug<br/>
-/// (size = 904)
-/// (flags = 8388626)
-/// </summary>
 public partial class RSpecialMoveInstance_CwPounceOnThug : BmSDK.BmGame.RSpecialMoveInstance_RelativeAnimMove, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSpecialMoveInstance_CwPounceOnThug : BmSDK.BmGame.RSpecial
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_CancelSpecialMove;
-    /// <summary>
-    /// Function: CancelSpecialMove
-    /// </summary>
     public unsafe override void CancelSpecialMove(BmSDK.BmGame.RSpecialMoveConfig NextSpecialMove)
     {
         if (__name_CancelSpecialMove.Index == 0) __name_CancelSpecialMove = new("CancelSpecialMove");
@@ -93,9 +82,6 @@ public partial class RSpecialMoveInstance_CwPounceOnThug : BmSDK.BmGame.RSpecial
     }
 
     private static BmSDK.FName __name_FinishSpecialMove;
-    /// <summary>
-    /// Function: FinishSpecialMove
-    /// </summary>
     public unsafe override void FinishSpecialMove()
     {
         if (__name_FinishSpecialMove.Index == 0) __name_FinishSpecialMove = new("FinishSpecialMove");
@@ -106,9 +92,6 @@ public partial class RSpecialMoveInstance_CwPounceOnThug : BmSDK.BmGame.RSpecial
     }
 
     private static BmSDK.FName __name_UpdateSpecialMove;
-    /// <summary>
-    /// Function: UpdateSpecialMove
-    /// </summary>
     public unsafe override bool UpdateSpecialMove(float DeltaTime)
     {
         if (__name_UpdateSpecialMove.Index == 0) __name_UpdateSpecialMove = new("UpdateSpecialMove");
@@ -120,9 +103,6 @@ public partial class RSpecialMoveInstance_CwPounceOnThug : BmSDK.BmGame.RSpecial
     }
 
     private static BmSDK.Function __fn_LandAndKnockback;
-    /// <summary>
-    /// Function: LandAndKnockback
-    /// </summary>
     public unsafe virtual void LandAndKnockback()
     {
         if (__fn_LandAndKnockback?.IsValid != true) __fn_LandAndKnockback = this.FindFunction("LandAndKnockback", true);
@@ -133,9 +113,6 @@ public partial class RSpecialMoveInstance_CwPounceOnThug : BmSDK.BmGame.RSpecial
     }
 
     private static BmSDK.Function __fn_KnockBackVillain;
-    /// <summary>
-    /// Function: KnockBackVillain
-    /// </summary>
     public unsafe virtual void KnockBackVillain(BmSDK.BmGame.RPawnVillain Villain)
     {
         if (__fn_KnockBackVillain?.IsValid != true) __fn_KnockBackVillain = this.FindFunction("KnockBackVillain", true);
@@ -147,9 +124,6 @@ public partial class RSpecialMoveInstance_CwPounceOnThug : BmSDK.BmGame.RSpecial
     }
 
     private static BmSDK.Function __fn_KickVictim;
-    /// <summary>
-    /// Function: KickVictim
-    /// </summary>
     public unsafe virtual void KickVictim(BmSDK.BmGame.RPawnVillain Villain)
     {
         if (__fn_KickVictim?.IsValid != true) __fn_KickVictim = this.FindFunction("KickVictim", true);
@@ -161,9 +135,6 @@ public partial class RSpecialMoveInstance_CwPounceOnThug : BmSDK.BmGame.RSpecial
     }
 
     private static BmSDK.FName __name_TriggerSpecialMove;
-    /// <summary>
-    /// Function: TriggerSpecialMove
-    /// </summary>
     public unsafe override void TriggerSpecialMove(BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator MoveLocation)
     {
         if (__name_TriggerSpecialMove.Index == 0) __name_TriggerSpecialMove = new("TriggerSpecialMove");
@@ -174,75 +145,48 @@ public partial class RSpecialMoveInstance_CwPounceOnThug : BmSDK.BmGame.RSpecial
         return;
     }
 
-    /// <summary>
-    /// IntProperty: Phase
-    /// </summary>
     public unsafe int Phase
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 652); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 652); }
     }
 
-    /// <summary>
-    /// StructProperty: LandLocator
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator LandLocator
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator>(Ptr + 656);
 
-    /// <summary>
-    /// StructProperty: InitialLocator
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator InitialLocator
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator>(Ptr + 768);
 
-    /// <summary>
-    /// ObjectProperty: Victim
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnVillain Victim
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnVillain>(Ptr + 880); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 880); }
     }
 
-    /// <summary>
-    /// BoolProperty: bKnockedDownVictim
-    /// </summary>
     public unsafe bool bKnockedDownVictim
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 884) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 884); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 884); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ControlledBehaviour
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMBehaviour ControlledBehaviour
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMBehaviour>(Ptr + 888); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 888); }
     }
 
-    /// <summary>
-    /// ObjectProperty: VictimController
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMAIController VictimController
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMAIController>(Ptr + 892); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 892); }
     }
 
-    /// <summary>
-    /// FloatProperty: TransitionDurationScale
-    /// </summary>
     public unsafe float TransitionDurationScale
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 896); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 896); }
     }
 
-    /// <summary>
-    /// FloatProperty: IdealPounceRange
-    /// </summary>
     public unsafe float IdealPounceRange
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 900); }

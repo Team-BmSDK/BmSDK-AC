@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqAct_Possess<br/>
-/// (size = 212)
-/// (flags = 134226066)
-/// </summary>
 public partial class SeqAct_Possess : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class SeqAct_Possess : BmSDK.Engine.SequenceAction, BmSDK.IGameOb
         where TComponent : class, Framework.IScriptComponent<SeqAct_Possess>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ObjectProperty: PawnToPossess
-    /// </summary>
     public unsafe BmSDK.Engine.Pawn PawnToPossess
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Pawn>(Ptr + 204); }
@@ -88,7 +77,7 @@ public partial class SeqAct_Possess : BmSDK.Engine.SequenceAction, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: bKillOldPawn
+    /// true if should kill old pawn
     /// </summary>
     public unsafe bool bKillOldPawn
     {
@@ -97,7 +86,7 @@ public partial class SeqAct_Possess : BmSDK.Engine.SequenceAction, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: bTryToLeaveVehicle
+    /// Try to leave vehicle if manning one
     /// </summary>
     public unsafe bool bTryToLeaveVehicle
     {
@@ -105,9 +94,6 @@ public partial class SeqAct_Possess : BmSDK.Engine.SequenceAction, BmSDK.IGameOb
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 208); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 208); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDontUpdateControllerRotation
-    /// </summary>
     public unsafe bool bDontUpdateControllerRotation
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 208) & 4) != 0; }

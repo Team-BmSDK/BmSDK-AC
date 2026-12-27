@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: KismetBookMark<br/>
-/// (size = 68)
-/// (flags = 134217874)
+/// Simple class to represent bookmarks in Kismet.
 /// </summary>
 public partial class KismetBookMark : BmSDK.Engine.BookMark2D, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class KismetBookMark : BmSDK.Engine.BookMark2D, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StrProperty: BookMarkSequencePathName
+    /// Name of the sequence the bookmark applies to
     /// </summary>
     public unsafe BmSDK.FString BookMarkSequencePathName
     {

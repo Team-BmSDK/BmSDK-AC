@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RRiddleSolution<br/>
-/// (size = 492)
-/// (flags = 142606994)
-/// </summary>
 public partial class RRiddleSolution : BmSDK.BmGame.RRiddleSolutionBase, BmSDK.BmGame.RSecretInterface, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RRiddleSolution : BmSDK.BmGame.RRiddleSolutionBase, BmSDK.B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -92,9 +81,6 @@ public partial class RRiddleSolution : BmSDK.BmGame.RRiddleSolutionBase, BmSDK.B
     }
 
     private static BmSDK.Function __fn_OnToggle;
-    /// <summary>
-    /// Function: OnToggle
-    /// </summary>
     public unsafe virtual void OnToggle(BmSDK.Engine.SeqAct_Toggle Action)
     {
         if (__fn_OnToggle?.IsValid != true) __fn_OnToggle = this.FindFunction("OnToggle", true);
@@ -106,9 +92,6 @@ public partial class RRiddleSolution : BmSDK.BmGame.RRiddleSolutionBase, BmSDK.B
     }
 
     private static BmSDK.FName __name_RiddleReScanned;
-    /// <summary>
-    /// Function: RiddleReScanned
-    /// </summary>
     public unsafe override void RiddleReScanned(BmSDK.BmGame.RPlayerController PC)
     {
         if (__name_RiddleReScanned.Index == 0) __name_RiddleReScanned = new("RiddleReScanned");
@@ -120,9 +103,6 @@ public partial class RRiddleSolution : BmSDK.BmGame.RRiddleSolutionBase, BmSDK.B
     }
 
     private static BmSDK.FName __name_RiddleFound;
-    /// <summary>
-    /// Function: RiddleFound
-    /// </summary>
     public unsafe override void RiddleFound(BmSDK.BmGame.RPlayerController PC)
     {
         if (__name_RiddleFound.Index == 0) __name_RiddleFound = new("RiddleFound");
@@ -134,9 +114,6 @@ public partial class RRiddleSolution : BmSDK.BmGame.RRiddleSolutionBase, BmSDK.B
     }
 
     private static BmSDK.Function __fn_GetRiddle;
-    /// <summary>
-    /// Function: GetRiddle
-    /// </summary>
     public unsafe virtual BmSDK.FString GetRiddle()
     {
         if (__fn_GetRiddle?.IsValid != true) __fn_GetRiddle = this.FindFunction("GetRiddle", true);
@@ -147,9 +124,6 @@ public partial class RRiddleSolution : BmSDK.BmGame.RRiddleSolutionBase, BmSDK.B
     }
 
     private static BmSDK.FName __name_GetObjectName;
-    /// <summary>
-    /// Function: GetObjectName
-    /// </summary>
     public unsafe override BmSDK.FString GetObjectName()
     {
         if (__name_GetObjectName.Index == 0) __name_GetObjectName = new("GetObjectName");
@@ -160,9 +134,6 @@ public partial class RRiddleSolution : BmSDK.BmGame.RRiddleSolutionBase, BmSDK.B
     }
 
     private static BmSDK.FName __name_CheckVisibility;
-    /// <summary>
-    /// Function: CheckVisibility
-    /// </summary>
     public unsafe override bool CheckVisibility(BmSDK.GameObject.FTPOV CameraPOV, out BmSDK.BmGame.RRiddleBase.FVisibilityResult ReasonItFailed)
     {
         if (__name_CheckVisibility.Index == 0) __name_CheckVisibility = new("CheckVisibility");
@@ -175,9 +146,6 @@ public partial class RRiddleSolution : BmSDK.BmGame.RRiddleSolutionBase, BmSDK.B
     }
 
     private static BmSDK.Function __fn_UseSecretLocation;
-    /// <summary>
-    /// Function: UseSecretLocation
-    /// </summary>
     public unsafe virtual bool UseSecretLocation()
     {
         if (__fn_UseSecretLocation?.IsValid != true) __fn_UseSecretLocation = this.FindFunction("UseSecretLocation", true);
@@ -188,9 +156,6 @@ public partial class RRiddleSolution : BmSDK.BmGame.RRiddleSolutionBase, BmSDK.B
     }
 
     private static BmSDK.Function __fn_GetSecretLocationY;
-    /// <summary>
-    /// Function: GetSecretLocationY
-    /// </summary>
     public unsafe virtual int GetSecretLocationY()
     {
         if (__fn_GetSecretLocationY?.IsValid != true) __fn_GetSecretLocationY = this.FindFunction("GetSecretLocationY", true);
@@ -201,9 +166,6 @@ public partial class RRiddleSolution : BmSDK.BmGame.RRiddleSolutionBase, BmSDK.B
     }
 
     private static BmSDK.Function __fn_GetSecretLocationX;
-    /// <summary>
-    /// Function: GetSecretLocationX
-    /// </summary>
     public unsafe virtual int GetSecretLocationX()
     {
         if (__fn_GetSecretLocationX?.IsValid != true) __fn_GetSecretLocationX = this.FindFunction("GetSecretLocationX", true);
@@ -214,9 +176,6 @@ public partial class RRiddleSolution : BmSDK.BmGame.RRiddleSolutionBase, BmSDK.B
     }
 
     private static BmSDK.Function __fn_GetSecretZone;
-    /// <summary>
-    /// Function: GetSecretZone
-    /// </summary>
     public unsafe virtual byte GetSecretZone()
     {
         if (__fn_GetSecretZone?.IsValid != true) __fn_GetSecretZone = this.FindFunction("GetSecretZone", true);
@@ -227,9 +186,6 @@ public partial class RRiddleSolution : BmSDK.BmGame.RRiddleSolutionBase, BmSDK.B
     }
 
     private static BmSDK.Function __fn_GetSecretPickupIndex;
-    /// <summary>
-    /// Function: GetSecretPickupIndex
-    /// </summary>
     public unsafe virtual int GetSecretPickupIndex()
     {
         if (__fn_GetSecretPickupIndex?.IsValid != true) __fn_GetSecretPickupIndex = this.FindFunction("GetSecretPickupIndex", true);
@@ -240,9 +196,6 @@ public partial class RRiddleSolution : BmSDK.BmGame.RRiddleSolutionBase, BmSDK.B
     }
 
     private static BmSDK.Function __fn_GetSecretSubType;
-    /// <summary>
-    /// Function: GetSecretSubType
-    /// </summary>
     public unsafe virtual BmSDK.FString GetSecretSubType()
     {
         if (__fn_GetSecretSubType?.IsValid != true) __fn_GetSecretSubType = this.FindFunction("GetSecretSubType", true);
@@ -253,9 +206,6 @@ public partial class RRiddleSolution : BmSDK.BmGame.RRiddleSolutionBase, BmSDK.B
     }
 
     private static BmSDK.Function __fn_GetSecretName;
-    /// <summary>
-    /// Function: GetSecretName
-    /// </summary>
     public unsafe virtual BmSDK.FString GetSecretName()
     {
         if (__fn_GetSecretName?.IsValid != true) __fn_GetSecretName = this.FindFunction("GetSecretName", true);
@@ -266,9 +216,6 @@ public partial class RRiddleSolution : BmSDK.BmGame.RRiddleSolutionBase, BmSDK.B
     }
 
     private static BmSDK.Function __fn_IsValidSecret;
-    /// <summary>
-    /// Function: IsValidSecret
-    /// </summary>
     public unsafe virtual bool IsValidSecret()
     {
         if (__fn_IsValidSecret?.IsValid != true) __fn_IsValidSecret = this.FindFunction("IsValidSecret", true);
@@ -278,81 +225,54 @@ public partial class RRiddleSolution : BmSDK.BmGame.RRiddleSolutionBase, BmSDK.B
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// StructProperty: VfTable_IRSecretInterface
-    /// </summary>
     public unsafe System.IntPtr VfTable_IRSecretInterface
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 464); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 464); }
     }
 
-    /// <summary>
-    /// IntProperty: RiddleIndex
-    /// </summary>
     public unsafe int RiddleIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 468); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 468); }
     }
 
-    /// <summary>
-    /// ByteProperty: Character
-    /// </summary>
     public unsafe BmSDK.BmGame.RPersistentData.EBioCharacter Character
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPersistentData.EBioCharacter>(Ptr + 472); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 472); }
     }
 
-    /// <summary>
-    /// IntProperty: CityStoryId
-    /// </summary>
     public unsafe int CityStoryId
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 476); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 476); }
     }
 
-    /// <summary>
-    /// IntProperty: SecretX
-    /// </summary>
     public unsafe int SecretX
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 480); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 480); }
     }
 
-    /// <summary>
-    /// IntProperty: SecretY
-    /// </summary>
     public unsafe int SecretY
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 484); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUseSecretLocation
-    /// </summary>
     public unsafe bool bUseSecretLocation
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 488); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDontShowBackPrompt
-    /// </summary>
     public unsafe bool bDontShowBackPrompt
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 488); }
     }
 
-    /// <summary>
-    /// BoolProperty: bScannable
-    /// </summary>
     public unsafe bool bScannable
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488) & 4) != 0; }

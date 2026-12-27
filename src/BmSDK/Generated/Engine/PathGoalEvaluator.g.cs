@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: PathGoalEvaluator<br/>
-/// (size = 60)
-/// (flags = 134217874)
-/// </summary>
 public partial class PathGoalEvaluator : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class PathGoalEvaluator : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_Recycle;
-    /// <summary>
-    /// Function: Recycle
-    /// </summary>
     public unsafe virtual void Recycle()
     {
         if (__fn_Recycle?.IsValid != true) __fn_Recycle = this.FindFunction("Recycle", true);
@@ -92,7 +81,7 @@ public partial class PathGoalEvaluator : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: NextEvaluator
+    /// Next goal evaluator
     /// </summary>
     public unsafe BmSDK.Engine.PathGoalEvaluator NextEvaluator
     {
@@ -101,7 +90,7 @@ public partial class PathGoalEvaluator : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: GeneratedGoal
+    /// Goal that was reached
     /// </summary>
     public unsafe BmSDK.Engine.NavigationPoint GeneratedGoal
     {
@@ -110,7 +99,7 @@ public partial class PathGoalEvaluator : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: MaxPathVisits
+    /// maximum number of NavigationPoints to test before giving up
     /// </summary>
     public unsafe int MaxPathVisits
     {
@@ -119,7 +108,7 @@ public partial class PathGoalEvaluator : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: CacheIdx
+    /// index into the goaleval cache for this class' pool
     /// </summary>
     public unsafe int CacheIdx
     {

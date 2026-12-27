@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: CameraModifier_CameraShake<br/>
-/// (size = 88)
-/// (flags = 134217874)
+/// Camera modifier that provides support for code-based oscillating camera shakes.
 /// </summary>
 public partial class CameraModifier_CameraShake : BmSDK.Engine.CameraModifier, BmSDK.IGameObject
 {
@@ -79,9 +74,6 @@ public partial class CameraModifier_CameraShake : BmSDK.Engine.CameraModifier, B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_RemoveAllCameraShakes;
-    /// <summary>
-    /// Function: RemoveAllCameraShakes
-    /// </summary>
     public unsafe virtual void RemoveAllCameraShakes()
     {
         if (__fn_RemoveAllCameraShakes?.IsValid != true) __fn_RemoveAllCameraShakes = this.FindFunction("RemoveAllCameraShakes", true);
@@ -92,9 +84,6 @@ public partial class CameraModifier_CameraShake : BmSDK.Engine.CameraModifier, B
     }
 
     private static BmSDK.Function __fn_RemoveCameraShake;
-    /// <summary>
-    /// Function: RemoveCameraShake
-    /// </summary>
     public unsafe virtual void RemoveCameraShake(BmSDK.Engine.CameraShake Shake)
     {
         if (__fn_RemoveCameraShake?.IsValid != true) __fn_RemoveCameraShake = this.FindFunction("RemoveCameraShake", true);
@@ -107,7 +96,7 @@ public partial class CameraModifier_CameraShake : BmSDK.Engine.CameraModifier, B
 
     private static BmSDK.Function __fn_AddCameraShake;
     /// <summary>
-    /// Function: AddCameraShake
+    /// Add a new screen shake to the list
     /// </summary>
     public unsafe virtual void AddCameraShake(BmSDK.Engine.CameraShake NewShake, float Scale, BmSDK.Engine.Camera.ECameraAnimPlaySpace PlaySpace = default, BmSDK.Rotator UserPlaySpaceRot = default)
     {
@@ -124,7 +113,7 @@ public partial class CameraModifier_CameraShake : BmSDK.Engine.CameraModifier, B
 
     private static BmSDK.Function __fn_InitializeShake;
     /// <summary>
-    /// Function: InitializeShake
+    /// Initialize camera shake structure
     /// </summary>
     public unsafe virtual BmSDK.Engine.CameraModifier_CameraShake.FCameraShakeInstance InitializeShake(BmSDK.Engine.CameraShake NewShake, float Scale, BmSDK.Engine.Camera.ECameraAnimPlaySpace PlaySpace, BmSDK.Rotator UserPlaySpaceRot = default)
     {
@@ -140,9 +129,6 @@ public partial class CameraModifier_CameraShake : BmSDK.Engine.CameraModifier, B
     }
 
     private static BmSDK.Function __fn_ReinitShake;
-    /// <summary>
-    /// Function: ReinitShake
-    /// </summary>
     public unsafe virtual void ReinitShake(int ActiveShakeIdx, float Scale)
     {
         if (__fn_ReinitShake?.IsValid != true) __fn_ReinitShake = this.FindFunction("ReinitShake", true);
@@ -155,9 +141,6 @@ public partial class CameraModifier_CameraShake : BmSDK.Engine.CameraModifier, B
     }
 
     private static BmSDK.Function __fn_InitializeOffset;
-    /// <summary>
-    /// Function: InitializeOffset
-    /// </summary>
     public unsafe static float InitializeOffset(out BmSDK.Engine.CameraShake.FFOscillator Param)
     {
         if (__fn_InitializeOffset?.IsValid != true) __fn_InitializeOffset = StaticClass().DefaultObject.FindFunction("InitializeOffset", true);
@@ -169,7 +152,7 @@ public partial class CameraModifier_CameraShake : BmSDK.Engine.CameraModifier, B
     }
 
     /// <summary>
-    /// ArrayProperty: ActiveShakes
+    /// Active CameraShakes array
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.CameraModifier_CameraShake.FCameraShakeInstance> ActiveShakes
     {
@@ -178,7 +161,7 @@ public partial class CameraModifier_CameraShake : BmSDK.Engine.CameraModifier, B
     }
 
     /// <summary>
-    /// FloatProperty: SplitScreenShakeScale
+    /// Scalar applied to all camera shakes in splitscreen. Normally used to dampen, since shakes feel more intense in a smaller viewport.
     /// </summary>
     public unsafe float SplitScreenShakeScale
     {
@@ -186,14 +169,11 @@ public partial class CameraModifier_CameraShake : BmSDK.Engine.CameraModifier, B
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 84); }
     }
 
-    /// <summary>
-    /// Struct: FCameraShakeInstance
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 144)]
     public partial record struct FCameraShakeInstance
     {
         /// <summary>
-        /// ObjectProperty: SourceShake
+        /// source shake
         /// </summary>
         public unsafe BmSDK.Engine.CameraShake SourceShake
         {
@@ -202,7 +182,7 @@ public partial class CameraModifier_CameraShake : BmSDK.Engine.CameraModifier, B
         }
 
         /// <summary>
-        /// NameProperty: SourceShakeName
+        /// Used to identify shakes when single instances are desired
         /// </summary>
         public unsafe BmSDK.FName SourceShakeName
         {
@@ -211,7 +191,7 @@ public partial class CameraModifier_CameraShake : BmSDK.Engine.CameraModifier, B
         }
 
         /// <summary>
-        /// FloatProperty: OscillatorTimeRemaining
+        /// &lt;0.f means play infinitely.
         /// </summary>
         public unsafe float OscillatorTimeRemaining
         {
@@ -220,7 +200,7 @@ public partial class CameraModifier_CameraShake : BmSDK.Engine.CameraModifier, B
         }
 
         /// <summary>
-        /// BoolProperty: bBlendingIn
+        /// blend vars
         /// </summary>
         public unsafe bool bBlendingIn
         {
@@ -228,27 +208,18 @@ public partial class CameraModifier_CameraShake : BmSDK.Engine.CameraModifier, B
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 16); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 16); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: CurrentBlendInTime
-        /// </summary>
         public unsafe float CurrentBlendInTime
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 20); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 20); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bBlendingOut
-        /// </summary>
         public unsafe bool bBlendingOut
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 24) & 1) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 24); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 24); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: CurrentBlendOutTime
-        /// </summary>
         public unsafe float CurrentBlendOutTime
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 28); }; }
@@ -256,7 +227,7 @@ public partial class CameraModifier_CameraShake : BmSDK.Engine.CameraModifier, B
         }
 
         /// <summary>
-        /// StructProperty: LocSinOffset
+        /// Current offsets.
         /// </summary>
         public unsafe System.Numerics.Vector3 LocSinOffset
         {
@@ -264,36 +235,24 @@ public partial class CameraModifier_CameraShake : BmSDK.Engine.CameraModifier, B
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 32); }; }
         }
 
-        /// <summary>
-        /// StructProperty: RotSinOffset
-        /// </summary>
         public unsafe System.Numerics.Vector3 RotSinOffset
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 44); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: FOVSinOffset
-        /// </summary>
         public unsafe float FOVSinOffset
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 56); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 56); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: Scale
-        /// </summary>
         public unsafe float Scale
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 60); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 60); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: AnimInst
-        /// </summary>
         public unsafe BmSDK.Engine.CameraAnimInst AnimInst
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.CameraAnimInst>(Ptr + 64); }; }
@@ -301,7 +260,7 @@ public partial class CameraModifier_CameraShake : BmSDK.Engine.CameraModifier, B
         }
 
         /// <summary>
-        /// ByteProperty: PlaySpace
+        /// What space to play the shake in before applying to the camera. Affects Anim and Oscillation both.
         /// </summary>
         public unsafe BmSDK.Engine.Camera.ECameraAnimPlaySpace PlaySpace
         {
@@ -310,7 +269,7 @@ public partial class CameraModifier_CameraShake : BmSDK.Engine.CameraModifier, B
         }
 
         /// <summary>
-        /// StructProperty: UserPlaySpaceMatrix
+        /// Matrix defining the playspace, used when PlaySpace == CAPS_UserDefined
         /// </summary>
         public unsafe BmSDK.GameObject.FMatrix UserPlaySpaceMatrix
         {

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAEC_Attack_Startle<br/>
-/// (size = 464)
-/// (flags = 8388626)
-/// </summary>
 public partial class RAEC_Attack_Startle : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RAEC_Attack_Startle : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_MoveAllToAttack;
-    /// <summary>
-    /// Function: MoveAllToAttack
-    /// </summary>
     public unsafe virtual void MoveAllToAttack()
     {
         if (__fn_MoveAllToAttack?.IsValid != true) __fn_MoveAllToAttack = this.FindFunction("MoveAllToAttack", true);
@@ -92,9 +81,6 @@ public partial class RAEC_Attack_Startle : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_AssignToEvent;
-    /// <summary>
-    /// Function: AssignToEvent
-    /// </summary>
     public unsafe override void AssignToEvent(BmSDK.BmGame.RBMAIController Con)
     {
         if (__name_AssignToEvent.Index == 0) __name_AssignToEvent = new("AssignToEvent");
@@ -106,9 +92,6 @@ public partial class RAEC_Attack_Startle : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_AddBatShocked;
-    /// <summary>
-    /// Function: AddBatShocked
-    /// </summary>
     public unsafe virtual void AddBatShocked(BmSDK.BmGame.RBMAIController NewCon)
     {
         if (__fn_AddBatShocked?.IsValid != true) __fn_AddBatShocked = this.FindFunction("AddBatShocked", true);
@@ -120,9 +103,6 @@ public partial class RAEC_Attack_Startle : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_AddToGroup;
-    /// <summary>
-    /// Function: AddToGroup
-    /// </summary>
     public unsafe override void AddToGroup(BmSDK.BmGame.RBMAIController NewCon)
     {
         if (__name_AddToGroup.Index == 0) __name_AddToGroup = new("AddToGroup");
@@ -134,9 +114,6 @@ public partial class RAEC_Attack_Startle : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -148,9 +125,6 @@ public partial class RAEC_Attack_Startle : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_RemoveChild;
-    /// <summary>
-    /// Function: RemoveChild
-    /// </summary>
     public unsafe override void RemoveChild(BmSDK.BmGame.RAlertEventCoordinatorBase RemAEC)
     {
         if (__name_RemoveChild.Index == 0) __name_RemoveChild = new("RemoveChild");
@@ -161,9 +135,6 @@ public partial class RAEC_Attack_Startle : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGa
         return;
     }
 
-    /// <summary>
-    /// StructProperty: StartlePos
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 StartlePos
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 452);
 }

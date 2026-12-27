@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: FogVolumeSphericalDensityInfo<br/>
-/// (size = 440)
-/// (flags = 142606994)
-/// </summary>
 public partial class FogVolumeSphericalDensityInfo : BmSDK.Engine.FogVolumeDensityInfo, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

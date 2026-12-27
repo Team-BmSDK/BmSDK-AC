@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAEC_LiteCas<br/>
-/// (size = 464)
-/// (flags = 8388626)
-/// </summary>
 public partial class RAEC_LiteCas : BmSDK.BmGame.RAEC_CasualtyBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RAEC_LiteCas : BmSDK.BmGame.RAEC_CasualtyBase, BmSDK.IGameO
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PostCutNotify;
-    /// <summary>
-    /// Function: PostCutNotify
-    /// </summary>
     public unsafe override void PostCutNotify(System.Numerics.Vector3 ImpactLoc)
     {
         if (__name_PostCutNotify.Index == 0) __name_PostCutNotify = new("PostCutNotify");
@@ -93,9 +82,6 @@ public partial class RAEC_LiteCas : BmSDK.BmGame.RAEC_CasualtyBase, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_NotifyRopeCut;
-    /// <summary>
-    /// Function: NotifyRopeCut
-    /// </summary>
     public unsafe override void NotifyRopeCut(BmSDK.BmGame.RBatarangProjectile Brang)
     {
         if (__name_NotifyRopeCut.Index == 0) __name_NotifyRopeCut = new("NotifyRopeCut");
@@ -107,9 +93,6 @@ public partial class RAEC_LiteCas : BmSDK.BmGame.RAEC_CasualtyBase, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_TryStopKicking;
-    /// <summary>
-    /// Function: TryStopKicking
-    /// </summary>
     public unsafe virtual void TryStopKicking()
     {
         if (__fn_TryStopKicking?.IsValid != true) __fn_TryStopKicking = this.FindFunction("TryStopKicking", true);
@@ -120,9 +103,6 @@ public partial class RAEC_LiteCas : BmSDK.BmGame.RAEC_CasualtyBase, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_CasFound;
-    /// <summary>
-    /// Function: CasFound
-    /// </summary>
     public unsafe override void CasFound(BmSDK.BmGame.RBMAIController Spotter)
     {
         if (__name_CasFound.Index == 0) __name_CasFound = new("CasFound");
@@ -134,9 +114,6 @@ public partial class RAEC_LiteCas : BmSDK.BmGame.RAEC_CasualtyBase, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_SonicBatarangTakedown;
-    /// <summary>
-    /// Function: SonicBatarangTakedown
-    /// </summary>
     public unsafe override void SonicBatarangTakedown()
     {
         if (__name_SonicBatarangTakedown.Index == 0) __name_SonicBatarangTakedown = new("SonicBatarangTakedown");
@@ -147,9 +124,6 @@ public partial class RAEC_LiteCas : BmSDK.BmGame.RAEC_CasualtyBase, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_VillainScreamed;
-    /// <summary>
-    /// Function: VillainScreamed
-    /// </summary>
     public unsafe override void VillainScreamed(BmSDK.BmGame.RBMAIController.CasualtyScreamReason ScreamReason)
     {
         if (__name_VillainScreamed.Index == 0) __name_VillainScreamed = new("VillainScreamed");
@@ -161,9 +135,6 @@ public partial class RAEC_LiteCas : BmSDK.BmGame.RAEC_CasualtyBase, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_PawnTakenDown;
-    /// <summary>
-    /// Function: PawnTakenDown
-    /// </summary>
     public unsafe override void PawnTakenDown()
     {
         if (__name_PawnTakenDown.Index == 0) __name_PawnTakenDown = new("PawnTakenDown");
@@ -174,9 +145,6 @@ public partial class RAEC_LiteCas : BmSDK.BmGame.RAEC_CasualtyBase, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_GetThoughts;
-    /// <summary>
-    /// Function: GetThoughts
-    /// </summary>
     public unsafe override void GetThoughts(out BmSDK.TArray<BmSDK.Engine.Actor.FThought> ThoughtList)
     {
         if (__name_GetThoughts.Index == 0) __name_GetThoughts = new("GetThoughts");

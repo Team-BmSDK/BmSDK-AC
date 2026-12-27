@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RGFxMovieUI_RiddlerMapSelect<br/>
-/// (size = 736)
-/// (flags = 18)
-/// </summary>
 public partial class RGFxMovieUI_RiddlerMapSelect : BmSDK.BmGame.RGFxMovieUI_RiddlerMapSelectBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RGFxMovieUI_RiddlerMapSelect : BmSDK.BmGame.RGFxMovieUI_Rid
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_BuildLoadList;
-    /// <summary>
-    /// Function: BuildLoadList
-    /// </summary>
     public unsafe override bool BuildLoadList()
     {
         if (__name_BuildLoadList.Index == 0) __name_BuildLoadList = new("BuildLoadList");
@@ -91,9 +80,6 @@ public partial class RGFxMovieUI_RiddlerMapSelect : BmSDK.BmGame.RGFxMovieUI_Rid
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// ArrayProperty: BaseIconRef
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.GFxUI.SwfMovie> BaseIconRef
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.GFxUI.SwfMovie>>(Ptr + 724); }

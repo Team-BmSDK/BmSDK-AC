@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqVar_Player<br/>
-/// (size = 176)
-/// (flags = 134217874)
-/// </summary>
 public partial class SeqVar_Player : BmSDK.Engine.SeqVar_Object, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class SeqVar_Player : BmSDK.Engine.SeqVar_Object, BmSDK.IGameObje
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetObjectValue;
-    /// <summary>
-    /// Function: GetObjectValue
-    /// </summary>
     public unsafe override BmSDK.GameObject GetObjectValue()
     {
         if (__name_GetObjectValue.Index == 0) __name_GetObjectValue = new("GetObjectValue");
@@ -93,7 +82,7 @@ public partial class SeqVar_Player : BmSDK.Engine.SeqVar_Object, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_UpdatePlayersList;
     /// <summary>
-    /// Function: UpdatePlayersList
+    /// updates the Players array with the list of Controllers in the game that count as players (humans or bot-players)
     /// </summary>
     public unsafe virtual void UpdatePlayersList()
     {
@@ -112,7 +101,7 @@ public partial class SeqVar_Player : BmSDK.Engine.SeqVar_Object, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ArrayProperty: Players
+    /// Local list of players in the game
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.GameObject> Players
     {
@@ -121,7 +110,7 @@ public partial class SeqVar_Player : BmSDK.Engine.SeqVar_Object, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bAllPlayers
+    /// Return all player references?
     /// </summary>
     public unsafe bool bAllPlayers
     {
@@ -130,7 +119,7 @@ public partial class SeqVar_Player : BmSDK.Engine.SeqVar_Object, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// IntProperty: PlayerIdx
+    /// Individual player selection for multiplayer scripting
     /// </summary>
     public unsafe int PlayerIdx
     {

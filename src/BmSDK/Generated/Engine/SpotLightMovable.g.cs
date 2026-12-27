@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SpotLightMovable<br/>
-/// (size = 444)
-/// (flags = 142606994)
+/// Movable version of SpotLight.
 /// </summary>
 public partial class SpotLightMovable : BmSDK.Engine.SpotLight, BmSDK.IGameObject
 {

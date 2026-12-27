@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMWeaponShotgun<br/>
-/// (size = 1120)
-/// (flags = 8388658)
-/// </summary>
 public partial class RBMWeaponShotgun : BmSDK.BmScript.RBMWeaponRifle, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMWeaponShotgun : BmSDK.BmScript.RBMWeaponRifle, BmSDK.IGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_SetupWeaponAudio;
-    /// <summary>
-    /// Function: SetupWeaponAudio
-    /// </summary>
     public unsafe override void SetupWeaponAudio()
     {
         if (__name_SetupWeaponAudio.Index == 0) __name_SetupWeaponAudio = new("SetupWeaponAudio");
@@ -92,9 +81,6 @@ public partial class RBMWeaponShotgun : BmSDK.BmScript.RBMWeaponRifle, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_GetDamage;
-    /// <summary>
-    /// Function: GetDamage
-    /// </summary>
     public unsafe override float GetDamage(BmSDK.Engine.Actor Target)
     {
         if (__name_GetDamage.Index == 0) __name_GetDamage = new("GetDamage");
@@ -106,9 +92,6 @@ public partial class RBMWeaponShotgun : BmSDK.BmScript.RBMWeaponRifle, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_DoShotFX;
-    /// <summary>
-    /// Function: DoShotFX
-    /// </summary>
     public unsafe override void DoShotFX(BmSDK.Engine.Actor HitTarget = default, bool bShouldHit = default)
     {
         if (__name_DoShotFX.Index == 0) __name_DoShotFX = new("DoShotFX");
@@ -121,9 +104,6 @@ public partial class RBMWeaponShotgun : BmSDK.BmScript.RBMWeaponRifle, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_GetRECHitReactionAnimName;
-    /// <summary>
-    /// Function: GetRECHitReactionAnimName
-    /// </summary>
     public unsafe override BmSDK.FName GetRECHitReactionAnimName()
     {
         if (__name_GetRECHitReactionAnimName.Index == 0) __name_GetRECHitReactionAnimName = new("GetRECHitReactionAnimName");
@@ -133,9 +113,6 @@ public partial class RBMWeaponShotgun : BmSDK.BmScript.RBMWeaponRifle, BmSDK.IGa
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// FloatProperty: BuckSpreadShotDeviance
-    /// </summary>
     public unsafe float BuckSpreadShotDeviance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1116); }

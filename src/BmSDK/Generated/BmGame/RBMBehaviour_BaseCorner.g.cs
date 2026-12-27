@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RBMBehaviour_BaseCorner<br/>
-/// (size = 452)
-/// (flags = 8211)
-/// </summary>
 public partial class RBMBehaviour_BaseCorner : BmSDK.BmGame.RBMBehaviour, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RBMBehaviour_BaseCorner : BmSDK.BmGame.RBMBehaviour, BmSDK.
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_Abort_SpottedFriendlyAhead;
-    /// <summary>
-    /// Function: Abort_SpottedFriendlyAhead
-    /// </summary>
     public unsafe virtual void Abort_SpottedFriendlyAhead()
     {
         if (__fn_Abort_SpottedFriendlyAhead?.IsValid != true) __fn_Abort_SpottedFriendlyAhead = this.FindFunction("Abort_SpottedFriendlyAhead", true);
@@ -86,60 +75,39 @@ public partial class RBMBehaviour_BaseCorner : BmSDK.BmGame.RBMBehaviour, BmSDK.
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: DestCorner
-    /// </summary>
     public unsafe BmSDK.BmGame.RCornerWallMarker DestCorner
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RCornerWallMarker>(Ptr + 396); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 396); }
     }
 
-    /// <summary>
-    /// StructProperty: TargetPos
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 TargetPos
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 400);
 
-    /// <summary>
-    /// FloatProperty: PauseTime
-    /// </summary>
     public unsafe float PauseTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 412); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 412); }
     }
 
-    /// <summary>
-    /// NameProperty: StanceName
-    /// </summary>
     public unsafe BmSDK.FName StanceName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 416); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 416); }
     }
 
-    /// <summary>
-    /// NameProperty: InTransition
-    /// </summary>
     public unsafe BmSDK.FName InTransition
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 424); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 424); }
     }
 
-    /// <summary>
-    /// NameProperty: OutTransition
-    /// </summary>
     public unsafe BmSDK.FName OutTransition
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// StructProperty: InOffset
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 InOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 440);
 }

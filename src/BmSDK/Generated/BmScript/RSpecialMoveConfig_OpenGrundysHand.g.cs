@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSpecialMoveConfig_OpenGrundysHand<br/>
-/// (size = 296)
-/// (flags = 4114)
-/// </summary>
 public partial class RSpecialMoveConfig_OpenGrundysHand : BmSDK.BmGame.RSpecialMoveConfig, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

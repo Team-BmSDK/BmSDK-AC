@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: CameraAnim<br/>
-/// (size = 488)
-/// (flags = 134217874)
+/// defines a pre-packaged animation to be played on a camera.
 /// </summary>
 public partial class CameraAnim : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class CameraAnim : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ObjectProperty: CameraInterpGroup
+    /// The InterpGroup that holds our actual interpolation data.
     /// </summary>
     public unsafe BmSDK.Engine.InterpGroup CameraInterpGroup
     {
@@ -88,7 +83,7 @@ public partial class CameraAnim : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: AnimLength
+    /// Length, in seconds.
     /// </summary>
     public unsafe float AnimLength
     {
@@ -97,29 +92,23 @@ public partial class CameraAnim : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: BoundingBox
+    /// AABB in local space.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FBox BoundingBox
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FBox>(Ptr + 52);
 
     /// <summary>
-    /// StructProperty: BasePPSettings
+    /// The "base" postprocess settings to use, to support non-animating settings.
     /// </summary>
     public unsafe ref BmSDK.Engine.PostProcessVolume.FPostProcessSettings BasePPSettings
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.PostProcessVolume.FPostProcessSettings>(Ptr + 80);
 
-    /// <summary>
-    /// FloatProperty: BasePPSettingsAlpha
-    /// </summary>
     public unsafe float BasePPSettingsAlpha
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 480); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 480); }
     }
 
-    /// <summary>
-    /// FloatProperty: BaseFOV
-    /// </summary>
     public unsafe float BaseFOV
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 484); }

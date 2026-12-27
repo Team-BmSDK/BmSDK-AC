@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMDeathCutscene<br/>
-/// (size = 1028)
-/// (flags = 8389138)
-/// </summary>
 public partial class RBMDeathCutscene : BmSDK.BmGame.RBMCutsceneBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMDeathCutscene : BmSDK.BmGame.RBMCutsceneBase, BmSDK.IGam
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_StrikeImpact;
-    /// <summary>
-    /// Function: StrikeImpact
-    /// </summary>
     public unsafe virtual void StrikeImpact(bool bFinalImpact = default)
     {
         if (__fn_StrikeImpact?.IsValid != true) __fn_StrikeImpact = this.FindFunction("StrikeImpact", true);
@@ -93,9 +82,6 @@ public partial class RBMDeathCutscene : BmSDK.BmGame.RBMCutsceneBase, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_GetKillerPawnLocation;
-    /// <summary>
-    /// Function: GetKillerPawnLocation
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetKillerPawnLocation()
     {
         if (__fn_GetKillerPawnLocation?.IsValid != true) __fn_GetKillerPawnLocation = this.FindFunction("GetKillerPawnLocation", true);
@@ -106,9 +92,6 @@ public partial class RBMDeathCutscene : BmSDK.BmGame.RBMCutsceneBase, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_GetKillerPawn;
-    /// <summary>
-    /// Function: GetKillerPawn
-    /// </summary>
     public unsafe virtual BmSDK.Engine.Pawn GetKillerPawn()
     {
         if (__fn_GetKillerPawn?.IsValid != true) __fn_GetKillerPawn = this.FindFunction("GetKillerPawn", true);
@@ -119,9 +102,6 @@ public partial class RBMDeathCutscene : BmSDK.BmGame.RBMCutsceneBase, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_PickCamera;
-    /// <summary>
-    /// Function: PickCamera
-    /// </summary>
     public unsafe override void PickCamera()
     {
         if (__name_PickCamera.Index == 0) __name_PickCamera = new("PickCamera");
@@ -132,9 +112,6 @@ public partial class RBMDeathCutscene : BmSDK.BmGame.RBMCutsceneBase, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_InitialiseDeathCutscene;
-    /// <summary>
-    /// Function: InitialiseDeathCutscene
-    /// </summary>
     public unsafe virtual void InitialiseDeathCutscene(BmSDK.BmGame.RPlayerController NewCutsceneOwner, BmSDK.BmGame.RPawn NewCutsceneTarget, BmSDK.BmGame.RPawn NewCutsceneKiller, BmSDK.BmGame.RPawnPlayerCombat.FStrikeInfo NewStrikeInfo, BmSDK.Class DeathCamClass, float NewTimeUntilImpact)
     {
         if (__fn_InitialiseDeathCutscene?.IsValid != true) __fn_InitialiseDeathCutscene = this.FindFunction("InitialiseDeathCutscene", true);
@@ -151,9 +128,6 @@ public partial class RBMDeathCutscene : BmSDK.BmGame.RBMCutsceneBase, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_InitialiseBoneFollowers;
-    /// <summary>
-    /// Function: InitialiseBoneFollowers
-    /// </summary>
     public unsafe override void InitialiseBoneFollowers(BmSDK.FName TargetBoneToFollow)
     {
         if (__name_InitialiseBoneFollowers.Index == 0) __name_InitialiseBoneFollowers = new("InitialiseBoneFollowers");
@@ -164,42 +138,27 @@ public partial class RBMDeathCutscene : BmSDK.BmGame.RBMCutsceneBase, BmSDK.IGam
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: CutsceneKiller
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawn CutsceneKiller
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawn>(Ptr + 888); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 888); }
     }
 
-    /// <summary>
-    /// ComponentProperty: KillerBone
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMRagdollBoneFollower KillerBone
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMRagdollBoneFollower>(Ptr + 892); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 892); }
     }
 
-    /// <summary>
-    /// StructProperty: StrikeInfo
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RPawnPlayerCombat.FStrikeInfo StrikeInfo
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RPawnPlayerCombat.FStrikeInfo>(Ptr + 896);
 
-    /// <summary>
-    /// FloatProperty: TimeUntilImpact
-    /// </summary>
     public unsafe float TimeUntilImpact
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1020); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1020); }
     }
 
-    /// <summary>
-    /// FloatProperty: InitialTimeUntilImpact
-    /// </summary>
     public unsafe float InitialTimeUntilImpact
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1024); }

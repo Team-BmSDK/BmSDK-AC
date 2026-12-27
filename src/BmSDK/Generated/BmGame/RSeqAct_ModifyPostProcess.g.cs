@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqAct_ModifyPostProcess<br/>
-/// (size = 620)
-/// (flags = 134226066)
-/// </summary>
 public partial class RSeqAct_ModifyPostProcess : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_ModifyPostProcess : BmSDK.Engine.SeqAct_Latent, BmS
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_DeactivatePP;
-    /// <summary>
-    /// Function: DeactivatePP
-    /// </summary>
     public unsafe virtual void DeactivatePP(BmSDK.Engine.LocalPlayer Player)
     {
         if (__fn_DeactivatePP?.IsValid != true) __fn_DeactivatePP = this.FindFunction("DeactivatePP", true);
@@ -93,9 +82,6 @@ public partial class RSeqAct_ModifyPostProcess : BmSDK.Engine.SeqAct_Latent, BmS
     }
 
     private static BmSDK.FName __name_UpdatePP;
-    /// <summary>
-    /// Function: UpdatePP
-    /// </summary>
     public unsafe virtual void UpdatePP(BmSDK.Engine.LocalPlayer Player)
     {
         if (__name_UpdatePP.Index == 0) __name_UpdatePP = new("UpdatePP");
@@ -107,9 +93,6 @@ public partial class RSeqAct_ModifyPostProcess : BmSDK.Engine.SeqAct_Latent, BmS
     }
 
     private static BmSDK.Function __fn_ActivatePP;
-    /// <summary>
-    /// Function: ActivatePP
-    /// </summary>
     public unsafe virtual void ActivatePP(BmSDK.Engine.LocalPlayer Player)
     {
         if (__fn_ActivatePP?.IsValid != true) __fn_ActivatePP = this.FindFunction("ActivatePP", true);
@@ -120,9 +103,6 @@ public partial class RSeqAct_ModifyPostProcess : BmSDK.Engine.SeqAct_Latent, BmS
         return;
     }
 
-    /// <summary>
-    /// StructProperty: PostProcessSettings
-    /// </summary>
     public unsafe ref BmSDK.Engine.PostProcessVolume.FPostProcessSettings PostProcessSettings
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.PostProcessVolume.FPostProcessSettings>(Ptr + 220);
 }

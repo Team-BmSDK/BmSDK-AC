@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RFreezeTakeDownStage_LedgeGrab<br/>
-/// (size = 1124)
-/// (flags = 8388626)
-/// </summary>
 public partial class RFreezeTakeDownStage_LedgeGrab : BmSDK.BmScript.RFreezeTakeDownStage, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RFreezeTakeDownStage_LedgeGrab : BmSDK.BmScript.RFreezeTake
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_ResetCamera;
-    /// <summary>
-    /// Function: ResetCamera
-    /// </summary>
     public unsafe virtual void ResetCamera()
     {
         if (__fn_ResetCamera?.IsValid != true) __fn_ResetCamera = this.FindFunction("ResetCamera", true);
@@ -92,9 +81,6 @@ public partial class RFreezeTakeDownStage_LedgeGrab : BmSDK.BmScript.RFreezeTake
     }
 
     private static BmSDK.FName __name_FinishAttackVictim;
-    /// <summary>
-    /// Function: FinishAttackVictim
-    /// </summary>
     public unsafe override bool FinishAttackVictim()
     {
         if (__name_FinishAttackVictim.Index == 0) __name_FinishAttackVictim = new("FinishAttackVictim");
@@ -105,9 +91,6 @@ public partial class RFreezeTakeDownStage_LedgeGrab : BmSDK.BmScript.RFreezeTake
     }
 
     private static BmSDK.Function __fn_LowerCamera;
-    /// <summary>
-    /// Function: LowerCamera
-    /// </summary>
     public unsafe virtual void LowerCamera()
     {
         if (__fn_LowerCamera?.IsValid != true) __fn_LowerCamera = this.FindFunction("LowerCamera", true);
@@ -118,9 +101,6 @@ public partial class RFreezeTakeDownStage_LedgeGrab : BmSDK.BmScript.RFreezeTake
     }
 
     private static BmSDK.FName __name_End;
-    /// <summary>
-    /// Function: End
-    /// </summary>
     public unsafe override void End(bool bLastStage = default)
     {
         if (__name_End.Index == 0) __name_End = new("End");
@@ -132,9 +112,6 @@ public partial class RFreezeTakeDownStage_LedgeGrab : BmSDK.BmScript.RFreezeTake
     }
 
     private static BmSDK.Function __fn_MakeAttackerSlave;
-    /// <summary>
-    /// Function: MakeAttackerSlave
-    /// </summary>
     public unsafe virtual void MakeAttackerSlave()
     {
         if (__fn_MakeAttackerSlave?.IsValid != true) __fn_MakeAttackerSlave = this.FindFunction("MakeAttackerSlave", true);
@@ -145,9 +122,6 @@ public partial class RFreezeTakeDownStage_LedgeGrab : BmSDK.BmScript.RFreezeTake
     }
 
     private static BmSDK.FName __name_Begin;
-    /// <summary>
-    /// Function: Begin
-    /// </summary>
     public unsafe override void Begin()
     {
         if (__name_Begin.Index == 0) __name_Begin = new("Begin");
@@ -158,9 +132,6 @@ public partial class RFreezeTakeDownStage_LedgeGrab : BmSDK.BmScript.RFreezeTake
     }
 
     private static BmSDK.FName __name_GetReferencePosition;
-    /// <summary>
-    /// Function: GetReferencePosition
-    /// </summary>
     public unsafe override void GetReferencePosition(out System.Numerics.Vector3 ReferencePosition, out BmSDK.Rotator ReferenceRotation)
     {
         if (__name_GetReferencePosition.Index == 0) __name_GetReferencePosition = new("GetReferencePosition");
@@ -172,27 +143,18 @@ public partial class RFreezeTakeDownStage_LedgeGrab : BmSDK.BmScript.RFreezeTake
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bIsOnLeft
-    /// </summary>
     public unsafe bool bIsOnLeft
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1096) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1096); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1096); }
     }
 
-    /// <summary>
-    /// ArrayProperty: PlayerAnimationsByDirection
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> PlayerAnimationsByDirection
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FName>>(Ptr + 1100); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1100); }
     }
 
-    /// <summary>
-    /// ArrayProperty: BackupCameras
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> BackupCameras
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FName>>(Ptr + 1112); }

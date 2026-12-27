@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCombatMove_BatmanWeaponDestroy<br/>
-/// (size = 600)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_BatmanWeaponDestroy : BmSDK.BmGame.RCombatMove_BatmanWeaponAttack, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_BatmanWeaponDestroy : BmSDK.BmGame.RCombatMove_
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ExitMove;
-    /// <summary>
-    /// Function: ExitMove
-    /// </summary>
     public unsafe override void ExitMove()
     {
         if (__name_ExitMove.Index == 0) __name_ExitMove = new("ExitMove");
@@ -92,9 +81,6 @@ public partial class RCombatMove_BatmanWeaponDestroy : BmSDK.BmGame.RCombatMove_
     }
 
     private static BmSDK.FName __name_ExitMoveForPawn;
-    /// <summary>
-    /// Function: ExitMoveForPawn
-    /// </summary>
     public unsafe override void ExitMoveForPawn(BmSDK.BmGame.RPawnCombat ExitPawn)
     {
         if (__name_ExitMoveForPawn.Index == 0) __name_ExitMoveForPawn = new("ExitMoveForPawn");
@@ -106,9 +92,6 @@ public partial class RCombatMove_BatmanWeaponDestroy : BmSDK.BmGame.RCombatMove_
     }
 
     private static BmSDK.FName __name_MoveOverridenForPawn;
-    /// <summary>
-    /// Function: MoveOverridenForPawn
-    /// </summary>
     public unsafe override void MoveOverridenForPawn(BmSDK.BmGame.RPawnCombat OverridenPawn, BmSDK.BmGame.RCombatMove NewMove)
     {
         if (__name_MoveOverridenForPawn.Index == 0) __name_MoveOverridenForPawn = new("MoveOverridenForPawn");
@@ -121,9 +104,6 @@ public partial class RCombatMove_BatmanWeaponDestroy : BmSDK.BmGame.RCombatMove_
     }
 
     private static BmSDK.FName __name_CanReceiveAttackFromPawn;
-    /// <summary>
-    /// Function: CanReceiveAttackFromPawn
-    /// </summary>
     public unsafe override bool CanReceiveAttackFromPawn(BmSDK.BmGame.RPawnCombat TestPawn, BmSDK.BmGame.RPawnCombat NewAttacker)
     {
         if (__name_CanReceiveAttackFromPawn.Index == 0) __name_CanReceiveAttackFromPawn = new("CanReceiveAttackFromPawn");
@@ -136,9 +116,6 @@ public partial class RCombatMove_BatmanWeaponDestroy : BmSDK.BmGame.RCombatMove_
     }
 
     private static BmSDK.Function __fn_WDHit;
-    /// <summary>
-    /// Function: WDHit
-    /// </summary>
     public unsafe virtual void WDHit()
     {
         if (__fn_WDHit?.IsValid != true) __fn_WDHit = this.FindFunction("WDHit", true);
@@ -149,9 +126,6 @@ public partial class RCombatMove_BatmanWeaponDestroy : BmSDK.BmGame.RCombatMove_
     }
 
     private static BmSDK.FName __name_AllowNextStrike;
-    /// <summary>
-    /// Function: AllowNextStrike
-    /// </summary>
     public unsafe override void AllowNextStrike()
     {
         if (__name_AllowNextStrike.Index == 0) __name_AllowNextStrike = new("AllowNextStrike");
@@ -162,9 +136,6 @@ public partial class RCombatMove_BatmanWeaponDestroy : BmSDK.BmGame.RCombatMove_
     }
 
     private static BmSDK.FName __name_DropDestroyedObject;
-    /// <summary>
-    /// Function: DropDestroyedObject
-    /// </summary>
     public unsafe virtual void DropDestroyedObject()
     {
         if (__name_DropDestroyedObject.Index == 0) __name_DropDestroyedObject = new("DropDestroyedObject");
@@ -175,9 +146,6 @@ public partial class RCombatMove_BatmanWeaponDestroy : BmSDK.BmGame.RCombatMove_
     }
 
     private static BmSDK.Function __fn_ThrowObject;
-    /// <summary>
-    /// Function: ThrowObject
-    /// </summary>
     public unsafe virtual void ThrowObject()
     {
         if (__fn_ThrowObject?.IsValid != true) __fn_ThrowObject = this.FindFunction("ThrowObject", true);
@@ -188,9 +156,6 @@ public partial class RCombatMove_BatmanWeaponDestroy : BmSDK.BmGame.RCombatMove_
     }
 
     private static BmSDK.Function __fn_GoRagdollFeetSweep;
-    /// <summary>
-    /// Function: GoRagdollFeetSweep
-    /// </summary>
     public unsafe virtual void GoRagdollFeetSweep()
     {
         if (__fn_GoRagdollFeetSweep?.IsValid != true) __fn_GoRagdollFeetSweep = this.FindFunction("GoRagdollFeetSweep", true);
@@ -201,9 +166,6 @@ public partial class RCombatMove_BatmanWeaponDestroy : BmSDK.BmGame.RCombatMove_
     }
 
     private static BmSDK.Function __fn_DropShatteredWeapon;
-    /// <summary>
-    /// Function: DropShatteredWeapon
-    /// </summary>
     public unsafe virtual void DropShatteredWeapon()
     {
         if (__fn_DropShatteredWeapon?.IsValid != true) __fn_DropShatteredWeapon = this.FindFunction("DropShatteredWeapon", true);
@@ -214,9 +176,6 @@ public partial class RCombatMove_BatmanWeaponDestroy : BmSDK.BmGame.RCombatMove_
     }
 
     private static BmSDK.Function __fn_WeaponShatter;
-    /// <summary>
-    /// Function: WeaponShatter
-    /// </summary>
     public unsafe virtual void WeaponShatter()
     {
         if (__fn_WeaponShatter?.IsValid != true) __fn_WeaponShatter = this.FindFunction("WeaponShatter", true);
@@ -227,9 +186,6 @@ public partial class RCombatMove_BatmanWeaponDestroy : BmSDK.BmGame.RCombatMove_
     }
 
     private static BmSDK.Function __fn_DoEvent;
-    /// <summary>
-    /// Function: DoEvent
-    /// </summary>
     public unsafe virtual void DoEvent()
     {
         if (__fn_DoEvent?.IsValid != true) __fn_DoEvent = this.FindFunction("DoEvent", true);
@@ -240,9 +196,6 @@ public partial class RCombatMove_BatmanWeaponDestroy : BmSDK.BmGame.RCombatMove_
     }
 
     private static BmSDK.Function __fn_DetachWeaponPart;
-    /// <summary>
-    /// Function: DetachWeaponPart
-    /// </summary>
     public unsafe virtual void DetachWeaponPart()
     {
         if (__fn_DetachWeaponPart?.IsValid != true) __fn_DetachWeaponPart = this.FindFunction("DetachWeaponPart", true);
@@ -253,9 +206,6 @@ public partial class RCombatMove_BatmanWeaponDestroy : BmSDK.BmGame.RCombatMove_
     }
 
     private static BmSDK.FName __name_CanNewAttackBeStarted;
-    /// <summary>
-    /// Function: CanNewAttackBeStarted
-    /// </summary>
     public unsafe override bool CanNewAttackBeStarted()
     {
         if (__name_CanNewAttackBeStarted.Index == 0) __name_CanNewAttackBeStarted = new("CanNewAttackBeStarted");
@@ -266,9 +216,6 @@ public partial class RCombatMove_BatmanWeaponDestroy : BmSDK.BmGame.RCombatMove_
     }
 
     private static BmSDK.Function __fn_GetWeaponDestroyInfoScore;
-    /// <summary>
-    /// Function: GetWeaponDestroyInfoScore
-    /// </summary>
     public unsafe virtual float GetWeaponDestroyInfoScore(BmSDK.BmGame.RPawnPlayerCombat.FWeaponDestroyInfo TestWeaponDestroy)
     {
         if (__fn_GetWeaponDestroyInfoScore?.IsValid != true) __fn_GetWeaponDestroyInfoScore = this.FindFunction("GetWeaponDestroyInfoScore", true);
@@ -280,9 +227,6 @@ public partial class RCombatMove_BatmanWeaponDestroy : BmSDK.BmGame.RCombatMove_
     }
 
     private static BmSDK.Function __fn_SetWeaponDestroyInfo;
-    /// <summary>
-    /// Function: SetWeaponDestroyInfo
-    /// </summary>
     public unsafe virtual bool SetWeaponDestroyInfo()
     {
         if (__fn_SetWeaponDestroyInfo?.IsValid != true) __fn_SetWeaponDestroyInfo = this.FindFunction("SetWeaponDestroyInfo", true);
@@ -293,9 +237,6 @@ public partial class RCombatMove_BatmanWeaponDestroy : BmSDK.BmGame.RCombatMove_
     }
 
     private static BmSDK.FName __name_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe override void Initialise()
     {
         if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");
@@ -305,90 +246,54 @@ public partial class RCombatMove_BatmanWeaponDestroy : BmSDK.BmGame.RCombatMove_
         return;
     }
 
-    /// <summary>
-    /// StructProperty: WeaponDestroyInfo
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RPawnPlayerCombat.FWeaponDestroyInfo WeaponDestroyInfo
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RPawnPlayerCombat.FWeaponDestroyInfo>(Ptr + 504);
 
-    /// <summary>
-    /// ByteProperty: WeaponDestroyType
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnPlayerCombat.EWeaponDestroyType WeaponDestroyType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnPlayerCombat.EWeaponDestroyType>(Ptr + 540); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 540); }
     }
 
-    /// <summary>
-    /// StructProperty: BatmanWeaponDestroyID
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId BatmanWeaponDestroyID
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 544);
 
-    /// <summary>
-    /// StructProperty: TargetWeaponDestroyID
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId TargetWeaponDestroyID
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 548);
 
-    /// <summary>
-    /// StructProperty: IntoWeaponDestroyAnimID
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId IntoWeaponDestroyAnimID
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 552);
 
-    /// <summary>
-    /// FloatProperty: TakedownCollisionDist
-    /// </summary>
     public unsafe float TakedownCollisionDist
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 556); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 556); }
     }
 
-    /// <summary>
-    /// StructProperty: TargetDir
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 TargetDir
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 560);
 
-    /// <summary>
-    /// FloatProperty: TargetDist
-    /// </summary>
     public unsafe float TargetDist
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 572); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 572); }
     }
 
-    /// <summary>
-    /// StructProperty: AnimPos
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 AnimPos
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 576);
 
-    /// <summary>
-    /// BoolProperty: bInstantStart
-    /// </summary>
     public unsafe bool bInstantStart
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 588) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 588); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 588); }
     }
 
-    /// <summary>
-    /// IntProperty: BoneDetachIter
-    /// </summary>
     public unsafe int BoneDetachIter
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 592); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 592); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ShatteredWeapon
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMCombatThrownObject ShatteredWeapon
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMCombatThrownObject>(Ptr + 596); }

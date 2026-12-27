@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RStealthTakeDownStage_DoubleHead<br/>
-/// (size = 1156)
-/// (flags = 8388626)
-/// </summary>
 public partial class RStealthTakeDownStage_DoubleHead : BmSDK.BmGame.RStealthTakeDownStageDoubleBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RStealthTakeDownStage_DoubleHead : BmSDK.BmGame.RStealthTak
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_FinishAttackAttacker;
-    /// <summary>
-    /// Function: FinishAttackAttacker
-    /// </summary>
     public unsafe override void FinishAttackAttacker()
     {
         if (__name_FinishAttackAttacker.Index == 0) __name_FinishAttackAttacker = new("FinishAttackAttacker");
@@ -92,9 +81,6 @@ public partial class RStealthTakeDownStage_DoubleHead : BmSDK.BmGame.RStealthTak
     }
 
     private static BmSDK.FName __name_End;
-    /// <summary>
-    /// Function: End
-    /// </summary>
     public unsafe override void End(bool bLastStage = default)
     {
         if (__name_End.Index == 0) __name_End = new("End");

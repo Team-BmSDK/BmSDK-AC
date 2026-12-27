@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSimpleRopeComponent<br/>
-/// (size = 564)
-/// (flags = 2290090130)
-/// </summary>
 public partial class RSimpleRopeComponent : BmSDK.BmGame.RRopeComponentBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSimpleRopeComponent : BmSDK.BmGame.RRopeComponentBase, BmS
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_FinaliseRope;
-    /// <summary>
-    /// Function: FinaliseRope
-    /// </summary>
     public unsafe override void FinaliseRope()
     {
         if (__name_FinaliseRope.Index == 0) __name_FinaliseRope = new("FinaliseRope");
@@ -99,9 +88,6 @@ public partial class RSimpleRopeComponent : BmSDK.BmGame.RRopeComponentBase, BmS
     }
 
     private static BmSDK.FName __name_InitialiseRope;
-    /// <summary>
-    /// Function: InitialiseRope
-    /// </summary>
     public unsafe override void InitialiseRope()
     {
         if (__name_InitialiseRope.Index == 0) __name_InitialiseRope = new("InitialiseRope");
@@ -119,9 +105,6 @@ public partial class RSimpleRopeComponent : BmSDK.BmGame.RRopeComponentBase, BmS
     }
 
     private static BmSDK.FName __name_UpdateRope;
-    /// <summary>
-    /// Function: UpdateRope
-    /// </summary>
     public unsafe override void UpdateRope()
     {
         if (__name_UpdateRope.Index == 0) __name_UpdateRope = new("UpdateRope");
@@ -138,45 +121,30 @@ public partial class RSimpleRopeComponent : BmSDK.BmGame.RRopeComponentBase, BmS
         return;
     }
 
-    /// <summary>
-    /// FloatProperty: RopeSphereWeight
-    /// </summary>
     public unsafe float RopeSphereWeight
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 544); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 544); }
     }
 
-    /// <summary>
-    /// FloatProperty: RopeSectionLength
-    /// </summary>
     public unsafe float RopeSectionLength
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 548); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 548); }
     }
 
-    /// <summary>
-    /// BoolProperty: bEnableRopeSpooling
-    /// </summary>
     public unsafe bool bEnableRopeSpooling
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 552) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 552); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 552); }
     }
 
-    /// <summary>
-    /// FloatProperty: SpoolEffectStength
-    /// </summary>
     public unsafe float SpoolEffectStength
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 556); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 556); }
     }
 
-    /// <summary>
-    /// IntProperty: PreviousSpoolArraySize
-    /// </summary>
     public unsafe int PreviousSpoolArraySize
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 560); }

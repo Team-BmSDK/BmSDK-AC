@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSpecialMoveConfig_FreezeFinalBeatdown<br/>
-/// (size = 384)
-/// (flags = 4114)
-/// </summary>
 public partial class RSpecialMoveConfig_FreezeFinalBeatdown : BmSDK.BmGame.RSpecialMoveConfig_RelativeAnimWithAlignment, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,27 +70,18 @@ public partial class RSpecialMoveConfig_FreezeFinalBeatdown : BmSDK.BmGame.RSpec
         where TComponent : class, Framework.IScriptComponent<RSpecialMoveConfig_FreezeFinalBeatdown>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// NameProperty: BeatdownIdle
-    /// </summary>
     public unsafe BmSDK.FName BeatdownIdle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 360); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 360); }
     }
 
-    /// <summary>
-    /// NameProperty: BeatdownPunchAnim
-    /// </summary>
     public unsafe BmSDK.FName BeatdownPunchAnim
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 368); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 368); }
     }
 
-    /// <summary>
-    /// NameProperty: BeatdownFrightenAnim
-    /// </summary>
     public unsafe BmSDK.FName BeatdownFrightenAnim
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 376); }

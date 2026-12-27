@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAggGeomCollisionComponent<br/>
-/// (size = 460)
-/// (flags = 2290090130)
-/// </summary>
 public partial class RAggGeomCollisionComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class RAggGeomCollisionComponent : BmSDK.Engine.PrimitiveComponen
         where TComponent : class, Framework.IScriptComponent<RAggGeomCollisionComponent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: AggGeom
-    /// </summary>
     public unsafe ref BmSDK.Engine.KMeshProps.FKAggregateGeom AggGeom
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.KMeshProps.FKAggregateGeom>(Ptr + 404);
 }

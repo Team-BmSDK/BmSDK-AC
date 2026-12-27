@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMAIController<br/>
-/// (size = 1068)
-/// (flags = 142606482)
-/// </summary>
 public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_IdleConfigIsBlockingLowPriorityPred;
-    /// <summary>
-    /// Function: IdleConfigIsBlockingLowPriorityPred
-    /// </summary>
     public unsafe virtual bool IdleConfigIsBlockingLowPriorityPred()
     {
         if (__fn_IdleConfigIsBlockingLowPriorityPred?.IsValid != true) __fn_IdleConfigIsBlockingLowPriorityPred = this.FindFunction("IdleConfigIsBlockingLowPriorityPred", true);
@@ -92,9 +81,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_TakedownCancelled;
-    /// <summary>
-    /// Function: TakedownCancelled
-    /// </summary>
     public unsafe virtual void TakedownCancelled()
     {
         if (__fn_TakedownCancelled?.IsValid != true) __fn_TakedownCancelled = this.FindFunction("TakedownCancelled", true);
@@ -105,9 +91,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_NotifyGunJamDiscovered;
-    /// <summary>
-    /// Function: NotifyGunJamDiscovered
-    /// </summary>
     public unsafe virtual void NotifyGunJamDiscovered()
     {
         if (__fn_NotifyGunJamDiscovered?.IsValid != true) __fn_NotifyGunJamDiscovered = this.FindFunction("NotifyGunJamDiscovered", true);
@@ -118,9 +101,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_IsPredThugInSmoke;
-    /// <summary>
-    /// Function: IsPredThugInSmoke
-    /// </summary>
     public unsafe virtual bool IsPredThugInSmoke()
     {
         if (__fn_IsPredThugInSmoke?.IsValid != true) __fn_IsPredThugInSmoke = this.FindFunction("IsPredThugInSmoke", true);
@@ -131,9 +111,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_NotifyPathEdgeReached;
-    /// <summary>
-    /// Function: NotifyPathEdgeReached
-    /// </summary>
     public unsafe virtual void NotifyPathEdgeReached(BmSDK.BmGame.RBMAIAction NotifyAction, BmSDK.BmGame.RNavigationHandle NotifyHandle, int EdgeID)
     {
         if (__fn_NotifyPathEdgeReached?.IsValid != true) __fn_NotifyPathEdgeReached = this.FindFunction("NotifyPathEdgeReached", true);
@@ -147,9 +124,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_NotifyPathFound;
-    /// <summary>
-    /// Function: NotifyPathFound
-    /// </summary>
     public unsafe virtual void NotifyPathFound(BmSDK.BmGame.RBMAIAction NotifyAction, BmSDK.BmGame.RNavigationHandle NotifyHandle)
     {
         if (__fn_NotifyPathFound?.IsValid != true) __fn_NotifyPathFound = this.FindFunction("NotifyPathFound", true);
@@ -162,9 +136,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_NotifyEvent;
-    /// <summary>
-    /// Function: NotifyEvent
-    /// </summary>
     public unsafe virtual void NotifyEvent(BmSDK.BmGame.RBMAIAction NotifyAction, BmSDK.FString EventType)
     {
         if (__fn_NotifyEvent?.IsValid != true) __fn_NotifyEvent = this.FindFunction("NotifyEvent", true);
@@ -177,9 +148,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_NotifyFailed;
-    /// <summary>
-    /// Function: NotifyFailed
-    /// </summary>
     public unsafe virtual void NotifyFailed(BmSDK.BmGame.RBMAIAction FinishedAction)
     {
         if (__fn_NotifyFailed?.IsValid != true) __fn_NotifyFailed = this.FindFunction("NotifyFailed", true);
@@ -191,9 +159,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_NotifyStopped;
-    /// <summary>
-    /// Function: NotifyStopped
-    /// </summary>
     public unsafe virtual void NotifyStopped(BmSDK.BmGame.RBMAIAction FinishedAction)
     {
         if (__fn_NotifyStopped?.IsValid != true) __fn_NotifyStopped = this.FindFunction("NotifyStopped", true);
@@ -205,9 +170,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_NotifyFinished;
-    /// <summary>
-    /// Function: NotifyFinished
-    /// </summary>
     public unsafe virtual void NotifyFinished(BmSDK.BmGame.RBMAIAction FinishedAction)
     {
         if (__fn_NotifyFinished?.IsValid != true) __fn_NotifyFinished = this.FindFunction("NotifyFinished", true);
@@ -219,9 +181,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_SeenAnotherThug;
-    /// <summary>
-    /// Function: SeenAnotherThug
-    /// </summary>
     public unsafe virtual void SeenAnotherThug(BmSDK.BmGame.RPawnVillain SeenPawn)
     {
         if (__fn_SeenAnotherThug?.IsValid != true) __fn_SeenAnotherThug = this.FindFunction("SeenAnotherThug", true);
@@ -233,9 +192,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_FinishGlance;
-    /// <summary>
-    /// Function: FinishGlance
-    /// </summary>
     public unsafe virtual void FinishGlance()
     {
         if (__fn_FinishGlance?.IsValid != true) __fn_FinishGlance = this.FindFunction("FinishGlance", true);
@@ -246,9 +202,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_UpdateGlanceTarget;
-    /// <summary>
-    /// Function: UpdateGlanceTarget
-    /// </summary>
     public unsafe virtual void UpdateGlanceTarget(BmSDK.BmGame.AlertInstance NewBestGlanceable, int NewGlancePriority)
     {
         if (__fn_UpdateGlanceTarget?.IsValid != true) __fn_UpdateGlanceTarget = this.FindFunction("UpdateGlanceTarget", true);
@@ -261,9 +214,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_PawnBumpedByPlayer;
-    /// <summary>
-    /// Function: PawnBumpedByPlayer
-    /// </summary>
     public unsafe virtual void PawnBumpedByPlayer(BmSDK.BmGame.RPawnPlayer Player)
     {
         if (__fn_PawnBumpedByPlayer?.IsValid != true) __fn_PawnBumpedByPlayer = this.FindFunction("PawnBumpedByPlayer", true);
@@ -275,9 +225,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_EndPredator;
-    /// <summary>
-    /// Function: EndPredator
-    /// </summary>
     public unsafe virtual void EndPredator()
     {
         if (__fn_EndPredator?.IsValid != true) __fn_EndPredator = this.FindFunction("EndPredator", true);
@@ -288,9 +235,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_IsClaimedBy;
-    /// <summary>
-    /// Function: IsClaimedBy
-    /// </summary>
     public unsafe virtual bool IsClaimedBy(BmSDK.BmGame.RAlertEventCoordinatorBase TestCoord)
     {
         if (__fn_IsClaimedBy?.IsValid != true) __fn_IsClaimedBy = this.FindFunction("IsClaimedBy", true);
@@ -302,9 +246,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_LowerCurrentPriority;
-    /// <summary>
-    /// Function: LowerCurrentPriority
-    /// </summary>
     public unsafe virtual void LowerCurrentPriority()
     {
         if (__fn_LowerCurrentPriority?.IsValid != true) __fn_LowerCurrentPriority = this.FindFunction("LowerCurrentPriority", true);
@@ -315,9 +256,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_UpdatePriority;
-    /// <summary>
-    /// Function: UpdatePriority
-    /// </summary>
     public unsafe virtual void UpdatePriority(int NewPriority)
     {
         if (__fn_UpdatePriority?.IsValid != true) __fn_UpdatePriority = this.FindFunction("UpdatePriority", true);
@@ -329,9 +267,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_SuccessfullyClaimedBy;
-    /// <summary>
-    /// Function: SuccessfullyClaimedBy
-    /// </summary>
     public unsafe virtual bool SuccessfullyClaimedBy(BmSDK.BmGame.RAlertEventCoordinatorBase NewCoord, int NewPriority, bool bForceClaim = default)
     {
         if (__fn_SuccessfullyClaimedBy?.IsValid != true) __fn_SuccessfullyClaimedBy = this.FindFunction("SuccessfullyClaimedBy", true);
@@ -345,9 +280,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_CanBeClaimedBy;
-    /// <summary>
-    /// Function: CanBeClaimedBy
-    /// </summary>
     public unsafe virtual bool CanBeClaimedBy(int NewPriority)
     {
         if (__fn_CanBeClaimedBy?.IsValid != true) __fn_CanBeClaimedBy = this.FindFunction("CanBeClaimedBy", true);
@@ -359,9 +291,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_IsLitePredThug;
-    /// <summary>
-    /// Function: IsLitePredThug
-    /// </summary>
     public unsafe virtual bool IsLitePredThug()
     {
         if (__fn_IsLitePredThug?.IsValid != true) __fn_IsLitePredThug = this.FindFunction("IsLitePredThug", true);
@@ -372,9 +301,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_NotifyGunEmpty;
-    /// <summary>
-    /// Function: NotifyGunEmpty
-    /// </summary>
     public unsafe virtual void NotifyGunEmpty()
     {
         if (__fn_NotifyGunEmpty?.IsValid != true) __fn_NotifyGunEmpty = this.FindFunction("NotifyGunEmpty", true);
@@ -385,9 +311,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_GetUpNotify;
-    /// <summary>
-    /// Function: GetUpNotify
-    /// </summary>
     public unsafe virtual void GetUpNotify()
     {
         if (__fn_GetUpNotify?.IsValid != true) __fn_GetUpNotify = this.FindFunction("GetUpNotify", true);
@@ -398,9 +321,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_FinalBlowFinished;
-    /// <summary>
-    /// Function: FinalBlowFinished
-    /// </summary>
     public unsafe virtual void FinalBlowFinished()
     {
         if (__fn_FinalBlowFinished?.IsValid != true) __fn_FinalBlowFinished = this.FindFunction("FinalBlowFinished", true);
@@ -411,9 +331,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_FinalBlowTarget;
-    /// <summary>
-    /// Function: FinalBlowTarget
-    /// </summary>
     public unsafe virtual void FinalBlowTarget()
     {
         if (__fn_FinalBlowTarget?.IsValid != true) __fn_FinalBlowTarget = this.FindFunction("FinalBlowTarget", true);
@@ -424,9 +341,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_IsBeingTakenDown;
-    /// <summary>
-    /// Function: IsBeingTakenDown
-    /// </summary>
     public unsafe virtual void IsBeingTakenDown()
     {
         if (__fn_IsBeingTakenDown?.IsValid != true) __fn_IsBeingTakenDown = this.FindFunction("IsBeingTakenDown", true);
@@ -437,9 +351,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_PlayHangAttackScream;
-    /// <summary>
-    /// Function: PlayHangAttackScream
-    /// </summary>
     public unsafe virtual void PlayHangAttackScream()
     {
         if (__fn_PlayHangAttackScream?.IsValid != true) __fn_PlayHangAttackScream = this.FindFunction("PlayHangAttackScream", true);
@@ -450,9 +361,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.FName __name_CanBatmanGrab;
-    /// <summary>
-    /// Function: CanBatmanGrab
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RBMAIController.BatmanGrabType CanBatmanGrab()
     {
         if (__name_CanBatmanGrab.Index == 0) __name_CanBatmanGrab = new("CanBatmanGrab");
@@ -463,9 +371,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_BroadcastBatmanSpottedToSnipers;
-    /// <summary>
-    /// Function: BroadcastBatmanSpottedToSnipers
-    /// </summary>
     public unsafe virtual void BroadcastBatmanSpottedToSnipers()
     {
         if (__fn_BroadcastBatmanSpottedToSnipers?.IsValid != true) __fn_BroadcastBatmanSpottedToSnipers = this.FindFunction("BroadcastBatmanSpottedToSnipers", true);
@@ -476,9 +381,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_PredThugDisarmed;
-    /// <summary>
-    /// Function: PredThugDisarmed
-    /// </summary>
     public unsafe virtual void PredThugDisarmed()
     {
         if (__fn_PredThugDisarmed?.IsValid != true) __fn_PredThugDisarmed = this.FindFunction("PredThugDisarmed", true);
@@ -489,9 +391,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_SetupNoisyTakedownWithNoReaction;
-    /// <summary>
-    /// Function: SetupNoisyTakedownWithNoReaction
-    /// </summary>
     public unsafe virtual void SetupNoisyTakedownWithNoReaction(BmSDK.BmGame.RBMAIController.CasualtyScreamReason ScreamReason)
     {
         if (__fn_SetupNoisyTakedownWithNoReaction?.IsValid != true) __fn_SetupNoisyTakedownWithNoReaction = this.FindFunction("SetupNoisyTakedownWithNoReaction", true);
@@ -503,9 +402,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_DoNoisyTakedown;
-    /// <summary>
-    /// Function: DoNoisyTakedown
-    /// </summary>
     public unsafe virtual void DoNoisyTakedown(BmSDK.BmGame.RBMAIController.CasualtyScreamReason ScreamReason)
     {
         if (__fn_DoNoisyTakedown?.IsValid != true) __fn_DoNoisyTakedown = this.FindFunction("DoNoisyTakedown", true);
@@ -517,9 +413,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_ClearAlerts;
-    /// <summary>
-    /// Function: ClearAlerts
-    /// </summary>
     public unsafe virtual void ClearAlerts()
     {
         if (__fn_ClearAlerts?.IsValid != true) __fn_ClearAlerts = this.FindFunction("ClearAlerts", true);
@@ -530,9 +423,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_AddAlert;
-    /// <summary>
-    /// Function: AddAlert
-    /// </summary>
     public unsafe virtual void AddAlert(BmSDK.Engine.Actor NewActor, System.Numerics.Vector3 NewLocation, BmSDK.BmGame.AlertInstance.InterruptType NewType, bool bAddIfNew = default, float BackDateTime = default)
     {
         if (__fn_AddAlert?.IsValid != true) __fn_AddAlert = this.FindFunction("AddAlert", true);
@@ -548,9 +438,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_RemoveAlertActor;
-    /// <summary>
-    /// Function: RemoveAlertActor
-    /// </summary>
     public unsafe virtual void RemoveAlertActor(BmSDK.Engine.Actor ExAlertActor)
     {
         if (__fn_RemoveAlertActor?.IsValid != true) __fn_RemoveAlertActor = this.FindFunction("RemoveAlertActor", true);
@@ -562,9 +449,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_AddNewAlertActor;
-    /// <summary>
-    /// Function: AddNewAlertActor
-    /// </summary>
     public unsafe virtual void AddNewAlertActor(BmSDK.Engine.Actor NewAlertActor)
     {
         if (__fn_AddNewAlertActor?.IsValid != true) __fn_AddNewAlertActor = this.FindFunction("AddNewAlertActor", true);
@@ -576,9 +460,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_FireSeenEvents;
-    /// <summary>
-    /// Function: FireSeenEvents
-    /// </summary>
     public unsafe virtual void FireSeenEvents()
     {
         if (__fn_FireSeenEvents?.IsValid != true) __fn_FireSeenEvents = this.FindFunction("FireSeenEvents", true);
@@ -589,9 +470,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_ShouldIgnoreSilentPredator;
-    /// <summary>
-    /// Function: ShouldIgnoreSilentPredator
-    /// </summary>
     public unsafe virtual bool ShouldIgnoreSilentPredator()
     {
         if (__fn_ShouldIgnoreSilentPredator?.IsValid != true) __fn_ShouldIgnoreSilentPredator = this.FindFunction("ShouldIgnoreSilentPredator", true);
@@ -602,9 +480,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_RoomFearChanged;
-    /// <summary>
-    /// Function: RoomFearChanged
-    /// </summary>
     public unsafe virtual void RoomFearChanged(BmSDK.BmGame.RBMRoomAIState.VillainFearLevel NewLevel)
     {
         if (__fn_RoomFearChanged?.IsValid != true) __fn_RoomFearChanged = this.FindFunction("RoomFearChanged", true);
@@ -616,9 +491,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_GetAnimationFearLevel;
-    /// <summary>
-    /// Function: GetAnimationFearLevel
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RBMRoomAIState.VillainFearLevel GetAnimationFearLevel()
     {
         if (__fn_GetAnimationFearLevel?.IsValid != true) __fn_GetAnimationFearLevel = this.FindFunction("GetAnimationFearLevel", true);
@@ -629,9 +501,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_GetDialogueFearLevel;
-    /// <summary>
-    /// Function: GetDialogueFearLevel
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RBMRoomAIState.VillainFearLevel GetDialogueFearLevel()
     {
         if (__fn_GetDialogueFearLevel?.IsValid != true) __fn_GetDialogueFearLevel = this.FindFunction("GetDialogueFearLevel", true);
@@ -642,9 +511,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_GetBarkPriority;
-    /// <summary>
-    /// Function: GetBarkPriority
-    /// </summary>
     public unsafe virtual int GetBarkPriority(BmSDK.BmGame.RBMAIController.BarkType BarkIndex)
     {
         if (__fn_GetBarkPriority?.IsValid != true) __fn_GetBarkPriority = this.FindFunction("GetBarkPriority", true);
@@ -656,9 +522,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_OnStopSpeech;
-    /// <summary>
-    /// Function: OnStopSpeech
-    /// </summary>
     public unsafe virtual void OnStopSpeech(BmSDK.BmGame.RBMSeqAct_StopSpeech SpeechAction)
     {
         if (__fn_OnStopSpeech?.IsValid != true) __fn_OnStopSpeech = this.FindFunction("OnStopSpeech", true);
@@ -670,9 +533,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_PlaySpeechCombined;
-    /// <summary>
-    /// Function: PlaySpeechCombined
-    /// </summary>
     public unsafe virtual void PlaySpeechCombined(BmSDK.BmGame.RSeqAct_PlaySpeechCombined SpeechAction)
     {
         if (__fn_PlaySpeechCombined?.IsValid != true) __fn_PlaySpeechCombined = this.FindFunction("PlaySpeechCombined", true);
@@ -684,9 +544,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_OnPlaySpeech;
-    /// <summary>
-    /// Function: OnPlaySpeech
-    /// </summary>
     public unsafe virtual void OnPlaySpeech(BmSDK.BmGame.RBMSeqAct_PlaySpeech SpeechAction)
     {
         if (__fn_OnPlaySpeech?.IsValid != true) __fn_OnPlaySpeech = this.FindFunction("OnPlaySpeech", true);
@@ -698,9 +555,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_PlaySpeechGeneric;
-    /// <summary>
-    /// Function: PlaySpeechGeneric
-    /// </summary>
     public unsafe virtual void PlaySpeechGeneric(BmSDK.Engine.RDialogueLine DialogueLine, bool bInterruptCurrentSpeech, BmSDK.BmGame.RSeqAct_PlaySpeechBase SpeechAction)
     {
         if (__fn_PlaySpeechGeneric?.IsValid != true) __fn_PlaySpeechGeneric = this.FindFunction("PlaySpeechGeneric", true);
@@ -714,9 +568,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_AddFlagsForNumberOfGargs;
-    /// <summary>
-    /// Function: AddFlagsForNumberOfGargs
-    /// </summary>
     public unsafe virtual void AddFlagsForNumberOfGargs(out BmSDK.BmGame.RBarkFlagBase ContextFlags)
     {
         if (__fn_AddFlagsForNumberOfGargs?.IsValid != true) __fn_AddFlagsForNumberOfGargs = this.FindFunction("AddFlagsForNumberOfGargs", true);
@@ -728,9 +579,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_SetEnvironmentFlags;
-    /// <summary>
-    /// Function: SetEnvironmentFlags
-    /// </summary>
     public unsafe virtual void SetEnvironmentFlags(out BmSDK.BmGame.RBarkFlagBase FB)
     {
         if (__fn_SetEnvironmentFlags?.IsValid != true) __fn_SetEnvironmentFlags = this.FindFunction("SetEnvironmentFlags", true);
@@ -742,9 +590,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_PlayExclaimBark;
-    /// <summary>
-    /// Function: PlayExclaimBark
-    /// </summary>
     public unsafe virtual bool PlayExclaimBark(int TestPriority)
     {
         if (__fn_PlayExclaimBark?.IsValid != true) __fn_PlayExclaimBark = this.FindFunction("PlayExclaimBark", true);
@@ -756,9 +601,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_PlayBarkFromIndex;
-    /// <summary>
-    /// Function: PlayBarkFromIndex
-    /// </summary>
     public unsafe virtual bool PlayBarkFromIndex(BmSDK.BmGame.RBMAIController.BarkType CueIndex, BmSDK.Engine.Actor BarkSubject = default, BmSDK.TArray<BmSDK.BmGame.RBarkFlagBase.FBarkFlag> ExtraFlags = default, bool bIsFollowOn = default)
     {
         if (__fn_PlayBarkFromIndex?.IsValid != true) __fn_PlayBarkFromIndex = this.FindFunction("PlayBarkFromIndex", true);
@@ -773,9 +615,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_PlayBarkFromIndexIfQuiet;
-    /// <summary>
-    /// Function: PlayBarkFromIndexIfQuiet
-    /// </summary>
     public unsafe virtual void PlayBarkFromIndexIfQuiet(BmSDK.BmGame.RBMAIController.BarkType CueIndex, BmSDK.TArray<BmSDK.BmGame.RBarkFlagBase.FBarkFlag> ExtraFlags = default)
     {
         if (__fn_PlayBarkFromIndexIfQuiet?.IsValid != true) __fn_PlayBarkFromIndexIfQuiet = this.FindFunction("PlayBarkFromIndexIfQuiet", true);
@@ -788,9 +627,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_PlayTannoyResponseBark;
-    /// <summary>
-    /// Function: PlayTannoyResponseBark
-    /// </summary>
     public unsafe virtual void PlayTannoyResponseBark(BmSDK.BmGame.RGameInfo.ThugResponseType ResponseType)
     {
         if (__fn_PlayTannoyResponseBark?.IsValid != true) __fn_PlayTannoyResponseBark = this.FindFunction("PlayTannoyResponseBark", true);
@@ -802,9 +638,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_PlayRandomBark;
-    /// <summary>
-    /// Function: PlayRandomBark
-    /// </summary>
     public unsafe virtual bool PlayRandomBark()
     {
         if (__fn_PlayRandomBark?.IsValid != true) __fn_PlayRandomBark = this.FindFunction("PlayRandomBark", true);
@@ -815,9 +648,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_DrawViewCone;
-    /// <summary>
-    /// Function: DrawViewCone
-    /// </summary>
     public unsafe virtual void DrawViewCone()
     {
         if (__fn_DrawViewCone?.IsValid != true) __fn_DrawViewCone = this.FindFunction("DrawViewCone", true);
@@ -828,9 +658,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_GetThoughts;
-    /// <summary>
-    /// Function: GetThoughts
-    /// </summary>
     public unsafe virtual void GetThoughts(out BmSDK.TArray<BmSDK.Engine.Actor.FThought> ThoughtList)
     {
         if (__fn_GetThoughts?.IsValid != true) __fn_GetThoughts = this.FindFunction("GetThoughts", true);
@@ -842,9 +669,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_AddThought;
-    /// <summary>
-    /// Function: AddThought
-    /// </summary>
     public unsafe virtual void AddThought(out BmSDK.TArray<BmSDK.Engine.Actor.FThought> ThoughtList, BmSDK.FString ThoughtText, int R = default, int G = default, int B = default)
     {
         if (__fn_AddThought?.IsValid != true) __fn_AddThought = this.FindFunction("AddThought", true);
@@ -860,9 +684,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.FName __name_RemoveFromAIManager;
-    /// <summary>
-    /// Function: RemoveFromAIManager
-    /// </summary>
     public unsafe override void RemoveFromAIManager()
     {
         if (__name_RemoveFromAIManager.Index == 0) __name_RemoveFromAIManager = new("RemoveFromAIManager");
@@ -873,9 +694,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_CanCheckFalling;
-    /// <summary>
-    /// Function: CanCheckFalling
-    /// </summary>
     public unsafe virtual bool CanCheckFalling()
     {
         if (__fn_CanCheckFalling?.IsValid != true) __fn_CanCheckFalling = this.FindFunction("CanCheckFalling", true);
@@ -886,9 +704,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_DodgeLineLaunchKick;
-    /// <summary>
-    /// Function: DodgeLineLaunchKick
-    /// </summary>
     public unsafe virtual bool DodgeLineLaunchKick(BmSDK.BmGame.RPawnPlayer Attacker, System.Numerics.Vector3 KickDirection)
     {
         if (__fn_DodgeLineLaunchKick?.IsValid != true) __fn_DodgeLineLaunchKick = this.FindFunction("DodgeLineLaunchKick", true);
@@ -901,9 +716,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_DodgeDropAttack;
-    /// <summary>
-    /// Function: DodgeDropAttack
-    /// </summary>
     public unsafe virtual bool DodgeDropAttack(BmSDK.BmGame.RPawnPlayer Attacker)
     {
         if (__fn_DodgeDropAttack?.IsValid != true) __fn_DodgeDropAttack = this.FindFunction("DodgeDropAttack", true);
@@ -915,9 +727,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_CheckDodgeProjectile;
-    /// <summary>
-    /// Function: CheckDodgeProjectile
-    /// </summary>
     public unsafe virtual bool CheckDodgeProjectile(BmSDK.BmGame.RPawn Thrower, BmSDK.FName TargetBone, System.Numerics.Vector3 ProjPos, int BatarangID, bool bForceDodge = default, bool bSteerableProj = default)
     {
         if (__fn_CheckDodgeProjectile?.IsValid != true) __fn_CheckDodgeProjectile = this.FindFunction("CheckDodgeProjectile", true);
@@ -934,9 +743,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_GetDodgeClass;
-    /// <summary>
-    /// Function: GetDodgeClass
-    /// </summary>
     public unsafe virtual BmSDK.Class GetDodgeClass()
     {
         if (__fn_GetDodgeClass?.IsValid != true) __fn_GetDodgeClass = this.FindFunction("GetDodgeClass", true);
@@ -947,9 +753,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_CanDodgeProjectile;
-    /// <summary>
-    /// Function: CanDodgeProjectile
-    /// </summary>
     public unsafe virtual bool CanDodgeProjectile(System.Numerics.Vector3 ThrownFromPos, int CheckBatarangID)
     {
         if (__fn_CanDodgeProjectile?.IsValid != true) __fn_CanDodgeProjectile = this.FindFunction("CanDodgeProjectile", true);
@@ -962,9 +765,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_BlockAttack;
-    /// <summary>
-    /// Function: BlockAttack
-    /// </summary>
     public unsafe virtual void BlockAttack(BmSDK.BmGame.RPawnCombat Attacker, BmSDK.Class dmgType = default)
     {
         if (__fn_BlockAttack?.IsValid != true) __fn_BlockAttack = this.FindFunction("BlockAttack", true);
@@ -977,9 +777,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_PrepareToBlockAttack;
-    /// <summary>
-    /// Function: PrepareToBlockAttack
-    /// </summary>
     public unsafe virtual void PrepareToBlockAttack(BmSDK.BmGame.RPawnCombat Attacker)
     {
         if (__fn_PrepareToBlockAttack?.IsValid != true) __fn_PrepareToBlockAttack = this.FindFunction("PrepareToBlockAttack", true);
@@ -991,9 +788,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_RepelAttack;
-    /// <summary>
-    /// Function: RepelAttack
-    /// </summary>
     public unsafe virtual void RepelAttack(BmSDK.BmGame.RPawnCombat Attacker)
     {
         if (__fn_RepelAttack?.IsValid != true) __fn_RepelAttack = this.FindFunction("RepelAttack", true);
@@ -1005,9 +799,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.FName __name_HandleFreezeClusterGrenadeHit;
-    /// <summary>
-    /// Function: HandleFreezeClusterGrenadeHit
-    /// </summary>
     public unsafe virtual bool HandleFreezeClusterGrenadeHit(BmSDK.BmGame.RPawnPlayer Player, System.Numerics.Vector3 HitNormal)
     {
         if (__name_HandleFreezeClusterGrenadeHit.Index == 0) __name_HandleFreezeClusterGrenadeHit = new("HandleFreezeClusterGrenadeHit");
@@ -1020,9 +811,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.FName __name_HandleFreezeBlastHit;
-    /// <summary>
-    /// Function: HandleFreezeBlastHit
-    /// </summary>
     public unsafe virtual bool HandleFreezeBlastHit(BmSDK.BmGame.RPawnPlayer Player, System.Numerics.Vector3 HitNormal, BmSDK.BmGame.RFreezeSprayProjectile Proj = default, bool bInstantFreeze = default)
     {
         if (__name_HandleFreezeBlastHit.Index == 0) __name_HandleFreezeBlastHit = new("HandleFreezeBlastHit");
@@ -1037,9 +825,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_TakeElectricityDamage;
-    /// <summary>
-    /// Function: TakeElectricityDamage
-    /// </summary>
     public unsafe virtual void TakeElectricityDamage(System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal, BmSDK.Engine.Actor HitActor = default, bool bKill = default, BmSDK.Class dmgType = default)
     {
         if (__fn_TakeElectricityDamage?.IsValid != true) __fn_TakeElectricityDamage = this.FindFunction("TakeElectricityDamage", true);
@@ -1055,9 +840,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_GoRagdoll;
-    /// <summary>
-    /// Function: GoRagdoll
-    /// </summary>
     public unsafe virtual void GoRagdoll(BmSDK.BmGame.RPawnCombat.FDamageInfo DmgInfo, BmSDK.BmGame.RGameInfo.RagdollStunType NewStunType = default, bool bKill = default)
     {
         if (__fn_GoRagdoll?.IsValid != true) __fn_GoRagdoll = this.FindFunction("GoRagdoll", true);
@@ -1071,9 +853,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_IsStunned;
-    /// <summary>
-    /// Function: IsStunned
-    /// </summary>
     public unsafe virtual bool IsStunned()
     {
         if (__fn_IsStunned?.IsValid != true) __fn_IsStunned = this.FindFunction("IsStunned", true);
@@ -1084,9 +863,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_SetStunnedRagdoll;
-    /// <summary>
-    /// Function: SetStunnedRagdoll
-    /// </summary>
     public unsafe virtual void SetStunnedRagdoll(bool bNewValue)
     {
         if (__fn_SetStunnedRagdoll?.IsValid != true) __fn_SetStunnedRagdoll = this.FindFunction("SetStunnedRagdoll", true);
@@ -1098,9 +874,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_Redirected;
-    /// <summary>
-    /// Function: Redirected
-    /// </summary>
     public unsafe virtual void Redirected()
     {
         if (__fn_Redirected?.IsValid != true) __fn_Redirected = this.FindFunction("Redirected", true);
@@ -1111,9 +884,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_CanBeHitInCombat;
-    /// <summary>
-    /// Function: CanBeHitInCombat
-    /// </summary>
     public unsafe virtual bool CanBeHitInCombat(BmSDK.BmGame.RDamageType DamageType)
     {
         if (__fn_CanBeHitInCombat?.IsValid != true) __fn_CanBeHitInCombat = this.FindFunction("CanBeHitInCombat", true);
@@ -1125,9 +895,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_CombatMoveInitialised;
-    /// <summary>
-    /// Function: CombatMoveInitialised
-    /// </summary>
     public unsafe virtual void CombatMoveInitialised(BmSDK.BmGame.RCombatMove NewMove)
     {
         if (__fn_CombatMoveInitialised?.IsValid != true) __fn_CombatMoveInitialised = this.FindFunction("CombatMoveInitialised", true);
@@ -1139,9 +906,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_GetCM;
-    /// <summary>
-    /// Function: GetCM
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RBMCombatManager GetCM()
     {
         if (__fn_GetCM?.IsValid != true) __fn_GetCM = this.FindFunction("GetCM", true);
@@ -1152,9 +916,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.FName __name_DemoteBehaviour;
-    /// <summary>
-    /// Function: DemoteBehaviour
-    /// </summary>
     public unsafe virtual void DemoteBehaviour(BmSDK.BmGame.RBMBehaviour BehaviourToDemote)
     {
         if (__name_DemoteBehaviour.Index == 0) __name_DemoteBehaviour = new("DemoteBehaviour");
@@ -1166,9 +927,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.FName __name_InstantExitBehaviour;
-    /// <summary>
-    /// Function: InstantExitBehaviour
-    /// </summary>
     public unsafe virtual void InstantExitBehaviour(BmSDK.BmGame.RBMBehaviour BehaviourToExit, bool bCallEndInterrupt = default)
     {
         if (__name_InstantExitBehaviour.Index == 0) __name_InstantExitBehaviour = new("InstantExitBehaviour");
@@ -1181,9 +939,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_TickBehaviour;
-    /// <summary>
-    /// Function: TickBehaviour
-    /// </summary>
     public unsafe virtual void TickBehaviour(float DeltaTime)
     {
         if (__fn_TickBehaviour?.IsValid != true) __fn_TickBehaviour = this.FindFunction("TickBehaviour", true);
@@ -1202,9 +957,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_PointIsValidLookatPos;
-    /// <summary>
-    /// Function: PointIsValidLookatPos
-    /// </summary>
     public unsafe virtual bool PointIsValidLookatPos(System.Numerics.Vector3 TestPos, bool bDoTrace = default)
     {
         if (__fn_PointIsValidLookatPos?.IsValid != true) __fn_PointIsValidLookatPos = this.FindFunction("PointIsValidLookatPos", true);
@@ -1217,9 +969,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_GetDirectionOfFocus;
-    /// <summary>
-    /// Function: GetDirectionOfFocus
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetDirectionOfFocus()
     {
         if (__fn_GetDirectionOfFocus?.IsValid != true) __fn_GetDirectionOfFocus = this.FindFunction("GetDirectionOfFocus", true);
@@ -1230,9 +979,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_SpawnDefaultBehaviour;
-    /// <summary>
-    /// Function: SpawnDefaultBehaviour
-    /// </summary>
     public unsafe virtual void SpawnDefaultBehaviour()
     {
         if (__fn_SpawnDefaultBehaviour?.IsValid != true) __fn_SpawnDefaultBehaviour = this.FindFunction("SpawnDefaultBehaviour", true);
@@ -1243,9 +989,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_GetEntryAnim;
-    /// <summary>
-    /// Function: GetEntryAnim
-    /// </summary>
     public unsafe virtual BmSDK.FName GetEntryAnim()
     {
         if (__fn_GetEntryAnim?.IsValid != true) __fn_GetEntryAnim = this.FindFunction("GetEntryAnim", true);
@@ -1256,9 +999,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_GetEntryAnimSet;
-    /// <summary>
-    /// Function: GetEntryAnimSet
-    /// </summary>
     public unsafe virtual BmSDK.Engine.AnimSet GetEntryAnimSet()
     {
         if (__fn_GetEntryAnimSet?.IsValid != true) __fn_GetEntryAnimSet = this.FindFunction("GetEntryAnimSet", true);
@@ -1269,9 +1009,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_IsValidSpeaker;
-    /// <summary>
-    /// Function: IsValidSpeaker
-    /// </summary>
     public unsafe virtual bool IsValidSpeaker()
     {
         if (__fn_IsValidSpeaker?.IsValid != true) __fn_IsValidSpeaker = this.FindFunction("IsValidSpeaker", true);
@@ -1282,9 +1019,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_ProcessWeaponChange;
-    /// <summary>
-    /// Function: ProcessWeaponChange
-    /// </summary>
     public unsafe virtual void ProcessWeaponChange()
     {
         if (__fn_ProcessWeaponChange?.IsValid != true) __fn_ProcessWeaponChange = this.FindFunction("ProcessWeaponChange", true);
@@ -1295,9 +1029,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_WeaponChanged;
-    /// <summary>
-    /// Function: WeaponChanged
-    /// </summary>
     public unsafe virtual void WeaponChanged()
     {
         if (__fn_WeaponChanged?.IsValid != true) __fn_WeaponChanged = this.FindFunction("WeaponChanged", true);
@@ -1308,9 +1039,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_ShouldCombatantForceCombatCamera;
-    /// <summary>
-    /// Function: ShouldCombatantForceCombatCamera
-    /// </summary>
     public unsafe virtual bool ShouldCombatantForceCombatCamera()
     {
         if (__fn_ShouldCombatantForceCombatCamera?.IsValid != true) __fn_ShouldCombatantForceCombatCamera = this.FindFunction("ShouldCombatantForceCombatCamera", true);
@@ -1321,9 +1049,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_ShouldCombatantLockDoors;
-    /// <summary>
-    /// Function: ShouldCombatantLockDoors
-    /// </summary>
     public unsafe virtual bool ShouldCombatantLockDoors()
     {
         if (__fn_ShouldCombatantLockDoors?.IsValid != true) __fn_ShouldCombatantLockDoors = this.FindFunction("ShouldCombatantLockDoors", true);
@@ -1334,9 +1059,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_ClearCombatBehaviour;
-    /// <summary>
-    /// Function: ClearCombatBehaviour
-    /// </summary>
     public unsafe virtual void ClearCombatBehaviour(BmSDK.BmGame.RBMBehaviour_Combat CombatBehaviourToClear)
     {
         if (__fn_ClearCombatBehaviour?.IsValid != true) __fn_ClearCombatBehaviour = this.FindFunction("ClearCombatBehaviour", true);
@@ -1348,9 +1070,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_SetCombatBehaviour;
-    /// <summary>
-    /// Function: SetCombatBehaviour
-    /// </summary>
     public unsafe virtual void SetCombatBehaviour(BmSDK.BmGame.RBMBehaviour_Combat NewCombatBehaviour)
     {
         if (__fn_SetCombatBehaviour?.IsValid != true) __fn_SetCombatBehaviour = this.FindFunction("SetCombatBehaviour", true);
@@ -1362,9 +1081,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_FindAndUseWanderPoint;
-    /// <summary>
-    /// Function: FindAndUseWanderPoint
-    /// </summary>
     public unsafe virtual bool FindAndUseWanderPoint()
     {
         if (__fn_FindAndUseWanderPoint?.IsValid != true) __fn_FindAndUseWanderPoint = this.FindFunction("FindAndUseWanderPoint", true);
@@ -1375,9 +1091,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_GetNextWanderPoint;
-    /// <summary>
-    /// Function: GetNextWanderPoint
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RWanderPoint GetNextWanderPoint()
     {
         if (__fn_GetNextWanderPoint?.IsValid != true) __fn_GetNextWanderPoint = this.FindFunction("GetNextWanderPoint", true);
@@ -1388,9 +1101,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_SpawnPostFleeIdleBehaviour;
-    /// <summary>
-    /// Function: SpawnPostFleeIdleBehaviour
-    /// </summary>
     public unsafe virtual void SpawnPostFleeIdleBehaviour(bool bInstant = default)
     {
         if (__fn_SpawnPostFleeIdleBehaviour?.IsValid != true) __fn_SpawnPostFleeIdleBehaviour = this.FindFunction("SpawnPostFleeIdleBehaviour", true);
@@ -1402,9 +1112,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_SpawnFleeBehaviour;
-    /// <summary>
-    /// Function: SpawnFleeBehaviour
-    /// </summary>
     public unsafe virtual void SpawnFleeBehaviour(bool bInstant = default)
     {
         if (__fn_SpawnFleeBehaviour?.IsValid != true) __fn_SpawnFleeBehaviour = this.FindFunction("SpawnFleeBehaviour", true);
@@ -1416,9 +1123,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_SpawnCombatBehaviour;
-    /// <summary>
-    /// Function: SpawnCombatBehaviour
-    /// </summary>
     public unsafe virtual void SpawnCombatBehaviour()
     {
         if (__fn_SpawnCombatBehaviour?.IsValid != true) __fn_SpawnCombatBehaviour = this.FindFunction("SpawnCombatBehaviour", true);
@@ -1429,9 +1133,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_ExitCombat;
-    /// <summary>
-    /// Function: ExitCombat
-    /// </summary>
     public unsafe virtual void ExitCombat()
     {
         if (__fn_ExitCombat?.IsValid != true) __fn_ExitCombat = this.FindFunction("ExitCombat", true);
@@ -1442,9 +1143,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_EnterCombat;
-    /// <summary>
-    /// Function: EnterCombat
-    /// </summary>
     public unsafe virtual void EnterCombat(bool bCanReactFirst = default, bool bForceIntoCombat = default)
     {
         if (__fn_EnterCombat?.IsValid != true) __fn_EnterCombat = this.FindFunction("EnterCombat", true);
@@ -1457,9 +1155,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_EnterCombatWithDefaults;
-    /// <summary>
-    /// Function: EnterCombatWithDefaults
-    /// </summary>
     public unsafe virtual void EnterCombatWithDefaults()
     {
         if (__fn_EnterCombatWithDefaults?.IsValid != true) __fn_EnterCombatWithDefaults = this.FindFunction("EnterCombatWithDefaults", true);
@@ -1470,9 +1165,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_DelayedEnterCombat;
-    /// <summary>
-    /// Function: DelayedEnterCombat
-    /// </summary>
     public unsafe virtual void DelayedEnterCombat(float Delay)
     {
         if (__fn_DelayedEnterCombat?.IsValid != true) __fn_DelayedEnterCombat = this.FindFunction("DelayedEnterCombat", true);
@@ -1484,9 +1176,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_PlayEnterCombatCue;
-    /// <summary>
-    /// Function: PlayEnterCombatCue
-    /// </summary>
     public unsafe virtual void PlayEnterCombatCue()
     {
         if (__fn_PlayEnterCombatCue?.IsValid != true) __fn_PlayEnterCombatCue = this.FindFunction("PlayEnterCombatCue", true);
@@ -1497,9 +1186,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_HandleNoise;
-    /// <summary>
-    /// Function: HandleNoise
-    /// </summary>
     public unsafe virtual void HandleNoise(BmSDK.BmGame.RPawnPlayer PlayerInstigator)
     {
         if (__fn_HandleNoise?.IsValid != true) __fn_HandleNoise = this.FindFunction("HandleNoise", true);
@@ -1511,9 +1197,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_GetBehaviourCustomEyeLocation;
-    /// <summary>
-    /// Function: GetBehaviourCustomEyeLocation
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetBehaviourCustomEyeLocation()
     {
         if (__fn_GetBehaviourCustomEyeLocation?.IsValid != true) __fn_GetBehaviourCustomEyeLocation = this.FindFunction("GetBehaviourCustomEyeLocation", true);
@@ -1524,9 +1207,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_AdjustAnimatedAimDir;
-    /// <summary>
-    /// Function: AdjustAnimatedAimDir
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 AdjustAnimatedAimDir(System.Numerics.Vector3 AnimatedDir)
     {
         if (__fn_AdjustAnimatedAimDir?.IsValid != true) __fn_AdjustAnimatedAimDir = this.FindFunction("AdjustAnimatedAimDir", true);
@@ -1538,9 +1218,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_DoPlayerLookAt;
-    /// <summary>
-    /// Function: DoPlayerLookAt
-    /// </summary>
     public unsafe virtual void DoPlayerLookAt(float DeltaTime)
     {
         if (__fn_DoPlayerLookAt?.IsValid != true) __fn_DoPlayerLookAt = this.FindFunction("DoPlayerLookAt", true);
@@ -1552,9 +1229,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_CanLookAtPlayer;
-    /// <summary>
-    /// Function: CanLookAtPlayer
-    /// </summary>
     public unsafe virtual bool CanLookAtPlayer(BmSDK.BmGame.RPawnPlayer PlayerPawn)
     {
         if (__fn_CanLookAtPlayer?.IsValid != true) __fn_CanLookAtPlayer = this.FindFunction("CanLookAtPlayer", true);
@@ -1566,9 +1240,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_GetAlertText;
-    /// <summary>
-    /// Function: GetAlertText
-    /// </summary>
     public unsafe virtual BmSDK.FString GetAlertText(BmSDK.BmGame.AlertInstance Al)
     {
         if (__fn_GetAlertText?.IsValid != true) __fn_GetAlertText = this.FindFunction("GetAlertText", true);
@@ -1580,9 +1251,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_GetLOSText;
-    /// <summary>
-    /// Function: GetLOSText
-    /// </summary>
     public unsafe virtual bool GetLOSText(BmSDK.Engine.Actor TestActor, out BmSDK.FString LOSString, out byte R, out byte G, out byte B)
     {
         if (__fn_GetLOSText?.IsValid != true) __fn_GetLOSText = this.FindFunction("GetLOSText", true);
@@ -1598,9 +1266,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_TriggerPawnActivatedEvent;
-    /// <summary>
-    /// Function: TriggerPawnActivatedEvent
-    /// </summary>
     public unsafe virtual void TriggerPawnActivatedEvent()
     {
         if (__fn_TriggerPawnActivatedEvent?.IsValid != true) __fn_TriggerPawnActivatedEvent = this.FindFunction("TriggerPawnActivatedEvent", true);
@@ -1611,9 +1276,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_TriggerPawnEvent;
-    /// <summary>
-    /// Function: TriggerPawnEvent
-    /// </summary>
     public unsafe virtual bool TriggerPawnEvent(BmSDK.Class EventClass)
     {
         if (__fn_TriggerPawnEvent?.IsValid != true) __fn_TriggerPawnEvent = this.FindFunction("TriggerPawnEvent", true);
@@ -1625,9 +1287,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_OutputBehaviourStack;
-    /// <summary>
-    /// Function: OutputBehaviourStack
-    /// </summary>
     public unsafe virtual void OutputBehaviourStack()
     {
         if (__fn_OutputBehaviourStack?.IsValid != true) __fn_OutputBehaviourStack = this.FindFunction("OutputBehaviourStack", true);
@@ -1638,9 +1297,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_ExitConditionActivated;
-    /// <summary>
-    /// Function: ExitConditionActivated
-    /// </summary>
     public unsafe virtual void ExitConditionActivated(BmSDK.FString ExitConditionString)
     {
         if (__fn_ExitConditionActivated?.IsValid != true) __fn_ExitConditionActivated = this.FindFunction("ExitConditionActivated", true);
@@ -1652,9 +1308,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_AddToBehaviourHistory;
-    /// <summary>
-    /// Function: AddToBehaviourHistory
-    /// </summary>
     public unsafe virtual void AddToBehaviourHistory(BmSDK.FString BehaviourInfoString)
     {
         if (__fn_AddToBehaviourHistory?.IsValid != true) __fn_AddToBehaviourHistory = this.FindFunction("AddToBehaviourHistory", true);
@@ -1666,9 +1319,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_GetBehaviourOfClass;
-    /// <summary>
-    /// Function: GetBehaviourOfClass
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RBMBehaviour GetBehaviourOfClass(BmSDK.Class TestClass, bool bExact = default)
     {
         if (__fn_GetBehaviourOfClass?.IsValid != true) __fn_GetBehaviourOfClass = this.FindFunction("GetBehaviourOfClass", true);
@@ -1681,9 +1331,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_HasBehaviourOfClass;
-    /// <summary>
-    /// Function: HasBehaviourOfClass
-    /// </summary>
     public unsafe virtual bool HasBehaviourOfClass(BmSDK.Class TestClass, bool bExact = default)
     {
         if (__fn_HasBehaviourOfClass?.IsValid != true) __fn_HasBehaviourOfClass = this.FindFunction("HasBehaviourOfClass", true);
@@ -1696,9 +1343,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_RemoveBehaviourFromList;
-    /// <summary>
-    /// Function: RemoveBehaviourFromList
-    /// </summary>
     public unsafe virtual void RemoveBehaviourFromList(BmSDK.BmGame.RBMBehaviour BehaviourToRemove)
     {
         if (__fn_RemoveBehaviourFromList?.IsValid != true) __fn_RemoveBehaviourFromList = this.FindFunction("RemoveBehaviourFromList", true);
@@ -1710,9 +1354,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_GetLastBehaviour;
-    /// <summary>
-    /// Function: GetLastBehaviour
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RBMBehaviour GetLastBehaviour()
     {
         if (__fn_GetLastBehaviour?.IsValid != true) __fn_GetLastBehaviour = this.FindFunction("GetLastBehaviour", true);
@@ -1723,9 +1364,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_TryClearSpecialMoves;
-    /// <summary>
-    /// Function: TryClearSpecialMoves
-    /// </summary>
     public unsafe virtual void TryClearSpecialMoves()
     {
         if (__fn_TryClearSpecialMoves?.IsValid != true) __fn_TryClearSpecialMoves = this.FindFunction("TryClearSpecialMoves", true);
@@ -1736,9 +1374,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_ClearSpawnedBehaviours;
-    /// <summary>
-    /// Function: ClearSpawnedBehaviours
-    /// </summary>
     public unsafe virtual void ClearSpawnedBehaviours()
     {
         if (__fn_ClearSpawnedBehaviours?.IsValid != true) __fn_ClearSpawnedBehaviours = this.FindFunction("ClearSpawnedBehaviours", true);
@@ -1749,9 +1384,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_ClearBehavioursOfClass;
-    /// <summary>
-    /// Function: ClearBehavioursOfClass
-    /// </summary>
     public unsafe virtual void ClearBehavioursOfClass(BmSDK.Class TestClass, bool bExact = default)
     {
         if (__fn_ClearBehavioursOfClass?.IsValid != true) __fn_ClearBehavioursOfClass = this.FindFunction("ClearBehavioursOfClass", true);
@@ -1764,9 +1396,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_ClearInterruptBehaviours;
-    /// <summary>
-    /// Function: ClearInterruptBehaviours
-    /// </summary>
     public unsafe virtual void ClearInterruptBehaviours(bool bCallEndInterrupt = default)
     {
         if (__fn_ClearInterruptBehaviours?.IsValid != true) __fn_ClearInterruptBehaviours = this.FindFunction("ClearInterruptBehaviours", true);
@@ -1778,9 +1407,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_ClearNonInterruptBehaviours;
-    /// <summary>
-    /// Function: ClearNonInterruptBehaviours
-    /// </summary>
     public unsafe virtual void ClearNonInterruptBehaviours()
     {
         if (__fn_ClearNonInterruptBehaviours?.IsValid != true) __fn_ClearNonInterruptBehaviours = this.FindFunction("ClearNonInterruptBehaviours", true);
@@ -1791,9 +1417,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_ClearBehaviourList;
-    /// <summary>
-    /// Function: ClearBehaviourList
-    /// </summary>
     public unsafe virtual void ClearBehaviourList()
     {
         if (__fn_ClearBehaviourList?.IsValid != true) __fn_ClearBehaviourList = this.FindFunction("ClearBehaviourList", true);
@@ -1811,9 +1434,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_RemoveExitCondition;
-    /// <summary>
-    /// Function: RemoveExitCondition
-    /// </summary>
     public unsafe virtual void RemoveExitCondition(BmSDK.BmGame.RBMExitCondition ToRemove)
     {
         if (__fn_RemoveExitCondition?.IsValid != true) __fn_RemoveExitCondition = this.FindFunction("RemoveExitCondition", true);
@@ -1825,9 +1445,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_AddExitCondition;
-    /// <summary>
-    /// Function: AddExitCondition
-    /// </summary>
     public unsafe virtual void AddExitCondition(BmSDK.BmGame.RBMExitCondition NewExitCondition)
     {
         if (__fn_AddExitCondition?.IsValid != true) __fn_AddExitCondition = this.FindFunction("AddExitCondition", true);
@@ -1839,9 +1456,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_SpawnBehaviour;
-    /// <summary>
-    /// Function: SpawnBehaviour
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RBMBehaviour SpawnBehaviour(BmSDK.Class BehaviourClass, BmSDK.BmGame.RBMBehaviour ParentBehaviour = default)
     {
         if (__fn_SpawnBehaviour?.IsValid != true) __fn_SpawnBehaviour = this.FindFunction("SpawnBehaviour", true);
@@ -1854,9 +1468,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_ActivateSpawnedBehaviour;
-    /// <summary>
-    /// Function: ActivateSpawnedBehaviour
-    /// </summary>
     public unsafe virtual void ActivateSpawnedBehaviour(BmSDK.BmGame.RBMBehaviour SpawnedBehaviour)
     {
         if (__fn_ActivateSpawnedBehaviour?.IsValid != true) __fn_ActivateSpawnedBehaviour = this.FindFunction("ActivateSpawnedBehaviour", true);
@@ -1868,9 +1479,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_CreateSpawnedBehaviour;
-    /// <summary>
-    /// Function: CreateSpawnedBehaviour
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RBMBehaviour CreateSpawnedBehaviour(BmSDK.Class BehaviourClass)
     {
         if (__fn_CreateSpawnedBehaviour?.IsValid != true) __fn_CreateSpawnedBehaviour = this.FindFunction("CreateSpawnedBehaviour", true);
@@ -1882,9 +1490,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_RegisterSpawnedBehaviour;
-    /// <summary>
-    /// Function: RegisterSpawnedBehaviour
-    /// </summary>
     public unsafe virtual void RegisterSpawnedBehaviour(BmSDK.BmGame.RBMBehaviour NewBehaviour)
     {
         if (__fn_RegisterSpawnedBehaviour?.IsValid != true) __fn_RegisterSpawnedBehaviour = this.FindFunction("RegisterSpawnedBehaviour", true);
@@ -1896,9 +1501,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_PriorityIsGreaterThan;
-    /// <summary>
-    /// Function: PriorityIsGreaterThan
-    /// </summary>
     public unsafe virtual bool PriorityIsGreaterThan(BmSDK.BmGame.RBMBehaviour BehA, BmSDK.BmGame.RBMBehaviour BehB)
     {
         if (__fn_PriorityIsGreaterThan?.IsValid != true) __fn_PriorityIsGreaterThan = this.FindFunction("PriorityIsGreaterThan", true);
@@ -1911,9 +1513,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_RegisterNewBehaviour;
-    /// <summary>
-    /// Function: RegisterNewBehaviour
-    /// </summary>
     public unsafe virtual void RegisterNewBehaviour(BmSDK.BmGame.RBMBehaviour NewBehaviour, bool bInsertAtEnd = default)
     {
         if (__fn_RegisterNewBehaviour?.IsValid != true) __fn_RegisterNewBehaviour = this.FindFunction("RegisterNewBehaviour", true);
@@ -1926,9 +1525,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.FName __name_HandleNewBehaviour;
-    /// <summary>
-    /// Function: HandleNewBehaviour
-    /// </summary>
     public unsafe virtual void HandleNewBehaviour(BmSDK.BmGame.RBMBehaviour NewBehaviour)
     {
         if (__name_HandleNewBehaviour.Index == 0) __name_HandleNewBehaviour = new("HandleNewBehaviour");
@@ -1940,9 +1536,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_CleanUpBeforeRemove;
-    /// <summary>
-    /// Function: CleanUpBeforeRemove
-    /// </summary>
     public unsafe virtual void CleanUpBeforeRemove()
     {
         if (__fn_CleanUpBeforeRemove?.IsValid != true) __fn_CleanUpBeforeRemove = this.FindFunction("CleanUpBeforeRemove", true);
@@ -1953,9 +1546,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.FName __name_PawnDied;
-    /// <summary>
-    /// Function: PawnDied
-    /// </summary>
     public unsafe override void PawnDied(BmSDK.Engine.Pawn inPawn)
     {
         if (__name_PawnDied.Index == 0) __name_PawnDied = new("PawnDied");
@@ -1967,9 +1557,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.FName __name_UnPossess;
-    /// <summary>
-    /// Function: UnPossess
-    /// </summary>
     public unsafe override void UnPossess()
     {
         if (__name_UnPossess.Index == 0) __name_UnPossess = new("UnPossess");
@@ -1980,9 +1567,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_PostInitCharacter;
-    /// <summary>
-    /// Function: PostInitCharacter
-    /// </summary>
     public unsafe virtual void PostInitCharacter()
     {
         if (__fn_PostInitCharacter?.IsValid != true) __fn_PostInitCharacter = this.FindFunction("PostInitCharacter", true);
@@ -1993,9 +1577,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_ReRegisterController;
-    /// <summary>
-    /// Function: ReRegisterController
-    /// </summary>
     public unsafe virtual void ReRegisterController()
     {
         if (__fn_ReRegisterController?.IsValid != true) __fn_ReRegisterController = this.FindFunction("ReRegisterController", true);
@@ -2006,9 +1587,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.FName __name_Possess;
-    /// <summary>
-    /// Function: Possess
-    /// </summary>
     public unsafe override void Possess(BmSDK.Engine.Pawn inPawn, bool bVehicleTransition)
     {
         if (__name_Possess.Index == 0) __name_Possess = new("Possess");
@@ -2021,9 +1599,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_TickMe;
-    /// <summary>
-    /// Function: TickMe
-    /// </summary>
     public unsafe virtual void TickMe()
     {
         if (__fn_TickMe?.IsValid != true) __fn_TickMe = this.FindFunction("TickMe", true);
@@ -2034,9 +1609,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -2047,9 +1619,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_IsBatarangable;
-    /// <summary>
-    /// Function: IsBatarangable
-    /// </summary>
     public unsafe virtual bool IsBatarangable()
     {
         if (__fn_IsBatarangable?.IsValid != true) __fn_IsBatarangable = this.FindFunction("IsBatarangable", true);
@@ -2060,9 +1629,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.FName __name_SetTickIsDisabled;
-    /// <summary>
-    /// Function: SetTickIsDisabled
-    /// </summary>
     public unsafe override void SetTickIsDisabled(bool bInDisabled)
     {
         if (__name_SetTickIsDisabled.Index == 0) __name_SetTickIsDisabled = new("SetTickIsDisabled");
@@ -2081,9 +1647,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_FindRailingForPoint;
-    /// <summary>
-    /// Function: FindRailingForPoint
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RBMPathNode_FenceJump FindRailingForPoint(System.Numerics.Vector3 LockPoint, out System.Numerics.Vector3 LockPosition)
     {
         if (__fn_FindRailingForPoint?.IsValid != true) __fn_FindRailingForPoint = this.FindFunction("FindRailingForPoint", true);
@@ -2103,9 +1666,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.FName __name_CalcVisibilityFor;
-    /// <summary>
-    /// Function: CalcVisibilityFor
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.AlertInstance.VisibilityCategory CalcVisibilityFor(BmSDK.Engine.Actor A, System.Numerics.Vector3 Checkpoint = default, float CanSeePercent = default, System.Numerics.Vector3 LookDir = default)
     {
         if (__name_CalcVisibilityFor.Index == 0) __name_CalcVisibilityFor = new("CalcVisibilityFor");
@@ -2127,9 +1687,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_FindAlertFor;
-    /// <summary>
-    /// Function: FindAlertFor
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.AlertInstance FindAlertFor(BmSDK.Engine.Actor A)
     {
         if (__fn_FindAlertFor?.IsValid != true) __fn_FindAlertFor = this.FindFunction("FindAlertFor", true);
@@ -2148,9 +1705,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_FindAlertForPlayer;
-    /// <summary>
-    /// Function: FindAlertForPlayer
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.AlertInstance FindAlertForPlayer()
     {
         if (__fn_FindAlertForPlayer?.IsValid != true) __fn_FindAlertForPlayer = this.FindFunction("FindAlertForPlayer", true);
@@ -2168,9 +1722,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_PawnInStasis;
-    /// <summary>
-    /// Function: PawnInStasis
-    /// </summary>
     public unsafe virtual bool PawnInStasis()
     {
         if (__fn_PawnInStasis?.IsValid != true) __fn_PawnInStasis = this.FindFunction("PawnInStasis", true);
@@ -2188,9 +1739,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_ShutDownBehaviour;
-    /// <summary>
-    /// Function: ShutDownBehaviour
-    /// </summary>
     public unsafe virtual void ShutDownBehaviour(BmSDK.BmGame.RBMBehaviour BehaviourToExit, bool bCallEndInterrupt = default)
     {
         if (__fn_ShutDownBehaviour?.IsValid != true) __fn_ShutDownBehaviour = this.FindFunction("ShutDownBehaviour", true);
@@ -2210,9 +1758,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_GetAIManager;
-    /// <summary>
-    /// Function: GetAIManager
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RBMAIManager GetAIManager()
     {
         if (__fn_GetAIManager?.IsValid != true) __fn_GetAIManager = this.FindFunction("GetAIManager", true);
@@ -2230,9 +1775,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_DoFaceFXForFear;
-    /// <summary>
-    /// Function: DoFaceFXForFear
-    /// </summary>
     public unsafe virtual void DoFaceFXForFear()
     {
         if (__fn_DoFaceFXForFear?.IsValid != true) __fn_DoFaceFXForFear = this.FindFunction("DoFaceFXForFear", true);
@@ -2250,9 +1792,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_GetSilentPredatorGlanceStanceName;
-    /// <summary>
-    /// Function: GetSilentPredatorGlanceStanceName
-    /// </summary>
     public unsafe virtual BmSDK.FName GetSilentPredatorGlanceStanceName()
     {
         if (__fn_GetSilentPredatorGlanceStanceName?.IsValid != true) __fn_GetSilentPredatorGlanceStanceName = this.FindFunction("GetSilentPredatorGlanceStanceName", true);
@@ -2270,9 +1809,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_GetSilentPredatorStanceName;
-    /// <summary>
-    /// Function: GetSilentPredatorStanceName
-    /// </summary>
     public unsafe virtual BmSDK.FName GetSilentPredatorStanceName()
     {
         if (__fn_GetSilentPredatorStanceName?.IsValid != true) __fn_GetSilentPredatorStanceName = this.FindFunction("GetSilentPredatorStanceName", true);
@@ -2290,9 +1826,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_ProcessSpottableAlerts;
-    /// <summary>
-    /// Function: ProcessSpottableAlerts
-    /// </summary>
     public unsafe virtual void ProcessSpottableAlerts(float DeltaTime)
     {
         if (__fn_ProcessSpottableAlerts?.IsValid != true) __fn_ProcessSpottableAlerts = this.FindFunction("ProcessSpottableAlerts", true);
@@ -2311,9 +1844,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_GetVisionCheckEyeLoc;
-    /// <summary>
-    /// Function: GetVisionCheckEyeLoc
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetVisionCheckEyeLoc()
     {
         if (__fn_GetVisionCheckEyeLoc?.IsValid != true) __fn_GetVisionCheckEyeLoc = this.FindFunction("GetVisionCheckEyeLoc", true);
@@ -2331,9 +1861,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_GetViewDir;
-    /// <summary>
-    /// Function: GetViewDir
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetViewDir(bool bFixUpAnimAimDir = default)
     {
         if (__fn_GetViewDir?.IsValid != true) __fn_GetViewDir = this.FindFunction("GetViewDir", true);
@@ -2352,9 +1879,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_IsPointInFOVWithLookDir;
-    /// <summary>
-    /// Function: IsPointInFOVWithLookDir
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RBMAIController.FOVcategory IsPointInFOVWithLookDir(System.Numerics.Vector3 TestPos, System.Numerics.Vector3 LookDir, bool bUseActualAimDirForCloseCheck = default)
     {
         if (__fn_IsPointInFOVWithLookDir?.IsValid != true) __fn_IsPointInFOVWithLookDir = this.FindFunction("IsPointInFOVWithLookDir", true);
@@ -2375,9 +1899,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_IsInFOV;
-    /// <summary>
-    /// Function: IsInFOV
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RBMAIController.FOVcategory IsInFOV(BmSDK.Engine.Actor TestActor, bool bFixUpAnimAimDir = default, bool bUseActualAimDirForCloseCheck = default)
     {
         if (__fn_IsInFOV?.IsValid != true) __fn_IsInFOV = this.FindFunction("IsInFOV", true);
@@ -2398,9 +1919,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_GetBehaviour;
-    /// <summary>
-    /// Function: GetBehaviour
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RBMBehaviour GetBehaviour(int Index = default)
     {
         if (__fn_GetBehaviour?.IsValid != true) __fn_GetBehaviour = this.FindFunction("GetBehaviour", true);
@@ -2418,9 +1936,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMBehaviour>(paramsPtr + 4);
     }
 
-    /// <summary>
-    /// Enum: CasualtyScreamReason
-    /// </summary>
     public enum CasualtyScreamReason : byte
     {
         CSR_Generic = 0,
@@ -2432,9 +1947,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
         CSR_MAX = 6,
     }
 
-    /// <summary>
-    /// Enum: BRAECReactionType
-    /// </summary>
     public enum BRAECReactionType : byte
     {
         BRAEC_Batarang = 0,
@@ -2445,9 +1957,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
         BRAEC_MAX = 5,
     }
 
-    /// <summary>
-    /// Enum: FOVcategory
-    /// </summary>
     public enum FOVcategory : byte
     {
         FOV_None = 0,
@@ -2456,9 +1965,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
         FOV_MAX = 3,
     }
 
-    /// <summary>
-    /// Enum: BarkType
-    /// </summary>
     public enum BarkType : byte
     {
         BARK_SPOTTED = 0,
@@ -2567,9 +2073,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
         BARK_MAX = 103,
     }
 
-    /// <summary>
-    /// Enum: BatmanGrabType
-    /// </summary>
     public enum BatmanGrabType : byte
     {
         BGT_NoGrab = 0,
@@ -2578,9 +2081,6 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
         BGT_MAX = 3,
     }
 
-    /// <summary>
-    /// Enum: PoseMirroredBehaviour
-    /// </summary>
     public enum PoseMirroredBehaviour : byte
     {
         PMB_DontCare = 0,
@@ -2589,537 +2089,357 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
         PMB_MAX = 3,
     }
 
-    /// <summary>
-    /// ObjectProperty: PawnAI
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMPawnAI PawnAI
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMPawnAI>(Ptr + 860); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 860); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PawnVillain
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnVillain PawnVillain
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnVillain>(Ptr + 864); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 864); }
     }
 
-    /// <summary>
-    /// ArrayProperty: BehaviourList
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RBMBehaviour> BehaviourList
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RBMBehaviour>>(Ptr + 868); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 868); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ExitConditionList
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RBMExitCondition> ExitConditionList
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RBMExitCondition>>(Ptr + 880); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 880); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDeactivatingBehaviour
-    /// </summary>
     public unsafe bool bDeactivatingBehaviour
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 892); }
     }
 
-    /// <summary>
-    /// BoolProperty: bRegistered
-    /// </summary>
     public unsafe bool bRegistered
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 892); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHasHadBehaviour
-    /// </summary>
     public unsafe bool bHasHadBehaviour
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 892); }
     }
 
-    /// <summary>
-    /// BoolProperty: bInCombat
-    /// </summary>
     public unsafe bool bInCombat
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 892); }
     }
 
-    /// <summary>
-    /// BoolProperty: bWeaponChanged
-    /// </summary>
     public unsafe bool bWeaponChanged
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 892); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHadCombatBehaviour
-    /// </summary>
     public unsafe bool bHadCombatBehaviour
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892) & 32) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 892); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUseCombatAreas
-    /// </summary>
     public unsafe bool bUseCombatAreas
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892) & 64) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892); var newMask = value ? (currentMask | 64) : (currentMask & ~64); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 892); }
     }
 
-    /// <summary>
-    /// BoolProperty: bStoreIdleConfig
-    /// </summary>
     public unsafe bool bStoreIdleConfig
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892) & 128) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892); var newMask = value ? (currentMask | 128) : (currentMask & ~128); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 892); }
     }
 
-    /// <summary>
-    /// BoolProperty: bFinalBlowFaceFX
-    /// </summary>
     public unsafe bool bFinalBlowFaceFX
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892) & 256) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892); var newMask = value ? (currentMask | 256) : (currentMask & ~256); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 892); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCachedSeenSeqEvents
-    /// </summary>
     public unsafe bool bCachedSeenSeqEvents
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892) & 512) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892); var newMask = value ? (currentMask | 512) : (currentMask & ~512); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 892); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPlayedEnterCombatSound
-    /// </summary>
     public unsafe bool bPlayedEnterCombatSound
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892) & 1024) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892); var newMask = value ? (currentMask | 1024) : (currentMask & ~1024); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 892); }
     }
 
-    /// <summary>
-    /// BoolProperty: bBehaviourControlledTick
-    /// </summary>
     public unsafe bool bBehaviourControlledTick
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892) & 2048) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892); var newMask = value ? (currentMask | 2048) : (currentMask & ~2048); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 892); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCachedIsStunned
-    /// </summary>
     public unsafe bool bCachedIsStunned
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892) & 4096) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892); var newMask = value ? (currentMask | 4096) : (currentMask & ~4096); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 892); }
     }
 
-    /// <summary>
-    /// BoolProperty: bVisionIsBlocked
-    /// </summary>
     public unsafe bool bVisionIsBlocked
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892) & 8192) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892); var newMask = value ? (currentMask | 8192) : (currentMask & ~8192); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 892); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDeliberateLookAway
-    /// </summary>
     public unsafe bool bDeliberateLookAway
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892) & 16384) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892); var newMask = value ? (currentMask | 16384) : (currentMask & ~16384); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 892); }
     }
 
-    /// <summary>
-    /// BoolProperty: bStunnedRagdoll
-    /// </summary>
     public unsafe bool bStunnedRagdoll
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892) & 32768) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892); var newMask = value ? (currentMask | 32768) : (currentMask & ~32768); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 892); }
     }
 
-    /// <summary>
-    /// BoolProperty: bLookedAtPlayer
-    /// </summary>
     public unsafe bool bLookedAtPlayer
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892) & 65536) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892); var newMask = value ? (currentMask | 65536) : (currentMask & ~65536); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 892); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUseHeadBoneAsViewDir
-    /// </summary>
     public unsafe bool bUseHeadBoneAsViewDir
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892) & 131072) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892); var newMask = value ? (currentMask | 131072) : (currentMask & ~131072); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 892); }
     }
 
-    /// <summary>
-    /// BoolProperty: bForceShortenPathCheck
-    /// </summary>
     public unsafe bool bForceShortenPathCheck
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892) & 262144) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892); var newMask = value ? (currentMask | 262144) : (currentMask & ~262144); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 892); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHasSeenBMDuringAlert
-    /// </summary>
     public unsafe bool bHasSeenBMDuringAlert
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892) & 524288) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892); var newMask = value ? (currentMask | 524288) : (currentMask & ~524288); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 892); }
     }
 
-    /// <summary>
-    /// BoolProperty: bBehaviourCustomEyeLocation
-    /// </summary>
     public unsafe bool bBehaviourCustomEyeLocation
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892) & 1048576) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892); var newMask = value ? (currentMask | 1048576) : (currentMask & ~1048576); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 892); }
     }
 
-    /// <summary>
-    /// BoolProperty: bBumpedLastPawnMoveTick
-    /// </summary>
     public unsafe bool bBumpedLastPawnMoveTick
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892) & 2097152) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892); var newMask = value ? (currentMask | 2097152) : (currentMask & ~2097152); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 892); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHaveCachedAnimatedAimDir
-    /// </summary>
     public unsafe bool bHaveCachedAnimatedAimDir
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892) & 4194304) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892); var newMask = value ? (currentMask | 4194304) : (currentMask & ~4194304); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 892); }
     }
 
-    /// <summary>
-    /// BoolProperty: bBehaviourIsRunningAEC
-    /// </summary>
     public unsafe bool bBehaviourIsRunningAEC
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892) & 8388608) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892); var newMask = value ? (currentMask | 8388608) : (currentMask & ~8388608); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 892); }
     }
 
-    /// <summary>
-    /// IntProperty: TriggerActivationEventFrames
-    /// </summary>
     public unsafe int TriggerActivationEventFrames
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 896); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 896); }
     }
 
-    /// <summary>
-    /// ClassProperty: DefaultBehaviourClass
-    /// </summary>
     public unsafe BmSDK.Class DefaultBehaviourClass
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(Ptr + 900); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 900); }
     }
 
-    /// <summary>
-    /// ObjectProperty: CombatBehaviour
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMBehaviour_Combat CombatBehaviour
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMBehaviour_Combat>(Ptr + 904); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 904); }
     }
 
-    /// <summary>
-    /// ObjectProperty: StoredIdleConfig
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMBehaviour StoredIdleConfig
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMBehaviour>(Ptr + 908); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 908); }
     }
 
-    /// <summary>
-    /// ArrayProperty: SeenSeqEvents
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.SequenceObject> SeenSeqEvents
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.SequenceObject>>(Ptr + 912); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 912); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeSinceActivatedSeenEvents
-    /// </summary>
     public unsafe float TimeSinceActivatedSeenEvents
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 924); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 924); }
     }
 
-    /// <summary>
-    /// ObjectProperty: CachedPlayerAlert
-    /// </summary>
     public unsafe BmSDK.BmGame.AlertInstance CachedPlayerAlert
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.AlertInstance>(Ptr + 928); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 928); }
     }
 
-    /// <summary>
-    /// ObjectProperty: InterruptingBehaviour
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMBehaviour InterruptingBehaviour
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMBehaviour>(Ptr + 932); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 932); }
     }
 
-    /// <summary>
-    /// FloatProperty: SuspectLimit
-    /// </summary>
     public unsafe float SuspectLimit
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 936); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 936); }
     }
 
-    /// <summary>
-    /// FloatProperty: SpottedLimit
-    /// </summary>
     public unsafe float SpottedLimit
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 940); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 940); }
     }
 
-    /// <summary>
-    /// FloatProperty: MinCanSeePercent
-    /// </summary>
     public unsafe float MinCanSeePercent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 944); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 944); }
     }
 
-    /// <summary>
-    /// FloatProperty: SimpleFOVCheckRange
-    /// </summary>
     public unsafe float SimpleFOVCheckRange
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 948); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 948); }
     }
 
-    /// <summary>
-    /// FloatProperty: Attack360AwarenessRange
-    /// </summary>
     public unsafe float Attack360AwarenessRange
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 952); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 952); }
     }
 
-    /// <summary>
-    /// ArrayProperty: CurrentAlert
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.AlertInstance> CurrentAlert
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.AlertInstance>>(Ptr + 956); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 956); }
     }
 
-    /// <summary>
-    /// FloatProperty: AlertPriorityTime
-    /// </summary>
     public unsafe float AlertPriorityTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 968); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 968); }
     }
 
-    /// <summary>
-    /// FloatProperty: LastBarkTime
-    /// </summary>
     public unsafe float LastBarkTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 972); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 972); }
     }
 
-    /// <summary>
-    /// IntProperty: LastBarkPriority
-    /// </summary>
     public unsafe int LastBarkPriority
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 976); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 976); }
     }
 
-    /// <summary>
-    /// ArrayProperty: NeighbourList
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RBMAIController> NeighbourList
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RBMAIController>>(Ptr + 980); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 980); }
     }
 
-    /// <summary>
-    /// FloatProperty: LookAtPlayerTime
-    /// </summary>
     public unsafe float LookAtPlayerTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 992); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 992); }
     }
 
-    /// <summary>
-    /// FloatProperty: LookAtPlayerDistance
-    /// </summary>
     public unsafe float LookAtPlayerDistance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 996); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 996); }
     }
 
-    /// <summary>
-    /// FloatProperty: LastSearchInvestigateMoveTime
-    /// </summary>
     public unsafe float LastSearchInvestigateMoveTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1000); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1000); }
     }
 
-    /// <summary>
-    /// NameProperty: HeadBone
-    /// </summary>
     public unsafe BmSDK.FName HeadBone
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 1004); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1004); }
     }
 
-    /// <summary>
-    /// NameProperty: NervousIdleVariantName
-    /// </summary>
     public unsafe BmSDK.FName NervousIdleVariantName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 1012); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1012); }
     }
 
-    /// <summary>
-    /// ObjectProperty: SpecialWatchVPoint
-    /// </summary>
     public unsafe BmSDK.BmGame.RHidePoint SpecialWatchVPoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RHidePoint>(Ptr + 1020); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1020); }
     }
 
-    /// <summary>
-    /// NameProperty: NoStateName
-    /// </summary>
     public unsafe BmSDK.FName NoStateName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 1024); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1024); }
     }
 
-    /// <summary>
-    /// FloatProperty: BumpedTimer
-    /// </summary>
     public unsafe float BumpedTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1032); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1032); }
     }
 
-    /// <summary>
-    /// StructProperty: CachedAnimatedAimDir
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 CachedAnimatedAimDir
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 1036);
 
-    /// <summary>
-    /// FloatProperty: LastCheckUnconsciousThugTime
-    /// </summary>
     public unsafe float LastCheckUnconsciousThugTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1048); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1048); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PredQueue
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMBehaviour_ActionQueue PredQueue
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMBehaviour_ActionQueue>(Ptr + 1052); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1052); }
     }
 
-    /// <summary>
-    /// ObjectProperty: CurrentEvent
-    /// </summary>
     public unsafe BmSDK.BmGame.RAlertEventCoordinatorBase CurrentEvent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAlertEventCoordinatorBase>(Ptr + 1056); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1056); }
     }
 
-    /// <summary>
-    /// IntProperty: CurrentPriority
-    /// </summary>
     public unsafe int CurrentPriority
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1060); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1060); }
     }
 
-    /// <summary>
-    /// ObjectProperty: AIManager
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMAIManager AIManager
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMAIManager>(Ptr + 1064); }

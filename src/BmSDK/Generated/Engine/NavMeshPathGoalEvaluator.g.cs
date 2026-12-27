@@ -1,12 +1,11 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: NavMeshPathGoalEvaluator<br/>
-/// (size = 64)
-/// (flags = 134217874)
+/// This can have state. This is the primary difference between GoalEvaluators and PathContraints.
+/// <para/>
+/// Additionally, once the Goal's EvaluateGoal returns TRUE that path search will end.
+/// <para/>
+/// A goal is a great place to have EvaluateGoal aggregate all of the possible "goals" that have passed the constraints. At some point (time based, search space based) EvaluateGoal will return TRUE and then DetermineFinalGoal will be called which one can then do final evaluation of the valid (from the path constraints) goals.
 /// </summary>
 public partial class NavMeshPathGoalEvaluator : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -79,9 +78,6 @@ public partial class NavMeshPathGoalEvaluator : BmSDK.GameObject, BmSDK.IGameObj
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_RestartPathFind;
-    /// <summary>
-    /// Function: RestartPathFind
-    /// </summary>
     public unsafe virtual void RestartPathFind()
     {
         if (__name_RestartPathFind.Index == 0) __name_RestartPathFind = new("RestartPathFind");
@@ -92,9 +88,6 @@ public partial class NavMeshPathGoalEvaluator : BmSDK.GameObject, BmSDK.IGameObj
     }
 
     private static BmSDK.FName __name_Recycle;
-    /// <summary>
-    /// Function: Recycle
-    /// </summary>
     public unsafe virtual void Recycle()
     {
         if (__name_Recycle.Index == 0) __name_Recycle = new("Recycle");
@@ -105,7 +98,7 @@ public partial class NavMeshPathGoalEvaluator : BmSDK.GameObject, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// ObjectProperty: NextEvaluator
+    /// Next goal evaluator
     /// </summary>
     public unsafe BmSDK.Engine.NavMeshPathGoalEvaluator NextEvaluator
     {
@@ -114,7 +107,7 @@ public partial class NavMeshPathGoalEvaluator : BmSDK.GameObject, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// IntProperty: MaxPathVisits
+    /// maximum number of NavigationPoints to test before giving up
     /// </summary>
     public unsafe int MaxPathVisits
     {
@@ -123,7 +116,7 @@ public partial class NavMeshPathGoalEvaluator : BmSDK.GameObject, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// BoolProperty: bAlwaysCallEvaluateGoal
+    /// this bool determines if this evaluator's 'EvaluageGoal' function gets called even after a determination has been made about the current goal. E.G. a previous evaluator returned FALSE indicating the search was not complete, but we still want EvaluateGoal called even when the outcome has already been decided. This is useful for evaluators that need to see all incoming candidates regardless of whether or not another evaluator is throwing htem out
     /// </summary>
     public unsafe bool bAlwaysCallEvaluateGoal
     {
@@ -132,7 +125,7 @@ public partial class NavMeshPathGoalEvaluator : BmSDK.GameObject, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// IntProperty: NumNodesThrownOut
+    /// Debug var to keep track of how many nodes this goal evaluator has nixed
     /// </summary>
     public unsafe int NumNodesThrownOut
     {
@@ -141,7 +134,7 @@ public partial class NavMeshPathGoalEvaluator : BmSDK.GameObject, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// IntProperty: NumNodesProcessed
+    /// Debug var to keep track of how many nodes this goal evaluator has processed
     /// </summary>
     public unsafe int NumNodesProcessed
     {
@@ -150,13 +143,13 @@ public partial class NavMeshPathGoalEvaluator : BmSDK.GameObject, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// Struct: FBiasedGoalActor
+    /// list of goals to search for
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FBiasedGoalActor
     {
         /// <summary>
-        /// ObjectProperty: Goal
+        /// the goal to search for
         /// </summary>
         public unsafe BmSDK.Engine.Actor Goal
         {
@@ -165,7 +158,7 @@ public partial class NavMeshPathGoalEvaluator : BmSDK.GameObject, BmSDK.IGameObj
         }
 
         /// <summary>
-        /// IntProperty: ExtraCost
+        /// an additional cost (in units) to add to the pathfinding distance to bias against this choice (e.g. if one choice is enough better than the others that it should be prioritized if it's only a little bit further away)
         /// </summary>
         public unsafe int ExtraCost
         {

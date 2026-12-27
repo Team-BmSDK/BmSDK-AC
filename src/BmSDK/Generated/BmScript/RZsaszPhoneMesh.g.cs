@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RZsaszPhoneMesh<br/>
-/// (size = 480)
-/// (flags = 8389138)
-/// </summary>
 public partial class RZsaszPhoneMesh : BmSDK.BmGame.RStaticMeshToggleable, BmSDK.BmGame.RXrayInterface, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RZsaszPhoneMesh : BmSDK.BmGame.RStaticMeshToggleable, BmSDK
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_UnsetPFXTemplate;
-    /// <summary>
-    /// Function: UnsetPFXTemplate
-    /// </summary>
     public unsafe virtual void UnsetPFXTemplate()
     {
         if (__fn_UnsetPFXTemplate?.IsValid != true) __fn_UnsetPFXTemplate = this.FindFunction("UnsetPFXTemplate", true);
@@ -92,9 +81,6 @@ public partial class RZsaszPhoneMesh : BmSDK.BmGame.RStaticMeshToggleable, BmSDK
     }
 
     private static BmSDK.Function __fn_PhoneStateChanged;
-    /// <summary>
-    /// Function: PhoneStateChanged
-    /// </summary>
     public unsafe virtual void PhoneStateChanged()
     {
         if (__fn_PhoneStateChanged?.IsValid != true) __fn_PhoneStateChanged = this.FindFunction("PhoneStateChanged", true);
@@ -105,9 +91,6 @@ public partial class RZsaszPhoneMesh : BmSDK.BmGame.RStaticMeshToggleable, BmSDK
     }
 
     private static BmSDK.FName __name_OnSetMaterial;
-    /// <summary>
-    /// Function: OnSetMaterial
-    /// </summary>
     public unsafe override void OnSetMaterial(BmSDK.Engine.SeqAct_SetMaterial Action)
     {
         if (__name_OnSetMaterial.Index == 0) __name_OnSetMaterial = new("OnSetMaterial");
@@ -119,9 +102,6 @@ public partial class RZsaszPhoneMesh : BmSDK.BmGame.RStaticMeshToggleable, BmSDK
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float UpdateTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -133,9 +113,6 @@ public partial class RZsaszPhoneMesh : BmSDK.BmGame.RStaticMeshToggleable, BmSDK
     }
 
     private static BmSDK.Function __fn_SetInXrayMode;
-    /// <summary>
-    /// Function: SetInXrayMode
-    /// </summary>
     public unsafe virtual void SetInXrayMode(bool On, bool bForceOff)
     {
         if (__fn_SetInXrayMode?.IsValid != true) __fn_SetInXrayMode = this.FindFunction("SetInXrayMode", true);
@@ -148,9 +125,6 @@ public partial class RZsaszPhoneMesh : BmSDK.BmGame.RStaticMeshToggleable, BmSDK
     }
 
     private static BmSDK.FName __name_PreBeginPlay;
-    /// <summary>
-    /// Function: PreBeginPlay
-    /// </summary>
     public unsafe override void PreBeginPlay()
     {
         if (__name_PreBeginPlay.Index == 0) __name_PreBeginPlay = new("PreBeginPlay");
@@ -160,90 +134,60 @@ public partial class RZsaszPhoneMesh : BmSDK.BmGame.RStaticMeshToggleable, BmSDK
         return;
     }
 
-    /// <summary>
-    /// ComponentProperty: RingingPFX
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystemComponent RingingPFX
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystemComponent>(Ptr + 444); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 444); }
     }
 
-    /// <summary>
-    /// ObjectProperty: OldMaterial
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface OldMaterial
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 448); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 448); }
     }
 
-    /// <summary>
-    /// ObjectProperty: AlternateMaterial
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface AlternateMaterial
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 452); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
 
-    /// <summary>
-    /// ObjectProperty: XRayMaterial
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface XRayMaterial
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 456); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 456); }
     }
 
-    /// <summary>
-    /// ObjectProperty: RingingMaterial
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface RingingMaterial
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 460); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 460); }
     }
 
-    /// <summary>
-    /// BoolProperty: bXRaySet
-    /// </summary>
     public unsafe bool bXRaySet
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 464) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 464); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 464); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAlternateMaterialSet
-    /// </summary>
     public unsafe bool bAlternateMaterialSet
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 464) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 464); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 464); }
     }
 
-    /// <summary>
-    /// BoolProperty: bWasRinging
-    /// </summary>
     public unsafe bool bWasRinging
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 464) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 464); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 464); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDoneWarning
-    /// </summary>
     public unsafe bool bDoneWarning
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 464) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 464); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 464); }
     }
 
-    /// <summary>
-    /// StrProperty: PhoneRingingFlag
-    /// </summary>
     public unsafe BmSDK.FString PhoneRingingFlag
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 468); }

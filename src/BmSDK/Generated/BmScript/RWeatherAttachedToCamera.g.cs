@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RWeatherAttachedToCamera<br/>
-/// (size = 500)
-/// (flags = 8389138)
-/// </summary>
 public partial class RWeatherAttachedToCamera : BmSDK.BmGame.RWeatherAttachedToCameraBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RWeatherAttachedToCamera : BmSDK.BmGame.RWeatherAttachedToC
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -93,9 +82,6 @@ public partial class RWeatherAttachedToCamera : BmSDK.BmGame.RWeatherAttachedToC
     }
 
     private static BmSDK.FName __name_Destroyed;
-    /// <summary>
-    /// Function: Destroyed
-    /// </summary>
     public unsafe override void Destroyed()
     {
         if (__name_Destroyed.Index == 0) __name_Destroyed = new("Destroyed");
@@ -106,9 +92,6 @@ public partial class RWeatherAttachedToCamera : BmSDK.BmGame.RWeatherAttachedToC
     }
 
     private static BmSDK.Function __fn_StopWeatherFX;
-    /// <summary>
-    /// Function: StopWeatherFX
-    /// </summary>
     public unsafe virtual void StopWeatherFX()
     {
         if (__fn_StopWeatherFX?.IsValid != true) __fn_StopWeatherFX = this.FindFunction("StopWeatherFX", true);
@@ -119,9 +102,6 @@ public partial class RWeatherAttachedToCamera : BmSDK.BmGame.RWeatherAttachedToC
     }
 
     private static BmSDK.Function __fn_StartWeatherFX;
-    /// <summary>
-    /// Function: StartWeatherFX
-    /// </summary>
     public unsafe virtual void StartWeatherFX(BmSDK.Engine.RRainComponent.FRockRainSettings WeatherSettings, BmSDK.Engine.StaticMesh WeatherM)
     {
         if (__fn_StartWeatherFX?.IsValid != true) __fn_StartWeatherFX = this.FindFunction("StartWeatherFX", true);
@@ -133,42 +113,27 @@ public partial class RWeatherAttachedToCamera : BmSDK.BmGame.RWeatherAttachedToC
         return;
     }
 
-    /// <summary>
-    /// StructProperty: CameraPos
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 CameraPos
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 464);
 
-    /// <summary>
-    /// ComponentProperty: WeatherMesh
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent WeatherMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMeshComponent>(Ptr + 476); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 476); }
     }
 
-    /// <summary>
-    /// IntProperty: UpdateStage
-    /// </summary>
     public unsafe int UpdateStage
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 480); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 480); }
     }
 
-    /// <summary>
-    /// ObjectProperty: WeatherAudioEvent
-    /// </summary>
     public unsafe BmSDK.Engine.AkEvent WeatherAudioEvent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 484); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 484); }
     }
 
-    /// <summary>
-    /// StructProperty: WeatherSoundHandle
-    /// </summary>
     public unsafe ref BmSDK.Engine.AkWwise.FAkSoundHandle WeatherSoundHandle
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.AkWwise.FAkSoundHandle>(Ptr + 488);
 }

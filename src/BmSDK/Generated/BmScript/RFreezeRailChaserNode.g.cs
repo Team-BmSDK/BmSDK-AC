@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RFreezeRailChaserNode<br/>
-/// (size = 436)
-/// (flags = 8389138)
-/// </summary>
 public partial class RFreezeRailChaserNode : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,18 +70,12 @@ public partial class RFreezeRailChaserNode : BmSDK.Engine.Actor, BmSDK.IGameObje
         where TComponent : class, Framework.IScriptComponent<RFreezeRailChaserNode>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// FloatProperty: DistanceFromEffectOrigin
-    /// </summary>
     public unsafe float DistanceFromEffectOrigin
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// FloatProperty: ChainDistanceFromZero
-    /// </summary>
     public unsafe float ChainDistanceFromZero
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 432); }

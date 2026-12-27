@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSpecialMoveInstance_SharkPoolRescue<br/>
-/// (size = 688)
-/// (flags = 8388626)
-/// </summary>
 public partial class RSpecialMoveInstance_SharkPoolRescue : BmSDK.BmGame.RSpecialMoveInstance_RelativeAnimMove, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSpecialMoveInstance_SharkPoolRescue : BmSDK.BmGame.RSpecia
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_FailedStruggle;
-    /// <summary>
-    /// Function: FailedStruggle
-    /// </summary>
     public unsafe virtual void FailedStruggle()
     {
         if (__fn_FailedStruggle?.IsValid != true) __fn_FailedStruggle = this.FindFunction("FailedStruggle", true);
@@ -92,9 +81,6 @@ public partial class RSpecialMoveInstance_SharkPoolRescue : BmSDK.BmGame.RSpecia
     }
 
     private static BmSDK.Function __fn_FadeIn;
-    /// <summary>
-    /// Function: FadeIn
-    /// </summary>
     public unsafe virtual void FadeIn()
     {
         if (__fn_FadeIn?.IsValid != true) __fn_FadeIn = this.FindFunction("FadeIn", true);
@@ -105,9 +91,6 @@ public partial class RSpecialMoveInstance_SharkPoolRescue : BmSDK.BmGame.RSpecia
     }
 
     private static BmSDK.Function __fn_FadeOut;
-    /// <summary>
-    /// Function: FadeOut
-    /// </summary>
     public unsafe virtual void FadeOut()
     {
         if (__fn_FadeOut?.IsValid != true) __fn_FadeOut = this.FindFunction("FadeOut", true);
@@ -118,9 +101,6 @@ public partial class RSpecialMoveInstance_SharkPoolRescue : BmSDK.BmGame.RSpecia
     }
 
     private static BmSDK.FName __name_UpdateSpecialMove;
-    /// <summary>
-    /// Function: UpdateSpecialMove
-    /// </summary>
     public unsafe override bool UpdateSpecialMove(float DeltaTime)
     {
         if (__name_UpdateSpecialMove.Index == 0) __name_UpdateSpecialMove = new("UpdateSpecialMove");
@@ -132,9 +112,6 @@ public partial class RSpecialMoveInstance_SharkPoolRescue : BmSDK.BmGame.RSpecia
     }
 
     private static BmSDK.FName __name_TriggerSpecialMove;
-    /// <summary>
-    /// Function: TriggerSpecialMove
-    /// </summary>
     public unsafe override void TriggerSpecialMove(BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator MoveLocation)
     {
         if (__name_TriggerSpecialMove.Index == 0) __name_TriggerSpecialMove = new("TriggerSpecialMove");
@@ -145,90 +122,60 @@ public partial class RSpecialMoveInstance_SharkPoolRescue : BmSDK.BmGame.RSpecia
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: MyConfig
-    /// </summary>
     public unsafe BmSDK.BmScript.RSpecialMoveConfig_SharkPoolRescue MyConfig
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RSpecialMoveConfig_SharkPoolRescue>(Ptr + 652); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 652); }
     }
 
-    /// <summary>
-    /// IntProperty: ButtonMashSuccessCounts
-    /// </summary>
     public unsafe int ButtonMashSuccessCounts
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 656); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 656); }
     }
 
-    /// <summary>
-    /// FloatProperty: StruggleScore
-    /// </summary>
     public unsafe float StruggleScore
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 660); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 660); }
     }
 
-    /// <summary>
-    /// FloatProperty: StruggleSpeed
-    /// </summary>
     public unsafe float StruggleSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 664); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 664); }
     }
 
-    /// <summary>
-    /// BoolProperty: bStraining
-    /// </summary>
     public unsafe bool bStraining
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 668); }
     }
 
-    /// <summary>
-    /// BoolProperty: bRipButtonPressed
-    /// </summary>
     public unsafe bool bRipButtonPressed
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 668); }
     }
 
-    /// <summary>
-    /// FloatProperty: StrainAmount
-    /// </summary>
     public unsafe float StrainAmount
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 672); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 672); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeAtMinSpeed
-    /// </summary>
     public unsafe float TimeAtMinSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 676); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 676); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeAtMaxSpeed
-    /// </summary>
     public unsafe float TimeAtMaxSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 680); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 680); }
     }
 
-    /// <summary>
-    /// FloatProperty: LastButtonSpeed
-    /// </summary>
     public unsafe float LastButtonSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 684); }

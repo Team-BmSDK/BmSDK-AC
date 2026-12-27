@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: GameplayEventsWriter<br/>
-/// (size = 324)
-/// (flags = 134217874)
+/// Streams gameplay events recorded during a session to disk
 /// </summary>
 public partial class GameplayEventsWriter : BmSDK.Engine.GameplayEvents, BmSDK.IGameObject
 {
@@ -80,7 +75,7 @@ public partial class GameplayEventsWriter : BmSDK.Engine.GameplayEvents, BmSDK.I
 
     private static BmSDK.FName __name_LogSystemPollEvents;
     /// <summary>
-    /// Function: LogSystemPollEvents
+    /// Log various system properties like memory usage, network usage, etc.
     /// </summary>
     public unsafe virtual void LogSystemPollEvents()
     {
@@ -100,8 +95,11 @@ public partial class GameplayEventsWriter : BmSDK.Engine.GameplayEvents, BmSDK.I
 
     private static BmSDK.FName __name_LogAllPlayerPositionsEvent;
     /// <summary>
-    /// Function: LogAllPlayerPositionsEvent
+    /// Logs the location of all players when this event occurred
     /// </summary>
+    /// <param name="EventID">
+    /// the event being logged
+    /// </param>
     public unsafe virtual void LogAllPlayerPositionsEvent(int EventID)
     {
         if (__name_LogAllPlayerPositionsEvent.Index == 0) __name_LogAllPlayerPositionsEvent = new("LogAllPlayerPositionsEvent");
@@ -121,8 +119,17 @@ public partial class GameplayEventsWriter : BmSDK.Engine.GameplayEvents, BmSDK.I
 
     private static BmSDK.FName __name_LogPlayerIntEvent;
     /// <summary>
-    /// Function: LogPlayerIntEvent
+    /// Logs an event with an integer value associated with it
     /// </summary>
+    /// <param name="EventID">
+    /// the event being logged
+    /// </param>
+    /// <param name="Player">
+    /// the player that triggered the event
+    /// </param>
+    /// <param name="Value">
+    /// the value for this event
+    /// </param>
     public unsafe virtual void LogPlayerIntEvent(int EventID, BmSDK.Engine.Controller Player, int Value)
     {
         if (__name_LogPlayerIntEvent.Index == 0) __name_LogPlayerIntEvent = new("LogPlayerIntEvent");
@@ -144,8 +151,11 @@ public partial class GameplayEventsWriter : BmSDK.Engine.GameplayEvents, BmSDK.I
 
     private static BmSDK.Function __fn_GetGameTypeId;
     /// <summary>
-    /// Function: GetGameTypeId
+    /// Get the Id for the gametype the game is using
     /// </summary>
+    /// <returns>
+    /// Id related to the game specific game type being played
+    /// </returns>
     public unsafe virtual int GetGameTypeId()
     {
         if (__fn_GetGameTypeId?.IsValid != true) __fn_GetGameTypeId = this.FindFunction("GetGameTypeId", true);
@@ -157,7 +167,7 @@ public partial class GameplayEventsWriter : BmSDK.Engine.GameplayEvents, BmSDK.I
 
     private static BmSDK.FName __name_Poll;
     /// <summary>
-    /// Function: Poll
+    /// Heartbeat function to record various stats (player location, etc)
     /// </summary>
     public unsafe virtual void Poll()
     {
@@ -170,7 +180,7 @@ public partial class GameplayEventsWriter : BmSDK.Engine.GameplayEvents, BmSDK.I
 
     private static BmSDK.Function __fn_IsSessionInProgress;
     /// <summary>
-    /// Function: IsSessionInProgress
+    /// Returns whether or not a logging session has been started
     /// </summary>
     public unsafe virtual bool IsSessionInProgress()
     {
@@ -183,7 +193,8 @@ public partial class GameplayEventsWriter : BmSDK.Engine.GameplayEvents, BmSDK.I
 
     private static BmSDK.Function __fn_EndLogging;
     /// <summary>
-    /// Function: EndLogging
+    /// Mark the end of a logging session
+    /// <br/>closes file, stops polling, etc
     /// </summary>
     public unsafe virtual void EndLogging()
     {
@@ -203,8 +214,11 @@ public partial class GameplayEventsWriter : BmSDK.Engine.GameplayEvents, BmSDK.I
 
     private static BmSDK.Function __fn_StartLogging;
     /// <summary>
-    /// Function: StartLogging
+    /// Mark a new session, clear existing events, etc
     /// </summary>
+    /// <param name="HeartbeatDelta">
+    /// polling frequency (0 turns it off)
+    /// </param>
     public unsafe virtual void StartLogging(float HeartbeatDelta = default)
     {
         if (__fn_StartLogging?.IsValid != true) __fn_StartLogging = this.FindFunction("StartLogging", true);
@@ -223,7 +237,7 @@ public partial class GameplayEventsWriter : BmSDK.Engine.GameplayEvents, BmSDK.I
     }
 
     /// <summary>
-    /// ObjectProperty: Game
+    /// Reference to the game (set by StartLogging/EndLogging)
     /// </summary>
     public unsafe BmSDK.Engine.GameInfo Game
     {

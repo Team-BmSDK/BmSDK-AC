@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ParticleModuleAttractorPoint<br/>
-/// (size = 144)
-/// (flags = 142610578)
-/// </summary>
 public partial class ParticleModuleAttractorPoint : BmSDK.Engine.ParticleModuleAttractorBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,25 +71,25 @@ public partial class ParticleModuleAttractorPoint : BmSDK.Engine.ParticleModuleA
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: Position
+    /// The position of the point attractor from the source of the emitter.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector Position
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 56);
 
     /// <summary>
-    /// StructProperty: Range
+    /// The radial range of the attractor.
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat Range
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 84);
 
     /// <summary>
-    /// StructProperty: Strength
+    /// The strength of the point attractor.
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat Strength
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 112);
 
     /// <summary>
-    /// BoolProperty: StrengthByDistance
+    /// The strength curve is a function of distance or of time.
     /// </summary>
     public unsafe bool StrengthByDistance
     {
@@ -106,7 +98,7 @@ public partial class ParticleModuleAttractorPoint : BmSDK.Engine.ParticleModuleA
     }
 
     /// <summary>
-    /// BoolProperty: bAffectBaseVelocity
+    /// If TRUE, the velocity adjustment will be applied to the base velocity.
     /// </summary>
     public unsafe bool bAffectBaseVelocity
     {
@@ -115,7 +107,7 @@ public partial class ParticleModuleAttractorPoint : BmSDK.Engine.ParticleModuleA
     }
 
     /// <summary>
-    /// BoolProperty: bOverrideVelocity
+    /// If TRUE, set the velocity.
     /// </summary>
     public unsafe bool bOverrideVelocity
     {
@@ -124,7 +116,7 @@ public partial class ParticleModuleAttractorPoint : BmSDK.Engine.ParticleModuleA
     }
 
     /// <summary>
-    /// BoolProperty: bUseWorldSpacePosition
+    /// If TRUE, treat the position as world space. So don't transform the the point to localspace.
     /// </summary>
     public unsafe bool bUseWorldSpacePosition
     {

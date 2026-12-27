@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RRandomDelay<br/>
-/// (size = 452)
-/// (flags = 142606994)
-/// </summary>
 public partial class RRandomDelay : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,54 +70,36 @@ public partial class RRandomDelay : BmSDK.Engine.Actor, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RRandomDelay>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// BoolProperty: BRandom
-    /// </summary>
     public unsafe bool BRandom
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 428); }
     }
 
-    /// <summary>
-    /// FloatProperty: MinDelay
-    /// </summary>
     public unsafe float MinDelay
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaxDelay
-    /// </summary>
     public unsafe float MaxDelay
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 436); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 436); }
     }
 
-    /// <summary>
-    /// FloatProperty: DelayProbability
-    /// </summary>
     public unsafe float DelayProbability
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 440); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 440); }
     }
 
-    /// <summary>
-    /// FloatProperty: InterDelayPeriod
-    /// </summary>
     public unsafe float InterDelayPeriod
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 444); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 444); }
     }
 
-    /// <summary>
-    /// FloatProperty: InternalCounter
-    /// </summary>
     public unsafe float InternalCounter
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 448); }

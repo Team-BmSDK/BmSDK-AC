@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RFreezeSprayBm<br/>
-/// (size = 1388)
-/// (flags = 8388658)
-/// </summary>
 public partial class RFreezeSprayBm : BmSDK.BmGame.RFreezeSpray, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RFreezeSprayBm : BmSDK.BmGame.RFreezeSpray, BmSDK.IGameObje
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_AttachToHand;
-    /// <summary>
-    /// Function: AttachToHand
-    /// </summary>
     public unsafe override void AttachToHand(BmSDK.FName CustomBone = default)
     {
         if (__name_AttachToHand.Index == 0) __name_AttachToHand = new("AttachToHand");
@@ -93,9 +82,6 @@ public partial class RFreezeSprayBm : BmSDK.BmGame.RFreezeSpray, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_GetProjectileTargetLocation;
-    /// <summary>
-    /// Function: GetProjectileTargetLocation
-    /// </summary>
     public unsafe override System.Numerics.Vector3 GetProjectileTargetLocation()
     {
         if (__name_GetProjectileTargetLocation.Index == 0) __name_GetProjectileTargetLocation = new("GetProjectileTargetLocation");
@@ -106,9 +92,6 @@ public partial class RFreezeSprayBm : BmSDK.BmGame.RFreezeSpray, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_GetHelpPrompt;
-    /// <summary>
-    /// Function: GetHelpPrompt
-    /// </summary>
     public unsafe override void GetHelpPrompt(BmSDK.BmGame.RHUDPrompt HelpPrompt, bool bKismetHelpOn)
     {
         if (__name_GetHelpPrompt.Index == 0) __name_GetHelpPrompt = new("GetHelpPrompt");
@@ -121,9 +104,6 @@ public partial class RFreezeSprayBm : BmSDK.BmGame.RFreezeSpray, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_GetPrimedPose;
-    /// <summary>
-    /// Function: GetPrimedPose
-    /// </summary>
     public unsafe override BmSDK.FName GetPrimedPose(out BmSDK.BmGame.RInventoryGadget.PlayerWantsToCrouch StanceIsCrouched, out BmSDK.BmGame.RAnimUtil.EMirrorChoice MirroredNess, bool InSoftCover, BmSDK.BmGame.RInventoryGadget.CoverCornerType CornerType, out BmSDK.FName OutCapeState)
     {
         if (__name_GetPrimedPose.Index == 0) __name_GetPrimedPose = new("GetPrimedPose");
@@ -139,9 +119,6 @@ public partial class RFreezeSprayBm : BmSDK.BmGame.RFreezeSpray, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_GetStopFreezeIceBubbleAkEvent;
-    /// <summary>
-    /// Function: GetStopFreezeIceBubbleAkEvent
-    /// </summary>
     public unsafe override BmSDK.Engine.AkEvent GetStopFreezeIceBubbleAkEvent()
     {
         if (__name_GetStopFreezeIceBubbleAkEvent.Index == 0) __name_GetStopFreezeIceBubbleAkEvent = new("GetStopFreezeIceBubbleAkEvent");
@@ -152,9 +129,6 @@ public partial class RFreezeSprayBm : BmSDK.BmGame.RFreezeSpray, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_GetPlayFreezeIceBubbleAkEvent;
-    /// <summary>
-    /// Function: GetPlayFreezeIceBubbleAkEvent
-    /// </summary>
     public unsafe override BmSDK.Engine.AkEvent GetPlayFreezeIceBubbleAkEvent()
     {
         if (__name_GetPlayFreezeIceBubbleAkEvent.Index == 0) __name_GetPlayFreezeIceBubbleAkEvent = new("GetPlayFreezeIceBubbleAkEvent");
@@ -165,9 +139,6 @@ public partial class RFreezeSprayBm : BmSDK.BmGame.RFreezeSpray, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -177,18 +148,12 @@ public partial class RFreezeSprayBm : BmSDK.BmGame.RFreezeSpray, BmSDK.IGameObje
         return;
     }
 
-    /// <summary>
-    /// ComponentProperty: HandDryIce
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystemComponent HandDryIce
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystemComponent>(Ptr + 1372); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1372); }
     }
 
-    /// <summary>
-    /// StructProperty: HandDryIceOffset
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 HandDryIceOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 1376);
 }

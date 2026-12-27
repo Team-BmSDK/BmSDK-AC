@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: ShadowMap2D<br/>
-/// (size = 80)
-/// (flags = 8389010)
+/// A 2D array of shadow-map data.
 /// </summary>
 public partial class ShadowMap2D : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class ShadowMap2D : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ObjectProperty: Texture
+    /// The texture which contains the shadow-map data.
     /// </summary>
     public unsafe BmSDK.Engine.ShadowMapTexture2D Texture
     {
@@ -88,25 +83,25 @@ public partial class ShadowMap2D : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: CoordinateScale
+    /// The scale which is applied to the shadow-map coordinates before sampling the shadow-map textures.
     /// </summary>
     public unsafe ref System.Numerics.Vector2 CoordinateScale
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector2>(Ptr + 48);
 
     /// <summary>
-    /// StructProperty: CoordinateBias
+    /// The bias which is applied to the shadow-map coordinates before sampling the shadow-map textures.
     /// </summary>
     public unsafe ref System.Numerics.Vector2 CoordinateBias
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector2>(Ptr + 56);
 
     /// <summary>
-    /// StructProperty: LightGuid
+    /// The GUID of the light which this shadow-map is for.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FGuid LightGuid
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FGuid>(Ptr + 64);
 
     /// <summary>
-    /// BoolProperty: bIsShadowFactorTexture
+    /// Indicates whether the texture contains shadow factors (0 for shadowed, 1 for unshadowed) or signed distance field values.
     /// </summary>
     public unsafe bool bIsShadowFactorTexture
     {
@@ -115,7 +110,7 @@ public partial class ShadowMap2D : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ComponentProperty: Component
+    /// Optional instanced mesh component this shadowmap is used with
     /// </summary>
     public unsafe BmSDK.Engine.InstancedStaticMeshComponent Component
     {
@@ -124,7 +119,7 @@ public partial class ShadowMap2D : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: InstanceIndex
+    /// Optional instance index this shadowmap is used with. If this is non-zero, this shadowmap object is temporary
     /// </summary>
     public unsafe int InstanceIndex
     {

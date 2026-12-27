@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSeqAct_Weather<br/>
-/// (size = 276)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_Weather : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_Weather : BmSDK.Engine.SequenceAction, BmSDK.IGameO
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RSeqAct_Weather : BmSDK.Engine.SequenceAction, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -104,15 +90,9 @@ public partial class RSeqAct_Weather : BmSDK.Engine.SequenceAction, BmSDK.IGameO
         return;
     }
 
-    /// <summary>
-    /// StructProperty: WeatherSettings
-    /// </summary>
     public unsafe ref BmSDK.Engine.RRainComponent.FRockRainSettings WeatherSettings
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.RRainComponent.FRockRainSettings>(Ptr + 204);
 
-    /// <summary>
-    /// ObjectProperty: DistanceMesh
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMesh DistanceMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMesh>(Ptr + 272); }

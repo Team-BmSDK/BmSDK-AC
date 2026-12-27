@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: AnimNotify_Rumble<br/>
-/// (size = 60)
-/// (flags = 134230163)
-/// </summary>
 public partial class AnimNotify_Rumble : BmSDK.Engine.AnimNotify, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,7 +66,7 @@ public partial class AnimNotify_Rumble : BmSDK.Engine.AnimNotify, BmSDK.IGameObj
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ClassProperty: PredefinedWaveForm
+    /// A predefined WaveForm
     /// </summary>
     public unsafe BmSDK.Class PredefinedWaveForm
     {
@@ -83,7 +75,7 @@ public partial class AnimNotify_Rumble : BmSDK.Engine.AnimNotify, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// ObjectProperty: WaveForm
+    /// The waveform to play
     /// </summary>
     public unsafe BmSDK.Engine.ForceFeedbackWaveform WaveForm
     {
@@ -92,7 +84,7 @@ public partial class AnimNotify_Rumble : BmSDK.Engine.AnimNotify, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// BoolProperty: bCheckForBasedPlayer
+    /// If set the player must be based on this actor for the wave to be played
     /// </summary>
     public unsafe bool bCheckForBasedPlayer
     {
@@ -101,7 +93,7 @@ public partial class AnimNotify_Rumble : BmSDK.Engine.AnimNotify, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// FloatProperty: EffectRadius
+    /// If non-zero the effect will happen if the player is with in this radius of the playing actor
     /// </summary>
     public unsafe float EffectRadius
     {

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSpecialMoveInstance_EnterClayface<br/>
-/// (size = 632)
-/// (flags = 8388626)
-/// </summary>
 public partial class RSpecialMoveInstance_EnterClayface : BmSDK.BmGame.RSpecialMoveInstance, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSpecialMoveInstance_EnterClayface : BmSDK.BmGame.RSpecialM
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetHelpPrompt;
-    /// <summary>
-    /// Function: GetHelpPrompt
-    /// </summary>
     public unsafe override void GetHelpPrompt(BmSDK.BmGame.RHUDPrompt HelpPrompt, bool bKismetHelpOn)
     {
         if (__name_GetHelpPrompt.Index == 0) __name_GetHelpPrompt = new("GetHelpPrompt");
@@ -94,9 +83,6 @@ public partial class RSpecialMoveInstance_EnterClayface : BmSDK.BmGame.RSpecialM
     }
 
     private static BmSDK.FName __name_HandleAction;
-    /// <summary>
-    /// Function: HandleAction
-    /// </summary>
     public unsafe override void HandleAction(BmSDK.FName ActionName)
     {
         if (__name_HandleAction.Index == 0) __name_HandleAction = new("HandleAction");
@@ -108,9 +94,6 @@ public partial class RSpecialMoveInstance_EnterClayface : BmSDK.BmGame.RSpecialM
     }
 
     private static BmSDK.Function __fn_TriggerDeathEvent;
-    /// <summary>
-    /// Function: TriggerDeathEvent
-    /// </summary>
     public unsafe virtual void TriggerDeathEvent()
     {
         if (__fn_TriggerDeathEvent?.IsValid != true) __fn_TriggerDeathEvent = this.FindFunction("TriggerDeathEvent", true);
@@ -121,9 +104,6 @@ public partial class RSpecialMoveInstance_EnterClayface : BmSDK.BmGame.RSpecialM
     }
 
     private static BmSDK.FName __name_UpdateSpecialMove;
-    /// <summary>
-    /// Function: UpdateSpecialMove
-    /// </summary>
     public unsafe override bool UpdateSpecialMove(float DeltaTime)
     {
         if (__name_UpdateSpecialMove.Index == 0) __name_UpdateSpecialMove = new("UpdateSpecialMove");
@@ -135,9 +115,6 @@ public partial class RSpecialMoveInstance_EnterClayface : BmSDK.BmGame.RSpecialM
     }
 
     private static BmSDK.FName __name_CancelSpecialMove;
-    /// <summary>
-    /// Function: CancelSpecialMove
-    /// </summary>
     public unsafe override void CancelSpecialMove(BmSDK.BmGame.RSpecialMoveConfig NextSpecialMove)
     {
         if (__name_CancelSpecialMove.Index == 0) __name_CancelSpecialMove = new("CancelSpecialMove");
@@ -149,9 +126,6 @@ public partial class RSpecialMoveInstance_EnterClayface : BmSDK.BmGame.RSpecialM
     }
 
     private static BmSDK.FName __name_FinishSpecialMove;
-    /// <summary>
-    /// Function: FinishSpecialMove
-    /// </summary>
     public unsafe override void FinishSpecialMove()
     {
         if (__name_FinishSpecialMove.Index == 0) __name_FinishSpecialMove = new("FinishSpecialMove");
@@ -162,9 +136,6 @@ public partial class RSpecialMoveInstance_EnterClayface : BmSDK.BmGame.RSpecialM
     }
 
     private static BmSDK.Function __fn_ClayfaceExit;
-    /// <summary>
-    /// Function: ClayfaceExit
-    /// </summary>
     public unsafe virtual bool ClayfaceExit()
     {
         if (__fn_ClayfaceExit?.IsValid != true) __fn_ClayfaceExit = this.FindFunction("ClayfaceExit", true);
@@ -175,9 +146,6 @@ public partial class RSpecialMoveInstance_EnterClayface : BmSDK.BmGame.RSpecialM
     }
 
     private static BmSDK.Function __fn_StoreOldCamera;
-    /// <summary>
-    /// Function: StoreOldCamera
-    /// </summary>
     public unsafe virtual void StoreOldCamera()
     {
         if (__fn_StoreOldCamera?.IsValid != true) __fn_StoreOldCamera = this.FindFunction("StoreOldCamera", true);
@@ -188,9 +156,6 @@ public partial class RSpecialMoveInstance_EnterClayface : BmSDK.BmGame.RSpecialM
     }
 
     private static BmSDK.Function __fn_PlayMySpecialCameraAnim;
-    /// <summary>
-    /// Function: PlayMySpecialCameraAnim
-    /// </summary>
     public unsafe virtual bool PlayMySpecialCameraAnim(BmSDK.FName AnimName, bool bPlaying, bool bCamMirrored, float FOV = default, bool Looping = default)
     {
         if (__fn_PlayMySpecialCameraAnim?.IsValid != true) __fn_PlayMySpecialCameraAnim = this.FindFunction("PlayMySpecialCameraAnim", true);
@@ -206,9 +171,6 @@ public partial class RSpecialMoveInstance_EnterClayface : BmSDK.BmGame.RSpecialM
     }
 
     private static BmSDK.FName __name_TriggerSpecialMove;
-    /// <summary>
-    /// Function: TriggerSpecialMove
-    /// </summary>
     public unsafe override void TriggerSpecialMove(BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator MoveLocation)
     {
         if (__name_TriggerSpecialMove.Index == 0) __name_TriggerSpecialMove = new("TriggerSpecialMove");
@@ -219,129 +181,84 @@ public partial class RSpecialMoveInstance_EnterClayface : BmSDK.BmGame.RSpecialM
         return;
     }
 
-    /// <summary>
-    /// FloatProperty: LastButtonPressTime
-    /// </summary>
     public unsafe float LastButtonPressTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 576); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 576); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSuccess
-    /// </summary>
     public unsafe bool bSuccess
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 580); }
     }
 
-    /// <summary>
-    /// BoolProperty: bBatmanDead
-    /// </summary>
     public unsafe bool bBatmanDead
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 580); }
     }
 
-    /// <summary>
-    /// BoolProperty: bStartedDeath
-    /// </summary>
     public unsafe bool bStartedDeath
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 580); }
     }
 
-    /// <summary>
-    /// BoolProperty: bStartedEscape
-    /// </summary>
     public unsafe bool bStartedEscape
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 580); }
     }
 
-    /// <summary>
-    /// BoolProperty: bStartedIdle
-    /// </summary>
     public unsafe bool bStartedIdle
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 580); }
     }
 
-    /// <summary>
-    /// BoolProperty: bNotPlayingCameraIdle
-    /// </summary>
     public unsafe bool bNotPlayingCameraIdle
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580) & 32) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 580); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Clayface
-    /// </summary>
     public unsafe BmSDK.BmScript.RPawnBossClayfaceCoup Clayface
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RPawnBossClayfaceCoup>(Ptr + 584); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 584); }
     }
 
-    /// <summary>
-    /// StructProperty: storedLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 storedLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 588);
 
-    /// <summary>
-    /// StructProperty: StoredRotation
-    /// </summary>
     public unsafe ref BmSDK.Rotator StoredRotation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 600);
 
-    /// <summary>
-    /// FloatProperty: TimeSinceDamage
-    /// </summary>
     public unsafe float TimeSinceDamage
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 612); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 612); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeRunning
-    /// </summary>
     public unsafe float TimeRunning
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 616); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 616); }
     }
 
-    /// <summary>
-    /// IntProperty: EscapeTimer
-    /// </summary>
     public unsafe int EscapeTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 620); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 620); }
     }
 
-    /// <summary>
-    /// FloatProperty: LastAttackPicked
-    /// </summary>
     public unsafe float LastAttackPicked
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 624); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 624); }
     }
 
-    /// <summary>
-    /// IntProperty: NumAttacksPerformed
-    /// </summary>
     public unsafe int NumAttacksPerformed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 628); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RLineLauncherRescueVolume<br/>
-/// (size = 512)
-/// (flags = 142606994)
-/// </summary>
 public partial class RLineLauncherRescueVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RLineLauncherRescueVolume : BmSDK.Engine.Volume, BmSDK.IGam
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_UnTouch;
-    /// <summary>
-    /// Function: UnTouch
-    /// </summary>
     public unsafe override void UnTouch(BmSDK.Engine.Actor Other)
     {
         if (__name_UnTouch.Index == 0) __name_UnTouch = new("UnTouch");
@@ -93,9 +82,6 @@ public partial class RLineLauncherRescueVolume : BmSDK.Engine.Volume, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_Touch;
-    /// <summary>
-    /// Function: Touch
-    /// </summary>
     public unsafe override void Touch(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
         if (__name_Touch.Index == 0) __name_Touch = new("Touch");
@@ -110,9 +96,6 @@ public partial class RLineLauncherRescueVolume : BmSDK.Engine.Volume, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_UpdateHostages;
-    /// <summary>
-    /// Function: UpdateHostages
-    /// </summary>
     public unsafe virtual void UpdateHostages()
     {
         if (__fn_UpdateHostages?.IsValid != true) __fn_UpdateHostages = this.FindFunction("UpdateHostages", true);
@@ -122,81 +105,54 @@ public partial class RLineLauncherRescueVolume : BmSDK.Engine.Volume, BmSDK.IGam
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: RescueTarget
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMPawnAI RescueTarget
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMPawnAI>(Ptr + 472); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 472); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIsSafeArea
-    /// </summary>
     public unsafe bool bIsSafeArea
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 476) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 476); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 476); }
     }
 
-    /// <summary>
-    /// FloatProperty: LandAnimDelay
-    /// </summary>
     public unsafe float LandAnimDelay
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 480); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 480); }
     }
 
-    /// <summary>
-    /// ObjectProperty: OverridePlayerLandAnimSet
-    /// </summary>
     public unsafe BmSDK.Engine.AnimSet OverridePlayerLandAnimSet
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(Ptr + 484); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 484); }
     }
 
-    /// <summary>
-    /// ObjectProperty: OverrideHostageLandAnimSet
-    /// </summary>
     public unsafe BmSDK.Engine.AnimSet OverrideHostageLandAnimSet
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(Ptr + 488); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 488); }
     }
 
-    /// <summary>
-    /// NameProperty: OverrideLandAnim
-    /// </summary>
     public unsafe BmSDK.FName OverrideLandAnim
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 492); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 492); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PlayerRescueAnimSet
-    /// </summary>
     public unsafe BmSDK.Engine.AnimSet PlayerRescueAnimSet
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(Ptr + 500); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 500); }
     }
 
-    /// <summary>
-    /// ObjectProperty: HostageRescueAnimSet
-    /// </summary>
     public unsafe BmSDK.Engine.AnimSet HostageRescueAnimSet
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(Ptr + 504); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 504); }
     }
 
-    /// <summary>
-    /// ObjectProperty: RescueLandMove
-    /// </summary>
     public unsafe BmSDK.BmGame.RSpecialMoveConfig RescueLandMove
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSpecialMoveConfig>(Ptr + 508); }

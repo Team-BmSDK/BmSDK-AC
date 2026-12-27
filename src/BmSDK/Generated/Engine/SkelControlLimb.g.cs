@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SkelControlLimb<br/>
-/// (size = 236)
-/// (flags = 142606482)
-/// </summary>
 public partial class SkelControlLimb : BmSDK.Engine.SkelControlBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,13 +71,13 @@ public partial class SkelControlLimb : BmSDK.Engine.SkelControlBase, BmSDK.IGame
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: EffectorLocation
+    /// Where you want the controlled bone to be. Will be placed as close as possible within the constraints of the limb.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 EffectorLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 172);
 
     /// <summary>
-    /// ByteProperty: EffectorLocationSpace
+    /// Reference frame that the DesiredLocation is defined in.
     /// </summary>
     public unsafe BmSDK.Engine.SkelControlBase.EBoneControlSpace EffectorLocationSpace
     {
@@ -94,7 +86,7 @@ public partial class SkelControlLimb : BmSDK.Engine.SkelControlBase, BmSDK.IGame
     }
 
     /// <summary>
-    /// ByteProperty: JointTargetLocationSpace
+    /// Reference frame in which JointTargetLocation is defined.
     /// </summary>
     public unsafe BmSDK.Engine.SkelControlBase.EBoneControlSpace JointTargetLocationSpace
     {
@@ -103,7 +95,7 @@ public partial class SkelControlLimb : BmSDK.Engine.SkelControlBase, BmSDK.IGame
     }
 
     /// <summary>
-    /// ByteProperty: BoneAxis
+    /// Axis of graphical bone to align along the length of the bone.
     /// </summary>
     public unsafe BmSDK.GameObject.EAxis BoneAxis
     {
@@ -112,7 +104,7 @@ public partial class SkelControlLimb : BmSDK.Engine.SkelControlBase, BmSDK.IGame
     }
 
     /// <summary>
-    /// ByteProperty: JointAxis
+    /// Axis of graphical bone to align along the hinge axis of the joint.
     /// </summary>
     public unsafe BmSDK.GameObject.EAxis JointAxis
     {
@@ -121,7 +113,7 @@ public partial class SkelControlLimb : BmSDK.Engine.SkelControlBase, BmSDK.IGame
     }
 
     /// <summary>
-    /// NameProperty: EffectorSpaceBoneName
+    /// Name of bone used if DesiredLocationSpace is BCS_OtherBoneSpace or BCS_BaseMeshSpace.
     /// </summary>
     public unsafe BmSDK.FName EffectorSpaceBoneName
     {
@@ -130,13 +122,13 @@ public partial class SkelControlLimb : BmSDK.Engine.SkelControlBase, BmSDK.IGame
     }
 
     /// <summary>
-    /// StructProperty: JointTargetLocation
+    /// Point in space where the joint should move towards as it bends.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 JointTargetLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 196);
 
     /// <summary>
-    /// NameProperty: JointTargetSpaceBoneName
+    /// Name of bone used if JointTargetLocationSpace is BCS_OtherBoneSpace.
     /// </summary>
     public unsafe BmSDK.FName JointTargetSpaceBoneName
     {
@@ -145,7 +137,7 @@ public partial class SkelControlLimb : BmSDK.Engine.SkelControlBase, BmSDK.IGame
     }
 
     /// <summary>
-    /// BoolProperty: bInvertBoneAxis
+    /// If we want to invert BoneAxis when constructing the transform for the bones.
     /// </summary>
     public unsafe bool bInvertBoneAxis
     {
@@ -154,7 +146,7 @@ public partial class SkelControlLimb : BmSDK.Engine.SkelControlBase, BmSDK.IGame
     }
 
     /// <summary>
-    /// BoolProperty: bInvertJointAxis
+    /// If we want to invert JointAxis when constructing the transform for the bones.
     /// </summary>
     public unsafe bool bInvertJointAxis
     {
@@ -163,7 +155,7 @@ public partial class SkelControlLimb : BmSDK.Engine.SkelControlBase, BmSDK.IGame
     }
 
     /// <summary>
-    /// BoolProperty: bRotateJoint
+    /// Experiment to Rotate Joint Bone, rather than creating a new Matrix for it.
     /// </summary>
     public unsafe bool bRotateJoint
     {
@@ -172,7 +164,7 @@ public partial class SkelControlLimb : BmSDK.Engine.SkelControlBase, BmSDK.IGame
     }
 
     /// <summary>
-    /// BoolProperty: bMaintainEffectorRelRot
+    /// If true, modify the relative rotation between the end 'effector' bone and its parent bone. If false, the rotation of the end bone will not be modified by this controller.
     /// </summary>
     public unsafe bool bMaintainEffectorRelRot
     {
@@ -181,7 +173,7 @@ public partial class SkelControlLimb : BmSDK.Engine.SkelControlBase, BmSDK.IGame
     }
 
     /// <summary>
-    /// BoolProperty: bTakeRotationFromEffectorSpace
+    /// If true, rotation of effector bone is copied from the bone specified by EffectorSpaceBoneName.
     /// </summary>
     public unsafe bool bTakeRotationFromEffectorSpace
     {
@@ -190,7 +182,7 @@ public partial class SkelControlLimb : BmSDK.Engine.SkelControlBase, BmSDK.IGame
     }
 
     /// <summary>
-    /// BoolProperty: bAllowStretching
+    /// Is Limb allowed to stretch to reach its target?
     /// </summary>
     public unsafe bool bAllowStretching
     {
@@ -199,13 +191,15 @@ public partial class SkelControlLimb : BmSDK.Engine.SkelControlBase, BmSDK.IGame
     }
 
     /// <summary>
-    /// StructProperty: StretchLimits
+    /// Stretching limits.
+    /// <br/>X represents the relative length of the limb at which it will start stretching. Y represents the maximum stretch factor allowed.
+    /// <br/>For example (X=0.5,Y=2.f) will mean that the limb is allowed to stretch up to twice its length. And it will start stretching when shoulder to effector distance is half of the full arm length.
     /// </summary>
     public unsafe ref System.Numerics.Vector2 StretchLimits
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector2>(Ptr + 220);
 
     /// <summary>
-    /// NameProperty: StretchRollBoneName
+    /// Name of Roll Bone to stretch as well.
     /// </summary>
     public unsafe BmSDK.FName StretchRollBoneName
     {

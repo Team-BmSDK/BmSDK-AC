@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RNightwingWristDartProjectile<br/>
-/// (size = 504)
-/// (flags = 8388626)
-/// </summary>
 public partial class RNightwingWristDartProjectile : BmSDK.BmGame.RProjectile, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

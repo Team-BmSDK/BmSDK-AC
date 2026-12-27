@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: SceneCaptureComponent<br/>
-/// (size = 140)
-/// (flags = 134217875)
+/// Base class for scene recording components
 /// </summary>
 public partial class SceneCaptureComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
 {
@@ -75,7 +70,7 @@ public partial class SceneCaptureComponent : BmSDK.Engine.ActorComponent, BmSDK.
 
     private static BmSDK.Function __fn_SetEnabled;
     /// <summary>
-    /// Function: SetEnabled
+    /// Enable or disable this SceneCaptureComponent.
     /// </summary>
     public unsafe virtual void SetEnabled(bool bEnable)
     {
@@ -95,19 +90,31 @@ public partial class SceneCaptureComponent : BmSDK.Engine.ActorComponent, BmSDK.
     }
 
     /// <summary>
-    /// Enum: ESceneCaptureViewMode
+    /// draw modes - based on ESceneViewMode
     /// </summary>
     public enum ESceneCaptureViewMode : byte
     {
+        /// <summary>
+        /// lit/shadowed scene
+        /// </summary>
         SceneCapView_Lit = 0,
+        /// <summary>
+        /// no shadows or lights
+        /// </summary>
         SceneCapView_Unlit = 1,
+        /// <summary>
+        /// lit/unshadowed scene
+        /// </summary>
         SceneCapView_LitNoShadows = 2,
+        /// <summary>
+        /// wireframe
+        /// </summary>
         SceneCapView_Wire = 3,
         SceneCapView_MAX = 4,
     }
 
     /// <summary>
-    /// BoolProperty: bEnabled
+    /// Turn the scene capture on/off
     /// </summary>
     public unsafe bool bEnabled
     {
@@ -116,7 +123,7 @@ public partial class SceneCaptureComponent : BmSDK.Engine.ActorComponent, BmSDK.
     }
 
     /// <summary>
-    /// BoolProperty: bEnablePostProcess
+    /// toggle scene post-processing
     /// </summary>
     public unsafe bool bEnablePostProcess
     {
@@ -125,7 +132,7 @@ public partial class SceneCaptureComponent : BmSDK.Engine.ActorComponent, BmSDK.
     }
 
     /// <summary>
-    /// BoolProperty: bEnableFog
+    /// toggle fog
     /// </summary>
     public unsafe bool bEnableFog
     {
@@ -134,7 +141,7 @@ public partial class SceneCaptureComponent : BmSDK.Engine.ActorComponent, BmSDK.
     }
 
     /// <summary>
-    /// BoolProperty: bUseMainScenePostProcessSettings
+    /// If TRUE then use the main scene's post process settings when capturing
     /// </summary>
     public unsafe bool bUseMainScenePostProcessSettings
     {
@@ -143,7 +150,7 @@ public partial class SceneCaptureComponent : BmSDK.Engine.ActorComponent, BmSDK.
     }
 
     /// <summary>
-    /// BoolProperty: bSkipUpdateIfTextureUsersOccluded
+    /// if true, skip updating the scene capture if the users of the texture have not been rendered recently
     /// </summary>
     public unsafe bool bSkipUpdateIfTextureUsersOccluded
     {
@@ -152,7 +159,7 @@ public partial class SceneCaptureComponent : BmSDK.Engine.ActorComponent, BmSDK.
     }
 
     /// <summary>
-    /// BoolProperty: bSkipUpdateIfOwnerOccluded
+    /// if true, skip updating the scene capture if the Owner of the component has not been rendered recently
     /// </summary>
     public unsafe bool bSkipUpdateIfOwnerOccluded
     {
@@ -161,7 +168,7 @@ public partial class SceneCaptureComponent : BmSDK.Engine.ActorComponent, BmSDK.
     }
 
     /// <summary>
-    /// BoolProperty: bSkipRenderingDepthPrepass
+    /// if true, skip the depth prepass when rendering the scene capture. The prepass CPU cost is not worth the GPU savings when the scene capture is small.
     /// </summary>
     public unsafe bool bSkipRenderingDepthPrepass
     {
@@ -169,18 +176,12 @@ public partial class SceneCaptureComponent : BmSDK.Engine.ActorComponent, BmSDK.
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 72); var newMask = value ? (currentMask | 64) : (currentMask & ~64); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 72); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCaptureEnabled
-    /// </summary>
     public unsafe bool bCaptureEnabled
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 72) & 128) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 72); var newMask = value ? (currentMask | 128) : (currentMask & ~128); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 72); }
     }
 
-    /// <summary>
-    /// BoolProperty: bEnabledInXRayMode
-    /// </summary>
     public unsafe bool bEnabledInXRayMode
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 72) & 256) != 0; }
@@ -188,13 +189,13 @@ public partial class SceneCaptureComponent : BmSDK.Engine.ActorComponent, BmSDK.
     }
 
     /// <summary>
-    /// StructProperty: ClearColor
+    /// background color
     /// </summary>
     public unsafe ref BmSDK.GameObject.FColor ClearColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 76);
 
     /// <summary>
-    /// ByteProperty: ViewMode
+    /// how to draw the scene
     /// </summary>
     public unsafe BmSDK.Engine.SceneCaptureComponent.ESceneCaptureViewMode ViewMode
     {
@@ -203,7 +204,7 @@ public partial class SceneCaptureComponent : BmSDK.Engine.ActorComponent, BmSDK.
     }
 
     /// <summary>
-    /// IntProperty: SceneLOD
+    /// NOT IMPLEMENTED! level-of-detail setting
     /// </summary>
     public unsafe int SceneLOD
     {
@@ -212,7 +213,8 @@ public partial class SceneCaptureComponent : BmSDK.Engine.ActorComponent, BmSDK.
     }
 
     /// <summary>
-    /// FloatProperty: FrameRate
+    /// rate to capture the scene,
+    /// <br/>TimeBetweenCaptures = Max( 1/FrameRate, DeltaTime), if the FrameRate is 0 then the scene is captured only once
     /// </summary>
     public unsafe float FrameRate
     {
@@ -221,7 +223,7 @@ public partial class SceneCaptureComponent : BmSDK.Engine.ActorComponent, BmSDK.
     }
 
     /// <summary>
-    /// ObjectProperty: PostProcess
+    /// Chain of post process effects for this post process view
     /// </summary>
     public unsafe BmSDK.Engine.PostProcessChain PostProcess
     {
@@ -230,7 +232,7 @@ public partial class SceneCaptureComponent : BmSDK.Engine.ActorComponent, BmSDK.
     }
 
     /// <summary>
-    /// FloatProperty: MaxUpdateDist
+    /// if &gt; 0, skip updating the scene capture if the Owner is further than this many units away from the viewer
     /// </summary>
     public unsafe float MaxUpdateDist
     {
@@ -239,7 +241,7 @@ public partial class SceneCaptureComponent : BmSDK.Engine.ActorComponent, BmSDK.
     }
 
     /// <summary>
-    /// FloatProperty: MaxViewDistanceOverride
+    /// if &gt; 0, sets a maximum render distance override. Can be used to cull distant objects from a reflection if the reflecting plane is in an enclosed area like a hallway or room
     /// </summary>
     public unsafe float MaxViewDistanceOverride
     {
@@ -248,7 +250,8 @@ public partial class SceneCaptureComponent : BmSDK.Engine.ActorComponent, BmSDK.
     }
 
     /// <summary>
-    /// FloatProperty: MaxStreamingUpdateDist
+    /// if &gt; 0, skip streaming texture updates for the scene capture if the Owner is further than this many units away from the viewer.
+    /// <br/>if == 0, then view information for this scene capture is not used by texture streaming manager for updates.
     /// </summary>
     public unsafe float MaxStreamingUpdateDist
     {
@@ -256,9 +259,6 @@ public partial class SceneCaptureComponent : BmSDK.Engine.ActorComponent, BmSDK.
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 104); }
     }
 
-    /// <summary>
-    /// ArrayProperty: OnlyCaptureIfTheseActorsVisible
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Actor> OnlyCaptureIfTheseActorsVisible
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.Actor>>(Ptr + 108); }
@@ -266,7 +266,7 @@ public partial class SceneCaptureComponent : BmSDK.Engine.ActorComponent, BmSDK.
     }
 
     /// <summary>
-    /// StructProperty: CaptureInfo
+    /// ptr to the scene capture probe
     /// </summary>
     public unsafe System.IntPtr CaptureInfo
     {
@@ -275,7 +275,7 @@ public partial class SceneCaptureComponent : BmSDK.Engine.ActorComponent, BmSDK.
     }
 
     /// <summary>
-    /// StructProperty: ViewState
+    /// pointer to the persistent view state for this scene capture
     /// </summary>
     public unsafe System.IntPtr ViewState
     {
@@ -284,7 +284,7 @@ public partial class SceneCaptureComponent : BmSDK.Engine.ActorComponent, BmSDK.
     }
 
     /// <summary>
-    /// ArrayProperty: PostProcessProxies
+    /// Stores post-process scene proxies created from the post process chain that are eventually copied to the scene view.
     /// </summary>
     public unsafe BmSDK.TArray<System.IntPtr> PostProcessProxies
     {

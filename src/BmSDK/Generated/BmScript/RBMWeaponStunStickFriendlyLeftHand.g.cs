@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMWeaponStunStickFriendlyLeftHand<br/>
-/// (size = 1020)
-/// (flags = 8388658)
-/// </summary>
 public partial class RBMWeaponStunStickFriendlyLeftHand : BmSDK.BmScript.RBMWeaponStunStickFriendly, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: LightComponent<br/>
-/// (size = 408)
-/// (flags = 10486163)
-/// </summary>
 public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -75,7 +67,7 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
 
     private static BmSDK.FName __name_OnUpdatePropertyLightColor;
     /// <summary>
-    /// Function: OnUpdatePropertyLightColor
+    /// Called from matinee code when LightColor property changes.
     /// </summary>
     public unsafe virtual void OnUpdatePropertyLightColor()
     {
@@ -88,7 +80,7 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
 
     private static BmSDK.FName __name_OnUpdatePropertyBrightness;
     /// <summary>
-    /// Function: OnUpdatePropertyBrightness
+    /// Called from matinee code when Brightness property changes.
     /// </summary>
     public unsafe virtual void OnUpdatePropertyBrightness()
     {
@@ -101,7 +93,7 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
 
     private static BmSDK.Function __fn_OnUpdatePropertyOcclusionMaskDarkness;
     /// <summary>
-    /// Function: OnUpdatePropertyOcclusionMaskDarkness
+    /// Called from matinee code when OcclusionMaskDarkness property changes.
     /// </summary>
     public unsafe virtual void OnUpdatePropertyOcclusionMaskDarkness()
     {
@@ -114,7 +106,7 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
 
     private static BmSDK.Function __fn_OnUpdatePropertyBloomTint;
     /// <summary>
-    /// Function: OnUpdatePropertyBloomTint
+    /// Called from matinee code when BloomTint property changes.
     /// </summary>
     public unsafe virtual void OnUpdatePropertyBloomTint()
     {
@@ -127,7 +119,7 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
 
     private static BmSDK.Function __fn_OnUpdatePropertyBloomScale;
     /// <summary>
-    /// Function: OnUpdatePropertyBloomScale
+    /// Called from matinee code when BloomScale property changes.
     /// </summary>
     public unsafe virtual void OnUpdatePropertyBloomScale()
     {
@@ -140,7 +132,7 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
 
     private static BmSDK.Function __fn_UpdateLightShaftParameters;
     /// <summary>
-    /// Function: UpdateLightShaftParameters
+    /// Script interface to update light shaft parameters on the render thread.
     /// </summary>
     public unsafe virtual void UpdateLightShaftParameters()
     {
@@ -160,7 +152,7 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
 
     private static BmSDK.Function __fn_UpdateColorAndBrightness;
     /// <summary>
-    /// Function: UpdateColorAndBrightness
+    /// Script interface to update the color and brightness on the render thread.
     /// </summary>
     public unsafe virtual void UpdateColorAndBrightness()
     {
@@ -180,7 +172,7 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
 
     private static BmSDK.Function __fn_SetLightProperties;
     /// <summary>
-    /// Function: SetLightProperties
+    /// sets Brightness, LightColor, and/or LightFunction
     /// </summary>
     public unsafe virtual void SetLightProperties(float NewBrightness = default, BmSDK.GameObject.FColor NewLightColor = default, BmSDK.Engine.LightFunction NewLightFunction = default)
     {
@@ -203,8 +195,11 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
 
     private static BmSDK.Function __fn_SetEnabled;
     /// <summary>
-    /// Function: SetEnabled
+    /// Toggles the light on or off
     /// </summary>
+    /// <param name="bSetEnabled">
+    /// TRUE to enable the light or FALSE to disable it
+    /// </param>
     public unsafe virtual void SetEnabled(bool bSetEnabled)
     {
         if (__fn_SetEnabled?.IsValid != true) __fn_SetEnabled = this.FindFunction("SetEnabled", true);
@@ -222,9 +217,6 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         return;
     }
 
-    /// <summary>
-    /// Enum: EShadowFilterQuality
-    /// </summary>
     public enum EShadowFilterQuality : byte
     {
         SFQ_Low = 0,
@@ -233,33 +225,54 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         SFQ_MAX = 3,
     }
 
-    /// <summary>
-    /// Enum: EShadowProjectionTechnique
-    /// </summary>
     public enum EShadowProjectionTechnique : byte
     {
+        /// <summary>
+        /// Shadow projection is rendered using either PCF/VSM based on global settings
+        /// </summary>
         ShadowProjTech_Default = 0,
+        /// <summary>
+        /// Shadow projection is rendered using the PCF (Percentage Closer Filtering) technique. May have heavy banding artifacts
+        /// </summary>
         ShadowProjTech_PCF = 1,
+        /// <summary>
+        /// Shadow projection is rendered using the VSM (Variance Shadow Map) technique. May have shadow offset and light bleed artifacts
+        /// </summary>
         ShadowProjTech_VSM = 2,
+        /// <summary>
+        /// Shadow projection is rendered using the Low quality Branching PCF technique. May have banding and penumbra detection artifacts
+        /// </summary>
         ShadowProjTech_BPCF_Low = 3,
+        /// <summary>
+        /// Shadow projection is rendered using the Medium quality Branching PCF technique. May have banding and penumbra detection artifacts
+        /// </summary>
         ShadowProjTech_BPCF_Medium = 4,
+        /// <summary>
+        /// Shadow projection is rendered using the High quality Branching PCF technique. May have banding and penumbra detection artifacts
+        /// </summary>
         ShadowProjTech_BPCF_High = 5,
         ShadowProjTech_MAX = 6,
     }
 
-    /// <summary>
-    /// Enum: ELightShadowMode
-    /// </summary>
     public enum ELightShadowMode : byte
     {
+        /// <summary>
+        /// Shadows rendered due to absence of light when doing dynamic lighting. High overhead per-light, especially on xbox 360.
+        /// </summary>
         LightShadow_Normal = 0,
+        /// <summary>
+        /// Shadows rendered as a fullscreen pass by modulating entire scene by a shadow factor. Least expensive, Default.
+        /// </summary>
         LightShadow_Modulate = 1,
+        /// <summary>
+        /// Deprecated
+        /// </summary>
         LightShadow_ModulateBetter = 2,
         LightShadow_MAX = 3,
     }
 
     /// <summary>
-    /// Enum: ELightAffectsClassification
+    /// Warning: this structure is manually mirrored in UnActorComponent.h
     /// </summary>
     public enum ELightAffectsClassification : byte
     {
@@ -272,7 +285,7 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// StructProperty: SceneInfo
+    /// The light's scene info.
     /// </summary>
     public unsafe System.IntPtr SceneInfo
     {
@@ -280,53 +293,39 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 72); }
     }
 
-    /// <summary>
-    /// StructProperty: WorldToLight
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FMatrix WorldToLight
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FMatrix>(Ptr + 80);
 
-    /// <summary>
-    /// StructProperty: LightToWorld
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FMatrix LightToWorld
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FMatrix>(Ptr + 144);
 
-    /// <summary>
-    /// StructProperty: OctreeId
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FOctreeElementId OctreeId
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FOctreeElementId>(Ptr + 208);
 
     /// <summary>
-    /// StructProperty: LightGuid
+    /// GUID used to associate a light component with precomputed shadowing information across levels. The GUID changes whenever the light position changes.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FGuid LightGuid
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FGuid>(Ptr + 216);
 
     /// <summary>
-    /// StructProperty: LightmapGuid
+    /// GUID used to associate a light component with precomputed shadowing information across levels. The GUID changes whenever any of the lighting relevant properties changes.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FGuid LightmapGuid
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FGuid>(Ptr + 220);
 
-    /// <summary>
-    /// FloatProperty: Brightness
-    /// </summary>
     public unsafe float Brightness
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 224); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 224); }
     }
 
-    /// <summary>
-    /// StructProperty: LightColor
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FColor LightColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 228);
 
     /// <summary>
-    /// ObjectProperty: Function
+    /// The light function to be applied to this light.
+    /// <br/>Note that only non-lightmapped lights (UseDirectLightMap=False) can have a light function.
     /// </summary>
     public unsafe BmSDK.Engine.LightFunction Function
     {
@@ -334,23 +333,17 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 232); }
     }
 
-    /// <summary>
-    /// FloatProperty: LightEnv_BouncedLightBrightness
-    /// </summary>
     public unsafe float LightEnv_BouncedLightBrightness
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 236); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 236); }
     }
 
-    /// <summary>
-    /// StructProperty: LightEnv_BouncedModulationColor
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FColor LightEnv_BouncedModulationColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 240);
 
     /// <summary>
-    /// BoolProperty: bEnabled
+    /// Is this light enabled?
     /// </summary>
     public unsafe bool bEnabled
     {
@@ -359,7 +352,7 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: CastShadows
+    /// Whether the light should cast any shadows.
     /// </summary>
     public unsafe bool CastShadows
     {
@@ -368,7 +361,7 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: CastStaticShadows
+    /// Whether the light should cast shadows from static objects. Also requires Cast Shadows to be set to True.
     /// </summary>
     public unsafe bool CastStaticShadows
     {
@@ -377,7 +370,7 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: CastDynamicShadows
+    /// Whether the light should cast shadows from dynamic objects. Also requires Cast Shadows to be set to True.
     /// </summary>
     public unsafe bool CastDynamicShadows
     {
@@ -386,7 +379,7 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: bCastCompositeShadow
+    /// Whether the light should cast shadows from objects with composite lighting (i.e. an enabled light environment).
     /// </summary>
     public unsafe bool bCastCompositeShadow
     {
@@ -395,7 +388,7 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: bAffectCompositeShadowDirection
+    /// If bCastCompositeShadow=TRUE, whether the light should affect the composite shadow direction.
     /// </summary>
     public unsafe bool bAffectCompositeShadowDirection
     {
@@ -404,7 +397,7 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: bNonModulatedSelfShadowing
+    /// If enabled and the light casts modulated shadows, this will cause self-shadowing of shadows rendered from this light to use normal shadow blending. This is useful to get better quality self shadowing while still having a shadow on the lightmapped environment. When enabled it incurs most of the rendering overhead of both approaches combined.
     /// </summary>
     public unsafe bool bNonModulatedSelfShadowing
     {
@@ -413,7 +406,7 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: bSelfShadowOnly
+    /// Whether the light should cast shadows only from a dynamic object onto itself.
     /// </summary>
     public unsafe bool bSelfShadowOnly
     {
@@ -422,7 +415,7 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: bAllowPreShadow
+    /// Whether to allow preshadows (the static environment casting dynamic shadows on dynamic objects) from this light.
     /// </summary>
     public unsafe bool bAllowPreShadow
     {
@@ -431,7 +424,7 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: bForceDynamicLight
+    /// Whether the light should cast shadows as if it was movable, regardless of its class. This is useful for gameplay lights dynamically spawned and attached to a static actor.
     /// </summary>
     public unsafe bool bForceDynamicLight
     {
@@ -440,7 +433,7 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: UseDirectLightMap
+    /// If set to false on a static light, forces it to use precomputed shadowing instead of precomputed lighting.
     /// </summary>
     public unsafe bool UseDirectLightMap
     {
@@ -449,7 +442,7 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: bHasLightEverBeenBuiltIntoLightMap
+    /// Whether light has ever been built into a lightmap
     /// </summary>
     public unsafe bool bHasLightEverBeenBuiltIntoLightMap
     {
@@ -457,9 +450,6 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244); var newMask = value ? (currentMask | 2048) : (currentMask & ~2048); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 244); }
     }
 
-    /// <summary>
-    /// BoolProperty: bOnlyAffectSameAndSpecifiedLevels
-    /// </summary>
     public unsafe bool bOnlyAffectSameAndSpecifiedLevels
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244) & 4096) != 0; }
@@ -467,7 +457,7 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: bCanAffectDynamicPrimitivesOutsideDynamicChannel
+    /// Whether the light can affect dynamic primitives even though the light is not affecting the dynamic channel.
     /// </summary>
     public unsafe bool bCanAffectDynamicPrimitivesOutsideDynamicChannel
     {
@@ -475,9 +465,6 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244); var newMask = value ? (currentMask | 8192) : (currentMask & ~8192); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 244); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUseVolumes
-    /// </summary>
     public unsafe bool bUseVolumes
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244) & 16384) != 0; }
@@ -485,7 +472,7 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: bRenderLightShafts
+    /// Whether to render light shafts from this light. Only non-static lights can render light shafts (toggleable, movable or dominant types).
     /// </summary>
     public unsafe bool bRenderLightShafts
     {
@@ -493,36 +480,24 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244); var newMask = value ? (currentMask | 32768) : (currentMask & ~32768); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 244); }
     }
 
-    /// <summary>
-    /// BoolProperty: ForceShadowVolumes
-    /// </summary>
     public unsafe bool ForceShadowVolumes
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244) & 65536) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244); var newMask = value ? (currentMask | 65536) : (currentMask & ~65536); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 244); }
     }
 
-    /// <summary>
-    /// BoolProperty: ForceDynamicShadows
-    /// </summary>
     public unsafe bool ForceDynamicShadows
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244) & 131072) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244); var newMask = value ? (currentMask | 131072) : (currentMask & ~131072); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 244); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCastStaticModulatedShadows
-    /// </summary>
     public unsafe bool bCastStaticModulatedShadows
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244) & 262144) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244); var newMask = value ? (currentMask | 262144) : (currentMask & ~262144); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 244); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCheapLight
-    /// </summary>
     public unsafe bool bCheapLight
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244) & 524288) != 0; }
@@ -530,7 +505,7 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: bUseImageReflectionSpecular
+    /// Whether to replace this light's analytical specular with image based specular on materials that support it.
     /// </summary>
     public unsafe bool bUseImageReflectionSpecular
     {
@@ -539,7 +514,7 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: bPrecomputedLightingIsValid
+    /// The precomputed lighting for that light source is valid. It might become invalid if some properties change (e.g. position, brightness).
     /// </summary>
     public unsafe bool bPrecomputedLightingIsValid
     {
@@ -548,7 +523,7 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: bExplicitlyAssignedLight
+    /// Whether this light is being used as the OverrideLightComponent on a primitive and shouldn't affect any other primitives.
     /// </summary>
     public unsafe bool bExplicitlyAssignedLight
     {
@@ -556,18 +531,12 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244); var newMask = value ? (currentMask | 4194304) : (currentMask & ~4194304); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 244); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCinematicLightType
-    /// </summary>
     public unsafe bool bCinematicLightType
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244) & 8388608) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244); var newMask = value ? (currentMask | 8388608) : (currentMask & ~8388608); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 244); }
     }
 
-    /// <summary>
-    /// BoolProperty: BypassLightEnvironment
-    /// </summary>
     public unsafe bool BypassLightEnvironment
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244) & 16777216) != 0; }
@@ -575,7 +544,8 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// ComponentProperty: LightEnvironment
+    /// The light environment which the light affects.
+    /// <br/>NULL represents an implicit default light environment including all primitives and lights with LightEnvironment=NULL.
     /// </summary>
     public unsafe BmSDK.Engine.LightEnvironmentComponent LightEnvironment
     {
@@ -583,9 +553,6 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 248); }
     }
 
-    /// <summary>
-    /// ArrayProperty: OtherLevelsToAffect
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> OtherLevelsToAffect
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FName>>(Ptr + 252); }
@@ -593,41 +560,29 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// StructProperty: LightingChannels
+    /// Lighting channels controlling light/ primitive interaction. Only allows interaction if at least one channel is shared
     /// </summary>
     public unsafe ref BmSDK.Engine.LightComponent.FLightingChannelContainer LightingChannels
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.LightComponent.FLightingChannelContainer>(Ptr + 264);
 
-    /// <summary>
-    /// ArrayProperty: InclusionVolumes
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Brush> InclusionVolumes
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.Brush>>(Ptr + 268); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 268); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ExclusionVolumes
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Brush> ExclusionVolumes
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.Brush>>(Ptr + 280); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 280); }
     }
 
-    /// <summary>
-    /// ArrayProperty: InclusionConvexVolumes
-    /// </summary>
     public unsafe BmSDK.TArray<System.IntPtr> InclusionConvexVolumes
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<System.IntPtr>>(Ptr + 292); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 292); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ExclusionConvexVolumes
-    /// </summary>
     public unsafe BmSDK.TArray<System.IntPtr> ExclusionConvexVolumes
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<System.IntPtr>>(Ptr + 304); }
@@ -635,7 +590,8 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// ByteProperty: LightAffectsClassification
+    /// This is the classification of this light. This is used for placing a light for an explicit purpose. Basically you can now have "type" information with lights and understand the intent of why a light was placed. This is very useful for content people getting maps from others and understanding why there is a dynamic affect light in the middle of the world with a radius of 32k! And also useful for being able to do searches such as the following:
+    /// <br/>show me all lights which effect dynamic objects. Now show me the set of lights which are not explicitly set as Dynamic Affecting lights.
     /// </summary>
     public unsafe BmSDK.Engine.LightComponent.ELightAffectsClassification LightAffectsClassification
     {
@@ -644,7 +600,7 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// ByteProperty: LightShadowMode
+    /// The type of shadowing to apply for the light.
     /// </summary>
     public unsafe BmSDK.Engine.LightComponent.ELightShadowMode LightShadowMode
     {
@@ -653,13 +609,13 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// StructProperty: ModShadowColor
+    /// The color to modulate with pixels that receive a dynamic shadow from this light (if it casts modulated shadows).
     /// </summary>
     public unsafe ref BmSDK.GameObject.FLinearColor ModShadowColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FLinearColor>(Ptr + 320);
 
     /// <summary>
-    /// FloatProperty: ModShadowFadeoutTime
+    /// Time since the caster was last visible at which the mod shadow will fade out completely.
     /// </summary>
     public unsafe float ModShadowFadeoutTime
     {
@@ -668,7 +624,7 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// FloatProperty: ModShadowFadeoutExponent
+    /// Exponent that controls mod shadow fadeout curve.
     /// </summary>
     public unsafe float ModShadowFadeoutExponent
     {
@@ -677,7 +633,13 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// IntProperty: LightListIndex
+    /// The munged index of this light in the light list
+    /// <para/>
+    /// <list type="bullet">
+    /// <item>&gt; 0 == static light list</item>
+    /// <item>0 == not part of any light list</item>
+    /// <item>&lt; 0 == dynamic light list</item>
+    /// </list>
     /// </summary>
     public unsafe int LightListIndex
     {
@@ -685,9 +647,6 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 344); }
     }
 
-    /// <summary>
-    /// IntProperty: CharacterLightListIndex
-    /// </summary>
     public unsafe int CharacterLightListIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 348); }
@@ -695,7 +654,7 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// ByteProperty: ShadowProjectionTechnique
+    /// Type of shadow projection to use for this light
     /// </summary>
     public unsafe BmSDK.Engine.LightComponent.EShadowProjectionTechnique ShadowProjectionTechnique
     {
@@ -704,7 +663,7 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// ByteProperty: ShadowFilterQuality
+    /// The quality of filtering to use for dynamic shadows cast by the light.
     /// </summary>
     public unsafe BmSDK.Engine.LightComponent.EShadowFilterQuality ShadowFilterQuality
     {
@@ -713,7 +672,8 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// IntProperty: MinShadowResolution
+    /// Override for min dimensions (in texels) allowed for rendering shadow subject depths.
+    /// <br/>This also controls shadow fading, once the shadow resolution reaches MinShadowResolution it will be faded out completely. A value of 0 defaults to MinShadowResolution in SystemSettings.
     /// </summary>
     public unsafe int MinShadowResolution
     {
@@ -722,7 +682,7 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// IntProperty: MaxShadowResolution
+    /// Override for max square dimensions (in texels) allowed for rendering shadow subject depths. A value of 0 defaults to MaxShadowResolution in SystemSettings.
     /// </summary>
     public unsafe int MaxShadowResolution
     {
@@ -731,7 +691,7 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// IntProperty: ShadowFadeResolution
+    /// Resolution in texels below which shadows begin to be faded out. Once the shadow resolution reaches MinShadowResolution it will be faded out completely. A value of 0 defaults to ShadowFadeResolution in SystemSettings.
     /// </summary>
     public unsafe int ShadowFadeResolution
     {
@@ -739,18 +699,12 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 364); }
     }
 
-    /// <summary>
-    /// FloatProperty: CoreSize
-    /// </summary>
     public unsafe float CoreSize
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 368); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 368); }
     }
 
-    /// <summary>
-    /// FloatProperty: OmniFadeRadiusFactor
-    /// </summary>
     public unsafe float OmniFadeRadiusFactor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 372); }
@@ -758,7 +712,7 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// FloatProperty: OcclusionDepthRange
+    /// Everything closer to the camera than this distance will occlude light shafts for directional lights.
     /// </summary>
     public unsafe float OcclusionDepthRange
     {
@@ -767,7 +721,7 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// FloatProperty: BloomScale
+    /// Scales additive color near the light source. A value of 0 will result in no additive term. If BloomScale is 0 and OcclusionMaskDarkness is 1, light shafts will effectively be disabled.
     /// </summary>
     public unsafe float BloomScale
     {
@@ -776,7 +730,7 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// FloatProperty: BloomThreshold
+    /// Scene color luminance must be larger than this to create bloom in light shafts.
     /// </summary>
     public unsafe float BloomThreshold
     {
@@ -785,7 +739,8 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// FloatProperty: BloomScreenBlendThreshold
+    /// Scene color luminance must be less than this to receive bloom from light shafts.
+    /// <br/>This behaves like Photoshop's screen blend mode and prevents over-saturation from adding bloom to already bright areas. The default value of 1 means that a pixel with a luminance of 1 won't receive any bloom, but a pixel with a luminance of .5 will receive half bloom.
     /// </summary>
     public unsafe float BloomScreenBlendThreshold
     {
@@ -794,13 +749,13 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// StructProperty: BloomTint
+    /// Multiplies against scene color to create the bloom color.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FColor BloomTint
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 392);
 
     /// <summary>
-    /// FloatProperty: RadialBlurPercent
+    /// 100 is maximum blur length, 0 is no blur.
     /// </summary>
     public unsafe float RadialBlurPercent
     {
@@ -809,7 +764,7 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// FloatProperty: OcclusionMaskDarkness
+    /// Controls how dark the occlusion masking is, a value of .5 would mean that an occlusion of 0 only darkens underlying color by half. A value of 1 results in no darkening term. If BloomScale is 0 and OcclusionMaskDarkness is 1, light shafts will effectively be disabled.
     /// </summary>
     public unsafe float OcclusionMaskDarkness
     {
@@ -817,9 +772,6 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 400); }
     }
 
-    /// <summary>
-    /// ObjectProperty: CheapLightMesh
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMesh CheapLightMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMesh>(Ptr + 404); }
@@ -827,13 +779,13 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// Struct: FLightingChannelContainer
+    /// Warning: this structure is manually mirrored in UnActorComponent.h
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 4)]
     public partial record struct FLightingChannelContainer
     {
         /// <summary>
-        /// BoolProperty: bInitialized
+        /// Whether the lighting channel has been initialized. Used to determine whether UPrimitveComponent::Attach should set defaults.
         /// </summary>
         public unsafe bool bInitialized
         {
@@ -841,270 +793,180 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: BSP
-        /// </summary>
         public unsafe bool BSP
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 2) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Static
-        /// </summary>
         public unsafe bool Static
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 4) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Dynamic
-        /// </summary>
         public unsafe bool Dynamic
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 8) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: CompositeDynamic
-        /// </summary>
         public unsafe bool CompositeDynamic
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 16) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Skybox
-        /// </summary>
         public unsafe bool Skybox
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 32) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Unnamed_1
-        /// </summary>
         public unsafe bool Unnamed_1
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 64) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 64) : (currentMask & ~64); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Unnamed_2
-        /// </summary>
         public unsafe bool Unnamed_2
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 128) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 128) : (currentMask & ~128); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Unnamed_4
-        /// </summary>
         public unsafe bool Unnamed_4
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 256) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 256) : (currentMask & ~256); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Cinematic_1
-        /// </summary>
         public unsafe bool Cinematic_1
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 512) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 512) : (currentMask & ~512); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Cinematic_2
-        /// </summary>
         public unsafe bool Cinematic_2
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 1024) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 1024) : (currentMask & ~1024); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Cinematic_3
-        /// </summary>
         public unsafe bool Cinematic_3
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 2048) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 2048) : (currentMask & ~2048); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Cinematic_4
-        /// </summary>
         public unsafe bool Cinematic_4
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 4096) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 4096) : (currentMask & ~4096); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Cinematic_5
-        /// </summary>
         public unsafe bool Cinematic_5
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 8192) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 8192) : (currentMask & ~8192); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Cinematic_6
-        /// </summary>
         public unsafe bool Cinematic_6
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 16384) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 16384) : (currentMask & ~16384); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Cinematic_7
-        /// </summary>
         public unsafe bool Cinematic_7
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 32768) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 32768) : (currentMask & ~32768); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Cinematic_8
-        /// </summary>
         public unsafe bool Cinematic_8
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 65536) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 65536) : (currentMask & ~65536); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Cinematic_9
-        /// </summary>
         public unsafe bool Cinematic_9
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 131072) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 131072) : (currentMask & ~131072); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Cinematic_10
-        /// </summary>
         public unsafe bool Cinematic_10
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 262144) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 262144) : (currentMask & ~262144); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Gameplay_1
-        /// </summary>
         public unsafe bool Gameplay_1
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 524288) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 524288) : (currentMask & ~524288); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Gameplay_2
-        /// </summary>
         public unsafe bool Gameplay_2
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 1048576) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 1048576) : (currentMask & ~1048576); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: StaticProp
-        /// </summary>
         public unsafe bool StaticProp
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 2097152) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 2097152) : (currentMask & ~2097152); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Crowd
-        /// </summary>
         public unsafe bool Crowd
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 4194304) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 4194304) : (currentMask & ~4194304); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Door
-        /// </summary>
         public unsafe bool Door
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 8388608) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 8388608) : (currentMask & ~8388608); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Plant
-        /// </summary>
         public unsafe bool Plant
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 16777216) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 16777216) : (currentMask & ~16777216); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Prop
-        /// </summary>
         public unsafe bool Prop
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 33554432) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 33554432) : (currentMask & ~33554432); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Character
-        /// </summary>
         public unsafe bool Character
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 67108864) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 67108864) : (currentMask & ~67108864); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: CinematicExclusive_1
-        /// </summary>
         public unsafe bool CinematicExclusive_1
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 134217728) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 134217728) : (currentMask & ~134217728); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: CinematicExclusive_2
-        /// </summary>
         public unsafe bool CinematicExclusive_2
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 268435456) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 268435456) : (currentMask & ~268435456); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: TVExclusive
-        /// </summary>
         public unsafe bool TVExclusive
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 536870912) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 536870912) : (currentMask & ~536870912); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: PhysX
-        /// </summary>
         public unsafe bool PhysX
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 1073741824) != 0; }; }

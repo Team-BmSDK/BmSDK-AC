@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMWeapon_SmashedSegment<br/>
-/// (size = 700)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMWeapon_SmashedSegment : BmSDK.Engine.KActorSpawnable, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMWeapon_SmashedSegment : BmSDK.Engine.KActorSpawnable, Bm
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_SetSegmentMesh;
-    /// <summary>
-    /// Function: SetSegmentMesh
-    /// </summary>
     public unsafe virtual void SetSegmentMesh(BmSDK.Engine.StaticMesh NewMesh, System.Numerics.Vector3 Vel, System.Numerics.Vector3 AngVel, System.Numerics.Vector3 NewLocation, BmSDK.Rotator NewRotation)
     {
         if (__fn_SetSegmentMesh?.IsValid != true) __fn_SetSegmentMesh = this.FindFunction("SetSegmentMesh", true);
@@ -97,9 +86,6 @@ public partial class RBMWeapon_SmashedSegment : BmSDK.Engine.KActorSpawnable, Bm
     }
 
     private static BmSDK.Function __fn_DestroyCheck;
-    /// <summary>
-    /// Function: DestroyCheck
-    /// </summary>
     public unsafe virtual void DestroyCheck()
     {
         if (__fn_DestroyCheck?.IsValid != true) __fn_DestroyCheck = this.FindFunction("DestroyCheck", true);

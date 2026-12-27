@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqAct_SmoothCameraTransition<br/>
-/// (size = 292)
-/// (flags = 134226066)
-/// </summary>
 public partial class RSeqAct_SmoothCameraTransition : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_SmoothCameraTransition : BmSDK.Engine.SeqAct_Latent
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RSeqAct_SmoothCameraTransition : BmSDK.Engine.SeqAct_Latent
     }
 
     private static BmSDK.Function __fn_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe virtual bool Tick(float DeltaTime)
     {
         if (__fn_Tick?.IsValid != true) __fn_Tick = this.FindFunction("Tick", true);
@@ -106,9 +92,6 @@ public partial class RSeqAct_SmoothCameraTransition : BmSDK.Engine.SeqAct_Latent
     }
 
     private static BmSDK.Function __fn_SetInitialValues;
-    /// <summary>
-    /// Function: SetInitialValues
-    /// </summary>
     public unsafe virtual bool SetInitialValues()
     {
         if (__fn_SetInitialValues?.IsValid != true) __fn_SetInitialValues = this.FindFunction("SetInitialValues", true);
@@ -118,78 +101,48 @@ public partial class RSeqAct_SmoothCameraTransition : BmSDK.Engine.SeqAct_Latent
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// FloatProperty: MoveTime
-    /// </summary>
     public unsafe float MoveTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 220); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 220); }
     }
 
-    /// <summary>
-    /// FloatProperty: CurrentMoveTime
-    /// </summary>
     public unsafe float CurrentMoveTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 224); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 224); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Camera
-    /// </summary>
     public unsafe BmSDK.Engine.CameraActor Camera
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.CameraActor>(Ptr + 228); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 228); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSeqActive
-    /// </summary>
     public unsafe bool bSeqActive
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 232) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 232); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 232); }
     }
 
-    /// <summary>
-    /// StructProperty: FinalLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 FinalLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 236);
 
-    /// <summary>
-    /// StructProperty: FinalRotation
-    /// </summary>
     public unsafe ref BmSDK.Rotator FinalRotation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 248);
 
-    /// <summary>
-    /// FloatProperty: FinalFov
-    /// </summary>
     public unsafe float FinalFov
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 260); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 260); }
     }
 
-    /// <summary>
-    /// StructProperty: StartLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 StartLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 264);
 
-    /// <summary>
-    /// StructProperty: StartRotation
-    /// </summary>
     public unsafe ref BmSDK.Rotator StartRotation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 276);
 
-    /// <summary>
-    /// FloatProperty: StartFov
-    /// </summary>
     public unsafe float StartFov
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 288); }

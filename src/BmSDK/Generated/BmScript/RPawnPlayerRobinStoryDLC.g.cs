@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RPawnPlayerRobinStoryDLC<br/>
-/// (size = 6188)
-/// (flags = 10486326)
-/// </summary>
 public partial class RPawnPlayerRobinStoryDLC : BmSDK.BmScript.RPawnPlayerRobin, BmSDK.BmScript.RRobinDLCInterface, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPawnPlayerRobinStoryDLC : BmSDK.BmScript.RPawnPlayerRobin,
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_CombatMoveInitialised;
-    /// <summary>
-    /// Function: CombatMoveInitialised
-    /// </summary>
     public unsafe override void CombatMoveInitialised(BmSDK.BmGame.RCombatMove NewMove)
     {
         if (__name_CombatMoveInitialised.Index == 0) __name_CombatMoveInitialised = new("CombatMoveInitialised");
@@ -93,9 +82,6 @@ public partial class RPawnPlayerRobinStoryDLC : BmSDK.BmScript.RPawnPlayerRobin,
     }
 
     private static BmSDK.FName __name_PlayStowStaffAnim;
-    /// <summary>
-    /// Function: PlayStowStaffAnim
-    /// </summary>
     public unsafe override bool PlayStowStaffAnim()
     {
         if (__name_PlayStowStaffAnim.Index == 0) __name_PlayStowStaffAnim = new("PlayStowStaffAnim");
@@ -106,9 +92,6 @@ public partial class RPawnPlayerRobinStoryDLC : BmSDK.BmScript.RPawnPlayerRobin,
     }
 
     private static BmSDK.FName __name_UnTouch;
-    /// <summary>
-    /// Function: UnTouch
-    /// </summary>
     public unsafe override void UnTouch(BmSDK.Engine.Actor Other)
     {
         if (__name_UnTouch.Index == 0) __name_UnTouch = new("UnTouch");
@@ -120,9 +103,6 @@ public partial class RPawnPlayerRobinStoryDLC : BmSDK.BmScript.RPawnPlayerRobin,
     }
 
     private static BmSDK.FName __name_Touch;
-    /// <summary>
-    /// Function: Touch
-    /// </summary>
     public unsafe override void Touch(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
         if (__name_Touch.Index == 0) __name_Touch = new("Touch");
@@ -137,9 +117,6 @@ public partial class RPawnPlayerRobinStoryDLC : BmSDK.BmScript.RPawnPlayerRobin,
     }
 
     private static BmSDK.FName __name_SetPersistentBallisticArmour;
-    /// <summary>
-    /// Function: SetPersistentBallisticArmour
-    /// </summary>
     public unsafe override void SetPersistentBallisticArmour(int armour)
     {
         if (__name_SetPersistentBallisticArmour.Index == 0) __name_SetPersistentBallisticArmour = new("SetPersistentBallisticArmour");
@@ -151,9 +128,6 @@ public partial class RPawnPlayerRobinStoryDLC : BmSDK.BmScript.RPawnPlayerRobin,
     }
 
     private static BmSDK.FName __name_GetPersistentBallisticArmour;
-    /// <summary>
-    /// Function: GetPersistentBallisticArmour
-    /// </summary>
     public unsafe override int GetPersistentBallisticArmour()
     {
         if (__name_GetPersistentBallisticArmour.Index == 0) __name_GetPersistentBallisticArmour = new("GetPersistentBallisticArmour");
@@ -164,9 +138,6 @@ public partial class RPawnPlayerRobinStoryDLC : BmSDK.BmScript.RPawnPlayerRobin,
     }
 
     private static BmSDK.FName __name_SetPersistentMeleeArmour;
-    /// <summary>
-    /// Function: SetPersistentMeleeArmour
-    /// </summary>
     public unsafe override void SetPersistentMeleeArmour(int armour)
     {
         if (__name_SetPersistentMeleeArmour.Index == 0) __name_SetPersistentMeleeArmour = new("SetPersistentMeleeArmour");
@@ -178,9 +149,6 @@ public partial class RPawnPlayerRobinStoryDLC : BmSDK.BmScript.RPawnPlayerRobin,
     }
 
     private static BmSDK.FName __name_GetPersistentMeleeArmour;
-    /// <summary>
-    /// Function: GetPersistentMeleeArmour
-    /// </summary>
     public unsafe override int GetPersistentMeleeArmour()
     {
         if (__name_GetPersistentMeleeArmour.Index == 0) __name_GetPersistentMeleeArmour = new("GetPersistentMeleeArmour");
@@ -191,9 +159,6 @@ public partial class RPawnPlayerRobinStoryDLC : BmSDK.BmScript.RPawnPlayerRobin,
     }
 
     private static BmSDK.FName __name_UpdatePDLCAchievement;
-    /// <summary>
-    /// Function: UpdatePDLCAchievement
-    /// </summary>
     public unsafe virtual void UpdatePDLCAchievement(int Id, int Value)
     {
         if (__name_UpdatePDLCAchievement.Index == 0) __name_UpdatePDLCAchievement = new("UpdatePDLCAchievement");
@@ -206,9 +171,6 @@ public partial class RPawnPlayerRobinStoryDLC : BmSDK.BmScript.RPawnPlayerRobin,
     }
 
     private static BmSDK.FName __name_IsPDLCAchievementDone;
-    /// <summary>
-    /// Function: IsPDLCAchievementDone
-    /// </summary>
     public unsafe virtual bool IsPDLCAchievementDone(int Id)
     {
         if (__name_IsPDLCAchievementDone.Index == 0) __name_IsPDLCAchievementDone = new("IsPDLCAchievementDone");
@@ -220,9 +182,6 @@ public partial class RPawnPlayerRobinStoryDLC : BmSDK.BmScript.RPawnPlayerRobin,
     }
 
     private static BmSDK.FName __name_CheckNewShieldBashTarget;
-    /// <summary>
-    /// Function: CheckNewShieldBashTarget
-    /// </summary>
     public unsafe virtual bool CheckNewShieldBashTarget(BmSDK.BmGame.RPawnVillain Villain)
     {
         if (__name_CheckNewShieldBashTarget.Index == 0) __name_CheckNewShieldBashTarget = new("CheckNewShieldBashTarget");
@@ -234,9 +193,6 @@ public partial class RPawnPlayerRobinStoryDLC : BmSDK.BmScript.RPawnPlayerRobin,
     }
 
     private static BmSDK.FName __name_CheckNewZipKickTarget;
-    /// <summary>
-    /// Function: CheckNewZipKickTarget
-    /// </summary>
     public unsafe virtual bool CheckNewZipKickTarget(BmSDK.BmGame.RPawnVillain Villain)
     {
         if (__name_CheckNewZipKickTarget.Index == 0) __name_CheckNewZipKickTarget = new("CheckNewZipKickTarget");
@@ -248,9 +204,6 @@ public partial class RPawnPlayerRobinStoryDLC : BmSDK.BmScript.RPawnPlayerRobin,
     }
 
     private static BmSDK.FName __name_UnlockAchievement;
-    /// <summary>
-    /// Function: UnlockAchievement
-    /// </summary>
     public unsafe virtual void UnlockAchievement(int AchievementId)
     {
         if (__name_UnlockAchievement.Index == 0) __name_UnlockAchievement = new("UnlockAchievement");
@@ -262,9 +215,6 @@ public partial class RPawnPlayerRobinStoryDLC : BmSDK.BmScript.RPawnPlayerRobin,
     }
 
     private static BmSDK.Function __fn_AddNewDLCZipKickMovesToWeaponConfig;
-    /// <summary>
-    /// Function: AddNewDLCZipKickMovesToWeaponConfig
-    /// </summary>
     public unsafe virtual void AddNewDLCZipKickMovesToWeaponConfig(BmSDK.BmGame.RWeaponConfig WeaponConfig)
     {
         if (__fn_AddNewDLCZipKickMovesToWeaponConfig?.IsValid != true) __fn_AddNewDLCZipKickMovesToWeaponConfig = this.FindFunction("AddNewDLCZipKickMovesToWeaponConfig", true);
@@ -276,9 +226,6 @@ public partial class RPawnPlayerRobinStoryDLC : BmSDK.BmScript.RPawnPlayerRobin,
     }
 
     private static BmSDK.FName __name_AddMovementMovesToWeaponConfig;
-    /// <summary>
-    /// Function: AddMovementMovesToWeaponConfig
-    /// </summary>
     public unsafe override void AddMovementMovesToWeaponConfig(BmSDK.BmGame.RWeaponConfig WeaponConfig)
     {
         if (__name_AddMovementMovesToWeaponConfig.Index == 0) __name_AddMovementMovesToWeaponConfig = new("AddMovementMovesToWeaponConfig");
@@ -290,9 +237,6 @@ public partial class RPawnPlayerRobinStoryDLC : BmSDK.BmScript.RPawnPlayerRobin,
     }
 
     private static BmSDK.FName __name_IsShieldActive;
-    /// <summary>
-    /// Function: IsShieldActive
-    /// </summary>
     public unsafe virtual bool IsShieldActive()
     {
         if (__name_IsShieldActive.Index == 0) __name_IsShieldActive = new("IsShieldActive");
@@ -303,9 +247,6 @@ public partial class RPawnPlayerRobinStoryDLC : BmSDK.BmScript.RPawnPlayerRobin,
     }
 
     private static BmSDK.FName __name_SetShieldBlocking;
-    /// <summary>
-    /// Function: SetShieldBlocking
-    /// </summary>
     public unsafe virtual void SetShieldBlocking(bool bBlock)
     {
         if (__name_SetShieldBlocking.Index == 0) __name_SetShieldBlocking = new("SetShieldBlocking");
@@ -317,9 +258,6 @@ public partial class RPawnPlayerRobinStoryDLC : BmSDK.BmScript.RPawnPlayerRobin,
     }
 
     private static BmSDK.FName __name_ClearEffects;
-    /// <summary>
-    /// Function: ClearEffects
-    /// </summary>
     public unsafe override void ClearEffects(int ThingIndex)
     {
         if (__name_ClearEffects.Index == 0) __name_ClearEffects = new("ClearEffects");
@@ -331,9 +269,6 @@ public partial class RPawnPlayerRobinStoryDLC : BmSDK.BmScript.RPawnPlayerRobin,
     }
 
     private static BmSDK.FName __name_SpawnEffectsOnThing;
-    /// <summary>
-    /// Function: SpawnEffectsOnThing
-    /// </summary>
     public unsafe override void SpawnEffectsOnThing(int ThingIndex)
     {
         if (__name_SpawnEffectsOnThing.Index == 0) __name_SpawnEffectsOnThing = new("SpawnEffectsOnThing");
@@ -345,9 +280,6 @@ public partial class RPawnPlayerRobinStoryDLC : BmSDK.BmScript.RPawnPlayerRobin,
     }
 
     private static BmSDK.FName __name_BlockedTurret;
-    /// <summary>
-    /// Function: BlockedTurret
-    /// </summary>
     public unsafe virtual bool BlockedTurret(BmSDK.Engine.Actor Turret)
     {
         if (__name_BlockedTurret.Index == 0) __name_BlockedTurret = new("BlockedTurret");
@@ -359,9 +291,6 @@ public partial class RPawnPlayerRobinStoryDLC : BmSDK.BmScript.RPawnPlayerRobin,
     }
 
     private static BmSDK.FName __name_BlockedSteamVent;
-    /// <summary>
-    /// Function: BlockedSteamVent
-    /// </summary>
     public unsafe virtual bool BlockedSteamVent(BmSDK.Engine.Actor Vent)
     {
         if (__name_BlockedSteamVent.Index == 0) __name_BlockedSteamVent = new("BlockedSteamVent");
@@ -373,9 +302,6 @@ public partial class RPawnPlayerRobinStoryDLC : BmSDK.BmScript.RPawnPlayerRobin,
     }
 
     private static BmSDK.FName __name_DamagedBy;
-    /// <summary>
-    /// Function: DamagedBy
-    /// </summary>
     public unsafe override BmSDK.BmGame.RPawnCombat.DamageResult DamagedBy(BmSDK.BmGame.RPawnCombat.FDamageInfo DmgInfo)
     {
         if (__name_DamagedBy.Index == 0) __name_DamagedBy = new("DamagedBy");
@@ -387,9 +313,6 @@ public partial class RPawnPlayerRobinStoryDLC : BmSDK.BmScript.RPawnPlayerRobin,
     }
 
     private static BmSDK.FName __name_ShotBy;
-    /// <summary>
-    /// Function: ShotBy
-    /// </summary>
     public unsafe override void ShotBy(BmSDK.BmGame.RPawnCombat.FDamageInfo DmgInfo, System.Numerics.Vector3 HitLocation = default)
     {
         if (__name_ShotBy.Index == 0) __name_ShotBy = new("ShotBy");
@@ -402,9 +325,6 @@ public partial class RPawnPlayerRobinStoryDLC : BmSDK.BmScript.RPawnPlayerRobin,
     }
 
     private static BmSDK.FName __name_CanBlockShotsFrom;
-    /// <summary>
-    /// Function: CanBlockShotsFrom
-    /// </summary>
     public unsafe virtual bool CanBlockShotsFrom(System.Numerics.Vector3 Origin, bool bCheck2DOnly = default)
     {
         if (__name_CanBlockShotsFrom.Index == 0) __name_CanBlockShotsFrom = new("CanBlockShotsFrom");
@@ -417,9 +337,6 @@ public partial class RPawnPlayerRobinStoryDLC : BmSDK.BmScript.RPawnPlayerRobin,
     }
 
     private static BmSDK.FName __name_CanBlockShotsFromDirection;
-    /// <summary>
-    /// Function: CanBlockShotsFromDirection
-    /// </summary>
     public unsafe virtual bool CanBlockShotsFromDirection(System.Numerics.Vector3 Dir, bool bCheck2DOnly)
     {
         if (__name_CanBlockShotsFromDirection.Index == 0) __name_CanBlockShotsFromDirection = new("CanBlockShotsFromDirection");
@@ -432,9 +349,6 @@ public partial class RPawnPlayerRobinStoryDLC : BmSDK.BmScript.RPawnPlayerRobin,
     }
 
     private static BmSDK.FName __name_InvestigateModeEyes;
-    /// <summary>
-    /// Function: InvestigateModeEyes
-    /// </summary>
     public unsafe override void InvestigateModeEyes(bool bOnOrOff)
     {
         if (__name_InvestigateModeEyes.Index == 0) __name_InvestigateModeEyes = new("InvestigateModeEyes");
@@ -446,9 +360,6 @@ public partial class RPawnPlayerRobinStoryDLC : BmSDK.BmScript.RPawnPlayerRobin,
     }
 
     private static BmSDK.FName __name_EyeMaterialUpdated;
-    /// <summary>
-    /// Function: EyeMaterialUpdated
-    /// </summary>
     public unsafe override void EyeMaterialUpdated()
     {
         if (__name_EyeMaterialUpdated.Index == 0) __name_EyeMaterialUpdated = new("EyeMaterialUpdated");
@@ -459,9 +370,6 @@ public partial class RPawnPlayerRobinStoryDLC : BmSDK.BmScript.RPawnPlayerRobin,
     }
 
     private static BmSDK.FName __name_AddDefaultInventory;
-    /// <summary>
-    /// Function: AddDefaultInventory
-    /// </summary>
     public unsafe override void AddDefaultInventory()
     {
         if (__name_AddDefaultInventory.Index == 0) __name_AddDefaultInventory = new("AddDefaultInventory");
@@ -471,9 +379,6 @@ public partial class RPawnPlayerRobinStoryDLC : BmSDK.BmScript.RPawnPlayerRobin,
         return;
     }
 
-    /// <summary>
-    /// Enum: PDLCProgress
-    /// </summary>
     public enum PDLCProgress : byte
     {
         PDLCP_ZipKicks = 0,
@@ -490,39 +395,24 @@ public partial class RPawnPlayerRobinStoryDLC : BmSDK.BmScript.RPawnPlayerRobin,
         PDLCP_MAX = 11,
     }
 
-    /// <summary>
-    /// StructProperty: BombOffset
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 BombOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 6136);
 
-    /// <summary>
-    /// StructProperty: BombRotation
-    /// </summary>
     public unsafe ref BmSDK.Rotator BombRotation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 6148);
 
-    /// <summary>
-    /// BoolProperty: bCheatSuperShield
-    /// </summary>
     public unsafe bool bCheatSuperShield
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 6160) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 6160); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 6160); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ZipKickTargets
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RPawnVillain> ZipKickTargets
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RPawnVillain>>(Ptr + 6164); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 6164); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ShieldBashTargets
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RPawnVillain> ShieldBashTargets
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RPawnVillain>>(Ptr + 6176); }

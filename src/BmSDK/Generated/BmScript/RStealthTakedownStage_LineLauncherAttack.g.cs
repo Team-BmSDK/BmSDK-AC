@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RStealthTakedownStage_LineLauncherAttack<br/>
-/// (size = 1032)
-/// (flags = 8388626)
-/// </summary>
 public partial class RStealthTakedownStage_LineLauncherAttack : BmSDK.BmGame.RStealthTakeDownStage, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RStealthTakedownStage_LineLauncherAttack : BmSDK.BmGame.RSt
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_FinishAttackVictim;
-    /// <summary>
-    /// Function: FinishAttackVictim
-    /// </summary>
     public unsafe override bool FinishAttackVictim()
     {
         if (__name_FinishAttackVictim.Index == 0) __name_FinishAttackVictim = new("FinishAttackVictim");
@@ -92,9 +81,6 @@ public partial class RStealthTakedownStage_LineLauncherAttack : BmSDK.BmGame.RSt
     }
 
     private static BmSDK.Function __fn_TurnOffRopes;
-    /// <summary>
-    /// Function: TurnOffRopes
-    /// </summary>
     public unsafe virtual void TurnOffRopes()
     {
         if (__fn_TurnOffRopes?.IsValid != true) __fn_TurnOffRopes = this.FindFunction("TurnOffRopes", true);
@@ -105,9 +91,6 @@ public partial class RStealthTakedownStage_LineLauncherAttack : BmSDK.BmGame.RSt
     }
 
     private static BmSDK.FName __name_GetReferencePosition;
-    /// <summary>
-    /// Function: GetReferencePosition
-    /// </summary>
     public unsafe override void GetReferencePosition(out System.Numerics.Vector3 ReferencePosition, out BmSDK.Rotator ReferenceRotation)
     {
         if (__name_GetReferencePosition.Index == 0) __name_GetReferencePosition = new("GetReferencePosition");
@@ -120,9 +103,6 @@ public partial class RStealthTakedownStage_LineLauncherAttack : BmSDK.BmGame.RSt
     }
 
     private static BmSDK.FName __name_OverrideChosenAnim;
-    /// <summary>
-    /// Function: OverrideChosenAnim
-    /// </summary>
     public unsafe override void OverrideChosenAnim(out int Anim)
     {
         if (__name_OverrideChosenAnim.Index == 0) __name_OverrideChosenAnim = new("OverrideChosenAnim");

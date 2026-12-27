@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: AnimNotify_PlayFaceFXAnim<br/>
-/// (size = 88)
-/// (flags = 12306)
+/// Play a facial animation on a character.
 /// </summary>
 public partial class AnimNotify_PlayFaceFXAnim : BmSDK.Engine.AnimNotify_Scripted, BmSDK.IGameObject
 {
@@ -79,9 +74,6 @@ public partial class AnimNotify_PlayFaceFXAnim : BmSDK.Engine.AnimNotify_Scripte
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Notify;
-    /// <summary>
-    /// Function: Notify
-    /// </summary>
     public unsafe override void Notify(BmSDK.Engine.Actor Owner, BmSDK.Engine.SkeletalMeshComponent SkelComponent)
     {
         if (__name_Notify.Index == 0) __name_Notify = new("Notify");
@@ -94,7 +86,7 @@ public partial class AnimNotify_PlayFaceFXAnim : BmSDK.Engine.AnimNotify_Scripte
     }
 
     /// <summary>
-    /// ObjectProperty: FaceFXAnimSetRef
+    /// Reference to FaceFX AnimSet package the animation is in
     /// </summary>
     public unsafe BmSDK.Engine.FaceFXAnimSet FaceFXAnimSetRef
     {
@@ -102,18 +94,12 @@ public partial class AnimNotify_PlayFaceFXAnim : BmSDK.Engine.AnimNotify_Scripte
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// StrProperty: GroupName
-    /// </summary>
     public unsafe BmSDK.FString GroupName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 48); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 48); }
     }
 
-    /// <summary>
-    /// StrProperty: AnimName
-    /// </summary>
     public unsafe BmSDK.FString AnimName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 60); }
@@ -121,7 +107,7 @@ public partial class AnimNotify_PlayFaceFXAnim : BmSDK.Engine.AnimNotify_Scripte
     }
 
     /// <summary>
-    /// ObjectProperty: SoundCueToPlay
+    /// The sound cue to play for the this animation
     /// </summary>
     public unsafe BmSDK.Engine.SoundCue SoundCueToPlay
     {
@@ -129,9 +115,6 @@ public partial class AnimNotify_PlayFaceFXAnim : BmSDK.Engine.AnimNotify_Scripte
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 72); }
     }
 
-    /// <summary>
-    /// ObjectProperty: DialogueEvent
-    /// </summary>
     public unsafe BmSDK.Engine.RDialogueEvent DialogueEvent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RDialogueEvent>(Ptr + 76); }
@@ -139,7 +122,7 @@ public partial class AnimNotify_PlayFaceFXAnim : BmSDK.Engine.AnimNotify_Scripte
     }
 
     /// <summary>
-    /// BoolProperty: bOverridePlayingAnim
+    /// If a FaceFX animation is already playing, then override if TRUE, skip is FALSE
     /// </summary>
     public unsafe bool bOverridePlayingAnim
     {
@@ -148,7 +131,7 @@ public partial class AnimNotify_PlayFaceFXAnim : BmSDK.Engine.AnimNotify_Scripte
     }
 
     /// <summary>
-    /// FloatProperty: PlayFrequency
+    /// Chance to play. 0 - 1.f
     /// </summary>
     public unsafe float PlayFrequency
     {

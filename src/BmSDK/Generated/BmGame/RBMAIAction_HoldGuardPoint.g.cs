@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMAIAction_HoldGuardPoint<br/>
-/// (size = 608)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMAIAction_HoldGuardPoint : BmSDK.BmGame.RBMAIAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMAIAction_HoldGuardPoint : BmSDK.BmGame.RBMAIAction, BmSD
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PlayRandomBark;
-    /// <summary>
-    /// Function: PlayRandomBark
-    /// </summary>
     public unsafe override bool PlayRandomBark()
     {
         if (__name_PlayRandomBark.Index == 0) __name_PlayRandomBark = new("PlayRandomBark");
@@ -92,9 +81,6 @@ public partial class RBMAIAction_HoldGuardPoint : BmSDK.BmGame.RBMAIAction, BmSD
     }
 
     private static BmSDK.Function __fn_GetGuardFlags;
-    /// <summary>
-    /// Function: GetGuardFlags
-    /// </summary>
     public unsafe virtual BmSDK.TArray<BmSDK.BmGame.RBarkFlagBase.FBarkFlag> GetGuardFlags()
     {
         if (__fn_GetGuardFlags?.IsValid != true) __fn_GetGuardFlags = this.FindFunction("GetGuardFlags", true);
@@ -105,9 +91,6 @@ public partial class RBMAIAction_HoldGuardPoint : BmSDK.BmGame.RBMAIAction, BmSD
     }
 
     private static BmSDK.Function __fn_SetWatchAim;
-    /// <summary>
-    /// Function: SetWatchAim
-    /// </summary>
     public unsafe virtual void SetWatchAim()
     {
         if (__fn_SetWatchAim?.IsValid != true) __fn_SetWatchAim = this.FindFunction("SetWatchAim", true);
@@ -118,9 +101,6 @@ public partial class RBMAIAction_HoldGuardPoint : BmSDK.BmGame.RBMAIAction, BmSD
     }
 
     private static BmSDK.Function __fn_GetGuardIdleAnim;
-    /// <summary>
-    /// Function: GetGuardIdleAnim
-    /// </summary>
     public unsafe virtual BmSDK.FName GetGuardIdleAnim()
     {
         if (__fn_GetGuardIdleAnim?.IsValid != true) __fn_GetGuardIdleAnim = this.FindFunction("GetGuardIdleAnim", true);
@@ -131,9 +111,6 @@ public partial class RBMAIAction_HoldGuardPoint : BmSDK.BmGame.RBMAIAction, BmSD
     }
 
     private static BmSDK.FName __name_ActionTick;
-    /// <summary>
-    /// Function: ActionTick
-    /// </summary>
     public unsafe override BmSDK.BmGame.RBMAIAction.ActionTickResult ActionTick(float DeltaTime)
     {
         if (__name_ActionTick.Index == 0) __name_ActionTick = new("ActionTick");
@@ -145,9 +122,6 @@ public partial class RBMAIAction_HoldGuardPoint : BmSDK.BmGame.RBMAIAction, BmSD
     }
 
     private static BmSDK.Function __fn_PlayIdleAnim;
-    /// <summary>
-    /// Function: PlayIdleAnim
-    /// </summary>
     public unsafe virtual void PlayIdleAnim(BmSDK.FName AnimName, System.Numerics.Vector3 AimLoc)
     {
         if (__fn_PlayIdleAnim?.IsValid != true) __fn_PlayIdleAnim = this.FindFunction("PlayIdleAnim", true);
@@ -160,9 +134,6 @@ public partial class RBMAIAction_HoldGuardPoint : BmSDK.BmGame.RBMAIAction, BmSD
     }
 
     private static BmSDK.Function __fn_GetNewWatchActor;
-    /// <summary>
-    /// Function: GetNewWatchActor
-    /// </summary>
     public unsafe virtual void GetNewWatchActor()
     {
         if (__fn_GetNewWatchActor?.IsValid != true) __fn_GetNewWatchActor = this.FindFunction("GetNewWatchActor", true);
@@ -173,9 +144,6 @@ public partial class RBMAIAction_HoldGuardPoint : BmSDK.BmGame.RBMAIAction, BmSD
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -186,9 +154,6 @@ public partial class RBMAIAction_HoldGuardPoint : BmSDK.BmGame.RBMAIAction, BmSD
     }
 
     private static BmSDK.Function __fn_SetGuardPoint;
-    /// <summary>
-    /// Function: SetGuardPoint
-    /// </summary>
     public unsafe virtual void SetGuardPoint(BmSDK.BmGame.RGuardPoint NewGuardPoint)
     {
         if (__fn_SetGuardPoint?.IsValid != true) __fn_SetGuardPoint = this.FindFunction("SetGuardPoint", true);
@@ -199,69 +164,45 @@ public partial class RBMAIAction_HoldGuardPoint : BmSDK.BmGame.RBMAIAction, BmSD
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: GuardPoint
-    /// </summary>
     public unsafe BmSDK.BmGame.RGuardPoint GuardPoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RGuardPoint>(Ptr + 572); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 572); }
     }
 
-    /// <summary>
-    /// ObjectProperty: WatchActor
-    /// </summary>
     public unsafe BmSDK.Engine.Actor WatchActor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 576); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 576); }
     }
 
-    /// <summary>
-    /// FloatProperty: WatchActorUpdateTimer
-    /// </summary>
     public unsafe float WatchActorUpdateTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 580); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 580); }
     }
 
-    /// <summary>
-    /// IntProperty: NumAimsBeforeAnim
-    /// </summary>
     public unsafe int NumAimsBeforeAnim
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 584); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 584); }
     }
 
-    /// <summary>
-    /// FloatProperty: ReAimTimer
-    /// </summary>
     public unsafe float ReAimTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 588); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 588); }
     }
 
-    /// <summary>
-    /// FloatProperty: WatchAimWidth
-    /// </summary>
     public unsafe float WatchAimWidth
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 592); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 592); }
     }
 
-    /// <summary>
-    /// StructProperty: IdleAnim
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId IdleAnim
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 596);
 
-    /// <summary>
-    /// NameProperty: GuardAimAtName
-    /// </summary>
     public unsafe BmSDK.FName GuardAimAtName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 600); }

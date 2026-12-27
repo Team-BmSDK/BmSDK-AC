@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RBMSeqEvent_BehaviourRoot<br/>
-/// (size = 228)
-/// (flags = 134217875)
-/// </summary>
 public partial class RBMSeqEvent_BehaviourRoot : BmSDK.Engine.SequenceEvent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

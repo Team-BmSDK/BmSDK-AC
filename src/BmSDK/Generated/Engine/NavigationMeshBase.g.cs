@@ -1,12 +1,9 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: NavigationMeshBase<br/>
-/// (size = 672)
-/// (flags = 268435584)
+/// the primary container of the mesh itself.
+/// <br/>Meshes are used for multiple purposes (obstaclemesh/navigationmesh/etc.)
+/// <br/>Meshes contain a pool of verts, a pool of polys, and a pool of edges that represent walkable connections between polys
 /// </summary>
 public partial class NavigationMeshBase : BmSDK.GameObject, BmSDK.IGameObject
 {

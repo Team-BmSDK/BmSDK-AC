@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMAIController_Lunatic<br/>
-/// (size = 1068)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMAIController_Lunatic : BmSDK.BmGame.RBMAIController, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMAIController_Lunatic : BmSDK.BmGame.RBMAIController, BmS
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_CalcVisibilityFor;
-    /// <summary>
-    /// Function: CalcVisibilityFor
-    /// </summary>
     public unsafe override BmSDK.BmGame.AlertInstance.VisibilityCategory CalcVisibilityFor(BmSDK.Engine.Actor A, System.Numerics.Vector3 CheckLocation = default, float CanSeePercent = default, System.Numerics.Vector3 LookDir = default)
     {
         if (__name_CalcVisibilityFor.Index == 0) __name_CalcVisibilityFor = new("CalcVisibilityFor");

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSubtitleLookup<br/>
-/// (size = 56)
-/// (flags = 134226066)
-/// </summary>
 public partial class RSubtitleLookup : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,33 +70,21 @@ public partial class RSubtitleLookup : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RSubtitleLookup>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ArrayProperty: Subtitles
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RSubtitleLookup.FRSubtitleLookupEntry> Subtitles
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RSubtitleLookup.FRSubtitleLookupEntry>>(Ptr + 44); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// Struct: FRSubtitleLookupEntry
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FRSubtitleLookupEntry
     {
-        /// <summary>
-        /// IntProperty: SubtitleHash
-        /// </summary>
         public unsafe int SubtitleHash
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: Subtitle
-        /// </summary>
         public unsafe BmSDK.BmGame.RSubtitle Subtitle
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSubtitle>(Ptr + 4); }; }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMWeaponNinjaChaseSword<br/>
-/// (size = 964)
-/// (flags = 8388658)
-/// </summary>
 public partial class RBMWeaponNinjaChaseSword : BmSDK.BmScript.RBMWeaponNinjaSword, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMWeaponNinjaChaseSword : BmSDK.BmScript.RBMWeaponNinjaSwo
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetMultiAttackAnimNames;
-    /// <summary>
-    /// Function: GetMultiAttackAnimNames
-    /// </summary>
     public unsafe override void GetMultiAttackAnimNames(out BmSDK.FName IntroName, out BmSDK.FName AttackName, out BmSDK.FName FailName, out BmSDK.FName CounterName, BmSDK.BmGame.RPawnPlayerCombat Player)
     {
         if (__name_GetMultiAttackAnimNames.Index == 0) __name_GetMultiAttackAnimNames = new("GetMultiAttackAnimNames");
@@ -97,9 +86,6 @@ public partial class RBMWeaponNinjaChaseSword : BmSDK.BmScript.RBMWeaponNinjaSwo
     }
 
     private static BmSDK.FName __name_CreateWeaponConfig;
-    /// <summary>
-    /// Function: CreateWeaponConfig
-    /// </summary>
     public unsafe override BmSDK.BmGame.RWeaponConfig CreateWeaponConfig(BmSDK.GameObject NewOwner)
     {
         if (__name_CreateWeaponConfig.Index == 0) __name_CreateWeaponConfig = new("CreateWeaponConfig");
@@ -111,9 +97,6 @@ public partial class RBMWeaponNinjaChaseSword : BmSDK.BmScript.RBMWeaponNinjaSwo
     }
 
     private static BmSDK.Function __fn_CreateTiredConfig;
-    /// <summary>
-    /// Function: CreateTiredConfig
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RWeaponConfig CreateTiredConfig()
     {
         if (__fn_CreateTiredConfig?.IsValid != true) __fn_CreateTiredConfig = this.FindFunction("CreateTiredConfig", true);

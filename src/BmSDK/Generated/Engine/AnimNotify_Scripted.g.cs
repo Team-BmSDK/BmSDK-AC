@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: AnimNotify_Scripted<br/>
-/// (size = 44)
-/// (flags = 134230163)
-/// </summary>
 public partial class AnimNotify_Scripted : BmSDK.Engine.AnimNotify, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class AnimNotify_Scripted : BmSDK.Engine.AnimNotify, BmSDK.IGameO
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_NotifyEnd;
-    /// <summary>
-    /// Function: NotifyEnd
-    /// </summary>
     public unsafe virtual void NotifyEnd(BmSDK.Engine.Actor Owner, BmSDK.Engine.AnimNodeSequence AnimSeqInstigator)
     {
         if (__name_NotifyEnd.Index == 0) __name_NotifyEnd = new("NotifyEnd");
@@ -89,9 +78,6 @@ public partial class AnimNotify_Scripted : BmSDK.Engine.AnimNotify, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_Notify;
-    /// <summary>
-    /// Function: Notify
-    /// </summary>
     public unsafe virtual void Notify(BmSDK.Engine.Actor Owner, BmSDK.Engine.SkeletalMeshComponent AnimSeqInstigator)
     {
         if (__name_Notify.Index == 0) __name_Notify = new("Notify");

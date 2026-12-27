@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqAct_GrappleToVantagePoint<br/>
-/// (size = 216)
-/// (flags = 134226066)
-/// </summary>
 public partial class RSeqAct_GrappleToVantagePoint : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_GrappleToVantagePoint : BmSDK.Engine.SequenceAction
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_Grapple;
-    /// <summary>
-    /// Function: Grapple
-    /// </summary>
     public unsafe virtual void Grapple()
     {
         if (__fn_Grapple?.IsValid != true) __fn_Grapple = this.FindFunction("Grapple", true);
@@ -91,36 +80,24 @@ public partial class RSeqAct_GrappleToVantagePoint : BmSDK.Engine.SequenceAction
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: TargetVantagePoint
-    /// </summary>
     public unsafe BmSDK.Engine.Actor TargetVantagePoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// ObjectProperty: teleportLocation
-    /// </summary>
     public unsafe BmSDK.Engine.Actor teleportLocation
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 208); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 208); }
     }
 
-    /// <summary>
-    /// BoolProperty: bGrappleIfAlreadyOnVantagePoint
-    /// </summary>
     public unsafe bool bGrappleIfAlreadyOnVantagePoint
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 212) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 212); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 212); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUseCamera
-    /// </summary>
     public unsafe bool bUseCamera
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 212) & 2) != 0; }

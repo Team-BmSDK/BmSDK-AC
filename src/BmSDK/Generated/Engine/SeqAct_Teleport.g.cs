@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqAct_Teleport<br/>
-/// (size = 208)
-/// (flags = 8210)
-/// </summary>
 public partial class SeqAct_Teleport : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class SeqAct_Teleport : BmSDK.Engine.SequenceAction, BmSDK.IGameO
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetDestination;
-    /// <summary>
-    /// Function: GetDestination
-    /// </summary>
     public unsafe virtual bool GetDestination(out System.Numerics.Vector3 Loc, out BmSDK.Rotator Rot)
     {
         if (__fn_GetDestination?.IsValid != true) __fn_GetDestination = this.FindFunction("GetDestination", true);
@@ -94,9 +83,6 @@ public partial class SeqAct_Teleport : BmSDK.Engine.SequenceAction, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_GetActor;
-    /// <summary>
-    /// Function: GetActor
-    /// </summary>
     public unsafe virtual BmSDK.Engine.Actor GetActor(BmSDK.GameObject Obj)
     {
         if (__fn_GetActor?.IsValid != true) __fn_GetActor = this.FindFunction("GetActor", true);
@@ -108,7 +94,7 @@ public partial class SeqAct_Teleport : BmSDK.Engine.SequenceAction, BmSDK.IGameO
     }
 
     /// <summary>
-    /// BoolProperty: bUpdateRotation
+    /// If true, actor rotation will be aligned with destination actor
     /// </summary>
     public unsafe bool bUpdateRotation
     {
@@ -116,36 +102,24 @@ public partial class SeqAct_Teleport : BmSDK.Engine.SequenceAction, BmSDK.IGameO
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 204); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDontResetCamera
-    /// </summary>
     public unsafe bool bDontResetCamera
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 204); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDontResetState
-    /// </summary>
     public unsafe bool bDontResetState
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 204); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSnapPlayerAnim
-    /// </summary>
     public unsafe bool bSnapPlayerAnim
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 204); }
     }
 
-    /// <summary>
-    /// BoolProperty: bStopAllMovement
-    /// </summary>
     public unsafe bool bStopAllMovement
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204) & 16) != 0; }

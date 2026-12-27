@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RDebugMenu<br/>
-/// (size = 632)
-/// (flags = 142606486)
-/// </summary>
 public partial class RDebugMenu : BmSDK.BmGame.RDynamicMenu, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RDebugMenu : BmSDK.BmGame.RDynamicMenu, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_RenderStatesMenu;
-    /// <summary>
-    /// Function: RenderStatesMenu
-    /// </summary>
     public unsafe virtual void RenderStatesMenu()
     {
         if (__fn_RenderStatesMenu?.IsValid != true) __fn_RenderStatesMenu = this.FindFunction("RenderStatesMenu", true);
@@ -92,9 +81,6 @@ public partial class RDebugMenu : BmSDK.BmGame.RDynamicMenu, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_RenderingDebugMenu;
-    /// <summary>
-    /// Function: RenderingDebugMenu
-    /// </summary>
     public unsafe virtual void RenderingDebugMenu()
     {
         if (__fn_RenderingDebugMenu?.IsValid != true) __fn_RenderingDebugMenu = this.FindFunction("RenderingDebugMenu", true);
@@ -105,9 +91,6 @@ public partial class RDebugMenu : BmSDK.BmGame.RDynamicMenu, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_EngineDebugMenu;
-    /// <summary>
-    /// Function: EngineDebugMenu
-    /// </summary>
     public unsafe virtual void EngineDebugMenu()
     {
         if (__fn_EngineDebugMenu?.IsValid != true) __fn_EngineDebugMenu = this.FindFunction("EngineDebugMenu", true);
@@ -118,9 +101,6 @@ public partial class RDebugMenu : BmSDK.BmGame.RDynamicMenu, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_PlayerDebugMenu;
-    /// <summary>
-    /// Function: PlayerDebugMenu
-    /// </summary>
     public unsafe virtual void PlayerDebugMenu()
     {
         if (__fn_PlayerDebugMenu?.IsValid != true) __fn_PlayerDebugMenu = this.FindFunction("PlayerDebugMenu", true);
@@ -131,9 +111,6 @@ public partial class RDebugMenu : BmSDK.BmGame.RDynamicMenu, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_RefreshPaths;
-    /// <summary>
-    /// Function: RefreshPaths
-    /// </summary>
     public unsafe virtual void RefreshPaths()
     {
         if (__fn_RefreshPaths?.IsValid != true) __fn_RefreshPaths = this.FindFunction("RefreshPaths", true);
@@ -144,9 +121,6 @@ public partial class RDebugMenu : BmSDK.BmGame.RDynamicMenu, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_DoMenu;
-    /// <summary>
-    /// Function: DoMenu
-    /// </summary>
     public unsafe override bool DoMenu(BmSDK.Engine.Canvas C, float DeltaTime)
     {
         if (__name_DoMenu.Index == 0) __name_DoMenu = new("DoMenu");
@@ -159,9 +133,6 @@ public partial class RDebugMenu : BmSDK.BmGame.RDynamicMenu, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_ShowVersionInfo;
-    /// <summary>
-    /// Function: ShowVersionInfo
-    /// </summary>
     public unsafe virtual void ShowVersionInfo()
     {
         if (__name_ShowVersionInfo.Index == 0) __name_ShowVersionInfo = new("ShowVersionInfo");
@@ -172,9 +143,6 @@ public partial class RDebugMenu : BmSDK.BmGame.RDynamicMenu, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetSubclasses;
-    /// <summary>
-    /// Function: GetSubclasses
-    /// </summary>
     public unsafe virtual BmSDK.TArray<BmSDK.Class> GetSubclasses(BmSDK.Class Superclass)
     {
         if (__fn_GetSubclasses?.IsValid != true) __fn_GetSubclasses = this.FindFunction("GetSubclasses", true);
@@ -193,9 +161,6 @@ public partial class RDebugMenu : BmSDK.BmGame.RDynamicMenu, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ConsoleCommandButton;
-    /// <summary>
-    /// Function: ConsoleCommandButton
-    /// </summary>
     public unsafe virtual void ConsoleCommandButton(BmSDK.FString MenuText, BmSDK.FString ConsoleCommand)
     {
         if (__fn_ConsoleCommandButton?.IsValid != true) __fn_ConsoleCommandButton = this.FindFunction("ConsoleCommandButton", true);
@@ -215,9 +180,6 @@ public partial class RDebugMenu : BmSDK.BmGame.RDynamicMenu, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_BreatherBufferToggle;
-    /// <summary>
-    /// Function: BreatherBufferToggle
-    /// </summary>
     public unsafe virtual void BreatherBufferToggle()
     {
         if (__fn_BreatherBufferToggle?.IsValid != true) __fn_BreatherBufferToggle = this.FindFunction("BreatherBufferToggle", true);
@@ -235,9 +197,6 @@ public partial class RDebugMenu : BmSDK.BmGame.RDynamicMenu, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetVersionInfo;
-    /// <summary>
-    /// Function: GetVersionInfo
-    /// </summary>
     public unsafe virtual BmSDK.FString GetVersionInfo()
     {
         if (__fn_GetVersionInfo?.IsValid != true) __fn_GetVersionInfo = this.FindFunction("GetVersionInfo", true);
@@ -255,9 +214,6 @@ public partial class RDebugMenu : BmSDK.BmGame.RDynamicMenu, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DoDLECMenu;
-    /// <summary>
-    /// Function: DoDLECMenu
-    /// </summary>
     public unsafe virtual void DoDLECMenu()
     {
         if (__fn_DoDLECMenu?.IsValid != true) __fn_DoDLECMenu = this.FindFunction("DoDLECMenu", true);
@@ -275,9 +231,6 @@ public partial class RDebugMenu : BmSDK.BmGame.RDynamicMenu, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DoSecuROMMenu;
-    /// <summary>
-    /// Function: DoSecuROMMenu
-    /// </summary>
     public unsafe virtual void DoSecuROMMenu()
     {
         if (__fn_DoSecuROMMenu?.IsValid != true) __fn_DoSecuROMMenu = this.FindFunction("DoSecuROMMenu", true);
@@ -295,9 +248,6 @@ public partial class RDebugMenu : BmSDK.BmGame.RDynamicMenu, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DoFrameRateLimitingSetting;
-    /// <summary>
-    /// Function: DoFrameRateLimitingSetting
-    /// </summary>
     public unsafe virtual void DoFrameRateLimitingSetting()
     {
         if (__fn_DoFrameRateLimitingSetting?.IsValid != true) __fn_DoFrameRateLimitingSetting = this.FindFunction("DoFrameRateLimitingSetting", true);
@@ -315,9 +265,6 @@ public partial class RDebugMenu : BmSDK.BmGame.RDynamicMenu, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DoFlagsMenu;
-    /// <summary>
-    /// Function: DoFlagsMenu
-    /// </summary>
     public unsafe virtual void DoFlagsMenu()
     {
         if (__fn_DoFlagsMenu?.IsValid != true) __fn_DoFlagsMenu = this.FindFunction("DoFlagsMenu", true);
@@ -335,9 +282,6 @@ public partial class RDebugMenu : BmSDK.BmGame.RDynamicMenu, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DoViewModeMenu;
-    /// <summary>
-    /// Function: DoViewModeMenu
-    /// </summary>
     public unsafe virtual void DoViewModeMenu()
     {
         if (__fn_DoViewModeMenu?.IsValid != true) __fn_DoViewModeMenu = this.FindFunction("DoViewModeMenu", true);
@@ -355,9 +299,6 @@ public partial class RDebugMenu : BmSDK.BmGame.RDynamicMenu, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DoBrightnessMenu;
-    /// <summary>
-    /// Function: DoBrightnessMenu
-    /// </summary>
     public unsafe virtual void DoBrightnessMenu()
     {
         if (__fn_DoBrightnessMenu?.IsValid != true) __fn_DoBrightnessMenu = this.FindFunction("DoBrightnessMenu", true);
@@ -375,9 +316,6 @@ public partial class RDebugMenu : BmSDK.BmGame.RDynamicMenu, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DoRenderingMenu;
-    /// <summary>
-    /// Function: DoRenderingMenu
-    /// </summary>
     public unsafe virtual void DoRenderingMenu()
     {
         if (__fn_DoRenderingMenu?.IsValid != true) __fn_DoRenderingMenu = this.FindFunction("DoRenderingMenu", true);
@@ -395,9 +333,6 @@ public partial class RDebugMenu : BmSDK.BmGame.RDynamicMenu, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DoProfileAndMemoryMenu;
-    /// <summary>
-    /// Function: DoProfileAndMemoryMenu
-    /// </summary>
     public unsafe virtual void DoProfileAndMemoryMenu()
     {
         if (__fn_DoProfileAndMemoryMenu?.IsValid != true) __fn_DoProfileAndMemoryMenu = this.FindFunction("DoProfileAndMemoryMenu", true);
@@ -415,9 +350,6 @@ public partial class RDebugMenu : BmSDK.BmGame.RDynamicMenu, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DoFPSMenu;
-    /// <summary>
-    /// Function: DoFPSMenu
-    /// </summary>
     public unsafe virtual void DoFPSMenu()
     {
         if (__fn_DoFPSMenu?.IsValid != true) __fn_DoFPSMenu = this.FindFunction("DoFPSMenu", true);
@@ -435,9 +367,6 @@ public partial class RDebugMenu : BmSDK.BmGame.RDynamicMenu, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DoDebugMenu;
-    /// <summary>
-    /// Function: DoDebugMenu
-    /// </summary>
     public unsafe virtual void DoDebugMenu()
     {
         if (__fn_DoDebugMenu?.IsValid != true) __fn_DoDebugMenu = this.FindFunction("DoDebugMenu", true);
@@ -454,54 +383,36 @@ public partial class RDebugMenu : BmSDK.BmGame.RDynamicMenu, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// IntProperty: StatIndex
-    /// </summary>
     public unsafe int StatIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 596); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 596); }
     }
 
-    /// <summary>
-    /// ArrayProperty: StatList
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> StatList
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 600); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 600); }
     }
 
-    /// <summary>
-    /// IntProperty: FlagMenuType
-    /// </summary>
     public unsafe int FlagMenuType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 612); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 612); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHideLODs
-    /// </summary>
     public unsafe bool bHideLODs
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 616) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 616); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 616); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHideFarLODs
-    /// </summary>
     public unsafe bool bHideFarLODs
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 616) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 616); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 616); }
     }
 
-    /// <summary>
-    /// ArrayProperty: FlagListTypes
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> FlagListTypes
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 620); }

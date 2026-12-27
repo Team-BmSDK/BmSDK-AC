@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAEC_BatarangReaction<br/>
-/// (size = 552)
-/// (flags = 8388626)
-/// </summary>
 public partial class RAEC_BatarangReaction : BmSDK.BmGame.RAlertEventCoordinatorBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RAEC_BatarangReaction : BmSDK.BmGame.RAlertEventCoordinator
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_ClearTestRequests;
-    /// <summary>
-    /// Function: ClearTestRequests
-    /// </summary>
     public unsafe virtual void ClearTestRequests()
     {
         if (__fn_ClearTestRequests?.IsValid != true) __fn_ClearTestRequests = this.FindFunction("ClearTestRequests", true);
@@ -92,9 +81,6 @@ public partial class RAEC_BatarangReaction : BmSDK.BmGame.RAlertEventCoordinator
     }
 
     private static BmSDK.Function __fn_GetRandomThugToSpeakIfNobodyIsRECed;
-    /// <summary>
-    /// Function: GetRandomThugToSpeakIfNobodyIsRECed
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RBMAIController GetRandomThugToSpeakIfNobodyIsRECed()
     {
         if (__fn_GetRandomThugToSpeakIfNobodyIsRECed?.IsValid != true) __fn_GetRandomThugToSpeakIfNobodyIsRECed = this.FindFunction("GetRandomThugToSpeakIfNobodyIsRECed", true);
@@ -105,9 +91,6 @@ public partial class RAEC_BatarangReaction : BmSDK.BmGame.RAlertEventCoordinator
     }
 
     private static BmSDK.Function __fn_GetRandomThugToSpeak;
-    /// <summary>
-    /// Function: GetRandomThugToSpeak
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RBMAIController GetRandomThugToSpeak()
     {
         if (__fn_GetRandomThugToSpeak?.IsValid != true) __fn_GetRandomThugToSpeak = this.FindFunction("GetRandomThugToSpeak", true);
@@ -118,9 +101,6 @@ public partial class RAEC_BatarangReaction : BmSDK.BmGame.RAlertEventCoordinator
     }
 
     private static BmSDK.Function __fn_ProcessThugSearch;
-    /// <summary>
-    /// Function: ProcessThugSearch
-    /// </summary>
     public unsafe virtual bool ProcessThugSearch(BmSDK.TArray<BmSDK.BmGame.RMultiNavHandleWrapper> TargetThugSearch, bool bUncappedDist)
     {
         if (__fn_ProcessThugSearch?.IsValid != true) __fn_ProcessThugSearch = this.FindFunction("ProcessThugSearch", true);
@@ -133,9 +113,6 @@ public partial class RAEC_BatarangReaction : BmSDK.BmGame.RAlertEventCoordinator
     }
 
     private static BmSDK.Function __fn_PawnCanSeeLastPoint;
-    /// <summary>
-    /// Function: PawnCanSeeLastPoint
-    /// </summary>
     public unsafe virtual bool PawnCanSeeLastPoint(BmSDK.BmGame.RBMPawnAI TestPawn)
     {
         if (__fn_PawnCanSeeLastPoint?.IsValid != true) __fn_PawnCanSeeLastPoint = this.FindFunction("PawnCanSeeLastPoint", true);
@@ -147,9 +124,6 @@ public partial class RAEC_BatarangReaction : BmSDK.BmGame.RAlertEventCoordinator
     }
 
     private static BmSDK.Function __fn_InitThugSearch;
-    /// <summary>
-    /// Function: InitThugSearch
-    /// </summary>
     public unsafe virtual void InitThugSearch()
     {
         if (__fn_InitThugSearch?.IsValid != true) __fn_InitThugSearch = this.FindFunction("InitThugSearch", true);
@@ -160,9 +134,6 @@ public partial class RAEC_BatarangReaction : BmSDK.BmGame.RAlertEventCoordinator
     }
 
     private static BmSDK.Function __fn_StartResponderSearch;
-    /// <summary>
-    /// Function: StartResponderSearch
-    /// </summary>
     public unsafe virtual void StartResponderSearch()
     {
         if (__fn_StartResponderSearch?.IsValid != true) __fn_StartResponderSearch = this.FindFunction("StartResponderSearch", true);
@@ -173,9 +144,6 @@ public partial class RAEC_BatarangReaction : BmSDK.BmGame.RAlertEventCoordinator
     }
 
     private static BmSDK.FName __name_ResponderSearchActive;
-    /// <summary>
-    /// Function: ResponderSearchActive
-    /// </summary>
     public unsafe virtual bool ResponderSearchActive()
     {
         if (__name_ResponderSearchActive.Index == 0) __name_ResponderSearchActive = new("ResponderSearchActive");
@@ -186,9 +154,6 @@ public partial class RAEC_BatarangReaction : BmSDK.BmGame.RAlertEventCoordinator
     }
 
     private static BmSDK.Function __fn_DoJumpReaction;
-    /// <summary>
-    /// Function: DoJumpReaction
-    /// </summary>
     public unsafe virtual void DoJumpReaction(System.Numerics.Vector3 HitLoc, System.Numerics.Vector3 ThrownFromPos, bool bThrownFromGarg, float JumpRange, int NewBRangID = default, bool bDueToBodyDrop = default, BmSDK.BmGame.RBMAIController BodyDodger = default, bool bTerrorShootStartle = default, bool bAwardRECScareMedal = default)
     {
         if (__fn_DoJumpReaction?.IsValid != true) __fn_DoJumpReaction = this.FindFunction("DoJumpReaction", true);
@@ -208,9 +173,6 @@ public partial class RAEC_BatarangReaction : BmSDK.BmGame.RAlertEventCoordinator
     }
 
     private static BmSDK.Function __fn_HasThugsReacting;
-    /// <summary>
-    /// Function: HasThugsReacting
-    /// </summary>
     public unsafe virtual bool HasThugsReacting()
     {
         if (__fn_HasThugsReacting?.IsValid != true) __fn_HasThugsReacting = this.FindFunction("HasThugsReacting", true);
@@ -221,9 +183,6 @@ public partial class RAEC_BatarangReaction : BmSDK.BmGame.RAlertEventCoordinator
     }
 
     private static BmSDK.Function __fn_ExitIntoAttack;
-    /// <summary>
-    /// Function: ExitIntoAttack
-    /// </summary>
     public unsafe virtual void ExitIntoAttack()
     {
         if (__fn_ExitIntoAttack?.IsValid != true) __fn_ExitIntoAttack = this.FindFunction("ExitIntoAttack", true);
@@ -234,9 +193,6 @@ public partial class RAEC_BatarangReaction : BmSDK.BmGame.RAlertEventCoordinator
     }
 
     private static BmSDK.Function __fn_ThugGotBatarangedOutOfFrozen;
-    /// <summary>
-    /// Function: ThugGotBatarangedOutOfFrozen
-    /// </summary>
     public unsafe virtual void ThugGotBatarangedOutOfFrozen(BmSDK.BmGame.RBMAIController NewCon)
     {
         if (__fn_ThugGotBatarangedOutOfFrozen?.IsValid != true) __fn_ThugGotBatarangedOutOfFrozen = this.FindFunction("ThugGotBatarangedOutOfFrozen", true);
@@ -248,9 +204,6 @@ public partial class RAEC_BatarangReaction : BmSDK.BmGame.RAlertEventCoordinator
     }
 
     private static BmSDK.Function __fn_ThugGotUpFromBatarang;
-    /// <summary>
-    /// Function: ThugGotUpFromBatarang
-    /// </summary>
     public unsafe virtual void ThugGotUpFromBatarang(BmSDK.BmGame.RPawnVillain TestThug)
     {
         if (__fn_ThugGotUpFromBatarang?.IsValid != true) __fn_ThugGotUpFromBatarang = this.FindFunction("ThugGotUpFromBatarang", true);
@@ -262,9 +215,6 @@ public partial class RAEC_BatarangReaction : BmSDK.BmGame.RAlertEventCoordinator
     }
 
     private static BmSDK.Function __fn_ManDownBodyDodge;
-    /// <summary>
-    /// Function: ManDownBodyDodge
-    /// </summary>
     public unsafe virtual void ManDownBodyDodge(BmSDK.BmGame.RBMAIController Dodger, System.Numerics.Vector3 HitLoc, System.Numerics.Vector3 ThrownFromPos, bool bThrownFromGarg, int LaunchID)
     {
         if (__fn_ManDownBodyDodge?.IsValid != true) __fn_ManDownBodyDodge = this.FindFunction("ManDownBodyDodge", true);
@@ -280,9 +230,6 @@ public partial class RAEC_BatarangReaction : BmSDK.BmGame.RAlertEventCoordinator
     }
 
     private static BmSDK.Function __fn_ThugHit;
-    /// <summary>
-    /// Function: ThugHit
-    /// </summary>
     public unsafe virtual void ThugHit(BmSDK.BmGame.RPawnVillain NewVictim, System.Numerics.Vector3 HitLoc, System.Numerics.Vector3 ThrownFromPos, bool bThrownFromGarg, BmSDK.BmGame.RBMAIController.BRAECReactionType Type, int NewLaunchID, bool bAwardRECScareMedal = default)
     {
         if (__fn_ThugHit?.IsValid != true) __fn_ThugHit = this.FindFunction("ThugHit", true);
@@ -300,9 +247,6 @@ public partial class RAEC_BatarangReaction : BmSDK.BmGame.RAlertEventCoordinator
     }
 
     private static BmSDK.Function __fn_MakeRicochetNoise;
-    /// <summary>
-    /// Function: MakeRicochetNoise
-    /// </summary>
     public unsafe virtual void MakeRicochetNoise(System.Numerics.Vector3 HitLoc, System.Numerics.Vector3 ThrownFromPos, bool bThrownFromGarg, BmSDK.BmGame.RBMAIController.BRAECReactionType Type, int LaunchID, bool bTerrorShootStartle = default)
     {
         if (__fn_MakeRicochetNoise?.IsValid != true) __fn_MakeRicochetNoise = this.FindFunction("MakeRicochetNoise", true);
@@ -319,9 +263,6 @@ public partial class RAEC_BatarangReaction : BmSDK.BmGame.RAlertEventCoordinator
     }
 
     private static BmSDK.Function __fn_CheckForThrowReaction;
-    /// <summary>
-    /// Function: CheckForThrowReaction
-    /// </summary>
     public unsafe virtual void CheckForThrowReaction(System.Numerics.Vector3 ThrownFromPos, BmSDK.BmGame.RBMAIController.BRAECReactionType Type, int LaunchID)
     {
         if (__fn_CheckForThrowReaction?.IsValid != true) __fn_CheckForThrowReaction = this.FindFunction("CheckForThrowReaction", true);
@@ -335,9 +276,6 @@ public partial class RAEC_BatarangReaction : BmSDK.BmGame.RAlertEventCoordinator
     }
 
     private static BmSDK.Function __fn_HandleHostageTakerReaction;
-    /// <summary>
-    /// Function: HandleHostageTakerReaction
-    /// </summary>
     public unsafe virtual void HandleHostageTakerReaction(System.Numerics.Vector3 HitLoc, float JumpRange)
     {
         if (__fn_HandleHostageTakerReaction?.IsValid != true) __fn_HandleHostageTakerReaction = this.FindFunction("HandleHostageTakerReaction", true);
@@ -350,9 +288,6 @@ public partial class RAEC_BatarangReaction : BmSDK.BmGame.RAlertEventCoordinator
     }
 
     private static BmSDK.Function __fn_GetParamsFromReactionType;
-    /// <summary>
-    /// Function: GetParamsFromReactionType
-    /// </summary>
     public unsafe virtual bool GetParamsFromReactionType(BmSDK.BmGame.RBMAIController.BRAECReactionType TestType, out float JumpRange)
     {
         if (__fn_GetParamsFromReactionType?.IsValid != true) __fn_GetParamsFromReactionType = this.FindFunction("GetParamsFromReactionType", true);
@@ -365,9 +300,6 @@ public partial class RAEC_BatarangReaction : BmSDK.BmGame.RAlertEventCoordinator
     }
 
     private static BmSDK.Function __fn_ThugSawThrow;
-    /// <summary>
-    /// Function: ThugSawThrow
-    /// </summary>
     public unsafe virtual bool ThugSawThrow(System.Numerics.Vector3 ThrownFromPos, int NewLaunchID)
     {
         if (__fn_ThugSawThrow?.IsValid != true) __fn_ThugSawThrow = this.FindFunction("ThugSawThrow", true);
@@ -380,9 +312,6 @@ public partial class RAEC_BatarangReaction : BmSDK.BmGame.RAlertEventCoordinator
     }
 
     private static BmSDK.Function __fn_UnregisterGuardAEC;
-    /// <summary>
-    /// Function: UnregisterGuardAEC
-    /// </summary>
     public unsafe virtual void UnregisterGuardAEC(BmSDK.BmGame.RAEC_Search_Sub_Guard ExGuardAEC)
     {
         if (__fn_UnregisterGuardAEC?.IsValid != true) __fn_UnregisterGuardAEC = this.FindFunction("UnregisterGuardAEC", true);
@@ -394,9 +323,6 @@ public partial class RAEC_BatarangReaction : BmSDK.BmGame.RAlertEventCoordinator
     }
 
     private static BmSDK.Function __fn_RegisterGuardAEC;
-    /// <summary>
-    /// Function: RegisterGuardAEC
-    /// </summary>
     public unsafe virtual void RegisterGuardAEC(BmSDK.BmGame.RAEC_Search_Sub_Guard NewGuardAEC)
     {
         if (__fn_RegisterGuardAEC?.IsValid != true) __fn_RegisterGuardAEC = this.FindFunction("RegisterGuardAEC", true);
@@ -408,9 +334,6 @@ public partial class RAEC_BatarangReaction : BmSDK.BmGame.RAlertEventCoordinator
     }
 
     private static BmSDK.FName __name_GetThoughts;
-    /// <summary>
-    /// Function: GetThoughts
-    /// </summary>
     public unsafe override void GetThoughts(out BmSDK.TArray<BmSDK.Engine.Actor.FThought> ThoughtList)
     {
         if (__name_GetThoughts.Index == 0) __name_GetThoughts = new("GetThoughts");
@@ -422,9 +345,6 @@ public partial class RAEC_BatarangReaction : BmSDK.BmGame.RAlertEventCoordinator
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -436,9 +356,6 @@ public partial class RAEC_BatarangReaction : BmSDK.BmGame.RAlertEventCoordinator
     }
 
     private static BmSDK.FName __name_PreStreamOut;
-    /// <summary>
-    /// Function: PreStreamOut
-    /// </summary>
     public unsafe override void PreStreamOut()
     {
         if (__name_PreStreamOut.Index == 0) __name_PreStreamOut = new("PreStreamOut");
@@ -448,135 +365,87 @@ public partial class RAEC_BatarangReaction : BmSDK.BmGame.RAlertEventCoordinator
         return;
     }
 
-    /// <summary>
-    /// StructProperty: LastImpactPoint
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 LastImpactPoint
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 452);
 
-    /// <summary>
-    /// StructProperty: LastLaunchPointActual
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 LastLaunchPointActual
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 464);
 
-    /// <summary>
-    /// StructProperty: LastLaunchPointAiming
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 LastLaunchPointAiming
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 476);
 
-    /// <summary>
-    /// IntProperty: CurrentBRangID
-    /// </summary>
     public unsafe int CurrentBRangID
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 488); }
     }
 
-    /// <summary>
-    /// BoolProperty: bShockBatarang
-    /// </summary>
     public unsafe bool bShockBatarang
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 492) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 492); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 492); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPlayedWhereFromBark
-    /// </summary>
     public unsafe bool bPlayedWhereFromBark
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 492) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 492); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 492); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHadVictim
-    /// </summary>
     public unsafe bool bHadVictim
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 492) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 492); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 492); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUrgentlyNeedMoreWatchers
-    /// </summary>
     public unsafe bool bUrgentlyNeedMoreWatchers
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 492) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 492); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 492); }
     }
 
-    /// <summary>
-    /// FloatProperty: DisperseTimer
-    /// </summary>
     public unsafe float DisperseTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 496); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 496); }
     }
 
-    /// <summary>
-    /// FloatProperty: PostGetupTimer
-    /// </summary>
     public unsafe float PostGetupTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 500); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 500); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Victim
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnVillain Victim
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnVillain>(Ptr + 504); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 504); }
     }
 
-    /// <summary>
-    /// FloatProperty: ReleaseTimer
-    /// </summary>
     public unsafe float ReleaseTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 508); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 508); }
     }
 
-    /// <summary>
-    /// ObjectProperty: APS
-    /// </summary>
     public unsafe BmSDK.BmGame.RAttackPointSearch APS
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAttackPointSearch>(Ptr + 512); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 512); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ThugSearch
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RMultiNavHandleWrapper> ThugSearch
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RMultiNavHandleWrapper>>(Ptr + 516); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 516); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ReserveThugSearch
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RMultiNavHandleWrapper> ReserveThugSearch
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RMultiNavHandleWrapper>>(Ptr + 528); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 528); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ActiveGuards
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RAEC_Search_Sub_Guard> ActiveGuards
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RAEC_Search_Sub_Guard>>(Ptr + 540); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMAIAction_SmashIcedThug<br/>
-/// (size = 580)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMAIAction_SmashIcedThug : BmSDK.BmGame.RBMAIAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMAIAction_SmashIcedThug : BmSDK.BmGame.RBMAIAction, BmSDK
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ActionTick;
-    /// <summary>
-    /// Function: ActionTick
-    /// </summary>
     public unsafe override BmSDK.BmGame.RBMAIAction.ActionTickResult ActionTick(float DeltaTime)
     {
         if (__name_ActionTick.Index == 0) __name_ActionTick = new("ActionTick");
@@ -93,9 +82,6 @@ public partial class RBMAIAction_SmashIcedThug : BmSDK.BmGame.RBMAIAction, BmSDK
     }
 
     private static BmSDK.Function __fn_ToppleFrozenThug;
-    /// <summary>
-    /// Function: ToppleFrozenThug
-    /// </summary>
     public unsafe virtual void ToppleFrozenThug()
     {
         if (__fn_ToppleFrozenThug?.IsValid != true) __fn_ToppleFrozenThug = this.FindFunction("ToppleFrozenThug", true);
@@ -106,9 +92,6 @@ public partial class RBMAIAction_SmashIcedThug : BmSDK.BmGame.RBMAIAction, BmSDK
     }
 
     private static BmSDK.Function __fn_CombatAnimHit;
-    /// <summary>
-    /// Function: CombatAnimHit
-    /// </summary>
     public unsafe virtual void CombatAnimHit()
     {
         if (__fn_CombatAnimHit?.IsValid != true) __fn_CombatAnimHit = this.FindFunction("CombatAnimHit", true);
@@ -119,9 +102,6 @@ public partial class RBMAIAction_SmashIcedThug : BmSDK.BmGame.RBMAIAction, BmSDK
     }
 
     private static BmSDK.Function __fn_StartSmashAnim;
-    /// <summary>
-    /// Function: StartSmashAnim
-    /// </summary>
     public unsafe virtual void StartSmashAnim()
     {
         if (__fn_StartSmashAnim?.IsValid != true) __fn_StartSmashAnim = this.FindFunction("StartSmashAnim", true);
@@ -132,9 +112,6 @@ public partial class RBMAIAction_SmashIcedThug : BmSDK.BmGame.RBMAIAction, BmSDK
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -144,15 +121,9 @@ public partial class RBMAIAction_SmashIcedThug : BmSDK.BmGame.RBMAIAction, BmSDK
         return;
     }
 
-    /// <summary>
-    /// StructProperty: SmashAnimID
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId SmashAnimID
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 572);
 
-    /// <summary>
-    /// ObjectProperty: ThugToFree
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnVillain ThugToFree
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnVillain>(Ptr + 576); }

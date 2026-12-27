@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RGFxMovieUI_SavingInfo<br/>
-/// (size = 660)
-/// (flags = 18)
-/// </summary>
 public partial class RGFxMovieUI_SavingInfo : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RGFxMovieUI_SavingInfo : BmSDK.BmGame.RGFxMovieUI, BmSDK.IG
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_OnBack;
-    /// <summary>
-    /// Function: OnBack
-    /// </summary>
     public unsafe override void OnBack()
     {
         if (__name_OnBack.Index == 0) __name_OnBack = new("OnBack");
@@ -92,9 +81,6 @@ public partial class RGFxMovieUI_SavingInfo : BmSDK.BmGame.RGFxMovieUI, BmSDK.IG
     }
 
     private static BmSDK.FName __name_OnClicked;
-    /// <summary>
-    /// Function: OnClicked
-    /// </summary>
     public unsafe override void OnClicked(int Id)
     {
         if (__name_OnClicked.Index == 0) __name_OnClicked = new("OnClicked");
@@ -106,9 +92,6 @@ public partial class RGFxMovieUI_SavingInfo : BmSDK.BmGame.RGFxMovieUI, BmSDK.IG
     }
 
     private static BmSDK.FName __name_Init;
-    /// <summary>
-    /// Function: Init
-    /// </summary>
     public unsafe override void Init(BmSDK.Engine.LocalPlayer LocPlay = default)
     {
         if (__name_Init.Index == 0) __name_Init = new("Init");

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RDmgType_SuperStunFinal<br/>
-/// (size = 140)
-/// (flags = 18)
-/// </summary>
 public partial class RDmgType_SuperStunFinal : BmSDK.BmGame.RDmgType_SuperStun, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ActorFactoryPhysicsAsset<br/>
-/// (size = 128)
-/// (flags = 134230166)
-/// </summary>
 public partial class ActorFactoryPhysicsAsset : BmSDK.Engine.ActorFactory, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,45 +70,30 @@ public partial class ActorFactoryPhysicsAsset : BmSDK.Engine.ActorFactory, BmSDK
         where TComponent : class, Framework.IScriptComponent<ActorFactoryPhysicsAsset>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ObjectProperty: PhysicsAsset
-    /// </summary>
     public unsafe BmSDK.Engine.PhysicsAsset PhysicsAsset
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PhysicsAsset>(Ptr + 92); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 92); }
     }
 
-    /// <summary>
-    /// ObjectProperty: SkeletalMesh
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMesh SkeletalMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMesh>(Ptr + 96); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 96); }
     }
 
-    /// <summary>
-    /// BoolProperty: bStartAwake
-    /// </summary>
     public unsafe bool bStartAwake
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 100) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 100); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 100); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDamageAppliesImpulse
-    /// </summary>
     public unsafe bool bDamageAppliesImpulse
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 100) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 100); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 100); }
     }
 
-    /// <summary>
-    /// BoolProperty: bNotifyRigidBodyCollision
-    /// </summary>
     public unsafe bool bNotifyRigidBodyCollision
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 100) & 4) != 0; }
@@ -124,7 +101,7 @@ public partial class ActorFactoryPhysicsAsset : BmSDK.Engine.ActorFactory, BmSDK
     }
 
     /// <summary>
-    /// BoolProperty: bUseCompartment
+    /// Try and use physics hardware for this spawned object.
     /// </summary>
     public unsafe bool bUseCompartment
     {
@@ -133,7 +110,7 @@ public partial class ActorFactoryPhysicsAsset : BmSDK.Engine.ActorFactory, BmSDK
     }
 
     /// <summary>
-    /// BoolProperty: bCastDynamicShadow
+    /// If false, primitive does not cast dynamic shadows.
     /// </summary>
     public unsafe bool bCastDynamicShadow
     {
@@ -141,15 +118,9 @@ public partial class ActorFactoryPhysicsAsset : BmSDK.Engine.ActorFactory, BmSDK
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 100); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 100); }
     }
 
-    /// <summary>
-    /// StructProperty: InitialVelocity
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 InitialVelocity
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 104);
 
-    /// <summary>
-    /// StructProperty: DrawScale3D
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 DrawScale3D
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 116);
 }

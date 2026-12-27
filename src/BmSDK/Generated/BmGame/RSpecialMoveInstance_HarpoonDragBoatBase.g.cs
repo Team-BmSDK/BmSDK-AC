@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RSpecialMoveInstance_HarpoonDragBoatBase<br/>
-/// (size = 656)
-/// (flags = 144703635)
-/// </summary>
 public partial class RSpecialMoveInstance_HarpoonDragBoatBase : BmSDK.BmGame.RSpecialMoveInstance_HarpoonDragObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RSpecialMoveInstance_HarpoonDragBoatBase : BmSDK.BmGame.RSp
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_UpdateConstraint;
-    /// <summary>
-    /// Function: UpdateConstraint
-    /// </summary>
     public unsafe virtual void UpdateConstraint(System.Numerics.Vector3 WorldPositionConstraint, System.Numerics.Vector3 LocalPositionConstraint, BmSDK.Engine.Actor FloatingBoat)
     {
         if (__fn_UpdateConstraint?.IsValid != true) __fn_UpdateConstraint = this.FindFunction("UpdateConstraint", true);
@@ -97,9 +86,6 @@ public partial class RSpecialMoveInstance_HarpoonDragBoatBase : BmSDK.BmGame.RSp
     }
 
     private static BmSDK.Function __fn_SetupConstraint;
-    /// <summary>
-    /// Function: SetupConstraint
-    /// </summary>
     public unsafe virtual void SetupConstraint(System.Numerics.Vector3 WorldPositionConstraint, System.Numerics.Vector3 LocalPositionConstraint, BmSDK.Engine.Actor FloatingBoat)
     {
         if (__fn_SetupConstraint?.IsValid != true) __fn_SetupConstraint = this.FindFunction("SetupConstraint", true);
@@ -119,18 +105,12 @@ public partial class RSpecialMoveInstance_HarpoonDragBoatBase : BmSDK.BmGame.RSp
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: ConstraintInstance
-    /// </summary>
     public unsafe BmSDK.Engine.RB_ConstraintInstance ConstraintInstance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RB_ConstraintInstance>(Ptr + 648); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 648); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ConstraintSetup
-    /// </summary>
     public unsafe BmSDK.BmGame.RB_ActualDistanceConstraintSetup ConstraintSetup
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RB_ActualDistanceConstraintSetup>(Ptr + 652); }

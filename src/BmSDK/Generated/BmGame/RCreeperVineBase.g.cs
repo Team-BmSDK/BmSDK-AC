@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RCreeperVineBase<br/>
-/// (size = 497)
-/// (flags = 142606483)
-/// </summary>
 public partial class RCreeperVineBase : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RCreeperVineBase : BmSDK.Engine.Actor, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_StartAttack;
-    /// <summary>
-    /// Function: StartAttack
-    /// </summary>
     public unsafe virtual void StartAttack(float DelayDuration)
     {
         if (__fn_StartAttack?.IsValid != true) __fn_StartAttack = this.FindFunction("StartAttack", true);
@@ -94,9 +83,6 @@ public partial class RCreeperVineBase : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// Enum: EVineState
-    /// </summary>
     public enum EVineState : byte
     {
         VINESTATE_PreAttack = 0,
@@ -105,123 +91,81 @@ public partial class RCreeperVineBase : BmSDK.Engine.Actor, BmSDK.IGameObject
         VINESTATE_MAX = 3,
     }
 
-    /// <summary>
-    /// ComponentProperty: VineMesh
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMeshComponent VineMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMeshComponent>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// ObjectProperty: AnimSet
-    /// </summary>
     public unsafe BmSDK.Engine.AnimSet AnimSet
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// FloatProperty: AnimTime
-    /// </summary>
     public unsafe float AnimTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 436); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 436); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaxAnimTime
-    /// </summary>
     public unsafe float MaxAnimTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 440); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 440); }
     }
 
-    /// <summary>
-    /// FloatProperty: IdleTime
-    /// </summary>
     public unsafe float IdleTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 444); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 444); }
     }
 
-    /// <summary>
-    /// FloatProperty: RateScale
-    /// </summary>
     public unsafe float RateScale
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 448); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 448); }
     }
 
-    /// <summary>
-    /// FloatProperty: AttackTime
-    /// </summary>
     public unsafe float AttackTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 452); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeTillAttackStart
-    /// </summary>
     public unsafe float TimeTillAttackStart
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 456); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 456); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeTillRetract
-    /// </summary>
     public unsafe float TimeTillRetract
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 460); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 460); }
     }
 
-    /// <summary>
-    /// ArrayProperty: VineAnims
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> VineAnims
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FName>>(Ptr + 464); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 464); }
     }
 
-    /// <summary>
-    /// StructProperty: HumpRotation
-    /// </summary>
     public unsafe ref BmSDK.Rotator HumpRotation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 476);
 
-    /// <summary>
-    /// BoolProperty: bTestAttack
-    /// </summary>
     public unsafe bool bTestAttack
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 488); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Anim
-    /// </summary>
     public unsafe BmSDK.Engine.AnimNodeSequence Anim
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimNodeSequence>(Ptr + 492); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 492); }
     }
 
-    /// <summary>
-    /// ByteProperty: State
-    /// </summary>
     public unsafe BmSDK.BmGame.RCreeperVineBase.EVineState State
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RCreeperVineBase.EVineState>(Ptr + 496); }

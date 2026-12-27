@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionScalarParameter<br/>
-/// (size = 108)
-/// (flags = 134226066)
-/// </summary>
 public partial class MaterialExpressionScalarParameter : BmSDK.Engine.MaterialExpressionParameter, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class MaterialExpressionScalarParameter : BmSDK.Engine.MaterialEx
         where TComponent : class, Framework.IScriptComponent<MaterialExpressionScalarParameter>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// FloatProperty: DefaultValue
-    /// </summary>
     public unsafe float DefaultValue
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 104); }

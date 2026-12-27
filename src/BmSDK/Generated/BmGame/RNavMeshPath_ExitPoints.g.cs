@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RNavMeshPath_ExitPoints<br/>
-/// (size = 68)
-/// (flags = 134217874)
-/// </summary>
 public partial class RNavMeshPath_ExitPoints : BmSDK.Engine.NavMeshPathConstraint, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RNavMeshPath_ExitPoints : BmSDK.Engine.NavMeshPathConstrain
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Recycle;
-    /// <summary>
-    /// Function: Recycle
-    /// </summary>
     public unsafe override void Recycle()
     {
         if (__name_Recycle.Index == 0) __name_Recycle = new("Recycle");
@@ -92,9 +81,6 @@ public partial class RNavMeshPath_ExitPoints : BmSDK.Engine.NavMeshPathConstrain
     }
 
     private static BmSDK.Function __fn_BuildExitPointList;
-    /// <summary>
-    /// Function: BuildExitPointList
-    /// </summary>
     public unsafe static void BuildExitPointList(BmSDK.Engine.NavigationHandle NavHandle, BmSDK.BmGame.RExitPoints NewExitPoint)
     {
         if (__fn_BuildExitPointList?.IsValid != true) __fn_BuildExitPointList = StaticClass().DefaultObject.FindFunction("BuildExitPointList", true);
@@ -106,9 +92,6 @@ public partial class RNavMeshPath_ExitPoints : BmSDK.Engine.NavMeshPathConstrain
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: ExitPoint
-    /// </summary>
     public unsafe BmSDK.BmGame.RExitPoints ExitPoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RExitPoints>(Ptr + 64); }

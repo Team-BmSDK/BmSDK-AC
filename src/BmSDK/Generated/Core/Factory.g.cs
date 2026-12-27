@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK;
 
 /// <summary>
-/// ABSTRACT Class: Factory<br/>
-/// (size = 96)
-/// (flags = 403)
+/// Base class for all factories
 /// </summary>
 public partial class Factory : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -73,90 +68,60 @@ public partial class Factory : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<Factory>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ClassProperty: SupportedClass
-    /// </summary>
     public unsafe BmSDK.Class SupportedClass
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(Ptr + 44); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// ClassProperty: ContextClass
-    /// </summary>
     public unsafe BmSDK.Class ContextClass
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(Ptr + 48); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 48); }
     }
 
-    /// <summary>
-    /// StrProperty: Description
-    /// </summary>
     public unsafe BmSDK.FString Description
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 52); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 52); }
     }
 
-    /// <summary>
-    /// ArrayProperty: Formats
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> Formats
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 64); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 64); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCreateNew
-    /// </summary>
     public unsafe bool bCreateNew
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 76); }
     }
 
-    /// <summary>
-    /// BoolProperty: bEditAfterNew
-    /// </summary>
     public unsafe bool bEditAfterNew
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 76); }
     }
 
-    /// <summary>
-    /// BoolProperty: bEditorImport
-    /// </summary>
     public unsafe bool bEditorImport
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 76); }
     }
 
-    /// <summary>
-    /// BoolProperty: bText
-    /// </summary>
     public unsafe bool bText
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 76); }
     }
 
-    /// <summary>
-    /// BoolProperty: ExcludeFromAutoImport
-    /// </summary>
     public unsafe bool ExcludeFromAutoImport
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 76); }
     }
 
-    /// <summary>
-    /// IntProperty: AutoPriority
-    /// </summary>
     public unsafe int AutoPriority
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 80); }
@@ -164,7 +129,7 @@ public partial class Factory : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: ValidGameNames
+    /// List of game names that this factory can be used for (if empty, all games valid)
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> ValidGameNames
     {

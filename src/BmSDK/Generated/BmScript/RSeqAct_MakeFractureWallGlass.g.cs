@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSeqAct_MakeFractureWallGlass<br/>
-/// (size = 216)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_MakeFractureWallGlass : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_MakeFractureWallGlass : BmSDK.Engine.SequenceAction
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -91,9 +80,6 @@ public partial class RSeqAct_MakeFractureWallGlass : BmSDK.Engine.SequenceAction
         return;
     }
 
-    /// <summary>
-    /// ArrayProperty: WALLS
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RFractureWallBase> WALLS
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RFractureWallBase>>(Ptr + 204); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: DistributionVectorConstant<br/>
-/// (size = 81)
-/// (flags = 134230162)
-/// </summary>
 public partial class DistributionVectorConstant : BmSDK.DistributionVector, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,13 +71,13 @@ public partial class DistributionVectorConstant : BmSDK.DistributionVector, BmSD
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: Constant
+    /// This vector will be returned for all input times.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 Constant
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 64);
 
     /// <summary>
-    /// BoolProperty: bLockAxes
+    /// If true, X == Y == Z ie. only one degree of freedom. If false, each axis is picked independently.
     /// </summary>
     public unsafe bool bLockAxes
     {
@@ -93,9 +85,6 @@ public partial class DistributionVectorConstant : BmSDK.DistributionVector, BmSD
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 76); }
     }
 
-    /// <summary>
-    /// ByteProperty: LockedAxes
-    /// </summary>
     public unsafe BmSDK.DistributionVector.EDistributionVectorLockFlags LockedAxes
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.DistributionVector.EDistributionVectorLockFlags>(Ptr + 80); }

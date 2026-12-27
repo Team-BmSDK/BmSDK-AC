@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCinematicPlayerCharacter<br/>
-/// (size = 604)
-/// (flags = 142606994)
-/// </summary>
 public partial class RCinematicPlayerCharacter : BmSDK.BmGame.RCinematicActor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCinematicPlayerCharacter : BmSDK.BmGame.RCinematicActor, B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_RefreshDamageLevel;
-    /// <summary>
-    /// Function: RefreshDamageLevel
-    /// </summary>
     public unsafe virtual void RefreshDamageLevel(BmSDK.FName PlayerCharacterName)
     {
         if (__fn_RefreshDamageLevel?.IsValid != true) __fn_RefreshDamageLevel = this.FindFunction("RefreshDamageLevel", true);
@@ -100,9 +89,6 @@ public partial class RCinematicPlayerCharacter : BmSDK.BmGame.RCinematicActor, B
     }
 
     private static BmSDK.Function __fn_DetachPlayerMesh;
-    /// <summary>
-    /// Function: DetachPlayerMesh
-    /// </summary>
     public unsafe virtual void DetachPlayerMesh()
     {
         if (__fn_DetachPlayerMesh?.IsValid != true) __fn_DetachPlayerMesh = this.FindFunction("DetachPlayerMesh", true);
@@ -120,9 +106,6 @@ public partial class RCinematicPlayerCharacter : BmSDK.BmGame.RCinematicActor, B
     }
 
     private static BmSDK.Function __fn_BlockOnPlayerMeshAttached;
-    /// <summary>
-    /// Function: BlockOnPlayerMeshAttached
-    /// </summary>
     public unsafe virtual void BlockOnPlayerMeshAttached()
     {
         if (__fn_BlockOnPlayerMeshAttached?.IsValid != true) __fn_BlockOnPlayerMeshAttached = this.FindFunction("BlockOnPlayerMeshAttached", true);
@@ -140,9 +123,6 @@ public partial class RCinematicPlayerCharacter : BmSDK.BmGame.RCinematicActor, B
     }
 
     private static BmSDK.Function __fn_CancelAttachPlayerMesh;
-    /// <summary>
-    /// Function: CancelAttachPlayerMesh
-    /// </summary>
     public unsafe virtual void CancelAttachPlayerMesh()
     {
         if (__fn_CancelAttachPlayerMesh?.IsValid != true) __fn_CancelAttachPlayerMesh = this.FindFunction("CancelAttachPlayerMesh", true);
@@ -160,9 +140,6 @@ public partial class RCinematicPlayerCharacter : BmSDK.BmGame.RCinematicActor, B
     }
 
     private static BmSDK.Function __fn_AttachPlayerMesh;
-    /// <summary>
-    /// Function: AttachPlayerMesh
-    /// </summary>
     public unsafe virtual void AttachPlayerMesh()
     {
         if (__fn_AttachPlayerMesh?.IsValid != true) __fn_AttachPlayerMesh = this.FindFunction("AttachPlayerMesh", true);
@@ -180,9 +157,6 @@ public partial class RCinematicPlayerCharacter : BmSDK.BmGame.RCinematicActor, B
     }
 
     private static BmSDK.FName __name_BeginAnimControl;
-    /// <summary>
-    /// Function: BeginAnimControl
-    /// </summary>
     public unsafe override void BeginAnimControl(BmSDK.Engine.InterpGroup InInterpGroup)
     {
         if (__name_BeginAnimControl.Index == 0) __name_BeginAnimControl = new("BeginAnimControl");
@@ -194,9 +168,6 @@ public partial class RCinematicPlayerCharacter : BmSDK.BmGame.RCinematicActor, B
     }
 
     private static BmSDK.FName __name_Destroyed;
-    /// <summary>
-    /// Function: Destroyed
-    /// </summary>
     public unsafe override void Destroyed()
     {
         if (__name_Destroyed.Index == 0) __name_Destroyed = new("Destroyed");
@@ -207,9 +178,6 @@ public partial class RCinematicPlayerCharacter : BmSDK.BmGame.RCinematicActor, B
     }
 
     private static BmSDK.FName __name_PreStreamOut;
-    /// <summary>
-    /// Function: PreStreamOut
-    /// </summary>
     public unsafe override void PreStreamOut()
     {
         if (__name_PreStreamOut.Index == 0) __name_PreStreamOut = new("PreStreamOut");
@@ -220,9 +188,6 @@ public partial class RCinematicPlayerCharacter : BmSDK.BmGame.RCinematicActor, B
     }
 
     private static BmSDK.FName __name_PreBeginPlay;
-    /// <summary>
-    /// Function: PreBeginPlay
-    /// </summary>
     public unsafe override void PreBeginPlay()
     {
         if (__name_PreBeginPlay.Index == 0) __name_PreBeginPlay = new("PreBeginPlay");
@@ -232,54 +197,36 @@ public partial class RCinematicPlayerCharacter : BmSDK.BmGame.RCinematicActor, B
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: NoDynamicMeshSwap
-    /// </summary>
     public unsafe bool NoDynamicMeshSwap
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 580); }
     }
 
-    /// <summary>
-    /// BoolProperty: NoDynamicMeshSwapExtra1
-    /// </summary>
     public unsafe bool NoDynamicMeshSwapExtra1
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 580); }
     }
 
-    /// <summary>
-    /// BoolProperty: NoDynamicMeshSwapExtra2
-    /// </summary>
     public unsafe bool NoDynamicMeshSwapExtra2
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 580); }
     }
 
-    /// <summary>
-    /// StrProperty: EquivalentPlayableCharacter
-    /// </summary>
     public unsafe BmSDK.FString EquivalentPlayableCharacter
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 584); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 584); }
     }
 
-    /// <summary>
-    /// ObjectProperty: CharacterMeshData
-    /// </summary>
     public unsafe BmSDK.BmGame.RAddContentPlayerCharacterMesh CharacterMeshData
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAddContentPlayerCharacterMesh>(Ptr + 596); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 596); }
     }
 
-    /// <summary>
-    /// IntProperty: IsDynamicMesh
-    /// </summary>
     public unsafe int IsDynamicMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 600); }

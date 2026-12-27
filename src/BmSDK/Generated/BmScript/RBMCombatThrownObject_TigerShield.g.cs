@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMCombatThrownObject_TigerShield<br/>
-/// (size = 720)
-/// (flags = 8389138)
-/// </summary>
 public partial class RBMCombatThrownObject_TigerShield : BmSDK.BmScript.RBMCombatThrownObject_Shield, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

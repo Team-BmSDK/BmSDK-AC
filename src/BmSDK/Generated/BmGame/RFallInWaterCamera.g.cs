@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RFallInWaterCamera<br/>
-/// (size = 908)
-/// (flags = 144704146)
-/// </summary>
 public partial class RFallInWaterCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RFallInWaterCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGame
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_UpdateTrackingPosition;
-    /// <summary>
-    /// Function: UpdateTrackingPosition
-    /// </summary>
     public unsafe virtual void UpdateTrackingPosition(float DeltaTime)
     {
         if (__fn_UpdateTrackingPosition?.IsValid != true) __fn_UpdateTrackingPosition = this.FindFunction("UpdateTrackingPosition", true);
@@ -100,9 +89,6 @@ public partial class RFallInWaterCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGame
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -114,9 +100,6 @@ public partial class RFallInWaterCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_FinishWaterCamera;
-    /// <summary>
-    /// Function: FinishWaterCamera
-    /// </summary>
     public unsafe virtual void FinishWaterCamera(bool InstantFinish = default)
     {
         if (__fn_FinishWaterCamera?.IsValid != true) __fn_FinishWaterCamera = this.FindFunction("FinishWaterCamera", true);
@@ -128,9 +111,6 @@ public partial class RFallInWaterCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_SetupWaterCamera;
-    /// <summary>
-    /// Function: SetupWaterCamera
-    /// </summary>
     public unsafe virtual void SetupWaterCamera(BmSDK.BmGame.RPlayerController PC, bool bTracking = default)
     {
         if (__fn_SetupWaterCamera?.IsValid != true) __fn_SetupWaterCamera = this.FindFunction("SetupWaterCamera", true);
@@ -142,48 +122,30 @@ public partial class RFallInWaterCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGame
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: TrackingPlayer
-    /// </summary>
     public unsafe BmSDK.BmGame.RPlayerController TrackingPlayer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPlayerController>(Ptr + 864); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 864); }
     }
 
-    /// <summary>
-    /// BoolProperty: Tracking
-    /// </summary>
     public unsafe bool Tracking
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 868) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 868); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 868); }
     }
 
-    /// <summary>
-    /// BoolProperty: BlendingBack
-    /// </summary>
     public unsafe bool BlendingBack
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 868) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 868); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 868); }
     }
 
-    /// <summary>
-    /// StructProperty: TrackingOffset
-    /// </summary>
     public unsafe ref BmSDK.Rotator TrackingOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 872);
 
-    /// <summary>
-    /// StructProperty: TrackingLocationOffset
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 TrackingLocationOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 884);
 
-    /// <summary>
-    /// StructProperty: TrackingLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 TrackingLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 896);
 }

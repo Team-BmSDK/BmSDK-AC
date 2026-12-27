@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: RInstancedStaticMeshActor<br/>
-/// (size = 444)
-/// (flags = 142606994)
-/// </summary>
 public partial class RInstancedStaticMeshActor : BmSDK.Engine.StaticMeshActorBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class RInstancedStaticMeshActor : BmSDK.Engine.StaticMeshActorBas
         where TComponent : class, Framework.IScriptComponent<RInstancedStaticMeshActor>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ArrayProperty: InstancedComponents
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.InstancedStaticMeshComponent> InstancedComponents
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.InstancedStaticMeshComponent>>(Ptr + 432); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqVar_External<br/>
-/// (size = 144)
-/// (flags = 134217874)
-/// </summary>
 public partial class SeqVar_External : BmSDK.Engine.SequenceVariable, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class SeqVar_External : BmSDK.Engine.SequenceVariable, BmSDK.IGam
         where TComponent : class, Framework.IScriptComponent<SeqVar_External>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ClassProperty: ExpectedType
-    /// </summary>
     public unsafe BmSDK.Class ExpectedType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(Ptr + 128); }
@@ -88,7 +77,7 @@ public partial class SeqVar_External : BmSDK.Engine.SequenceVariable, BmSDK.IGam
     }
 
     /// <summary>
-    /// StrProperty: VariableLabel
+    /// Name of the variable link to create on the parent sequence
     /// </summary>
     public unsafe BmSDK.FString VariableLabel
     {

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: UIInteraction<br/>
-/// (size = 336)
-/// (flags = 134217886)
+/// Controls the UI system.
 /// </summary>
 public partial class UIInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
 {
@@ -80,7 +75,7 @@ public partial class UIInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
 
     private static BmSDK.FName __name_NotifyGameSessionEnded;
     /// <summary>
-    /// Function: NotifyGameSessionEnded
+    /// Called when the current map is being unloaded. Cleans up any references which would prevent garbage collection.
     /// </summary>
     public unsafe override void NotifyGameSessionEnded()
     {
@@ -93,8 +88,14 @@ public partial class UIInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_IsGamepadConnected;
     /// <summary>
-    /// Function: IsGamepadConnected
+    /// Check whether a gamepad is connected and turned on.
     /// </summary>
+    /// <param name="ControllerId">
+    /// the id of the gamepad to check
+    /// </param>
+    /// <returns>
+    /// TRUE if the gamepad with the specified id is connected.
+    /// </returns>
     public unsafe static bool IsGamepadConnected(int ControllerId)
     {
         if (__fn_IsGamepadConnected?.IsValid != true) __fn_IsGamepadConnected = StaticClass().DefaultObject.FindFunction("IsGamepadConnected", true);
@@ -106,9 +107,9 @@ public partial class UIInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IsLoggedIn;
-    /// <summary>
-    /// Function: IsLoggedIn
-    /// </summary>
+    /// <returns>
+    /// Returns whether or not the specified player is logged in at all.
+    /// </returns>
     public unsafe static bool IsLoggedIn(int ControllerId, bool bRequireOnlineLogin = default)
     {
         if (__fn_IsLoggedIn?.IsValid != true) __fn_IsLoggedIn = StaticClass().DefaultObject.FindFunction("IsLoggedIn", true);
@@ -121,9 +122,9 @@ public partial class UIInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetLoginStatus;
-    /// <summary>
-    /// Function: GetLoginStatus
-    /// </summary>
+    /// <returns>
+    /// Returns the current login status for the specified controller id.
+    /// </returns>
     public unsafe static BmSDK.Engine.OnlineSubsystem.ELoginStatus GetLoginStatus(int ControllerId)
     {
         if (__fn_GetLoginStatus?.IsValid != true) __fn_GetLoginStatus = StaticClass().DefaultObject.FindFunction("GetLoginStatus", true);
@@ -136,8 +137,14 @@ public partial class UIInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
 
     private static BmSDK.FName __name_NotifyPlayerRemoved;
     /// <summary>
-    /// Function: NotifyPlayerRemoved
+    /// Called when a player has been removed from the list of active players (i.e. split-screen players)
     /// </summary>
+    /// <param name="PlayerIndex">
+    /// the index [into the GamePlayers array] where the player was located
+    /// </param>
+    /// <param name="RemovedPlayer">
+    /// the player that was removed
+    /// </param>
     public unsafe override void NotifyPlayerRemoved(int PlayerIndex, BmSDK.Engine.LocalPlayer RemovedPlayer)
     {
         if (__name_NotifyPlayerRemoved.Index == 0) __name_NotifyPlayerRemoved = new("NotifyPlayerRemoved");
@@ -151,8 +158,14 @@ public partial class UIInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
 
     private static BmSDK.FName __name_NotifyPlayerAdded;
     /// <summary>
-    /// Function: NotifyPlayerAdded
+    /// Called when a new player has been added to the list of active players (i.e. split-screen join)
     /// </summary>
+    /// <param name="PlayerIndex">
+    /// the index [into the GamePlayers array] where the player was inserted
+    /// </param>
+    /// <param name="AddedPlayer">
+    /// the player that was added
+    /// </param>
     public unsafe override void NotifyPlayerAdded(int PlayerIndex, BmSDK.Engine.LocalPlayer AddedPlayer)
     {
         if (__name_NotifyPlayerAdded.Index == 0) __name_NotifyPlayerAdded = new("NotifyPlayerAdded");
@@ -166,8 +179,11 @@ public partial class UIInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetDataStoreClient;
     /// <summary>
-    /// Function: GetDataStoreClient
+    /// Returns a reference to the global data store client, if it exists.
     /// </summary>
+    /// <returns>
+    /// the global data store client for the game.
+    /// </returns>
     public unsafe static BmSDK.Engine.DataStoreClient GetDataStoreClient()
     {
         if (__fn_GetDataStoreClient?.IsValid != true) __fn_GetDataStoreClient = StaticClass().DefaultObject.FindFunction("GetDataStoreClient", true);
@@ -186,8 +202,14 @@ public partial class UIInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetPlayerIndex;
     /// <summary>
-    /// Function: GetPlayerIndex
+    /// Retrieves the index (into the Engine.GamePlayers array) for the player which has the ControllerId specified
     /// </summary>
+    /// <param name="ControllerId">
+    /// the gamepad index of the player to search for
+    /// </param>
+    /// <returns>
+    /// the index [into the Engine.GamePlayers array] for the player that has the ControllerId specified, or INDEX_NONE if no players have that ControllerId
+    /// </returns>
     public unsafe static int GetPlayerIndex(int ControllerId)
     {
         if (__fn_GetPlayerIndex?.IsValid != true) __fn_GetPlayerIndex = StaticClass().DefaultObject.FindFunction("GetPlayerIndex", true);
@@ -207,7 +229,7 @@ public partial class UIInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetPlayerCount;
     /// <summary>
-    /// Function: GetPlayerCount
+    /// Returns the number of players currently active.
     /// </summary>
     public unsafe static int GetPlayerCount()
     {
@@ -226,13 +248,13 @@ public partial class UIInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FUIAxisEmulationData
+    /// Contains parameters for emulating button presses using axis input.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 20)]
     public partial record struct FUIAxisEmulationData
     {
         /// <summary>
-        /// NameProperty: CurrentRepeatKey
+        /// The name of the axis input key that is currently being held. Used to determine which type of input event to simulate (i.e. IE_Pressed, IE_Released, IE_Repeat)
         /// </summary>
         public unsafe BmSDK.FName CurrentRepeatKey
         {
@@ -241,7 +263,7 @@ public partial class UIInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: NextRepeatTime
+        /// The time (in seconds since the process started) when the next simulated input event will be generated.
         /// </summary>
         public unsafe double NextRepeatTime
         {
@@ -250,7 +272,7 @@ public partial class UIInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bEnabled
+        /// Determines whether to emulate button presses.
         /// </summary>
         public unsafe bool bEnabled
         {
@@ -260,13 +282,13 @@ public partial class UIInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FUIKeyRepeatData
+    /// Tracks information relevant to simulating IE_Repeat input events.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FUIKeyRepeatData
     {
         /// <summary>
-        /// NameProperty: CurrentRepeatKey
+        /// The name of the axis input key that is currently being held. Used to determine which type of input event to simulate (i.e. IE_Pressed, IE_Released, IE_Repeat)
         /// </summary>
         public unsafe BmSDK.FName CurrentRepeatKey
         {
@@ -275,7 +297,7 @@ public partial class UIInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: NextRepeatTime
+        /// The time (in seconds since the process started) when the next simulated input event will be generated.
         /// </summary>
         public unsafe double NextRepeatTime
         {
@@ -284,27 +306,18 @@ public partial class UIInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// StructProperty: VfTable_FExec
-    /// </summary>
     public unsafe System.IntPtr VfTable_FExec
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 96); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 96); }
     }
 
-    /// <summary>
-    /// StructProperty: VfTable_FGlobalDataStoreClientManager
-    /// </summary>
     public unsafe System.IntPtr VfTable_FGlobalDataStoreClientManager
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 100); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 100); }
     }
 
-    /// <summary>
-    /// StructProperty: VfTable_FCallbackEventDevice
-    /// </summary>
     public unsafe System.IntPtr VfTable_FCallbackEventDevice
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 104); }
@@ -312,7 +325,7 @@ public partial class UIInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: UIManager
+    /// The UI Manager - Acts as the interface between the UIInteraction and the active scenes
     /// </summary>
     public unsafe BmSDK.Engine.UIManager UIManager
     {
@@ -321,7 +334,7 @@ public partial class UIInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ClassProperty: UIManagerClass
+    /// The class of UIManager to instantiate
     /// </summary>
     public unsafe BmSDK.Class UIManagerClass
     {
@@ -330,7 +343,7 @@ public partial class UIInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ClassProperty: SceneClientClass
+    /// the class to use for the scene client
     /// </summary>
     public unsafe BmSDK.Class SceneClientClass
     {
@@ -339,7 +352,7 @@ public partial class UIInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: SceneClient
+    /// Acts as the interface between the UIInteraction and the active scenes.
     /// </summary>
     public unsafe BmSDK.Engine.GameUISceneClient SceneClient
     {
@@ -348,7 +361,7 @@ public partial class UIInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: SupportedDoubleClickKeys
+    /// list of keys that can trigger double-click events
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> SupportedDoubleClickKeys
     {
@@ -357,7 +370,7 @@ public partial class UIInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: DataStoreManager
+    /// Manages all persistent global data stores. Created when UIInteraction is initialized using the value of GEngine.DataStoreClientClass.
     /// </summary>
     public unsafe BmSDK.Engine.DataStoreClient DataStoreManager
     {
@@ -366,7 +379,7 @@ public partial class UIInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bProcessInput
+    /// Indicates whether there are any active scenes capable of processing input. Set in UpdateInputProcessingStatus, based on whether there are any active scenes which are capable of processing input.
     /// </summary>
     public unsafe bool bProcessInput
     {
@@ -375,7 +388,7 @@ public partial class UIInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: UIJoystickDeadZone
+    /// The amount of movement required before the UI will process a joystick's axis input.
     /// </summary>
     public unsafe float UIJoystickDeadZone
     {
@@ -384,7 +397,7 @@ public partial class UIInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: UIAxisMultiplier
+    /// Mouse &amp; joystick axis input will be multiplied by this amount in the UI system. Higher values make the cursor move faster.
     /// </summary>
     public unsafe float UIAxisMultiplier
     {
@@ -393,7 +406,7 @@ public partial class UIInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: AxisRepeatDelay
+    /// The amount of time (in seconds) to wait between generating simulated button presses from axis input.
     /// </summary>
     public unsafe float AxisRepeatDelay
     {
@@ -402,7 +415,7 @@ public partial class UIInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: MouseButtonRepeatDelay
+    /// The amount of time (in seconds) to wait between generating repeat events for mouse buttons (which are not handled by windows).
     /// </summary>
     public unsafe float MouseButtonRepeatDelay
     {
@@ -411,7 +424,7 @@ public partial class UIInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: DoubleClickTriggerSeconds
+    /// The maximum amount of time (in seconds) that can pass between a key press and key release in order to trigger a double-click event
     /// </summary>
     public unsafe float DoubleClickTriggerSeconds
     {
@@ -420,7 +433,7 @@ public partial class UIInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: DoubleClickPixelTolerance
+    /// The maximum number of pixels to allow between the current mouse position and the last click's mouse position for a double-click event to be triggered
     /// </summary>
     public unsafe int DoubleClickPixelTolerance
     {
@@ -429,13 +442,13 @@ public partial class UIInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: MouseButtonRepeatInfo
+    /// Tracks the mouse button that is currently being held down for simulating repeat input events.
     /// </summary>
     public unsafe ref BmSDK.Engine.UIInteraction.FUIKeyRepeatData MouseButtonRepeatInfo
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.UIInteraction.FUIKeyRepeatData>(Ptr + 168);
 
     /// <summary>
-    /// ArrayProperty: ConfiguredAxisEmulationDefinitions
+    /// Default button press emulation definitions for gamepad and joystick axis input keys.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.UIRoot.FUIAxisEmulationDefinition> ConfiguredAxisEmulationDefinitions
     {
@@ -444,7 +457,7 @@ public partial class UIInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// MapProperty: AxisEmulationDefinitions
+    /// Runtime mapping of the axis button-press emulation configurations. Built in UIInteraction::InitializeAxisInputEmulations() based on the values retrieved from ConfiguredAxisEmulationDefinitions.
     /// </summary>
     public unsafe BmSDK.TMap<object, object> /* TODO */ AxisEmulationDefinitions
     {
@@ -453,27 +466,27 @@ public partial class UIInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// InlineArray{StructProperty}: AxisInputEmulation
+    /// Tracks the axis key-press emulation data for all players in the game.
     /// </summary>
     public InlineArray<BmSDK.Engine.UIInteraction.FUIAxisEmulationData> AxisInputEmulation => new(4, Ptr + 256, 20, this);
 
     /// <summary>
-    /// StructProperty: AxisInputEmulation
+    /// Tracks the axis key-press emulation data for all players in the game.
     /// </summary>
     public unsafe ref BmSDK.Engine.UIInteraction.FUIAxisEmulationData AxisInputEmulation_0
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.UIInteraction.FUIAxisEmulationData>(Ptr + 256);
     /// <summary>
-    /// StructProperty: AxisInputEmulation
+    /// Tracks the axis key-press emulation data for all players in the game.
     /// </summary>
     public unsafe ref BmSDK.Engine.UIInteraction.FUIAxisEmulationData AxisInputEmulation_1
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.UIInteraction.FUIAxisEmulationData>(Ptr + 276);
     /// <summary>
-    /// StructProperty: AxisInputEmulation
+    /// Tracks the axis key-press emulation data for all players in the game.
     /// </summary>
     public unsafe ref BmSDK.Engine.UIInteraction.FUIAxisEmulationData AxisInputEmulation_2
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.UIInteraction.FUIAxisEmulationData>(Ptr + 296);
     /// <summary>
-    /// StructProperty: AxisInputEmulation
+    /// Tracks the axis key-press emulation data for all players in the game.
     /// </summary>
     public unsafe ref BmSDK.Engine.UIInteraction.FUIAxisEmulationData AxisInputEmulation_3
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.UIInteraction.FUIAxisEmulationData>(Ptr + 316);

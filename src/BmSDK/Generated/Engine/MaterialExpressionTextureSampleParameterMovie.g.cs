@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: MaterialExpressionTextureSampleParameterMovie<br/>
-/// (size = 136)
-/// (flags = 134226066)
+/// Movie texture paramater for material instance
 /// </summary>
 public partial class MaterialExpressionTextureSampleParameterMovie : BmSDK.Engine.MaterialExpressionTextureSampleParameter, BmSDK.IGameObject
 {

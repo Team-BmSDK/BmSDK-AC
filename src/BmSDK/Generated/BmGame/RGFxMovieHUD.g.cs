@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RGFxMovieHUD<br/>
-/// (size = 536)
-/// (flags = 18)
-/// </summary>
 public partial class RGFxMovieHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RGFxMovieHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_ShowCredits;
-    /// <summary>
-    /// Function: ShowCredits
-    /// </summary>
     public unsafe virtual void ShowCredits(float Delay, BmSDK.TArray<BmSDK.FString> CreditList)
     {
         if (__fn_ShowCredits?.IsValid != true) __fn_ShowCredits = this.FindFunction("ShowCredits", true);
@@ -94,9 +83,6 @@ public partial class RGFxMovieHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ShowCreditsAS;
-    /// <summary>
-    /// Function: ShowCreditsAS
-    /// </summary>
     public unsafe virtual void ShowCreditsAS(float Delay)
     {
         if (__fn_ShowCreditsAS?.IsValid != true) __fn_ShowCreditsAS = this.FindFunction("ShowCreditsAS", true);
@@ -108,9 +94,6 @@ public partial class RGFxMovieHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ObjectivesPromptCallback;
-    /// <summary>
-    /// Function: ObjectivesPromptCallback
-    /// </summary>
     public unsafe virtual BmSDK.FString ObjectivesPromptCallback(BmSDK.FString KeyType)
     {
         if (__fn_ObjectivesPromptCallback?.IsValid != true) __fn_ObjectivesPromptCallback = this.FindFunction("ObjectivesPromptCallback", true);
@@ -122,9 +105,6 @@ public partial class RGFxMovieHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ShowRiddle;
-    /// <summary>
-    /// Function: ShowRiddle
-    /// </summary>
     public unsafe virtual void ShowRiddle(bool bShow, BmSDK.FString RiddleText)
     {
         if (__fn_ShowRiddle?.IsValid != true) __fn_ShowRiddle = this.FindFunction("ShowRiddle", true);
@@ -137,9 +117,6 @@ public partial class RGFxMovieHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetZoomMode;
-    /// <summary>
-    /// Function: SetZoomMode
-    /// </summary>
     public unsafe virtual void SetZoomMode(bool bEnabled, float HeadAngle)
     {
         if (__fn_SetZoomMode?.IsValid != true) __fn_SetZoomMode = this.FindFunction("SetZoomMode", true);
@@ -152,9 +129,6 @@ public partial class RGFxMovieHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ShowCritical;
-    /// <summary>
-    /// Function: ShowCritical
-    /// </summary>
     public unsafe virtual void ShowCritical()
     {
         if (__fn_ShowCritical?.IsValid != true) __fn_ShowCritical = this.FindFunction("ShowCritical", true);
@@ -165,9 +139,6 @@ public partial class RGFxMovieHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetCombo;
-    /// <summary>
-    /// Function: SetCombo
-    /// </summary>
     public unsafe virtual void SetCombo(int Value, bool bPowerUp)
     {
         if (__fn_SetCombo?.IsValid != true) __fn_SetCombo = this.FindFunction("SetCombo", true);
@@ -180,9 +151,6 @@ public partial class RGFxMovieHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ShowLevelUp;
-    /// <summary>
-    /// Function: ShowLevelUp
-    /// </summary>
     public unsafe virtual void ShowLevelUp(bool bShow)
     {
         if (__fn_ShowLevelUp?.IsValid != true) __fn_ShowLevelUp = this.FindFunction("ShowLevelUp", true);
@@ -194,9 +162,6 @@ public partial class RGFxMovieHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ShowLevelUpTrigger;
-    /// <summary>
-    /// Function: ShowLevelUpTrigger
-    /// </summary>
     public unsafe virtual void ShowLevelUpTrigger(bool bShow)
     {
         if (__fn_ShowLevelUpTrigger?.IsValid != true) __fn_ShowLevelUpTrigger = this.FindFunction("ShowLevelUpTrigger", true);
@@ -208,9 +173,6 @@ public partial class RGFxMovieHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ShowXPBar;
-    /// <summary>
-    /// Function: ShowXPBar
-    /// </summary>
     public unsafe virtual void ShowXPBar(bool bShow)
     {
         if (__fn_ShowXPBar?.IsValid != true) __fn_ShowXPBar = this.FindFunction("ShowXPBar", true);
@@ -222,9 +184,6 @@ public partial class RGFxMovieHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetXPBarTarget;
-    /// <summary>
-    /// Function: SetXPBarTarget
-    /// </summary>
     public unsafe virtual void SetXPBarTarget(int Current, int Maximum)
     {
         if (__fn_SetXPBarTarget?.IsValid != true) __fn_SetXPBarTarget = this.FindFunction("SetXPBarTarget", true);
@@ -237,9 +196,6 @@ public partial class RGFxMovieHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetXPBarCurrent;
-    /// <summary>
-    /// Function: SetXPBarCurrent
-    /// </summary>
     public unsafe virtual void SetXPBarCurrent(int Current, int Maximum)
     {
         if (__fn_SetXPBarCurrent?.IsValid != true) __fn_SetXPBarCurrent = this.FindFunction("SetXPBarCurrent", true);
@@ -252,9 +208,6 @@ public partial class RGFxMovieHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ShowHealthBar;
-    /// <summary>
-    /// Function: ShowHealthBar
-    /// </summary>
     public unsafe virtual void ShowHealthBar(bool bShow)
     {
         if (__fn_ShowHealthBar?.IsValid != true) __fn_ShowHealthBar = this.FindFunction("ShowHealthBar", true);
@@ -266,9 +219,6 @@ public partial class RGFxMovieHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetHealthBar;
-    /// <summary>
-    /// Function: SetHealthBar
-    /// </summary>
     public unsafe virtual void SetHealthBar(int Current, int Maximum)
     {
         if (__fn_SetHealthBar?.IsValid != true) __fn_SetHealthBar = this.FindFunction("SetHealthBar", true);
@@ -281,9 +231,6 @@ public partial class RGFxMovieHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_InitHealthBar;
-    /// <summary>
-    /// Function: InitHealthBar
-    /// </summary>
     public unsafe virtual void InitHealthBar(int Current, int Maximum)
     {
         if (__fn_InitHealthBar?.IsValid != true) __fn_InitHealthBar = this.FindFunction("InitHealthBar", true);
@@ -296,9 +243,6 @@ public partial class RGFxMovieHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_QueueXPMessage;
-    /// <summary>
-    /// Function: QueueXPMessage
-    /// </summary>
     public unsafe virtual void QueueXPMessage(BmSDK.FString Title, BmSDK.FString Message, float HoldDuration)
     {
         if (__fn_QueueXPMessage?.IsValid != true) __fn_QueueXPMessage = this.FindFunction("QueueXPMessage", true);
@@ -312,9 +256,6 @@ public partial class RGFxMovieHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_MarkXPBarAsFull;
-    /// <summary>
-    /// Function: MarkXPBarAsFull
-    /// </summary>
     public unsafe virtual void MarkXPBarAsFull(bool bIsFull)
     {
         if (__fn_MarkXPBarAsFull?.IsValid != true) __fn_MarkXPBarAsFull = this.FindFunction("MarkXPBarAsFull", true);
@@ -326,9 +267,6 @@ public partial class RGFxMovieHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_Init;
-    /// <summary>
-    /// Function: Init
-    /// </summary>
     public unsafe override void Init(BmSDK.Engine.LocalPlayer LocPlay = default)
     {
         if (__name_Init.Index == 0) __name_Init = new("Init");
@@ -339,9 +277,6 @@ public partial class RGFxMovieHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// Enum: ObjIcon
-    /// </summary>
     public enum ObjIcon : byte
     {
         OI_Arrow = 0,
@@ -356,9 +291,6 @@ public partial class RGFxMovieHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObject
         OI_MAX = 9,
     }
 
-    /// <summary>
-    /// Enum: JustifyText
-    /// </summary>
     public enum JustifyText : byte
     {
         JT_Left = 0,
@@ -368,108 +300,72 @@ public partial class RGFxMovieHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObject
         JT_MAX = 4,
     }
 
-    /// <summary>
-    /// ObjectProperty: ObjectivesEvent
-    /// </summary>
     public unsafe BmSDK.Engine.AkEvent ObjectivesEvent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 496); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 496); }
     }
 
-    /// <summary>
-    /// ObjectProperty: FadeEvent
-    /// </summary>
     public unsafe BmSDK.Engine.AkEvent FadeEvent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 500); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 500); }
     }
 
-    /// <summary>
-    /// ObjectProperty: HUDEvent
-    /// </summary>
     public unsafe BmSDK.Engine.AkEvent HUDEvent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 504); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 504); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSurpressLevelupSound
-    /// </summary>
     public unsafe bool bSurpressLevelupSound
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 508) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 508); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 508); }
     }
 
-    /// <summary>
-    /// BoolProperty: bXPBarFull
-    /// </summary>
     public unsafe bool bXPBarFull
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 508) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 508); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 508); }
     }
 
-    /// <summary>
-    /// BoolProperty: Anytime_bVisible
-    /// </summary>
     public unsafe bool Anytime_bVisible
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 508) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 508); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 508); }
     }
 
-    /// <summary>
-    /// BoolProperty: Anytime_bRestart
-    /// </summary>
     public unsafe bool Anytime_bRestart
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 508) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 508); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 508); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUseSplitScreenPrompts
-    /// </summary>
     public unsafe bool bUseSplitScreenPrompts
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 508) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 508); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 508); }
     }
 
-    /// <summary>
-    /// FloatProperty: Anytime_X
-    /// </summary>
     public unsafe float Anytime_X
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 512); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 512); }
     }
 
-    /// <summary>
-    /// FloatProperty: Anytime_Y
-    /// </summary>
     public unsafe float Anytime_Y
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 516); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 516); }
     }
 
-    /// <summary>
-    /// FloatProperty: Anytime_Depth
-    /// </summary>
     public unsafe float Anytime_Depth
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 520); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 520); }
     }
 
-    /// <summary>
-    /// StrProperty: Anytime_AnimName
-    /// </summary>
     public unsafe BmSDK.FString Anytime_AnimName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 524); }

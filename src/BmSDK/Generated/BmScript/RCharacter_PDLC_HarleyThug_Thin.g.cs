@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RCharacter_PDLC_HarleyThug_Thin<br/>
-/// (size = 432)
-/// (flags = 18)
-/// </summary>
 public partial class RCharacter_PDLC_HarleyThug_Thin : BmSDK.BmGame.RCharacter_PDLC_HarleyThugBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

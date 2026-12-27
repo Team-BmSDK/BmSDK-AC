@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMBehaviour_FreezeBlastHitClayDrone<br/>
-/// (size = 440)
-/// (flags = 8210)
-/// </summary>
 public partial class RBMBehaviour_FreezeBlastHitClayDrone : BmSDK.BmGame.RBMBehaviour_FreezeBlastHit, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMBehaviour_FreezeBlastHitClayDrone : BmSDK.BmGame.RBMBeha
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_ActivateFreezeMats;
-    /// <summary>
-    /// Function: ActivateFreezeMats
-    /// </summary>
     public unsafe virtual void ActivateFreezeMats()
     {
         if (__fn_ActivateFreezeMats?.IsValid != true) __fn_ActivateFreezeMats = this.FindFunction("ActivateFreezeMats", true);
@@ -92,9 +81,6 @@ public partial class RBMBehaviour_FreezeBlastHitClayDrone : BmSDK.BmGame.RBMBeha
     }
 
     private static BmSDK.FName __name_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe override void Initialise(BmSDK.BmGame.RPawnPlayer Instigator, System.Numerics.Vector3 HitNorm, bool bInstantFreeze = default, BmSDK.BmGame.RFreezeSprayProjectile Proj = default, bool bShouldAlwaysRagdoll = default)
     {
         if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");
@@ -109,9 +95,6 @@ public partial class RBMBehaviour_FreezeBlastHitClayDrone : BmSDK.BmGame.RBMBeha
         return;
     }
 
-    /// <summary>
-    /// FloatProperty: TimeTillProjExplode
-    /// </summary>
     public unsafe float TimeTillProjExplode
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 436); }

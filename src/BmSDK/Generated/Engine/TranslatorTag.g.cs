@@ -1,12 +1,9 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: TranslatorTag<br/>
-/// (size = 52)
-/// (flags = 134217874)
+/// A TranslatorTag is part of the system that translates text with embedded tags. E.g.: Press &lt;Controller:GBA_POI/&gt; to look at point of interest. In this example, 'Controller' is a tag, and we want it to process GBA_POI. The Controller TranslatorTag would look up the controls for the associated player and return a text representation of the control.
+/// <para/>
+/// See TranslationContext for more info.
 /// </summary>
 public partial class TranslatorTag : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -79,7 +76,8 @@ public partial class TranslatorTag : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// NameProperty: Tag
+    /// The Tag that this Translator handles.
+    /// <br/>E.g. In the case of &lt;Controller:GBA_POI/&gt; the tag is 'Controller'.
     /// </summary>
     public unsafe BmSDK.FName Tag
     {

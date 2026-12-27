@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMBehaviour_CombatLunatic<br/>
-/// (size = 828)
-/// (flags = 8210)
-/// </summary>
 public partial class RBMBehaviour_CombatLunatic : BmSDK.BmGame.RBMBehaviour_CombatAI, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMBehaviour_CombatLunatic : BmSDK.BmGame.RBMBehaviour_Comb
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetPossibleMoves;
-    /// <summary>
-    /// Function: GetPossibleMoves
-    /// </summary>
     public unsafe override void GetPossibleMoves(out BmSDK.TArray<BmSDK.Class> PossibleMoves)
     {
         if (__name_GetPossibleMoves.Index == 0) __name_GetPossibleMoves = new("GetPossibleMoves");
@@ -93,9 +82,6 @@ public partial class RBMBehaviour_CombatLunatic : BmSDK.BmGame.RBMBehaviour_Comb
     }
 
     private static BmSDK.Function __fn_ShouldAttackTargetPawn;
-    /// <summary>
-    /// Function: ShouldAttackTargetPawn
-    /// </summary>
     public unsafe virtual bool ShouldAttackTargetPawn()
     {
         if (__fn_ShouldAttackTargetPawn?.IsValid != true) __fn_ShouldAttackTargetPawn = this.FindFunction("ShouldAttackTargetPawn", true);
@@ -106,9 +92,6 @@ public partial class RBMBehaviour_CombatLunatic : BmSDK.BmGame.RBMBehaviour_Comb
     }
 
     private static BmSDK.FName __name_GetAttackPriority;
-    /// <summary>
-    /// Function: GetAttackPriority
-    /// </summary>
     public unsafe override int GetAttackPriority(bool bForceAttack)
     {
         if (__name_GetAttackPriority.Index == 0) __name_GetAttackPriority = new("GetAttackPriority");
@@ -120,9 +103,6 @@ public partial class RBMBehaviour_CombatLunatic : BmSDK.BmGame.RBMBehaviour_Comb
     }
 
     private static BmSDK.Function __fn_CheckForAttackOrExit;
-    /// <summary>
-    /// Function: CheckForAttackOrExit
-    /// </summary>
     public unsafe virtual bool CheckForAttackOrExit()
     {
         if (__fn_CheckForAttackOrExit?.IsValid != true) __fn_CheckForAttackOrExit = this.FindFunction("CheckForAttackOrExit", true);
@@ -133,9 +113,6 @@ public partial class RBMBehaviour_CombatLunatic : BmSDK.BmGame.RBMBehaviour_Comb
     }
 
     private static BmSDK.Function __fn_PlayTauntAnim;
-    /// <summary>
-    /// Function: PlayTauntAnim
-    /// </summary>
     public unsafe virtual void PlayTauntAnim(BmSDK.FName TauntAnimName, BmSDK.Engine.AnimSet TauntAnimset = default)
     {
         if (__fn_PlayTauntAnim?.IsValid != true) __fn_PlayTauntAnim = this.FindFunction("PlayTauntAnim", true);
@@ -148,9 +125,6 @@ public partial class RBMBehaviour_CombatLunatic : BmSDK.BmGame.RBMBehaviour_Comb
     }
 
     private static BmSDK.FName __name_HasClearPathToCombat;
-    /// <summary>
-    /// Function: HasClearPathToCombat
-    /// </summary>
     public unsafe override bool HasClearPathToCombat(bool bForceCheck = default, bool bDefaultValue = default, bool bForceCheckOnActualPosition = default)
     {
         if (__name_HasClearPathToCombat.Index == 0) __name_HasClearPathToCombat = new("HasClearPathToCombat");
@@ -164,9 +138,6 @@ public partial class RBMBehaviour_CombatLunatic : BmSDK.BmGame.RBMBehaviour_Comb
     }
 
     private static BmSDK.FName __name_OnBeginInterrupt;
-    /// <summary>
-    /// Function: OnBeginInterrupt
-    /// </summary>
     public unsafe override void OnBeginInterrupt()
     {
         if (__name_OnBeginInterrupt.Index == 0) __name_OnBeginInterrupt = new("OnBeginInterrupt");
@@ -177,9 +148,6 @@ public partial class RBMBehaviour_CombatLunatic : BmSDK.BmGame.RBMBehaviour_Comb
     }
 
     private static BmSDK.FName __name_GetTauntMoveStance;
-    /// <summary>
-    /// Function: GetTauntMoveStance
-    /// </summary>
     public unsafe override BmSDK.FName GetTauntMoveStance()
     {
         if (__name_GetTauntMoveStance.Index == 0) __name_GetTauntMoveStance = new("GetTauntMoveStance");
@@ -190,9 +158,6 @@ public partial class RBMBehaviour_CombatLunatic : BmSDK.BmGame.RBMBehaviour_Comb
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -204,9 +169,6 @@ public partial class RBMBehaviour_CombatLunatic : BmSDK.BmGame.RBMBehaviour_Comb
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -216,9 +178,6 @@ public partial class RBMBehaviour_CombatLunatic : BmSDK.BmGame.RBMBehaviour_Comb
         return;
     }
 
-    /// <summary>
-    /// Enum: LunaticMoveState
-    /// </summary>
     public enum LunaticMoveState : byte
     {
         LMS_Walk = 0,
@@ -229,84 +188,54 @@ public partial class RBMBehaviour_CombatLunatic : BmSDK.BmGame.RBMBehaviour_Comb
         LMS_Max = 5,
     }
 
-    /// <summary>
-    /// StructProperty: JumpId
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId JumpId
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 764);
 
-    /// <summary>
-    /// FloatProperty: TauntTimer
-    /// </summary>
     public unsafe float TauntTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 768); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 768); }
     }
 
-    /// <summary>
-    /// FloatProperty: TooCloseTime
-    /// </summary>
     public unsafe float TooCloseTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 772); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 772); }
     }
 
-    /// <summary>
-    /// FloatProperty: SpawnTime
-    /// </summary>
     public unsafe float SpawnTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 776); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 776); }
     }
 
-    /// <summary>
-    /// NameProperty: JumpMoveStance
-    /// </summary>
     public unsafe BmSDK.FName JumpMoveStance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 780); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 780); }
     }
 
-    /// <summary>
-    /// NameProperty: WalkMoveStance
-    /// </summary>
     public unsafe BmSDK.FName WalkMoveStance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 788); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 788); }
     }
 
-    /// <summary>
-    /// NameProperty: RelaxedStance
-    /// </summary>
     public unsafe BmSDK.FName RelaxedStance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 796); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 796); }
     }
 
-    /// <summary>
-    /// ByteProperty: MoveState
-    /// </summary>
     public unsafe BmSDK.BmScript.RBMBehaviour_CombatLunatic.LunaticMoveState MoveState
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RBMBehaviour_CombatLunatic.LunaticMoveState>(Ptr + 804); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 804); }
     }
 
-    /// <summary>
-    /// StructProperty: JumpDest
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 JumpDest
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 808);
 
-    /// <summary>
-    /// NameProperty: JumpAnim
-    /// </summary>
     public unsafe BmSDK.FName JumpAnim
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 820); }

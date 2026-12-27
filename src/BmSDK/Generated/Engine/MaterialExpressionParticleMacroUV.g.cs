@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: MaterialExpressionParticleMacroUV<br/>
-/// (size = 96)
-/// (flags = 134217874)
+/// This UV node generates texture coordinates in view space centered on the particle system's MacroUVPosition, with tiling controlled by the particle system's MacroUVRadius. It is useful for mapping a 'macro' noise texture in a continuous manner onto all particles of a particle system.
 /// </summary>
 public partial class MaterialExpressionParticleMacroUV : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class MaterialExpressionParticleMacroUV : BmSDK.Engine.MaterialEx
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// BoolProperty: bUseViewSpace
+    /// Whether to calculate the UVs in View space, which gives a slightly different UV position based on depth and creates a parallax effect, at the cost of texture swimming.
     /// </summary>
     public unsafe bool bUseViewSpace
     {

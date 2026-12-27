@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: ActorComponent<br/>
-/// (size = 70)
-/// (flags = 403)
-/// </summary>
 public partial class ActorComponent : BmSDK.Component, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -75,7 +67,7 @@ public partial class ActorComponent : BmSDK.Component, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_DetachFromAny;
     /// <summary>
-    /// Function: DetachFromAny
+    /// detaches the component from whatever it's attached to
     /// </summary>
     public unsafe virtual void DetachFromAny()
     {
@@ -94,9 +86,6 @@ public partial class ActorComponent : BmSDK.Component, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_QueueReattach;
-    /// <summary>
-    /// Function: QueueReattach
-    /// </summary>
     public unsafe virtual void QueueReattach(bool bTransformOnly)
     {
         if (__fn_QueueReattach?.IsValid != true) __fn_QueueReattach = this.FindFunction("QueueReattach", true);
@@ -116,8 +105,12 @@ public partial class ActorComponent : BmSDK.Component, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ForceUpdate;
     /// <summary>
-    /// Function: ForceUpdate
+    /// force this component to be updated right now
+    /// <br/>component must be directly attached to its Owner (not attached to another component)
     /// </summary>
+    /// <param name="bTransformOnly">
+    /// if true, only update transform, otherwise do a full reattachment
+    /// </param>
     public unsafe virtual void ForceUpdate(bool bTransformOnly)
     {
         if (__fn_ForceUpdate?.IsValid != true) __fn_ForceUpdate = this.FindFunction("ForceUpdate", true);
@@ -137,7 +130,8 @@ public partial class ActorComponent : BmSDK.Component, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetComponentRBFixed;
     /// <summary>
-    /// Function: SetComponentRBFixed
+    /// Sets whether or not the physics for this object should be 'fixed' (ie kinematic) or allowed to move with dynamics. If bFixed is true, all bodies within this component will be fixed.
+    /// <br/>If bFixed is false, bodies will be set back to the default defined by their BodySetup.
     /// </summary>
     public unsafe virtual void SetComponentRBFixed(bool bFixed)
     {
@@ -158,7 +152,7 @@ public partial class ActorComponent : BmSDK.Component, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetTickGroup;
     /// <summary>
-    /// Function: SetTickGroup
+    /// Changes the ticking group for this component
     /// </summary>
     public unsafe virtual void SetTickGroup(BmSDK.GameObject.ETickingGroup NewTickGroup)
     {
@@ -177,36 +171,24 @@ public partial class ActorComponent : BmSDK.Component, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// StructProperty: Scene
-    /// </summary>
     public unsafe System.IntPtr Scene
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 56); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 56); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Owner
-    /// </summary>
     public unsafe BmSDK.Engine.Actor Owner
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 60); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 60); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAttached
-    /// </summary>
     public unsafe bool bAttached
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 64) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 64); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 64); }
     }
 
-    /// <summary>
-    /// BoolProperty: bTickInEditor
-    /// </summary>
     public unsafe bool bTickInEditor
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 64) & 2) != 0; }
@@ -214,7 +196,7 @@ public partial class ActorComponent : BmSDK.Component, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bNeedsReattach
+    /// Is this component in need of an update?
     /// </summary>
     public unsafe bool bNeedsReattach
     {
@@ -223,7 +205,7 @@ public partial class ActorComponent : BmSDK.Component, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bNeedsUpdateTransform
+    /// Is this component's transform in need of an update?
     /// </summary>
     public unsafe bool bNeedsUpdateTransform
     {
@@ -231,18 +213,12 @@ public partial class ActorComponent : BmSDK.Component, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 64); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 64); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDisableTick
-    /// </summary>
     public unsafe bool bDisableTick
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 64) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 64); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 64); }
     }
 
-    /// <summary>
-    /// BoolProperty: bLevelHidden
-    /// </summary>
     public unsafe bool bLevelHidden
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 64) & 32) != 0; }
@@ -250,7 +226,7 @@ public partial class ActorComponent : BmSDK.Component, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ByteProperty: TickGroup
+    /// The ticking group this component belongs to
     /// </summary>
     public unsafe BmSDK.GameObject.ETickingGroup TickGroup
     {
@@ -258,9 +234,6 @@ public partial class ActorComponent : BmSDK.Component, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 68); }
     }
 
-    /// <summary>
-    /// ByteProperty: ComponentArrayPriority
-    /// </summary>
     public unsafe byte ComponentArrayPriority
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 69); }

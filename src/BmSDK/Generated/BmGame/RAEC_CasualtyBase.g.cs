@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RAEC_CasualtyBase<br/>
-/// (size = 461)
-/// (flags = 8388627)
-/// </summary>
 public partial class RAEC_CasualtyBase : BmSDK.BmGame.RAlertEventCoordinatorBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RAEC_CasualtyBase : BmSDK.BmGame.RAlertEventCoordinatorBase
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_ScreamNoReaction;
-    /// <summary>
-    /// Function: ScreamNoReaction
-    /// </summary>
     public unsafe virtual void ScreamNoReaction(BmSDK.BmGame.RBMAIController.CasualtyScreamReason ScreamReason)
     {
         if (__fn_ScreamNoReaction?.IsValid != true) __fn_ScreamNoReaction = this.FindFunction("ScreamNoReaction", true);
@@ -88,9 +77,6 @@ public partial class RAEC_CasualtyBase : BmSDK.BmGame.RAlertEventCoordinatorBase
     }
 
     private static BmSDK.Function __fn_GetTagForForewarning;
-    /// <summary>
-    /// Function: GetTagForForewarning
-    /// </summary>
     public unsafe virtual BmSDK.FString GetTagForForewarning()
     {
         if (__fn_GetTagForForewarning?.IsValid != true) __fn_GetTagForForewarning = this.FindFunction("GetTagForForewarning", true);
@@ -101,9 +87,6 @@ public partial class RAEC_CasualtyBase : BmSDK.BmGame.RAlertEventCoordinatorBase
     }
 
     private static BmSDK.FName __name_SonicBatarangTakedown;
-    /// <summary>
-    /// Function: SonicBatarangTakedown
-    /// </summary>
     public unsafe virtual void SonicBatarangTakedown()
     {
         if (__name_SonicBatarangTakedown.Index == 0) __name_SonicBatarangTakedown = new("SonicBatarangTakedown");
@@ -114,9 +97,6 @@ public partial class RAEC_CasualtyBase : BmSDK.BmGame.RAlertEventCoordinatorBase
     }
 
     private static BmSDK.FName __name_PostCutNotify;
-    /// <summary>
-    /// Function: PostCutNotify
-    /// </summary>
     public unsafe virtual void PostCutNotify(System.Numerics.Vector3 ImpactLoc)
     {
         if (__name_PostCutNotify.Index == 0) __name_PostCutNotify = new("PostCutNotify");
@@ -128,9 +108,6 @@ public partial class RAEC_CasualtyBase : BmSDK.BmGame.RAlertEventCoordinatorBase
     }
 
     private static BmSDK.FName __name_PawnTakenDown;
-    /// <summary>
-    /// Function: PawnTakenDown
-    /// </summary>
     public unsafe virtual void PawnTakenDown()
     {
         if (__name_PawnTakenDown.Index == 0) __name_PawnTakenDown = new("PawnTakenDown");
@@ -141,9 +118,6 @@ public partial class RAEC_CasualtyBase : BmSDK.BmGame.RAlertEventCoordinatorBase
     }
 
     private static BmSDK.FName __name_NotifyRopeCut;
-    /// <summary>
-    /// Function: NotifyRopeCut
-    /// </summary>
     public unsafe virtual void NotifyRopeCut(BmSDK.BmGame.RBatarangProjectile Brang)
     {
         if (__name_NotifyRopeCut.Index == 0) __name_NotifyRopeCut = new("NotifyRopeCut");
@@ -155,9 +129,6 @@ public partial class RAEC_CasualtyBase : BmSDK.BmGame.RAlertEventCoordinatorBase
     }
 
     private static BmSDK.FName __name_VillainScreamed;
-    /// <summary>
-    /// Function: VillainScreamed
-    /// </summary>
     public unsafe virtual void VillainScreamed(BmSDK.BmGame.RBMAIController.CasualtyScreamReason ScreamReason)
     {
         if (__name_VillainScreamed.Index == 0) __name_VillainScreamed = new("VillainScreamed");
@@ -169,9 +140,6 @@ public partial class RAEC_CasualtyBase : BmSDK.BmGame.RAlertEventCoordinatorBase
     }
 
     private static BmSDK.FName __name_CasFound;
-    /// <summary>
-    /// Function: CasFound
-    /// </summary>
     public unsafe virtual void CasFound(BmSDK.BmGame.RBMAIController Spotter)
     {
         if (__name_CasFound.Index == 0) __name_CasFound = new("CasFound");
@@ -182,36 +150,24 @@ public partial class RAEC_CasualtyBase : BmSDK.BmGame.RAlertEventCoordinatorBase
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: Casualty
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnVillain Casualty
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnVillain>(Ptr + 452); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPlayedManDown
-    /// </summary>
     public unsafe bool bPlayedManDown
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 456) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 456); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 456); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDiscoverForewarned
-    /// </summary>
     public unsafe bool bDiscoverForewarned
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 456) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 456); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 456); }
     }
 
-    /// <summary>
-    /// ByteProperty: ForewarningType
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMAIController.CasualtyScreamReason ForewarningType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMAIController.CasualtyScreamReason>(Ptr + 460); }

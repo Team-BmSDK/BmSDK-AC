@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RPawnBossVenomHenchmenSlowRide<br/>
-/// (size = 3892)
-/// (flags = 10485814)
-/// </summary>
 public partial class RPawnBossVenomHenchmenSlowRide : BmSDK.BmScript.RPawnBossVenomHenchmen, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class RPawnBossVenomHenchmenSlowRide : BmSDK.BmScript.RPawnBossVe
         where TComponent : class, Framework.IScriptComponent<RPawnBossVenomHenchmenSlowRide>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// IntProperty: NumTimesToRIde
-    /// </summary>
     public unsafe int NumTimesToRIde
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3888); }

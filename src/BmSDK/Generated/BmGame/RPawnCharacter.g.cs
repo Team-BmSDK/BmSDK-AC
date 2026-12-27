@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RPawnCharacter<br/>
-/// (size = 1836)
-/// (flags = 142606519)
-/// </summary>
 public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_IsNavMeshClearOfObstacles;
-    /// <summary>
-    /// Function: IsNavMeshClearOfObstacles
-    /// </summary>
     public unsafe virtual bool IsNavMeshClearOfObstacles(System.Numerics.Vector3 StartPoint, System.Numerics.Vector3 TestPoint, System.Numerics.Vector3 TestExtent)
     {
         if (__fn_IsNavMeshClearOfObstacles?.IsValid != true) __fn_IsNavMeshClearOfObstacles = this.FindFunction("IsNavMeshClearOfObstacles", true);
@@ -97,9 +86,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_NavMeshPointReachable;
-    /// <summary>
-    /// Function: NavMeshPointReachable
-    /// </summary>
     public unsafe virtual bool NavMeshPointReachable(System.Numerics.Vector3 TestPoint, out System.Numerics.Vector3 HitLocation, out System.Numerics.Vector3 HitNormal, bool bCheckForFloor = default, System.Numerics.Vector3 OverrideStartLocation = default)
     {
         if (__fn_NavMeshPointReachable?.IsValid != true) __fn_NavMeshPointReachable = this.FindFunction("NavMeshPointReachable", true);
@@ -122,9 +108,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_FaceRotation;
-    /// <summary>
-    /// Function: FaceRotation
-    /// </summary>
     public unsafe override void FaceRotation(BmSDK.Rotator NewRotation, float DeltaTime)
     {
         if (__name_FaceRotation.Index == 0) __name_FaceRotation = new("FaceRotation");
@@ -137,9 +120,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_UnPossessed;
-    /// <summary>
-    /// Function: UnPossessed
-    /// </summary>
     public unsafe override void UnPossessed()
     {
         if (__name_UnPossessed.Index == 0) __name_UnPossessed = new("UnPossessed");
@@ -150,9 +130,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_Died;
-    /// <summary>
-    /// Function: Died
-    /// </summary>
     public unsafe override bool Died(BmSDK.Engine.Controller Killer, BmSDK.Class DamageType, System.Numerics.Vector3 HitLocation)
     {
         if (__name_Died.Index == 0) __name_Died = new("Died");
@@ -166,9 +143,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_MatineeTeleport;
-    /// <summary>
-    /// Function: MatineeTeleport
-    /// </summary>
     public unsafe virtual void MatineeTeleport()
     {
         if (__name_MatineeTeleport.Index == 0) __name_MatineeTeleport = new("MatineeTeleport");
@@ -186,9 +160,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_UpdateMatineeMovementTarget;
-    /// <summary>
-    /// Function: UpdateMatineeMovementTarget
-    /// </summary>
     public unsafe virtual void UpdateMatineeMovementTarget(System.Numerics.Vector3 TargetLocation, BmSDK.Rotator TargetRotation)
     {
         if (__fn_UpdateMatineeMovementTarget?.IsValid != true) __fn_UpdateMatineeMovementTarget = this.FindFunction("UpdateMatineeMovementTarget", true);
@@ -208,9 +179,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_FinishAnimControl;
-    /// <summary>
-    /// Function: FinishAnimControl
-    /// </summary>
     public unsafe override void FinishAnimControl(BmSDK.Engine.InterpGroup InInterpGroup)
     {
         if (__name_FinishAnimControl.Index == 0) __name_FinishAnimControl = new("FinishAnimControl");
@@ -222,9 +190,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_BlendOutAnimControl;
-    /// <summary>
-    /// Function: BlendOutAnimControl
-    /// </summary>
     public unsafe override void BlendOutAnimControl(BmSDK.Engine.InterpGroup InInterpGroup)
     {
         if (__name_BlendOutAnimControl.Index == 0) __name_BlendOutAnimControl = new("BlendOutAnimControl");
@@ -236,9 +201,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_SetAnimPosition;
-    /// <summary>
-    /// Function: SetAnimPosition
-    /// </summary>
     public unsafe override void SetAnimPosition(BmSDK.FName SlotName, int ChannelIndex, BmSDK.FName InAnimSeqName, float InPosition, bool bFireNotifies, bool bLooping, bool bEnableRootMotion)
     {
         if (__name_SetAnimPosition.Index == 0) __name_SetAnimPosition = new("SetAnimPosition");
@@ -256,9 +218,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_BeginAnimControl;
-    /// <summary>
-    /// Function: BeginAnimControl
-    /// </summary>
     public unsafe override void BeginAnimControl(BmSDK.Engine.InterpGroup InInterpGroup)
     {
         if (__name_BeginAnimControl.Index == 0) __name_BeginAnimControl = new("BeginAnimControl");
@@ -270,9 +229,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetHasConstrainingComponent;
-    /// <summary>
-    /// Function: SetHasConstrainingComponent
-    /// </summary>
     public unsafe virtual void SetHasConstrainingComponent(bool bHasConstrainingComponent)
     {
         if (__fn_SetHasConstrainingComponent?.IsValid != true) __fn_SetHasConstrainingComponent = this.FindFunction("SetHasConstrainingComponent", true);
@@ -284,9 +240,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PostInitCharacter;
-    /// <summary>
-    /// Function: PostInitCharacter
-    /// </summary>
     public unsafe virtual void PostInitCharacter()
     {
         if (__name_PostInitCharacter.Index == 0) __name_PostInitCharacter = new("PostInitCharacter");
@@ -297,9 +250,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_SetupCustomPhysics;
-    /// <summary>
-    /// Function: SetupCustomPhysics
-    /// </summary>
     public unsafe virtual void SetupCustomPhysics()
     {
         if (__name_SetupCustomPhysics.Index == 0) __name_SetupCustomPhysics = new("SetupCustomPhysics");
@@ -310,9 +260,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_Destroyed;
-    /// <summary>
-    /// Function: Destroyed
-    /// </summary>
     public unsafe override void Destroyed()
     {
         if (__name_Destroyed.Index == 0) __name_Destroyed = new("Destroyed");
@@ -323,9 +270,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_SetDry;
-    /// <summary>
-    /// Function: SetDry
-    /// </summary>
     public unsafe override void SetDry()
     {
         if (__name_SetDry.Index == 0) __name_SetDry = new("SetDry");
@@ -336,9 +280,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_SetWet;
-    /// <summary>
-    /// Function: SetWet
-    /// </summary>
     public unsafe override void SetWet(BmSDK.BmGame.RWaterVolumeBase Water)
     {
         if (__name_SetWet.Index == 0) __name_SetWet = new("SetWet");
@@ -350,9 +291,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_SetWetShallow;
-    /// <summary>
-    /// Function: SetWetShallow
-    /// </summary>
     public unsafe override void SetWetShallow(float Amount)
     {
         if (__name_SetWetShallow.Index == 0) __name_SetWetShallow = new("SetWetShallow");
@@ -364,9 +302,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_BorrowLightingFrom;
-    /// <summary>
-    /// Function: BorrowLightingFrom
-    /// </summary>
     public unsafe virtual void BorrowLightingFrom(BmSDK.BmGame.RPawnCharacter Other)
     {
         if (__name_BorrowLightingFrom.Index == 0) __name_BorrowLightingFrom = new("BorrowLightingFrom");
@@ -378,9 +313,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetYawRadians;
-    /// <summary>
-    /// Function: SetYawRadians
-    /// </summary>
     public unsafe virtual void SetYawRadians(float R)
     {
         if (__fn_SetYawRadians?.IsValid != true) __fn_SetYawRadians = this.FindFunction("SetYawRadians", true);
@@ -399,9 +331,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_AnimationTriggerCallback;
-    /// <summary>
-    /// Function: AnimationTriggerCallback
-    /// </summary>
     public unsafe override void AnimationTriggerCallback(BmSDK.FName TagName, BmSDK.TArray<BmSDK.FString> Params, BmSDK.Engine.AnimSet TagAnimSet, float Time)
     {
         if (__name_AnimationTriggerCallback.Index == 0) __name_AnimationTriggerCallback = new("AnimationTriggerCallback");
@@ -416,9 +345,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PlayActorFaceFXAnim;
-    /// <summary>
-    /// Function: PlayActorFaceFXAnim
-    /// </summary>
     public unsafe override bool PlayActorFaceFXAnim(BmSDK.Engine.FaceFXAnimSet AnimSet, BmSDK.FString GroupName, BmSDK.FString SeqName, BmSDK.Engine.RDialogueEvent DialogueEvent)
     {
         if (__name_PlayActorFaceFXAnim.Index == 0) __name_PlayActorFaceFXAnim = new("PlayActorFaceFXAnim");
@@ -433,9 +359,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_DoRBFallAlert;
-    /// <summary>
-    /// Function: DoRBFallAlert
-    /// </summary>
     public unsafe virtual void DoRBFallAlert()
     {
         if (__name_DoRBFallAlert.Index == 0) __name_DoRBFallAlert = new("DoRBFallAlert");
@@ -446,9 +369,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_OnBreatheOut;
-    /// <summary>
-    /// Function: OnBreatheOut
-    /// </summary>
     public unsafe virtual void OnBreatheOut()
     {
         if (__fn_OnBreatheOut?.IsValid != true) __fn_OnBreatheOut = this.FindFunction("OnBreatheOut", true);
@@ -459,9 +379,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_OnBreatheIn;
-    /// <summary>
-    /// Function: OnBreatheIn
-    /// </summary>
     public unsafe virtual void OnBreatheIn()
     {
         if (__fn_OnBreatheIn?.IsValid != true) __fn_OnBreatheIn = this.FindFunction("OnBreatheIn", true);
@@ -472,9 +389,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_RigidBodyCollision;
-    /// <summary>
-    /// Function: RigidBodyCollision
-    /// </summary>
     public unsafe override void RigidBodyCollision(BmSDK.Engine.PrimitiveComponent HitComponent, BmSDK.Engine.PrimitiveComponent OtherComponent, out BmSDK.Engine.Actor.FCollisionImpactData RigidCollisionData, int ContactIndex, float Speed, int Index0, int Index1)
     {
         if (__name_RigidBodyCollision.Index == 0) __name_RigidBodyCollision = new("RigidBodyCollision");
@@ -492,9 +406,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_FinishedGetUp;
-    /// <summary>
-    /// Function: FinishedGetUp
-    /// </summary>
     public unsafe virtual void FinishedGetUp()
     {
         if (__name_FinishedGetUp.Index == 0) __name_FinishedGetUp = new("FinishedGetUp");
@@ -505,9 +416,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_GetForceGetUpTime;
-    /// <summary>
-    /// Function: GetForceGetUpTime
-    /// </summary>
     public unsafe virtual float GetForceGetUpTime()
     {
         if (__name_GetForceGetUpTime.Index == 0) __name_GetForceGetUpTime = new("GetForceGetUpTime");
@@ -518,9 +426,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_CancelGetUpFromRagdoll;
-    /// <summary>
-    /// Function: CancelGetUpFromRagdoll
-    /// </summary>
     public unsafe virtual void CancelGetUpFromRagdoll()
     {
         if (__name_CancelGetUpFromRagdoll.Index == 0) __name_CancelGetUpFromRagdoll = new("CancelGetUpFromRagdoll");
@@ -531,9 +436,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_IsGettingUpFromRagdoll;
-    /// <summary>
-    /// Function: IsGettingUpFromRagdoll
-    /// </summary>
     public unsafe virtual bool IsGettingUpFromRagdoll()
     {
         if (__name_IsGettingUpFromRagdoll.Index == 0) __name_IsGettingUpFromRagdoll = new("IsGettingUpFromRagdoll");
@@ -544,9 +446,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_StartGetUp;
-    /// <summary>
-    /// Function: StartGetUp
-    /// </summary>
     public unsafe virtual void StartGetUp()
     {
         if (__name_StartGetUp.Index == 0) __name_StartGetUp = new("StartGetUp");
@@ -557,9 +456,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_GetUpFromRagdoll;
-    /// <summary>
-    /// Function: GetUpFromRagdoll
-    /// </summary>
     public unsafe virtual void GetUpFromRagdoll(BmSDK.FName TargetMovementStance, BmSDK.FName TargetWeaponStance, bool ForceGetup = default)
     {
         if (__name_GetUpFromRagdoll.Index == 0) __name_GetUpFromRagdoll = new("GetUpFromRagdoll");
@@ -573,9 +469,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_ShouldSpeedUpGetUp;
-    /// <summary>
-    /// Function: ShouldSpeedUpGetUp
-    /// </summary>
     public unsafe virtual bool ShouldSpeedUpGetUp()
     {
         if (__name_ShouldSpeedUpGetUp.Index == 0) __name_ShouldSpeedUpGetUp = new("ShouldSpeedUpGetUp");
@@ -586,9 +479,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_OnPlayedQueuedTransition;
-    /// <summary>
-    /// Function: OnPlayedQueuedTransition
-    /// </summary>
     public unsafe virtual void OnPlayedQueuedTransition(BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId Id)
     {
         if (__name_OnPlayedQueuedTransition.Index == 0) __name_OnPlayedQueuedTransition = new("OnPlayedQueuedTransition");
@@ -600,9 +490,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_WeaponSwitchCallback;
-    /// <summary>
-    /// Function: WeaponSwitchCallback
-    /// </summary>
     public unsafe virtual void WeaponSwitchCallback(BmSDK.Engine.Inventory NewWeapon, BmSDK.Engine.Inventory PreviousWeapon)
     {
         if (__name_WeaponSwitchCallback.Index == 0) __name_WeaponSwitchCallback = new("WeaponSwitchCallback");
@@ -615,9 +502,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_CheatFly;
-    /// <summary>
-    /// Function: CheatFly
-    /// </summary>
     public unsafe override bool CheatFly()
     {
         if (__name_CheatFly.Index == 0) __name_CheatFly = new("CheatFly");
@@ -628,9 +512,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_CheatGhost;
-    /// <summary>
-    /// Function: CheatGhost
-    /// </summary>
     public unsafe override bool CheatGhost()
     {
         if (__name_CheatGhost.Index == 0) __name_CheatGhost = new("CheatGhost");
@@ -641,9 +522,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_CheatWalk;
-    /// <summary>
-    /// Function: CheatWalk
-    /// </summary>
     public unsafe override bool CheatWalk()
     {
         if (__name_CheatWalk.Index == 0) __name_CheatWalk = new("CheatWalk");
@@ -654,9 +532,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_CombineWeaponConfigs;
-    /// <summary>
-    /// Function: CombineWeaponConfigs
-    /// </summary>
     public unsafe static BmSDK.BmGame.RWeaponConfig CombineWeaponConfigs(BmSDK.GameObject NewOwner, BmSDK.BmGame.RWeaponConfig Config1, BmSDK.BmGame.RWeaponConfig Config2, BmSDK.BmGame.RWeaponConfig Config3 = default, BmSDK.BmGame.RWeaponConfig Config4 = default, BmSDK.BmGame.RWeaponConfig Config5 = default, BmSDK.BmGame.RWeaponConfig Config6 = default, BmSDK.BmGame.RWeaponConfig Config7 = default, BmSDK.BmGame.RWeaponConfig Config8 = default, BmSDK.BmGame.RWeaponConfig Config9 = default, BmSDK.BmGame.RWeaponConfig Config10 = default, BmSDK.BmGame.RWeaponConfig Config11 = default, BmSDK.BmGame.RWeaponConfig Config12 = default)
     {
         if (__fn_CombineWeaponConfigs?.IsValid != true) __fn_CombineWeaponConfigs = StaticClass().DefaultObject.FindFunction("CombineWeaponConfigs", true);
@@ -687,9 +562,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetAnimTimeScale;
-    /// <summary>
-    /// Function: SetAnimTimeScale
-    /// </summary>
     public unsafe virtual void SetAnimTimeScale(float Value)
     {
         if (__fn_SetAnimTimeScale?.IsValid != true) __fn_SetAnimTimeScale = this.FindFunction("SetAnimTimeScale", true);
@@ -708,9 +580,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DisableAnimTick;
-    /// <summary>
-    /// Function: DisableAnimTick
-    /// </summary>
     public unsafe virtual void DisableAnimTick(bool Value)
     {
         if (__fn_DisableAnimTick?.IsValid != true) __fn_DisableAnimTick = this.FindFunction("DisableAnimTick", true);
@@ -729,9 +598,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IsRagdoll;
-    /// <summary>
-    /// Function: IsRagdoll
-    /// </summary>
     public unsafe virtual bool IsRagdoll()
     {
         if (__fn_IsRagdoll?.IsValid != true) __fn_IsRagdoll = this.FindFunction("IsRagdoll", true);
@@ -749,9 +615,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ChangeRagdollMotorWeight;
-    /// <summary>
-    /// Function: ChangeRagdollMotorWeight
-    /// </summary>
     public unsafe virtual void ChangeRagdollMotorWeight(BmSDK.FName Description, float NewWeight, float BlendDuration = default)
     {
         if (__fn_ChangeRagdollMotorWeight?.IsValid != true) __fn_ChangeRagdollMotorWeight = this.FindFunction("ChangeRagdollMotorWeight", true);
@@ -772,9 +635,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ResetRagdoll;
-    /// <summary>
-    /// Function: ResetRagdoll
-    /// </summary>
     public unsafe virtual void ResetRagdoll()
     {
         if (__fn_ResetRagdoll?.IsValid != true) __fn_ResetRagdoll = this.FindFunction("ResetRagdoll", true);
@@ -792,9 +652,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_PopRagdoll;
-    /// <summary>
-    /// Function: PopRagdoll
-    /// </summary>
     public unsafe virtual void PopRagdoll(BmSDK.FName Description)
     {
         if (__fn_PopRagdoll?.IsValid != true) __fn_PopRagdoll = this.FindFunction("PopRagdoll", true);
@@ -813,9 +670,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_PushRagdollOff;
-    /// <summary>
-    /// Function: PushRagdollOff
-    /// </summary>
     public unsafe virtual void PushRagdollOff(BmSDK.FName Description)
     {
         if (__fn_PushRagdollOff?.IsValid != true) __fn_PushRagdollOff = this.FindFunction("PushRagdollOff", true);
@@ -834,9 +688,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_PushRagdollOn;
-    /// <summary>
-    /// Function: PushRagdollOn
-    /// </summary>
     public unsafe virtual void PushRagdollOn(BmSDK.FName Description, float MotorWeight = default, float BlendInDuration = default, float BlendOutDuration = default, BmSDK.TArray<BmSDK.FName> FixedBodies = default)
     {
         if (__fn_PushRagdollOn?.IsValid != true) __fn_PushRagdollOn = this.FindFunction("PushRagdollOn", true);
@@ -859,9 +710,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SnapFloorCorrection;
-    /// <summary>
-    /// Function: SnapFloorCorrection
-    /// </summary>
     public unsafe virtual void SnapFloorCorrection()
     {
         if (__fn_SnapFloorCorrection?.IsValid != true) __fn_SnapFloorCorrection = this.FindFunction("SnapFloorCorrection", true);
@@ -879,9 +727,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetMoveToPhaseTime;
-    /// <summary>
-    /// Function: GetMoveToPhaseTime
-    /// </summary>
     public unsafe virtual float GetMoveToPhaseTime()
     {
         if (__fn_GetMoveToPhaseTime?.IsValid != true) __fn_GetMoveToPhaseTime = this.FindFunction("GetMoveToPhaseTime", true);
@@ -899,9 +744,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetMoveToPhase;
-    /// <summary>
-    /// Function: GetMoveToPhase
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RAnimUtil.EFootSyncPoint GetMoveToPhase()
     {
         if (__fn_GetMoveToPhase?.IsValid != true) __fn_GetMoveToPhase = this.FindFunction("GetMoveToPhase", true);
@@ -919,9 +761,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetAnimThoughts;
-    /// <summary>
-    /// Function: GetAnimThoughts
-    /// </summary>
     public unsafe virtual void GetAnimThoughts(BmSDK.BmGame.RPersistentDebugData.FPerCharacterTypeAnimDebug Options, out BmSDK.TArray<BmSDK.Engine.Actor.FThought> ThoughtList)
     {
         if (__fn_GetAnimThoughts?.IsValid != true) __fn_GetAnimThoughts = this.FindFunction("GetAnimThoughts", true);
@@ -941,9 +780,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetIdleTimeScale;
-    /// <summary>
-    /// Function: SetIdleTimeScale
-    /// </summary>
     public unsafe virtual void SetIdleTimeScale(float NewValue)
     {
         if (__fn_SetIdleTimeScale?.IsValid != true) __fn_SetIdleTimeScale = this.FindFunction("SetIdleTimeScale", true);
@@ -962,9 +798,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IsFallingOrLanding;
-    /// <summary>
-    /// Function: IsFallingOrLanding
-    /// </summary>
     public unsafe virtual bool IsFallingOrLanding()
     {
         if (__fn_IsFallingOrLanding?.IsValid != true) __fn_IsFallingOrLanding = this.FindFunction("IsFallingOrLanding", true);
@@ -982,9 +815,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IsFalling;
-    /// <summary>
-    /// Function: IsFalling
-    /// </summary>
     public unsafe virtual bool IsFalling()
     {
         if (__fn_IsFalling?.IsValid != true) __fn_IsFalling = this.FindFunction("IsFalling", true);
@@ -1002,9 +832,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_OverrideTranslationVelocity;
-    /// <summary>
-    /// Function: OverrideTranslationVelocity
-    /// </summary>
     public unsafe virtual void OverrideTranslationVelocity(System.Numerics.Vector3 TranslationVelocity)
     {
         if (__fn_OverrideTranslationVelocity?.IsValid != true) __fn_OverrideTranslationVelocity = this.FindFunction("OverrideTranslationVelocity", true);
@@ -1023,9 +850,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_AddYaw;
-    /// <summary>
-    /// Function: AddYaw
-    /// </summary>
     public unsafe virtual void AddYaw(float Yaw)
     {
         if (__fn_AddYaw?.IsValid != true) __fn_AddYaw = this.FindFunction("AddYaw", true);
@@ -1044,9 +868,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_AddYawVelocity;
-    /// <summary>
-    /// Function: AddYawVelocity
-    /// </summary>
     public unsafe virtual void AddYawVelocity(float YawVelocity)
     {
         if (__fn_AddYawVelocity?.IsValid != true) __fn_AddYawVelocity = this.FindFunction("AddYawVelocity", true);
@@ -1065,9 +886,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_AddTranslation;
-    /// <summary>
-    /// Function: AddTranslation
-    /// </summary>
     public unsafe virtual void AddTranslation(System.Numerics.Vector3 Translation)
     {
         if (__fn_AddTranslation?.IsValid != true) __fn_AddTranslation = this.FindFunction("AddTranslation", true);
@@ -1086,9 +904,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_AddTranslationVelocity;
-    /// <summary>
-    /// Function: AddTranslationVelocity
-    /// </summary>
     public unsafe virtual void AddTranslationVelocity(System.Numerics.Vector3 TranslationVelocity)
     {
         if (__fn_AddTranslationVelocity?.IsValid != true) __fn_AddTranslationVelocity = this.FindFunction("AddTranslationVelocity", true);
@@ -1107,9 +922,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetLegDirection;
-    /// <summary>
-    /// Function: GetLegDirection
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetLegDirection()
     {
         if (__fn_GetLegDirection?.IsValid != true) __fn_GetLegDirection = this.FindFunction("GetLegDirection", true);
@@ -1127,9 +939,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetFaceAtDirection;
-    /// <summary>
-    /// Function: GetFaceAtDirection
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetFaceAtDirection()
     {
         if (__fn_GetFaceAtDirection?.IsValid != true) __fn_GetFaceAtDirection = this.FindFunction("GetFaceAtDirection", true);
@@ -1147,9 +956,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_StopFaceAt;
-    /// <summary>
-    /// Function: StopFaceAt
-    /// </summary>
     public unsafe virtual void StopFaceAt()
     {
         if (__name_StopFaceAt.Index == 0) __name_StopFaceAt = new("StopFaceAt");
@@ -1167,9 +973,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_FaceAtActor;
-    /// <summary>
-    /// Function: FaceAtActor
-    /// </summary>
     public unsafe virtual void FaceAtActor(BmSDK.Engine.Actor Actor, BmSDK.FName ActorBoneName = default)
     {
         if (__fn_FaceAtActor?.IsValid != true) __fn_FaceAtActor = this.FindFunction("FaceAtActor", true);
@@ -1189,9 +992,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_FaceInDirection;
-    /// <summary>
-    /// Function: FaceInDirection
-    /// </summary>
     public unsafe virtual void FaceInDirection(System.Numerics.Vector3 Direction)
     {
         if (__fn_FaceInDirection?.IsValid != true) __fn_FaceInDirection = this.FindFunction("FaceInDirection", true);
@@ -1210,9 +1010,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_FaceAt;
-    /// <summary>
-    /// Function: FaceAt
-    /// </summary>
     public unsafe virtual void FaceAt(System.Numerics.Vector3 Position)
     {
         if (__fn_FaceAt?.IsValid != true) __fn_FaceAt = this.FindFunction("FaceAt", true);
@@ -1231,9 +1028,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_StopLookAt;
-    /// <summary>
-    /// Function: StopLookAt
-    /// </summary>
     public unsafe virtual void StopLookAt()
     {
         if (__name_StopLookAt.Index == 0) __name_StopLookAt = new("StopLookAt");
@@ -1251,9 +1045,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_LookAtActor;
-    /// <summary>
-    /// Function: LookAtActor
-    /// </summary>
     public unsafe virtual void LookAtActor(BmSDK.Engine.Actor Actor, BmSDK.FName ActorBoneName = default)
     {
         if (__fn_LookAtActor?.IsValid != true) __fn_LookAtActor = this.FindFunction("LookAtActor", true);
@@ -1273,9 +1064,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_LookInDirection;
-    /// <summary>
-    /// Function: LookInDirection
-    /// </summary>
     public unsafe virtual void LookInDirection(System.Numerics.Vector3 Direction)
     {
         if (__fn_LookInDirection?.IsValid != true) __fn_LookInDirection = this.FindFunction("LookInDirection", true);
@@ -1294,9 +1082,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_LookAt;
-    /// <summary>
-    /// Function: LookAt
-    /// </summary>
     public unsafe virtual void LookAt(System.Numerics.Vector3 Position)
     {
         if (__fn_LookAt?.IsValid != true) __fn_LookAt = this.FindFunction("LookAt", true);
@@ -1315,9 +1100,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetHeadRotationWithoutProceduralAiming;
-    /// <summary>
-    /// Function: GetHeadRotationWithoutProceduralAiming
-    /// </summary>
     public unsafe virtual BmSDK.Rotator GetHeadRotationWithoutProceduralAiming()
     {
         if (__fn_GetHeadRotationWithoutProceduralAiming?.IsValid != true) __fn_GetHeadRotationWithoutProceduralAiming = this.FindFunction("GetHeadRotationWithoutProceduralAiming", true);
@@ -1335,9 +1117,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetHeadPositionWithoutProceduralAiming;
-    /// <summary>
-    /// Function: GetHeadPositionWithoutProceduralAiming
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetHeadPositionWithoutProceduralAiming()
     {
         if (__fn_GetHeadPositionWithoutProceduralAiming?.IsValid != true) __fn_GetHeadPositionWithoutProceduralAiming = this.FindFunction("GetHeadPositionWithoutProceduralAiming", true);
@@ -1355,9 +1134,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetActualAimAtDirection;
-    /// <summary>
-    /// Function: GetActualAimAtDirection
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetActualAimAtDirection()
     {
         if (__fn_GetActualAimAtDirection?.IsValid != true) __fn_GetActualAimAtDirection = this.FindFunction("GetActualAimAtDirection", true);
@@ -1375,9 +1151,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SnapAimAt;
-    /// <summary>
-    /// Function: SnapAimAt
-    /// </summary>
     public unsafe virtual void SnapAimAt()
     {
         if (__fn_SnapAimAt?.IsValid != true) __fn_SnapAimAt = this.FindFunction("SnapAimAt", true);
@@ -1395,9 +1168,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_StopAimAt;
-    /// <summary>
-    /// Function: StopAimAt
-    /// </summary>
     public unsafe virtual void StopAimAt()
     {
         if (__name_StopAimAt.Index == 0) __name_StopAimAt = new("StopAimAt");
@@ -1415,9 +1185,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_AimAtActor;
-    /// <summary>
-    /// Function: AimAtActor
-    /// </summary>
     public unsafe virtual void AimAtActor(BmSDK.Engine.Actor Actor, BmSDK.FName Description = default, BmSDK.FName ActorBoneName = default, BmSDK.BmGame.RAnimConfig.EYesNoDefault AllowTurningToAim = default, float LimitScale = default)
     {
         if (__name_AimAtActor.Index == 0) __name_AimAtActor = new("AimAtActor");
@@ -1440,9 +1207,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_AimInDirection;
-    /// <summary>
-    /// Function: AimInDirection
-    /// </summary>
     public unsafe virtual void AimInDirection(System.Numerics.Vector3 Direction, BmSDK.FName Description = default, BmSDK.BmGame.RAnimConfig.EYesNoDefault AllowTurningToAim = default, float LimitScale = default)
     {
         if (__name_AimInDirection.Index == 0) __name_AimInDirection = new("AimInDirection");
@@ -1464,9 +1228,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_AimAt;
-    /// <summary>
-    /// Function: AimAt
-    /// </summary>
     public unsafe virtual void AimAt(System.Numerics.Vector3 Position, BmSDK.FName Description = default, BmSDK.BmGame.RAnimConfig.EYesNoDefault AllowTurningToAim = default, float LimitScale = default)
     {
         if (__fn_AimAt?.IsValid != true) __fn_AimAt = this.FindFunction("AimAt", true);
@@ -1488,9 +1249,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetMoveToDirection;
-    /// <summary>
-    /// Function: GetMoveToDirection
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetMoveToDirection()
     {
         if (__fn_GetMoveToDirection?.IsValid != true) __fn_GetMoveToDirection = this.FindFunction("GetMoveToDirection", true);
@@ -1508,9 +1266,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_InstantStopMoveTo;
-    /// <summary>
-    /// Function: InstantStopMoveTo
-    /// </summary>
     public unsafe virtual void InstantStopMoveTo()
     {
         if (__fn_InstantStopMoveTo?.IsValid != true) __fn_InstantStopMoveTo = this.FindFunction("InstantStopMoveTo", true);
@@ -1528,9 +1283,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_StopMoveTo;
-    /// <summary>
-    /// Function: StopMoveTo
-    /// </summary>
     public unsafe virtual void StopMoveTo()
     {
         if (__name_StopMoveTo.Index == 0) __name_StopMoveTo = new("StopMoveTo");
@@ -1548,9 +1300,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_MoveInDirection;
-    /// <summary>
-    /// Function: MoveInDirection
-    /// </summary>
     public unsafe virtual void MoveInDirection(System.Numerics.Vector3 Direction)
     {
         if (__name_MoveInDirection.Index == 0) __name_MoveInDirection = new("MoveInDirection");
@@ -1569,9 +1318,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_MoveTo;
-    /// <summary>
-    /// Function: MoveTo
-    /// </summary>
     public unsafe virtual void MoveTo(System.Numerics.Vector3 Position)
     {
         if (__fn_MoveTo?.IsValid != true) __fn_MoveTo = this.FindFunction("MoveTo", true);
@@ -1590,9 +1336,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_PlayOneShotMovementCycle;
-    /// <summary>
-    /// Function: PlayOneShotMovementCycle
-    /// </summary>
     public unsafe virtual void PlayOneShotMovementCycle(BmSDK.BmGame.RAnimConfig.FCustomAnimConfig AnimConfig)
     {
         if (__fn_PlayOneShotMovementCycle?.IsValid != true) __fn_PlayOneShotMovementCycle = this.FindFunction("PlayOneShotMovementCycle", true);
@@ -1611,9 +1354,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetMovementSpeed;
-    /// <summary>
-    /// Function: SetMovementSpeed
-    /// </summary>
     public unsafe virtual void SetMovementSpeed(BmSDK.BmGame.RPoseConfig.EMovementSpeed NewSpeed, float NewSpeedScale = default)
     {
         if (__fn_SetMovementSpeed?.IsValid != true) __fn_SetMovementSpeed = this.FindFunction("SetMovementSpeed", true);
@@ -1633,9 +1373,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_StopAllOverlaysInstantly;
-    /// <summary>
-    /// Function: StopAllOverlaysInstantly
-    /// </summary>
     public unsafe virtual void StopAllOverlaysInstantly()
     {
         if (__fn_StopAllOverlaysInstantly?.IsValid != true) __fn_StopAllOverlaysInstantly = this.FindFunction("StopAllOverlaysInstantly", true);
@@ -1653,9 +1390,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_StopAllOverlays;
-    /// <summary>
-    /// Function: StopAllOverlays
-    /// </summary>
     public unsafe virtual void StopAllOverlays()
     {
         if (__fn_StopAllOverlays?.IsValid != true) __fn_StopAllOverlays = this.FindFunction("StopAllOverlays", true);
@@ -1673,9 +1407,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_StopAdditiveOverlay;
-    /// <summary>
-    /// Function: StopAdditiveOverlay
-    /// </summary>
     public unsafe virtual void StopAdditiveOverlay()
     {
         if (__fn_StopAdditiveOverlay?.IsValid != true) __fn_StopAdditiveOverlay = this.FindFunction("StopAdditiveOverlay", true);
@@ -1693,9 +1424,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_StopIdleOverlay;
-    /// <summary>
-    /// Function: StopIdleOverlay
-    /// </summary>
     public unsafe virtual void StopIdleOverlay()
     {
         if (__fn_StopIdleOverlay?.IsValid != true) __fn_StopIdleOverlay = this.FindFunction("StopIdleOverlay", true);
@@ -1713,9 +1441,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_StopWeaponOverlay;
-    /// <summary>
-    /// Function: StopWeaponOverlay
-    /// </summary>
     public unsafe virtual void StopWeaponOverlay()
     {
         if (__fn_StopWeaponOverlay?.IsValid != true) __fn_StopWeaponOverlay = this.FindFunction("StopWeaponOverlay", true);
@@ -1733,9 +1458,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IsPlayingAnyOverlay;
-    /// <summary>
-    /// Function: IsPlayingAnyOverlay
-    /// </summary>
     public unsafe virtual bool IsPlayingAnyOverlay()
     {
         if (__fn_IsPlayingAnyOverlay?.IsValid != true) __fn_IsPlayingAnyOverlay = this.FindFunction("IsPlayingAnyOverlay", true);
@@ -1753,9 +1475,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IsPlayingOverlay;
-    /// <summary>
-    /// Function: IsPlayingOverlay
-    /// </summary>
     public unsafe virtual bool IsPlayingOverlay(BmSDK.BmGame.RAnimUtil_OverlayPlayer.FOverlayId Id)
     {
         if (__fn_IsPlayingOverlay?.IsValid != true) __fn_IsPlayingOverlay = this.FindFunction("IsPlayingOverlay", true);
@@ -1774,9 +1493,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_PlayCustomAdditiveOverlay;
-    /// <summary>
-    /// Function: PlayCustomAdditiveOverlay
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RAnimUtil_OverlayPlayer.FOverlayId PlayCustomAdditiveOverlay(BmSDK.BmGame.RAnimConfig.FCustomAdditiveAnimConfig OverrideAnim, float StartTime = default)
     {
         if (__fn_PlayCustomAdditiveOverlay?.IsValid != true) __fn_PlayCustomAdditiveOverlay = this.FindFunction("PlayCustomAdditiveOverlay", true);
@@ -1796,9 +1512,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_PlayCustomIdleOverlay;
-    /// <summary>
-    /// Function: PlayCustomIdleOverlay
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RAnimUtil_OverlayPlayer.FOverlayId PlayCustomIdleOverlay(BmSDK.BmGame.RAnimConfig.FCustomAnimConfig OverrideAnim, float StartTime = default)
     {
         if (__fn_PlayCustomIdleOverlay?.IsValid != true) __fn_PlayCustomIdleOverlay = this.FindFunction("PlayCustomIdleOverlay", true);
@@ -1818,9 +1531,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_PlayIdleOverlay;
-    /// <summary>
-    /// Function: PlayIdleOverlay
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RAnimUtil_OverlayPlayer.FOverlayId PlayIdleOverlay(BmSDK.FName OverlayName, float StartTime = default)
     {
         if (__fn_PlayIdleOverlay?.IsValid != true) __fn_PlayIdleOverlay = this.FindFunction("PlayIdleOverlay", true);
@@ -1840,9 +1550,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_PlayCustomWeaponOverlay;
-    /// <summary>
-    /// Function: PlayCustomWeaponOverlay
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RAnimUtil_OverlayPlayer.FOverlayId PlayCustomWeaponOverlay(BmSDK.BmGame.RAnimConfig.FCustomAnimConfig OverrideAnim, float StartTime = default)
     {
         if (__fn_PlayCustomWeaponOverlay?.IsValid != true) __fn_PlayCustomWeaponOverlay = this.FindFunction("PlayCustomWeaponOverlay", true);
@@ -1862,9 +1569,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_PlayWeaponOverlay;
-    /// <summary>
-    /// Function: PlayWeaponOverlay
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RAnimUtil_OverlayPlayer.FOverlayId PlayWeaponOverlay(BmSDK.FName OverlayName, float StartTime = default)
     {
         if (__fn_PlayWeaponOverlay?.IsValid != true) __fn_PlayWeaponOverlay = this.FindFunction("PlayWeaponOverlay", true);
@@ -1884,9 +1588,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetTransitionAnimFromCurrent;
-    /// <summary>
-    /// Function: GetTransitionAnimFromCurrent
-    /// </summary>
     public unsafe virtual BmSDK.Engine.AnimSequence GetTransitionAnimFromCurrent(BmSDK.FName ToMovementStance, BmSDK.FName ToWeaponStance, BmSDK.FName ToIdleStance, bool ToMirrored = default, BmSDK.FName TransitionName = default)
     {
         if (__fn_GetTransitionAnimFromCurrent?.IsValid != true) __fn_GetTransitionAnimFromCurrent = this.FindFunction("GetTransitionAnimFromCurrent", true);
@@ -1909,9 +1610,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetTransitionTimeInSeconds;
-    /// <summary>
-    /// Function: GetTransitionTimeInSeconds
-    /// </summary>
     public unsafe virtual float GetTransitionTimeInSeconds(BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId Id)
     {
         if (__fn_GetTransitionTimeInSeconds?.IsValid != true) __fn_GetTransitionTimeInSeconds = this.FindFunction("GetTransitionTimeInSeconds", true);
@@ -1930,9 +1628,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetTransitionNormalizedTime;
-    /// <summary>
-    /// Function: GetTransitionNormalizedTime
-    /// </summary>
     public unsafe virtual float GetTransitionNormalizedTime(BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId Id)
     {
         if (__fn_GetTransitionNormalizedTime?.IsValid != true) __fn_GetTransitionNormalizedTime = this.FindFunction("GetTransitionNormalizedTime", true);
@@ -1951,9 +1646,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IsHeadTransition;
-    /// <summary>
-    /// Function: IsHeadTransition
-    /// </summary>
     public unsafe virtual bool IsHeadTransition(BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId Id)
     {
         if (__fn_IsHeadTransition?.IsValid != true) __fn_IsHeadTransition = this.FindFunction("IsHeadTransition", true);
@@ -1972,9 +1664,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_WillBeInTransition;
-    /// <summary>
-    /// Function: WillBeInTransition
-    /// </summary>
     public unsafe virtual bool WillBeInTransition(BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId Id, float DeltaSeconds, BmSDK.BmGame.RAnimUtil.EFuzziness Fuzziness = default)
     {
         if (__fn_WillBeInTransition?.IsValid != true) __fn_WillBeInTransition = this.FindFunction("WillBeInTransition", true);
@@ -1995,9 +1684,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IsInTransition;
-    /// <summary>
-    /// Function: IsInTransition
-    /// </summary>
     public unsafe virtual bool IsInTransition(BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId Id, BmSDK.BmGame.RAnimUtil.EFuzziness Fuzziness = default)
     {
         if (__fn_IsInTransition?.IsValid != true) __fn_IsInTransition = this.FindFunction("IsInTransition", true);
@@ -2017,9 +1703,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IsInAnyNonAutomaticTransition;
-    /// <summary>
-    /// Function: IsInAnyNonAutomaticTransition
-    /// </summary>
     public unsafe virtual bool IsInAnyNonAutomaticTransition(BmSDK.BmGame.RAnimUtil.EFuzziness Fuzziness = default)
     {
         if (__fn_IsInAnyNonAutomaticTransition?.IsValid != true) __fn_IsInAnyNonAutomaticTransition = this.FindFunction("IsInAnyNonAutomaticTransition", true);
@@ -2038,9 +1721,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IsInAnyAutomaticTransition;
-    /// <summary>
-    /// Function: IsInAnyAutomaticTransition
-    /// </summary>
     public unsafe virtual bool IsInAnyAutomaticTransition(BmSDK.BmGame.RAnimUtil.EFuzziness Fuzziness, out BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId Transition)
     {
         if (__fn_IsInAnyAutomaticTransition?.IsValid != true) __fn_IsInAnyAutomaticTransition = this.FindFunction("IsInAnyAutomaticTransition", true);
@@ -2060,9 +1740,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IsInAnyTransition;
-    /// <summary>
-    /// Function: IsInAnyTransition
-    /// </summary>
     public unsafe virtual bool IsInAnyTransition(BmSDK.BmGame.RAnimUtil.EFuzziness Fuzziness = default)
     {
         if (__fn_IsInAnyTransition?.IsValid != true) __fn_IsInAnyTransition = this.FindFunction("IsInAnyTransition", true);
@@ -2081,9 +1758,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IsPoseMirrored;
-    /// <summary>
-    /// Function: IsPoseMirrored
-    /// </summary>
     public unsafe virtual bool IsPoseMirrored()
     {
         if (__fn_IsPoseMirrored?.IsValid != true) __fn_IsPoseMirrored = this.FindFunction("IsPoseMirrored", true);
@@ -2101,9 +1775,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_OverrideTransitionTime;
-    /// <summary>
-    /// Function: OverrideTransitionTime
-    /// </summary>
     public unsafe virtual void OverrideTransitionTime(float NormalizedTime, int DisableTimeAdvanceForNumFrames = default)
     {
         if (__fn_OverrideTransitionTime?.IsValid != true) __fn_OverrideTransitionTime = this.FindFunction("OverrideTransitionTime", true);
@@ -2123,9 +1794,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ChangePoseOverTime;
-    /// <summary>
-    /// Function: ChangePoseOverTime
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId ChangePoseOverTime(BmSDK.FName MovementStance, BmSDK.FName WeaponStance, float Time, bool bMirrored = default)
     {
         if (__fn_ChangePoseOverTime?.IsValid != true) __fn_ChangePoseOverTime = this.FindFunction("ChangePoseOverTime", true);
@@ -2147,9 +1815,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ChangeWeapon;
-    /// <summary>
-    /// Function: ChangeWeapon
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId ChangeWeapon(BmSDK.Engine.Inventory NewWeapon, BmSDK.Engine.Inventory NewTransitionWeapon, bool bForce = default)
     {
         if (__fn_ChangeWeapon?.IsValid != true) __fn_ChangeWeapon = this.FindFunction("ChangeWeapon", true);
@@ -2170,9 +1835,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ChangePoseNoDataWeightIfNotHead;
-    /// <summary>
-    /// Function: ChangePoseNoDataWeightIfNotHead
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId ChangePoseNoDataWeightIfNotHead(BmSDK.FName MovementStance, BmSDK.FName WeaponStance, BmSDK.FName TransitionName = default, bool bMirrored = default, BmSDK.BmGame.RPawnCharacter.FCustomTransitionConfig CustomTransition = default, BmSDK.BmGame.RPawnCharacter.FCustomIdleConfig CustomIdle = default, BmSDK.BmGame.RAnimUtil.EMirrorChoice TransitionMirrored = default, float TransitionDurationScale = default)
     {
         if (__fn_ChangePoseNoDataWeightIfNotHead?.IsValid != true) __fn_ChangePoseNoDataWeightIfNotHead = this.FindFunction("ChangePoseNoDataWeightIfNotHead", true);
@@ -2198,9 +1860,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ChangePoseWeapon;
-    /// <summary>
-    /// Function: ChangePoseWeapon
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId ChangePoseWeapon(BmSDK.FName MovementStance, BmSDK.FName WeaponStance, BmSDK.Engine.Inventory NewWeapon, BmSDK.Engine.Inventory NewTransitionWeapon, BmSDK.FName TransitionName = default, bool bMirrored = default, BmSDK.BmGame.RPawnCharacter.FCustomTransitionConfig CustomTransition = default, BmSDK.BmGame.RPawnCharacter.FCustomIdleConfig CustomIdle = default, BmSDK.BmGame.RAnimUtil.EMirrorChoice TransitionMirrored = default)
     {
         if (__fn_ChangePoseWeapon?.IsValid != true) __fn_ChangePoseWeapon = this.FindFunction("ChangePoseWeapon", true);
@@ -2227,9 +1886,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ForceChangePose;
-    /// <summary>
-    /// Function: ForceChangePose
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId ForceChangePose(BmSDK.FName MovementStance, BmSDK.FName WeaponStance, BmSDK.FName TransitionName = default, bool bMirrored = default, BmSDK.BmGame.RPawnCharacter.FCustomTransitionConfig CustomTransition = default, BmSDK.BmGame.RPawnCharacter.FCustomIdleConfig CustomIdle = default, BmSDK.BmGame.RAnimUtil.EMirrorChoice TransitionMirrored = default, float TransitionDuration = default)
     {
         if (__fn_ForceChangePose?.IsValid != true) __fn_ForceChangePose = this.FindFunction("ForceChangePose", true);
@@ -2255,9 +1911,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ChangePose;
-    /// <summary>
-    /// Function: ChangePose
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId ChangePose(BmSDK.FName MovementStance, BmSDK.FName WeaponStance, BmSDK.FName TransitionName = default, bool bMirrored = default, BmSDK.BmGame.RPawnCharacter.FCustomTransitionConfig CustomTransition = default, BmSDK.BmGame.RPawnCharacter.FCustomIdleConfig CustomIdle = default, BmSDK.BmGame.RAnimUtil.EMirrorChoice TransitionMirrored = default, float TransitionDurationScale = default)
     {
         if (__fn_ChangePose?.IsValid != true) __fn_ChangePose = this.FindFunction("ChangePose", true);
@@ -2283,9 +1936,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_StartSlavedTransition;
-    /// <summary>
-    /// Function: StartSlavedTransition
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId StartSlavedTransition(BmSDK.FName MovementStance, BmSDK.FName WeaponStance, BmSDK.Engine.Actor SlavedToActor, BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId SlavedToTransition, float TransitionMeetingPoint, BmSDK.FName TransitionName = default, bool Mirrored = default, BmSDK.BmGame.RPawnCharacter.FCustomTransitionConfig CustomTransition = default, BmSDK.BmGame.RPawnCharacter.FCustomIdleConfig CustomIdle = default, BmSDK.BmGame.RAnimUtil.EMirrorChoice TransitionMirrored = default, float TransitionDurationScale = default)
     {
         if (__fn_StartSlavedTransition?.IsValid != true) __fn_StartSlavedTransition = this.FindFunction("StartSlavedTransition", true);
@@ -2314,9 +1964,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_StartRelativeTransitionRotationOnly;
-    /// <summary>
-    /// Function: StartRelativeTransitionRotationOnly
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId StartRelativeTransitionRotationOnly(BmSDK.FName MovementStance, BmSDK.FName WeaponStance, int TransitionTargetYaw, float TransitionMeetingPoint, BmSDK.FName TransitionName = default, bool Mirrored = default, BmSDK.BmGame.RPawnCharacter.FCustomTransitionConfig CustomTransition = default, BmSDK.BmGame.RPawnCharacter.FCustomIdleConfig CustomIdle = default, BmSDK.BmGame.RAnimUtil.EMirrorChoice TransitionMirrored = default, float TransitionDurationScale = default, float TransitionStartTime = default)
     {
         if (__fn_StartRelativeTransitionRotationOnly?.IsValid != true) __fn_StartRelativeTransitionRotationOnly = this.FindFunction("StartRelativeTransitionRotationOnly", true);
@@ -2345,9 +1992,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_StartRelativeTransition;
-    /// <summary>
-    /// Function: StartRelativeTransition
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId StartRelativeTransition(BmSDK.FName MovementStance, BmSDK.FName WeaponStance, System.Numerics.Vector3 TransitionTargetPosition, int TransitionTargetYaw, float TransitionMeetingPoint, BmSDK.FName TransitionName = default, bool Mirrored = default, BmSDK.BmGame.RPawnCharacter.FCustomTransitionConfig CustomTransition = default, BmSDK.BmGame.RPawnCharacter.FCustomIdleConfig CustomIdle = default, BmSDK.BmGame.RAnimUtil.EMirrorChoice TransitionMirrored = default, float TransitionDurationScale = default, float TransitionStartTime = default)
     {
         if (__fn_StartRelativeTransition?.IsValid != true) __fn_StartRelativeTransition = this.FindFunction("StartRelativeTransition", true);
@@ -2377,9 +2021,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_StartAbsoluteTransitionRotationOnly;
-    /// <summary>
-    /// Function: StartAbsoluteTransitionRotationOnly
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId StartAbsoluteTransitionRotationOnly(BmSDK.FName MovementStance, BmSDK.FName WeaponStance, int TransitionTargetYaw, BmSDK.FName TransitionName = default, bool Mirrored = default, BmSDK.BmGame.RPawnCharacter.FCustomTransitionConfig CustomTransition = default, BmSDK.BmGame.RPawnCharacter.FCustomIdleConfig CustomIdle = default, BmSDK.BmGame.RAnimUtil.EMirrorChoice TransitionMirrored = default)
     {
         if (__fn_StartAbsoluteTransitionRotationOnly?.IsValid != true) __fn_StartAbsoluteTransitionRotationOnly = this.FindFunction("StartAbsoluteTransitionRotationOnly", true);
@@ -2405,9 +2046,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_StartAbsoluteTransition;
-    /// <summary>
-    /// Function: StartAbsoluteTransition
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId StartAbsoluteTransition(BmSDK.FName MovementStance, BmSDK.FName WeaponStance, System.Numerics.Vector3 TransitionTargetPosition, int TransitionTargetYaw, BmSDK.FName TransitionName = default, bool Mirrored = default, BmSDK.BmGame.RPawnCharacter.FCustomTransitionConfig CustomTransition = default, BmSDK.BmGame.RPawnCharacter.FCustomIdleConfig CustomIdle = default, BmSDK.BmGame.RAnimUtil.EMirrorChoice TransitionMirrored = default)
     {
         if (__fn_StartAbsoluteTransition?.IsValid != true) __fn_StartAbsoluteTransition = this.FindFunction("StartAbsoluteTransition", true);
@@ -2434,9 +2072,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_InstantChangePose;
-    /// <summary>
-    /// Function: InstantChangePose
-    /// </summary>
     public unsafe virtual void InstantChangePose()
     {
         if (__fn_InstantChangePose?.IsValid != true) __fn_InstantChangePose = this.FindFunction("InstantChangePose", true);
@@ -2454,9 +2089,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetAllowAutomaticTransitionOutOfMatinee;
-    /// <summary>
-    /// Function: SetAllowAutomaticTransitionOutOfMatinee
-    /// </summary>
     public unsafe virtual void SetAllowAutomaticTransitionOutOfMatinee()
     {
         if (__fn_SetAllowAutomaticTransitionOutOfMatinee?.IsValid != true) __fn_SetAllowAutomaticTransitionOutOfMatinee = this.FindFunction("SetAllowAutomaticTransitionOutOfMatinee", true);
@@ -2474,9 +2106,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IsControlledByMatinee;
-    /// <summary>
-    /// Function: IsControlledByMatinee
-    /// </summary>
     public unsafe virtual bool IsControlledByMatinee()
     {
         if (__fn_IsControlledByMatinee?.IsValid != true) __fn_IsControlledByMatinee = this.FindFunction("IsControlledByMatinee", true);
@@ -2494,9 +2123,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IsInPose;
-    /// <summary>
-    /// Function: IsInPose
-    /// </summary>
     public unsafe virtual bool IsInPose(BmSDK.FName MovementStance, BmSDK.FName WeaponStance)
     {
         if (__fn_IsInPose?.IsValid != true) __fn_IsInPose = this.FindFunction("IsInPose", true);
@@ -2516,9 +2142,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ChangeIdleStanceWithoutTransition;
-    /// <summary>
-    /// Function: ChangeIdleStanceWithoutTransition
-    /// </summary>
     public unsafe virtual void ChangeIdleStanceWithoutTransition(BmSDK.FName Stance)
     {
         if (__fn_ChangeIdleStanceWithoutTransition?.IsValid != true) __fn_ChangeIdleStanceWithoutTransition = this.FindFunction("ChangeIdleStanceWithoutTransition", true);
@@ -2537,9 +2160,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ChangeIdleStance;
-    /// <summary>
-    /// Function: ChangeIdleStance
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId ChangeIdleStance(BmSDK.FName Stance)
     {
         if (__fn_ChangeIdleStance?.IsValid != true) __fn_ChangeIdleStance = this.FindFunction("ChangeIdleStance", true);
@@ -2558,9 +2178,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IsInWeaponStance;
-    /// <summary>
-    /// Function: IsInWeaponStance
-    /// </summary>
     public unsafe virtual bool IsInWeaponStance(BmSDK.FName Stance, BmSDK.BmGame.RAnimUtil.EFuzziness Fuzziness = default)
     {
         if (__fn_IsInWeaponStance?.IsValid != true) __fn_IsInWeaponStance = this.FindFunction("IsInWeaponStance", true);
@@ -2580,9 +2197,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ChangeWeaponStance;
-    /// <summary>
-    /// Function: ChangeWeaponStance
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId ChangeWeaponStance(BmSDK.FName Stance)
     {
         if (__fn_ChangeWeaponStance?.IsValid != true) __fn_ChangeWeaponStance = this.FindFunction("ChangeWeaponStance", true);
@@ -2601,9 +2215,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IsInMovementStance;
-    /// <summary>
-    /// Function: IsInMovementStance
-    /// </summary>
     public unsafe virtual bool IsInMovementStance(BmSDK.FName Stance, BmSDK.BmGame.RAnimUtil.EFuzziness Fuzziness = default)
     {
         if (__fn_IsInMovementStance?.IsValid != true) __fn_IsInMovementStance = this.FindFunction("IsInMovementStance", true);
@@ -2623,9 +2234,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ChangeMovementStance;
-    /// <summary>
-    /// Function: ChangeMovementStance
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId ChangeMovementStance(BmSDK.FName Stance)
     {
         if (__fn_ChangeMovementStance?.IsValid != true) __fn_ChangeMovementStance = this.FindFunction("ChangeMovementStance", true);
@@ -2644,9 +2252,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IssueChangePose;
-    /// <summary>
-    /// Function: IssueChangePose
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId IssueChangePose()
     {
         if (__fn_IssueChangePose?.IsValid != true) __fn_IssueChangePose = this.FindFunction("IssueChangePose", true);
@@ -2664,9 +2269,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_EndChangePose;
-    /// <summary>
-    /// Function: EndChangePose
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId EndChangePose()
     {
         if (__fn_EndChangePose?.IsValid != true) __fn_EndChangePose = this.FindFunction("EndChangePose", true);
@@ -2684,9 +2286,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_BeginQueuedChangePose;
-    /// <summary>
-    /// Function: BeginQueuedChangePose
-    /// </summary>
     public unsafe virtual void BeginQueuedChangePose()
     {
         if (__fn_BeginQueuedChangePose?.IsValid != true) __fn_BeginQueuedChangePose = this.FindFunction("BeginQueuedChangePose", true);
@@ -2704,9 +2303,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_BeginCleanChangePose;
-    /// <summary>
-    /// Function: BeginCleanChangePose
-    /// </summary>
     public unsafe virtual void BeginCleanChangePose(BmSDK.FName PreviousMovementStance, BmSDK.FName PreviousWeaponStance, BmSDK.FName PreviousIdleStance, BmSDK.Engine.Inventory PreviousWeapon)
     {
         if (__fn_BeginCleanChangePose?.IsValid != true) __fn_BeginCleanChangePose = this.FindFunction("BeginCleanChangePose", true);
@@ -2728,9 +2324,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_BeginChangePose;
-    /// <summary>
-    /// Function: BeginChangePose
-    /// </summary>
     public unsafe virtual void BeginChangePose()
     {
         if (__fn_BeginChangePose?.IsValid != true) __fn_BeginChangePose = this.FindFunction("BeginChangePose", true);
@@ -2748,9 +2341,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetAdditiveAnim;
-    /// <summary>
-    /// Function: GetAdditiveAnim
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RAnimConfig.FCustomAdditiveAnimConfig GetAdditiveAnim(BmSDK.FName AnimName, BmSDK.FName BaseAnimName = default, BmSDK.Engine.AnimSet Set = default, BmSDK.TArray<BmSDK.Engine.AnimSet> ExtraSets = default, float Weight = default, float HideWeight = default)
     {
         if (__fn_GetAdditiveAnim?.IsValid != true) __fn_GetAdditiveAnim = this.FindFunction("GetAdditiveAnim", true);
@@ -2774,9 +2364,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetFullBodyIdle;
-    /// <summary>
-    /// Function: GetFullBodyIdle
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RPawnCharacter.FCustomIdleConfig GetFullBodyIdle(BmSDK.FName AnimName, BmSDK.Engine.AnimSet Set = default, BmSDK.TArray<BmSDK.Engine.AnimSet> ExtraSets = default, BmSDK.BmGame.RAimingConfig AimingConfig = default, BmSDK.BmGame.RPresetAimingConfigs.EPresetAimingConfig PresetAimingConfig = default)
     {
         if (__fn_GetFullBodyIdle?.IsValid != true) __fn_GetFullBodyIdle = this.FindFunction("GetFullBodyIdle", true);
@@ -2799,9 +2386,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetFullBodyTransition;
-    /// <summary>
-    /// Function: GetFullBodyTransition
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RPawnCharacter.FCustomTransitionConfig GetFullBodyTransition(BmSDK.FName AnimName, BmSDK.Engine.AnimSet Set = default, BmSDK.TArray<BmSDK.Engine.AnimSet> ExtraSets = default, BmSDK.BmGame.RAimingConfig AimingConfig = default, BmSDK.BmGame.RPresetAimingConfigs.EPresetAimingConfig PresetAimingConfig = default)
     {
         if (__fn_GetFullBodyTransition?.IsValid != true) __fn_GetFullBodyTransition = this.FindFunction("GetFullBodyTransition", true);
@@ -2824,9 +2408,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetFullBodyAnim;
-    /// <summary>
-    /// Function: GetFullBodyAnim
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RAnimConfig.FCustomAnimConfig GetFullBodyAnim(BmSDK.FName AnimName, BmSDK.Engine.AnimSet Set = default, BmSDK.TArray<BmSDK.Engine.AnimSet> ExtraSets = default, BmSDK.BmGame.RAimingConfig AimingConfig = default, BmSDK.BmGame.RPresetAimingConfigs.EPresetAimingConfig PresetAimingConfig = default)
     {
         if (__fn_GetFullBodyAnim?.IsValid != true) __fn_GetFullBodyAnim = this.FindFunction("GetFullBodyAnim", true);
@@ -2849,9 +2430,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -2862,9 +2440,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_InitAnimNode;
-    /// <summary>
-    /// Function: InitAnimNode
-    /// </summary>
     public unsafe virtual void InitAnimNode()
     {
         if (__fn_InitAnimNode?.IsValid != true) __fn_InitAnimNode = this.FindFunction("InitAnimNode", true);
@@ -2882,9 +2457,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ClearOverridenWeaponConfig;
-    /// <summary>
-    /// Function: ClearOverridenWeaponConfig
-    /// </summary>
     public unsafe virtual void ClearOverridenWeaponConfig()
     {
         if (__fn_ClearOverridenWeaponConfig?.IsValid != true) __fn_ClearOverridenWeaponConfig = this.FindFunction("ClearOverridenWeaponConfig", true);
@@ -2895,9 +2467,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_AddToUnarmedWeaponConfig;
-    /// <summary>
-    /// Function: AddToUnarmedWeaponConfig
-    /// </summary>
     public unsafe virtual void AddToUnarmedWeaponConfig(BmSDK.BmGame.RWeaponConfig NewWeaponConfig)
     {
         if (__fn_AddToUnarmedWeaponConfig?.IsValid != true) __fn_AddToUnarmedWeaponConfig = this.FindFunction("AddToUnarmedWeaponConfig", true);
@@ -2909,9 +2478,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PossessedBy;
-    /// <summary>
-    /// Function: PossessedBy
-    /// </summary>
     public unsafe override void PossessedBy(BmSDK.Engine.Controller C, bool bVehicleTransition)
     {
         if (__name_PossessedBy.Index == 0) __name_PossessedBy = new("PossessedBy");
@@ -2924,9 +2490,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_GetFOVCheckLocation;
-    /// <summary>
-    /// Function: GetFOVCheckLocation
-    /// </summary>
     public unsafe override System.Numerics.Vector3 GetFOVCheckLocation()
     {
         if (__name_GetFOVCheckLocation.Index == 0) __name_GetFOVCheckLocation = new("GetFOVCheckLocation");
@@ -2944,9 +2507,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_GetTargetLocation;
-    /// <summary>
-    /// Function: GetTargetLocation
-    /// </summary>
     public unsafe override System.Numerics.Vector3 GetTargetLocation(BmSDK.Engine.Actor RequestedBy = default, bool bRequestAlternateLoc = default)
     {
         if (__name_GetTargetLocation.Index == 0) __name_GetTargetLocation = new("GetTargetLocation");
@@ -2966,9 +2526,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_AttemptTeleportToSafeLocation;
-    /// <summary>
-    /// Function: AttemptTeleportToSafeLocation
-    /// </summary>
     public unsafe virtual void AttemptTeleportToSafeLocation()
     {
         if (__name_AttemptTeleportToSafeLocation.Index == 0) __name_AttemptTeleportToSafeLocation = new("AttemptTeleportToSafeLocation");
@@ -2985,24 +2542,15 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// Struct: FTweakFaceFXRegister
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FTweakFaceFXRegister
     {
-        /// <summary>
-        /// StrProperty: Name
-        /// </summary>
         public unsafe BmSDK.FString Name
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: Value
-        /// </summary>
         public unsafe float Value
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 12); }; }
@@ -3010,24 +2558,15 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FRagdollNavMeshCollisionTrackingInfo
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 20)]
     public partial record struct FRagdollNavMeshCollisionTrackingInfo
     {
-        /// <summary>
-        /// NameProperty: BoneName
-        /// </summary>
         public unsafe BmSDK.FName BoneName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: PrevPosition
-        /// </summary>
         public unsafe System.Numerics.Vector3 PrevPosition
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 8); }; }
@@ -3035,9 +2574,6 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Enum: ERagdollVsNavMesh
-    /// </summary>
     public enum ERagdollVsNavMesh : byte
     {
         RAGvsNAV_Constrain = 0,
@@ -3047,33 +2583,21 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
         RAGvsNAV_MAX = 4,
     }
 
-    /// <summary>
-    /// Struct: FSoundTracking
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FSoundTracking
     {
-        /// <summary>
-        /// ObjectProperty: NameOfSound
-        /// </summary>
         public unsafe BmSDK.Engine.AkEvent NameOfSound
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: TimeOfPlaying
-        /// </summary>
         public unsafe float TimeOfPlaying
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: PeakStrength
-        /// </summary>
         public unsafe float PeakStrength
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 8); }; }
@@ -3081,15 +2605,9 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FCustomIdleConfig
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 40)]
     public partial record struct FCustomIdleConfig
     {
-        /// <summary>
-        /// StructProperty: Config
-        /// </summary>
         public unsafe BmSDK.BmGame.RAnimConfig.FCustomAnimConfig Config
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAnimConfig.FCustomAnimConfig>(Ptr + 0); }; }
@@ -3097,15 +2615,9 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FCustomTransitionConfig
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 40)]
     public partial record struct FCustomTransitionConfig
     {
-        /// <summary>
-        /// StructProperty: Config
-        /// </summary>
         public unsafe BmSDK.BmGame.RAnimConfig.FCustomAnimConfig Config
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAnimConfig.FCustomAnimConfig>(Ptr + 0); }; }
@@ -3113,453 +2625,294 @@ public partial class RPawnCharacter : BmSDK.BmGame.RPawn, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// ObjectProperty: AIController
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMAIController AIController
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMAIController>(Ptr + 1308); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1308); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PlayerController
-    /// </summary>
     public unsafe BmSDK.BmGame.RPlayerControllerCombat PlayerController
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPlayerControllerCombat>(Ptr + 1312); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1312); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Anim
-    /// </summary>
     public unsafe BmSDK.BmGame.RAnimNode_Pose Anim
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAnimNode_Pose>(Ptr + 1316); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1316); }
     }
 
-    /// <summary>
-    /// BoolProperty: HasFlappyBits
-    /// </summary>
     public unsafe bool HasFlappyBits
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1320); }
     }
 
-    /// <summary>
-    /// BoolProperty: HasRFlaps
-    /// </summary>
     public unsafe bool HasRFlaps
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1320); }
     }
 
-    /// <summary>
-    /// BoolProperty: AlwaysUsePhysics
-    /// </summary>
     public unsafe bool AlwaysUsePhysics
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1320); }
     }
 
-    /// <summary>
-    /// BoolProperty: AllowCustomPhysics
-    /// </summary>
     public unsafe bool AllowCustomPhysics
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1320); }
     }
 
-    /// <summary>
-    /// BoolProperty: AllowCustomPhysicsUpdate
-    /// </summary>
     public unsafe bool AllowCustomPhysicsUpdate
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1320); }
     }
 
-    /// <summary>
-    /// BoolProperty: EnableFloorCorrection
-    /// </summary>
     public unsafe bool EnableFloorCorrection
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320) & 32) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1320); }
     }
 
-    /// <summary>
-    /// BoolProperty: AllowFloorCorrectionRaycast
-    /// </summary>
     public unsafe bool AllowFloorCorrectionRaycast
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320) & 64) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320); var newMask = value ? (currentMask | 64) : (currentMask & ~64); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1320); }
     }
 
-    /// <summary>
-    /// BoolProperty: ReduceBlinksAndEyeMovements
-    /// </summary>
     public unsafe bool ReduceBlinksAndEyeMovements
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320) & 128) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320); var newMask = value ? (currentMask | 128) : (currentMask & ~128); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1320); }
     }
 
-    /// <summary>
-    /// BoolProperty: InsideChangePose
-    /// </summary>
     public unsafe bool InsideChangePose
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320) & 256) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320); var newMask = value ? (currentMask | 256) : (currentMask & ~256); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1320); }
     }
 
-    /// <summary>
-    /// BoolProperty: bBounceIntoCombat
-    /// </summary>
     public unsafe bool bBounceIntoCombat
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320) & 512) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320); var newMask = value ? (currentMask | 512) : (currentMask & ~512); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1320); }
     }
 
-    /// <summary>
-    /// BoolProperty: bConstrainingComponentNeedsUpdate
-    /// </summary>
     public unsafe bool bConstrainingComponentNeedsUpdate
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320) & 1024) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320); var newMask = value ? (currentMask | 1024) : (currentMask & ~1024); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1320); }
     }
 
-    /// <summary>
-    /// BoolProperty: SilentRagdoll
-    /// </summary>
     public unsafe bool SilentRagdoll
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320) & 2048) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320); var newMask = value ? (currentMask | 2048) : (currentMask & ~2048); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1320); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSilentlyTakenDown
-    /// </summary>
     public unsafe bool bSilentlyTakenDown
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320) & 4096) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320); var newMask = value ? (currentMask | 4096) : (currentMask & ~4096); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1320); }
     }
 
-    /// <summary>
-    /// BoolProperty: bGlobalDisallowAutomaticMirroring
-    /// </summary>
     public unsafe bool bGlobalDisallowAutomaticMirroring
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320) & 8192) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320); var newMask = value ? (currentMask | 8192) : (currentMask & ~8192); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1320); }
     }
 
-    /// <summary>
-    /// BoolProperty: bForceGetupFacing
-    /// </summary>
     public unsafe bool bForceGetupFacing
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320) & 16384) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320); var newMask = value ? (currentMask | 16384) : (currentMask & ~16384); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1320); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDisableRagdollVsNavMeshConstraint
-    /// </summary>
     public unsafe bool bDisableRagdollVsNavMeshConstraint
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320) & 32768) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320); var newMask = value ? (currentMask | 32768) : (currentMask & ~32768); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1320); }
     }
 
-    /// <summary>
-    /// BoolProperty: bTempDisableRagdollVsNavMeshConstraint
-    /// </summary>
     public unsafe bool bTempDisableRagdollVsNavMeshConstraint
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320) & 65536) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320); var newMask = value ? (currentMask | 65536) : (currentMask & ~65536); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1320); }
     }
 
-    /// <summary>
-    /// BoolProperty: bLastFrameWasRagdoll
-    /// </summary>
     public unsafe bool bLastFrameWasRagdoll
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320) & 131072) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320); var newMask = value ? (currentMask | 131072) : (currentMask & ~131072); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1320); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAllowBaseRotationOnPawn
-    /// </summary>
     public unsafe bool bAllowBaseRotationOnPawn
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320) & 262144) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320); var newMask = value ? (currentMask | 262144) : (currentMask & ~262144); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1320); }
     }
 
-    /// <summary>
-    /// BoolProperty: Tweak_FaceFXRegisters_Enabled
-    /// </summary>
     public unsafe bool Tweak_FaceFXRegisters_Enabled
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320) & 524288) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320); var newMask = value ? (currentMask | 524288) : (currentMask & ~524288); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1320); }
     }
 
-    /// <summary>
-    /// BoolProperty: Tweak_Anim_Enabled
-    /// </summary>
     public unsafe bool Tweak_Anim_Enabled
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320) & 1048576) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320); var newMask = value ? (currentMask | 1048576) : (currentMask & ~1048576); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1320); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSpedUpGetUpAnim
-    /// </summary>
     public unsafe bool bSpedUpGetUpAnim
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320) & 2097152) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320); var newMask = value ? (currentMask | 2097152) : (currentMask & ~2097152); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1320); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ActualWeapon
-    /// </summary>
     public unsafe BmSDK.Engine.Inventory ActualWeapon
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Inventory>(Ptr + 1324); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1324); }
     }
 
-    /// <summary>
-    /// ArrayProperty: Bodysounds
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RPawnCharacter.FSoundTracking> Bodysounds
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RPawnCharacter.FSoundTracking>>(Ptr + 1328); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1328); }
     }
 
-    /// <summary>
-    /// StructProperty: PreviousPose
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimNode_Pose.FPreviousPoseDescription PreviousPose
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimNode_Pose.FPreviousPoseDescription>(Ptr + 1340);
 
-    /// <summary>
-    /// StructProperty: Pose
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimNode_Pose.FPoseDescription Pose
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimNode_Pose.FPoseDescription>(Ptr + 1416);
 
-    /// <summary>
-    /// ObjectProperty: UnarmedWeaponConfig
-    /// </summary>
     public unsafe BmSDK.BmGame.RWeaponConfig UnarmedWeaponConfig
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RWeaponConfig>(Ptr + 1672); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1672); }
     }
 
-    /// <summary>
-    /// ObjectProperty: OverrideUnarmedWeaponConfig
-    /// </summary>
     public unsafe BmSDK.BmGame.RWeaponConfig OverrideUnarmedWeaponConfig
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RWeaponConfig>(Ptr + 1676); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1676); }
     }
 
-    /// <summary>
-    /// NameProperty: GetUpTargetMovementStance
-    /// </summary>
     public unsafe BmSDK.FName GetUpTargetMovementStance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 1680); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1680); }
     }
 
-    /// <summary>
-    /// NameProperty: GetUpTargetWeaponStance
-    /// </summary>
     public unsafe BmSDK.FName GetUpTargetWeaponStance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 1688); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1688); }
     }
 
-    /// <summary>
-    /// StructProperty: GetUpTransitionID
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId GetUpTransitionID
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 1696);
 
-    /// <summary>
-    /// StructProperty: SoundCharacterFilter
-    /// </summary>
     public unsafe ref BmSDK.Engine.AnimNotify_Sound.FSoundCharacterFilter SoundCharacterFilter
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.AnimNotify_Sound.FSoundCharacterFilter>(Ptr + 1700);
 
-    /// <summary>
-    /// FloatProperty: TimeOfLastBodyFallParticle
-    /// </summary>
     public unsafe float TimeOfLastBodyFallParticle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1704); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1704); }
     }
 
-    /// <summary>
-    /// StructProperty: RagdollTransitionID
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId RagdollTransitionID
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 1708);
 
-    /// <summary>
-    /// ComponentProperty: BodyConstrainingComponent
-    /// </summary>
     public unsafe BmSDK.BmGame.RConstrainingComponent BodyConstrainingComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RConstrainingComponent>(Ptr + 1712); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1712); }
     }
 
-    /// <summary>
-    /// ObjectProperty: IgnoreCollisionWithPawn
-    /// </summary>
     public unsafe BmSDK.Engine.Actor IgnoreCollisionWithPawn
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 1716); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1716); }
     }
 
-    /// <summary>
-    /// ByteProperty: RagdollVsNavMeshSolution
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnCharacter.ERagdollVsNavMesh RagdollVsNavMeshSolution
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnCharacter.ERagdollVsNavMesh>(Ptr + 1720); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1720); }
     }
 
-    /// <summary>
-    /// StructProperty: PrevSafePelvisLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 PrevSafePelvisLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 1724);
 
-    /// <summary>
-    /// StructProperty: LastSafeLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 LastSafeLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 1736);
 
-    /// <summary>
-    /// IntProperty: NavMeshConstrainFrames
-    /// </summary>
     public unsafe int NavMeshConstrainFrames
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1748); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1748); }
     }
 
-    /// <summary>
-    /// IntProperty: NavMeshConstrainBuffer
-    /// </summary>
     public unsafe int NavMeshConstrainBuffer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1752); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1752); }
     }
 
-    /// <summary>
-    /// ArrayProperty: RagdollCollisionBodies
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RPawnCharacter.FRagdollNavMeshCollisionTrackingInfo> RagdollCollisionBodies
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RPawnCharacter.FRagdollNavMeshCollisionTrackingInfo>>(Ptr + 1756); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1756); }
     }
 
-    /// <summary>
-    /// StructProperty: Tweak_LocationNudge
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 Tweak_LocationNudge
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 1768);
 
-    /// <summary>
-    /// ArrayProperty: Tweak_FaceFXRegisters
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RPawnCharacter.FTweakFaceFXRegister> Tweak_FaceFXRegisters
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RPawnCharacter.FTweakFaceFXRegister>>(Ptr + 1780); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1780); }
     }
 
-    /// <summary>
-    /// StrProperty: Tweak_Anim_AnimSetName
-    /// </summary>
     public unsafe BmSDK.FString Tweak_Anim_AnimSetName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 1792); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1792); }
     }
 
-    /// <summary>
-    /// NameProperty: Tweak_Anim_AnimName
-    /// </summary>
     public unsafe BmSDK.FName Tweak_Anim_AnimName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 1804); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1804); }
     }
 
-    /// <summary>
-    /// FloatProperty: Tweak_Anim_Time
-    /// </summary>
     public unsafe float Tweak_Anim_Time
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1812); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1812); }
     }
 
-    /// <summary>
-    /// FloatProperty: NavTestLength
-    /// </summary>
     public unsafe float NavTestLength
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1816); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1816); }
     }
 
-    /// <summary>
-    /// FloatProperty: RagdollFacingThreshold
-    /// </summary>
     public unsafe float RagdollFacingThreshold
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1820); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1820); }
     }
 
-    /// <summary>
-    /// DelegateProperty: __OnPlayedQueuedTransition__Delegate
-    /// </summary>
     public unsafe System.IntPtr __OnPlayedQueuedTransition__Delegate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 1824); }

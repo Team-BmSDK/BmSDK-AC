@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RDmgType_Helicopter<br/>
-/// (size = 124)
-/// (flags = 18)
-/// </summary>
 public partial class RDmgType_Helicopter : BmSDK.BmGame.RDmgType_Ranged, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

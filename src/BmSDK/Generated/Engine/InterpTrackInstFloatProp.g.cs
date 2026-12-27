@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: InterpTrackInstFloatProp<br/>
-/// (size = 60)
-/// (flags = 134217874)
-/// </summary>
 public partial class InterpTrackInstFloatProp : BmSDK.Engine.InterpTrackInstProperty, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class InterpTrackInstFloatProp : BmSDK.Engine.InterpTrackInstProp
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: FloatProp
+    /// Pointer to float property in TrackObject.
     /// </summary>
     public unsafe System.IntPtr FloatProp
     {
@@ -88,7 +80,7 @@ public partial class InterpTrackInstFloatProp : BmSDK.Engine.InterpTrackInstProp
     }
 
     /// <summary>
-    /// FloatProperty: ResetFloat
+    /// Saved value for restoring state when exiting Matinee.
     /// </summary>
     public unsafe float ResetFloat
     {

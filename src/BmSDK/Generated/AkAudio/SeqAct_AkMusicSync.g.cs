@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.AkAudio;
 
-/// <summary>
-/// Class: SeqAct_AkMusicSync<br/>
-/// (size = 232)
-/// (flags = 134226066)
-/// </summary>
 public partial class SeqAct_AkMusicSync : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,54 +70,36 @@ public partial class SeqAct_AkMusicSync : BmSDK.Engine.SequenceAction, BmSDK.IGa
         where TComponent : class, Framework.IScriptComponent<SeqAct_AkMusicSync>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StrProperty: MarkerName
-    /// </summary>
     public unsafe BmSDK.FString MarkerName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// FloatProperty: WaitTimeout
-    /// </summary>
     public unsafe float WaitTimeout
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 216); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 216); }
     }
 
-    /// <summary>
-    /// FloatProperty: WaitTime
-    /// </summary>
     public unsafe float WaitTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 220); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 220); }
     }
 
-    /// <summary>
-    /// IntProperty: WaitResult
-    /// </summary>
     public unsafe int WaitResult
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 224); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 224); }
     }
 
-    /// <summary>
-    /// BoolProperty: Waiting
-    /// </summary>
     public unsafe bool Waiting
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 228) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 228); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 228); }
     }
 
-    /// <summary>
-    /// Enum: EMusicSyncOutputs
-    /// </summary>
     public enum EMusicSyncOutputs : byte
     {
         MUSIC_SYNC_STOPPED = 0,

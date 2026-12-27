@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RElectrifiedFloorPanelCell<br/>
-/// (size = 644)
-/// (flags = 8389138)
-/// </summary>
 public partial class RElectrifiedFloorPanelCell : BmSDK.BmGame.RElectrifiedFloorPanel, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

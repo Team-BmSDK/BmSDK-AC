@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RHudExtensionGeneral<br/>
-/// (size = 256)
-/// (flags = 18)
-/// </summary>
 public partial class RHudExtensionGeneral : BmSDK.BmGame.RHudExtension, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RHudExtensionGeneral : BmSDK.BmGame.RHudExtension, BmSDK.IG
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_ShowCredits;
-    /// <summary>
-    /// Function: ShowCredits
-    /// </summary>
     public unsafe virtual void ShowCredits(float Delay, BmSDK.TArray<BmSDK.FString> CreditList)
     {
         if (__fn_ShowCredits?.IsValid != true) __fn_ShowCredits = this.FindFunction("ShowCredits", true);
@@ -94,9 +83,6 @@ public partial class RHudExtensionGeneral : BmSDK.BmGame.RHudExtension, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_ShowCreditsAS;
-    /// <summary>
-    /// Function: ShowCreditsAS
-    /// </summary>
     public unsafe virtual void ShowCreditsAS(float Delay)
     {
         if (__fn_ShowCreditsAS?.IsValid != true) __fn_ShowCreditsAS = this.FindFunction("ShowCreditsAS", true);
@@ -108,9 +94,6 @@ public partial class RHudExtensionGeneral : BmSDK.BmGame.RHudExtension, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_ShowRiddle;
-    /// <summary>
-    /// Function: ShowRiddle
-    /// </summary>
     public unsafe virtual void ShowRiddle(bool bShow, BmSDK.FString RiddleText)
     {
         if (__fn_ShowRiddle?.IsValid != true) __fn_ShowRiddle = this.FindFunction("ShowRiddle", true);
@@ -123,9 +106,6 @@ public partial class RHudExtensionGeneral : BmSDK.BmGame.RHudExtension, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_SetZoomMode;
-    /// <summary>
-    /// Function: SetZoomMode
-    /// </summary>
     public unsafe virtual void SetZoomMode(bool bEnabled, float HeadAngle)
     {
         if (__fn_SetZoomMode?.IsValid != true) __fn_SetZoomMode = this.FindFunction("SetZoomMode", true);
@@ -138,9 +118,6 @@ public partial class RHudExtensionGeneral : BmSDK.BmGame.RHudExtension, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_SetInfoText;
-    /// <summary>
-    /// Function: SetInfoText
-    /// </summary>
     public unsafe virtual void SetInfoText(BmSDK.FString Label, int Justification, int TextColour)
     {
         if (__fn_SetInfoText?.IsValid != true) __fn_SetInfoText = this.FindFunction("SetInfoText", true);
@@ -154,9 +131,6 @@ public partial class RHudExtensionGeneral : BmSDK.BmGame.RHudExtension, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_SetClockTimer;
-    /// <summary>
-    /// Function: SetClockTimer
-    /// </summary>
     public unsafe virtual void SetClockTimer(BmSDK.FString Text, bool bVisible, bool bWarning)
     {
         if (__fn_SetClockTimer?.IsValid != true) __fn_SetClockTimer = this.FindFunction("SetClockTimer", true);
@@ -170,9 +144,6 @@ public partial class RHudExtensionGeneral : BmSDK.BmGame.RHudExtension, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_SetMainPromptAtY;
-    /// <summary>
-    /// Function: SetMainPromptAtY
-    /// </summary>
     public unsafe virtual void SetMainPromptAtY(float atY)
     {
         if (__fn_SetMainPromptAtY?.IsValid != true) __fn_SetMainPromptAtY = this.FindFunction("SetMainPromptAtY", true);
@@ -184,9 +155,6 @@ public partial class RHudExtensionGeneral : BmSDK.BmGame.RHudExtension, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_ReFetchAndBuildPrompts;
-    /// <summary>
-    /// Function: ReFetchAndBuildPrompts
-    /// </summary>
     public unsafe virtual void ReFetchAndBuildPrompts()
     {
         if (__fn_ReFetchAndBuildPrompts?.IsValid != true) __fn_ReFetchAndBuildPrompts = this.FindFunction("ReFetchAndBuildPrompts", true);
@@ -197,9 +165,6 @@ public partial class RHudExtensionGeneral : BmSDK.BmGame.RHudExtension, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_RebuildPrompts;
-    /// <summary>
-    /// Function: RebuildPrompts
-    /// </summary>
     public unsafe virtual void RebuildPrompts()
     {
         if (__fn_RebuildPrompts?.IsValid != true) __fn_RebuildPrompts = this.FindFunction("RebuildPrompts", true);
@@ -210,9 +175,6 @@ public partial class RHudExtensionGeneral : BmSDK.BmGame.RHudExtension, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_SetMainPrompt;
-    /// <summary>
-    /// Function: SetMainPrompt
-    /// </summary>
     public unsafe virtual void SetMainPrompt(int Id, BmSDK.FString Label, float Alpha, float TextAlpha)
     {
         if (__fn_SetMainPrompt?.IsValid != true) __fn_SetMainPrompt = this.FindFunction("SetMainPrompt", true);
@@ -227,9 +189,6 @@ public partial class RHudExtensionGeneral : BmSDK.BmGame.RHudExtension, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_SetPrompt;
-    /// <summary>
-    /// Function: SetPrompt
-    /// </summary>
     public unsafe virtual void SetPrompt(int Id, BmSDK.FString Label, float Alpha, float TextAlpha)
     {
         if (__fn_SetPrompt?.IsValid != true) __fn_SetPrompt = this.FindFunction("SetPrompt", true);
@@ -244,9 +203,6 @@ public partial class RHudExtensionGeneral : BmSDK.BmGame.RHudExtension, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_ReLayoutPrompts;
-    /// <summary>
-    /// Function: ReLayoutPrompts
-    /// </summary>
     public unsafe virtual void ReLayoutPrompts()
     {
         if (__fn_ReLayoutPrompts?.IsValid != true) __fn_ReLayoutPrompts = this.FindFunction("ReLayoutPrompts", true);
@@ -257,9 +213,6 @@ public partial class RHudExtensionGeneral : BmSDK.BmGame.RHudExtension, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_ClearPrompts;
-    /// <summary>
-    /// Function: ClearPrompts
-    /// </summary>
     public unsafe virtual void ClearPrompts()
     {
         if (__fn_ClearPrompts?.IsValid != true) __fn_ClearPrompts = this.FindFunction("ClearPrompts", true);
@@ -270,9 +223,6 @@ public partial class RHudExtensionGeneral : BmSDK.BmGame.RHudExtension, BmSDK.IG
     }
 
     private static BmSDK.FName __name_Init;
-    /// <summary>
-    /// Function: Init
-    /// </summary>
     public unsafe override bool Init(BmSDK.BmGame.RPlayerController _RPC, BmSDK.FString _ExtensionName, BmSDK.FString _ExtensionPath)
     {
         if (__name_Init.Index == 0) __name_Init = new("Init");
@@ -285,9 +235,6 @@ public partial class RHudExtensionGeneral : BmSDK.BmGame.RHudExtension, BmSDK.IG
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 28);
     }
 
-    /// <summary>
-    /// Enum: ObjIcon
-    /// </summary>
     public enum ObjIcon : byte
     {
         OI_Arrow = 0,
@@ -302,9 +249,6 @@ public partial class RHudExtensionGeneral : BmSDK.BmGame.RHudExtension, BmSDK.IG
         OI_MAX = 9,
     }
 
-    /// <summary>
-    /// Enum: JustifyText
-    /// </summary>
     public enum JustifyText : byte
     {
         JT_Left = 0,
@@ -314,153 +258,102 @@ public partial class RHudExtensionGeneral : BmSDK.BmGame.RHudExtension, BmSDK.IG
         JT_MAX = 4,
     }
 
-    /// <summary>
-    /// BoolProperty: bSurpressLevelupSound
-    /// </summary>
     public unsafe bool bSurpressLevelupSound
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 132) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 132); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 132); }
     }
 
-    /// <summary>
-    /// BoolProperty: bXPBarFull
-    /// </summary>
     public unsafe bool bXPBarFull
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 132) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 132); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 132); }
     }
 
-    /// <summary>
-    /// BoolProperty: Anytime_bVisible
-    /// </summary>
     public unsafe bool Anytime_bVisible
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 132) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 132); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 132); }
     }
 
-    /// <summary>
-    /// BoolProperty: Anytime_bRestart
-    /// </summary>
     public unsafe bool Anytime_bRestart
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 132) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 132); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 132); }
     }
 
-    /// <summary>
-    /// BoolProperty: bInfoTextActive
-    /// </summary>
     public unsafe bool bInfoTextActive
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 132) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 132); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 132); }
     }
 
-    /// <summary>
-    /// FloatProperty: Anytime_X
-    /// </summary>
     public unsafe float Anytime_X
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 136); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 136); }
     }
 
-    /// <summary>
-    /// FloatProperty: Anytime_Y
-    /// </summary>
     public unsafe float Anytime_Y
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 140); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 140); }
     }
 
-    /// <summary>
-    /// FloatProperty: Anytime_Depth
-    /// </summary>
     public unsafe float Anytime_Depth
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 144); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 144); }
     }
 
-    /// <summary>
-    /// StrProperty: Anytime_AnimName
-    /// </summary>
     public unsafe BmSDK.FString Anytime_AnimName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 148); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 148); }
     }
 
-    /// <summary>
-    /// StrProperty: CachedFunction_ClearPrompts
-    /// </summary>
     public unsafe BmSDK.FString CachedFunction_ClearPrompts
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 160); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 160); }
     }
 
-    /// <summary>
-    /// StrProperty: CachedFunction_ReLayout
-    /// </summary>
     public unsafe BmSDK.FString CachedFunction_ReLayout
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 172); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 172); }
     }
 
-    /// <summary>
-    /// StrProperty: CachedFunction_SetPromptUC
-    /// </summary>
     public unsafe BmSDK.FString CachedFunction_SetPromptUC
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 184); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 184); }
     }
 
-    /// <summary>
-    /// StrProperty: CachedFunction_SetMainPromptUC
-    /// </summary>
     public unsafe BmSDK.FString CachedFunction_SetMainPromptUC
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 196); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 196); }
     }
 
-    /// <summary>
-    /// StrProperty: CachedFunction_RebuildPrompts
-    /// </summary>
     public unsafe BmSDK.FString CachedFunction_RebuildPrompts
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 208); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 208); }
     }
 
-    /// <summary>
-    /// StrProperty: CachedFunction_ReFetchAndBuildPrompts
-    /// </summary>
     public unsafe BmSDK.FString CachedFunction_ReFetchAndBuildPrompts
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 220); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 220); }
     }
 
-    /// <summary>
-    /// StrProperty: CachedFunction_SetMainPromptAtY
-    /// </summary>
     public unsafe BmSDK.FString CachedFunction_SetMainPromptAtY
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 232); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 232); }
     }
 
-    /// <summary>
-    /// StrProperty: CachedFunction_SetClockTimer
-    /// </summary>
     public unsafe BmSDK.FString CachedFunction_SetClockTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 244); }

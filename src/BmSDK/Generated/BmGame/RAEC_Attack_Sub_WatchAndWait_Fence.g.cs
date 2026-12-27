@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAEC_Attack_Sub_WatchAndWait_Fence<br/>
-/// (size = 468)
-/// (flags = 8388626)
-/// </summary>
 public partial class RAEC_Attack_Sub_WatchAndWait_Fence : BmSDK.BmGame.RAlertEventCoordinatorBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RAEC_Attack_Sub_WatchAndWait_Fence : BmSDK.BmGame.RAlertEve
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_HandOverFenceLock;
-    /// <summary>
-    /// Function: HandOverFenceLock
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RBMPathNode_FenceJumpProxy HandOverFenceLock()
     {
         if (__fn_HandOverFenceLock?.IsValid != true) __fn_HandOverFenceLock = this.FindFunction("HandOverFenceLock", true);
@@ -92,9 +81,6 @@ public partial class RAEC_Attack_Sub_WatchAndWait_Fence : BmSDK.BmGame.RAlertEve
     }
 
     private static BmSDK.Function __fn_Init;
-    /// <summary>
-    /// Function: Init
-    /// </summary>
     public unsafe virtual void Init(BmSDK.BmGame.RBMPathNode_FenceJumpProxy NewDestFence)
     {
         if (__fn_Init?.IsValid != true) __fn_Init = this.FindFunction("Init", true);
@@ -106,9 +92,6 @@ public partial class RAEC_Attack_Sub_WatchAndWait_Fence : BmSDK.BmGame.RAlertEve
     }
 
     private static BmSDK.Function __fn_StartChild;
-    /// <summary>
-    /// Function: StartChild
-    /// </summary>
     public unsafe virtual bool StartChild(BmSDK.BmGame.RBMAIController NewCon, int NewPriority, bool bForceClaim = default)
     {
         if (__fn_StartChild?.IsValid != true) __fn_StartChild = this.FindFunction("StartChild", true);
@@ -122,9 +105,6 @@ public partial class RAEC_Attack_Sub_WatchAndWait_Fence : BmSDK.BmGame.RAlertEve
     }
 
     private static BmSDK.FName __name_NotifyFailed;
-    /// <summary>
-    /// Function: NotifyFailed
-    /// </summary>
     public unsafe override void NotifyFailed(BmSDK.BmGame.RBMAIController FinishedCon, BmSDK.BmGame.RBMAIAction FinishedAction)
     {
         if (__name_NotifyFailed.Index == 0) __name_NotifyFailed = new("NotifyFailed");
@@ -137,9 +117,6 @@ public partial class RAEC_Attack_Sub_WatchAndWait_Fence : BmSDK.BmGame.RAlertEve
     }
 
     private static BmSDK.FName __name_NotifyFinished;
-    /// <summary>
-    /// Function: NotifyFinished
-    /// </summary>
     public unsafe override void NotifyFinished(BmSDK.BmGame.RBMAIController FinishedCon, BmSDK.BmGame.RBMAIAction FinishedAction)
     {
         if (__name_NotifyFinished.Index == 0) __name_NotifyFinished = new("NotifyFinished");
@@ -152,9 +129,6 @@ public partial class RAEC_Attack_Sub_WatchAndWait_Fence : BmSDK.BmGame.RAlertEve
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -166,9 +140,6 @@ public partial class RAEC_Attack_Sub_WatchAndWait_Fence : BmSDK.BmGame.RAlertEve
     }
 
     private static BmSDK.FName __name_VillainStolen;
-    /// <summary>
-    /// Function: VillainStolen
-    /// </summary>
     public unsafe override void VillainStolen(BmSDK.BmGame.RBMAIController Stolen)
     {
         if (__name_VillainStolen.Index == 0) __name_VillainStolen = new("VillainStolen");
@@ -179,36 +150,24 @@ public partial class RAEC_Attack_Sub_WatchAndWait_Fence : BmSDK.BmGame.RAlertEve
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: WaitCon
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMAIController WaitCon
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMAIController>(Ptr + 452); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIsInPosition
-    /// </summary>
     public unsafe bool bIsInPosition
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 456) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 456); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 456); }
     }
 
-    /// <summary>
-    /// ObjectProperty: DestFence
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMPathNode_FenceJumpProxy DestFence
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMPathNode_FenceJumpProxy>(Ptr + 460); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 460); }
     }
 
-    /// <summary>
-    /// FloatProperty: ApproachOffset
-    /// </summary>
     public unsafe float ApproachOffset
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 464); }

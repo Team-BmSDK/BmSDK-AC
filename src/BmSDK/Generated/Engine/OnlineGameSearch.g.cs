@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: OnlineGameSearch<br/>
-/// (size = 220)
-/// (flags = 134217906)
+/// Holds the base settings for an online game search
 /// </summary>
 public partial class OnlineGameSearch : BmSDK.Engine.Settings, BmSDK.IGameObject
 {
@@ -80,7 +75,7 @@ public partial class OnlineGameSearch : BmSDK.Engine.Settings, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SortSearchResults;
     /// <summary>
-    /// Function: SortSearchResults
+    /// Allows a search object to provide a customized sort routine to order the results in a way that best fits the game type
     /// </summary>
     public unsafe virtual void SortSearchResults()
     {
@@ -99,13 +94,13 @@ public partial class OnlineGameSearch : BmSDK.Engine.Settings, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FOnlineGameSearchQuery
+    /// Struct used to describe a query
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FOnlineGameSearchQuery
     {
         /// <summary>
-        /// ArrayProperty: OrClauses
+        /// A set of OR clauses that are ANDed together to filter potential servers
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.OnlineGameSearch.FOnlineGameSearchORClause> OrClauses
         {
@@ -114,7 +109,7 @@ public partial class OnlineGameSearch : BmSDK.Engine.Settings, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ArrayProperty: SortClauses
+        /// A list of sort operations used to order the servers that match the filtering
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.OnlineGameSearch.FOnlineGameSearchSortClause> SortClauses
         {
@@ -124,13 +119,13 @@ public partial class OnlineGameSearch : BmSDK.Engine.Settings, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FOnlineGameSearchORClause
+    /// Matches parameters using a series of OR comparisons
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FOnlineGameSearchORClause
     {
         /// <summary>
-        /// ArrayProperty: OrParams
+        /// The list of parameters to compare and use as an OR clause
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.OnlineGameSearch.FOnlineGameSearchParameter> OrParams
         {
@@ -140,13 +135,13 @@ public partial class OnlineGameSearch : BmSDK.Engine.Settings, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FOnlineGameSearchSortClause
+    /// Struct used to describe the sorting of items
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FOnlineGameSearchSortClause
     {
         /// <summary>
-        /// IntProperty: EntryId
+        /// The Id of the property or localized string
         /// </summary>
         public unsafe int EntryId
         {
@@ -155,7 +150,7 @@ public partial class OnlineGameSearch : BmSDK.Engine.Settings, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// NameProperty: ObjectPropertyName
+        /// The name of the property to search with
         /// </summary>
         public unsafe BmSDK.FName ObjectPropertyName
         {
@@ -164,7 +159,7 @@ public partial class OnlineGameSearch : BmSDK.Engine.Settings, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ByteProperty: EntryType
+        /// Whether this parameter to compare against comes from a property or a localized setting
         /// </summary>
         public unsafe BmSDK.Engine.OnlineGameSearch.EOnlineGameSearchEntryType EntryType
         {
@@ -173,7 +168,7 @@ public partial class OnlineGameSearch : BmSDK.Engine.Settings, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ByteProperty: SortType
+        /// The type of comparison to perform
         /// </summary>
         public unsafe BmSDK.Engine.OnlineGameSearch.EOnlineGameSearchSortType SortType
         {
@@ -183,7 +178,7 @@ public partial class OnlineGameSearch : BmSDK.Engine.Settings, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: EOnlineGameSearchSortType
+    /// Used to indicate which way to sort a result set
     /// </summary>
     public enum EOnlineGameSearchSortType : byte
     {
@@ -193,13 +188,13 @@ public partial class OnlineGameSearch : BmSDK.Engine.Settings, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FOnlineGameSearchParameter
+    /// Struct used to describe a search criteria
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FOnlineGameSearchParameter
     {
         /// <summary>
-        /// IntProperty: EntryId
+        /// The Id of the property or localized string
         /// </summary>
         public unsafe int EntryId
         {
@@ -208,7 +203,7 @@ public partial class OnlineGameSearch : BmSDK.Engine.Settings, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// NameProperty: ObjectPropertyName
+        /// The name of the property to search with
         /// </summary>
         public unsafe BmSDK.FName ObjectPropertyName
         {
@@ -217,7 +212,7 @@ public partial class OnlineGameSearch : BmSDK.Engine.Settings, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ByteProperty: EntryType
+        /// Whether this parameter to compare against comes from a property or a localized setting
         /// </summary>
         public unsafe BmSDK.Engine.OnlineGameSearch.EOnlineGameSearchEntryType EntryType
         {
@@ -226,7 +221,7 @@ public partial class OnlineGameSearch : BmSDK.Engine.Settings, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ByteProperty: ComparisonType
+        /// The type of comparison to perform
         /// </summary>
         public unsafe BmSDK.Engine.OnlineGameSearch.EOnlineGameSearchComparisonType ComparisonType
         {
@@ -236,7 +231,7 @@ public partial class OnlineGameSearch : BmSDK.Engine.Settings, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: EOnlineGameSearchComparisonType
+    /// The type of comparison to perform on the search entry
     /// </summary>
     public enum EOnlineGameSearchComparisonType : byte
     {
@@ -250,24 +245,33 @@ public partial class OnlineGameSearch : BmSDK.Engine.Settings, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: EOnlineGameSearchEntryType
+    /// The type of data to use to fill out an online parameter
     /// </summary>
     public enum EOnlineGameSearchEntryType : byte
     {
+        /// <summary>
+        /// A property is used to filter with
+        /// </summary>
         OGSET_Property = 0,
+        /// <summary>
+        /// A localized setting is used to filter with
+        /// </summary>
         OGSET_LocalizedSetting = 1,
+        /// <summary>
+        /// A property on the game settings object to filter with
+        /// </summary>
         OGSET_ObjectProperty = 2,
         OGSET_MAX = 3,
     }
 
     /// <summary>
-    /// Struct: FNamedObjectProperty
+    /// Used to search for named properties on game setting objects
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 20)]
     public partial record struct FNamedObjectProperty
     {
         /// <summary>
-        /// NameProperty: ObjectPropertyName
+        /// The name of the property to search with
         /// </summary>
         public unsafe BmSDK.FName ObjectPropertyName
         {
@@ -276,7 +280,7 @@ public partial class OnlineGameSearch : BmSDK.Engine.Settings, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StrProperty: ObjectPropertyValue
+        /// The string value to compare against
         /// </summary>
         public unsafe BmSDK.FString ObjectPropertyValue
         {
@@ -286,13 +290,13 @@ public partial class OnlineGameSearch : BmSDK.Engine.Settings, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FOverrideSkill
+    /// Used to manually specify the skill to use when matchmaking
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 40)]
     public partial record struct FOverrideSkill
     {
         /// <summary>
-        /// IntProperty: LeaderboardId
+        /// The skill leaderboard to read the player skill from
         /// </summary>
         public unsafe int LeaderboardId
         {
@@ -301,7 +305,7 @@ public partial class OnlineGameSearch : BmSDK.Engine.Settings, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ArrayProperty: Players
+        /// The set of players to read the skill for
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.OnlineSubsystem.FUniqueNetId> Players
         {
@@ -310,7 +314,7 @@ public partial class OnlineGameSearch : BmSDK.Engine.Settings, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ArrayProperty: Mus
+        /// The set of skill values to use
         /// </summary>
         public unsafe BmSDK.TArray<double> Mus
         {
@@ -318,9 +322,6 @@ public partial class OnlineGameSearch : BmSDK.Engine.Settings, BmSDK.IGameObject
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
 
-        /// <summary>
-        /// ArrayProperty: Sigmas
-        /// </summary>
         public unsafe BmSDK.TArray<double> Sigmas
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<double>>(Ptr + 28); }; }
@@ -329,13 +330,13 @@ public partial class OnlineGameSearch : BmSDK.Engine.Settings, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FOnlineGameSearchResult
+    /// Struct used to return matching servers
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FOnlineGameSearchResult
     {
         /// <summary>
-        /// ObjectProperty: GameSettings
+        /// The settings used by this particular server
         /// </summary>
         public unsafe BmSDK.Engine.OnlineGameSettings GameSettings
         {
@@ -344,7 +345,8 @@ public partial class OnlineGameSearch : BmSDK.Engine.Settings, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: PlatformData
+        /// Platform/online provider specific data
+        /// <br/>NOTE: It is imperative that the subsystem be called to clean this data up or the PlatformData will leak memory!
         /// </summary>
         public unsafe System.IntPtr PlatformData
         {
@@ -354,7 +356,7 @@ public partial class OnlineGameSearch : BmSDK.Engine.Settings, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: MaxSearchResults
+    /// Max number of queries returned by the matchmaking service
     /// </summary>
     public unsafe int MaxSearchResults
     {
@@ -363,13 +365,13 @@ public partial class OnlineGameSearch : BmSDK.Engine.Settings, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: Query
+    /// The query to use for finding matching servers
     /// </summary>
     public unsafe ref BmSDK.Engine.Settings.FLocalizedStringSetting Query
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.Settings.FLocalizedStringSetting>(Ptr + 96);
 
     /// <summary>
-    /// BoolProperty: bIsLanQuery
+    /// Whether the query is intended for LAN matches or not
     /// </summary>
     public unsafe bool bIsLanQuery
     {
@@ -378,7 +380,7 @@ public partial class OnlineGameSearch : BmSDK.Engine.Settings, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bUsesArbitration
+    /// Whether to use arbitration or not
     /// </summary>
     public unsafe bool bUsesArbitration
     {
@@ -387,7 +389,7 @@ public partial class OnlineGameSearch : BmSDK.Engine.Settings, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bIsSearchInProgress
+    /// Whether the search object in question is in progress or not. This is the union of the other flags
     /// </summary>
     public unsafe bool bIsSearchInProgress
     {
@@ -396,7 +398,7 @@ public partial class OnlineGameSearch : BmSDK.Engine.Settings, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ClassProperty: GameSettingsClass
+    /// The class to create for each returned result from the search
     /// </summary>
     public unsafe BmSDK.Class GameSettingsClass
     {
@@ -405,7 +407,7 @@ public partial class OnlineGameSearch : BmSDK.Engine.Settings, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: Results
+    /// The list of servers and their settings that match the search
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.OnlineGameSearch.FOnlineGameSearchResult> Results
     {
@@ -414,13 +416,13 @@ public partial class OnlineGameSearch : BmSDK.Engine.Settings, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: ManualSkillOverride
+    /// Instance of the above to manually specify the players involved in the skill search
     /// </summary>
     public unsafe ref BmSDK.Engine.OnlineGameSearch.FOverrideSkill ManualSkillOverride
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.OnlineGameSearch.FOverrideSkill>(Ptr + 128);
 
     /// <summary>
-    /// ArrayProperty: NamedProperties
+    /// The list of named properties to search on
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.OnlineGameSearch.FNamedObjectProperty> NamedProperties
     {
@@ -429,13 +431,13 @@ public partial class OnlineGameSearch : BmSDK.Engine.Settings, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: FilterQuery
+    /// Holds the query to use when filtering servers and they require non-predefined queries
     /// </summary>
     public unsafe ref BmSDK.Engine.OnlineGameSearch.FOnlineGameSearchQuery FilterQuery
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.OnlineGameSearch.FOnlineGameSearchQuery>(Ptr + 180);
 
     /// <summary>
-    /// StrProperty: AdditionalSearchCriteria
+    /// String that is tacked onto the end of the search query (GameSpy only)
     /// </summary>
     public unsafe BmSDK.FString AdditionalSearchCriteria
     {
@@ -444,7 +446,7 @@ public partial class OnlineGameSearch : BmSDK.Engine.Settings, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: PingBucketSize
+    /// Used to sort games into buckets since a the difference in terms of feel for ping in the same bucket is often not a useful comparison and skill is better
     /// </summary>
     public unsafe int PingBucketSize
     {

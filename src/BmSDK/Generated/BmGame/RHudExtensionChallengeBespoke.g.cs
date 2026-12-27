@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RHudExtensionChallengeBespoke<br/>
-/// (size = 136)
-/// (flags = 18)
-/// </summary>
 public partial class RHudExtensionChallengeBespoke : BmSDK.BmGame.RHudExtension, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RHudExtensionChallengeBespoke : BmSDK.BmGame.RHudExtension,
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_UpdatePushYourLuckBandDetails;
-    /// <summary>
-    /// Function: UpdatePushYourLuckBandDetails
-    /// </summary>
     public unsafe virtual void UpdatePushYourLuckBandDetails(int Band_Index, int Bonus_Points, int Bonus_Time)
     {
         if (__name_UpdatePushYourLuckBandDetails.Index == 0) __name_UpdatePushYourLuckBandDetails = new("UpdatePushYourLuckBandDetails");
@@ -95,9 +84,6 @@ public partial class RHudExtensionChallengeBespoke : BmSDK.BmGame.RHudExtension,
     }
 
     private static BmSDK.Function __fn_PushYourLuckShakeGauge;
-    /// <summary>
-    /// Function: PushYourLuckShakeGauge
-    /// </summary>
     public unsafe virtual void PushYourLuckShakeGauge()
     {
         if (__fn_PushYourLuckShakeGauge?.IsValid != true) __fn_PushYourLuckShakeGauge = this.FindFunction("PushYourLuckShakeGauge", true);
@@ -108,9 +94,6 @@ public partial class RHudExtensionChallengeBespoke : BmSDK.BmGame.RHudExtension,
     }
 
     private static BmSDK.Function __fn_PushYourLuckBankValue;
-    /// <summary>
-    /// Function: PushYourLuckBankValue
-    /// </summary>
     public unsafe virtual void PushYourLuckBankValue(int bank_level, int Score, int Bonus_Time, bool max_gauge)
     {
         if (__fn_PushYourLuckBankValue?.IsValid != true) __fn_PushYourLuckBankValue = this.FindFunction("PushYourLuckBankValue", true);
@@ -125,9 +108,6 @@ public partial class RHudExtensionChallengeBespoke : BmSDK.BmGame.RHudExtension,
     }
 
     private static BmSDK.Function __fn_SetPushYourLuckGaugeValue;
-    /// <summary>
-    /// Function: SetPushYourLuckGaugeValue
-    /// </summary>
     public unsafe virtual void SetPushYourLuckGaugeValue(int raw_value)
     {
         if (__fn_SetPushYourLuckGaugeValue?.IsValid != true) __fn_SetPushYourLuckGaugeValue = this.FindFunction("SetPushYourLuckGaugeValue", true);
@@ -139,9 +119,6 @@ public partial class RHudExtensionChallengeBespoke : BmSDK.BmGame.RHudExtension,
     }
 
     private static BmSDK.Function __fn_SetPushYourLuckBandDetails;
-    /// <summary>
-    /// Function: SetPushYourLuckBandDetails
-    /// </summary>
     public unsafe virtual void SetPushYourLuckBandDetails(int Band_Index, BmSDK.FString Band_Title, int Bonus_Points, int Bonus_Time, int GaugeValueForNext)
     {
         if (__fn_SetPushYourLuckBandDetails?.IsValid != true) __fn_SetPushYourLuckBandDetails = this.FindFunction("SetPushYourLuckBandDetails", true);
@@ -157,9 +134,6 @@ public partial class RHudExtensionChallengeBespoke : BmSDK.BmGame.RHudExtension,
     }
 
     private static BmSDK.Function __fn_SetHeadToHeadBankLocal;
-    /// <summary>
-    /// Function: SetHeadToHeadBankLocal
-    /// </summary>
     public unsafe virtual void SetHeadToHeadBankLocal(int bank_level)
     {
         if (__fn_SetHeadToHeadBankLocal?.IsValid != true) __fn_SetHeadToHeadBankLocal = this.FindFunction("SetHeadToHeadBankLocal", true);
@@ -171,9 +145,6 @@ public partial class RHudExtensionChallengeBespoke : BmSDK.BmGame.RHudExtension,
     }
 
     private static BmSDK.FName __name_Close;
-    /// <summary>
-    /// Function: Close
-    /// </summary>
     public unsafe override void Close()
     {
         if (__name_Close.Index == 0) __name_Close = new("Close");
@@ -184,9 +155,6 @@ public partial class RHudExtensionChallengeBespoke : BmSDK.BmGame.RHudExtension,
     }
 
     private static BmSDK.FName __name_Init;
-    /// <summary>
-    /// Function: Init
-    /// </summary>
     public unsafe override bool Init(BmSDK.BmGame.RPlayerController _RPC, BmSDK.FString _ExtensionName, BmSDK.FString _ExtensionPath)
     {
         if (__name_Init.Index == 0) __name_Init = new("Init");
@@ -199,9 +167,6 @@ public partial class RHudExtensionChallengeBespoke : BmSDK.BmGame.RHudExtension,
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 28);
     }
 
-    /// <summary>
-    /// BoolProperty: SuppressDetectiveModeInfo
-    /// </summary>
     public unsafe bool SuppressDetectiveModeInfo
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 132) & 1) != 0; }

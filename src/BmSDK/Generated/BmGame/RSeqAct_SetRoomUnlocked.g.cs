@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqAct_SetRoomUnlocked<br/>
-/// (size = 208)
-/// (flags = 134226066)
-/// </summary>
 public partial class RSeqAct_SetRoomUnlocked : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_SetRoomUnlocked : BmSDK.Engine.SequenceAction, BmSD
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RSeqAct_SetRoomUnlocked : BmSDK.Engine.SequenceAction, BmSD
     }
 
     private static BmSDK.Function __fn_Lock;
-    /// <summary>
-    /// Function: Lock
-    /// </summary>
     public unsafe virtual void Lock()
     {
         if (__fn_Lock?.IsValid != true) __fn_Lock = this.FindFunction("Lock", true);
@@ -105,9 +91,6 @@ public partial class RSeqAct_SetRoomUnlocked : BmSDK.Engine.SequenceAction, BmSD
     }
 
     private static BmSDK.Function __fn_Unlock;
-    /// <summary>
-    /// Function: Unlock
-    /// </summary>
     public unsafe virtual void Unlock()
     {
         if (__fn_Unlock?.IsValid != true) __fn_Unlock = this.FindFunction("Unlock", true);
@@ -117,9 +100,6 @@ public partial class RSeqAct_SetRoomUnlocked : BmSDK.Engine.SequenceAction, BmSD
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: CSA
-    /// </summary>
     public unsafe BmSDK.BmGame.RCrimeSceneAsset CSA
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RCrimeSceneAsset>(Ptr + 204); }

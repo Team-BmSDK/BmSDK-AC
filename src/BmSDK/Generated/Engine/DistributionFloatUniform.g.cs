@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: DistributionFloatUniform<br/>
-/// (size = 72)
-/// (flags = 134230162)
-/// </summary>
 public partial class DistributionFloatUniform : BmSDK.DistributionFloat, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class DistributionFloatUniform : BmSDK.DistributionFloat, BmSDK.I
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// FloatProperty: Min
+    /// Low end of output float distribution.
     /// </summary>
     public unsafe float Min
     {
@@ -88,7 +80,7 @@ public partial class DistributionFloatUniform : BmSDK.DistributionFloat, BmSDK.I
     }
 
     /// <summary>
-    /// FloatProperty: Max
+    /// High end of output float distribution.
     /// </summary>
     public unsafe float Max
     {

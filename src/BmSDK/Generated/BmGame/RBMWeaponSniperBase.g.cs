@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RBMWeaponSniperBase<br/>
-/// (size = 1104)
-/// (flags = 8388659)
-/// </summary>
 public partial class RBMWeaponSniperBase : BmSDK.BmGame.RBMWeaponRanged, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RBMWeaponSniperBase : BmSDK.BmGame.RBMWeaponRanged, BmSDK.I
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetRECHitReactionAnimName;
-    /// <summary>
-    /// Function: GetRECHitReactionAnimName
-    /// </summary>
     public unsafe override BmSDK.FName GetRECHitReactionAnimName()
     {
         if (__name_GetRECHitReactionAnimName.Index == 0) __name_GetRECHitReactionAnimName = new("GetRECHitReactionAnimName");
@@ -87,9 +76,6 @@ public partial class RBMWeaponSniperBase : BmSDK.BmGame.RBMWeaponRanged, BmSDK.I
     }
 
     private static BmSDK.Function __fn_GetSniperAimingConfig;
-    /// <summary>
-    /// Function: GetSniperAimingConfig
-    /// </summary>
     public unsafe static BmSDK.BmGame.RAimingConfig GetSniperAimingConfig()
     {
         if (__fn_GetSniperAimingConfig?.IsValid != true) __fn_GetSniperAimingConfig = StaticClass().DefaultObject.FindFunction("GetSniperAimingConfig", true);
@@ -100,9 +86,6 @@ public partial class RBMWeaponSniperBase : BmSDK.BmGame.RBMWeaponRanged, BmSDK.I
     }
 
     private static BmSDK.FName __name_GetLookFromLocation;
-    /// <summary>
-    /// Function: GetLookFromLocation
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetLookFromLocation()
     {
         if (__name_GetLookFromLocation.Index == 0) __name_GetLookFromLocation = new("GetLookFromLocation");

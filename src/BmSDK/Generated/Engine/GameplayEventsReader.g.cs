@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: GameplayEventsReader<br/>
-/// (size = 332)
-/// (flags = 134217874)
+/// Streams gameplay events recorded during a session to disk
 /// </summary>
 public partial class GameplayEventsReader : BmSDK.Engine.GameplayEvents, BmSDK.IGameObject
 {
@@ -80,7 +75,7 @@ public partial class GameplayEventsReader : BmSDK.Engine.GameplayEvents, BmSDK.I
 
     private static BmSDK.Function __fn_UnregisterHandler;
     /// <summary>
-    /// Function: UnregisterHandler
+    /// Unregister a handler with this reader
     /// </summary>
     public unsafe virtual void UnregisterHandler(BmSDK.Engine.GameplayEventsHandler ExistingHandler)
     {
@@ -94,7 +89,7 @@ public partial class GameplayEventsReader : BmSDK.Engine.GameplayEvents, BmSDK.I
 
     private static BmSDK.Function __fn_RegisterHandler;
     /// <summary>
-    /// Function: RegisterHandler
+    /// Register a handler with this reader
     /// </summary>
     public unsafe virtual void RegisterHandler(BmSDK.Engine.GameplayEventsHandler NewHandler)
     {
@@ -107,7 +102,7 @@ public partial class GameplayEventsReader : BmSDK.Engine.GameplayEvents, BmSDK.I
     }
 
     /// <summary>
-    /// ArrayProperty: RegisteredHandlers
+    /// Array of handlers for this file when it processes
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.GameplayEventsHandler> RegisteredHandlers
     {

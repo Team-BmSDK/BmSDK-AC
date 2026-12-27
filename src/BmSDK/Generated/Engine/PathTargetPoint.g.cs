@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: PathTargetPoint<br/>
-/// (size = 432)
-/// (flags = 142606994)
-/// </summary>
 public partial class PathTargetPoint : BmSDK.Engine.Keypoint, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

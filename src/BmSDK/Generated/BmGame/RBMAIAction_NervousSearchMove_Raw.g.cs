@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMAIAction_NervousSearchMove_Raw<br/>
-/// (size = 616)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMAIAction_NervousSearchMove_Raw : BmSDK.BmGame.RBMAIAction_NervousSearchMove, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMAIAction_NervousSearchMove_Raw : BmSDK.BmGame.RBMAIActio
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_BuildHandle;
-    /// <summary>
-    /// Function: BuildHandle
-    /// </summary>
     public unsafe override BmSDK.BmGame.RNavigationHandle BuildHandle()
     {
         if (__name_BuildHandle.Index == 0) __name_BuildHandle = new("BuildHandle");
@@ -92,9 +81,6 @@ public partial class RBMAIAction_NervousSearchMove_Raw : BmSDK.BmGame.RBMAIActio
     }
 
     private static BmSDK.Function __fn_SetupGoal;
-    /// <summary>
-    /// Function: SetupGoal
-    /// </summary>
     public unsafe virtual void SetupGoal(System.Numerics.Vector3 NewGoalPosFirst, bool bNewUseAdditionalPoint, System.Numerics.Vector3 NewGoalPosSecond)
     {
         if (__fn_SetupGoal?.IsValid != true) __fn_SetupGoal = this.FindFunction("SetupGoal", true);
@@ -107,21 +93,12 @@ public partial class RBMAIAction_NervousSearchMove_Raw : BmSDK.BmGame.RBMAIActio
         return;
     }
 
-    /// <summary>
-    /// StructProperty: GoalPosFirst
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 GoalPosFirst
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 588);
 
-    /// <summary>
-    /// StructProperty: GoalPosSecond
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 GoalPosSecond
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 600);
 
-    /// <summary>
-    /// BoolProperty: bUseAdditionalPoint
-    /// </summary>
     public unsafe bool bUseAdditionalPoint
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 612) & 1) != 0; }

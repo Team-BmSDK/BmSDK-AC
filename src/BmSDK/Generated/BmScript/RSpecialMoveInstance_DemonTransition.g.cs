@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSpecialMoveInstance_DemonTransition<br/>
-/// (size = 672)
-/// (flags = 8388626)
-/// </summary>
 public partial class RSpecialMoveInstance_DemonTransition : BmSDK.BmGame.RSpecialMoveInstance_RelativeAnimMove, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSpecialMoveInstance_DemonTransition : BmSDK.BmGame.RSpecia
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_UpdateSpecialMove;
-    /// <summary>
-    /// Function: UpdateSpecialMove
-    /// </summary>
     public unsafe override bool UpdateSpecialMove(float DeltaTime)
     {
         if (__name_UpdateSpecialMove.Index == 0) __name_UpdateSpecialMove = new("UpdateSpecialMove");
@@ -93,9 +82,6 @@ public partial class RSpecialMoveInstance_DemonTransition : BmSDK.BmGame.RSpecia
     }
 
     private static BmSDK.FName __name_TriggerSpecialMove;
-    /// <summary>
-    /// Function: TriggerSpecialMove
-    /// </summary>
     public unsafe override void TriggerSpecialMove(BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator MoveLocation)
     {
         if (__name_TriggerSpecialMove.Index == 0) __name_TriggerSpecialMove = new("TriggerSpecialMove");
@@ -106,54 +92,36 @@ public partial class RSpecialMoveInstance_DemonTransition : BmSDK.BmGame.RSpecia
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bTeleported
-    /// </summary>
     public unsafe bool bTeleported
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 652) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 652); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 652); }
     }
 
-    /// <summary>
-    /// BoolProperty: bRestartCape
-    /// </summary>
     public unsafe bool bRestartCape
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 652) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 652); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 652); }
     }
 
-    /// <summary>
-    /// FloatProperty: TeleportTimer
-    /// </summary>
     public unsafe float TeleportTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 656); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 656); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PlayerStartIL
-    /// </summary>
     public unsafe BmSDK.BmGame.RPlayerStartInLevel PlayerStartIL
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPlayerStartInLevel>(Ptr + 660); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 660); }
     }
 
-    /// <summary>
-    /// IntProperty: StartIndex
-    /// </summary>
     public unsafe int StartIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 664); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 664); }
     }
 
-    /// <summary>
-    /// IntProperty: EndIndex
-    /// </summary>
     public unsafe int EndIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668); }

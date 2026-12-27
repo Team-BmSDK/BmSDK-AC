@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqAct_SetVisionCone<br/>
-/// (size = 228)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_SetVisionCone : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_SetVisionCone : BmSDK.Engine.SequenceAction, BmSDK.
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_SetVisionConeForPawn;
-    /// <summary>
-    /// Function: SetVisionConeForPawn
-    /// </summary>
     public unsafe virtual void SetVisionConeForPawn(BmSDK.BmGame.RPawnVillain TargetPawn)
     {
         if (__fn_SetVisionConeForPawn?.IsValid != true) __fn_SetVisionConeForPawn = this.FindFunction("SetVisionConeForPawn", true);
@@ -93,9 +82,6 @@ public partial class RSeqAct_SetVisionCone : BmSDK.Engine.SequenceAction, BmSDK.
     }
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -105,54 +91,36 @@ public partial class RSeqAct_SetVisionCone : BmSDK.Engine.SequenceAction, BmSDK.
         return;
     }
 
-    /// <summary>
-    /// FloatProperty: HorizontalCone
-    /// </summary>
     public unsafe float HorizontalCone
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// FloatProperty: VerticalCone
-    /// </summary>
     public unsafe float VerticalCone
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 208); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 208); }
     }
 
-    /// <summary>
-    /// FloatProperty: PeripheralRange
-    /// </summary>
     public unsafe float PeripheralRange
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 212); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 212); }
     }
 
-    /// <summary>
-    /// FloatProperty: ExtendedSightRange
-    /// </summary>
     public unsafe float ExtendedSightRange
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 216); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 216); }
     }
 
-    /// <summary>
-    /// FloatProperty: FocusedVisionRadius
-    /// </summary>
     public unsafe float FocusedVisionRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 220); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 220); }
     }
 
-    /// <summary>
-    /// FloatProperty: FocusedRange
-    /// </summary>
     public unsafe float FocusedRange
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 224); }

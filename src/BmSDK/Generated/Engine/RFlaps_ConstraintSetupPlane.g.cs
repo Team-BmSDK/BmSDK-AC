@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: RFlaps_ConstraintSetupPlane<br/>
-/// (size = 180)
-/// (flags = 134217874)
-/// </summary>
 public partial class RFlaps_ConstraintSetupPlane : BmSDK.Engine.RFlaps_ConstraintSetup, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,52 +70,25 @@ public partial class RFlaps_ConstraintSetupPlane : BmSDK.Engine.RFlaps_Constrain
         where TComponent : class, Framework.IScriptComponent<RFlaps_ConstraintSetupPlane>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// InlineArray{StructProperty}: ConstrainedParticles
-    /// </summary>
     public InlineArray<BmSDK.Engine.RFlaps_ConstraintSetup.FRFlapsParticleReference> ConstrainedParticles => new(5, Ptr + 64, 16, this);
 
-    /// <summary>
-    /// StructProperty: ConstrainedParticles
-    /// </summary>
     public unsafe ref BmSDK.Engine.RFlaps_ConstraintSetup.FRFlapsParticleReference ConstrainedParticles_0
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.RFlaps_ConstraintSetup.FRFlapsParticleReference>(Ptr + 64);
-    /// <summary>
-    /// StructProperty: ConstrainedParticles
-    /// </summary>
     public unsafe ref BmSDK.Engine.RFlaps_ConstraintSetup.FRFlapsParticleReference ConstrainedParticles_1
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.RFlaps_ConstraintSetup.FRFlapsParticleReference>(Ptr + 80);
-    /// <summary>
-    /// StructProperty: ConstrainedParticles
-    /// </summary>
     public unsafe ref BmSDK.Engine.RFlaps_ConstraintSetup.FRFlapsParticleReference ConstrainedParticles_2
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.RFlaps_ConstraintSetup.FRFlapsParticleReference>(Ptr + 96);
-    /// <summary>
-    /// StructProperty: ConstrainedParticles
-    /// </summary>
     public unsafe ref BmSDK.Engine.RFlaps_ConstraintSetup.FRFlapsParticleReference ConstrainedParticles_3
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.RFlaps_ConstraintSetup.FRFlapsParticleReference>(Ptr + 112);
-    /// <summary>
-    /// StructProperty: ConstrainedParticles
-    /// </summary>
     public unsafe ref BmSDK.Engine.RFlaps_ConstraintSetup.FRFlapsParticleReference ConstrainedParticles_4
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.RFlaps_ConstraintSetup.FRFlapsParticleReference>(Ptr + 128);
 
-    /// <summary>
-    /// StructProperty: InPlaneParticle
-    /// </summary>
     public unsafe ref BmSDK.Engine.RFlaps_ConstraintSetup.FRFlapsParticleReference InPlaneParticle
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.RFlaps_ConstraintSetup.FRFlapsParticleReference>(Ptr + 144);
 
-    /// <summary>
-    /// StructProperty: PlaneNormalDirParticle
-    /// </summary>
     public unsafe ref BmSDK.Engine.RFlaps_ConstraintSetup.FRFlapsParticleReference PlaneNormalDirParticle
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.RFlaps_ConstraintSetup.FRFlapsParticleReference>(Ptr + 160);
 
-    /// <summary>
-    /// FloatProperty: Restitution
-    /// </summary>
     public unsafe float Restitution
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 176); }

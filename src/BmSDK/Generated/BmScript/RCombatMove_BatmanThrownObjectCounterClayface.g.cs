@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RCombatMove_BatmanThrownObjectCounterClayface<br/>
-/// (size = 580)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_BatmanThrownObjectCounterClayface : BmSDK.BmGame.RCombatMove_BatmanThrownObjectCounter, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_BatmanThrownObjectCounterClayface : BmSDK.BmGam
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_FindFire;
-    /// <summary>
-    /// Function: FindFire
-    /// </summary>
     public unsafe virtual void FindFire(out System.Numerics.Vector3 TestThrowDir)
     {
         if (__fn_FindFire?.IsValid != true) __fn_FindFire = this.FindFunction("FindFire", true);
@@ -93,9 +82,6 @@ public partial class RCombatMove_BatmanThrownObjectCounterClayface : BmSDK.BmGam
     }
 
     private static BmSDK.FName __name_ThrowWeaponAt;
-    /// <summary>
-    /// Function: ThrowWeaponAt
-    /// </summary>
     public unsafe override void ThrowWeaponAt(System.Numerics.Vector3 Destination, float TimeMultiplier = default)
     {
         if (__name_ThrowWeaponAt.Index == 0) __name_ThrowWeaponAt = new("ThrowWeaponAt");
@@ -108,9 +94,6 @@ public partial class RCombatMove_BatmanThrownObjectCounterClayface : BmSDK.BmGam
     }
 
     private static BmSDK.FName __name_ThrowObject;
-    /// <summary>
-    /// Function: ThrowObject
-    /// </summary>
     public unsafe override void ThrowObject()
     {
         if (__name_ThrowObject.Index == 0) __name_ThrowObject = new("ThrowObject");
@@ -121,9 +104,6 @@ public partial class RCombatMove_BatmanThrownObjectCounterClayface : BmSDK.BmGam
     }
 
     private static BmSDK.Function __fn_GetFlightVelocity;
-    /// <summary>
-    /// Function: GetFlightVelocity
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetFlightVelocity(System.Numerics.Vector3 Destination)
     {
         if (__fn_GetFlightVelocity?.IsValid != true) __fn_GetFlightVelocity = this.FindFunction("GetFlightVelocity", true);
@@ -135,9 +115,6 @@ public partial class RCombatMove_BatmanThrownObjectCounterClayface : BmSDK.BmGam
     }
 
     private static BmSDK.FName __name_ExitMove;
-    /// <summary>
-    /// Function: ExitMove
-    /// </summary>
     public unsafe override void ExitMove()
     {
         if (__name_ExitMove.Index == 0) __name_ExitMove = new("ExitMove");
@@ -148,9 +125,6 @@ public partial class RCombatMove_BatmanThrownObjectCounterClayface : BmSDK.BmGam
     }
 
     private static BmSDK.Function __fn_HideSword;
-    /// <summary>
-    /// Function: HideSword
-    /// </summary>
     public unsafe virtual void HideSword(bool _HideSword)
     {
         if (__fn_HideSword?.IsValid != true) __fn_HideSword = this.FindFunction("HideSword", true);
@@ -161,24 +135,15 @@ public partial class RCombatMove_BatmanThrownObjectCounterClayface : BmSDK.BmGam
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bFoundFire
-    /// </summary>
     public unsafe bool bFoundFire
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 560) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 560); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 560); }
     }
 
-    /// <summary>
-    /// StructProperty: FireLoc
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 FireLoc
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 564);
 
-    /// <summary>
-    /// FloatProperty: FlightTime
-    /// </summary>
     public unsafe float FlightTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 576); }

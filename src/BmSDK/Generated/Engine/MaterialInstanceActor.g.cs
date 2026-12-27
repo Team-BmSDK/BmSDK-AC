@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: MaterialInstanceActor<br/>
-/// (size = 432)
-/// (flags = 142606994)
+/// Utility class designed to allow you to connect a MaterialInterface to a Matinee action.
 /// </summary>
 public partial class MaterialInstanceActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class MaterialInstanceActor : BmSDK.Engine.Actor, BmSDK.IGameObje
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ObjectProperty: MatInst
+    /// Pointer to MaterialInterface that we want to control paramters of using Matinee.
     /// </summary>
     public unsafe BmSDK.Engine.MaterialInstanceConstant MatInst
     {

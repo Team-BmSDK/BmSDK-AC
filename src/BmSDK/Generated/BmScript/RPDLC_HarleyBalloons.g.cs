@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RPDLC_HarleyBalloons<br/>
-/// (size = 820)
-/// (flags = 8389138)
-/// </summary>
 public partial class RPDLC_HarleyBalloons : BmSDK.BmGame.RJokerBalloonsBase, BmSDK.BmGame.RBatarangableInterface, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPDLC_HarleyBalloons : BmSDK.BmGame.RJokerBalloonsBase, BmS
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_SetToDamageStageMesh;
-    /// <summary>
-    /// Function: SetToDamageStageMesh
-    /// </summary>
     public unsafe override void SetToDamageStageMesh(int stage)
     {
         if (__name_SetToDamageStageMesh.Index == 0) __name_SetToDamageStageMesh = new("SetToDamageStageMesh");
@@ -93,9 +82,6 @@ public partial class RPDLC_HarleyBalloons : BmSDK.BmGame.RJokerBalloonsBase, BmS
     }
 
     private static BmSDK.FName __name_Touch;
-    /// <summary>
-    /// Function: Touch
-    /// </summary>
     public unsafe override void Touch(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
         if (__name_Touch.Index == 0) __name_Touch = new("Touch");
@@ -110,9 +96,6 @@ public partial class RPDLC_HarleyBalloons : BmSDK.BmGame.RJokerBalloonsBase, BmS
     }
 
     private static BmSDK.FName __name_GetBatarangSpeedBoost;
-    /// <summary>
-    /// Function: GetBatarangSpeedBoost
-    /// </summary>
     public unsafe virtual float GetBatarangSpeedBoost()
     {
         if (__name_GetBatarangSpeedBoost.Index == 0) __name_GetBatarangSpeedBoost = new("GetBatarangSpeedBoost");
@@ -123,9 +106,6 @@ public partial class RPDLC_HarleyBalloons : BmSDK.BmGame.RJokerBalloonsBase, BmS
     }
 
     private static BmSDK.FName __name_ForceHitAtEndOfFlight;
-    /// <summary>
-    /// Function: ForceHitAtEndOfFlight
-    /// </summary>
     public unsafe virtual bool ForceHitAtEndOfFlight()
     {
         if (__name_ForceHitAtEndOfFlight.Index == 0) __name_ForceHitAtEndOfFlight = new("ForceHitAtEndOfFlight");
@@ -136,9 +116,6 @@ public partial class RPDLC_HarleyBalloons : BmSDK.BmGame.RJokerBalloonsBase, BmS
     }
 
     private static BmSDK.FName __name_GetBatarangPriority;
-    /// <summary>
-    /// Function: GetBatarangPriority
-    /// </summary>
     public unsafe virtual float GetBatarangPriority()
     {
         if (__name_GetBatarangPriority.Index == 0) __name_GetBatarangPriority = new("GetBatarangPriority");
@@ -149,9 +126,6 @@ public partial class RPDLC_HarleyBalloons : BmSDK.BmGame.RJokerBalloonsBase, BmS
     }
 
     private static BmSDK.FName __name_IsBatarangable;
-    /// <summary>
-    /// Function: IsBatarangable
-    /// </summary>
     public unsafe virtual bool IsBatarangable()
     {
         if (__name_IsBatarangable.Index == 0) __name_IsBatarangable = new("IsBatarangable");
@@ -162,9 +136,6 @@ public partial class RPDLC_HarleyBalloons : BmSDK.BmGame.RJokerBalloonsBase, BmS
     }
 
     private static BmSDK.FName __name_GetBatarangTargetPosition;
-    /// <summary>
-    /// Function: GetBatarangTargetPosition
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetBatarangTargetPosition(System.Numerics.Vector3 AimLocation, System.Numerics.Vector3 AimDirection, bool bDuringTargetPhase = default)
     {
         if (__name_GetBatarangTargetPosition.Index == 0) __name_GetBatarangTargetPosition = new("GetBatarangTargetPosition");
@@ -178,9 +149,6 @@ public partial class RPDLC_HarleyBalloons : BmSDK.BmGame.RJokerBalloonsBase, BmS
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -190,27 +158,18 @@ public partial class RPDLC_HarleyBalloons : BmSDK.BmGame.RJokerBalloonsBase, BmS
         return;
     }
 
-    /// <summary>
-    /// IntProperty: UniqueIndex
-    /// </summary>
     public unsafe int UniqueIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 800); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 800); }
     }
 
-    /// <summary>
-    /// StrProperty: FlagName
-    /// </summary>
     public unsafe BmSDK.FString FlagName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 804); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 804); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAlertThugsWhenPopped
-    /// </summary>
     public unsafe bool bAlertThugsWhenPopped
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 816) & 1) != 0; }

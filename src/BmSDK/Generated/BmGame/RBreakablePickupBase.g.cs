@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBreakablePickupBase<br/>
-/// (size = 800)
-/// (flags = 142606994)
-/// </summary>
 public partial class RBreakablePickupBase : BmSDK.BmGame.RBreakableProp, BmSDK.BmGame.RSecretInterface, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBreakablePickupBase : BmSDK.BmGame.RBreakableProp, BmSDK.B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_SetToDamageStageMesh;
-    /// <summary>
-    /// Function: SetToDamageStageMesh
-    /// </summary>
     public unsafe override void SetToDamageStageMesh(int stage)
     {
         if (__name_SetToDamageStageMesh.Index == 0) __name_SetToDamageStageMesh = new("SetToDamageStageMesh");
@@ -93,9 +82,6 @@ public partial class RBreakablePickupBase : BmSDK.BmGame.RBreakableProp, BmSDK.B
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -106,9 +92,6 @@ public partial class RBreakablePickupBase : BmSDK.BmGame.RBreakableProp, BmSDK.B
     }
 
     private static BmSDK.Function __fn_UseSecretLocation;
-    /// <summary>
-    /// Function: UseSecretLocation
-    /// </summary>
     public unsafe virtual bool UseSecretLocation()
     {
         if (__fn_UseSecretLocation?.IsValid != true) __fn_UseSecretLocation = this.FindFunction("UseSecretLocation", true);
@@ -119,9 +102,6 @@ public partial class RBreakablePickupBase : BmSDK.BmGame.RBreakableProp, BmSDK.B
     }
 
     private static BmSDK.Function __fn_GetSecretLocationY;
-    /// <summary>
-    /// Function: GetSecretLocationY
-    /// </summary>
     public unsafe virtual int GetSecretLocationY()
     {
         if (__fn_GetSecretLocationY?.IsValid != true) __fn_GetSecretLocationY = this.FindFunction("GetSecretLocationY", true);
@@ -132,9 +112,6 @@ public partial class RBreakablePickupBase : BmSDK.BmGame.RBreakableProp, BmSDK.B
     }
 
     private static BmSDK.Function __fn_GetSecretLocationX;
-    /// <summary>
-    /// Function: GetSecretLocationX
-    /// </summary>
     public unsafe virtual int GetSecretLocationX()
     {
         if (__fn_GetSecretLocationX?.IsValid != true) __fn_GetSecretLocationX = this.FindFunction("GetSecretLocationX", true);
@@ -145,9 +122,6 @@ public partial class RBreakablePickupBase : BmSDK.BmGame.RBreakableProp, BmSDK.B
     }
 
     private static BmSDK.Function __fn_GetSecretZone;
-    /// <summary>
-    /// Function: GetSecretZone
-    /// </summary>
     public unsafe virtual byte GetSecretZone()
     {
         if (__fn_GetSecretZone?.IsValid != true) __fn_GetSecretZone = this.FindFunction("GetSecretZone", true);
@@ -158,9 +132,6 @@ public partial class RBreakablePickupBase : BmSDK.BmGame.RBreakableProp, BmSDK.B
     }
 
     private static BmSDK.Function __fn_GetSecretPickupIndex;
-    /// <summary>
-    /// Function: GetSecretPickupIndex
-    /// </summary>
     public unsafe virtual int GetSecretPickupIndex()
     {
         if (__fn_GetSecretPickupIndex?.IsValid != true) __fn_GetSecretPickupIndex = this.FindFunction("GetSecretPickupIndex", true);
@@ -171,9 +142,6 @@ public partial class RBreakablePickupBase : BmSDK.BmGame.RBreakableProp, BmSDK.B
     }
 
     private static BmSDK.FName __name_GetSecretSubType;
-    /// <summary>
-    /// Function: GetSecretSubType
-    /// </summary>
     public unsafe virtual BmSDK.FString GetSecretSubType()
     {
         if (__name_GetSecretSubType.Index == 0) __name_GetSecretSubType = new("GetSecretSubType");
@@ -184,9 +152,6 @@ public partial class RBreakablePickupBase : BmSDK.BmGame.RBreakableProp, BmSDK.B
     }
 
     private static BmSDK.FName __name_GetSecretName;
-    /// <summary>
-    /// Function: GetSecretName
-    /// </summary>
     public unsafe virtual BmSDK.FString GetSecretName()
     {
         if (__name_GetSecretName.Index == 0) __name_GetSecretName = new("GetSecretName");
@@ -197,9 +162,6 @@ public partial class RBreakablePickupBase : BmSDK.BmGame.RBreakableProp, BmSDK.B
     }
 
     private static BmSDK.Function __fn_IsValidSecret;
-    /// <summary>
-    /// Function: IsValidSecret
-    /// </summary>
     public unsafe virtual bool IsValidSecret()
     {
         if (__fn_IsValidSecret?.IsValid != true) __fn_IsValidSecret = this.FindFunction("IsValidSecret", true);
@@ -209,72 +171,48 @@ public partial class RBreakablePickupBase : BmSDK.BmGame.RBreakableProp, BmSDK.B
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// StructProperty: VfTable_IRSecretInterface
-    /// </summary>
     public unsafe System.IntPtr VfTable_IRSecretInterface
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 752); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 752); }
     }
 
-    /// <summary>
-    /// ByteProperty: Zone
-    /// </summary>
     public unsafe BmSDK.BmGame.RPersistentData.ERiddlerLocationName Zone
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPersistentData.ERiddlerLocationName>(Ptr + 756); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 756); }
     }
 
-    /// <summary>
-    /// IntProperty: Index
-    /// </summary>
     public unsafe int Index
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 760); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 760); }
     }
 
-    /// <summary>
-    /// IntProperty: SecretX
-    /// </summary>
     public unsafe int SecretX
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 764); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 764); }
     }
 
-    /// <summary>
-    /// IntProperty: SecretY
-    /// </summary>
     public unsafe int SecretY
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 768); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 768); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUseSecretLocation
-    /// </summary>
     public unsafe bool bUseSecretLocation
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 772) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 772); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 772); }
     }
 
-    /// <summary>
-    /// StrProperty: pickupUniqueName
-    /// </summary>
     public unsafe BmSDK.FString pickupUniqueName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 776); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 776); }
     }
 
-    /// <summary>
-    /// StrProperty: locatedFlagName
-    /// </summary>
     public unsafe BmSDK.FString locatedFlagName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 788); }

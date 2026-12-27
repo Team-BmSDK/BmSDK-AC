@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSpecialMoveInstance_ShockwaveLand<br/>
-/// (size = 608)
-/// (flags = 8388626)
-/// </summary>
 public partial class RSpecialMoveInstance_ShockwaveLand : BmSDK.BmGame.RSpecialMoveInstance_Land, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSpecialMoveInstance_ShockwaveLand : BmSDK.BmGame.RSpecialM
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_UpdateSpecialMove;
-    /// <summary>
-    /// Function: UpdateSpecialMove
-    /// </summary>
     public unsafe override bool UpdateSpecialMove(float DeltaTime)
     {
         if (__name_UpdateSpecialMove.Index == 0) __name_UpdateSpecialMove = new("UpdateSpecialMove");
@@ -93,9 +82,6 @@ public partial class RSpecialMoveInstance_ShockwaveLand : BmSDK.BmGame.RSpecialM
     }
 
     private static BmSDK.Function __fn_FallTimeOut;
-    /// <summary>
-    /// Function: FallTimeOut
-    /// </summary>
     public unsafe virtual void FallTimeOut()
     {
         if (__fn_FallTimeOut?.IsValid != true) __fn_FallTimeOut = this.FindFunction("FallTimeOut", true);
@@ -106,9 +92,6 @@ public partial class RSpecialMoveInstance_ShockwaveLand : BmSDK.BmGame.RSpecialM
     }
 
     private static BmSDK.Function __fn_ShockwaveAttack;
-    /// <summary>
-    /// Function: ShockwaveAttack
-    /// </summary>
     public unsafe virtual void ShockwaveAttack()
     {
         if (__fn_ShockwaveAttack?.IsValid != true) __fn_ShockwaveAttack = this.FindFunction("ShockwaveAttack", true);
@@ -119,9 +102,6 @@ public partial class RSpecialMoveInstance_ShockwaveLand : BmSDK.BmGame.RSpecialM
     }
 
     private static BmSDK.FName __name_CanDoCombat;
-    /// <summary>
-    /// Function: CanDoCombat
-    /// </summary>
     public unsafe override bool CanDoCombat(bool bCheckForEvade = default)
     {
         if (__name_CanDoCombat.Index == 0) __name_CanDoCombat = new("CanDoCombat");
@@ -133,9 +113,6 @@ public partial class RSpecialMoveInstance_ShockwaveLand : BmSDK.BmGame.RSpecialM
     }
 
     private static BmSDK.Function __fn_SpecialCancel;
-    /// <summary>
-    /// Function: SpecialCancel
-    /// </summary>
     public unsafe virtual void SpecialCancel()
     {
         if (__fn_SpecialCancel?.IsValid != true) __fn_SpecialCancel = this.FindFunction("SpecialCancel", true);
@@ -146,9 +123,6 @@ public partial class RSpecialMoveInstance_ShockwaveLand : BmSDK.BmGame.RSpecialM
     }
 
     private static BmSDK.FName __name_GetHelpPrompt;
-    /// <summary>
-    /// Function: GetHelpPrompt
-    /// </summary>
     public unsafe override void GetHelpPrompt(BmSDK.BmGame.RHUDPrompt HelpPrompt, bool bKismetHelpOn)
     {
         if (__name_GetHelpPrompt.Index == 0) __name_GetHelpPrompt = new("GetHelpPrompt");
@@ -161,9 +135,6 @@ public partial class RSpecialMoveInstance_ShockwaveLand : BmSDK.BmGame.RSpecialM
     }
 
     private static BmSDK.FName __name_HandleAction;
-    /// <summary>
-    /// Function: HandleAction
-    /// </summary>
     public unsafe override void HandleAction(BmSDK.FName InputAction)
     {
         if (__name_HandleAction.Index == 0) __name_HandleAction = new("HandleAction");
@@ -175,9 +146,6 @@ public partial class RSpecialMoveInstance_ShockwaveLand : BmSDK.BmGame.RSpecialM
     }
 
     private static BmSDK.Function __fn_ChargeShockwave;
-    /// <summary>
-    /// Function: ChargeShockwave
-    /// </summary>
     public unsafe virtual void ChargeShockwave()
     {
         if (__fn_ChargeShockwave?.IsValid != true) __fn_ChargeShockwave = this.FindFunction("ChargeShockwave", true);
@@ -188,9 +156,6 @@ public partial class RSpecialMoveInstance_ShockwaveLand : BmSDK.BmGame.RSpecialM
     }
 
     private static BmSDK.Function __fn_ShockwaveUpgrade;
-    /// <summary>
-    /// Function: ShockwaveUpgrade
-    /// </summary>
     public unsafe virtual void ShockwaveUpgrade()
     {
         if (__fn_ShockwaveUpgrade?.IsValid != true) __fn_ShockwaveUpgrade = this.FindFunction("ShockwaveUpgrade", true);
@@ -201,9 +166,6 @@ public partial class RSpecialMoveInstance_ShockwaveLand : BmSDK.BmGame.RSpecialM
     }
 
     private static BmSDK.FName __name_TriggerSpecialMove;
-    /// <summary>
-    /// Function: TriggerSpecialMove
-    /// </summary>
     public unsafe override void TriggerSpecialMove(BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator MoveLocation)
     {
         if (__name_TriggerSpecialMove.Index == 0) __name_TriggerSpecialMove = new("TriggerSpecialMove");
@@ -214,36 +176,24 @@ public partial class RSpecialMoveInstance_ShockwaveLand : BmSDK.BmGame.RSpecialM
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bChargingShockwave
-    /// </summary>
     public unsafe bool bChargingShockwave
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 600) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 600); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 600); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCanSpecialCancel
-    /// </summary>
     public unsafe bool bCanSpecialCancel
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 600) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 600); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 600); }
     }
 
-    /// <summary>
-    /// BoolProperty: bFiredShockWave
-    /// </summary>
     public unsafe bool bFiredShockWave
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 600) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 600); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 600); }
     }
 
-    /// <summary>
-    /// FloatProperty: FallingTimer
-    /// </summary>
     public unsafe float FallingTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 604); }

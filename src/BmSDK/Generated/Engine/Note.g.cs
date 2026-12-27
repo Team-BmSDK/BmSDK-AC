@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: Note<br/>
-/// (size = 440)
-/// (flags = 142606994)
+/// A sticky note. Level designers can place these in the level and then view them as a batch in the error/warnings window.
 /// </summary>
 public partial class Note : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
@@ -78,9 +73,6 @@ public partial class Note : BmSDK.Engine.Actor, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<Note>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StrProperty: Text
-    /// </summary>
     public unsafe BmSDK.FString Text
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 428); }

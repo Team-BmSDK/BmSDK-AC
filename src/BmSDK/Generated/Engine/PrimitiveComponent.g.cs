@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: PrimitiveComponent<br/>
-/// (size = 404)
-/// (flags = 2155872659)
-/// </summary>
 public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetPhysicalMaterial;
-    /// <summary>
-    /// Function: GetPhysicalMaterial
-    /// </summary>
     public unsafe virtual BmSDK.Engine.PhysicalMaterial GetPhysicalMaterial(int BodyIndex = default)
     {
         if (__name_GetPhysicalMaterial.Index == 0) __name_GetPhysicalMaterial = new("GetPhysicalMaterial");
@@ -96,7 +85,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
 
     private static BmSDK.Function __fn_GetRotation;
     /// <summary>
-    /// Function: GetRotation
+    /// Returns rotation of the component, in world space.
     /// </summary>
     public unsafe virtual BmSDK.Rotator GetRotation()
     {
@@ -116,7 +105,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
 
     private static BmSDK.Function __fn_GetPosition;
     /// <summary>
-    /// Function: GetPosition
+    /// Returns position of the component, in world space.
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetPosition()
     {
@@ -128,9 +117,6 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_SetAbsolute;
-    /// <summary>
-    /// Function: SetAbsolute
-    /// </summary>
     public unsafe virtual void SetAbsolute(bool NewAbsoluteTranslation = default, bool NewAbsoluteRotation = default, bool NewAbsoluteScale = default)
     {
         if (__fn_SetAbsolute?.IsValid != true) __fn_SetAbsolute = this.FindFunction("SetAbsolute", true);
@@ -151,9 +137,6 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_SetScale3D;
-    /// <summary>
-    /// Function: SetScale3D
-    /// </summary>
     public unsafe virtual void SetScale3D(System.Numerics.Vector3 NewScale3D)
     {
         if (__fn_SetScale3D?.IsValid != true) __fn_SetScale3D = this.FindFunction("SetScale3D", true);
@@ -172,9 +155,6 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_SetScale;
-    /// <summary>
-    /// Function: SetScale
-    /// </summary>
     public unsafe virtual void SetScale(float NewScale)
     {
         if (__fn_SetScale?.IsValid != true) __fn_SetScale = this.FindFunction("SetScale", true);
@@ -193,9 +173,6 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_SetRotation;
-    /// <summary>
-    /// Function: SetRotation
-    /// </summary>
     public unsafe virtual void SetRotation(BmSDK.Rotator NewRotation)
     {
         if (__fn_SetRotation?.IsValid != true) __fn_SetRotation = this.FindFunction("SetRotation", true);
@@ -215,7 +192,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
 
     private static BmSDK.Function __fn_SetTranslation;
     /// <summary>
-    /// Function: SetTranslation
+    /// Copied from TransformComponent
     /// </summary>
     public unsafe virtual void SetTranslation(System.Numerics.Vector3 NewTranslation)
     {
@@ -235,9 +212,6 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_SetActorCollision;
-    /// <summary>
-    /// Function: SetActorCollision
-    /// </summary>
     public unsafe virtual void SetActorCollision(bool NewCollideActors, bool NewBlockActors, bool NewAlwaysCheckCollision = default)
     {
         if (__fn_SetActorCollision?.IsValid != true) __fn_SetActorCollision = this.FindFunction("SetActorCollision", true);
@@ -258,9 +232,6 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_SetTraceBlocking;
-    /// <summary>
-    /// Function: SetTraceBlocking
-    /// </summary>
     public unsafe virtual void SetTraceBlocking(bool NewBlockZeroExtent, bool NewBlockNonZeroExtent)
     {
         if (__fn_SetTraceBlocking?.IsValid != true) __fn_SetTraceBlocking = this.FindFunction("SetTraceBlocking", true);
@@ -281,8 +252,11 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
 
     private static BmSDK.Function __fn_SetDepthPriorityGroup;
     /// <summary>
-    /// Function: SetDepthPriorityGroup
+    /// Changes the value of DepthPriorityGroup.
     /// </summary>
+    /// <param name="NewDepthPriorityGroup">
+    /// The value to assign to DepthPriorityGroup.
+    /// </param>
     public unsafe virtual void SetDepthPriorityGroup(BmSDK.Engine.Scene.ESceneDepthPriorityGroup NewDepthPriorityGroup)
     {
         if (__fn_SetDepthPriorityGroup?.IsValid != true) __fn_SetDepthPriorityGroup = this.FindFunction("SetDepthPriorityGroup", true);
@@ -302,8 +276,11 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
 
     private static BmSDK.Function __fn_SetLightingChannels;
     /// <summary>
-    /// Function: SetLightingChannels
+    /// Changes the value of LightingChannels.
     /// </summary>
+    /// <param name="NewLightingChannels">
+    /// The value to assign to LightingChannels.
+    /// </param>
     public unsafe virtual void SetLightingChannels(BmSDK.Engine.LightComponent.FLightingChannelContainer NewLightingChannels)
     {
         if (__fn_SetLightingChannels?.IsValid != true) __fn_SetLightingChannels = this.FindFunction("SetLightingChannels", true);
@@ -323,8 +300,11 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
 
     private static BmSDK.Function __fn_SetLightEnvironment;
     /// <summary>
-    /// Function: SetLightEnvironment
+    /// Changes the value of LightEnvironment.
     /// </summary>
+    /// <param name="NewLightEnvironment">
+    /// The value to assign to LightEnvironment.
+    /// </param>
     public unsafe virtual void SetLightEnvironment(BmSDK.Engine.LightEnvironmentComponent NewLightEnvironment)
     {
         if (__fn_SetLightEnvironment?.IsValid != true) __fn_SetLightEnvironment = this.FindFunction("SetLightEnvironment", true);
@@ -344,8 +324,11 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
 
     private static BmSDK.Function __fn_SetShadowParent;
     /// <summary>
-    /// Function: SetShadowParent
+    /// Changes the value of ShadowParent.
     /// </summary>
+    /// <param name="NewShadowParent">
+    /// The value to assign to ShadowParent.
+    /// </param>
     public unsafe virtual void SetShadowParent(BmSDK.Engine.PrimitiveComponent NewShadowParent)
     {
         if (__fn_SetShadowParent?.IsValid != true) __fn_SetShadowParent = this.FindFunction("SetShadowParent", true);
@@ -364,9 +347,6 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_SetHighlightThermalDepthPriorityGroupInThermal;
-    /// <summary>
-    /// Function: SetHighlightThermalDepthPriorityGroupInThermal
-    /// </summary>
     public unsafe virtual void SetHighlightThermalDepthPriorityGroupInThermal(bool bNewHighlightThermalDepthPriorityGroupInThermal)
     {
         if (__fn_SetHighlightThermalDepthPriorityGroupInThermal?.IsValid != true) __fn_SetHighlightThermalDepthPriorityGroupInThermal = this.FindFunction("SetHighlightThermalDepthPriorityGroupInThermal", true);
@@ -385,9 +365,6 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_SetHighlightDepthPriorityGroupInThermal;
-    /// <summary>
-    /// Function: SetHighlightDepthPriorityGroupInThermal
-    /// </summary>
     public unsafe virtual void SetHighlightDepthPriorityGroupInThermal(bool bNewHighlightDepthPriorityGroupInThermal)
     {
         if (__fn_SetHighlightDepthPriorityGroupInThermal?.IsValid != true) __fn_SetHighlightDepthPriorityGroupInThermal = this.FindFunction("SetHighlightDepthPriorityGroupInThermal", true);
@@ -406,9 +383,6 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_SetHighlightXrayDepthPriorityGroupInXray;
-    /// <summary>
-    /// Function: SetHighlightXrayDepthPriorityGroupInXray
-    /// </summary>
     public unsafe virtual void SetHighlightXrayDepthPriorityGroupInXray(bool bNewHighlightXrayDepthPriorityGroupInXray)
     {
         if (__fn_SetHighlightXrayDepthPriorityGroupInXray?.IsValid != true) __fn_SetHighlightXrayDepthPriorityGroupInXray = this.FindFunction("SetHighlightXrayDepthPriorityGroupInXray", true);
@@ -427,9 +401,6 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_SetHighlightDepthPriorityGroupInXray;
-    /// <summary>
-    /// Function: SetHighlightDepthPriorityGroupInXray
-    /// </summary>
     public unsafe virtual void SetHighlightDepthPriorityGroupInXray(bool bNewHighlightDepthPriorityGroupInXray)
     {
         if (__fn_SetHighlightDepthPriorityGroupInXray?.IsValid != true) __fn_SetHighlightDepthPriorityGroupInXray = this.FindFunction("SetHighlightDepthPriorityGroupInXray", true);
@@ -448,9 +419,6 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_SetDontDrawThisFrame;
-    /// <summary>
-    /// Function: SetDontDrawThisFrame
-    /// </summary>
     public unsafe virtual void SetDontDrawThisFrame(bool bNewDontDrawThisFrame)
     {
         if (__fn_SetDontDrawThisFrame?.IsValid != true) __fn_SetDontDrawThisFrame = this.FindFunction("SetDontDrawThisFrame", true);
@@ -469,9 +437,6 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_SetReflectionNoSee;
-    /// <summary>
-    /// Function: SetReflectionNoSee
-    /// </summary>
     public unsafe virtual void SetReflectionNoSee(bool NewReflectionNoSee)
     {
         if (__fn_SetReflectionNoSee?.IsValid != true) __fn_SetReflectionNoSee = this.FindFunction("SetReflectionNoSee", true);
@@ -490,9 +455,6 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_SetOnlyThermalSee;
-    /// <summary>
-    /// Function: SetOnlyThermalSee
-    /// </summary>
     public unsafe virtual void SetOnlyThermalSee(bool bNewOnlyThermalSee)
     {
         if (__fn_SetOnlyThermalSee?.IsValid != true) __fn_SetOnlyThermalSee = this.FindFunction("SetOnlyThermalSee", true);
@@ -511,9 +473,6 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_SetThermalNoSee;
-    /// <summary>
-    /// Function: SetThermalNoSee
-    /// </summary>
     public unsafe virtual void SetThermalNoSee(bool bNewThermalNoSee)
     {
         if (__fn_SetThermalNoSee?.IsValid != true) __fn_SetThermalNoSee = this.FindFunction("SetThermalNoSee", true);
@@ -532,9 +491,6 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_SetOnlyXraySee;
-    /// <summary>
-    /// Function: SetOnlyXraySee
-    /// </summary>
     public unsafe virtual void SetOnlyXraySee(bool bNewOnlyXraySee)
     {
         if (__fn_SetOnlyXraySee?.IsValid != true) __fn_SetOnlyXraySee = this.FindFunction("SetOnlyXraySee", true);
@@ -553,9 +509,6 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_SetXrayNoSee;
-    /// <summary>
-    /// Function: SetXrayNoSee
-    /// </summary>
     public unsafe virtual void SetXrayNoSee(bool bNewXrayNoSee)
     {
         if (__fn_SetXrayNoSee?.IsValid != true) __fn_SetXrayNoSee = this.FindFunction("SetXrayNoSee", true);
@@ -575,7 +528,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
 
     private static BmSDK.Function __fn_SetOwnerNoSee;
     /// <summary>
-    /// Function: SetOwnerNoSee
+    /// Changes the value of bOwnerNoSee.
     /// </summary>
     public unsafe virtual void SetOwnerNoSee(bool bNewOwnerNoSee)
     {
@@ -596,8 +549,11 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
 
     private static BmSDK.Function __fn_SetHidden;
     /// <summary>
-    /// Function: SetHidden
+    /// Changes the value of HiddenGame.
     /// </summary>
+    /// <param name="NewHidden">
+    /// The value to assign to HiddenGame.
+    /// </param>
     public unsafe virtual void SetHidden(bool NewHidden)
     {
         if (__fn_SetHidden?.IsValid != true) __fn_SetHidden = this.FindFunction("SetHidden", true);
@@ -617,7 +573,8 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
 
     private static BmSDK.Function __fn_SetRBDominanceGroup;
     /// <summary>
-    /// Function: SetRBDominanceGroup
+    /// Used for creating one-way physics interactions.
+    /// <br/>See: RBDominanceGroup
     /// </summary>
     public unsafe virtual void SetRBDominanceGroup(byte InDomGroup)
     {
@@ -638,7 +595,8 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
 
     private static BmSDK.Function __fn_SetPhysMaterialOverride;
     /// <summary>
-    /// Function: SetPhysMaterialOverride
+    /// Changes the current PhysMaterialOverride for this component.
+    /// <br/>Note that if physics is already running on this component, this will _not_ alter its mass/inertia etc, it will only change its surface properties like friction and the damping.
     /// </summary>
     public unsafe virtual void SetPhysMaterialOverride(BmSDK.Engine.PhysicalMaterial NewPhysMaterial)
     {
@@ -659,7 +617,9 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
 
     private static BmSDK.Function __fn_InitRBPhys;
     /// <summary>
-    /// Function: InitRBPhys
+    /// initializes rigid body physics for this component
+    /// <br/>this is done automatically for PrimitiveComponents attached via Actor defaults, but if a component is attached at runtime you may need to call this function to set it up
+    /// <br/>Note: this function does nothing if not attached or bDisableAllRigidBody is set
     /// </summary>
     public unsafe virtual void InitRBPhys()
     {
@@ -679,8 +639,11 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
 
     private static BmSDK.Function __fn_SetNotifyRigidBodyCollision;
     /// <summary>
-    /// Function: SetNotifyRigidBodyCollision
+    /// Changes the value of bNotifyRigidBodyCollision
     /// </summary>
+    /// <param name="bNewNotifyRigidBodyCollision">
+    /// The value to assign to bNotifyRigidBodyCollision
+    /// </param>
     public unsafe virtual void SetNotifyRigidBodyCollision(bool bNewNotifyRigidBodyCollision)
     {
         if (__fn_SetNotifyRigidBodyCollision?.IsValid != true) __fn_SetNotifyRigidBodyCollision = this.FindFunction("SetNotifyRigidBodyCollision", true);
@@ -700,7 +663,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
 
     private static BmSDK.Function __fn_SetRBChannel;
     /// <summary>
-    /// Function: SetRBChannel
+    /// Changes the rigid-body channel that this object is defined in.
     /// </summary>
     public unsafe virtual void SetRBChannel(BmSDK.Engine.PrimitiveComponent.ERBCollisionChannel Channel)
     {
@@ -721,8 +684,11 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
 
     private static BmSDK.Function __fn_SetRBCollidesWithChannel;
     /// <summary>
-    /// Function: SetRBCollidesWithChannel
+    /// Changes a member of the RBCollideWithChannels container for this PrimitiveComponent.
     /// </summary>
+    /// <param name="bNewCollides">
+    /// whether or not to collide with passed in channel
+    /// </param>
     public unsafe virtual void SetRBCollidesWithChannel(BmSDK.Engine.PrimitiveComponent.ERBCollisionChannel Channel, bool bNewCollides)
     {
         if (__fn_SetRBCollidesWithChannel?.IsValid != true) __fn_SetRBCollidesWithChannel = this.FindFunction("SetRBCollidesWithChannel", true);
@@ -743,7 +709,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
 
     private static BmSDK.Function __fn_SetBlockRigidBody;
     /// <summary>
-    /// Function: SetBlockRigidBody
+    /// Change the value of BlockRigidBody.
     /// </summary>
     public unsafe virtual void SetBlockRigidBody(bool bNewBlockRigidBody)
     {
@@ -764,7 +730,8 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
 
     private static BmSDK.Function __fn_RigidBodyIsAwake;
     /// <summary>
-    /// Function: RigidBodyIsAwake
+    /// Returns if the body is currently awake and simulating.
+    /// <br/>If a SkeletalMeshComponent, and no BoneName is specified, will pick a random bone - so does not make much sense if not all bones are jointed together.
     /// </summary>
     public unsafe virtual bool RigidBodyIsAwake(BmSDK.FName BoneName = default)
     {
@@ -785,7 +752,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
 
     private static BmSDK.Function __fn_PutRigidBodyToSleep;
     /// <summary>
-    /// Function: PutRigidBodyToSleep
+    /// Put a simulation back to sleep.
     /// </summary>
     public unsafe virtual void PutRigidBodyToSleep(BmSDK.FName BoneName = default)
     {
@@ -806,7 +773,8 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
 
     private static BmSDK.Function __fn_WakeRigidBody;
     /// <summary>
-    /// Function: WakeRigidBody
+    /// Ensure simulation is running for this component.
+    /// <br/>If a SkeletalMeshComponent and no BoneName is specified, will wake all bones in the PhysicsAsset.
     /// </summary>
     public unsafe virtual void WakeRigidBody(BmSDK.FName BoneName = default)
     {
@@ -827,8 +795,14 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
 
     private static BmSDK.Function __fn_SetRBRotation;
     /// <summary>
-    /// Function: SetRBRotation
+    /// Called if you want to rotate the physics of a component which has dynamics running (ie actor is in PHYS_RigidBody).
     /// </summary>
+    /// <param name="NewRot">
+    /// new rotation of the body
+    /// </param>
+    /// <param name="BoneName">
+    /// (SkeletalMeshComponent only) if specified, the bone to change rotation of if not specified for a SkeletalMeshComponent, all bodies are moved by the delta between the desired rotation and that of the root body.
+    /// </param>
     public unsafe virtual void SetRBRotation(BmSDK.Rotator NewRot, BmSDK.FName BoneName = default)
     {
         if (__fn_SetRBRotation?.IsValid != true) __fn_SetRBRotation = this.FindFunction("SetRBRotation", true);
@@ -849,8 +823,14 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
 
     private static BmSDK.Function __fn_SetRBPosition;
     /// <summary>
-    /// Function: SetRBPosition
+    /// Called if you want to move the physics of a component which has dynamics running (ie actor is in PHYS_RigidBody). Be careful calling this when this is jointed to something else, or when it does not fit in the destination (no checking is done).
     /// </summary>
+    /// <param name="NewPos">
+    /// new position of the body
+    /// </param>
+    /// <param name="BoneName">
+    /// (SkeletalMeshComponent only) if specified, the bone to change position of if not specified for a SkeletalMeshComponent, all bodies are moved by the delta between the desired location and that of the root body.
+    /// </param>
     public unsafe virtual void SetRBPosition(System.Numerics.Vector3 NewPos, BmSDK.FName BoneName = default)
     {
         if (__fn_SetRBPosition?.IsValid != true) __fn_SetRBPosition = this.FindFunction("SetRBPosition", true);
@@ -871,8 +851,14 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
 
     private static BmSDK.Function __fn_SetRBAngularVelocity;
     /// <summary>
-    /// Function: SetRBAngularVelocity
+    /// Set the angular velocity of the rigid body physics of this PrimitiveComponent. If no rigid-body physics is active, will do nothing. In the case of a SkeletalMeshComponent will affect all bones - and will apply the linear velocity necessary to get all bones to rotate around the root. This should be used cautiously - it may be better to use AddForce or AddImpulse.
     /// </summary>
+    /// <param name="NewAngVel">
+    /// New angular velocity to apply to physics.
+    /// </param>
+    /// <param name="bAddToCurrent">
+    /// If true, NewAngVel is added to the existing velocity of the body.
+    /// </param>
     public unsafe virtual void SetRBAngularVelocity(System.Numerics.Vector3 NewAngVel, bool bAddToCurrent = default)
     {
         if (__fn_SetRBAngularVelocity?.IsValid != true) __fn_SetRBAngularVelocity = this.FindFunction("SetRBAngularVelocity", true);
@@ -892,9 +878,6 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_GetRBAngularVelocity;
-    /// <summary>
-    /// Function: GetRBAngularVelocity
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetRBAngularVelocity()
     {
         if (__fn_GetRBAngularVelocity?.IsValid != true) __fn_GetRBAngularVelocity = this.FindFunction("GetRBAngularVelocity", true);
@@ -912,9 +895,6 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_GetRBLinearVelocity;
-    /// <summary>
-    /// Function: GetRBLinearVelocity
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetRBLinearVelocity()
     {
         if (__fn_GetRBLinearVelocity?.IsValid != true) __fn_GetRBLinearVelocity = this.FindFunction("GetRBLinearVelocity", true);
@@ -933,8 +913,15 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
 
     private static BmSDK.Function __fn_SetRBLinearVelocity;
     /// <summary>
-    /// Function: SetRBLinearVelocity
+    /// Set the linear velocity of the rigid body physics of this PrimitiveComponent. If no rigid-body physics is active, will do nothing. In the case of a SkeletalMeshComponent will affect all bones.
+    /// <br/>This should be used cautiously - it may be better to use AddForce or AddImpulse.
     /// </summary>
+    /// <param name="NewVel">
+    /// New linear velocity to apply to physics.
+    /// </param>
+    /// <param name="bAddToCurrent">
+    /// If true, NewVel is added to the existing velocity of the body.
+    /// </param>
     public unsafe virtual void SetRBLinearVelocity(System.Numerics.Vector3 NewVel, bool bAddToCurrent = default)
     {
         if (__fn_SetRBLinearVelocity?.IsValid != true) __fn_SetRBLinearVelocity = this.FindFunction("SetRBLinearVelocity", true);
@@ -954,9 +941,6 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_AddTorqueImpulse;
-    /// <summary>
-    /// Function: AddTorqueImpulse
-    /// </summary>
     public unsafe virtual void AddTorqueImpulse(System.Numerics.Vector3 Torgue, BmSDK.FName BoneName = default)
     {
         if (__fn_AddTorqueImpulse?.IsValid != true) __fn_AddTorqueImpulse = this.FindFunction("AddTorqueImpulse", true);
@@ -977,8 +961,19 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
 
     private static BmSDK.Function __fn_AddForce;
     /// <summary>
-    /// Function: AddForce
+    /// Add a force to this component.
+    /// <para/>
+    /// This is like a thruster. Good for adding a burst over some (non zero) time.
     /// </summary>
+    /// <param name="Force">
+    /// Force vector to apply. Magnitude indicates strength of force.
+    /// </param>
+    /// <param name="Position">
+    /// Position on object to apply force. If (0,0,0), force is applied at center of mass.
+    /// </param>
+    /// <param name="BoneName">
+    /// Used in the skeletal case to apply a force to a single body.
+    /// </param>
     public unsafe virtual void AddForce(System.Numerics.Vector3 Force, System.Numerics.Vector3 Position = default, BmSDK.FName BoneName = default)
     {
         if (__fn_AddForce?.IsValid != true) __fn_AddForce = this.FindFunction("AddForce", true);
@@ -1000,8 +995,23 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
 
     private static BmSDK.Function __fn_AddRadialImpulse;
     /// <summary>
-    /// Function: AddRadialImpulse
+    /// Add an impulse to this component, radiating out from the specified position. In the case of a skeletal mesh, may affect each bone of the mesh.
     /// </summary>
+    /// <param name="Origin">
+    /// Point of origin for the radial impulse blast
+    /// </param>
+    /// <param name="Radius">
+    /// Size of radial impulse. Beyond this distance from Origin, there will be no affect.
+    /// </param>
+    /// <param name="Strength">
+    /// Maximum strength of impulse applied to body.
+    /// </param>
+    /// <param name="Falloff">
+    /// Allows you to control the strength of the impulse as a function of distance from Origin.
+    /// </param>
+    /// <param name="bVelChange">
+    /// If true, the Strength is taken as a change in velocity instead of an impulse (ie. mass will have no affect).
+    /// </param>
     public unsafe virtual void AddRadialImpulse(System.Numerics.Vector3 Origin, float Radius, float Strength, BmSDK.Engine.PrimitiveComponent.ERadialImpulseFalloff Falloff, bool bVelChange = default, float velLimit = default)
     {
         if (__fn_AddRadialImpulse?.IsValid != true) __fn_AddRadialImpulse = this.FindFunction("AddRadialImpulse", true);
@@ -1026,8 +1036,22 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
 
     private static BmSDK.Function __fn_AddImpulse;
     /// <summary>
-    /// Function: AddImpulse
+    /// Add an impulse to the physics of this PrimitiveComponent.
+    /// <para/>
+    /// Good for zero time. One time insta burst.
     /// </summary>
+    /// <param name="Impulse">
+    /// Magnitude and direction of impulse to apply.
+    /// </param>
+    /// <param name="Position">
+    /// Point in world space to apply impulse at. If Position is (0,0,0), impulse is applied at center of mass ie. no rotation.
+    /// </param>
+    /// <param name="BoneName">
+    /// If a SkeletalMeshComponent, name of bone to apply impulse to.
+    /// </param>
+    /// <param name="bVelChange">
+    /// If true, the Strength is taken as a change in velocity instead of an impulse (ie. mass will have no affect).
+    /// </param>
     public unsafe virtual void AddImpulse(System.Numerics.Vector3 Impulse, System.Numerics.Vector3 Position = default, BmSDK.FName BoneName = default, bool bVelChange = default)
     {
         if (__fn_AddImpulse?.IsValid != true) __fn_AddImpulse = this.FindFunction("AddImpulse", true);
@@ -1049,9 +1073,6 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_SetDisableAllRigidBody;
-    /// <summary>
-    /// Function: SetDisableAllRigidBody
-    /// </summary>
     public unsafe virtual void SetDisableAllRigidBody(bool bNewDisableAllRigidBody)
     {
         if (__fn_SetDisableAllRigidBody?.IsValid != true) __fn_SetDisableAllRigidBody = this.FindFunction("SetDisableAllRigidBody", true);
@@ -1070,21 +1091,30 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// Enum: ERadialImpulseFalloff
+    /// Enum for controlling the falloff of strength of a radial impulse as a function of distance from Origin.
     /// </summary>
     public enum ERadialImpulseFalloff : byte
     {
+        /// <summary>
+        /// Impulse is a constant strength, up to the limit of its range.
+        /// </summary>
         RIF_Constant = 0,
+        /// <summary>
+        /// Impulse should get linearly weaker the further from origin.
+        /// </summary>
         RIF_Linear = 1,
         RIF_MAX = 2,
     }
 
     /// <summary>
-    /// Enum: ERBCollisionChannel
+    /// Enum indicating different type of objects for rigid-body collision purposes.
     /// </summary>
     public enum ERBCollisionChannel : byte
     {
         RBCC_Default = 0,
+        /// <summary>
+        /// Special channel that nothing should request collision with.
+        /// </summary>
         RBCC_Nothing = 1,
         RBCC_Pawn = 2,
         RBCC_Vehicle = 3,
@@ -1118,14 +1148,11 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// Struct: FRBCollisionChannelContainer
+    /// Container for indicating a set of collision channel that this object will collide with. Mirrored manually in UnPhysPublic.h
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 4)]
     public partial record struct FRBCollisionChannelContainer
     {
-        /// <summary>
-        /// BoolProperty: Default
-        /// </summary>
         public unsafe bool Default
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 1) != 0; }; }
@@ -1133,7 +1160,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         }
 
         /// <summary>
-        /// BoolProperty: Nothing
+        /// This is reserved to allow an object to opt-out of all collisions, and should not be set.
         /// </summary>
         public unsafe bool Nothing
         {
@@ -1141,252 +1168,168 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Pawn
-        /// </summary>
         public unsafe bool Pawn
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 4) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Vehicle
-        /// </summary>
         public unsafe bool Vehicle
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 8) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Water
-        /// </summary>
         public unsafe bool Water
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 16) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: GameplayPhysics
-        /// </summary>
         public unsafe bool GameplayPhysics
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 32) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: EffectPhysics
-        /// </summary>
         public unsafe bool EffectPhysics
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 64) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 64) : (currentMask & ~64); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Untitled1
-        /// </summary>
         public unsafe bool Untitled1
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 128) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 128) : (currentMask & ~128); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Untitled2
-        /// </summary>
         public unsafe bool Untitled2
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 256) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 256) : (currentMask & ~256); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Untitled3
-        /// </summary>
         public unsafe bool Untitled3
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 512) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 512) : (currentMask & ~512); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Untitled4
-        /// </summary>
         public unsafe bool Untitled4
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 1024) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 1024) : (currentMask & ~1024); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Cloth
-        /// </summary>
         public unsafe bool Cloth
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 2048) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 2048) : (currentMask & ~2048); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: FluidDrain
-        /// </summary>
         public unsafe bool FluidDrain
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 4096) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 4096) : (currentMask & ~4096); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: PawnRagdoll
-        /// </summary>
         public unsafe bool PawnRagdoll
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 8192) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 8192) : (currentMask & ~8192); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Rope
-        /// </summary>
         public unsafe bool Rope
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 16384) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 16384) : (currentMask & ~16384); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Cape
-        /// </summary>
         public unsafe bool Cape
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 32768) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 32768) : (currentMask & ~32768); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: SoftBody
-        /// </summary>
         public unsafe bool SoftBody
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 65536) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 65536) : (currentMask & ~65536); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: CinematicCape
-        /// </summary>
         public unsafe bool CinematicCape
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 131072) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 131072) : (currentMask & ~131072); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: FracturedMeshPart
-        /// </summary>
         public unsafe bool FracturedMeshPart
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 262144) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 262144) : (currentMask & ~262144); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: BlockingVolume
-        /// </summary>
         public unsafe bool BlockingVolume
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 524288) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 524288) : (currentMask & ~524288); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: DeadPawn
-        /// </summary>
         public unsafe bool DeadPawn
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 1048576) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 1048576) : (currentMask & ~1048576); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Clothing
-        /// </summary>
         public unsafe bool Clothing
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 2097152) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 2097152) : (currentMask & ~2097152); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: ClothingCollision
-        /// </summary>
         public unsafe bool ClothingCollision
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 4194304) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 4194304) : (currentMask & ~4194304); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: PawnRagdollStrungUp
-        /// </summary>
         public unsafe bool PawnRagdollStrungUp
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 8388608) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 8388608) : (currentMask & ~8388608); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Projectile
-        /// </summary>
         public unsafe bool Projectile
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 16777216) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 16777216) : (currentMask & ~16777216); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: VenomHenchmanThrow
-        /// </summary>
         public unsafe bool VenomHenchmanThrow
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 33554432) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 33554432) : (currentMask & ~33554432); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Grate
-        /// </summary>
         public unsafe bool Grate
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 67108864) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 67108864) : (currentMask & ~67108864); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Prop
-        /// </summary>
         public unsafe bool Prop
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 134217728) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 134217728) : (currentMask & ~134217728); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: MagneticDynamicObjects
-        /// </summary>
         public unsafe bool MagneticDynamicObjects
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 268435456) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 268435456) : (currentMask & ~268435456); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: MagneticProp
-        /// </summary>
         public unsafe bool MagneticProp
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 536870912) != 0; }; }
@@ -1395,42 +1338,42 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// Enum: GJKResult
+    /// Return codes for ClosestPointToPrimitive functions
     /// </summary>
     public enum GJKResult : byte
     {
+        /// <summary>
+        /// two primitives overlap (results invalid)
+        /// </summary>
         GJK_Intersect = 0,
+        /// <summary>
+        /// two primitives don't overlap (results valid)
+        /// </summary>
         GJK_NoIntersection = 1,
+        /// <summary>
+        /// failed to find result in max iteration time (results valid but unoptimal)
+        /// </summary>
         GJK_Fail = 2,
         GJK_MAX = 3,
     }
 
-    /// <summary>
-    /// Enum: LoadedPhysMaterial
-    /// </summary>
     public enum LoadedPhysMaterial : byte
     {
         LPM_NoLoadedPhysMat = 0,
         LPM_MAX = 1,
     }
 
-    /// <summary>
-    /// IntProperty: Tag
-    /// </summary>
     public unsafe int Tag
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 72); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 72); }
     }
 
-    /// <summary>
-    /// StructProperty: Bounds
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FBoxSphereBounds Bounds
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FBoxSphereBounds>(Ptr + 76);
 
     /// <summary>
-    /// StructProperty: SceneInfo
+    /// The primitive's scene info.
     /// </summary>
     public unsafe System.IntPtr SceneInfo
     {
@@ -1438,20 +1381,17 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 104); }
     }
 
-    /// <summary>
-    /// StructProperty: LocalToWorld
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FMatrix LocalToWorld
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FMatrix>(Ptr + 112);
 
     /// <summary>
-    /// StructProperty: CachedParentToWorld
+    /// Properties moved from TransformComponent
     /// </summary>
     public unsafe ref BmSDK.GameObject.FMatrix CachedParentToWorld
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FMatrix>(Ptr + 176);
 
     /// <summary>
-    /// IntProperty: DetachFence
+    /// A fence to track when the primitive is detached from the scene in the rendering thread.
     /// </summary>
     public unsafe int DetachFence
     {
@@ -1459,9 +1399,6 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 240); }
     }
 
-    /// <summary>
-    /// FloatProperty: LocalToWorldDeterminant
-    /// </summary>
     public unsafe float LocalToWorldDeterminant
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 244); }
@@ -1469,7 +1406,8 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// IntProperty: MotionBlurInfoIndex
+    /// The index for the primitive component in the MotionBlurInfo array of the scene. Render-thread usage only.
+    /// <br/>This assumes that there is only one scene that requires motion blur, as there is only a single index... If the application requires a primitive component to exist in multiple scenes and have motion blur in each of them, this can be changed into a mapping of the scene pointer to the index. (Associated functions would have to be updated as well...)
     /// </summary>
     public unsafe int MotionBlurInfoIndex
     {
@@ -1477,9 +1415,6 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 248); }
     }
 
-    /// <summary>
-    /// ComponentProperty: ShadowParent
-    /// </summary>
     public unsafe BmSDK.Engine.PrimitiveComponent ShadowParent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PrimitiveComponent>(Ptr + 252); }
@@ -1487,7 +1422,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// ComponentProperty: ReplacementPrimitive
+    /// Replacement primitive to draw instead of this one (multiple UPrim's will point to the same Replacement)
     /// </summary>
     public unsafe BmSDK.Engine.PrimitiveComponent ReplacementPrimitive
     {
@@ -1495,9 +1430,6 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 256); }
     }
 
-    /// <summary>
-    /// ObjectProperty: AutoLODOverride
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMesh AutoLODOverride
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMesh>(Ptr + 260); }
@@ -1505,7 +1437,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// ComponentProperty: FogVolumeComponent
+    /// Keeps track of which fog component this primitive is using.
     /// </summary>
     public unsafe BmSDK.Engine.FogVolumeDensityComponent FogVolumeComponent
     {
@@ -1514,7 +1446,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// ComponentProperty: LightEnvironment
+    /// The lighting environment to take the primitive's lighting from.
     /// </summary>
     public unsafe BmSDK.Engine.LightEnvironmentComponent LightEnvironment
     {
@@ -1523,7 +1455,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// ComponentProperty: PreviousLightEnvironment
+    /// Stores the previous light environment if SetLightEnvironment is called while the primitive is attached, so that Detach can notify the previous light environment correctly.
     /// </summary>
     public unsafe BmSDK.Engine.LightEnvironmentComponent PreviousLightEnvironment
     {
@@ -1532,7 +1464,8 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// FloatProperty: MassiveLODDistance
+    /// The distance at which the renderer will switch from parent (low LOD) to children (high LOD). This is basically the same as MinDrawDistance, except that the low LOD will draw even up close, if there are no children.
+    /// <br/>This is needed so the high lod meshes can be in a streamable sublevel, and if streamed out, the low LOD will draw up close.
     /// </summary>
     public unsafe float MassiveLODDistance
     {
@@ -1540,9 +1473,6 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 276); }
     }
 
-    /// <summary>
-    /// IntProperty: MassiveLODAttachedPrimitives
-    /// </summary>
     public unsafe int MassiveLODAttachedPrimitives
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 280); }
@@ -1550,7 +1480,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// FloatProperty: MaxDrawDistance
+    /// Max draw distance exposed to LDs. The real max draw distance is the min (disregarding 0) of this and volumes affecting this object. This is renamed to LDMaxDrawDistance in c++
     /// </summary>
     public unsafe float MaxDrawDistance
     {
@@ -1559,7 +1489,8 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// FloatProperty: CachedMaxDrawDistance
+    /// The distance to cull this primitive at.
+    /// <br/>A CachedMaxDrawDistance of 0 indicates that the primitive should not be culled by distance.
     /// </summary>
     public unsafe float CachedMaxDrawDistance
     {
@@ -1567,18 +1498,12 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 288); }
     }
 
-    /// <summary>
-    /// FloatProperty: CullArea
-    /// </summary>
     public unsafe float CullArea
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 292); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 292); }
     }
 
-    /// <summary>
-    /// FloatProperty: CullAreaMultiplier
-    /// </summary>
     public unsafe float CullAreaMultiplier
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 296); }
@@ -1586,7 +1511,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// ByteProperty: PreviewEnvironmentShadowing
+    /// Environment shadow factor used when previewing unbuilt lighting on this primitive.
     /// </summary>
     public unsafe byte PreviewEnvironmentShadowing
     {
@@ -1594,9 +1519,6 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 300); }
     }
 
-    /// <summary>
-    /// FloatProperty: MotionBlurScale
-    /// </summary>
     public unsafe float MotionBlurScale
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 304); }
@@ -1604,7 +1526,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// ObjectProperty: PhysMaterialOverride
+    /// Allows you to override the PhysicalMaterial to use for this PrimitiveComponent.
     /// </summary>
     public unsafe BmSDK.Engine.PhysicalMaterial PhysMaterialOverride
     {
@@ -1612,44 +1534,29 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 308); }
     }
 
-    /// <summary>
-    /// ObjectProperty: BodyInstance
-    /// </summary>
     public unsafe BmSDK.Engine.RB_BodyInstance BodyInstance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RB_BodyInstance>(Ptr + 312); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 312); }
     }
 
-    /// <summary>
-    /// StructProperty: Translation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 Translation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 316);
 
-    /// <summary>
-    /// StructProperty: Rotation
-    /// </summary>
     public unsafe ref BmSDK.Rotator Rotation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 328);
 
-    /// <summary>
-    /// FloatProperty: Scale
-    /// </summary>
     public unsafe float Scale
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 340); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 340); }
     }
 
-    /// <summary>
-    /// StructProperty: Scale3D
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 Scale3D
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 344);
 
     /// <summary>
-    /// FloatProperty: LastRenderTime
+    /// The value of WorldInfo-&gt;TimeSeconds for the frame when this actor was last rendered. This is written from the render thread, which is up to a frame behind the game thread, so you should allow this time to be at least a frame behind the game thread's world time before you consider the actor non-visible. There's an equivalent variable in PrimitiveComponent.
     /// </summary>
     public unsafe float LastRenderTime
     {
@@ -1658,7 +1565,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// FloatProperty: ScriptRigidBodyCollisionThreshold
+    /// if &gt; 0, the script RigidBodyCollision() event will be called on our Owner when a physics collision involving this PrimitiveComponent occurs and the relative velocity is greater than or equal to this
     /// </summary>
     public unsafe float ScriptRigidBodyCollisionThreshold
     {
@@ -1666,54 +1573,36 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 360); }
     }
 
-    /// <summary>
-    /// ByteProperty: PhysMaterialOverrideDropDown
-    /// </summary>
     public unsafe BmSDK.Engine.PrimitiveComponent.LoadedPhysMaterial PhysMaterialOverrideDropDown
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PrimitiveComponent.LoadedPhysMaterial>(Ptr + 364); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 364); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHighlightDepthPriorityGroupInXray
-    /// </summary>
     public unsafe bool bHighlightDepthPriorityGroupInXray
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 368) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 368); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 368); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHighlightXrayDepthPriorityGroupInXray
-    /// </summary>
     public unsafe bool bHighlightXrayDepthPriorityGroupInXray
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 368) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 368); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 368); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHighlightDepthPriorityGroupInThermal
-    /// </summary>
     public unsafe bool bHighlightDepthPriorityGroupInThermal
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 368) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 368); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 368); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHighlightThermalDepthPriorityGroupInThermal
-    /// </summary>
     public unsafe bool bHighlightThermalDepthPriorityGroupInThermal
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 368) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 368); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 368); }
     }
 
-    /// <summary>
-    /// BoolProperty: PhysMaterialOverrideDropDownUPDATELIST
-    /// </summary>
     public unsafe bool PhysMaterialOverrideDropDownUPDATELIST
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 368) & 16) != 0; }
@@ -1721,7 +1610,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bAllowCullDistanceVolume
+    /// Whether to accept cull distance volumes to modify cached cull distance.
     /// </summary>
     public unsafe bool bAllowCullDistanceVolume
     {
@@ -1729,18 +1618,12 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 368); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 368); }
     }
 
-    /// <summary>
-    /// BoolProperty: HiddenGame
-    /// </summary>
     public unsafe bool HiddenGame
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 368) & 64) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 368); var newMask = value ? (currentMask | 64) : (currentMask & ~64); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 368); }
     }
 
-    /// <summary>
-    /// BoolProperty: HiddenEditor
-    /// </summary>
     public unsafe bool HiddenEditor
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 368) & 128) != 0; }
@@ -1748,7 +1631,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bOwnerNoSee
+    /// If this is True, this component won't be visible when the view actor is the component's owner, directly or indirectly.
     /// </summary>
     public unsafe bool bOwnerNoSee
     {
@@ -1757,7 +1640,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bOnlyOwnerSee
+    /// If this is True, this component will only be visible when the view actor is the component's owner, directly or indirectly.
     /// </summary>
     public unsafe bool bOnlyOwnerSee
     {
@@ -1765,108 +1648,72 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 368); var newMask = value ? (currentMask | 512) : (currentMask & ~512); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 368); }
     }
 
-    /// <summary>
-    /// BoolProperty: bXrayNoSee
-    /// </summary>
     public unsafe bool bXrayNoSee
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 368) & 1024) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 368); var newMask = value ? (currentMask | 1024) : (currentMask & ~1024); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 368); }
     }
 
-    /// <summary>
-    /// BoolProperty: bOnlyXraySee
-    /// </summary>
     public unsafe bool bOnlyXraySee
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 368) & 2048) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 368); var newMask = value ? (currentMask | 2048) : (currentMask & ~2048); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 368); }
     }
 
-    /// <summary>
-    /// BoolProperty: bScanModeNoSee
-    /// </summary>
     public unsafe bool bScanModeNoSee
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 368) & 4096) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 368); var newMask = value ? (currentMask | 4096) : (currentMask & ~4096); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 368); }
     }
 
-    /// <summary>
-    /// BoolProperty: bOnlyScanModeSee
-    /// </summary>
     public unsafe bool bOnlyScanModeSee
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 368) & 8192) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 368); var newMask = value ? (currentMask | 8192) : (currentMask & ~8192); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 368); }
     }
 
-    /// <summary>
-    /// BoolProperty: bThermalNoSee
-    /// </summary>
     public unsafe bool bThermalNoSee
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 368) & 16384) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 368); var newMask = value ? (currentMask | 16384) : (currentMask & ~16384); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 368); }
     }
 
-    /// <summary>
-    /// BoolProperty: bOnlyThermalSee
-    /// </summary>
     public unsafe bool bOnlyThermalSee
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 368) & 32768) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 368); var newMask = value ? (currentMask | 32768) : (currentMask & ~32768); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 368); }
     }
 
-    /// <summary>
-    /// BoolProperty: bOnlyReflectionSee
-    /// </summary>
     public unsafe bool bOnlyReflectionSee
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 368) & 65536) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 368); var newMask = value ? (currentMask | 65536) : (currentMask & ~65536); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 368); }
     }
 
-    /// <summary>
-    /// BoolProperty: bReflectionNoSee
-    /// </summary>
     public unsafe bool bReflectionNoSee
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 368) & 131072) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 368); var newMask = value ? (currentMask | 131072) : (currentMask & ~131072); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 368); }
     }
 
-    /// <summary>
-    /// BoolProperty: DontDrawThisFrame
-    /// </summary>
     public unsafe bool DontDrawThisFrame
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 368) & 262144) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 368); var newMask = value ? (currentMask | 262144) : (currentMask & ~262144); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 368); }
     }
 
-    /// <summary>
-    /// BoolProperty: ForceOnBakeIntoBackgroundForAutoLOD
-    /// </summary>
     public unsafe bool ForceOnBakeIntoBackgroundForAutoLOD
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 368) & 524288) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 368); var newMask = value ? (currentMask | 524288) : (currentMask & ~524288); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 368); }
     }
 
-    /// <summary>
-    /// BoolProperty: ForceOffBakeIntoBackgroundForAutoLOD
-    /// </summary>
     public unsafe bool ForceOffBakeIntoBackgroundForAutoLOD
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 368) & 1048576) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 368); var newMask = value ? (currentMask | 1048576) : (currentMask & ~1048576); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 368); }
     }
 
-    /// <summary>
-    /// BoolProperty: NeverHideDuringAutoLOD
-    /// </summary>
     public unsafe bool NeverHideDuringAutoLOD
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 368) & 2097152) != 0; }
@@ -1874,7 +1721,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bIgnoreOwnerHidden
+    /// If true, bHidden on the Owner of this component will be ignored.
     /// </summary>
     public unsafe bool bIgnoreOwnerHidden
     {
@@ -1883,7 +1730,8 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bUseAsOccluder
+    /// Whether to render the primitive in the depth only pass.
+    /// <br/>Setting this to FALSE will cause artifacts with dominant light shadows and potentially large performance loss, So it should be TRUE on all lit objects, setting it to FALSE is mostly only useful for debugging.
     /// </summary>
     public unsafe bool bUseAsOccluder
     {
@@ -1891,18 +1739,12 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 368); var newMask = value ? (currentMask | 8388608) : (currentMask & ~8388608); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 368); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUseAsOccluderAutomatic
-    /// </summary>
     public unsafe bool bUseAsOccluderAutomatic
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 368) & 16777216) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 368); var newMask = value ? (currentMask | 16777216) : (currentMask & ~16777216); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 368); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAllowOcclusionTesting
-    /// </summary>
     public unsafe bool bAllowOcclusionTesting
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 368) & 33554432) != 0; }
@@ -1910,7 +1752,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bAllowApproximateOcclusion
+    /// If this is True, this component doesn't need exact occlusion info.
     /// </summary>
     public unsafe bool bAllowApproximateOcclusion
     {
@@ -1919,7 +1761,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bFirstFrameOcclusion
+    /// If this is True, this component will return 0.0f as their occlusion when first rendered.
     /// </summary>
     public unsafe bool bFirstFrameOcclusion
     {
@@ -1928,7 +1770,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bIgnoreNearPlaneIntersection
+    /// If True, this component will still be queried for occlusion even when it intersects the near plane.
     /// </summary>
     public unsafe bool bIgnoreNearPlaneIntersection
     {
@@ -1937,7 +1779,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bSelectable
+    /// If this is True, this component can be selected in the editor.
     /// </summary>
     public unsafe bool bSelectable
     {
@@ -1946,7 +1788,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bForceMipStreaming
+    /// If TRUE, forces mips for textures used by this component to be resident when this component's level is loaded.
     /// </summary>
     public unsafe bool bForceMipStreaming
     {
@@ -1955,7 +1797,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bAcceptsStaticDecals
+    /// If TRUE, this primitive accepts static level placed decals in the editor.
     /// </summary>
     public unsafe bool bAcceptsStaticDecals
     {
@@ -1964,7 +1806,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bAcceptsDynamicDecals
+    /// If TRUE, this primitive accepts dynamic decals spawned during gameplay.
     /// </summary>
     public unsafe bool bAcceptsDynamicDecals
     {
@@ -1972,27 +1814,18 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 372); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 372); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIsRefreshingDecals
-    /// </summary>
     public unsafe bool bIsRefreshingDecals
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 372) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 372); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 372); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAllowDecalAutomaticReAttach
-    /// </summary>
     public unsafe bool bAllowDecalAutomaticReAttach
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 372) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 372); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 372); }
     }
 
-    /// <summary>
-    /// BoolProperty: bContributesToLightEnvironmentBounds
-    /// </summary>
     public unsafe bool bContributesToLightEnvironmentBounds
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 372) & 8) != 0; }
@@ -2000,7 +1833,9 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: CastShadow
+    /// Whether to cast any shadows or not
+    /// <para/>
+    /// controls whether the primitive component should cast a shadow or not. Currently dynamic primitives will not receive shadows from static objects unless both this flag and bCastDynamicSahdow are enabled.
     /// </summary>
     public unsafe bool CastShadow
     {
@@ -2009,7 +1844,9 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bForceDirectLightMap
+    /// If true, forces all static lights to use light-maps for direct lighting on this primitive, regardless of the light's UseDirectLightMap property.
+    /// <para/>
+    /// forces the use of lightmaps for all static lights affecting this primitive even though the light might not be set to use light maps. This means that the primitive will not receive any shadows from dynamic objects obstructing static lights. It will correctly shadow in the case of dynamic lights
     /// </summary>
     public unsafe bool bForceDirectLightMap
     {
@@ -2018,7 +1855,9 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bCastDynamicShadow
+    /// If false, primitive does not cast dynamic shadows.
+    /// <para/>
+    /// controls whether the primitive should cast shadows in the case of non precomputed shadowing like e.g. the primitive being in between a light and a dynamic object. This flag is only used if CastShadow is TRUE. Currently dynamic primitives will not receive shadows from static objects unless both this flag and CastShadow are enabled.
     /// </summary>
     public unsafe bool bCastDynamicShadow
     {
@@ -2026,9 +1865,6 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 372); var newMask = value ? (currentMask | 64) : (currentMask & ~64); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 372); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDisableDynamicShadowCastingOnPS3
-    /// </summary>
     public unsafe bool bDisableDynamicShadowCastingOnPS3
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 372) & 128) != 0; }
@@ -2036,7 +1872,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bSelfShadowOnly
+    /// If true, the primitive will only shadow itself and will not cast a shadow on other primitives. This can be used as an optimization when the shadow on other primitives won't be noticeable.
     /// </summary>
     public unsafe bool bSelfShadowOnly
     {
@@ -2045,7 +1881,8 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bAcceptsDynamicDominantLightShadows
+    /// Optimization for objects which don't need to receive dominant light shadows.
+    /// <br/>This is useful for objects which eat up a lot of GPU time and are heavily texture bound yet never receive noticeable shadows from dominant lights like trees.
     /// </summary>
     public unsafe bool bAcceptsDynamicDominantLightShadows
     {
@@ -2054,7 +1891,9 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bCastHiddenShadow
+    /// If TRUE, the primitive will cast shadows even if bHidden is TRUE.
+    /// <para/>
+    /// Controls whether the primitive should cast shadows when hidden. This flag is only used if CastShadow is TRUE.
     /// </summary>
     public unsafe bool bCastHiddenShadow
     {
@@ -2063,7 +1902,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bCastShadowAsTwoSided
+    /// Whether this primitive should cast dynamic shadows as if it were a two sided material.
     /// </summary>
     public unsafe bool bCastShadowAsTwoSided
     {
@@ -2072,7 +1911,9 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bAcceptsLights
+    /// Does this primitive accept lights?
+    /// <para/>
+    /// controls whether the primitive accepts any lights. Should be set to FALSE for e.g. unlit objects as its a nice optimization - especially for larger objects.
     /// </summary>
     public unsafe bool bAcceptsLights
     {
@@ -2081,7 +1922,9 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bAcceptsDynamicLights
+    /// Whether this primitives accepts dynamic lights
+    /// <para/>
+    /// controls whether the object should be affected by dynamic lights.
     /// </summary>
     public unsafe bool bAcceptsDynamicLights
     {
@@ -2090,7 +1933,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bUseOnePassLightingOnTranslucency
+    /// If TRUE, dynamically lit translucency on this primitive will render in one pass, Which is cheaper and ensures correct blending but approximates lighting using one directional light and all other lights in an unshadowed SH environment. If FALSE, dynamically lit translucency will render in multiple passes which uses more shader instructions and results in incorrect blending.
     /// </summary>
     public unsafe bool bUseOnePassLightingOnTranslucency
     {
@@ -2099,7 +1942,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bUsePrecomputedShadows
+    /// Whether to allow the primitive to use precomputed shadows or lighting.
     /// </summary>
     public unsafe bool bUsePrecomputedShadows
     {
@@ -2107,45 +1950,30 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 372); var newMask = value ? (currentMask | 32768) : (currentMask & ~32768); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 372); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCastStaticModulatedShadows
-    /// </summary>
     public unsafe bool bCastStaticModulatedShadows
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 372) & 65536) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 372); var newMask = value ? (currentMask | 65536) : (currentMask & ~65536); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 372); }
     }
 
-    /// <summary>
-    /// BoolProperty: bRecieveStaticModulatedShadows
-    /// </summary>
     public unsafe bool bRecieveStaticModulatedShadows
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 372) & 131072) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 372); var newMask = value ? (currentMask | 131072) : (currentMask & ~131072); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 372); }
     }
 
-    /// <summary>
-    /// BoolProperty: bRecieveDynamicDirectionalLights
-    /// </summary>
     public unsafe bool bRecieveDynamicDirectionalLights
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 372) & 262144) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 372); var newMask = value ? (currentMask | 262144) : (currentMask & ~262144); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 372); }
     }
 
-    /// <summary>
-    /// BoolProperty: bRecieveDynamicSpotLights
-    /// </summary>
     public unsafe bool bRecieveDynamicSpotLights
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 372) & 524288) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 372); var newMask = value ? (currentMask | 524288) : (currentMask & ~524288); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 372); }
     }
 
-    /// <summary>
-    /// BoolProperty: bRecieveDynamicPointLights
-    /// </summary>
     public unsafe bool bRecieveDynamicPointLights
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 372) & 1048576) != 0; }
@@ -2153,7 +1981,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bHasExplicitShadowParent
+    /// TRUE if ShadowParent was set through SetShadowParent, FALSE if ShadowParent is set automatically based on Owner-&gt;bShadowParented.
     /// </summary>
     public unsafe bool bHasExplicitShadowParent
     {
@@ -2161,36 +1989,24 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 372); var newMask = value ? (currentMask | 2097152) : (currentMask & ~2097152); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 372); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCullModulatedShadowOnBackfaces
-    /// </summary>
     public unsafe bool bCullModulatedShadowOnBackfaces
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 372) & 4194304) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 372); var newMask = value ? (currentMask | 4194304) : (currentMask & ~4194304); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 372); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCullModulatedShadowOnEmissive
-    /// </summary>
     public unsafe bool bCullModulatedShadowOnEmissive
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 372) & 8388608) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 372); var newMask = value ? (currentMask | 8388608) : (currentMask & ~8388608); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 372); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAllowAmbientOcclusion
-    /// </summary>
     public unsafe bool bAllowAmbientOcclusion
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 372) & 16777216) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 372); var newMask = value ? (currentMask | 16777216) : (currentMask & ~16777216); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 372); }
     }
 
-    /// <summary>
-    /// BoolProperty: CollideActors
-    /// </summary>
     public unsafe bool CollideActors
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 372) & 33554432) != 0; }
@@ -2198,7 +2014,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: AlwaysCheckCollision
+    /// when this is on, this primitive component get collision tests even if it isn't the actor's collision component
     /// </summary>
     public unsafe bool AlwaysCheckCollision
     {
@@ -2206,27 +2022,18 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 372); var newMask = value ? (currentMask | 67108864) : (currentMask & ~67108864); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 372); }
     }
 
-    /// <summary>
-    /// BoolProperty: BlockActors
-    /// </summary>
     public unsafe bool BlockActors
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 372) & 134217728) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 372); var newMask = value ? (currentMask | 134217728) : (currentMask & ~134217728); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 372); }
     }
 
-    /// <summary>
-    /// BoolProperty: BlockZeroExtent
-    /// </summary>
     public unsafe bool BlockZeroExtent
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 372) & 268435456) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 372); var newMask = value ? (currentMask | 268435456) : (currentMask & ~268435456); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 372); }
     }
 
-    /// <summary>
-    /// BoolProperty: BlockNonZeroExtent
-    /// </summary>
     public unsafe bool BlockNonZeroExtent
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 372) & 536870912) != 0; }
@@ -2234,7 +2041,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: CanBlockCamera
+    /// TRUE if this primitive is eligible to block camera traces, FALSE if the camera should ignore it.
     /// </summary>
     public unsafe bool CanBlockCamera
     {
@@ -2242,18 +2049,12 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 372); var newMask = value ? (currentMask | 1073741824) : (currentMask & ~1073741824); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 372); }
     }
 
-    /// <summary>
-    /// BoolProperty: BlockRigidBody
-    /// </summary>
     public unsafe bool BlockRigidBody
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 372) & -2147483648) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 372); var newMask = value ? (currentMask | -2147483648) : (currentMask & ~-2147483648); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 372); }
     }
 
-    /// <summary>
-    /// BoolProperty: BlockRigidBodyPhysX
-    /// </summary>
     public unsafe bool BlockRigidBodyPhysX
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 376) & 1) != 0; }
@@ -2261,7 +2062,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bDisableAllRigidBody
+    /// Never create any physics engine representation for this body.
     /// </summary>
     public unsafe bool bDisableAllRigidBody
     {
@@ -2270,7 +2071,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bSkipRBGeomCreation
+    /// When creating rigid body, will skip normal geometry creation step, and will rely on ModifyNxActorDesc to fill in geometry.
     /// </summary>
     public unsafe bool bSkipRBGeomCreation
     {
@@ -2279,7 +2080,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bNotifyRigidBodyCollision
+    /// Flag that indicates if OnRigidBodyCollision function should be called for physics collisions involving this PrimitiveComponent.
     /// </summary>
     public unsafe bool bNotifyRigidBodyCollision
     {
@@ -2287,18 +2088,12 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 376); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 376); }
     }
 
-    /// <summary>
-    /// BoolProperty: bEnableContactModificationCallback
-    /// </summary>
     public unsafe bool bEnableContactModificationCallback
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 376) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 376); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 376); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDisableMinCollisionThickness
-    /// </summary>
     public unsafe bool bDisableMinCollisionThickness
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 376) & 32) != 0; }
@@ -2306,7 +2101,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bFluidDrain
+    /// Whether this object should act as a 'drain' for fluid, and destroy fluid particles when they contact it.
     /// </summary>
     public unsafe bool bFluidDrain
     {
@@ -2315,7 +2110,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bFluidTwoWay
+    /// Indicates that fluid interaction with this object should be 'two-way' - that is, force should be applied to both fluid and object.
     /// </summary>
     public unsafe bool bFluidTwoWay
     {
@@ -2324,7 +2119,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bIgnoreRadialImpulse
+    /// Will ignore radial impulses applied to this component.
     /// </summary>
     public unsafe bool bIgnoreRadialImpulse
     {
@@ -2333,7 +2128,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bIgnoreRadialForce
+    /// Will ignore radial forces applied to this component.
     /// </summary>
     public unsafe bool bIgnoreRadialForce
     {
@@ -2342,7 +2137,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bIgnoreForceField
+    /// Will ignore force field applied to this component.
     /// </summary>
     public unsafe bool bIgnoreForceField
     {
@@ -2351,7 +2146,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bUseCompartment
+    /// Place into a NxCompartment that will run in parallel with the primary scene's physics with potentially different simulation parameters. If double buffering is enabled in the WorldInfo then physics will run in parallel with the entire game for this component.
     /// </summary>
     public unsafe bool bUseCompartment
     {
@@ -2360,7 +2155,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: AlwaysLoadOnClient
+    /// If this is True, this component must always be loaded on clients, even if HiddenGame &amp;&amp; !CollideActors.
     /// </summary>
     public unsafe bool AlwaysLoadOnClient
     {
@@ -2369,7 +2164,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: AlwaysLoadOnServer
+    /// If this is True, this component must always be loaded on servers, even if !CollideActors.
     /// </summary>
     public unsafe bool AlwaysLoadOnServer
     {
@@ -2378,7 +2173,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bIgnoreHiddenActorsMembership
+    /// Allow certain components to render even if the parent actor is part of the camera's HiddenActors array.
     /// </summary>
     public unsafe bool bIgnoreHiddenActorsMembership
     {
@@ -2386,27 +2181,18 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 376); var newMask = value ? (currentMask | 16384) : (currentMask & ~16384); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 376); }
     }
 
-    /// <summary>
-    /// BoolProperty: AbsoluteTranslation
-    /// </summary>
     public unsafe bool AbsoluteTranslation
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 376) & 32768) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 376); var newMask = value ? (currentMask | 32768) : (currentMask & ~32768); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 376); }
     }
 
-    /// <summary>
-    /// BoolProperty: AbsoluteRotation
-    /// </summary>
     public unsafe bool AbsoluteRotation
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 376) & 65536) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 376); var newMask = value ? (currentMask | 65536) : (currentMask & ~65536); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 376); }
     }
 
-    /// <summary>
-    /// BoolProperty: AbsoluteScale
-    /// </summary>
     public unsafe bool AbsoluteScale
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 376) & 131072) != 0; }
@@ -2414,7 +2200,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bAllowShadowFade
+    /// Determines whether or not we allow shadowing fading. Some objects (especially in cinematics) having the shadow fade/pop out looks really bad.
     /// </summary>
     public unsafe bool bAllowShadowFade
     {
@@ -2422,18 +2208,12 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 376); var newMask = value ? (currentMask | 262144) : (currentMask & ~262144); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 376); }
     }
 
-    /// <summary>
-    /// BoolProperty: bWasSNFiltered
-    /// </summary>
     public unsafe bool bWasSNFiltered
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 376) & 524288) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 376); var newMask = value ? (currentMask | 524288) : (currentMask & ~524288); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 376); }
     }
 
-    /// <summary>
-    /// IntProperty: QuadTreeEntry
-    /// </summary>
     public unsafe int QuadTreeEntry
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 380); }
@@ -2441,7 +2221,11 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// IntProperty: TranslucencySortPriority
+    /// Translucent objects with a lower sort priority draw behind objects with a higher priority.
+    /// <br/>Translucent objects with the same priority are rendered from back-to-front based on their bounds origin.
+    /// <para/>
+    /// Ignored if the object is not translucent. The default priority is zero.
+    /// <br/>Warning: This should never be set to a non-default value unless you know what you are doing, as it will prevent the renderer from sorting correctly. It is especially problematic on dynamic gameplay effects.
     /// </summary>
     public unsafe int TranslucencySortPriority
     {
@@ -2450,19 +2234,19 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// StructProperty: LightingChannels
+    /// Lighting channels controlling light/ primitive interaction. Only allows interaction if at least one channel is shared
     /// </summary>
     public unsafe ref BmSDK.Engine.LightComponent.FLightingChannelContainer LightingChannels
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.LightComponent.FLightingChannelContainer>(Ptr + 388);
 
     /// <summary>
-    /// StructProperty: RBCollideWithChannels
+    /// Types of objects that this physics objects will collide with.
     /// </summary>
     public unsafe ref BmSDK.Engine.PrimitiveComponent.FRBCollisionChannelContainer RBCollideWithChannels
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.PrimitiveComponent.FRBCollisionChannelContainer>(Ptr + 392);
 
     /// <summary>
-    /// ByteProperty: RBChannel
+    /// Enum indicating what type of object this should be considered for rigid body collision.
     /// </summary>
     public unsafe BmSDK.Engine.PrimitiveComponent.ERBCollisionChannel RBChannel
     {
@@ -2471,7 +2255,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// ByteProperty: DepthPriorityGroup
+    /// The scene depth priority group to draw the primitive in.
     /// </summary>
     public unsafe BmSDK.Engine.Scene.ESceneDepthPriorityGroup DepthPriorityGroup
     {
@@ -2480,7 +2264,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// ByteProperty: DetailMode
+    /// If detail mode is &gt; system detail mode, primitive won't be rendered.
     /// </summary>
     public unsafe BmSDK.Engine.Scene.EDetailMode DetailMode
     {
@@ -2489,7 +2273,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// ByteProperty: RBDominanceGroup
+    /// Used for creating one-way physics interactions (via constraints or contacts) Groups with lower RBDominanceGroup push around higher values in a 'one way' fashion. Must be &lt;32.
     /// </summary>
     public unsafe byte RBDominanceGroup
     {
@@ -2497,9 +2281,6 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 399); }
     }
 
-    /// <summary>
-    /// IntProperty: LevelEdgeCollectionIndex
-    /// </summary>
     public unsafe int LevelEdgeCollectionIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 400); }
@@ -2507,122 +2288,83 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// Struct: FMaterialViewRelevance
+    /// Mirrored from Scene.h
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 4)]
     public partial record struct FMaterialViewRelevance
     {
-        /// <summary>
-        /// BoolProperty: bOpaque
-        /// </summary>
         public unsafe bool bOpaque
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 1) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bMasked
-        /// </summary>
         public unsafe bool bMasked
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 2) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bTranslucency
-        /// </summary>
         public unsafe bool bTranslucency
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 4) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bDistortion
-        /// </summary>
         public unsafe bool bDistortion
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 8) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bOneLayerDistortionRelevance
-        /// </summary>
         public unsafe bool bOneLayerDistortionRelevance
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 16) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bInheritDominantShadowsRelevance
-        /// </summary>
         public unsafe bool bInheritDominantShadowsRelevance
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 32) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bLit
-        /// </summary>
         public unsafe bool bLit
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 64) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 64) : (currentMask & ~64); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bUsesSceneColor
-        /// </summary>
         public unsafe bool bUsesSceneColor
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 128) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 128) : (currentMask & ~128); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bDynamicLitTranslucencyPrepass
-        /// </summary>
         public unsafe bool bDynamicLitTranslucencyPrepass
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 256) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 256) : (currentMask & ~256); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bDynamicLitTranslucencyPostRenderDepthPass
-        /// </summary>
         public unsafe bool bDynamicLitTranslucencyPostRenderDepthPass
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 512) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 512) : (currentMask & ~512); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bSoftMasked
-        /// </summary>
         public unsafe bool bSoftMasked
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 1024) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 1024) : (currentMask & ~1024); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bTranslucencyDoF
-        /// </summary>
         public unsafe bool bTranslucencyDoF
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 2048) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 2048) : (currentMask & ~2048); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bModulated
-        /// </summary>
         public unsafe bool bModulated
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 4096) != 0; }; }

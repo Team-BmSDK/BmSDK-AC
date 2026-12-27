@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: ParticleEventManager<br/>
-/// (size = 428)
-/// (flags = 142606483)
-/// </summary>
 public partial class ParticleEventManager : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -75,7 +67,7 @@ public partial class ParticleEventManager : BmSDK.Engine.Actor, BmSDK.IGameObjec
 
     private static BmSDK.FName __name_HandleParticleModuleEventSendToGame;
     /// <summary>
-    /// Function: HandleParticleModuleEventSendToGame
+    /// Needs to be overridden by game classes
     /// </summary>
     public unsafe virtual void HandleParticleModuleEventSendToGame(BmSDK.Engine.ParticleModuleEventSendToGame InEvent, out System.Numerics.Vector3 InCollideDirection, out System.Numerics.Vector3 InHitLocation, out System.Numerics.Vector3 InHitNormal, out BmSDK.FName InBoneName)
     {

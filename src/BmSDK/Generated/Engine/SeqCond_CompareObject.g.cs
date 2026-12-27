@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqCond_CompareObject<br/>
-/// (size = 180)
-/// (flags = 134217874)
-/// </summary>
 public partial class SeqCond_CompareObject : BmSDK.Engine.SequenceCondition, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

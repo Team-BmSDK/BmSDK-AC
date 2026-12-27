@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RPickup_RiddlerCatwoman<br/>
-/// (size = 528)
-/// (flags = 8389138)
-/// </summary>
 public partial class RPickup_RiddlerCatwoman : BmSDK.BmGame.RPickupBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPickup_RiddlerCatwoman : BmSDK.BmGame.RPickupBase, BmSDK.I
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GenerateScanEvent;
-    /// <summary>
-    /// Function: GenerateScanEvent
-    /// </summary>
     public unsafe override void GenerateScanEvent(BmSDK.BmGame.RPlayerController RPC, bool Rescanned)
     {
         if (__name_GenerateScanEvent.Index == 0) __name_GenerateScanEvent = new("GenerateScanEvent");
@@ -94,9 +83,6 @@ public partial class RPickup_RiddlerCatwoman : BmSDK.BmGame.RPickupBase, BmSDK.I
     }
 
     private static BmSDK.FName __name_CanScanAndAddToMap;
-    /// <summary>
-    /// Function: CanScanAndAddToMap
-    /// </summary>
     public unsafe override bool CanScanAndAddToMap()
     {
         if (__name_CanScanAndAddToMap.Index == 0) __name_CanScanAndAddToMap = new("CanScanAndAddToMap");
@@ -107,9 +93,6 @@ public partial class RPickup_RiddlerCatwoman : BmSDK.BmGame.RPickupBase, BmSDK.I
     }
 
     private static BmSDK.Function __fn_ReEnableAfterFailedPickup;
-    /// <summary>
-    /// Function: ReEnableAfterFailedPickup
-    /// </summary>
     public unsafe virtual void ReEnableAfterFailedPickup()
     {
         if (__fn_ReEnableAfterFailedPickup?.IsValid != true) __fn_ReEnableAfterFailedPickup = this.FindFunction("ReEnableAfterFailedPickup", true);
@@ -120,9 +103,6 @@ public partial class RPickup_RiddlerCatwoman : BmSDK.BmGame.RPickupBase, BmSDK.I
     }
 
     private static BmSDK.FName __name_Interact;
-    /// <summary>
-    /// Function: Interact
-    /// </summary>
     public unsafe override void Interact(BmSDK.BmGame.RPlayerController PC)
     {
         if (__name_Interact.Index == 0) __name_Interact = new("Interact");
@@ -134,9 +114,6 @@ public partial class RPickup_RiddlerCatwoman : BmSDK.BmGame.RPickupBase, BmSDK.I
     }
 
     private static BmSDK.FName __name_IsActive;
-    /// <summary>
-    /// Function: IsActive
-    /// </summary>
     public unsafe override bool IsActive(BmSDK.BmGame.RPlayerController PC)
     {
         if (__name_IsActive.Index == 0) __name_IsActive = new("IsActive");
@@ -148,9 +125,6 @@ public partial class RPickup_RiddlerCatwoman : BmSDK.BmGame.RPickupBase, BmSDK.I
     }
 
     private static BmSDK.Function __fn_BullwhipDestroy;
-    /// <summary>
-    /// Function: BullwhipDestroy
-    /// </summary>
     public unsafe virtual void BullwhipDestroy()
     {
         if (__fn_BullwhipDestroy?.IsValid != true) __fn_BullwhipDestroy = this.FindFunction("BullwhipDestroy", true);
@@ -161,9 +135,6 @@ public partial class RPickup_RiddlerCatwoman : BmSDK.BmGame.RPickupBase, BmSDK.I
     }
 
     private static BmSDK.FName __name_PickedUp;
-    /// <summary>
-    /// Function: PickedUp
-    /// </summary>
     public unsafe override void PickedUp(BmSDK.BmGame.RPlayerController PC)
     {
         if (__name_PickedUp.Index == 0) __name_PickedUp = new("PickedUp");
@@ -175,9 +146,6 @@ public partial class RPickup_RiddlerCatwoman : BmSDK.BmGame.RPickupBase, BmSDK.I
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -187,18 +155,12 @@ public partial class RPickup_RiddlerCatwoman : BmSDK.BmGame.RPickupBase, BmSDK.I
         return;
     }
 
-    /// <summary>
-    /// ComponentProperty: Light
-    /// </summary>
     public unsafe BmSDK.Engine.PointLightComponent Light
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PointLightComponent>(Ptr + 520); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 520); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDisableForAWhile
-    /// </summary>
     public unsafe bool bDisableForAWhile
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 524) & 1) != 0; }

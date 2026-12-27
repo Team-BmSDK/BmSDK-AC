@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RHudExtensionContents<br/>
-/// (size = 200)
-/// (flags = 18)
-/// </summary>
 public partial class RHudExtensionContents : BmSDK.BmGame.RHudExtension, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RHudExtensionContents : BmSDK.BmGame.RHudExtension, BmSDK.I
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_MarkGrundyDrumBeat;
-    /// <summary>
-    /// Function: MarkGrundyDrumBeat
-    /// </summary>
     public unsafe virtual void MarkGrundyDrumBeat()
     {
         if (__fn_MarkGrundyDrumBeat?.IsValid != true) __fn_MarkGrundyDrumBeat = this.FindFunction("MarkGrundyDrumBeat", true);
@@ -92,9 +81,6 @@ public partial class RHudExtensionContents : BmSDK.BmGame.RHudExtension, BmSDK.I
     }
 
     private static BmSDK.Function __fn_SetContentsDepth;
-    /// <summary>
-    /// Function: SetContentsDepth
-    /// </summary>
     public unsafe virtual void SetContentsDepth(float inDepth)
     {
         if (__fn_SetContentsDepth?.IsValid != true) __fn_SetContentsDepth = this.FindFunction("SetContentsDepth", true);
@@ -106,9 +92,6 @@ public partial class RHudExtensionContents : BmSDK.BmGame.RHudExtension, BmSDK.I
     }
 
     private static BmSDK.Function __fn_SetContentsVisible;
-    /// <summary>
-    /// Function: SetContentsVisible
-    /// </summary>
     public unsafe virtual void SetContentsVisible(bool make_visible)
     {
         if (__fn_SetContentsVisible?.IsValid != true) __fn_SetContentsVisible = this.FindFunction("SetContentsVisible", true);
@@ -120,9 +103,6 @@ public partial class RHudExtensionContents : BmSDK.BmGame.RHudExtension, BmSDK.I
     }
 
     private static BmSDK.FName __name_Close;
-    /// <summary>
-    /// Function: Close
-    /// </summary>
     public unsafe override void Close()
     {
         if (__name_Close.Index == 0) __name_Close = new("Close");
@@ -133,9 +113,6 @@ public partial class RHudExtensionContents : BmSDK.BmGame.RHudExtension, BmSDK.I
     }
 
     private static BmSDK.FName __name_Init;
-    /// <summary>
-    /// Function: Init
-    /// </summary>
     public unsafe override bool Init(BmSDK.BmGame.RPlayerController _RPC, BmSDK.FString _ExtensionName, BmSDK.FString _ExtensionPath)
     {
         if (__name_Init.Index == 0) __name_Init = new("Init");
@@ -148,63 +125,42 @@ public partial class RHudExtensionContents : BmSDK.BmGame.RHudExtension, BmSDK.I
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 28);
     }
 
-    /// <summary>
-    /// ObjectProperty: MovieInfo
-    /// </summary>
     public unsafe BmSDK.GFxUI.SwfMovie MovieInfo
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GFxUI.SwfMovie>(Ptr + 132); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 132); }
     }
 
-    /// <summary>
-    /// StrProperty: CachedFunction_SetDataObjectScreenPosition
-    /// </summary>
     public unsafe BmSDK.FString CachedFunction_SetDataObjectScreenPosition
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 136); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 136); }
     }
 
-    /// <summary>
-    /// StrProperty: CachedFunction_SetDataObject
-    /// </summary>
     public unsafe BmSDK.FString CachedFunction_SetDataObject
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 148); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 148); }
     }
 
-    /// <summary>
-    /// StrProperty: CachedFunction_SetDataObjectEvidence
-    /// </summary>
     public unsafe BmSDK.FString CachedFunction_SetDataObjectEvidence
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 160); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 160); }
     }
 
-    /// <summary>
-    /// StrProperty: CachedVariable_Visible
-    /// </summary>
     public unsafe BmSDK.FString CachedVariable_Visible
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 172); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 172); }
     }
 
-    /// <summary>
-    /// StrProperty: CachedVariable_ContentsDepth
-    /// </summary>
     public unsafe BmSDK.FString CachedVariable_ContentsDepth
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 184); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 184); }
     }
 
-    /// <summary>
-    /// FloatProperty: CurrentRendererDepth
-    /// </summary>
     public unsafe float CurrentRendererDepth
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 196); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: InterpTrackInstProperty<br/>
-/// (size = 52)
-/// (flags = 134217874)
-/// </summary>
 public partial class InterpTrackInstProperty : BmSDK.Engine.InterpTrackInst, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class InterpTrackInstProperty : BmSDK.Engine.InterpTrackInst, BmS
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ObjectProperty: PropertyUpdateCallback
+    /// Function to call after updating the value of the color property.
     /// </summary>
     public unsafe BmSDK.Function PropertyUpdateCallback
     {
@@ -88,7 +80,7 @@ public partial class InterpTrackInstProperty : BmSDK.Engine.InterpTrackInst, BmS
     }
 
     /// <summary>
-    /// ObjectProperty: PropertyOuterObjectInst
+    /// Pointer to the UObject instance that is the outer of the color property we are interpolating on, this is used to process the property update callback.
     /// </summary>
     public unsafe BmSDK.GameObject PropertyOuterObjectInst
     {

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RRope2SimplePhysicsControlPoint<br/>
-/// (size = 48)
-/// (flags = 134217874)
-/// </summary>
 public partial class RRope2SimplePhysicsControlPoint : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RRope2SimplePhysicsControlPoint : BmSDK.GameObject, BmSDK.I
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetPosition;
-    /// <summary>
-    /// Function: GetPosition
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetPosition()
     {
         if (__fn_GetPosition?.IsValid != true) __fn_GetPosition = this.FindFunction("GetPosition", true);
@@ -99,9 +88,6 @@ public partial class RRope2SimplePhysicsControlPoint : BmSDK.GameObject, BmSDK.I
     }
 
     private static BmSDK.Function __fn_ApplyImpulse;
-    /// <summary>
-    /// Function: ApplyImpulse
-    /// </summary>
     public unsafe virtual void ApplyImpulse(out System.Numerics.Vector3 ImpulseToApply)
     {
         if (__fn_ApplyImpulse?.IsValid != true) __fn_ApplyImpulse = this.FindFunction("ApplyImpulse", true);
@@ -120,9 +106,6 @@ public partial class RRope2SimplePhysicsControlPoint : BmSDK.GameObject, BmSDK.I
     }
 
     private static BmSDK.Function __fn_ApplyForce;
-    /// <summary>
-    /// Function: ApplyForce
-    /// </summary>
     public unsafe virtual void ApplyForce(out System.Numerics.Vector3 ForceToApply)
     {
         if (__fn_ApplyForce?.IsValid != true) __fn_ApplyForce = this.FindFunction("ApplyForce", true);
@@ -140,9 +123,6 @@ public partial class RRope2SimplePhysicsControlPoint : BmSDK.GameObject, BmSDK.I
         return;
     }
 
-    /// <summary>
-    /// Enum: ControlPointPhysicsType
-    /// </summary>
     public enum ControlPointPhysicsType : byte
     {
         ROPE2SIMPLECONTROLPOINTTYPE_Dynamic = 0,
@@ -150,9 +130,6 @@ public partial class RRope2SimplePhysicsControlPoint : BmSDK.GameObject, BmSDK.I
         ROPE2SIMPLECONTROLPOINTTYPE_MAX = 2,
     }
 
-    /// <summary>
-    /// StructProperty: ControlPointPhysicsNode
-    /// </summary>
     public unsafe System.IntPtr ControlPointPhysicsNode
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 44); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RDownloadableContentManager<br/>
-/// (size = 220)
-/// (flags = 18)
-/// </summary>
 public partial class RDownloadableContentManager : BmSDK.Engine.DownloadableContentManager, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RDownloadableContentManager : BmSDK.Engine.DownloadableCont
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_UnloadDLC;
-    /// <summary>
-    /// Function: UnloadDLC
-    /// </summary>
     public unsafe virtual void UnloadDLC()
     {
         if (__fn_UnloadDLC?.IsValid != true) __fn_UnloadDLC = this.FindFunction("UnloadDLC", true);
@@ -92,9 +81,6 @@ public partial class RDownloadableContentManager : BmSDK.Engine.DownloadableCont
     }
 
     private static BmSDK.FName __name_RefreshDLCEnumComplete;
-    /// <summary>
-    /// Function: RefreshDLCEnumComplete
-    /// </summary>
     public unsafe override void RefreshDLCEnumComplete()
     {
         if (__name_RefreshDLCEnumComplete.Index == 0) __name_RefreshDLCEnumComplete = new("RefreshDLCEnumComplete");
@@ -105,9 +91,6 @@ public partial class RDownloadableContentManager : BmSDK.Engine.DownloadableCont
     }
 
     private static BmSDK.FName __name_RefreshDLC;
-    /// <summary>
-    /// Function: RefreshDLC
-    /// </summary>
     public unsafe override void RefreshDLC()
     {
         if (__name_RefreshDLC.Index == 0) __name_RefreshDLC = new("RefreshDLC");
@@ -118,9 +101,6 @@ public partial class RDownloadableContentManager : BmSDK.Engine.DownloadableCont
     }
 
     private static BmSDK.Function __fn_IsScanInProgress;
-    /// <summary>
-    /// Function: IsScanInProgress
-    /// </summary>
     public unsafe virtual bool IsScanInProgress()
     {
         if (__fn_IsScanInProgress?.IsValid != true) __fn_IsScanInProgress = this.FindFunction("IsScanInProgress", true);
@@ -130,18 +110,12 @@ public partial class RDownloadableContentManager : BmSDK.Engine.DownloadableCont
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// BoolProperty: bScanInProgress
-    /// </summary>
     public unsafe bool bScanInProgress
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 216) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 216); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 216); }
     }
 
-    /// <summary>
-    /// BoolProperty: bReloadDLC
-    /// </summary>
     public unsafe bool bReloadDLC
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 216) & 2) != 0; }

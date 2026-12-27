@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSkelControlLegIK<br/>
-/// (size = 188)
-/// (flags = 142606482)
-/// </summary>
 public partial class RSkelControlLegIK : BmSDK.Engine.SkelControlBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,24 +70,15 @@ public partial class RSkelControlLegIK : BmSDK.Engine.SkelControlBase, BmSDK.IGa
         where TComponent : class, Framework.IScriptComponent<RSkelControlLegIK>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: WidgetLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 WidgetLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 172);
 
-    /// <summary>
-    /// BoolProperty: EnableMaxFootZ
-    /// </summary>
     public unsafe bool EnableMaxFootZ
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 184) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 184); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 184); }
     }
 
-    /// <summary>
-    /// BoolProperty: EnableOverExtensionClamp
-    /// </summary>
     public unsafe bool EnableOverExtensionClamp
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 184) & 2) != 0; }

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: ActorFactoryApexClothing<br/>
-/// (size = 128)
-/// (flags = 134230166)
+/// Implement APEX Clothing Actor Factory
 /// </summary>
 public partial class ActorFactoryApexClothing : BmSDK.Engine.ActorFactorySkeletalMesh, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class ActorFactoryApexClothing : BmSDK.Engine.ActorFactorySkeleta
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ArrayProperty: ClothingAssets
+    /// List of clothing assets associated with each material int this mesh.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ApexClothingAsset> ClothingAssets
     {
@@ -88,7 +83,7 @@ public partial class ActorFactoryApexClothing : BmSDK.Engine.ActorFactorySkeleta
     }
 
     /// <summary>
-    /// ByteProperty: ClothingRBChannel
+    /// Allows setting the RBChannel flag on the spawned rigid body's StaticMeshComponent.
     /// </summary>
     public unsafe BmSDK.Engine.PrimitiveComponent.ERBCollisionChannel ClothingRBChannel
     {
@@ -97,7 +92,7 @@ public partial class ActorFactoryApexClothing : BmSDK.Engine.ActorFactorySkeleta
     }
 
     /// <summary>
-    /// StructProperty: ClothingRBCollideWithChannels
+    /// Define the channels with which this actor will collide.
     /// </summary>
     public unsafe ref BmSDK.Engine.PrimitiveComponent.FRBCollisionChannelContainer ClothingRBCollideWithChannels
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.PrimitiveComponent.FRBCollisionChannelContainer>(Ptr + 124);

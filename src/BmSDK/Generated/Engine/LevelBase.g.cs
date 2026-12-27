@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: LevelBase<br/>
-/// (size = 128)
-/// (flags = 268435585)
+/// A game level.
 /// </summary>
 public partial class LevelBase : BmSDK.GameObject, BmSDK.IGameObject
 {

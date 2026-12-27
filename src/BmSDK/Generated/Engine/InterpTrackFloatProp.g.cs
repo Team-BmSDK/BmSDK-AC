@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: InterpTrackFloatProp<br/>
-/// (size = 192)
-/// (flags = 134226066)
-/// </summary>
 public partial class InterpTrackFloatProp : BmSDK.Engine.InterpTrackFloatBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class InterpTrackFloatProp : BmSDK.Engine.InterpTrackFloatBase, B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// NameProperty: PropertyName
+    /// Name of property in Group Actor which this track mill modify over time.
     /// </summary>
     public unsafe BmSDK.FName PropertyName
     {

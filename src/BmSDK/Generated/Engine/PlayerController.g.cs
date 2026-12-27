@@ -1,12 +1,9 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: PlayerController<br/>
-/// (size = 1424)
-/// (flags = 142608534)
+/// PlayerControllers are used by human players to control pawns.
+/// <para/>
+/// This is a built-in Unreal class and it shouldn't be modified. for the change in Possess().
 /// </summary>
 public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObject
 {
@@ -80,8 +77,11 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ReceivedGameClass;
     /// <summary>
-    /// Function: ReceivedGameClass
+    /// This function will be called to notify the player controller that the world has received it's game class. In the case of a client we need to initialize the Input System here.
     /// </summary>
+    /// <param name="GameClass">
+    /// The Class of the game that was replicated
+    /// </param>
     public unsafe virtual void ReceivedGameClass(BmSDK.Class GameClass)
     {
         if (__fn_ReceivedGameClass?.IsValid != true) __fn_ReceivedGameClass = this.FindFunction("ReceivedGameClass", true);
@@ -93,9 +93,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_LogOutBugItAIGoToLogFile;
-    /// <summary>
-    /// Function: LogOutBugItAIGoToLogFile
-    /// </summary>
     public unsafe void LogOutBugItAIGoToLogFile(BmSDK.FString InScreenShotDesc, BmSDK.FString InGoString, BmSDK.FString InLocString)
     {
         if (__fn_LogOutBugItAIGoToLogFile?.IsValid != true) __fn_LogOutBugItAIGoToLogFile = StaticClass().DefaultObject.FindFunction("LogOutBugItAIGoToLogFile", true);
@@ -116,9 +113,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_LogOutBugItGoToLogFile;
-    /// <summary>
-    /// Function: LogOutBugItGoToLogFile
-    /// </summary>
     public unsafe void LogOutBugItGoToLogFile(BmSDK.FString InScreenShotDesc, BmSDK.FString InGoString, BmSDK.FString InLocString)
     {
         if (__fn_LogOutBugItGoToLogFile?.IsValid != true) __fn_LogOutBugItGoToLogFile = StaticClass().DefaultObject.FindFunction("LogOutBugItGoToLogFile", true);
@@ -139,9 +133,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_DisableDebugAI;
-    /// <summary>
-    /// Function: DisableDebugAI
-    /// </summary>
     public unsafe virtual void DisableDebugAI()
     {
         if (__fn_DisableDebugAI?.IsValid != true) __fn_DisableDebugAI = this.FindFunction("DisableDebugAI", true);
@@ -153,7 +144,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_DumpPeers;
     /// <summary>
-    /// Function: DumpPeers
+    /// Logs the list of active peer connections for this player
     /// </summary>
     public unsafe virtual void DumpPeers()
     {
@@ -166,7 +157,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_DumpVoiceMutingState;
     /// <summary>
-    /// Function: DumpVoiceMutingState
+    /// Logs the current muting state of the server
     /// </summary>
     public unsafe virtual void DumpVoiceMutingState()
     {
@@ -179,7 +170,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_DumpOnlineSessionState;
     /// <summary>
-    /// Function: DumpOnlineSessionState
+    /// Logs the current session state for the online layer
     /// </summary>
     public unsafe virtual void DumpOnlineSessionState()
     {
@@ -192,7 +183,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_DebugLogPRIs;
     /// <summary>
-    /// Function: DebugLogPRIs
+    /// Logs the list of active PRIs in the game
     /// </summary>
     public unsafe virtual void DebugLogPRIs()
     {
@@ -205,7 +196,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_OnEngineInitialTick;
     /// <summary>
-    /// Function: OnEngineInitialTick
+    /// An event that is called after the first tick of GEngine
     /// </summary>
     public unsafe virtual void OnEngineInitialTick()
     {
@@ -218,7 +209,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_BugItStringCreator;
     /// <summary>
-    /// Function: BugItStringCreator
+    /// This will create a BugItGo string for us. Nice for calling form c++ where you just want the string and no Screenshots
     /// </summary>
     public unsafe virtual void BugItStringCreator(out System.Numerics.Vector3 ViewLocation, out BmSDK.Rotator ViewRotation, out BmSDK.FString GoString, out BmSDK.FString LocString)
     {
@@ -234,9 +225,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_BugItAI;
-    /// <summary>
-    /// Function: BugItAI
-    /// </summary>
     public unsafe virtual void BugItAI(BmSDK.FString ScreenShotDescription = default)
     {
         if (__fn_BugItAI?.IsValid != true) __fn_BugItAI = this.FindFunction("BugItAI", true);
@@ -249,7 +237,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_LogLoc;
     /// <summary>
-    /// Function: LogLoc
+    /// Logs the current location in bugit format without taking screenshot and further routing.
     /// </summary>
     public unsafe virtual void LogLoc()
     {
@@ -262,7 +250,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_BugIt;
     /// <summary>
-    /// Function: BugIt
+    /// This function is used to print out the BugIt location. It prints out copy and paste versions for both IMing someone to type in and also a gameinfo ?options version so that you can append it to your launching url and be taken to the correct place. Additionally, it will take a screen shot so reporting bugs is a one command action!
     /// </summary>
     public unsafe virtual void BugIt(BmSDK.FString ScreenShotDescription = default)
     {
@@ -276,7 +264,8 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_BugItWorker;
     /// <summary>
-    /// Function: BugItWorker
+    /// This will move the player and set their rotation to the passed in values.
+    /// <br/>This actually does the location / rotation setting. Additionally it will set you as ghost as the level may have changed since the last time you were here. And the bug may actually be inside of something.
     /// </summary>
     public unsafe virtual void BugItWorker(System.Numerics.Vector3 TheLocation, BmSDK.Rotator TheRotation)
     {
@@ -291,7 +280,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_BugItGo;
     /// <summary>
-    /// Function: BugItGo
+    /// This will move the player and set their rotation to the passed in values. We have this version of the BugIt family as it is easier to type in just raw numbers in the console.
     /// </summary>
     public unsafe virtual void BugItGo(float X, float Y, float Z, int Pitch, int Yaw, int Roll)
     {
@@ -310,7 +299,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ClientSpawnCameraLensEffect;
     /// <summary>
-    /// Function: ClientSpawnCameraLensEffect
+    /// Spawn a camera lens effect (e.g. blood).
     /// </summary>
     public unsafe virtual void ClientSpawnCameraLensEffect(BmSDK.Class LensEffectEmitterClass)
     {
@@ -324,7 +313,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_DebugCameraAnims;
     /// <summary>
-    /// Function: DebugCameraAnims
+    /// Toggle camera animation debug output
     /// </summary>
     public unsafe virtual void DebugCameraAnims()
     {
@@ -336,9 +325,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_ClientStopCameraAnim;
-    /// <summary>
-    /// Function: ClientStopCameraAnim
-    /// </summary>
     public unsafe virtual void ClientStopCameraAnim(BmSDK.Engine.CameraAnim AnimToStop)
     {
         if (__fn_ClientStopCameraAnim?.IsValid != true) __fn_ClientStopCameraAnim = this.FindFunction("ClientStopCameraAnim", true);
@@ -350,9 +336,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_ClientPlayCameraAnim;
-    /// <summary>
-    /// Function: ClientPlayCameraAnim
-    /// </summary>
     public unsafe virtual void ClientPlayCameraAnim(BmSDK.Engine.CameraAnim AnimToPlay, float Scale = default, float Rate = default, float BlendInTime = default, float BlendOutTime = default, bool bLoop = default, bool bRandomStartTime = default, BmSDK.Engine.Camera.ECameraAnimPlaySpace Space = default, BmSDK.Rotator CustomPlaySpace = default)
     {
         if (__fn_ClientPlayCameraAnim?.IsValid != true) __fn_ClientPlayCameraAnim = this.FindFunction("ClientPlayCameraAnim", true);
@@ -373,7 +356,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_OnCameraShake;
     /// <summary>
-    /// Function: OnCameraShake
+    /// Scripting hook for camera shakes.
     /// </summary>
     public unsafe virtual void OnCameraShake(BmSDK.Engine.SeqAct_CameraShake inAction)
     {
@@ -386,9 +369,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_ClientStopCameraShake;
-    /// <summary>
-    /// Function: ClientStopCameraShake
-    /// </summary>
     public unsafe virtual void ClientStopCameraShake(BmSDK.Engine.CameraShake Shake)
     {
         if (__fn_ClientStopCameraShake?.IsValid != true) __fn_ClientStopCameraShake = this.FindFunction("ClientStopCameraShake", true);
@@ -401,7 +381,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ClientPlayCameraShake;
     /// <summary>
-    /// Function: ClientPlayCameraShake
+    /// Play Camera Shake
     /// </summary>
     public unsafe virtual void ClientPlayCameraShake(BmSDK.Engine.CameraShake Shake, float Scale = default, bool bTryForceFeedback = default, BmSDK.Engine.Camera.ECameraAnimPlaySpace PlaySpace = default, BmSDK.Rotator UserPlaySpaceRot = default)
     {
@@ -419,7 +399,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_DoForceFeedbackForScreenShake;
     /// <summary>
-    /// Function: DoForceFeedbackForScreenShake
+    /// Attempts to play force-feedback that matches the camera shake. To be implemented at a higher level (see GameFramework).
     /// </summary>
     public unsafe virtual void DoForceFeedbackForScreenShake(BmSDK.Engine.CameraShake ShakeData, float ShakeScale)
     {
@@ -433,9 +413,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_InputMatchDelegate;
-    /// <summary>
-    /// Function: InputMatchDelegate
-    /// </summary>
     public unsafe virtual void InputMatchDelegate()
     {
         if (__name_InputMatchDelegate.Index == 0) __name_InputMatchDelegate = new("InputMatchDelegate");
@@ -447,8 +424,20 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ClientPrestreamTextures;
     /// <summary>
-    /// Function: ClientPrestreamTextures
+    /// Forces the streaming system to disregard the normal logic for the specified duration and instead always load all mip-levels for all textures used by the specified actor.
     /// </summary>
+    /// <param name="ForcedActor">
+    /// The actor whose textures should be forced into memory.
+    /// </param>
+    /// <param name="ForceDuration">
+    /// Number of seconds to keep all mip-levels in memory, disregarding the normal priority logic.
+    /// </param>
+    /// <param name="bEnableStreaming">
+    /// Whether to start (TRUE) or stop (FALSE) streaming
+    /// </param>
+    /// <param name="CinematicTextureGroups">
+    /// Bitfield indicating which texture groups that use extra high-resolution mips
+    /// </param>
     public unsafe virtual void ClientPrestreamTextures(BmSDK.Engine.Actor ForcedActor, float ForceDuration, bool bEnableStreaming, int CinematicTextureGroups = default)
     {
         if (__fn_ClientPrestreamTextures?.IsValid != true) __fn_ClientPrestreamTextures = this.FindFunction("ClientPrestreamTextures", true);
@@ -464,8 +453,17 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ClientSetForceMipLevelsToBeResident;
     /// <summary>
-    /// Function: ClientSetForceMipLevelsToBeResident
+    /// Forces the streaming system to disregard the normal logic for the specified duration and instead always load all mip-levels for all textures used by the specified material.
     /// </summary>
+    /// <param name="Material">
+    /// The material whose textures should be forced into memory.
+    /// </param>
+    /// <param name="ForceDuration">
+    /// Number of seconds to keep all mip-levels in memory, disregarding the normal priority logic.
+    /// </param>
+    /// <param name="CinematicTextureGroups">
+    /// Bitfield indicating which texture groups that use extra high-resolution mips
+    /// </param>
     public unsafe virtual void ClientSetForceMipLevelsToBeResident(BmSDK.Engine.MaterialInterface Material, float ForceDuration, int CinematicTextureGroups = default)
     {
         if (__fn_ClientSetForceMipLevelsToBeResident?.IsValid != true) __fn_ClientSetForceMipLevelsToBeResident = this.FindFunction("ClientSetForceMipLevelsToBeResident", true);
@@ -479,9 +477,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_ClientControlMovieTexture;
-    /// <summary>
-    /// Function: ClientControlMovieTexture
-    /// </summary>
     public unsafe virtual void ClientControlMovieTexture(BmSDK.Engine.TextureMovie MovieTexture, BmSDK.Engine.SeqAct_ControlMovieTexture.EMovieControlType Mode)
     {
         if (__fn_ClientControlMovieTexture?.IsValid != true) __fn_ClientControlMovieTexture = this.FindFunction("ClientControlMovieTexture", true);
@@ -495,8 +490,14 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_GetSplitscreenPlayerByIndex;
     /// <summary>
-    /// Function: GetSplitscreenPlayerByIndex
+    /// Returns the PRI associated with the player at the specified index.
     /// </summary>
+    /// <param name="PlayerIndex">
+    /// the index [into the local player's GamePlayers array] for the player PRI to find
+    /// </param>
+    /// <returns>
+    /// the PRI associated with the player at the specified index, or None if the player is not a split-screen player or the index was out of range.
+    /// </returns>
     public unsafe virtual BmSDK.Engine.PlayerReplicationInfo GetSplitscreenPlayerByIndex(int PlayerIndex = default)
     {
         if (__fn_GetSplitscreenPlayerByIndex?.IsValid != true) __fn_GetSplitscreenPlayerByIndex = this.FindFunction("GetSplitscreenPlayerByIndex", true);
@@ -509,8 +510,14 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_IsSplitscreenPlayer;
     /// <summary>
-    /// Function: IsSplitscreenPlayer
+    /// Determines whether this player is playing split-screen.
     /// </summary>
+    /// <param name="out_SplitscreenPlayerIndex">
+    /// receives the index [into the player's local GamePlayers array] for this player, if playing splitscreen.
+    /// </param>
+    /// <returns>
+    /// TRUE if this player is playing splitscreen.
+    /// </returns>
     public unsafe virtual bool IsSplitscreenPlayer(out int out_SplitscreenPlayerIndex)
     {
         if (__fn_IsSplitscreenPlayer?.IsValid != true) __fn_IsSplitscreenPlayer = this.FindFunction("IsSplitscreenPlayer", true);
@@ -523,8 +530,11 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_IsPrimaryPlayer;
     /// <summary>
-    /// Function: IsPrimaryPlayer
+    /// Wrapper for determining whether this player is the first player on their console.
     /// </summary>
+    /// <returns>
+    /// TRUE if this player is not using splitscreen, or is the first player in the split-screen layout.
+    /// </returns>
     public unsafe virtual bool IsPrimaryPlayer()
     {
         if (__fn_IsPrimaryPlayer?.IsValid != true) __fn_IsPrimaryPlayer = this.FindFunction("IsPrimaryPlayer", true);
@@ -535,9 +545,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_PathClear;
-    /// <summary>
-    /// Function: PathClear
-    /// </summary>
     public unsafe virtual void PathClear()
     {
         if (__fn_PathClear?.IsValid != true) __fn_PathClear = this.FindFunction("PathClear", true);
@@ -548,9 +555,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_PathChild;
-    /// <summary>
-    /// Function: PathChild
-    /// </summary>
     public unsafe virtual void PathChild(int Cnt = default)
     {
         if (__fn_PathChild?.IsValid != true) __fn_PathChild = this.FindFunction("PathChild", true);
@@ -563,7 +567,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_PathStep;
     /// <summary>
-    /// Function: PathStep
+    /// AI PATHING DEBUG
     /// </summary>
     public unsafe virtual void PathStep(int Cnt = default)
     {
@@ -576,9 +580,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_OnPlayerHasBeenMoved;
-    /// <summary>
-    /// Function: OnPlayerHasBeenMoved
-    /// </summary>
     public unsafe virtual void OnPlayerHasBeenMoved()
     {
         if (__name_OnPlayerHasBeenMoved.Index == 0) __name_OnPlayerHasBeenMoved = new("OnPlayerHasBeenMoved");
@@ -590,7 +591,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_SoakPause;
     /// <summary>
-    /// Function: SoakPause
+    /// For AI debugging
     /// </summary>
     public unsafe virtual void SoakPause(BmSDK.Engine.Pawn P)
     {
@@ -603,9 +604,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_IncrementNumberOfMatchesPlayed;
-    /// <summary>
-    /// Function: IncrementNumberOfMatchesPlayed
-    /// </summary>
     public unsafe virtual void IncrementNumberOfMatchesPlayed()
     {
         if (__fn_IncrementNumberOfMatchesPlayed?.IsValid != true) __fn_IncrementNumberOfMatchesPlayed = this.FindFunction("IncrementNumberOfMatchesPlayed", true);
@@ -617,7 +615,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ClientEndOnlineGame;
     /// <summary>
-    /// Function: ClientEndOnlineGame
+    /// Ends the online game using the session name in the PRI
     /// </summary>
     public unsafe virtual void ClientEndOnlineGame()
     {
@@ -630,7 +628,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ClientStartOnlineGame;
     /// <summary>
-    /// Function: ClientStartOnlineGame
+    /// Starts the online game using the session name in the PRI
     /// </summary>
     public unsafe virtual void ClientStartOnlineGame()
     {
@@ -643,8 +641,11 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ServerRegisterClientStatGuid;
     /// <summary>
-    /// Function: ServerRegisterClientStatGuid
+    /// Registers the client's stat guid with the online subsystem
     /// </summary>
+    /// <param name="StatGuid">
+    /// the stat guid to register
+    /// </param>
     public unsafe virtual void ServerRegisterClientStatGuid(BmSDK.FString StatGuid)
     {
         if (__fn_ServerRegisterClientStatGuid?.IsValid != true) __fn_ServerRegisterClientStatGuid = this.FindFunction("ServerRegisterClientStatGuid", true);
@@ -657,8 +658,11 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_OnRegisterHostStatGuidComplete;
     /// <summary>
-    /// Function: OnRegisterHostStatGuidComplete
+    /// Called once the host registration has completed. Sends the host this clients stat guid
     /// </summary>
+    /// <param name="bWasSuccessful">
+    /// true if the registration worked, false otherwise
+    /// </param>
     public unsafe virtual void OnRegisterHostStatGuidComplete(bool bWasSuccessful)
     {
         if (__fn_OnRegisterHostStatGuidComplete?.IsValid != true) __fn_OnRegisterHostStatGuidComplete = this.FindFunction("OnRegisterHostStatGuidComplete", true);
@@ -671,8 +675,11 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ClientRegisterHostStatGuid;
     /// <summary>
-    /// Function: ClientRegisterHostStatGuid
+    /// Registers the host's stat guid with the online subsystem
     /// </summary>
+    /// <param name="StatGuid">
+    /// the stat guid to register
+    /// </param>
     public unsafe virtual void ClientRegisterHostStatGuid(BmSDK.FString StatGuid)
     {
         if (__fn_ClientRegisterHostStatGuid?.IsValid != true) __fn_ClientRegisterHostStatGuid = this.FindFunction("ClientRegisterHostStatGuid", true);
@@ -685,7 +692,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_RemoveAllDebugStrings;
     /// <summary>
-    /// Function: RemoveAllDebugStrings
+    /// Remove all debug text
     /// </summary>
     public unsafe virtual void RemoveAllDebugStrings()
     {
@@ -698,7 +705,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_RemoveDebugText;
     /// <summary>
-    /// Function: RemoveDebugText
+    /// Remove debug text for the specific actor.
     /// </summary>
     public unsafe virtual void RemoveDebugText(BmSDK.Engine.Actor SrcActor)
     {
@@ -712,7 +719,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_AddDebugText;
     /// <summary>
-    /// Function: AddDebugText
+    /// Add debug text for a specific actor to be displayed via DrawDebugTextList(). If the debug text is invalid then it will attempt to remove any previous entries via RemoveDebugText().
     /// </summary>
     public unsafe virtual void AddDebugText(BmSDK.FString DebugText, BmSDK.Engine.Actor SrcActor = default, float Duration = default, System.Numerics.Vector3 Offset = default, System.Numerics.Vector3 DesiredOffset = default, BmSDK.GameObject.FColor TextColor = default, bool bSkipOverwriteCheck = default, bool bAbsoluteLocation = default, bool bKeepAttachedToActor = default, BmSDK.Engine.Font InFont = default)
     {
@@ -735,7 +742,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_DrawDebugTextList;
     /// <summary>
-    /// Function: DrawDebugTextList
+    /// Iterate through list of debug text and draw it over the associated actors in world space. Also handles culling null entries, and reducing the duration for timed debug text.
     /// </summary>
     public unsafe virtual void DrawDebugTextList(BmSDK.Engine.Canvas Canvas, float RenderDelta)
     {
@@ -749,9 +756,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_SendToConsole;
-    /// <summary>
-    /// Function: SendToConsole
-    /// </summary>
     public unsafe virtual void SendToConsole(BmSDK.FString Command)
     {
         if (__fn_SendToConsole?.IsValid != true) __fn_SendToConsole = this.FindFunction("SendToConsole", true);
@@ -764,7 +768,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ConsoleKey;
     /// <summary>
-    /// Function: ConsoleKey
+    /// console control commands, useful when remote debugging so you can't touch the console the normal way
     /// </summary>
     public unsafe virtual void ConsoleKey(BmSDK.FName Key)
     {
@@ -777,9 +781,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_OnDestroy;
-    /// <summary>
-    /// Function: OnDestroy
-    /// </summary>
     public unsafe override void OnDestroy(BmSDK.Engine.SeqAct_Destroy Action)
     {
         if (__name_OnDestroy.Index == 0) __name_OnDestroy = new("OnDestroy");
@@ -792,7 +793,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ClientStartNetworkedVoice;
     /// <summary>
-    /// Function: ClientStartNetworkedVoice
+    /// Tells this client that it should send voice data over the network
     /// </summary>
     public unsafe virtual void ClientStartNetworkedVoice()
     {
@@ -805,7 +806,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ClientStopNetworkedVoice;
     /// <summary>
-    /// Function: ClientStopNetworkedVoice
+    /// Tells this client that it should not send voice data over the network
     /// </summary>
     public unsafe virtual void ClientStopNetworkedVoice()
     {
@@ -818,8 +819,11 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_ClientSetHostUniqueId;
     /// <summary>
-    /// Function: ClientSetHostUniqueId
+    /// Sets the host's net id for handling dropped arbitrated matches
     /// </summary>
+    /// <param name="InHostId">
+    /// the host's unique net id to report the drop for
+    /// </param>
     public unsafe virtual void ClientSetHostUniqueId(BmSDK.Engine.OnlineSubsystem.FUniqueNetId InHostId)
     {
         if (__name_ClientSetHostUniqueId.Index == 0) __name_ClientSetHostUniqueId = new("ClientSetHostUniqueId");
@@ -832,8 +836,11 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_ClientWriteLeaderboardStats;
     /// <summary>
-    /// Function: ClientWriteLeaderboardStats
+    /// Tells the clients to write the stats using the specified stats object
     /// </summary>
+    /// <param name="OnlineStatsWriteClass">
+    /// the stats class to write with
+    /// </param>
     public unsafe virtual void ClientWriteLeaderboardStats(BmSDK.Class OnlineStatsWriteClass)
     {
         if (__name_ClientWriteLeaderboardStats.Index == 0) __name_ClientWriteLeaderboardStats = new("ClientWriteLeaderboardStats");
@@ -846,8 +853,11 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ClientWriteOnlinePlayerScores;
     /// <summary>
-    /// Function: ClientWriteOnlinePlayerScores
+    /// Writes the scores for all active players. Override this in your playercontroller class to provide custom scoring
     /// </summary>
+    /// <param name="LeaderboardId">
+    /// the leaderboard the scores are being written to
+    /// </param>
     public unsafe virtual void ClientWriteOnlinePlayerScores(int LeaderboardId)
     {
         if (__fn_ClientWriteOnlinePlayerScores?.IsValid != true) __fn_ClientWriteOnlinePlayerScores = this.FindFunction("ClientWriteOnlinePlayerScores", true);
@@ -860,7 +870,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ClientArbitratedMatchEnded;
     /// <summary>
-    /// Function: ClientArbitratedMatchEnded
+    /// Called when an arbitrated match has ended and we need to disconnect
     /// </summary>
     public unsafe virtual void ClientArbitratedMatchEnded()
     {
@@ -873,7 +883,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_NotifyNotEnoughSpaceInInvite;
     /// <summary>
-    /// Function: NotifyNotEnoughSpaceInInvite
+    /// Override to display a message to the user
     /// </summary>
     public unsafe virtual void NotifyNotEnoughSpaceInInvite()
     {
@@ -886,7 +896,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_NotifyNotAllPlayersCanJoinInvite;
     /// <summary>
-    /// Function: NotifyNotAllPlayersCanJoinInvite
+    /// Override to display a message to the user
     /// </summary>
     public unsafe virtual void NotifyNotAllPlayersCanJoinInvite()
     {
@@ -899,7 +909,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_NotifyInviteFailed;
     /// <summary>
-    /// Function: NotifyInviteFailed
+    /// Override to display a message to the user
     /// </summary>
     public unsafe virtual void NotifyInviteFailed()
     {
@@ -912,8 +922,14 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_OnInviteJoinComplete;
     /// <summary>
-    /// Function: OnInviteJoinComplete
+    /// Once the join completes, use the platform specific connection information to connect to it
     /// </summary>
+    /// <param name="SessionName">
+    /// the name of the session that was joined
+    /// </param>
+    /// <param name="bWasSuccessful">
+    /// whether the join worked or not
+    /// </param>
     public unsafe virtual void OnInviteJoinComplete(BmSDK.FName SessionName, bool bWasSuccessful)
     {
         if (__fn_OnInviteJoinComplete?.IsValid != true) __fn_OnInviteJoinComplete = this.FindFunction("OnInviteJoinComplete", true);
@@ -927,7 +943,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ModifyClientURL;
     /// <summary>
-    /// Function: ModifyClientURL
+    /// Allows the game to modify the URL that clients will use to connect to a server (should be called by pretty much anyone who calls GetResolvedConnectString())
     /// </summary>
     public unsafe virtual BmSDK.FString ModifyClientURL(BmSDK.FString URL)
     {
@@ -941,8 +957,14 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_OnDestroyForInviteComplete;
     /// <summary>
-    /// Function: OnDestroyForInviteComplete
+    /// Delegate called once the destroy of an online game before accepting an invite is complete. From here, the game invite can be accepted
     /// </summary>
+    /// <param name="SessionName">
+    /// the name of the session being ended
+    /// </param>
+    /// <param name="bWasSuccessful">
+    /// whether the end completed ok or not
+    /// </param>
     public unsafe virtual void OnDestroyForInviteComplete(BmSDK.FName SessionName, bool bWasSuccessful)
     {
         if (__fn_OnDestroyForInviteComplete?.IsValid != true) __fn_OnDestroyForInviteComplete = this.FindFunction("OnDestroyForInviteComplete", true);
@@ -956,8 +978,14 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_OnEndForInviteComplete;
     /// <summary>
-    /// Function: OnEndForInviteComplete
+    /// Delegate called once the destroy of an online game before accepting an invite is complete. From here, the game invite can be accepted
     /// </summary>
+    /// <param name="SessionName">
+    /// the name of the session being ended
+    /// </param>
+    /// <param name="bWasSuccessful">
+    /// whether the end completed ok or not
+    /// </param>
     public unsafe virtual void OnEndForInviteComplete(BmSDK.FName SessionName, bool bWasSuccessful)
     {
         if (__fn_OnEndForInviteComplete?.IsValid != true) __fn_OnEndForInviteComplete = this.FindFunction("OnEndForInviteComplete", true);
@@ -971,7 +999,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ClearInviteDelegates;
     /// <summary>
-    /// Function: ClearInviteDelegates
+    /// Clears all of the invite delegates
     /// </summary>
     public unsafe virtual void ClearInviteDelegates()
     {
@@ -984,8 +1012,11 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_CanAllPlayersPlayOnline;
     /// <summary>
-    /// Function: CanAllPlayersPlayOnline
+    /// Validates that each local player can play online
     /// </summary>
+    /// <returns>
+    /// true if there is sufficient space, false if not
+    /// </returns>
     public unsafe virtual bool CanAllPlayersPlayOnline()
     {
         if (__fn_CanAllPlayersPlayOnline?.IsValid != true) __fn_CanAllPlayersPlayOnline = this.FindFunction("CanAllPlayersPlayOnline", true);
@@ -997,8 +1028,11 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_InviteHasEnoughSpace;
     /// <summary>
-    /// Function: InviteHasEnoughSpace
+    /// Counts the number of local players to verify there is enough space
     /// </summary>
+    /// <returns>
+    /// true if there is sufficient space, false if not
+    /// </returns>
     public unsafe virtual bool InviteHasEnoughSpace(BmSDK.Engine.OnlineGameSettings InviteSettings)
     {
         if (__fn_InviteHasEnoughSpace?.IsValid != true) __fn_InviteHasEnoughSpace = this.FindFunction("InviteHasEnoughSpace", true);
@@ -1011,8 +1045,13 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_OnGameInviteAccepted;
     /// <summary>
-    /// Function: OnGameInviteAccepted
+    /// Delegate called when the user accepts a game invite externally. This allows the game code a chance to clean up before joining the game via AcceptGameInvite() call.
+    /// <para/>
+    /// NOTE: There must be space for all signed in players to join the game. All players must also have permission to play online too.
     /// </summary>
+    /// <param name="InviteResult">
+    /// the search/settings for the game we're to join
+    /// </param>
     public unsafe virtual void OnGameInviteAccepted(out BmSDK.Engine.OnlineGameSearch.FOnlineGameSearchResult InviteResult)
     {
         if (__fn_OnGameInviteAccepted?.IsValid != true) __fn_OnGameInviteAccepted = this.FindFunction("OnGameInviteAccepted", true);
@@ -1025,8 +1064,11 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ServerRegisteredForArbitration;
     /// <summary>
-    /// Function: ServerRegisteredForArbitration
+    /// Notifies the server that the arbitration registration is complete
     /// </summary>
+    /// <param name="bWasSuccessful">
+    /// whether the registration with arbitration worked
+    /// </param>
     public unsafe virtual void ServerRegisteredForArbitration(bool bWasSuccessful)
     {
         if (__fn_ServerRegisteredForArbitration?.IsValid != true) __fn_ServerRegisteredForArbitration = this.FindFunction("ServerRegisteredForArbitration", true);
@@ -1039,8 +1081,14 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_OnArbitrationRegisterComplete;
     /// <summary>
-    /// Function: OnArbitrationRegisterComplete
+    /// Delegate that is notified when registration is complete. Forwards the call to the server so that it can finalize processing
     /// </summary>
+    /// <param name="SessionName">
+    /// the name of the session this is for
+    /// </param>
+    /// <param name="bWasSuccessful">
+    /// whether registration worked or not
+    /// </param>
     public unsafe virtual void OnArbitrationRegisterComplete(BmSDK.FName SessionName, bool bWasSuccessful)
     {
         if (__fn_OnArbitrationRegisterComplete?.IsValid != true) __fn_OnArbitrationRegisterComplete = this.FindFunction("OnArbitrationRegisterComplete", true);
@@ -1054,7 +1102,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ClientRegisterForArbitration;
     /// <summary>
-    /// Function: ClientRegisterForArbitration
+    /// Tells the client to register with arbitration. The client must notify the server once that is complete or it will be kicked from the match
     /// </summary>
     public unsafe virtual void ClientRegisterForArbitration()
     {
@@ -1066,9 +1114,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_ClientWasKicked;
-    /// <summary>
-    /// Function: ClientWasKicked
-    /// </summary>
     public unsafe virtual void ClientWasKicked()
     {
         if (__name_ClientWasKicked.Index == 0) __name_ClientWasKicked = new("ClientWasKicked");
@@ -1080,7 +1125,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_IsShowingSubtitles;
     /// <summary>
-    /// Function: IsShowingSubtitles
+    /// This will turn return whether the subtitles are on or off
     /// </summary>
     public unsafe virtual bool IsShowingSubtitles()
     {
@@ -1100,8 +1145,11 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_SetShowSubtitles;
     /// <summary>
-    /// Function: SetShowSubtitles
+    /// This will turn the subtitles on or off depending on the value of bValue
     /// </summary>
+    /// <param name="bValue">
+    /// to show or not to show
+    /// </param>
     public unsafe virtual void SetShowSubtitles(bool bValue)
     {
         if (__fn_SetShowSubtitles?.IsValid != true) __fn_SetShowSubtitles = this.FindFunction("SetShowSubtitles", true);
@@ -1121,7 +1169,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_NotifyDirectorControl;
     /// <summary>
-    /// Function: NotifyDirectorControl
+    /// notification when a matinee director track starts or stops controlling the ViewTarget of this PlayerController
     /// </summary>
     public unsafe virtual void NotifyDirectorControl(bool bNowControlling)
     {
@@ -1135,7 +1183,9 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ClientVoiceHandshakeComplete;
     /// <summary>
-    /// Function: ClientVoiceHandshakeComplete
+    /// Tells the client that the server has all the information it needs and that it is ok to start sending voice packets. The server will already send voice packets when this function is called, since it is set server side and then forwarded
+    /// <para/>
+    /// NOTE: This is done as an RPC instead of variable replication because ordering matters
     /// </summary>
     public unsafe virtual void ClientVoiceHandshakeComplete()
     {
@@ -1148,7 +1198,9 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_ClientSetOnlineStatus;
     /// <summary>
-    /// Function: ClientSetOnlineStatus
+    /// Looks at the current game state and uses that to set the rich presence strings
+    /// <para/>
+    /// Licensees should override this in their player controller derived class
     /// </summary>
     public unsafe virtual void ClientSetOnlineStatus()
     {
@@ -1161,7 +1213,8 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_SeamlessTravelFrom;
     /// <summary>
-    /// Function: SeamlessTravelFrom
+    /// called when seamless travelling and the specified PC is being replaced by this one copy over data that should persist
+    /// <br/>(not called if PlayerControllerClass is the same for the from and to gametypes)
     /// </summary>
     public unsafe virtual void SeamlessTravelFrom(BmSDK.Engine.PlayerController OldPC)
     {
@@ -1175,7 +1228,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_SeamlessTravelTo;
     /// <summary>
-    /// Function: SeamlessTravelTo
+    /// called when seamless travelling and we are being replaced by the specified PC clean up any persistent state (post process chains on LocalPlayers, for example) (not called if PlayerControllerClass is the same for the from and to gametypes)
     /// </summary>
     public unsafe virtual void SeamlessTravelTo(BmSDK.Engine.PlayerController NewPC)
     {
@@ -1189,8 +1242,17 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_GetSeamlessTravelActorList;
     /// <summary>
-    /// Function: GetSeamlessTravelActorList
+    /// called on client during seamless level transitions to get the list of Actors that should be moved into the new level PlayerControllers, Role &lt; ROLE_Authority Actors, and any non-Actors that are inside an Actor that is in the list (i.e. Object.Outer == Actor in the list)
+    /// <br/>are all autmoatically moved regardless of whether they're included here
+    /// <br/>only dynamic (!bStatic and !bNoDelete) actors in the PersistentLevel may be moved (this includes all actors spawned during gameplay) this is called for both parts of the transition because actors might change while in the middle (e.g. players might join or leave the game)
+    /// <br/>See: also GameInfo::GetSeamlessTravelActorList() (the function that's called on servers)
     /// </summary>
+    /// <param name="bToEntry">
+    /// true if we are going from old level -&gt; entry, false if we are going from entry -&gt; new level
+    /// </param>
+    /// <param name="ActorList">
+    /// (out) list of actors to maintain
+    /// </param>
     public unsafe virtual void GetSeamlessTravelActorList(bool bToEntry, out BmSDK.TArray<BmSDK.Engine.Actor> ActorList)
     {
         if (__fn_GetSeamlessTravelActorList?.IsValid != true) __fn_GetSeamlessTravelActorList = this.FindFunction("GetSeamlessTravelActorList", true);
@@ -1204,7 +1266,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_GetUIController;
     /// <summary>
-    /// Function: GetUIController
+    /// Returns the interaction that manages the UI system.
     /// </summary>
     public unsafe virtual BmSDK.Engine.UIInteraction GetUIController()
     {
@@ -1217,7 +1279,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_SaveActorConfig;
     /// <summary>
-    /// Function: SaveActorConfig
+    /// Force a save config on the specified actor.
     /// </summary>
     public unsafe virtual void SaveActorConfig(BmSDK.FName actorName)
     {
@@ -1231,7 +1293,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_SaveClassConfig;
     /// <summary>
-    /// Function: SaveClassConfig
+    /// Force a save config on the specified class.
     /// </summary>
     public unsafe virtual void SaveClassConfig(BmSDK.FString ClassName)
     {
@@ -1245,7 +1307,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ClientSetBlockOnAsyncLoading;
     /// <summary>
-    /// Function: ClientSetBlockOnAsyncLoading
+    /// sets bRequestedBlockOnAsyncLoading which will later bring up a loading screen and then finish any async loading in progress called automatically on all clients whenever something triggers it on the server
     /// </summary>
     public unsafe virtual void ClientSetBlockOnAsyncLoading()
     {
@@ -1258,7 +1320,8 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ClientFlushLevelStreaming;
     /// <summary>
-    /// Function: ClientFlushLevelStreaming
+    /// tells the client to block until all pending level streaming actions are complete happens at the end of the tick
+    /// <br/>primarily used to force update the client ASAP at join time
     /// </summary>
     public unsafe virtual void ClientFlushLevelStreaming()
     {
@@ -1278,7 +1341,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ClientCancelPendingMapChange;
     /// <summary>
-    /// Function: ClientCancelPendingMapChange
+    /// tells client to cancel any pending map change
     /// </summary>
     public unsafe virtual void ClientCancelPendingMapChange()
     {
@@ -1291,7 +1354,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_ClientCommitMapChange;
     /// <summary>
-    /// Function: ClientCommitMapChange
+    /// actually performs the level transition prepared by PrepareMapChange()
     /// </summary>
     public unsafe virtual void ClientCommitMapChange()
     {
@@ -1304,7 +1367,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_DelayedPrepareMapChange;
     /// <summary>
-    /// Function: DelayedPrepareMapChange
+    /// used to wait until a map change can be prepared when one was already in progress
     /// </summary>
     public unsafe virtual void DelayedPrepareMapChange()
     {
@@ -1317,8 +1380,14 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_ClientPrepareMapChange;
     /// <summary>
-    /// Function: ClientPrepareMapChange
+    /// asynchronously loads the given level in preparation for a streaming map transition. the server sends one function per level name since dynamic arrays can't be replicated
     /// </summary>
+    /// <param name="bFirst">
+    /// whether this is the first item in the list (so clear the list first)
+    /// </param>
+    /// <param name="bLast">
+    /// whether this is the last item in the list (so start preparing the change after receiving it)
+    /// </param>
     public unsafe virtual void ClientPrepareMapChange(BmSDK.FName LevelName, bool bFirst, bool bLast)
     {
         if (__name_ClientPrepareMapChange.Index == 0) __name_ClientPrepareMapChange = new("ClientPrepareMapChange");
@@ -1333,8 +1402,12 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ServerUpdateLevelVisibility;
     /// <summary>
-    /// Function: ServerUpdateLevelVisibility
+    /// called when the client adds/removes a streamed level
+    /// <br/>the server will only replicate references to Actors in visible levels so that it's impossible to send references to Actors the client has not initialized
     /// </summary>
+    /// <param name="PackageName">
+    /// the name of the package for the level whose status changed
+    /// </param>
     public unsafe virtual void ServerUpdateLevelVisibility(BmSDK.FName PackageName, bool bIsVisible)
     {
         if (__fn_ServerUpdateLevelVisibility?.IsValid != true) __fn_ServerUpdateLevelVisibility = this.FindFunction("ServerUpdateLevelVisibility", true);
@@ -1354,9 +1427,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_ClientUpdateLevelStreamingStatus;
-    /// <summary>
-    /// Function: ClientUpdateLevelStreamingStatus
-    /// </summary>
     public unsafe virtual void ClientUpdateLevelStreamingStatus(BmSDK.FName PackageName, bool bNewShouldBeLoaded, bool bNewShouldBeVisible, bool bNewShouldBlockOnLoad)
     {
         if (__name_ClientUpdateLevelStreamingStatus.Index == 0) __name_ClientUpdateLevelStreamingStatus = new("ClientUpdateLevelStreamingStatus");
@@ -1378,9 +1448,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_LevelStreamingStatusChanged;
-    /// <summary>
-    /// Function: LevelStreamingStatusChanged
-    /// </summary>
     public unsafe virtual void LevelStreamingStatusChanged(BmSDK.Engine.LevelStreaming LevelObject, bool bNewShouldBeLoaded, bool bNewShouldBeVisible, bool bNewShouldBlockOnLoad)
     {
         if (__name_LevelStreamingStatusChanged.Index == 0) __name_LevelStreamingStatusChanged = new("LevelStreamingStatusChanged");
@@ -1396,7 +1463,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ClientForceGarbageCollection;
     /// <summary>
-    /// Function: ClientForceGarbageCollection
+    /// forces GC at the end of the tick on the client
     /// </summary>
     public unsafe virtual void ClientForceGarbageCollection()
     {
@@ -1409,7 +1476,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_OnConsoleCommand;
     /// <summary>
-    /// Function: OnConsoleCommand
+    /// Kismet hook to trigger console events
     /// </summary>
     public unsafe virtual void OnConsoleCommand(BmSDK.Engine.SeqAct_ConsoleCommand inAction)
     {
@@ -1423,7 +1490,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_ResetPlayerMovementInput;
     /// <summary>
-    /// Function: ResetPlayerMovementInput
+    /// reset input to defaults
     /// </summary>
     public unsafe virtual void ResetPlayerMovementInput()
     {
@@ -1436,7 +1503,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_IsLookInputIgnored;
     /// <summary>
-    /// Function: IsLookInputIgnored
+    /// return TRUE if look input is ignored.
     /// </summary>
     public unsafe virtual bool IsLookInputIgnored()
     {
@@ -1449,7 +1516,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_IgnoreLookInput;
     /// <summary>
-    /// Function: IgnoreLookInput
+    /// Toggles look input. FALSE means look input is cleared.
     /// </summary>
     public unsafe virtual void IgnoreLookInput(bool bNewLookInput)
     {
@@ -1463,7 +1530,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_IsMoveInputIgnored;
     /// <summary>
-    /// Function: IsMoveInputIgnored
+    /// return TRUE if movement input is ignored.
     /// </summary>
     public unsafe virtual bool IsMoveInputIgnored()
     {
@@ -1476,7 +1543,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_IgnoreMoveInput;
     /// <summary>
-    /// Function: IgnoreMoveInput
+    /// Toggles move input. FALSE means movement input is cleared.
     /// </summary>
     public unsafe virtual void IgnoreMoveInput(bool bNewMoveInput)
     {
@@ -1490,7 +1557,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ClientSetCinematicMode;
     /// <summary>
-    /// Function: ClientSetCinematicMode
+    /// called by the server to synchronize cinematic transitions with the client
     /// </summary>
     public unsafe virtual void ClientSetCinematicMode(bool bInCinematicMode, bool bAffectsMovement, bool bAffectsTurning, bool bAffectsHUD)
     {
@@ -1507,8 +1574,26 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_SetCinematicMode;
     /// <summary>
-    /// Function: SetCinematicMode
+    /// Server/SP only function for changing whether the player is in cinematic mode. Updates values of various state variables, then replicates the call to the client to sync the current cinematic mode.
     /// </summary>
+    /// <param name="bInCinematicMode">
+    /// specify TRUE if the player is entering cinematic mode; FALSE if the player is leaving cinematic mode.
+    /// </param>
+    /// <param name="bHidePlayer">
+    /// specify TRUE to hide the player's pawn (only relevant if bInCinematicMode is TRUE)
+    /// </param>
+    /// <param name="bAffectsHUD">
+    /// specify TRUE if we should show/hide the HUD to match the value of bCinematicMode
+    /// </param>
+    /// <param name="bAffectsMovement">
+    /// specify TRUE to disable movement in cinematic mode, enable it when leaving
+    /// </param>
+    /// <param name="bAffectsTurning">
+    /// specify TRUE to disable turning in cinematic mode or enable it when leaving
+    /// </param>
+    /// <param name="bAffectsButtons">
+    /// specify TRUE to disable button input in cinematic mode or enable it when leaving.
+    /// </param>
     public unsafe virtual void SetCinematicMode(bool bInCinematicMode, bool bHidePlayer, bool bAffectsHUD, bool bAffectsMovement, bool bAffectsTurning, bool bAffectsButtons, bool bCheckMovieFinishedForPause)
     {
         if (__name_SetCinematicMode.Index == 0) __name_SetCinematicMode = new("SetCinematicMode");
@@ -1527,7 +1612,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_OnToggleCinematicMode;
     /// <summary>
-    /// Function: OnToggleCinematicMode
+    /// Handles switching the player in/out of cinematic mode.
     /// </summary>
     public unsafe virtual void OnToggleCinematicMode(BmSDK.Engine.SeqAct_ToggleCinematicMode Action)
     {
@@ -1540,9 +1625,9 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_IsForceFeedbackAllowed;
-    /// <summary>
-    /// Function: IsForceFeedbackAllowed
-    /// </summary>
+    /// <returns>
+    /// TRUE if starting a force feedback waveform is allowed; child classes should override this method to e.g. temporarily disable force feedback
+    /// </returns>
     public unsafe virtual bool IsForceFeedbackAllowed()
     {
         if (__fn_IsForceFeedbackAllowed?.IsValid != true) __fn_IsForceFeedbackAllowed = this.FindFunction("IsForceFeedbackAllowed", true);
@@ -1554,8 +1639,11 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ClientStopForceFeedbackWaveform;
     /// <summary>
-    /// Function: ClientStopForceFeedbackWaveform
+    /// Tells the client to stop any waveform that is playing. Note if the optional parameter is passed in, then the waveform is only stopped if it matches
     /// </summary>
+    /// <param name="FFWaveform">
+    /// The forcefeedback waveform to stop
+    /// </param>
     public unsafe virtual void ClientStopForceFeedbackWaveform(BmSDK.Engine.ForceFeedbackWaveform FFWaveform = default)
     {
         if (__fn_ClientStopForceFeedbackWaveform?.IsValid != true) __fn_ClientStopForceFeedbackWaveform = this.FindFunction("ClientStopForceFeedbackWaveform", true);
@@ -1568,8 +1656,14 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ClientPlayForceFeedbackWaveform;
     /// <summary>
-    /// Function: ClientPlayForceFeedbackWaveform
+    /// Tells the client to play a waveform for the specified damage type
     /// </summary>
+    /// <param name="FFWaveform">
+    /// The forcefeedback waveform to play
+    /// </param>
+    /// <param name="FFWaveformInstigator">
+    /// the actor causing the waveform to play
+    /// </param>
     public unsafe virtual void ClientPlayForceFeedbackWaveform(BmSDK.Engine.ForceFeedbackWaveform FFWaveform, BmSDK.Engine.Actor FFWaveformInstigator = default)
     {
         if (__fn_ClientPlayForceFeedbackWaveform?.IsValid != true) __fn_ClientPlayForceFeedbackWaveform = this.FindFunction("ClientPlayForceFeedbackWaveform", true);
@@ -1583,7 +1677,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_PlayRumble;
     /// <summary>
-    /// Function: PlayRumble
+    /// This will take an AnimNotify_Rumble and then grab out the correct waveform to be played
     /// </summary>
     public unsafe virtual void PlayRumble(BmSDK.Engine.AnimNotify_Rumble TheAnimNotify)
     {
@@ -1597,7 +1691,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_OnForceFeedback;
     /// <summary>
-    /// Function: OnForceFeedback
+    /// Kismet interface for playing/stopping force feedback.
     /// </summary>
     public unsafe virtual void OnForceFeedback(BmSDK.Engine.SeqAct_ForceFeedback Action)
     {
@@ -1611,7 +1705,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_NotifyTakeHit;
     /// <summary>
-    /// Function: NotifyTakeHit
+    /// Notification from pawn that it has received damage via TakeDamage().
     /// </summary>
     public unsafe override void NotifyTakeHit(BmSDK.Engine.Controller InstigatedBy, System.Numerics.Vector3 HitLocation, int Damage, BmSDK.Class DamageType, System.Numerics.Vector3 Momentum)
     {
@@ -1628,9 +1722,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_ShowGameState;
-    /// <summary>
-    /// Function: ShowGameState
-    /// </summary>
     public unsafe virtual void ShowGameState()
     {
         if (__fn_ShowGameState?.IsValid != true) __fn_ShowGameState = this.FindFunction("ShowGameState", true);
@@ -1641,9 +1732,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_ShowPlayerState;
-    /// <summary>
-    /// Function: ShowPlayerState
-    /// </summary>
     public unsafe virtual void ShowPlayerState()
     {
         if (__fn_ShowPlayerState?.IsValid != true) __fn_ShowPlayerState = this.FindFunction("ShowPlayerState", true);
@@ -1654,9 +1742,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_ServerRemoteEvent;
-    /// <summary>
-    /// Function: ServerRemoteEvent
-    /// </summary>
     public unsafe virtual void ServerRemoteEvent(BmSDK.FName EventName)
     {
         if (__fn_ServerRemoteEvent?.IsValid != true) __fn_ServerRemoteEvent = this.FindFunction("ServerRemoteEvent", true);
@@ -1668,9 +1753,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_RE;
-    /// <summary>
-    /// Function: RE
-    /// </summary>
     public unsafe virtual void RE(BmSDK.FName EventName = default)
     {
         if (__fn_RE?.IsValid != true) __fn_RE = this.FindFunction("RE", true);
@@ -1683,7 +1765,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_RemoteEvent;
     /// <summary>
-    /// Function: RemoteEvent
+    /// triggers a SeqEvent_RemoteEvent instead of a console event; LDs specifically requested separate commands
     /// </summary>
     public unsafe virtual void RemoteEvent(BmSDK.FName EventName = default)
     {
@@ -1696,9 +1778,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_ListCE;
-    /// <summary>
-    /// Function: ListCE
-    /// </summary>
     public unsafe virtual void ListCE()
     {
         if (__fn_ListCE?.IsValid != true) __fn_ListCE = this.FindFunction("ListCE", true);
@@ -1710,7 +1789,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ListConsoleEvents;
     /// <summary>
-    /// Function: ListConsoleEvents
+    /// Lists all console events to the HUD.
     /// </summary>
     public unsafe virtual void ListConsoleEvents()
     {
@@ -1723,8 +1802,11 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_ServerCauseEvent;
     /// <summary>
-    /// Function: ServerCauseEvent
+    /// Attempts to match the name passed in to a SeqEvent_Console object and then activate it.
     /// </summary>
+    /// <param name="EventName">
+    /// name of the event to cause
+    /// </param>
     public unsafe virtual void ServerCauseEvent(BmSDK.FName EventName)
     {
         if (__name_ServerCauseEvent.Index == 0) __name_ServerCauseEvent = new("ServerCauseEvent");
@@ -1736,9 +1818,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_OnToggleHUD;
-    /// <summary>
-    /// Function: OnToggleHUD
-    /// </summary>
     public unsafe virtual void OnToggleHUD(BmSDK.Engine.SeqAct_ToggleHUD inAction)
     {
         if (__fn_OnToggleHUD?.IsValid != true) __fn_OnToggleHUD = this.FindFunction("OnToggleHUD", true);
@@ -1751,7 +1830,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_OnSetCameraTarget;
     /// <summary>
-    /// Function: OnSetCameraTarget
+    /// Sets the specified view target.
     /// </summary>
     public unsafe virtual void OnSetCameraTarget(BmSDK.Engine.SeqAct_SetCameraTarget inAction)
     {
@@ -1765,7 +1844,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ClientClearKismetText;
     /// <summary>
-    /// Function: ClientClearKismetText
+    /// Stop drawing a kismet message on the HUD
     /// </summary>
     public unsafe virtual void ClientClearKismetText(System.Numerics.Vector2 MessageOffset)
     {
@@ -1779,7 +1858,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ClientDrawKismetText;
     /// <summary>
-    /// Function: ClientDrawKismetText
+    /// Start drawing a kismet message on the HUD
     /// </summary>
     public unsafe virtual void ClientDrawKismetText(BmSDK.Engine.HUD.FKismetDrawTextInfo DrawTextInfo, float DisplayTime)
     {
@@ -1794,7 +1873,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_OnDrawText;
     /// <summary>
-    /// Function: OnDrawText
+    /// Displays text according to parameters set in inAction
     /// </summary>
     public unsafe virtual void OnDrawText(BmSDK.Engine.SeqAct_DrawText inAction)
     {
@@ -1808,8 +1887,16 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_DisplayDebug;
     /// <summary>
-    /// Function: DisplayDebug
+    /// list important PlayerController variables on canvas. HUD will call DisplayDebug() on the current ViewTarget when the ShowDebug exec is used
+    /// <para/>
+    /// <list type="bullet">
+    /// <item>Input: out_YL - Height of the current font</item>
+    /// <item>Input: out_YPos - Y position on Canvas. out_YPos += out_YL, gives position to draw text for next debug line.</item>
+    /// </list>
     /// </summary>
+    /// <param name="HUD">
+    /// HUD with canvas to draw on
+    /// </param>
     public unsafe override void DisplayDebug(BmSDK.Engine.HUD HUD, out float out_YL, out float out_YPos)
     {
         if (__name_DisplayDebug.Index == 0) __name_DisplayDebug = new("DisplayDebug");
@@ -1824,7 +1911,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ClientIgnoreLookInput;
     /// <summary>
-    /// Function: ClientIgnoreLookInput
+    /// calls IgnoreLookInput on client
     /// </summary>
     public unsafe virtual void ClientIgnoreLookInput(bool bIgnore)
     {
@@ -1838,7 +1925,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ClientIgnoreMoveInput;
     /// <summary>
-    /// Function: ClientIgnoreMoveInput
+    /// calls IgnoreMoveInput on client
     /// </summary>
     public unsafe virtual void ClientIgnoreMoveInput(bool bIgnore)
     {
@@ -1852,7 +1939,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_OnToggleInput;
     /// <summary>
-    /// Function: OnToggleInput
+    /// Looks at the activated input from the SeqAct_ToggleInput op and sets bPlayerInputEnabled accordingly.
     /// </summary>
     public unsafe virtual void OnToggleInput(BmSDK.Engine.SeqAct_ToggleInput inAction)
     {
@@ -1866,7 +1953,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_DrawHUD;
     /// <summary>
-    /// Function: DrawHUD
+    /// Hook called from HUD actor. Gives access to HUD and Canvas
     /// </summary>
     public unsafe virtual void DrawHUD(BmSDK.Engine.HUD H)
     {
@@ -1879,9 +1966,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_CanRestartPlayer;
-    /// <summary>
-    /// Function: CanRestartPlayer
-    /// </summary>
     public unsafe virtual bool CanRestartPlayer()
     {
         if (__fn_CanRestartPlayer?.IsValid != true) __fn_CanRestartPlayer = this.FindFunction("CanRestartPlayer", true);
@@ -1893,8 +1977,11 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ViewAPlayer;
     /// <summary>
-    /// Function: ViewAPlayer
+    /// View next active player in PRIArray.
     /// </summary>
+    /// <param name="Dir">
+    /// is the direction to go in the array
+    /// </param>
     public unsafe virtual void ViewAPlayer(int Dir)
     {
         if (__fn_ViewAPlayer?.IsValid != true) __fn_ViewAPlayer = this.FindFunction("ViewAPlayer", true);
@@ -1906,9 +1993,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_ServerViewPrevPlayer;
-    /// <summary>
-    /// Function: ServerViewPrevPlayer
-    /// </summary>
     public unsafe virtual void ServerViewPrevPlayer()
     {
         if (__fn_ServerViewPrevPlayer?.IsValid != true) __fn_ServerViewPrevPlayer = this.FindFunction("ServerViewPrevPlayer", true);
@@ -1919,9 +2003,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_ServerViewNextPlayer;
-    /// <summary>
-    /// Function: ServerViewNextPlayer
-    /// </summary>
     public unsafe virtual void ServerViewNextPlayer()
     {
         if (__fn_ServerViewNextPlayer?.IsValid != true) __fn_ServerViewNextPlayer = this.FindFunction("ServerViewNextPlayer", true);
@@ -1932,9 +2013,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_IsSpectating;
-    /// <summary>
-    /// Function: IsSpectating
-    /// </summary>
     public unsafe override bool IsSpectating()
     {
         if (__name_IsSpectating.Index == 0) __name_IsSpectating = new("IsSpectating");
@@ -1946,7 +2024,8 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_CheckJumpOrDuck;
     /// <summary>
-    /// Function: CheckJumpOrDuck
+    /// Called by ProcessMove()
+    /// <br/>handle jump and duck buttons which are pressed
     /// </summary>
     public unsafe virtual void CheckJumpOrDuck()
     {
@@ -1959,7 +2038,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_LimitViewRotation;
     /// <summary>
-    /// Function: LimitViewRotation
+    /// Limit the player's view rotation. (Pitch component).
     /// </summary>
     public unsafe virtual BmSDK.Rotator LimitViewRotation(BmSDK.Rotator ViewRotation, float ViewPitchMin, float ViewPitchMax)
     {
@@ -1975,8 +2054,15 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_ProcessViewRotation;
     /// <summary>
-    /// Function: ProcessViewRotation
+    /// Processes the player's ViewRotation
+    /// <br/>adds delta rot (player input), applies any limits and post-processing returns the final ViewRotation set on PlayerController
     /// </summary>
+    /// <param name="DeltaTime">
+    /// time since last frame
+    /// </param>
+    /// <param name="DeltaRot">
+    /// player input added to ViewRotation
+    /// </param>
     public unsafe virtual void ProcessViewRotation(float DeltaTime, out BmSDK.Rotator out_ViewRotation, BmSDK.Rotator DeltaRot)
     {
         if (__name_ProcessViewRotation.Index == 0) __name_ProcessViewRotation = new("ProcessViewRotation");
@@ -1990,9 +2076,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_UpdateRotation;
-    /// <summary>
-    /// Function: UpdateRotation
-    /// </summary>
     public unsafe virtual void UpdateRotation(float DeltaTime)
     {
         if (__name_UpdateRotation.Index == 0) __name_UpdateRotation = new("UpdateRotation");
@@ -2005,7 +2088,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_ViewShake;
     /// <summary>
-    /// Function: ViewShake
+    /// Updates any camera view shaking that is going on
     /// </summary>
     public unsafe virtual void ViewShake(float DeltaTime)
     {
@@ -2019,7 +2102,14 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_GetPlayerViewPoint;
     /// <summary>
-    /// Function: GetPlayerViewPoint
+    /// Returns Player's Point of View
+    /// <br/>For the AI this means the Pawn's 'Eyes' ViewPoint
+    /// <br/>For a Human player, this means the Camera's ViewPoint
+    /// <para/>
+    /// <list type="bullet">
+    /// <item>Output: out_Location, view location of player</item>
+    /// <item>Output: out_rotation, view rotation of player</item>
+    /// </list>
     /// </summary>
     public unsafe override void GetPlayerViewPoint(out System.Numerics.Vector3 out_Location, out BmSDK.Rotator out_Rotation)
     {
@@ -2033,9 +2123,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_SpawnPlayerCamera;
-    /// <summary>
-    /// Function: SpawnPlayerCamera
-    /// </summary>
     public unsafe virtual void SpawnPlayerCamera()
     {
         if (__fn_SpawnPlayerCamera?.IsValid != true) __fn_SpawnPlayerCamera = this.FindFunction("SpawnPlayerCamera", true);
@@ -2046,9 +2133,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_ServerVerifyViewTarget;
-    /// <summary>
-    /// Function: ServerVerifyViewTarget
-    /// </summary>
     public unsafe virtual void ServerVerifyViewTarget()
     {
         if (__fn_ServerVerifyViewTarget?.IsValid != true) __fn_ServerVerifyViewTarget = this.FindFunction("ServerVerifyViewTarget", true);
@@ -2059,9 +2143,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_GetViewTarget;
-    /// <summary>
-    /// Function: GetViewTarget
-    /// </summary>
     public unsafe virtual BmSDK.Engine.Actor GetViewTarget()
     {
         if (__fn_GetViewTarget?.IsValid != true) __fn_GetViewTarget = this.FindFunction("GetViewTarget", true);
@@ -2079,9 +2160,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_ClientSetViewTarget;
-    /// <summary>
-    /// Function: ClientSetViewTarget
-    /// </summary>
     public unsafe virtual void ClientSetViewTarget(BmSDK.Engine.Actor A, BmSDK.Engine.Camera.FViewTargetTransitionParams TransitionParams = default)
     {
         if (__name_ClientSetViewTarget.Index == 0) __name_ClientSetViewTarget = new("ClientSetViewTarget");
@@ -2095,7 +2173,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_SetViewTarget;
     /// <summary>
-    /// Function: SetViewTarget
+    /// Set the player controller to treat NewTarget as its new view target.
     /// </summary>
     public unsafe virtual void SetViewTarget(BmSDK.Engine.Actor NewViewTarget, BmSDK.Engine.Camera.FViewTargetTransitionParams TransitionParams = default)
     {
@@ -2117,7 +2195,8 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_IsLocalPlayerController;
     /// <summary>
-    /// Function: IsLocalPlayerController
+    /// returns whether this Controller is a locally controlled PlayerController
+    /// <br/>Note: not valid until the Controller is completely spawned (i.e, unusable in Pre/PostBeginPlay())
     /// </summary>
     public unsafe override bool IsLocalPlayerController()
     {
@@ -2137,7 +2216,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_GetFOVAngle;
     /// <summary>
-    /// Function: GetFOVAngle
+    /// returns player's FOV angle
     /// </summary>
     public unsafe virtual float GetFOVAngle()
     {
@@ -2150,7 +2229,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_AdjustFOV;
     /// <summary>
-    /// Function: AdjustFOV
+    /// FOVAngle smoothly interpolates to DesiredFOV
     /// </summary>
     public unsafe virtual void AdjustFOV(float DeltaTime)
     {
@@ -2163,9 +2242,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_NotifyLanded;
-    /// <summary>
-    /// Function: NotifyLanded
-    /// </summary>
     public unsafe override bool NotifyLanded(System.Numerics.Vector3 HitNormal, BmSDK.Engine.Actor FloorActor)
     {
         if (__name_NotifyLanded.Index == 0) __name_NotifyLanded = new("NotifyLanded");
@@ -2178,9 +2254,9 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_AimHelpDot;
-    /// <summary>
-    /// Function: AimHelpDot
-    /// </summary>
+    /// <returns>
+    /// the dot product corresponding to the maximum deflection of target for which aiming help should be applied
+    /// </returns>
     public unsafe virtual float AimHelpDot(bool bInstantHit)
     {
         if (__fn_AimHelpDot?.IsValid != true) __fn_AimHelpDot = this.FindFunction("AimHelpDot", true);
@@ -2193,8 +2269,15 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_GetAdjustedAimFor;
     /// <summary>
-    /// Function: GetAdjustedAimFor
+    /// Adjusts weapon aiming direction.
+    /// <br/>Gives controller a chance to modify the aiming of the pawn. For example aim error, auto aiming, adhesion, AI help... Requested by weapon prior to firing.
     /// </summary>
+    /// <param name="W">
+    /// weapon about to fire
+    /// </param>
+    /// <param name="StartFireLoc">
+    /// world location of weapon fire start trace, or projectile spawn loc.
+    /// </param>
     public unsafe override BmSDK.Rotator GetAdjustedAimFor(BmSDK.Engine.Weapon W, System.Numerics.Vector3 StartFireLoc)
     {
         if (__name_GetAdjustedAimFor.Index == 0) __name_GetAdjustedAimFor = new("GetAdjustedAimFor");
@@ -2207,9 +2290,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_AimingHelp;
-    /// <summary>
-    /// Function: AimingHelp
-    /// </summary>
     public unsafe virtual bool AimingHelp(bool bInstantHit)
     {
         if (__fn_AimingHelp?.IsValid != true) __fn_AimingHelp = this.FindFunction("AimingHelp", true);
@@ -2221,9 +2301,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_PlayerMove;
-    /// <summary>
-    /// Function: PlayerMove
-    /// </summary>
     public unsafe virtual void PlayerMove(float DeltaTime)
     {
         if (__name_PlayerMove.Index == 0) __name_PlayerMove = new("PlayerMove");
@@ -2236,7 +2313,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_PlayerTick;
     /// <summary>
-    /// Function: PlayerTick
+    /// PlayerTick is only called if the PlayerController has a PlayerInput object. Therefore, it will not be called on servers for non-locally controlled playercontrollers
     /// </summary>
     public unsafe virtual void PlayerTick(float DeltaTime)
     {
@@ -2250,7 +2327,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_NotifyChangedWeapon;
     /// <summary>
-    /// Function: NotifyChangedWeapon
+    /// Just changed to pendingWeapon
     /// </summary>
     public unsafe override void NotifyChangedWeapon(BmSDK.Engine.Weapon PreviousWeapon, BmSDK.Engine.Weapon NewWeapon)
     {
@@ -2265,8 +2342,14 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ClientGameEnded;
     /// <summary>
-    /// Function: ClientGameEnded
+    /// Replicated function called by GameHasEnded().
     /// </summary>
+    /// <param name="EndGameFocus">
+    /// actor to view with camera
+    /// </param>
+    /// <param name="bIsWinner">
+    /// true if this controller is on winning team
+    /// </param>
     public unsafe virtual void ClientGameEnded(BmSDK.Engine.Actor EndGameFocus, bool bIsWinner)
     {
         if (__fn_ClientGameEnded?.IsValid != true) __fn_ClientGameEnded = this.FindFunction("ClientGameEnded", true);
@@ -2280,7 +2363,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_GameHasEnded;
     /// <summary>
-    /// Function: GameHasEnded
+    /// Called from game info upon end of the game, used to transition to proper state.
     /// </summary>
     public unsafe override void GameHasEnded(BmSDK.Engine.Actor EndGameFocus = default, bool bIsWinner = default)
     {
@@ -2294,9 +2377,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_ClientRestart;
-    /// <summary>
-    /// Function: ClientRestart
-    /// </summary>
     public unsafe virtual void ClientRestart(BmSDK.Engine.Pawn NewPawn)
     {
         if (__name_ClientRestart.Index == 0) __name_ClientRestart = new("ClientRestart");
@@ -2308,9 +2388,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_EnterStartState;
-    /// <summary>
-    /// Function: EnterStartState
-    /// </summary>
     public unsafe virtual void EnterStartState()
     {
         if (__fn_EnterStartState?.IsValid != true) __fn_EnterStartState = this.FindFunction("EnterStartState", true);
@@ -2322,7 +2399,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ForceSingleNetUpdateFor;
     /// <summary>
-    /// Function: ForceSingleNetUpdateFor
+    /// forces a full replication check of the specified Actor on only the client that owns this PlayerController (equivalent to setting bForceNetUpdate and bNetDirty to true, but only for that client) this function has no effect if this PC is not a remote client or if the Actor is not relevant to that client
     /// </summary>
     public unsafe virtual void ForceSingleNetUpdateFor(BmSDK.Engine.Actor Target)
     {
@@ -2343,7 +2420,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_HasClientLoadedCurrentWorld;
     /// <summary>
-    /// Function: HasClientLoadedCurrentWorld
+    /// returns whether the client has completely loaded the server's current world (valid on server only)
     /// </summary>
     public unsafe virtual bool HasClientLoadedCurrentWorld()
     {
@@ -2363,8 +2440,14 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_NotifyLoadedWorld;
     /// <summary>
-    /// Function: NotifyLoadedWorld
+    /// called clientside when it is loaded a new world via seamless travelling
     /// </summary>
+    /// <param name="WorldPackageName">
+    /// the name of the world package that was loaded
+    /// </param>
+    /// <param name="bFinalDest">
+    /// whether this world is the destination map for the travel (i.e. not the transition level)
+    /// </param>
     public unsafe virtual void NotifyLoadedWorld(BmSDK.FName WorldPackageName, bool bFinalDest)
     {
         if (__fn_NotifyLoadedWorld?.IsValid != true) __fn_NotifyLoadedWorld = this.FindFunction("NotifyLoadedWorld", true);
@@ -2378,8 +2461,11 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ServerNotifyLoadedWorld;
     /// <summary>
-    /// Function: ServerNotifyLoadedWorld
+    /// called to notify the server when the client has loaded a new world via seamless travelling
     /// </summary>
+    /// <param name="WorldPackageName">
+    /// the name of the world package that was loaded
+    /// </param>
     public unsafe virtual void ServerNotifyLoadedWorld(BmSDK.FName WorldPackageName)
     {
         if (__fn_ServerNotifyLoadedWorld?.IsValid != true) __fn_ServerNotifyLoadedWorld = this.FindFunction("ServerNotifyLoadedWorld", true);
@@ -2398,9 +2484,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_Restart;
-    /// <summary>
-    /// Function: Restart
-    /// </summary>
     public unsafe override void Restart(bool bVehicleTransition)
     {
         if (__name_Restart.Index == 0) __name_Restart = new("Restart");
@@ -2413,7 +2496,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ClientSetProgressMessage;
     /// <summary>
-    /// Function: ClientSetProgressMessage
+    /// server to client RPC for server-generated network messages that aren't part of the connection process (e.g. being kicked)
     /// </summary>
     public unsafe virtual void ClientSetProgressMessage(BmSDK.Engine.PlayerController.EProgressMessageType MessageType, BmSDK.FString Message, BmSDK.FString Title = default, bool bIgnoreFutureNetworkMessages = default)
     {
@@ -2429,9 +2512,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_SwitchLevel;
-    /// <summary>
-    /// Function: SwitchLevel
-    /// </summary>
     public unsafe virtual void SwitchLevel(BmSDK.FString URL)
     {
         if (__fn_SwitchLevel?.IsValid != true) __fn_SwitchLevel = this.FindFunction("SwitchLevel", true);
@@ -2443,9 +2523,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_ServerChangeTeam;
-    /// <summary>
-    /// Function: ServerChangeTeam
-    /// </summary>
     public unsafe virtual void ServerChangeTeam(int N)
     {
         if (__name_ServerChangeTeam.Index == 0) __name_ServerChangeTeam = new("ServerChangeTeam");
@@ -2457,9 +2534,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_ChangeTeam;
-    /// <summary>
-    /// Function: ChangeTeam
-    /// </summary>
     public unsafe virtual void ChangeTeam(BmSDK.FString TeamName = default)
     {
         if (__fn_ChangeTeam?.IsValid != true) __fn_ChangeTeam = this.FindFunction("ChangeTeam", true);
@@ -2471,9 +2545,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_SwitchTeam;
-    /// <summary>
-    /// Function: SwitchTeam
-    /// </summary>
     public unsafe virtual void SwitchTeam()
     {
         if (__fn_SwitchTeam?.IsValid != true) __fn_SwitchTeam = this.FindFunction("SwitchTeam", true);
@@ -2484,9 +2555,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_ServerChangeName;
-    /// <summary>
-    /// Function: ServerChangeName
-    /// </summary>
     public unsafe virtual void ServerChangeName(BmSDK.FString S)
     {
         if (__fn_ServerChangeName?.IsValid != true) __fn_ServerChangeName = this.FindFunction("ServerChangeName", true);
@@ -2498,9 +2566,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_SetName;
-    /// <summary>
-    /// Function: SetName
-    /// </summary>
     public unsafe virtual void SetName(BmSDK.FString S)
     {
         if (__fn_SetName?.IsValid != true) __fn_SetName = this.FindFunction("SetName", true);
@@ -2512,9 +2577,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_ServerSuicide;
-    /// <summary>
-    /// Function: ServerSuicide
-    /// </summary>
     public unsafe virtual void ServerSuicide()
     {
         if (__name_ServerSuicide.Index == 0) __name_ServerSuicide = new("ServerSuicide");
@@ -2525,9 +2587,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_Suicide;
-    /// <summary>
-    /// Function: Suicide
-    /// </summary>
     public unsafe virtual void Suicide()
     {
         if (__name_Suicide.Index == 0) __name_Suicide = new("Suicide");
@@ -2539,7 +2598,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_TriggerInteracted;
     /// <summary>
-    /// Function: TriggerInteracted
+    /// Examines the nearby enviroment and generates a priority sorted list of interactable actors, and then attempts to activate each of them until either one was successfully activated, or no more actors are available.
     /// </summary>
     public unsafe virtual bool TriggerInteracted()
     {
@@ -2552,7 +2611,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_PerformedUseAction;
     /// <summary>
-    /// Function: PerformedUseAction
+    /// return true if player the Use action was handled
     /// </summary>
     public unsafe virtual bool PerformedUseAction()
     {
@@ -2565,7 +2624,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ServerUse;
     /// <summary>
-    /// Function: ServerUse
+    /// Player pressed UseKey
     /// </summary>
     public unsafe virtual void ServerUse()
     {
@@ -2578,7 +2637,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_Use;
     /// <summary>
-    /// Function: Use
+    /// Entry point function for player interactions with the world, re-directs to ServerUse.
     /// </summary>
     public unsafe virtual void Use()
     {
@@ -2591,8 +2650,23 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_GetTriggerUseList;
     /// <summary>
-    /// Function: GetTriggerUseList
+    /// Looks at all nearby triggers, looking for any that can be interacted with.
     /// </summary>
+    /// <param name="interactDistanceToCheck">
+    /// distance to search for nearby triggers
+    /// </param>
+    /// <param name="crosshairDist">
+    /// distance from the crosshair that triggers must be, else they will be filtered out
+    /// </param>
+    /// <param name="minDot">
+    /// minimum dot product between trigger and the camera orientation needed to make the list
+    /// </param>
+    /// <param name="bUsuableOnly">
+    /// if true, event must return true from SequenceEvent::CheckActivate()
+    /// </param>
+    /// <param name="out_useList">
+    /// the list of triggers found to be usuable
+    /// </param>
     public unsafe virtual void GetTriggerUseList(float interactDistanceToCheck, float crosshairDist, float minDot, bool bUsuableOnly, out BmSDK.TArray<BmSDK.Engine.Trigger> out_useList)
     {
         if (__fn_GetTriggerUseList?.IsValid != true) __fn_GetTriggerUseList = this.FindFunction("GetTriggerUseList", true);
@@ -2608,9 +2682,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_StopAltFire;
-    /// <summary>
-    /// Function: StopAltFire
-    /// </summary>
     public unsafe virtual void StopAltFire(byte FireModeNum = default)
     {
         if (__fn_StopAltFire?.IsValid != true) __fn_StopAltFire = this.FindFunction("StopAltFire", true);
@@ -2623,7 +2694,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_StartAltFire;
     /// <summary>
-    /// Function: StartAltFire
+    /// The player wants to alternate-fire.
     /// </summary>
     public unsafe virtual void StartAltFire(byte FireModeNum = default)
     {
@@ -2636,9 +2707,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_StopFire;
-    /// <summary>
-    /// Function: StopFire
-    /// </summary>
     public unsafe virtual void StopFire(byte FireModeNum = default)
     {
         if (__fn_StopFire?.IsValid != true) __fn_StopFire = this.FindFunction("StopFire", true);
@@ -2651,7 +2719,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_StartFire;
     /// <summary>
-    /// Function: StartFire
+    /// The player wants to fire.
     /// </summary>
     public unsafe virtual void StartFire(byte FireModeNum = default)
     {
@@ -2665,7 +2733,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_NextWeapon;
     /// <summary>
-    /// Function: NextWeapon
+    /// switch to next inventory group weapon
     /// </summary>
     public unsafe virtual void NextWeapon()
     {
@@ -2678,7 +2746,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_PrevWeapon;
     /// <summary>
-    /// Function: PrevWeapon
+    /// switch to previous inventory group weapon
     /// </summary>
     public unsafe virtual void PrevWeapon()
     {
@@ -2690,9 +2758,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_ServerThrowWeapon;
-    /// <summary>
-    /// Function: ServerThrowWeapon
-    /// </summary>
     public unsafe virtual void ServerThrowWeapon()
     {
         if (__fn_ServerThrowWeapon?.IsValid != true) __fn_ServerThrowWeapon = this.FindFunction("ServerThrowWeapon", true);
@@ -2704,7 +2769,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_ThrowWeapon;
     /// <summary>
-    /// Function: ThrowWeapon
+    /// Throw out current weapon, and switch to a new weapon
     /// </summary>
     public unsafe virtual void ThrowWeapon()
     {
@@ -2716,9 +2781,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_UTrace;
-    /// <summary>
-    /// Function: UTrace
-    /// </summary>
     public unsafe virtual void UTrace()
     {
         if (__fn_UTrace?.IsValid != true) __fn_UTrace = this.FindFunction("UTrace", true);
@@ -2729,9 +2791,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_ServerUTrace;
-    /// <summary>
-    /// Function: ServerUTrace
-    /// </summary>
     public unsafe virtual void ServerUTrace()
     {
         if (__fn_ServerUTrace?.IsValid != true) __fn_ServerUTrace = this.FindFunction("ServerUTrace", true);
@@ -2743,8 +2802,11 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ConditionalPause;
     /// <summary>
-    /// Function: ConditionalPause
+    /// Toggles the game's paused state if it does not match the desired pause state.
     /// </summary>
+    /// <param name="bDesiredPauseState">
+    /// TRUE indicates that the game should be paused.
+    /// </param>
     public unsafe virtual void ConditionalPause(bool bDesiredPauseState)
     {
         if (__fn_ConditionalPause?.IsValid != true) __fn_ConditionalPause = this.FindFunction("ConditionalPause", true);
@@ -2756,9 +2818,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_ServerPause;
-    /// <summary>
-    /// Function: ServerPause
-    /// </summary>
     public unsafe virtual void ServerPause()
     {
         if (__fn_ServerPause?.IsValid != true) __fn_ServerPause = this.FindFunction("ServerPause", true);
@@ -2770,7 +2829,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_Pause;
     /// <summary>
-    /// Function: Pause
+    /// Command to try to pause the game.
     /// </summary>
     public unsafe virtual void Pause()
     {
@@ -2783,7 +2842,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_IsPaused;
     /// <summary>
-    /// Function: IsPaused
+    /// Returns whether the game is currently paused.
     /// </summary>
     public unsafe virtual bool IsPaused()
     {
@@ -2796,7 +2855,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_SetPause;
     /// <summary>
-    /// Function: SetPause
+    /// Try to pause game; returns success indicator.
     /// </summary>
     public unsafe virtual bool SetPause(bool bPause, System.IntPtr CanUnpauseDelegate = default)
     {
@@ -2811,7 +2870,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_CanUnpause;
     /// <summary>
-    /// Function: CanUnpause
+    /// Callback the server uses to determine if the unpause can happen
     /// </summary>
     public unsafe virtual bool CanUnpause()
     {
@@ -2824,8 +2883,11 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_PauseRumbleForAllPlayers;
     /// <summary>
-    /// Function: PauseRumbleForAllPlayers
+    /// Pause force-feedback for all players.
     /// </summary>
+    /// <param name="bShouldPauseRumble">
+    /// indicates whether force-feedback should be paused or unpaused.
+    /// </param>
     public unsafe virtual void PauseRumbleForAllPlayers(bool bShouldPauseRumble = default)
     {
         if (__fn_PauseRumbleForAllPlayers?.IsValid != true) __fn_PauseRumbleForAllPlayers = this.FindFunction("PauseRumbleForAllPlayers", true);
@@ -2837,9 +2899,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_LocalTravel;
-    /// <summary>
-    /// Function: LocalTravel
-    /// </summary>
     public unsafe virtual void LocalTravel(BmSDK.FString URL)
     {
         if (__fn_LocalTravel?.IsValid != true) __fn_LocalTravel = this.FindFunction("LocalTravel", true);
@@ -2851,9 +2910,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_RestartLevel;
-    /// <summary>
-    /// Function: RestartLevel
-    /// </summary>
     public unsafe virtual void RestartLevel()
     {
         if (__name_RestartLevel.Index == 0) __name_RestartLevel = new("RestartLevel");
@@ -2864,9 +2920,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_ServerSpeech;
-    /// <summary>
-    /// Function: ServerSpeech
-    /// </summary>
     public unsafe virtual void ServerSpeech(BmSDK.FName Type, int Index, BmSDK.FString Callsign)
     {
         if (__name_ServerSpeech.Index == 0) __name_ServerSpeech = new("ServerSpeech");
@@ -2881,7 +2934,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_Speech;
     /// <summary>
-    /// Function: Speech
+    /// Send a voice message of a certain type to a certain player.
     /// </summary>
     public unsafe virtual void Speech(BmSDK.FName Type, int Index, BmSDK.FString Callsign)
     {
@@ -2896,9 +2949,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_ServerRestartGame;
-    /// <summary>
-    /// Function: ServerRestartGame
-    /// </summary>
     public unsafe virtual void ServerRestartGame()
     {
         if (__name_ServerRestartGame.Index == 0) __name_ServerRestartGame = new("ServerRestartGame");
@@ -2910,7 +2960,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_HandleWalking;
     /// <summary>
-    /// Function: HandleWalking
+    /// Called by PlayerController and PlayerInput to set bIsWalking flag, affecting Pawn's velocity
     /// </summary>
     public unsafe virtual void HandleWalking()
     {
@@ -2923,7 +2973,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ClearAckedMoves;
     /// <summary>
-    /// Function: ClearAckedMoves
+    /// clear out acknowledged/missed sent moves
     /// </summary>
     public unsafe virtual void ClearAckedMoves()
     {
@@ -2935,9 +2985,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_ClientCapBandwidth;
-    /// <summary>
-    /// Function: ClientCapBandwidth
-    /// </summary>
     public unsafe virtual void ClientCapBandwidth(int Cap)
     {
         if (__fn_ClientCapBandwidth?.IsValid != true) __fn_ClientCapBandwidth = this.FindFunction("ClientCapBandwidth", true);
@@ -2949,9 +2996,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_MoveAutonomous;
-    /// <summary>
-    /// Function: MoveAutonomous
-    /// </summary>
     public unsafe virtual void MoveAutonomous(float DeltaTime, byte CompressedFlags, System.Numerics.Vector3 newAccel, BmSDK.Rotator DeltaRot)
     {
         if (__name_MoveAutonomous.Index == 0) __name_MoveAutonomous = new("MoveAutonomous");
@@ -2966,9 +3010,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_ProcessMove;
-    /// <summary>
-    /// Function: ProcessMove
-    /// </summary>
     public unsafe virtual void ProcessMove(float DeltaTime, System.Numerics.Vector3 newAccel, BmSDK.Engine.Actor.EDoubleClickDir DoubleClickMove, BmSDK.Rotator DeltaRot)
     {
         if (__name_ProcessMove.Index == 0) __name_ProcessMove = new("ProcessMove");
@@ -2984,7 +3025,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ForceDeathUpdate;
     /// <summary>
-    /// Function: ForceDeathUpdate
+    /// Make sure ClientAdjustPosition immediately informs client of pawn's death
     /// </summary>
     public unsafe virtual void ForceDeathUpdate()
     {
@@ -2996,9 +3037,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_ClientSetCameraFade;
-    /// <summary>
-    /// Function: ClientSetCameraFade
-    /// </summary>
     public unsafe virtual void ClientSetCameraFade(bool bEnableFading, BmSDK.GameObject.FColor FadeColor = default, System.Numerics.Vector2 FadeAlpha = default, float FadeTime = default)
     {
         if (__fn_ClientSetCameraFade?.IsValid != true) __fn_ClientSetCameraFade = this.FindFunction("ClientSetCameraFade", true);
@@ -3014,7 +3052,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ResetCameraMode;
     /// <summary>
-    /// Function: ResetCameraMode
+    /// Reset Camera Mode to default
     /// </summary>
     public unsafe virtual void ResetCameraMode()
     {
@@ -3027,8 +3065,11 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_SetCameraMode;
     /// <summary>
-    /// Function: SetCameraMode
+    /// Set new camera mode
     /// </summary>
+    /// <param name="NewCamMode">
+    /// new camera mode.
+    /// </param>
     public unsafe virtual void SetCameraMode(BmSDK.FName NewCamMode)
     {
         if (__fn_SetCameraMode?.IsValid != true) __fn_SetCameraMode = this.FindFunction("SetCameraMode", true);
@@ -3041,8 +3082,11 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ClientSetCameraMode;
     /// <summary>
-    /// Function: ClientSetCameraMode
+    /// Replicated function to set camera style on client
     /// </summary>
+    /// <param name="NewCamMode">
+    /// name defining the new camera mode
+    /// </param>
     public unsafe virtual void ClientSetCameraMode(BmSDK.FName NewCamMode)
     {
         if (__fn_ClientSetCameraMode?.IsValid != true) __fn_ClientSetCameraMode = this.FindFunction("ClientSetCameraMode", true);
@@ -3054,9 +3098,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_ServerCamera;
-    /// <summary>
-    /// Function: ServerCamera
-    /// </summary>
     public unsafe virtual void ServerCamera(BmSDK.FName NewMode)
     {
         if (__fn_ServerCamera?.IsValid != true) __fn_ServerCamera = this.FindFunction("ServerCamera", true);
@@ -3069,7 +3110,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_Camera;
     /// <summary>
-    /// Function: Camera
+    /// Change Camera mode
     /// </summary>
     public unsafe virtual void Camera(BmSDK.FName NewMode)
     {
@@ -3083,7 +3124,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_PreClientTravel;
     /// <summary>
-    /// Function: PreClientTravel
+    /// Called when the local player is about to travel to a new map or IP address. Provides subclass with an opportunity to perform cleanup or other tasks prior to the travel.
     /// </summary>
     public unsafe virtual void PreClientTravel(BmSDK.FString PendingURL, BmSDK.Engine.Actor.ETravelType TravelType, bool bIsSeamlessTravel)
     {
@@ -3098,9 +3139,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_ServerMutate;
-    /// <summary>
-    /// Function: ServerMutate
-    /// </summary>
     public unsafe virtual void ServerMutate(BmSDK.FString MutateString)
     {
         if (__fn_ServerMutate?.IsValid != true) __fn_ServerMutate = this.FindFunction("ServerMutate", true);
@@ -3112,9 +3150,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_Mutate;
-    /// <summary>
-    /// Function: Mutate
-    /// </summary>
     public unsafe virtual void Mutate(BmSDK.FString MutateString)
     {
         if (__fn_Mutate?.IsValid != true) __fn_Mutate = this.FindFunction("Mutate", true);
@@ -3126,9 +3161,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_FOV;
-    /// <summary>
-    /// Function: FOV
-    /// </summary>
     public unsafe virtual void FOV(float F)
     {
         if (__fn_FOV?.IsValid != true) __fn_FOV = this.FindFunction("FOV", true);
@@ -3140,9 +3172,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_ResetFOV;
-    /// <summary>
-    /// Function: ResetFOV
-    /// </summary>
     public unsafe virtual void ResetFOV()
     {
         if (__fn_ResetFOV?.IsValid != true) __fn_ResetFOV = this.FindFunction("ResetFOV", true);
@@ -3153,9 +3182,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_SetFOV;
-    /// <summary>
-    /// Function: SetFOV
-    /// </summary>
     public unsafe virtual void SetFOV(float NewFOV)
     {
         if (__fn_SetFOV?.IsValid != true) __fn_SetFOV = this.FindFunction("SetFOV", true);
@@ -3167,9 +3193,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_FixFOV;
-    /// <summary>
-    /// Function: FixFOV
-    /// </summary>
     public unsafe virtual void FixFOV()
     {
         if (__fn_FixFOV?.IsValid != true) __fn_FixFOV = this.FindFunction("FixFOV", true);
@@ -3180,9 +3203,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_Destroyed;
-    /// <summary>
-    /// Function: Destroyed
-    /// </summary>
     public unsafe override void Destroyed()
     {
         if (__name_Destroyed.Index == 0) __name_Destroyed = new("Destroyed");
@@ -3194,7 +3214,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_CleanupPawn;
     /// <summary>
-    /// Function: CleanupPawn
+    /// When the Controller is destroyed, the controlled pawn will need to be killed, but not the vehicle
     /// </summary>
     public unsafe virtual void CleanupPawn()
     {
@@ -3207,7 +3227,9 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_ClearOnlineDelegates;
     /// <summary>
-    /// Function: ClearOnlineDelegates
+    /// Unregisters all delegates previously registered with the online subsystem. Called when the player controller is being destroyed and/or replaced.
+    /// <para/>
+    /// Note: in certain cases (i.e. when the channel is closed from the server's end), the player controller will no longer have a reference its ULocalPlayer object. these delegates won't be cleared, but GC should clear the references for us.
     /// </summary>
     public unsafe virtual void ClearOnlineDelegates()
     {
@@ -3220,8 +3242,26 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_OnPartyMembersInfoChanged;
     /// <summary>
-    /// Function: OnPartyMembersInfoChanged
+    /// Is called when someone in your party chat has their custom data change (game controlled)
     /// </summary>
+    /// <param name="PlayerName">
+    /// the name of the player that was affected
+    /// </param>
+    /// <param name="PlayerID">
+    /// the net id of the player that had data change
+    /// </param>
+    /// <param name="CustomData1">
+    /// the first 4 bytes of the custom data
+    /// </param>
+    /// <param name="CustomData2">
+    /// the second 4 bytes of the custom data
+    /// </param>
+    /// <param name="CustomData3">
+    /// the third 4 bytes of the custom data
+    /// </param>
+    /// <param name="CustomData4">
+    /// the fourth 4 bytes of the custom data
+    /// </param>
     public unsafe virtual void OnPartyMembersInfoChanged(BmSDK.FString PlayerName, BmSDK.Engine.OnlineSubsystem.FUniqueNetId PlayerID, int CustomData1, int CustomData2, int CustomData3, int CustomData4)
     {
         if (__name_OnPartyMembersInfoChanged.Index == 0) __name_OnPartyMembersInfoChanged = new("OnPartyMembersInfoChanged");
@@ -3239,8 +3279,17 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_OnPartyMemberListChanged;
     /// <summary>
-    /// Function: OnPartyMemberListChanged
+    /// Is called when someone joins/leaves the player's party chat session
     /// </summary>
+    /// <param name="bJoinedOrLeft">
+    /// true if the player joined, false if they left
+    /// </param>
+    /// <param name="PlayerName">
+    /// the name of the player that was affected
+    /// </param>
+    /// <param name="PlayerID">
+    /// the net id of the player that left
+    /// </param>
     public unsafe virtual void OnPartyMemberListChanged(bool bJoinedOrLeft, BmSDK.FString PlayerName, BmSDK.Engine.OnlineSubsystem.FUniqueNetId PlayerID)
     {
         if (__name_OnPartyMemberListChanged.Index == 0) __name_OnPartyMemberListChanged = new("OnPartyMemberListChanged");
@@ -3255,7 +3304,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_RegisterOnlineDelegates;
     /// <summary>
-    /// Function: RegisterOnlineDelegates
+    /// Registers any handlers for delegates in the OnlineSubsystem. Called when a player is being created and/or ControllerId is changing.
     /// </summary>
     public unsafe virtual void RegisterOnlineDelegates()
     {
@@ -3267,9 +3316,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_PlayBeepSound;
-    /// <summary>
-    /// Function: PlayBeepSound
-    /// </summary>
     public unsafe virtual void PlayBeepSound()
     {
         if (__name_PlayBeepSound.Index == 0) __name_PlayBeepSound = new("PlayBeepSound");
@@ -3280,9 +3326,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_TeamMessage;
-    /// <summary>
-    /// Function: TeamMessage
-    /// </summary>
     public unsafe virtual void TeamMessage(BmSDK.Engine.PlayerReplicationInfo PRI, BmSDK.FString S, BmSDK.FName Type, float MsgLifeTime = default)
     {
         if (__fn_TeamMessage?.IsValid != true) __fn_TeamMessage = this.FindFunction("TeamMessage", true);
@@ -3297,9 +3340,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_PlayUICue;
-    /// <summary>
-    /// Function: PlayUICue
-    /// </summary>
     public unsafe virtual BmSDK.Engine.AudioComponent PlayUICue(BmSDK.Engine.SoundCue Cue)
     {
         if (__fn_PlayUICue?.IsValid != true) __fn_PlayUICue = this.FindFunction("PlayUICue", true);
@@ -3312,7 +3352,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_CanCommunicate;
     /// <summary>
-    /// Function: CanCommunicate
+    /// Overridden by specific games
     /// </summary>
     public unsafe bool CanCommunicate()
     {
@@ -3324,9 +3364,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_ClientMessage;
-    /// <summary>
-    /// Function: ClientMessage
-    /// </summary>
     public unsafe virtual void ClientMessage(BmSDK.FString S, BmSDK.FName Type = default, float MsgLifeTime = default)
     {
         if (__fn_ClientMessage?.IsValid != true) __fn_ClientMessage = this.FindFunction("ClientMessage", true);
@@ -3341,7 +3378,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ClientPlayActorFaceFXAnim;
     /// <summary>
-    /// Function: ClientPlayActorFaceFXAnim
+    /// plays a FaceFX anim on the specified actor for the client
     /// </summary>
     public unsafe virtual void ClientPlayActorFaceFXAnim(BmSDK.Engine.Actor SourceActor, BmSDK.Engine.FaceFXAnimSet AnimSet, BmSDK.FString GroupName, BmSDK.FString SeqName, BmSDK.Engine.RDialogueEvent DialogueEvent)
     {
@@ -3358,9 +3395,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_Kismet_ClientStopSound;
-    /// <summary>
-    /// Function: Kismet_ClientStopSound
-    /// </summary>
     public unsafe virtual void Kismet_ClientStopSound(BmSDK.Engine.SoundCue ASound, BmSDK.Engine.Actor SourceActor, float FadeOutTime)
     {
         if (__fn_Kismet_ClientStopSound?.IsValid != true) __fn_Kismet_ClientStopSound = this.FindFunction("Kismet_ClientStopSound", true);
@@ -3374,9 +3408,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_Kismet_ClientKeyOffSound;
-    /// <summary>
-    /// Function: Kismet_ClientKeyOffSound
-    /// </summary>
     public unsafe virtual void Kismet_ClientKeyOffSound(BmSDK.Engine.SoundCue ASound, BmSDK.Engine.Actor SourceActor)
     {
         if (__name_Kismet_ClientKeyOffSound.Index == 0) __name_Kismet_ClientKeyOffSound = new("Kismet_ClientKeyOffSound");
@@ -3389,9 +3420,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_Kismet_ClientPlaySound;
-    /// <summary>
-    /// Function: Kismet_ClientPlaySound
-    /// </summary>
     public unsafe virtual void Kismet_ClientPlaySound(BmSDK.Engine.SoundCue ASound, BmSDK.Engine.Actor SourceActor, float VolumeMultiplier, float PitchMultiplier, float FadeInTime, bool bSuppressSubtitles, bool bSuppressSpatialization)
     {
         if (__name_Kismet_ClientPlaySound.Index == 0) __name_Kismet_ClientPlaySound = new("Kismet_ClientPlaySound");
@@ -3409,9 +3437,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_ReceiveLocalizedMessage;
-    /// <summary>
-    /// Function: ReceiveLocalizedMessage
-    /// </summary>
     public unsafe virtual void ReceiveLocalizedMessage(BmSDK.Class Message, int Switch = default, BmSDK.Engine.PlayerReplicationInfo RelatedPRI_1 = default, BmSDK.Engine.PlayerReplicationInfo RelatedPRI_2 = default, BmSDK.GameObject OptionalObject = default)
     {
         if (__fn_ReceiveLocalizedMessage?.IsValid != true) __fn_ReceiveLocalizedMessage = this.FindFunction("ReceiveLocalizedMessage", true);
@@ -3428,7 +3453,8 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_CleanupPRI;
     /// <summary>
-    /// Function: CleanupPRI
+    /// Called from Destroyed(). Cleans up PlayerReplicationInfo.
+    /// <br/>PlayerControllers add their PRI to the gameinfo's InactivePRI list, so disconnected players can rejoin without losing their score.
     /// </summary>
     public unsafe override void CleanupPRI()
     {
@@ -3440,9 +3466,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_HandlePickup;
-    /// <summary>
-    /// Function: HandlePickup
-    /// </summary>
     public unsafe override void HandlePickup(BmSDK.Engine.Inventory Inv)
     {
         if (__name_HandlePickup.Index == 0) __name_HandlePickup = new("HandlePickup");
@@ -3454,9 +3477,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_ClientSetHUD;
-    /// <summary>
-    /// Function: ClientSetHUD
-    /// </summary>
     public unsafe virtual void ClientSetHUD(BmSDK.Class newHUDType)
     {
         if (__fn_ClientSetHUD?.IsValid != true) __fn_ClientSetHUD = this.FindFunction("ClientSetHUD", true);
@@ -3469,7 +3489,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_PawnDied;
     /// <summary>
-    /// Function: PawnDied
+    /// unpossessed a pawn (because pawn was killed)
     /// </summary>
     public unsafe override void PawnDied(BmSDK.Engine.Pawn P)
     {
@@ -3483,7 +3503,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_UnPossess;
     /// <summary>
-    /// Function: UnPossess
+    /// unpossessed a pawn (not because pawn was killed)
     /// </summary>
     public unsafe override void UnPossess()
     {
@@ -3495,9 +3515,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_ServerAcknowledgePossession;
-    /// <summary>
-    /// Function: ServerAcknowledgePossession
-    /// </summary>
     public unsafe virtual void ServerAcknowledgePossession(BmSDK.Engine.Pawn P)
     {
         if (__fn_ServerAcknowledgePossession?.IsValid != true) __fn_ServerAcknowledgePossession = this.FindFunction("ServerAcknowledgePossession", true);
@@ -3509,9 +3526,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_AcknowledgePossession;
-    /// <summary>
-    /// Function: AcknowledgePossession
-    /// </summary>
     public unsafe virtual void AcknowledgePossession(BmSDK.Engine.Pawn P)
     {
         if (__fn_AcknowledgePossession?.IsValid != true) __fn_AcknowledgePossession = this.FindFunction("AcknowledgePossession", true);
@@ -3524,7 +3538,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_Possess;
     /// <summary>
-    /// Function: Possess
+    /// Possess a pawn
     /// </summary>
     public unsafe override void Possess(BmSDK.Engine.Pawn aPawn, bool bVehicleTransition)
     {
@@ -3538,9 +3552,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_GivePawn;
-    /// <summary>
-    /// Function: GivePawn
-    /// </summary>
     public unsafe virtual void GivePawn(BmSDK.Engine.Pawn NewPawn)
     {
         if (__fn_GivePawn?.IsValid != true) __fn_GivePawn = this.FindFunction("GivePawn", true);
@@ -3552,9 +3563,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_AskForPawn;
-    /// <summary>
-    /// Function: AskForPawn
-    /// </summary>
     public unsafe virtual void AskForPawn()
     {
         if (__fn_AskForPawn?.IsValid != true) __fn_AskForPawn = this.FindFunction("AskForPawn", true);
@@ -3566,7 +3574,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_ClientGotoState;
     /// <summary>
-    /// Function: ClientGotoState
+    /// server uses this to force client into NewState
     /// </summary>
     public unsafe virtual void ClientGotoState(BmSDK.FName NewState, BmSDK.FName NewLabel = default)
     {
@@ -3581,7 +3589,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_SetUseTiltForwardAndBack;
     /// <summary>
-    /// Function: SetUseTiltForwardAndBack
+    /// sets whether or not to use the tilt forward and back input controls
     /// </summary>
     public unsafe virtual void SetUseTiltForwardAndBack(bool bActive)
     {
@@ -3602,7 +3610,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_SetOnlyUseControllerTiltInput;
     /// <summary>
-    /// Function: SetOnlyUseControllerTiltInput
+    /// sets whether or not to ONLY use the tilt input controls
     /// </summary>
     public unsafe virtual void SetOnlyUseControllerTiltInput(bool bActive)
     {
@@ -3623,7 +3631,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_SetControllerTiltActive;
     /// <summary>
-    /// Function: SetControllerTiltActive
+    /// sets whether or not the Tilt functionality is turned on
     /// </summary>
     public unsafe virtual void SetControllerTiltActive(bool bActive)
     {
@@ -3643,9 +3651,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_SetControllerTiltDesiredIfAvailable;
-    /// <summary>
-    /// Function: SetControllerTiltDesiredIfAvailable
-    /// </summary>
     public unsafe virtual void SetControllerTiltDesiredIfAvailable(bool bActive)
     {
         if (__name_SetControllerTiltDesiredIfAvailable.Index == 0) __name_SetControllerTiltDesiredIfAvailable = new("SetControllerTiltDesiredIfAvailable");
@@ -3665,7 +3670,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_ReloadProfileSettings;
     /// <summary>
-    /// Function: ReloadProfileSettings
+    /// Refetches this player's profile settings.
     /// </summary>
     public unsafe virtual void ReloadProfileSettings()
     {
@@ -3678,7 +3683,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_UnregisterStandardPlayerDataStores;
     /// <summary>
-    /// Function: UnregisterStandardPlayerDataStores
+    /// Unregisters all player data stores that remain after unregistering all player data stores that require custom unregister logic.
     /// </summary>
     public unsafe virtual void UnregisterStandardPlayerDataStores()
     {
@@ -3691,7 +3696,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_UnregisterPlayerDataStores;
     /// <summary>
-    /// Function: UnregisterPlayerDataStores
+    /// Unregisters the "PlayerOwner" data store for this player. Called when this PlayerController is destroyed.
     /// </summary>
     public unsafe virtual void UnregisterPlayerDataStores()
     {
@@ -3704,7 +3709,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_RegisterStandardPlayerDataStores;
     /// <summary>
-    /// Function: RegisterStandardPlayerDataStores
+    /// Register any player data stores which do not require special initialization.
     /// </summary>
     public unsafe virtual void RegisterStandardPlayerDataStores()
     {
@@ -3717,7 +3722,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_RegisterCustomPlayerDataStores;
     /// <summary>
-    /// Function: RegisterCustomPlayerDataStores
+    /// Creates and initializes the "PlayerOwner" and "PlayerSettings" data stores. This function assumes that the PlayerReplicationInfo for this player has not yet been created.
     /// </summary>
     public unsafe virtual void RegisterCustomPlayerDataStores()
     {
@@ -3730,7 +3735,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_RegisterPlayerDataStores;
     /// <summary>
-    /// Function: RegisterPlayerDataStores
+    /// Register all player data stores.
     /// </summary>
     public unsafe virtual void RegisterPlayerDataStores()
     {
@@ -3743,7 +3748,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ClientInitializeDataStores;
     /// <summary>
-    /// Function: ClientInitializeDataStores
+    /// Initializes this client's Player data stores after seamless map travel
     /// </summary>
     public unsafe virtual void ClientInitializeDataStores()
     {
@@ -3756,7 +3761,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_InitInputSystem;
     /// <summary>
-    /// Function: InitInputSystem
+    /// Spawn the appropriate class of PlayerInput Only called for playercontrollers that belong to local players
     /// </summary>
     public unsafe virtual void InitInputSystem()
     {
@@ -3769,7 +3774,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_PostControllerIdChange;
     /// <summary>
-    /// Function: PostControllerIdChange
+    /// Notification that the ControllerId for this PC's LocalPlayer has been changed. Re-register all player data stores and any delegates that require a ControllerId.
     /// </summary>
     public unsafe virtual void PostControllerIdChange()
     {
@@ -3782,7 +3787,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_PreControllerIdChange;
     /// <summary>
-    /// Function: PreControllerIdChange
+    /// Notification that the ControllerId for this PC LocalPlayer is about to change. Provides the PC a chance to cleanup anything that was associated with the old ControllerId. When this method is called, LocalPlayer.ControllerId is still the old value.
     /// </summary>
     public unsafe virtual void PreControllerIdChange()
     {
@@ -3794,9 +3799,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_CleanOutSavedMoves;
-    /// <summary>
-    /// Function: CleanOutSavedMoves
-    /// </summary>
     public unsafe virtual void CleanOutSavedMoves()
     {
         if (__fn_CleanOutSavedMoves?.IsValid != true) __fn_CleanOutSavedMoves = this.FindFunction("CleanOutSavedMoves", true);
@@ -3807,9 +3809,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_ClientReset;
-    /// <summary>
-    /// Function: ClientReset
-    /// </summary>
     public unsafe virtual void ClientReset()
     {
         if (__fn_ClientReset?.IsValid != true) __fn_ClientReset = this.FindFunction("ClientReset", true);
@@ -3821,7 +3820,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_Reset;
     /// <summary>
-    /// Function: Reset
+    /// reset actor to initial state - used when restarting level without reloading.
     /// </summary>
     public unsafe override void Reset()
     {
@@ -3834,7 +3833,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_SpawnDefaultHUD;
     /// <summary>
-    /// Function: SpawnDefaultHUD
+    /// Spawn a HUD (make sure that PlayerController always has valid HUD, even if \ ClientSetHUD() hasn't been called\
     /// </summary>
     public unsafe virtual void SpawnDefaultHUD()
     {
@@ -3846,9 +3845,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_EnableCheats;
-    /// <summary>
-    /// Function: EnableCheats
-    /// </summary>
     public unsafe virtual void EnableCheats()
     {
         if (__fn_EnableCheats?.IsValid != true) __fn_EnableCheats = this.FindFunction("EnableCheats", true);
@@ -3859,9 +3855,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_AddCheats;
-    /// <summary>
-    /// Function: AddCheats
-    /// </summary>
     public unsafe virtual void AddCheats(bool bForce = default)
     {
         if (__fn_AddCheats?.IsValid != true) __fn_AddCheats = this.FindFunction("AddCheats", true);
@@ -3873,9 +3866,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_KickWarning;
-    /// <summary>
-    /// Function: KickWarning
-    /// </summary>
     public unsafe virtual void KickWarning()
     {
         if (__fn_KickWarning?.IsValid != true) __fn_KickWarning = this.FindFunction("KickWarning", true);
@@ -3886,9 +3876,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_ServerGivePawn;
-    /// <summary>
-    /// Function: ServerGivePawn
-    /// </summary>
     public unsafe override void ServerGivePawn()
     {
         if (__name_ServerGivePawn.Index == 0) __name_ServerGivePawn = new("ServerGivePawn");
@@ -3899,9 +3886,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_ServerShortTimeout;
-    /// <summary>
-    /// Function: ServerShortTimeout
-    /// </summary>
     public unsafe virtual void ServerShortTimeout()
     {
         if (__name_ServerShortTimeout.Index == 0) __name_ServerShortTimeout = new("ServerShortTimeout");
@@ -3912,9 +3896,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_ResetTimeMargin;
-    /// <summary>
-    /// Function: ResetTimeMargin
-    /// </summary>
     public unsafe virtual void ResetTimeMargin()
     {
         if (__fn_ResetTimeMargin?.IsValid != true) __fn_ResetTimeMargin = this.FindFunction("ResetTimeMargin", true);
@@ -3925,9 +3906,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_PreRender;
-    /// <summary>
-    /// Function: PreRender
-    /// </summary>
     public unsafe virtual void PreRender(BmSDK.Engine.Canvas Canvas)
     {
         if (__name_PreRender.Index == 0) __name_PreRender = new("PreRender");
@@ -3940,7 +3918,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_ReceivedPlayer;
     /// <summary>
-    /// Function: ReceivedPlayer
+    /// Called after this PlayerController's viewport/net connection is associated with this player controller.
     /// </summary>
     public unsafe virtual void ReceivedPlayer()
     {
@@ -3952,9 +3930,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -3965,9 +3940,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_CheckForDelayedPause;
-    /// <summary>
-    /// Function: CheckForDelayedPause
-    /// </summary>
     public unsafe virtual bool CheckForDelayedPause()
     {
         if (__name_CheckForDelayedPause.Index == 0) __name_CheckForDelayedPause = new("CheckForDelayedPause");
@@ -3979,8 +3951,14 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_OnControllerChanged;
     /// <summary>
-    /// Function: OnControllerChanged
+    /// Attempts to pause/unpause the game when a controller becomes disconnected/connected
     /// </summary>
+    /// <param name="ControllerId">
+    /// the id of the controller that changed
+    /// </param>
+    /// <param name="bIsConnected">
+    /// whether the controller is connected or not
+    /// </param>
     public unsafe virtual void OnControllerChanged(int ControllerId, bool bIsConnected)
     {
         if (__fn_OnControllerChanged?.IsValid != true) __fn_OnControllerChanged = this.FindFunction("OnControllerChanged", true);
@@ -3994,7 +3972,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_CanUnpauseExternalUI;
     /// <summary>
-    /// Function: CanUnpauseExternalUI
+    /// Callback that checks the external UI state before allowing unpause
     /// </summary>
     public unsafe virtual bool CanUnpauseExternalUI()
     {
@@ -4007,8 +3985,11 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_OnExternalUIChanged;
     /// <summary>
-    /// Function: OnExternalUIChanged
+    /// Attempts to pause/unpause the game when the UI opens/closes. Note: pausing only happens in standalone mode
     /// </summary>
+    /// <param name="bIsOpening">
+    /// whether the UI is opening or closing
+    /// </param>
     public unsafe virtual void OnExternalUIChanged(bool bIsOpening)
     {
         if (__name_OnExternalUIChanged.Index == 0) __name_OnExternalUIChanged = new("OnExternalUIChanged");
@@ -4021,7 +4002,9 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ForceClearUnpauseDelegates;
     /// <summary>
-    /// Function: ForceClearUnpauseDelegates
+    /// Tells the game info to forcibly remove this player's CanUnpause delegates from its list of Pausers.
+    /// <para/>
+    /// Called when the player controller is being destroyed to prevent the game from being stuck in a paused state when a PC that paused the game is destroyed before the game is unpaused.
     /// </summary>
     public unsafe virtual void ForceClearUnpauseDelegates()
     {
@@ -4034,7 +4017,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_FellOutOfWorld;
     /// <summary>
-    /// Function: FellOutOfWorld
+    /// called when the actor falls out of the world 'safely' (below KillZ and such)
     /// </summary>
     public unsafe override void FellOutOfWorld(BmSDK.Class dmgType)
     {
@@ -4048,7 +4031,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_CleanUpAudioComponents;
     /// <summary>
-    /// Function: CleanUpAudioComponents
+    /// Clears out 'left-over' audio components.
     /// </summary>
     public unsafe virtual void CleanUpAudioComponents()
     {
@@ -4067,9 +4050,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_PasteFromClipboard;
-    /// <summary>
-    /// Function: PasteFromClipboard
-    /// </summary>
     public unsafe virtual BmSDK.FString PasteFromClipboard()
     {
         if (__fn_PasteFromClipboard?.IsValid != true) __fn_PasteFromClipboard = this.FindFunction("PasteFromClipboard", true);
@@ -4088,7 +4068,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_CopyToClipboard;
     /// <summary>
-    /// Function: CopyToClipboard
+    /// Execute a console command in the context of this player, then forward to Actor.ConsoleCommand.
     /// </summary>
     public unsafe virtual void CopyToClipboard(BmSDK.FString Text)
     {
@@ -4108,9 +4088,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_GetDefaultURL;
-    /// <summary>
-    /// Function: GetDefaultURL
-    /// </summary>
     public unsafe virtual BmSDK.FString GetDefaultURL(BmSDK.FString Option)
     {
         if (__fn_GetDefaultURL?.IsValid != true) __fn_GetDefaultURL = this.FindFunction("GetDefaultURL", true);
@@ -4129,9 +4106,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_UpdateURL;
-    /// <summary>
-    /// Function: UpdateURL
-    /// </summary>
     public unsafe virtual void UpdateURL(BmSDK.FString NewOption, BmSDK.FString NewValue, bool bSave1Default)
     {
         if (__fn_UpdateURL?.IsValid != true) __fn_UpdateURL = this.FindFunction("UpdateURL", true);
@@ -4153,8 +4127,20 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_ClientTravel;
     /// <summary>
-    /// Function: ClientTravel
+    /// Travel to a different map or IP address. Calls the PreClientTravel event before doing anything.
     /// </summary>
+    /// <param name="URL">
+    /// a string containing the mapname (or IP address) to travel to, along with option key/value pairs
+    /// </param>
+    /// <param name="TravelType">
+    /// specifies whether the client should append URL options used in previous travels; if TRUE is specified for the bSeamlesss parameter, this value must be TRAVEL_Relative.
+    /// </param>
+    /// <param name="bSeamless">
+    /// indicates whether to use seamless travel (requires TravelType of TRAVEL_Relative)
+    /// </param>
+    /// <param name="MapPackageGuid">
+    /// the GUID of the map package to travel to - this is used to find the file when it has been autodownloaded, so it is only needed for clients
+    /// </param>
     public unsafe virtual void ClientTravel(BmSDK.FString URL, BmSDK.Engine.Actor.ETravelType TravelType, bool bSeamless = default, BmSDK.GameObject.FGuid MapPackageGuid = default)
     {
         if (__name_ClientTravel.Index == 0) __name_ClientTravel = new("ClientTravel");
@@ -4176,9 +4162,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_ConsoleCommand;
-    /// <summary>
-    /// Function: ConsoleCommand
-    /// </summary>
     public unsafe override BmSDK.FString ConsoleCommand(BmSDK.FString Command, bool bWriteToLog = default)
     {
         if (__name_ConsoleCommand.Index == 0) __name_ConsoleCommand = new("ConsoleCommand");
@@ -4198,9 +4181,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_GetPlayerNetworkAddress;
-    /// <summary>
-    /// Function: GetPlayerNetworkAddress
-    /// </summary>
     public unsafe virtual BmSDK.FString GetPlayerNetworkAddress()
     {
         if (__fn_GetPlayerNetworkAddress?.IsValid != true) __fn_GetPlayerNetworkAddress = this.FindFunction("GetPlayerNetworkAddress", true);
@@ -4218,9 +4198,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_SetNetSpeed;
-    /// <summary>
-    /// Function: SetNetSpeed
-    /// </summary>
     public unsafe virtual void SetNetSpeed(int NewSpeed)
     {
         if (__fn_SetNetSpeed?.IsValid != true) __fn_SetNetSpeed = this.FindFunction("SetNetSpeed", true);
@@ -4239,9 +4216,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_AllowConsole;
-    /// <summary>
-    /// Function: AllowConsole
-    /// </summary>
     public unsafe virtual bool AllowConsole()
     {
         if (__fn_AllowConsole?.IsValid != true) __fn_AllowConsole = this.FindFunction("AllowConsole", true);
@@ -4258,42 +4232,27 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// Struct: FAmbientSoundStruct
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FAmbientSoundStruct
     {
-        /// <summary>
-        /// IntProperty: AmbientSound_ReferenceNumber
-        /// </summary>
         public unsafe int AmbientSound_ReferenceNumber
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: AmbientSound_Cue
-        /// </summary>
         public unsafe BmSDK.Engine.SoundCue AmbientSound_Cue
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SoundCue>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// IntProperty: AmbientSound_Priority
-        /// </summary>
         public unsafe int AmbientSound_Priority
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: AmbientSound_Time
-        /// </summary>
         public unsafe float AmbientSound_Time
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 12); }; }
@@ -4302,29 +4261,53 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// Enum: EProgressMessageType
+    /// Different types of progress messages
     /// </summary>
     public enum EProgressMessageType : byte
     {
+        /// <summary>
+        /// Clears existing progress messages
+        /// </summary>
         PMT_Clear = 0,
+        /// <summary>
+        /// No change in connection status - simply update the text being displayed
+        /// </summary>
         PMT_Information = 1,
+        /// <summary>
+        /// Message from the server admin
+        /// </summary>
         PMT_AdminMessage = 2,
+        /// <summary>
+        /// Updates the amount remaining on a package download
+        /// </summary>
         PMT_DownloadProgress = 3,
+        /// <summary>
+        /// Indicates that the connection to the server was lost
+        /// </summary>
         PMT_ConnectionFailure = 4,
+        /// <summary>
+        /// Indicates that a peer connection to another peer was lost
+        /// </summary>
         PMT_PeerConnectionFailure = 5,
+        /// <summary>
+        /// Indicates that host migration was started but failed to complete
+        /// </summary>
         PMT_PeerHostMigrationFailure = 6,
+        /// <summary>
+        /// Indicates that an unrecoverable error was encountered by an open network socket. In cases where the socket in question was the endpoint for the connection to the server, a PMT_ConnectionFailure event will generally be fired as well, probably during the next frame.
+        /// </summary>
         PMT_SocketFailure = 7,
         PMT_MAX = 8,
     }
 
     /// <summary>
-    /// Struct: FDebugTextInfo
+    /// List of actors and debug text to draw, see AddDebugText(), RemoveDebugText(), and DrawDebugTextList()
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 72)]
     public partial record struct FDebugTextInfo
     {
         /// <summary>
-        /// ObjectProperty: SrcActor
+        /// Actor to draw DebugText over
         /// </summary>
         public unsafe BmSDK.Engine.Actor SrcActor
         {
@@ -4333,7 +4316,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
         }
 
         /// <summary>
-        /// StructProperty: SrcActorOffset
+        /// Offset from SrcActor.Location to apply
         /// </summary>
         public unsafe System.Numerics.Vector3 SrcActorOffset
         {
@@ -4342,7 +4325,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
         }
 
         /// <summary>
-        /// StructProperty: SrcActorDesiredOffset
+        /// Desired offset to interpolate to
         /// </summary>
         public unsafe System.Numerics.Vector3 SrcActorDesiredOffset
         {
@@ -4351,7 +4334,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
         }
 
         /// <summary>
-        /// StrProperty: DebugText
+        /// Text to display
         /// </summary>
         public unsafe BmSDK.FString DebugText
         {
@@ -4360,7 +4343,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
         }
 
         /// <summary>
-        /// FloatProperty: TimeRemaining
+        /// Time remaining for the debug text, -1.f == infinite
         /// </summary>
         public unsafe float TimeRemaining
         {
@@ -4369,7 +4352,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
         }
 
         /// <summary>
-        /// FloatProperty: Duration
+        /// Duration used to lerp desired offset
         /// </summary>
         public unsafe float Duration
         {
@@ -4378,7 +4361,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
         }
 
         /// <summary>
-        /// StructProperty: TextColor
+        /// Text color
         /// </summary>
         public unsafe BmSDK.GameObject.FColor TextColor
         {
@@ -4387,7 +4370,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
         }
 
         /// <summary>
-        /// BoolProperty: bAbsoluteLocation
+        /// whether the offset should be treated as absolute world location of the string
         /// </summary>
         public unsafe bool bAbsoluteLocation
         {
@@ -4396,7 +4379,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
         }
 
         /// <summary>
-        /// BoolProperty: bKeepAttachedToActor
+        /// If the actor moves does the text also move with it?
         /// </summary>
         public unsafe bool bKeepAttachedToActor
         {
@@ -4405,7 +4388,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
         }
 
         /// <summary>
-        /// StructProperty: OrigActorLocation
+        /// When we first spawn store off the original actor location for use with bKeepAttachedToActor
         /// </summary>
         public unsafe System.Numerics.Vector3 OrigActorLocation
         {
@@ -4414,7 +4397,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
         }
 
         /// <summary>
-        /// ObjectProperty: Font
+        /// The Font which to display this as. Will Default to GetSmallFont()
         /// </summary>
         public unsafe BmSDK.Engine.Font Font
         {
@@ -4424,13 +4407,13 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// Struct: FInputMatchRequest
+    /// Contains information to match a series of a inputs and call the given function upon a match. Processed by PlayerInput, defined in the PlayerController.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 60)]
     public partial record struct FInputMatchRequest
     {
         /// <summary>
-        /// ArrayProperty: Inputs
+        /// Number of inputs to match, in sequence
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.PlayerController.FInputEntry> Inputs
         {
@@ -4439,7 +4422,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
         }
 
         /// <summary>
-        /// ObjectProperty: MatchActor
+        /// Actor to call below functions on
         /// </summary>
         public unsafe BmSDK.Engine.Actor MatchActor
         {
@@ -4448,7 +4431,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
         }
 
         /// <summary>
-        /// NameProperty: MatchFuncName
+        /// Name of function to call upon successful match
         /// </summary>
         public unsafe BmSDK.FName MatchFuncName
         {
@@ -4456,9 +4439,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
 
-        /// <summary>
-        /// DelegateProperty: MatchDelegate
-        /// </summary>
         public unsafe System.IntPtr MatchDelegate
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 24); }; }
@@ -4466,7 +4446,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
         }
 
         /// <summary>
-        /// NameProperty: FailedFuncName
+        /// Name of function to call upon a failed partial match
         /// </summary>
         public unsafe BmSDK.FName FailedFuncName
         {
@@ -4475,7 +4455,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
         }
 
         /// <summary>
-        /// NameProperty: RequestName
+        /// Name of this input request, mainly for debugging
         /// </summary>
         public unsafe BmSDK.FName RequestName
         {
@@ -4484,7 +4464,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
         }
 
         /// <summary>
-        /// IntProperty: MatchIdx
+        /// Current index into Inputs that is being matched
         /// </summary>
         public unsafe int MatchIdx
         {
@@ -4493,7 +4473,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
         }
 
         /// <summary>
-        /// FloatProperty: LastMatchTime
+        /// Last time an input entry in Inputs was matched
         /// </summary>
         public unsafe float LastMatchTime
         {
@@ -4503,13 +4483,13 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// Struct: FInputEntry
+    /// Individual entry to input matching sequences
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FInputEntry
     {
         /// <summary>
-        /// ByteProperty: Type
+        /// Type of input to match
         /// </summary>
         public unsafe BmSDK.Engine.PlayerController.EInputTypes Type
         {
@@ -4518,7 +4498,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
         }
 
         /// <summary>
-        /// FloatProperty: Value
+        /// Min value required to consider as a valid match
         /// </summary>
         public unsafe float Value
         {
@@ -4527,7 +4507,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
         }
 
         /// <summary>
-        /// FloatProperty: TimeDelta
+        /// Max amount of time since last match before sequence resets
         /// </summary>
         public unsafe float TimeDelta
         {
@@ -4536,7 +4516,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
         }
 
         /// <summary>
-        /// ByteProperty: Action
+        /// What type of match is this?
         /// </summary>
         public unsafe BmSDK.Engine.PlayerController.EInputMatchAction Action
         {
@@ -4546,7 +4526,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// Enum: EInputMatchAction
+    /// How to match an input action
     /// </summary>
     public enum EInputMatchAction : byte
     {
@@ -4556,7 +4536,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// Enum: EInputTypes
+    /// Type of inputs the matching code recognizes
     /// </summary>
     public enum EInputTypes : byte
     {
@@ -4566,13 +4546,13 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// Struct: FConnectedPeerInfo
+    /// Info about a connected peer relative to this player
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FConnectedPeerInfo
     {
         /// <summary>
-        /// StructProperty: PlayerID
+        /// Unique net id for the remote peer player
         /// </summary>
         public unsafe BmSDK.Engine.OnlineSubsystem.FUniqueNetId PlayerID
         {
@@ -4581,7 +4561,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
         }
 
         /// <summary>
-        /// ByteProperty: NatType
+        /// NAT type of remote peer connection
         /// </summary>
         public unsafe BmSDK.Engine.OnlineSubsystem.ENATType NatType
         {
@@ -4590,7 +4570,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
         }
 
         /// <summary>
-        /// BoolProperty: bLostConnectionToHost
+        /// TRUE if remote peer has lost connecttion to the game host
         /// </summary>
         public unsafe bool bLostConnectionToHost
         {
@@ -4600,68 +4580,47 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// Struct: FClientAdjustment
+    /// ClientAdjustPosition replication (event called at end of frame)
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 52)]
     public partial record struct FClientAdjustment
     {
-        /// <summary>
-        /// FloatProperty: TimeStamp
-        /// </summary>
         public unsafe float TimeStamp
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: newPhysics
-        /// </summary>
         public unsafe BmSDK.Engine.Actor.EPhysics newPhysics
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor.EPhysics>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// StructProperty: NewLoc
-        /// </summary>
         public unsafe System.Numerics.Vector3 NewLoc
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// StructProperty: NewVel
-        /// </summary>
         public unsafe System.Numerics.Vector3 NewVel
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 20); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 20); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: NewBase
-        /// </summary>
         public unsafe BmSDK.Engine.Actor NewBase
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 32); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 32); }; }
         }
 
-        /// <summary>
-        /// StructProperty: NewFloor
-        /// </summary>
         public unsafe System.Numerics.Vector3 NewFloor
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 36); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 36); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: bAckGoodMove
-        /// </summary>
         public unsafe byte bAckGoodMove
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 48); }; }
@@ -4670,7 +4629,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ObjectProperty: Player
+    /// Player info
     /// </summary>
     public unsafe BmSDK.Engine.Player Player
     {
@@ -4679,7 +4638,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ObjectProperty: PlayerCamera
+    /// Camera associated with this Player Controller
     /// </summary>
     public unsafe BmSDK.Engine.Camera PlayerCamera
     {
@@ -4688,7 +4647,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ClassProperty: CameraClass
+    /// Camera class to use for the PlayerCamera
     /// </summary>
     public unsafe BmSDK.Class CameraClass
     {
@@ -4696,9 +4655,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 860); }
     }
 
-    /// <summary>
-    /// ObjectProperty: simpleFFWaveform
-    /// </summary>
     public unsafe BmSDK.Engine.ForceFeedbackWaveform simpleFFWaveform
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ForceFeedbackWaveform>(Ptr + 864); }
@@ -4706,7 +4662,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bFrozen
+    /// Set when game ends or player dies to temporarily prevent player from restarting (until cleared by timer)
     /// </summary>
     public unsafe bool bFrozen
     {
@@ -4714,36 +4670,24 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 868); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 868); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPressedJump
-    /// </summary>
     public unsafe bool bPressedJump
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 868) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 868); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 868); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDoubleJump
-    /// </summary>
     public unsafe bool bDoubleJump
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 868) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 868); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 868); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUpdatePosition
-    /// </summary>
     public unsafe bool bUpdatePosition
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 868) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 868); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 868); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUpdating
-    /// </summary>
     public unsafe bool bUpdating
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 868) & 16) != 0; }
@@ -4751,7 +4695,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bNeverSwitchOnPickup
+    /// If true, don't automatically switch to picked up weapon
     /// </summary>
     public unsafe bool bNeverSwitchOnPickup
     {
@@ -4760,7 +4704,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bCheatFlying
+    /// instantly stop in flying mode
     /// </summary>
     public unsafe bool bCheatFlying
     {
@@ -4768,9 +4712,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 868); var newMask = value ? (currentMask | 64) : (currentMask & ~64); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 868); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCameraPositionLocked
-    /// </summary>
     public unsafe bool bCameraPositionLocked
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 868) & 128) != 0; }
@@ -4778,7 +4719,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bShortConnectTimeOut
+    /// when true, reduces connect timeout to 15 seconds
     /// </summary>
     public unsafe bool bShortConnectTimeOut
     {
@@ -4787,7 +4728,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bPendingDestroy
+    /// when true, playercontroller is being destroyed
     /// </summary>
     public unsafe bool bPendingDestroy
     {
@@ -4795,9 +4736,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 868); var newMask = value ? (currentMask | 512) : (currentMask & ~512); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 868); }
     }
 
-    /// <summary>
-    /// BoolProperty: bWasSpeedHack
-    /// </summary>
     public unsafe bool bWasSpeedHack
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 868) & 1024) != 0; }
@@ -4805,7 +4743,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bWasSaturated
+    /// used by servers to identify saturated client connections
     /// </summary>
     public unsafe bool bWasSaturated
     {
@@ -4813,9 +4751,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 868); var newMask = value ? (currentMask | 2048) : (currentMask & ~2048); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 868); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAimingHelp
-    /// </summary>
     public unsafe bool bAimingHelp
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 868) & 4096) != 0; }
@@ -4823,7 +4758,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bClientSimulatingViewTarget
+    /// True if clients are handling setting their own viewtarget and the server should not replicate it (e.g. during certain matinees)
     /// </summary>
     public unsafe bool bClientSimulatingViewTarget
     {
@@ -4832,7 +4767,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bHasVoiceHandshakeCompleted
+    /// Indicates that the server and client
     /// </summary>
     public unsafe bool bHasVoiceHandshakeCompleted
     {
@@ -4841,7 +4776,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bCinematicMode
+    /// Is this player currently in cinematic mode? Prevents rotation/movement/firing/etc
     /// </summary>
     public unsafe bool bCinematicMode
     {
@@ -4850,7 +4785,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bCinemaDisableInputMove
+    /// The state of the inputs from cinematic mode
     /// </summary>
     public unsafe bool bCinemaDisableInputMove
     {
@@ -4859,7 +4794,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bCinemaDisableInputLook
+    /// The state of the inputs from cinematic mode
     /// </summary>
     public unsafe bool bCinemaDisableInputLook
     {
@@ -4868,7 +4803,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bIgnoreNetworkMessages
+    /// Whether to ignore network error messages from now on
     /// </summary>
     public unsafe bool bIgnoreNetworkMessages
     {
@@ -4877,7 +4812,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bReplicateAllPawns
+    /// if true, all pawns will be considered relevant
     /// </summary>
     public unsafe bool bReplicateAllPawns
     {
@@ -4886,7 +4821,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bIsUsingStreamingVolumes
+    /// Whether this controller is using streaming volumes
     /// </summary>
     public unsafe bool bIsUsingStreamingVolumes
     {
@@ -4895,7 +4830,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bIsExternalUIOpen
+    /// True if there is externally controlled UI that should pause the game
     /// </summary>
     public unsafe bool bIsExternalUIOpen
     {
@@ -4904,7 +4839,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bIsControllerConnected
+    /// True if the controller is connected for this player
     /// </summary>
     public unsafe bool bIsControllerConnected
     {
@@ -4913,7 +4848,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bCheckSoundOcclusion
+    /// If true, do a trace to check if sound is occluded, and reduce the effective sound radius if so
     /// </summary>
     public unsafe bool bCheckSoundOcclusion
     {
@@ -4922,7 +4857,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bDebugCameraAnims
+    /// Whether to print the list of current camera anims to the screen
     /// </summary>
     public unsafe bool bDebugCameraAnims
     {
@@ -4931,7 +4866,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bBlockCameraAnimsFromOverridingPostProcess
+    /// Whether camera anims should be blocked from overriding post process
     /// </summary>
     public unsafe bool bBlockCameraAnimsFromOverridingPostProcess
     {
@@ -4940,7 +4875,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bLogHearSoundOverflow
+    /// option to print out list of sounds when MaxConcurrentHearSounds is exceeded
     /// </summary>
     public unsafe bool bLogHearSoundOverflow
     {
@@ -4949,7 +4884,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bCheckRelevancyThroughPortals
+    /// if true, check relevancy of Actors through portals listed in VisiblePortals array
     /// </summary>
     public unsafe bool bCheckRelevancyThroughPortals
     {
@@ -4957,18 +4892,12 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 868); var newMask = value ? (currentMask | 134217728) : (currentMask & ~134217728); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 868); }
     }
 
-    /// <summary>
-    /// BoolProperty: bControllerWasDisconnected
-    /// </summary>
     public unsafe bool bControllerWasDisconnected
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 868) & 268435456) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 868); var newMask = value ? (currentMask | 268435456) : (currentMask & ~268435456); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 868); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDidLoseFocusDeferPause
-    /// </summary>
     public unsafe bool bDidLoseFocusDeferPause
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 868) & 536870912) != 0; }
@@ -4976,7 +4905,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bDebugClientAdjustPosition
+    /// debug
     /// </summary>
     public unsafe bool bDebugClientAdjustPosition
     {
@@ -4985,7 +4914,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: MaxResponseTime
+    /// how long server will wait for client move update before setting position
     /// </summary>
     public unsafe float MaxResponseTime
     {
@@ -4994,7 +4923,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: WaitDelay
+    /// Delay time until can restart
     /// </summary>
     public unsafe float WaitDelay
     {
@@ -5003,7 +4932,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ObjectProperty: AcknowledgedPawn
+    /// Used in net games so client can acknowledge it possessed a pawn
     /// </summary>
     public unsafe BmSDK.Engine.Pawn AcknowledgedPawn
     {
@@ -5012,7 +4941,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ByteProperty: DoubleClickDir
+    /// direction of movement key double click (for special moves)
     /// </summary>
     public unsafe BmSDK.Engine.Actor.EDoubleClickDir DoubleClickDir
     {
@@ -5021,7 +4950,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ByteProperty: bIgnoreMoveInput
+    /// Ignores movement input. Stacked state storage, Use accessor function IgnoreMoveInput()
     /// </summary>
     public unsafe byte bIgnoreMoveInput
     {
@@ -5030,7 +4959,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ByteProperty: bIgnoreLookInput
+    /// Ignores look input. Stacked state storage, use accessor function IgnoreLookInput().
     /// </summary>
     public unsafe byte bIgnoreLookInput
     {
@@ -5038,18 +4967,12 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 886); }
     }
 
-    /// <summary>
-    /// ByteProperty: bRun
-    /// </summary>
     public unsafe byte bRun
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 887); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 887); }
     }
 
-    /// <summary>
-    /// ByteProperty: bDuck
-    /// </summary>
     public unsafe byte bDuck
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 888); }
@@ -5057,7 +4980,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ByteProperty: NetPlayerIndex
+    /// index identifying players using the same base connection (splitscreen clients) Used by netcode to match replicated PlayerControllers to the correct splitscreen viewport and child connection replicated via special internal code, not through normal variable replication
     /// </summary>
     public unsafe byte NetPlayerIndex
     {
@@ -5065,18 +4988,12 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 889); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ViewTarget
-    /// </summary>
     public unsafe BmSDK.Engine.Actor ViewTarget
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 892); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 892); }
     }
 
-    /// <summary>
-    /// ObjectProperty: RealViewTarget
-    /// </summary>
     public unsafe BmSDK.Engine.PlayerReplicationInfo RealViewTarget
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PlayerReplicationInfo>(Ptr + 896); }
@@ -5084,7 +5001,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ObjectProperty: ControllingDirTrackInst
+    /// Director track that's currently possessing this player controller, or none if not possessed.
     /// </summary>
     public unsafe BmSDK.Engine.InterpTrackInstDirector ControllingDirTrackInst
     {
@@ -5093,7 +5010,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: FOVAngle
+    /// field of view angle in degrees
     /// </summary>
     public unsafe float FOVAngle
     {
@@ -5101,18 +5018,12 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 904); }
     }
 
-    /// <summary>
-    /// FloatProperty: DesiredFOV
-    /// </summary>
     public unsafe float DesiredFOV
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 908); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 908); }
     }
 
-    /// <summary>
-    /// FloatProperty: DefaultFOV
-    /// </summary>
     public unsafe float DefaultFOV
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 912); }
@@ -5120,7 +5031,8 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: LODDistanceFactor
+    /// last used FOV based multiplier to distance to an object when determining if it exceeds the object's cull distance
+    /// <br/>Note: only valid on client
     /// </summary>
     public unsafe float LODDistanceFactor
     {
@@ -5128,15 +5040,9 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 916); }
     }
 
-    /// <summary>
-    /// StructProperty: TargetViewRotation
-    /// </summary>
     public unsafe ref BmSDK.Rotator TargetViewRotation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 920);
 
-    /// <summary>
-    /// FloatProperty: TargetEyeHeight
-    /// </summary>
     public unsafe float TargetEyeHeight
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 932); }
@@ -5144,13 +5050,13 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// StructProperty: BlendedTargetViewRotation
+    /// used for smoothing the viewrotation of spectated players
     /// </summary>
     public unsafe ref BmSDK.Rotator BlendedTargetViewRotation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 936);
 
     /// <summary>
-    /// ObjectProperty: myHUD
+    /// heads up display info
     /// </summary>
     public unsafe BmSDK.Engine.HUD myHUD
     {
@@ -5159,7 +5065,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ClassProperty: SavedMoveClass
+    /// SavedMoveClass should be changed for network player move replication where different properties need to be replicated from the base engine implementation.
     /// </summary>
     public unsafe BmSDK.Class SavedMoveClass
     {
@@ -5168,7 +5074,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ObjectProperty: SavedMoves
+    /// buffered moves pending position updates
     /// </summary>
     public unsafe BmSDK.Engine.SavedMove SavedMoves
     {
@@ -5177,7 +5083,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ObjectProperty: FreeMoves
+    /// freed moves, available for buffering
     /// </summary>
     public unsafe BmSDK.Engine.SavedMove FreeMoves
     {
@@ -5186,7 +5092,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ObjectProperty: PendingMove
+    /// PendingMove already processed on client - waiting to combine with next movement to reduce client to server bandwidth
     /// </summary>
     public unsafe BmSDK.Engine.SavedMove PendingMove
     {
@@ -5195,13 +5101,13 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// StructProperty: LastAckedAccel
+    /// last acknowledged sent acceleration
     /// </summary>
     public unsafe ref System.Numerics.Vector3 LastAckedAccel
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 968);
 
     /// <summary>
-    /// FloatProperty: CurrentTimeStamp
+    /// Timestamp on server of most recent servermove() processed for this playercontroller
     /// </summary>
     public unsafe float CurrentTimeStamp
     {
@@ -5210,7 +5116,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: LastUpdateTime
+    /// Last time server updated client with a move correction or confirmation
     /// </summary>
     public unsafe float LastUpdateTime
     {
@@ -5219,7 +5125,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: ServerTimeStamp
+    /// Server clock time when last servermove was received
     /// </summary>
     public unsafe float ServerTimeStamp
     {
@@ -5228,7 +5134,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: TimeMargin
+    /// Difference between server's clock and time of received servermoves - used for speedhack detection
     /// </summary>
     public unsafe float TimeMargin
     {
@@ -5237,7 +5143,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: ClientUpdateTime
+    /// Client timestamp of last time it sent a servermove() to the server. Used for holding off on sending movement updates to save bandwidth.
     /// </summary>
     public unsafe float ClientUpdateTime
     {
@@ -5246,7 +5152,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: MaxTimeMargin
+    /// Max time difference before detecting speedhack. . Calculated from GameInfo speedhack detection configurable settings.
     /// </summary>
     public unsafe float MaxTimeMargin
     {
@@ -5255,7 +5161,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: LastActiveTime
+    /// used to kick idlers
     /// </summary>
     public unsafe float LastActiveTime
     {
@@ -5264,7 +5170,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// IntProperty: ClientCap
+    /// Cap set by server on bandwidth from client to server in bytes/sec (only has impact if &gt;=2600)
     /// </summary>
     public unsafe int ClientCap
     {
@@ -5273,7 +5179,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: DynamicPingThreshold
+    /// ping replication and netspeed adjustment based on ping
     /// </summary>
     public unsafe float DynamicPingThreshold
     {
@@ -5282,7 +5188,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: LastPingUpdate
+    /// Client time when last ping update was sent to server.
     /// </summary>
     public unsafe float LastPingUpdate
     {
@@ -5291,7 +5197,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: LastSpeedHackLog
+    /// Last time possible speedhack was logged in server log.
     /// </summary>
     public unsafe float LastSpeedHackLog
     {
@@ -5299,15 +5205,9 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1020); }
     }
 
-    /// <summary>
-    /// StructProperty: PendingAdjustment
-    /// </summary>
     public unsafe ref BmSDK.Engine.PlayerController.FClientAdjustment PendingAdjustment
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.PlayerController.FClientAdjustment>(Ptr + 1024);
 
-    /// <summary>
-    /// IntProperty: GroundPitch
-    /// </summary>
     public unsafe int GroundPitch
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1076); }
@@ -5315,7 +5215,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ObjectProperty: CheatManager
+    /// Object within playercontroller that manages "cheat" commands
     /// </summary>
     public unsafe BmSDK.Engine.CheatManager CheatManager
     {
@@ -5324,7 +5224,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ClassProperty: CheatClass
+    /// class of my CheatManager
     /// </summary>
     public unsafe BmSDK.Class CheatClass
     {
@@ -5333,7 +5233,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ObjectProperty: PlayerInput
+    /// Object within playercontroller that manages player input.
     /// </summary>
     public unsafe BmSDK.Engine.PlayerInput PlayerInput
     {
@@ -5342,7 +5242,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ClassProperty: InputClass
+    /// class of my PlayerInput
     /// </summary>
     public unsafe BmSDK.Class InputClass
     {
@@ -5350,42 +5250,27 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1092); }
     }
 
-    /// <summary>
-    /// StructProperty: FailedPathStart
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 FailedPathStart
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 1096);
 
-    /// <summary>
-    /// ComponentProperty: CylinderComponent
-    /// </summary>
     public unsafe BmSDK.Engine.CylinderComponent CylinderComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.CylinderComponent>(Ptr + 1108); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1108); }
     }
 
-    /// <summary>
-    /// StrProperty: ForceFeedbackManagerClassName
-    /// </summary>
     public unsafe BmSDK.FString ForceFeedbackManagerClassName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 1112); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1112); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ForceFeedbackManager
-    /// </summary>
     public unsafe BmSDK.Engine.ForceFeedbackManager ForceFeedbackManager
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ForceFeedbackManager>(Ptr + 1124); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1124); }
     }
 
-    /// <summary>
-    /// ArrayProperty: Interactions
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Interaction> Interactions
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.Interaction>>(Ptr + 1128); }
@@ -5393,7 +5278,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ArrayProperty: VoiceMuteList
+    /// List of players that are explicitly muted (outside of gameplay)
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.OnlineSubsystem.FUniqueNetId> VoiceMuteList
     {
@@ -5402,7 +5287,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ArrayProperty: GameplayVoiceMuteList
+    /// List of players muted via gameplay
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.OnlineSubsystem.FUniqueNetId> GameplayVoiceMuteList
     {
@@ -5411,7 +5296,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ArrayProperty: VoicePacketFilter
+    /// The list of combined players to filter voice packets for
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.OnlineSubsystem.FUniqueNetId> VoicePacketFilter
     {
@@ -5420,7 +5305,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ArrayProperty: ConnectedPeers
+    /// List of net ids for peer connections relative to this player. If a player is missing a connected peer then voice packets are routed through server.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.PlayerController.FConnectedPeerInfo> ConnectedPeers
     {
@@ -5429,7 +5314,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ArrayProperty: BestNextHostPeers
+    /// Sorted list of peers to be the next host. Client peers will determine if they are the new host by looking at this list.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.OnlineSubsystem.FUniqueNetId> BestNextHostPeers
     {
@@ -5438,7 +5323,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ObjectProperty: MigratedSearchToJoin
+    /// Holds the migrated session sent by the new host. Client peers will join this migrated session.
     /// </summary>
     public unsafe BmSDK.Engine.OnlineGameSearch MigratedSearchToJoin
     {
@@ -5447,7 +5332,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ObjectProperty: OnlineSub
+    /// Cached online subsystem variable
     /// </summary>
     public unsafe BmSDK.Engine.OnlineSubsystem OnlineSub
     {
@@ -5456,7 +5341,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// InterfaceProperty: VoiceInterface
+    /// Cached online voice interface variable
     /// </summary>
     public unsafe BmSDK.Engine.OnlineVoiceInterface VoiceInterface
     {
@@ -5465,7 +5350,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ObjectProperty: OnlinePlayerData
+    /// The data store that holds any online player data
     /// </summary>
     public unsafe BmSDK.Engine.UIDataStore_OnlinePlayerData OnlinePlayerData
     {
@@ -5474,7 +5359,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: InteractDistance
+    /// Maximum distance to search for interactable actors
     /// </summary>
     public unsafe float InteractDistance
     {
@@ -5483,7 +5368,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// NameProperty: DelayedJoinSessionName
+    /// Used to cache the session name to join until the timer fires
     /// </summary>
     public unsafe BmSDK.FName DelayedJoinSessionName
     {
@@ -5491,56 +5376,35 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1224); }
     }
 
-    /// <summary>
-    /// ArrayProperty: InputRequests
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.PlayerController.FInputMatchRequest> InputRequests
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.PlayerController.FInputMatchRequest>>(Ptr + 1232); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1232); }
     }
 
-    /// <summary>
-    /// FloatProperty: LastBroadcastTime
-    /// </summary>
     public unsafe float LastBroadcastTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1244); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1244); }
     }
 
-    /// <summary>
-    /// InlineArray{StrProperty}: LastBroadcastString
-    /// </summary>
     public InlineArray<BmSDK.FString> LastBroadcastString => new(4, Ptr + 1248, 12, this);
 
-    /// <summary>
-    /// StrProperty: LastBroadcastString
-    /// </summary>
     public unsafe BmSDK.FString LastBroadcastString_0
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 1248); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1248); }
     }
-    /// <summary>
-    /// StrProperty: LastBroadcastString
-    /// </summary>
     public unsafe BmSDK.FString LastBroadcastString_1
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 1260); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1260); }
     }
-    /// <summary>
-    /// StrProperty: LastBroadcastString
-    /// </summary>
     public unsafe BmSDK.FString LastBroadcastString_2
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 1272); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1272); }
     }
-    /// <summary>
-    /// StrProperty: LastBroadcastString
-    /// </summary>
     public unsafe BmSDK.FString LastBroadcastString_3
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 1284); }
@@ -5548,7 +5412,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ArrayProperty: PendingMapChangeLevelNames
+    /// list of names of levels the server is in the middle of sending us for a PrepareMapChange() call
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> PendingMapChangeLevelNames
     {
@@ -5556,9 +5420,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1296); }
     }
 
-    /// <summary>
-    /// ArrayProperty: DebugTextList
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.PlayerController.FDebugTextInfo> DebugTextList
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.PlayerController.FDebugTextInfo>>(Ptr + 1308); }
@@ -5566,7 +5427,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: SpectatorCameraSpeed
+    /// How fast spectator camera is allowed to move
     /// </summary>
     public unsafe float SpectatorCameraSpeed
     {
@@ -5575,7 +5436,8 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ObjectProperty: PendingSwapConnection
+    /// this is set on the OLD PlayerController when performing a swap over a network connection so we know what connection we're waiting on acknowledgement from to finish destroying this PC (or when the connection is closed)
+    /// <br/>See: GameInfo::SwapPlayerControllers()
     /// </summary>
     public unsafe BmSDK.Engine.NetConnection PendingSwapConnection
     {
@@ -5584,7 +5446,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: MinRespawnDelay
+    /// minimum time before can respawn after dying
     /// </summary>
     public unsafe float MinRespawnDelay
     {
@@ -5593,7 +5455,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// IntProperty: MaxConcurrentHearSounds
+    /// component pooling for sounds played through PlaySound()/ClientHearSound()
     /// </summary>
     public unsafe int MaxConcurrentHearSounds
     {
@@ -5601,18 +5463,12 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1332); }
     }
 
-    /// <summary>
-    /// ArrayProperty: HearSoundActiveComponents
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.AudioComponent> HearSoundActiveComponents
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.AudioComponent>>(Ptr + 1336); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1336); }
     }
 
-    /// <summary>
-    /// ArrayProperty: HearSoundPoolComponents
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.AudioComponent> HearSoundPoolComponents
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.AudioComponent>>(Ptr + 1348); }
@@ -5620,7 +5476,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ArrayProperty: HiddenActors
+    /// the actors which the camera shouldn't see - e.g. used to hide actors which the camera penetrates
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Actor> HiddenActors
     {
@@ -5628,27 +5484,18 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1360); }
     }
 
-    /// <summary>
-    /// ArrayProperty: AmbientSoundStack
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.PlayerController.FAmbientSoundStruct> AmbientSoundStack
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.PlayerController.FAmbientSoundStruct>>(Ptr + 1372); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1372); }
     }
 
-    /// <summary>
-    /// ComponentProperty: AmbCurrentSoundPtr
-    /// </summary>
     public unsafe BmSDK.Engine.AudioComponent AmbCurrentSoundPtr
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AudioComponent>(Ptr + 1384); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1384); }
     }
 
-    /// <summary>
-    /// ComponentProperty: AmbOtherSoundPtr
-    /// </summary>
     public unsafe BmSDK.Engine.AudioComponent AmbOtherSoundPtr
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AudioComponent>(Ptr + 1388); }
@@ -5656,7 +5503,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: LastSpectatorStateSynchTime
+    /// Used to make sure the client is kept synchronized when in a spectator state
     /// </summary>
     public unsafe float LastSpectatorStateSynchTime
     {
@@ -5664,27 +5511,18 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1392); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ActiveDialogueOptions
-    /// </summary>
     public unsafe BmSDK.Engine.SeqAct_Latent ActiveDialogueOptions
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SeqAct_Latent>(Ptr + 1396); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1396); }
     }
 
-    /// <summary>
-    /// DelegateProperty: __CanUnpause__Delegate
-    /// </summary>
     public unsafe System.IntPtr __CanUnpause__Delegate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 1400); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1400); }
     }
 
-    /// <summary>
-    /// DelegateProperty: __InputMatchDelegate__Delegate
-    /// </summary>
     public unsafe System.IntPtr __InputMatchDelegate__Delegate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 1412); }

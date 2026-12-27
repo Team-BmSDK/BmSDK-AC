@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCombatMove_BatmanRedirectVenom<br/>
-/// (size = 680)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_BatmanRedirectVenom : BmSDK.BmGame.RCombatMove_BatmanRedirect, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_BatmanRedirectVenom : BmSDK.BmGame.RCombatMove_
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_SetBlockActorsOff;
-    /// <summary>
-    /// Function: SetBlockActorsOff
-    /// </summary>
     public unsafe virtual void SetBlockActorsOff()
     {
         if (__fn_SetBlockActorsOff?.IsValid != true) __fn_SetBlockActorsOff = this.FindFunction("SetBlockActorsOff", true);
@@ -92,9 +81,6 @@ public partial class RCombatMove_BatmanRedirectVenom : BmSDK.BmGame.RCombatMove_
     }
 
     private static BmSDK.FName __name_CanRedirect;
-    /// <summary>
-    /// Function: CanRedirect
-    /// </summary>
     public unsafe override bool CanRedirect()
     {
         if (__name_CanRedirect.Index == 0) __name_CanRedirect = new("CanRedirect");

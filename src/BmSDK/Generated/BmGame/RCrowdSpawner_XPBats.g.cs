@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCrowdSpawner_XPBats<br/>
-/// (size = 520)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCrowdSpawner_XPBats : BmSDK.BmGame.RCrowdSpawner, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCrowdSpawner_XPBats : BmSDK.BmGame.RCrowdSpawner, BmSDK.IG
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_SpawnAgent;
-    /// <summary>
-    /// Function: SpawnAgent
-    /// </summary>
     public unsafe override BmSDK.BmGame.RCrowdAgent SpawnAgent()
     {
         if (__name_SpawnAgent.Index == 0) __name_SpawnAgent = new("SpawnAgent");
@@ -92,9 +81,6 @@ public partial class RCrowdSpawner_XPBats : BmSDK.BmGame.RCrowdSpawner, BmSDK.IG
     }
 
     private static BmSDK.FName __name_SpawnCrowd;
-    /// <summary>
-    /// Function: SpawnCrowd
-    /// </summary>
     public unsafe override void SpawnCrowd(int NumToSpawn, int NewFlockID = default, BmSDK.BmGame.RCrowdSequence NewCrowdSequence = default)
     {
         if (__name_SpawnCrowd.Index == 0) __name_SpawnCrowd = new("SpawnCrowd");
@@ -107,18 +93,12 @@ public partial class RCrowdSpawner_XPBats : BmSDK.BmGame.RCrowdSpawner, BmSDK.IG
         return;
     }
 
-    /// <summary>
-    /// FloatProperty: AgentStageTime
-    /// </summary>
     public unsafe float AgentStageTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 512); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 512); }
     }
 
-    /// <summary>
-    /// BoolProperty: bFlyAwayWhenFinish
-    /// </summary>
     public unsafe bool bFlyAwayWhenFinish
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 516) & 1) != 0; }

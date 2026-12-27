@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: WorldInfo<br/>
-/// (size = 1944)
-/// (flags = 144705718)
+/// Actor containing all script accessible world properties.
 /// </summary>
 public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
 {
@@ -79,9 +74,6 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_ClearPhysicsPools;
-    /// <summary>
-    /// Function: ClearPhysicsPools
-    /// </summary>
     public unsafe virtual void ClearPhysicsPools()
     {
         if (__fn_ClearPhysicsPools?.IsValid != true) __fn_ClearPhysicsPools = this.FindFunction("ClearPhysicsPools", true);
@@ -100,8 +92,11 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_BeginHostMigration;
     /// <summary>
-    /// Function: BeginHostMigration
+    /// Try to start the process of host migration. This is called when server disconnect is detected. If host migration can't be started then fall back to the normal disconnect process. Also notify peers through peer net driver RPC that server connection has been lost.
     /// </summary>
+    /// <returns>
+    /// TRUE if the host migration process was initiated successfully
+    /// </returns>
     public unsafe virtual bool BeginHostMigration()
     {
         if (__fn_BeginHostMigration?.IsValid != true) __fn_BeginHostMigration = this.FindFunction("BeginHostMigration", true);
@@ -119,9 +114,9 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetWorldInfo;
-    /// <summary>
-    /// Function: GetWorldInfo
-    /// </summary>
+    /// <returns>
+    /// Allows non-actor derived classes to get access to the world info easily
+    /// </returns>
     public unsafe static BmSDK.Engine.WorldInfo GetWorldInfo()
     {
         if (__fn_GetWorldInfo?.IsValid != true) __fn_GetWorldInfo = StaticClass().DefaultObject.FindFunction("GetWorldInfo", true);
@@ -140,7 +135,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetWorldFractureSettings;
     /// <summary>
-    /// Function: GetWorldFractureSettings
+    /// Get the current fracture settings for the loaded world - handles streaming correctly.
     /// </summary>
     public unsafe virtual BmSDK.Engine.WorldInfo.FWorldFractureSettings GetWorldFractureSettings()
     {
@@ -160,7 +155,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_DoMemoryTracking;
     /// <summary>
-    /// Function: DoMemoryTracking
+    /// This function will do what ever memory tracking we have enabled. Basically there are a myriad of memory tracking/leak detection methods and this function abstracts all of that.
     /// </summary>
     public unsafe virtual void DoMemoryTracking()
     {
@@ -179,9 +174,9 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetMapName;
-    /// <summary>
-    /// Function: GetMapName
-    /// </summary>
+    /// <returns>
+    /// the name of the current map
+    /// </returns>
     public unsafe virtual BmSDK.FString GetMapName(bool bIncludePrefix = default)
     {
         if (__fn_GetMapName?.IsValid != true) __fn_GetMapName = this.FindFunction("GetMapName", true);
@@ -200,9 +195,9 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IsInSeamlessTravel;
-    /// <summary>
-    /// Function: IsInSeamlessTravel
-    /// </summary>
+    /// <returns>
+    /// whether we're currently in a seamless transition
+    /// </returns>
     public unsafe virtual bool IsInSeamlessTravel()
     {
         if (__fn_IsInSeamlessTravel?.IsValid != true) __fn_IsInSeamlessTravel = this.FindFunction("IsInSeamlessTravel", true);
@@ -221,8 +216,18 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SeamlessTravel;
     /// <summary>
-    /// Function: SeamlessTravel
+    /// seamlessly travels to the given URL by first loading the entry level in the background, switching to it, and then loading the specified level. Does not disrupt network communication or disconnet clients. You may need to implement GameInfo::GetSeamlessTravelActorList(), PlayerController::GetSeamlessTravelActorList(), GameInfo::PostSeamlessTravel(), and/or GameInfo::HandleSeamlessTravelPlayer() to handle preserving any information that should be maintained (player teams, etc)
+    /// <br/>This codepath is designed for worlds that use little or no level streaming and gametypes where the game state is reset/reloaded when transitioning. (like UT)
     /// </summary>
+    /// <param name="URL">
+    /// the URL to travel to; must be on the same server as the current URL
+    /// </param>
+    /// <param name="bAbsolute">
+    /// (opt) - if true, URL is absolute, otherwise relative
+    /// </param>
+    /// <param name="MapPackageGuid">
+    /// (opt) - the GUID of the map package to travel to - this is used to find the file when it has been autodownloaded, so it is only needed for clients
+    /// </param>
     public unsafe virtual void SeamlessTravel(BmSDK.FString URL, bool bAbsolute = default, BmSDK.GameObject.FGuid MapPackageGuid = default)
     {
         if (__fn_SeamlessTravel?.IsValid != true) __fn_SeamlessTravel = this.FindFunction("SeamlessTravel", true);
@@ -244,7 +249,9 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_CommitMapChange;
     /// <summary>
-    /// Function: CommitMapChange
+    /// actually performs the map transition prepared by PrepareMapChange()
+    /// <br/>it happens in the next tick to avoid GC issues
+    /// <br/>if a map change is being prepared but isn't ready yet, the transition code will block until it is wait until IsMapChangeReady() returns true if this is undesired behavior
     /// </summary>
     public unsafe virtual void CommitMapChange()
     {
@@ -264,7 +271,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_CancelPendingMapChange;
     /// <summary>
-    /// Function: CancelPendingMapChange
+    /// cancels pending map change (note: we can't cancel pending async loads, so this won't immediately free the memory)
     /// </summary>
     public unsafe virtual void CancelPendingMapChange()
     {
@@ -284,7 +291,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_IsMapChangeReady;
     /// <summary>
-    /// Function: IsMapChangeReady
+    /// if there is a map change being prepared, returns whether that change is ready to be committed (if no change is pending, always returns false)
     /// </summary>
     public unsafe virtual bool IsMapChangeReady()
     {
@@ -304,7 +311,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_IsPreparingMapChange;
     /// <summary>
-    /// Function: IsPreparingMapChange
+    /// returns whether there's a map change currently in progress
     /// </summary>
     public unsafe virtual bool IsPreparingMapChange()
     {
@@ -324,8 +331,11 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_PrepareMapChange;
     /// <summary>
-    /// Function: PrepareMapChange
+    /// asynchronously loads the given levels in preparation for a streaming map transition. This codepath is designed for worlds that heavily use level streaming and gametypes where the game state should be preserved through a transition.
     /// </summary>
+    /// <param name="LevelNames">
+    /// the names of the level packages to load. LevelNames[0] will be the new persistent (primary) level
+    /// </param>
     public unsafe virtual void PrepareMapChange(out BmSDK.TArray<BmSDK.FName> LevelNames, out BmSDK.TArray<BmSDK.FName> LevelsToNotMakeVisible)
     {
         if (__fn_PrepareMapChange?.IsValid != true) __fn_PrepareMapChange = this.FindFunction("PrepareMapChange", true);
@@ -346,7 +356,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_NotifyMatchStarted;
     /// <summary>
-    /// Function: NotifyMatchStarted
+    /// Called by GameInfo.StartMatch, used to notify native classes of match startup (such as Kismet).
     /// </summary>
     public unsafe virtual void NotifyMatchStarted(bool bShouldActivateLevelStartupEvents = default, bool bShouldActivateLevelBeginningEvents = default, bool bShouldActivateLevelLoadedEvents = default)
     {
@@ -369,8 +379,20 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_NavigationPointCheck;
     /// <summary>
-    /// Function: NavigationPointCheck
+    /// returns a list of NavigationPoints and ReachSpecs that intersect with the given point and extent
     /// </summary>
+    /// <param name="Point">
+    /// point to check
+    /// </param>
+    /// <param name="Extent">
+    /// box extent to check
+    /// </param>
+    /// <param name="Navs">
+    /// list of NavigationPoints that intersect
+    /// </param>
+    /// <param name="Specs">
+    /// list of ReachSpecs that intersect
+    /// </param>
     public unsafe virtual void NavigationPointCheck(System.Numerics.Vector3 Point, System.Numerics.Vector3 Extent, out BmSDK.TArray<BmSDK.Engine.NavigationPoint> Navs, out BmSDK.TArray<BmSDK.Engine.ReachSpec> Specs)
     {
         if (__fn_NavigationPointCheck?.IsValid != true) __fn_NavigationPointCheck = this.FindFunction("NavigationPointCheck", true);
@@ -393,7 +415,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
 
     private static BmSDK.FName __name_Reset;
     /// <summary>
-    /// Function: Reset
+    /// Reset actor to initial state - used when restarting level without reloading.
     /// </summary>
     public unsafe override void Reset()
     {
@@ -405,9 +427,6 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -418,9 +437,6 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PreBeginPlay;
-    /// <summary>
-    /// Function: PreBeginPlay
-    /// </summary>
     public unsafe override void PreBeginPlay()
     {
         if (__name_PreBeginPlay.Index == 0) __name_PreBeginPlay = new("PreBeginPlay");
@@ -432,8 +448,17 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ServerTravel;
     /// <summary>
-    /// Function: ServerTravel
+    /// Jumps the server to new level. If bAbsolute is true and we are using seemless traveling, we will do an absolute travel (URL will be flushed).
     /// </summary>
+    /// <param name="URL">
+    /// the URL that we are traveling to
+    /// </param>
+    /// <param name="bAbsolute">
+    /// whether we are using relative or absolute travel
+    /// </param>
+    /// <param name="bShouldSkipGameNotify">
+    /// whether to notify the clients/game or not
+    /// </param>
     public unsafe virtual void ServerTravel(BmSDK.FString URL, bool bAbsolute = default, bool bShouldSkipGameNotify = default)
     {
         if (__fn_ServerTravel?.IsValid != true) __fn_ServerTravel = this.FindFunction("ServerTravel", true);
@@ -447,9 +472,6 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_VerifyNavList;
-    /// <summary>
-    /// Function: VerifyNavList
-    /// </summary>
     public unsafe virtual void VerifyNavList()
     {
         if (__fn_VerifyNavList?.IsValid != true) __fn_VerifyNavList = this.FindFunction("VerifyNavList", true);
@@ -467,9 +489,6 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ForceGarbageCollection;
-    /// <summary>
-    /// Function: ForceGarbageCollection
-    /// </summary>
     public unsafe virtual void ForceGarbageCollection(bool bFullPurge = default)
     {
         if (__fn_ForceGarbageCollection?.IsValid != true) __fn_ForceGarbageCollection = this.FindFunction("ForceGarbageCollection", true);
@@ -489,7 +508,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_IsPlayInEditor;
     /// <summary>
-    /// Function: IsPlayInEditor
+    /// Returns whether script is executing within the editor.
     /// </summary>
     public unsafe static bool IsPlayInEditor()
     {
@@ -508,9 +527,6 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IsShippingBuild;
-    /// <summary>
-    /// Function: IsShippingBuild
-    /// </summary>
     public unsafe static bool IsShippingBuild()
     {
         if (__fn_IsShippingBuild?.IsValid != true) __fn_IsShippingBuild = StaticClass().DefaultObject.FindFunction("IsShippingBuild", true);
@@ -529,8 +545,14 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_IsConsoleBuild;
     /// <summary>
-    /// Function: IsConsoleBuild
+    /// Returns whether we are running on a console platform or on the PC.
     /// </summary>
+    /// <param name="ConsoleType">
+    /// if specified, only returns true if we're running on the specified platform
+    /// </param>
+    /// <returns>
+    /// TRUE if we're on a console, FALSE if we're running on a PC
+    /// </returns>
     public unsafe static bool IsConsoleBuild(BmSDK.Engine.WorldInfo.EConsoleType ConsoleType = default)
     {
         if (__fn_IsConsoleBuild?.IsValid != true) __fn_IsConsoleBuild = StaticClass().DefaultObject.FindFunction("IsConsoleBuild", true);
@@ -550,7 +572,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_IsDemoBuild;
     /// <summary>
-    /// Function: IsDemoBuild
+    /// True if this is a demo build.
     /// </summary>
     public unsafe static bool IsDemoBuild()
     {
@@ -570,7 +592,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetLocalURL;
     /// <summary>
-    /// Function: GetLocalURL
+    /// Return the URL of this level on the local machine.
     /// </summary>
     public unsafe virtual BmSDK.FString GetLocalURL()
     {
@@ -590,8 +612,11 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetGameSequence;
     /// <summary>
-    /// Function: GetGameSequence
+    /// Grabs the default game sequence and returns it.
     /// </summary>
+    /// <returns>
+    /// the default game sequence object
+    /// </returns>
     public unsafe virtual BmSDK.Engine.Sequence GetGameSequence()
     {
         if (__fn_GetGameSequence?.IsValid != true) __fn_GetGameSequence = this.FindFunction("GetGameSequence", true);
@@ -610,8 +635,11 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
 
     private static BmSDK.FName __name_GetGravityZ;
     /// <summary>
-    /// Function: GetGravityZ
+    /// Returns the Z component of the current world gravity and initializes it to the default gravity if called for the first time.
     /// </summary>
+    /// <returns>
+    /// Z component of current world gravity.
+    /// </returns>
     public unsafe override float GetGravityZ()
     {
         if (__name_GetGravityZ.Index == 0) __name_GetGravityZ = new("GetGravityZ");
@@ -629,9 +657,6 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_ReplicatedEvent;
-    /// <summary>
-    /// Function: ReplicatedEvent
-    /// </summary>
     public unsafe override void ReplicatedEvent(BmSDK.FName VarName)
     {
         if (__name_ReplicatedEvent.Index == 0) __name_ReplicatedEvent = new("ReplicatedEvent");
@@ -644,8 +669,14 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetNavMeshPathGoalEvaluatorFromCache;
     /// <summary>
-    /// Function: GetNavMeshPathGoalEvaluatorFromCache
+    /// Will search for an existing free Evaluator from the cache, and return it if one is found otherwise it will add a new instance to the cache and return that
     /// </summary>
+    /// <param name="GoalEvalClass">
+    /// the class of the evaluator to grab from the cache
+    /// </param>
+    /// <param name="Requestor">
+    /// the handle that needs this constraint
+    /// </param>
     public unsafe virtual BmSDK.Engine.NavMeshPathGoalEvaluator GetNavMeshPathGoalEvaluatorFromCache(BmSDK.Class GoalEvalClass, BmSDK.Engine.NavigationHandle Requestor)
     {
         if (__fn_GetNavMeshPathGoalEvaluatorFromCache?.IsValid != true) __fn_GetNavMeshPathGoalEvaluatorFromCache = this.FindFunction("GetNavMeshPathGoalEvaluatorFromCache", true);
@@ -666,8 +697,14 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetNavMeshPathConstraintFromCache;
     /// <summary>
-    /// Function: GetNavMeshPathConstraintFromCache
+    /// Will search for an existing free constraint from the cache, and return it if one is found otherwise it will add a new instance to the cache and return that
     /// </summary>
+    /// <param name="ConstraintClass">
+    /// the class of the constraint to grab from the cache
+    /// </param>
+    /// <param name="Requestor">
+    /// the handle that needs this constraint
+    /// </param>
     public unsafe virtual BmSDK.Engine.NavMeshPathConstraint GetNavMeshPathConstraintFromCache(BmSDK.Class ConstraintClass, BmSDK.Engine.NavigationHandle Requestor)
     {
         if (__fn_GetNavMeshPathConstraintFromCache?.IsValid != true) __fn_GetNavMeshPathConstraintFromCache = this.FindFunction("GetNavMeshPathConstraintFromCache", true);
@@ -688,7 +725,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ReleaseCachedConstraintsAndEvaluators;
     /// <summary>
-    /// Function: ReleaseCachedConstraintsAndEvaluators
+    /// will go through all the pools for each constraint/evaluator class that has been added so far and reset the instance index to 0 (call this after the search is complete to indicate you're done with the constraints from the pool)
     /// </summary>
     public unsafe virtual void ReleaseCachedConstraintsAndEvaluators()
     {
@@ -707,13 +744,13 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FHostMigrationState
+    /// State of host migration
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 28)]
     public partial record struct FHostMigrationState
     {
         /// <summary>
-        /// ByteProperty: HostMigrationProgress
+        /// Current progress of host migration process for client peers
         /// </summary>
         public unsafe BmSDK.Engine.WorldInfo.EHostMigrationProgress HostMigrationProgress
         {
@@ -722,7 +759,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: HostMigrationElapsedTime
+        /// Elapsed time since host migration has started. Ie. transitioned from HostMigration_None
         /// </summary>
         public unsafe float HostMigrationElapsedTime
         {
@@ -731,7 +768,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: HostMigrationTravelCountdown
+        /// Countdown begins ticking once new host has been selected. When it hits 0 then the new host will travel
         /// </summary>
         public unsafe float HostMigrationTravelCountdown
         {
@@ -740,7 +777,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StrProperty: HostMigrationTravelURL
+        /// URL to be used by the newly selected host to travel
         /// </summary>
         public unsafe BmSDK.FString HostMigrationTravelURL
         {
@@ -749,7 +786,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bHostMigrationEnabled
+        /// if TRUE then host migration is currently enabled
         /// </summary>
         public unsafe bool bHostMigrationEnabled
         {
@@ -759,26 +796,41 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: EHostMigrationProgress
+    /// Steps in host migration progression
     /// </summary>
     public enum EHostMigrationProgress : byte
     {
+        /// <summary>
+        /// Not migrating
+        /// </summary>
         HostMigration_None = 0,
+        /// <summary>
+        /// Client peer is waiting to find the new host
+        /// </summary>
         HostMigration_FindingNewHost = 1,
+        /// <summary>
+        /// Client peer is starting migration as new host
+        /// </summary>
         HostMigration_MigratingAsHost = 2,
+        /// <summary>
+        /// Client peer is starting migration as a client
+        /// </summary>
         HostMigration_MigratingAsClient = 3,
+        /// <summary>
+        /// New host has been selected and is waiting to travel. HostMigrationTravelCountdown begins
+        /// </summary>
         HostMigration_HostReadyToTravel = 4,
         HostMigration_MAX = 5,
     }
 
     /// <summary>
-    /// Struct: FNavMeshPathGoalEvaluatorCacheDatum
+    /// Path Goal evaluator pool
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FNavMeshPathGoalEvaluatorCacheDatum
     {
         /// <summary>
-        /// IntProperty: ListIdx
+        /// the current free index
         /// </summary>
         public unsafe int ListIdx
         {
@@ -787,7 +839,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ObjectProperty: List
+        /// the list of constraints
         /// </summary>
         public unsafe BmSDK.Engine.NavMeshPathGoalEvaluator List_0
         {
@@ -795,7 +847,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
         /// <summary>
-        /// ObjectProperty: List
+        /// the list of constraints
         /// </summary>
         public unsafe BmSDK.Engine.NavMeshPathGoalEvaluator List_1
         {
@@ -803,7 +855,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
         /// <summary>
-        /// ObjectProperty: List
+        /// the list of constraints
         /// </summary>
         public unsafe BmSDK.Engine.NavMeshPathGoalEvaluator List_2
         {
@@ -811,7 +863,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
         /// <summary>
-        /// ObjectProperty: List
+        /// the list of constraints
         /// </summary>
         public unsafe BmSDK.Engine.NavMeshPathGoalEvaluator List_3
         {
@@ -819,7 +871,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
         /// <summary>
-        /// ObjectProperty: List
+        /// the list of constraints
         /// </summary>
         public unsafe BmSDK.Engine.NavMeshPathGoalEvaluator List_4
         {
@@ -828,56 +880,35 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FNavMeshPathConstraintCacheDatum
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FNavMeshPathConstraintCacheDatum
     {
-        /// <summary>
-        /// IntProperty: ListIdx
-        /// </summary>
         public unsafe int ListIdx
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: List
-        /// </summary>
         public unsafe BmSDK.Engine.NavMeshPathConstraint List_0
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.NavMeshPathConstraint>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
-        /// <summary>
-        /// ObjectProperty: List
-        /// </summary>
         public unsafe BmSDK.Engine.NavMeshPathConstraint List_1
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.NavMeshPathConstraint>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
-        /// <summary>
-        /// ObjectProperty: List
-        /// </summary>
         public unsafe BmSDK.Engine.NavMeshPathConstraint List_2
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.NavMeshPathConstraint>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
-        /// <summary>
-        /// ObjectProperty: List
-        /// </summary>
         public unsafe BmSDK.Engine.NavMeshPathConstraint List_3
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.NavMeshPathConstraint>(Ptr + 16); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
-        /// <summary>
-        /// ObjectProperty: List
-        /// </summary>
         public unsafe BmSDK.Engine.NavMeshPathConstraint List_4
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.NavMeshPathConstraint>(Ptr + 20); }; }
@@ -885,14 +916,12 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FLightmassWorldInfoSettings
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 60)]
     public partial record struct FLightmassWorldInfoSettings
     {
         /// <summary>
-        /// FloatProperty: StaticLightingLevelScale
+        /// Scale of the level relative to Gears of War 2 levels.
+        /// <br/>All scale-dependent Lightmass setting defaults have been tweaked to work well in Gears 2 levels, Any levels with a different scale should use this scale to compensate.
         /// </summary>
         public unsafe float StaticLightingLevelScale
         {
@@ -901,7 +930,8 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: NumIndirectLightingBounces
+        /// Number of times light is allowed to bounce off of surfaces, starting from the light source. 0 is direct lighting only, 1 is one bounce, etc.
+        /// <br/>Bounce 1 takes the most time to calculate and contributes the most to visual quality, followed by bounce 2. Successive bounces are nearly free, but have a much lower impact.
         /// </summary>
         public unsafe int NumIndirectLightingBounces
         {
@@ -910,7 +940,8 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: EnvironmentColor
+        /// Color that rays which miss the scene will pick up.
+        /// <br/>This is effectively a light surrounding the entire level that is shadowed, but doesn't emit indirect lighting.
         /// </summary>
         public unsafe BmSDK.GameObject.FColor EnvironmentColor
         {
@@ -919,7 +950,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: EnvironmentIntensity
+        /// Scales EnvironmentColor to allow independent color and brightness controls.
         /// </summary>
         public unsafe float EnvironmentIntensity
         {
@@ -928,7 +959,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: EmissiveBoost
+        /// Scales the emissive contribution of all materials in the scene.
         /// </summary>
         public unsafe float EmissiveBoost
         {
@@ -937,7 +968,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: DiffuseBoost
+        /// Scales the diffuse contribution of all materials in the scene.
         /// </summary>
         public unsafe float DiffuseBoost
         {
@@ -946,7 +977,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: SpecularBoost
+        /// Scales the specular contribution of all materials in the scene.
         /// </summary>
         public unsafe float SpecularBoost
         {
@@ -955,7 +986,9 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: IndirectNormalInfluenceBoost
+        /// Lerp factor that controls the influence of normal maps with directional lightmaps on indirect lighting.
+        /// <br/>A value of 0 gives a physically correct distribution of light, which may result in little normal influence in areas only lit by indirect lighting, but less lightmap compression artifacts.
+        /// <br/>A value of .8 results in 80% of the lighting being redistributed in the dominant incident lighting direction, which effectively increases the per-pixel normal's influence, But causes more severe lightmap compression artifacts.
         /// </summary>
         public unsafe float IndirectNormalInfluenceBoost
         {
@@ -963,9 +996,6 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 28); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bUseNormalMapsForSimpleLightMaps
-        /// </summary>
         public unsafe bool bUseNormalMapsForSimpleLightMaps
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 32) & 1) != 0; }; }
@@ -973,7 +1003,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bUseAmbientOcclusion
+        /// If TRUE, AmbientOcclusion will be enabled.
         /// </summary>
         public unsafe bool bUseAmbientOcclusion
         {
@@ -982,7 +1012,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bEnableImageReflectionShadowing
+        /// If TRUE, Lightmass will generate static shadowing information for image reflections.
         /// </summary>
         public unsafe bool bEnableImageReflectionShadowing
         {
@@ -991,7 +1021,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: DirectIlluminationOcclusionFraction
+        /// How much of the AO to apply to direct lighting.
         /// </summary>
         public unsafe float DirectIlluminationOcclusionFraction
         {
@@ -1000,7 +1030,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: IndirectIlluminationOcclusionFraction
+        /// How much of the AO to apply to indirect lighting.
         /// </summary>
         public unsafe float IndirectIlluminationOcclusionFraction
         {
@@ -1009,7 +1039,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: OcclusionExponent
+        /// Higher exponents increase contrast.
         /// </summary>
         public unsafe float OcclusionExponent
         {
@@ -1018,7 +1048,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: FullyOccludedSamplesFraction
+        /// Fraction of samples taken that must be occluded in order to reach full occlusion.
         /// </summary>
         public unsafe float FullyOccludedSamplesFraction
         {
@@ -1027,7 +1057,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: MaxOcclusionDistance
+        /// Maximum distance for an object to cause occlusion on another object.
         /// </summary>
         public unsafe float MaxOcclusionDistance
         {
@@ -1036,7 +1066,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bVisualizeMaterialDiffuse
+        /// If TRUE, override normal direct and indirect lighting with just the exported diffuse term.
         /// </summary>
         public unsafe bool bVisualizeMaterialDiffuse
         {
@@ -1045,7 +1075,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bVisualizeAmbientOcclusion
+        /// If TRUE, override normal direct and indirect lighting with just the AO term.
         /// </summary>
         public unsafe bool bVisualizeAmbientOcclusion
         {
@@ -1055,13 +1085,13 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FScreenMessageString
+    /// Helper struct for tracking on screen messages.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 32)]
     public partial record struct FScreenMessageString
     {
         /// <summary>
-        /// StructProperty: Key
+        /// The 'key' for this message.
         /// </summary>
         public unsafe ulong Key
         {
@@ -1070,7 +1100,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StrProperty: ScreenMessage
+        /// The message to display.
         /// </summary>
         public unsafe BmSDK.FString ScreenMessage
         {
@@ -1079,7 +1109,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: DisplayColor
+        /// The color to display the message in.
         /// </summary>
         public unsafe BmSDK.GameObject.FColor DisplayColor
         {
@@ -1088,7 +1118,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: TimeToDisplay
+        /// The number of frames to display it.
         /// </summary>
         public unsafe float TimeToDisplay
         {
@@ -1097,7 +1127,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: CurrentTimeDisplayed
+        /// The number of frames it has been displayed so far.
         /// </summary>
         public unsafe float CurrentTimeDisplayed
         {
@@ -1106,9 +1136,6 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Enum: EVisibilityAggressiveness
-    /// </summary>
     public enum EVisibilityAggressiveness : byte
     {
         VIS_LeastAggressive = 0,
@@ -1118,77 +1145,53 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FWorldFractureSettings
+    /// Struct used for passing back results from GetWorldFractureSettings
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 28)]
     public partial record struct FWorldFractureSettings
     {
-        /// <summary>
-        /// FloatProperty: ChanceOfPhysicsChunkOverride
-        /// </summary>
         public unsafe float ChanceOfPhysicsChunkOverride
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bEnableChanceOfPhysicsChunkOverride
-        /// </summary>
         public unsafe bool bEnableChanceOfPhysicsChunkOverride
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 4) & 1) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 4); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bLimitExplosionChunkSize
-        /// </summary>
         public unsafe bool bLimitExplosionChunkSize
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 4) & 2) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 4); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: MaxExplosionChunkSize
-        /// </summary>
         public unsafe float MaxExplosionChunkSize
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bLimitDamageChunkSize
-        /// </summary>
         public unsafe bool bLimitDamageChunkSize
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 12) & 1) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 12); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: MaxDamageChunkSize
-        /// </summary>
         public unsafe float MaxDamageChunkSize
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 16); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
 
-        /// <summary>
-        /// IntProperty: MaxNumFacturedChunksToSpawnInAFrame
-        /// </summary>
         public unsafe int MaxNumFacturedChunksToSpawnInAFrame
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 20); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 20); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: FractureExplosionVelScale
-        /// </summary>
         public unsafe float FractureExplosionVelScale
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 24); }; }
@@ -1196,9 +1199,6 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Enum: EConsoleType
-    /// </summary>
     public enum EConsoleType : byte
     {
         CONSOLE_Any = 0,
@@ -1210,14 +1210,11 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         CONSOLE_MAX = 6,
     }
 
-    /// <summary>
-    /// Struct: FPhysXVerticalProperties
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FPhysXVerticalProperties
     {
         /// <summary>
-        /// StructProperty: Emitters
+        /// Parameters for Emitter Vertical
         /// </summary>
         public unsafe BmSDK.Engine.WorldInfo.FPhysXEmitterVerticalProperties Emitters
         {
@@ -1227,14 +1224,11 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FPhysXEmitterVerticalProperties
+    /// Parameters for emitter vertical
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FPhysXEmitterVerticalProperties
     {
-        /// <summary>
-        /// BoolProperty: bDisableLod
-        /// </summary>
         public unsafe bool bDisableLod
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 1) != 0; }; }
@@ -1242,7 +1236,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: ParticlesLodMin
+        /// Min value for particle LOD range.
         /// </summary>
         public unsafe int ParticlesLodMin
         {
@@ -1251,7 +1245,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: ParticlesLodMax
+        /// Max value for particle LOD range.
         /// </summary>
         public unsafe int ParticlesLodMax
         {
@@ -1260,7 +1254,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: PacketsPerPhysXParticleSystemMax
+        /// Limit for packets per PhysXParticleSystem. Caped to 900.
         /// </summary>
         public unsafe int PacketsPerPhysXParticleSystemMax
         {
@@ -1269,7 +1263,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bApplyCylindricalPacketCulling
+        /// Selects either cylindrical or spherical packet range culling.
         /// </summary>
         public unsafe bool bApplyCylindricalPacketCulling
         {
@@ -1278,7 +1272,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: SpawnLodVsFifoBias
+        /// Parameter for scaling spawn lod impact. 1.0: As much as possible lod through emitter spawn rate/lifetime control. 0.0: Lod constraint handled only through fifo control.
         /// </summary>
         public unsafe float SpawnLodVsFifoBias
         {
@@ -1288,13 +1282,13 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FApexModuleDestructibleSettings
+    /// APEX
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FApexModuleDestructibleSettings
     {
         /// <summary>
-        /// IntProperty: MaxChunkIslandCount
+        /// The maximum number of active PhysX actors which represent dynamic groups of chunks (islands). If a fracturing event would cause more islands to be created, then oldest islands are released and the chunks they represent destroyed. If negative the INI setting will be used instead.
         /// </summary>
         public unsafe int MaxChunkIslandCount
         {
@@ -1303,7 +1297,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: MaxRrbActorCount
+        /// Reserved for future use.
         /// </summary>
         public unsafe int MaxRrbActorCount
         {
@@ -1312,7 +1306,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: MaxChunkSeparationLOD
+        /// Every destructible asset defines a min and max lifetime, and maximum separation distance for its chunks. Chunk islands are destroyed after this time or separation from their origins. This parameter sets the lifetimes and max separations within their min-max ranges. The valid range is [0,1].
         /// </summary>
         public unsafe float MaxChunkSeparationLOD
         {
@@ -1321,7 +1315,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bOverrideMaxChunkSeparationLOD
+        /// If set, override the INI setting with Max Chunk Separation LOD in the WorldInfo properties.
         /// </summary>
         public unsafe bool bOverrideMaxChunkSeparationLOD
         {
@@ -1331,13 +1325,13 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FPhysXSceneProperties
+    /// Timings for primary and compartments.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 80)]
     public partial record struct FPhysXSceneProperties
     {
         /// <summary>
-        /// StructProperty: PrimaryScene
+        /// Timing settings for the PhysX primary scene
         /// </summary>
         public unsafe BmSDK.Engine.WorldInfo.FPhysXSimulationProperties PrimaryScene
         {
@@ -1346,7 +1340,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: CompartmentRigidBody
+        /// Timing settings for the PhysX rigid body compartment
         /// </summary>
         public unsafe BmSDK.Engine.WorldInfo.FPhysXSimulationProperties CompartmentRigidBody
         {
@@ -1355,7 +1349,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: CompartmentFluid
+        /// Timing settings for the PhysX fluid compartment
         /// </summary>
         public unsafe BmSDK.Engine.WorldInfo.FPhysXSimulationProperties CompartmentFluid
         {
@@ -1364,7 +1358,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: CompartmentCloth
+        /// Timing settings for the PhysX cloth compartment
         /// </summary>
         public unsafe BmSDK.Engine.WorldInfo.FPhysXSimulationProperties CompartmentCloth
         {
@@ -1373,7 +1367,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: CompartmentSoftBody
+        /// Timing settings for the PhysX soft body compartment
         /// </summary>
         public unsafe BmSDK.Engine.WorldInfo.FPhysXSimulationProperties CompartmentSoftBody
         {
@@ -1383,13 +1377,13 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FPhysXSimulationProperties
+    /// Parameters used for a PhysX primary scene or compartment
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FPhysXSimulationProperties
     {
         /// <summary>
-        /// BoolProperty: bUseHardware
+        /// Whether or not to put the scene (or compartment) in PhysX hardware, if available.
         /// </summary>
         public unsafe bool bUseHardware
         {
@@ -1398,7 +1392,8 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bFixedTimeStep
+        /// If true, substep sizes are fixed equal to TimeStep.
+        /// <br/>If false, substep sizes are varied to fit an integer number of times into the frame time.
         /// </summary>
         public unsafe bool bFixedTimeStep
         {
@@ -1407,7 +1402,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: TimeStep
+        /// The fixed or maximum substep size, depending on the value of bFixedTimeStep.
         /// </summary>
         public unsafe float TimeStep
         {
@@ -1415,9 +1410,6 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: MaxTimeStep
-        /// </summary>
         public unsafe float MaxTimeStep
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 8); }; }
@@ -1425,7 +1417,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: MaxSubSteps
+        /// The maximum number of substeps allowed per frame.
         /// </summary>
         public unsafe int MaxSubSteps
         {
@@ -1435,13 +1427,13 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FCompartmentRunList
+    /// For specifying which compartments should run on a given frame
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 4)]
     public partial record struct FCompartmentRunList
     {
         /// <summary>
-        /// BoolProperty: RigidBody
+        /// The rigid body compartment will run on this frame
         /// </summary>
         public unsafe bool RigidBody
         {
@@ -1450,7 +1442,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: Fluid
+        /// The fluid compartment will run on this frame
         /// </summary>
         public unsafe bool Fluid
         {
@@ -1459,7 +1451,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: Cloth
+        /// The cloth compartment will run on this frame
         /// </summary>
         public unsafe bool Cloth
         {
@@ -1468,7 +1460,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: SoftBody
+        /// The soft body compartment will run on this frame
         /// </summary>
         public unsafe bool SoftBody
         {
@@ -1478,41 +1470,29 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FNetViewer
+    /// stores information on a viewer that actors need to be checked against for relevancy
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 32)]
     public partial record struct FNetViewer
     {
-        /// <summary>
-        /// ObjectProperty: InViewer
-        /// </summary>
         public unsafe BmSDK.Engine.PlayerController InViewer
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PlayerController>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: Viewer
-        /// </summary>
         public unsafe BmSDK.Engine.Actor Viewer
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// StructProperty: ViewLocation
-        /// </summary>
         public unsafe System.Numerics.Vector3 ViewLocation
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// StructProperty: ViewDir
-        /// </summary>
         public unsafe System.Numerics.Vector3 ViewDir
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 20); }; }
@@ -1520,26 +1500,35 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Enum: ENetMode
-    /// </summary>
     public enum ENetMode : byte
     {
+        /// <summary>
+        /// Standalone game.
+        /// </summary>
         NM_Standalone = 0,
+        /// <summary>
+        /// Dedicated server, no local client.
+        /// </summary>
         NM_DedicatedServer = 1,
+        /// <summary>
+        /// Listen server.
+        /// </summary>
         NM_ListenServer = 2,
+        /// <summary>
+        /// Client only, no local server.
+        /// </summary>
         NM_Client = 3,
         NM_MAX = 4,
     }
 
     /// <summary>
-    /// StructProperty: DefaultPostProcessSettings
+    /// Default post process settings used by post processing volumes.
     /// </summary>
     public unsafe ref BmSDK.Engine.PostProcessVolume.FPostProcessSettings DefaultPostProcessSettings
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.PostProcessVolume.FPostProcessSettings>(Ptr + 444);
 
     /// <summary>
-    /// ObjectProperty: WorldPostProcessChain
+    /// The post process chain for the entire world
     /// </summary>
     public unsafe BmSDK.Engine.PostProcessChain WorldPostProcessChain
     {
@@ -1548,7 +1537,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bPersistPostProcessToNextLevel
+    /// Whether or not post process effects should persist when this level is unloaded
     /// </summary>
     public unsafe bool bPersistPostProcessToNextLevel
     {
@@ -1557,7 +1546,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bMapNeedsLightingFullyRebuilt
+    /// This is a bool on the level which is set when a light that needs to have lighting rebuilt is moved. This is then checked in CheckMap for errors to let you know that this level should have lighting rebuilt.
     /// </summary>
     public unsafe bool bMapNeedsLightingFullyRebuilt
     {
@@ -1565,9 +1554,6 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 848); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 848); }
     }
 
-    /// <summary>
-    /// BoolProperty: bMapHasDLEsOutsideOfImportanceVolume
-    /// </summary>
     public unsafe bool bMapHasDLEsOutsideOfImportanceVolume
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 848) & 4) != 0; }
@@ -1575,7 +1561,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bMapHasMultipleDominantLightsAffectingOnePrimitive
+    /// Set to true when one or primitives are affected by multiple dominant lights.
     /// </summary>
     public unsafe bool bMapHasMultipleDominantLightsAffectingOnePrimitive
     {
@@ -1584,7 +1570,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bMapHasPathingErrors
+    /// This is a bool on the level which is set when the AI detects that paths are either not set up correctly or need to be rebuilt. If set the HUD will display a warning message on the screen.
     /// </summary>
     public unsafe bool bMapHasPathingErrors
     {
@@ -1593,7 +1579,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bRequestedBlockOnAsyncLoading
+    /// Whether it was requested that the engine bring up a loading screen and block on async loading.
     /// </summary>
     public unsafe bool bRequestedBlockOnAsyncLoading
     {
@@ -1602,7 +1588,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bBegunPlay
+    /// Whether gameplay has begun.
     /// </summary>
     public unsafe bool bBegunPlay
     {
@@ -1611,7 +1597,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bPlayersOnly
+    /// Only update players.
     /// </summary>
     public unsafe bool bPlayersOnly
     {
@@ -1620,7 +1606,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bPlayersOnlyPending
+    /// Only update players. Next frame will set bPlayersOnly
     /// </summary>
     public unsafe bool bPlayersOnlyPending
     {
@@ -1629,7 +1615,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bDropDetail
+    /// frame rate is below DesiredFrameRate, so drop high detail actors
     /// </summary>
     public unsafe bool bDropDetail
     {
@@ -1638,7 +1624,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bAggressiveLOD
+    /// frame rate is well below DesiredFrameRate, so make LOD more aggressive
     /// </summary>
     public unsafe bool bAggressiveLOD
     {
@@ -1647,7 +1633,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bStartup
+    /// Starting gameplay.
     /// </summary>
     public unsafe bool bStartup
     {
@@ -1656,7 +1642,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bPathsRebuilt
+    /// True if path network is valid
     /// </summary>
     public unsafe bool bPathsRebuilt
     {
@@ -1664,9 +1650,6 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 848); var newMask = value ? (currentMask | 4096) : (currentMask & ~4096); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 848); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHasPathNodes
-    /// </summary>
     public unsafe bool bHasPathNodes
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 848) & 8192) != 0; }
@@ -1674,7 +1657,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bIsMenuLevel
+    /// That map is default map or not
     /// </summary>
     public unsafe bool bIsMenuLevel
     {
@@ -1683,7 +1666,9 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bUseConsoleInput
+    /// Bool that indicates that 'console' input is desired. This flag is mis named as it is used for a lot of gameplay related things (e.g. increasing collision size, changing vehicle turning behavior, modifying put down/up weapon speed, bot behavior)
+    /// <para/>
+    /// currently set when you are running a console build (implicitly or explicitly via ?param on the commandline)
     /// </summary>
     public unsafe bool bUseConsoleInput
     {
@@ -1692,7 +1677,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bNoDefaultInventoryForPlayer
+    /// if true, do not grant player with default inventory (presumably, the LD's will be setting it manually)
     /// </summary>
     public unsafe bool bNoDefaultInventoryForPlayer
     {
@@ -1701,7 +1686,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bNoPathWarnings
+    /// If true, don't add "no paths from" warnings to map error list in editor. Useful for maps that don't need AI support, but still have a few NavigationPoint actors in them.
     /// </summary>
     public unsafe bool bNoPathWarnings
     {
@@ -1710,7 +1695,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bHighPriorityLoading
+    /// when this flag is set, more time is allocated to background loading (replicated)
     /// </summary>
     public unsafe bool bHighPriorityLoading
     {
@@ -1719,7 +1704,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bHighPriorityLoadingLocal
+    /// copy of bHighPriorityLoading that is not replicated, for clientside-only loading operations
     /// </summary>
     public unsafe bool bHighPriorityLoadingLocal
     {
@@ -1727,9 +1712,6 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 848); var newMask = value ? (currentMask | 524288) : (currentMask & ~524288); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 848); }
     }
 
-    /// <summary>
-    /// BoolProperty: DebugMenuWantsPause
-    /// </summary>
     public unsafe bool DebugMenuWantsPause
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 848) & 1048576) != 0; }
@@ -1737,7 +1719,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bSupportDoubleBufferedPhysics
+    /// Double buffered physics compartments enabled
     /// </summary>
     public unsafe bool bSupportDoubleBufferedPhysics
     {
@@ -1746,7 +1728,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bEnableChanceOfPhysicsChunkOverride
+    /// If TRUE, uses ChanceOfPhysicsChunkOverride instead of that set in the FracturedStaticMesh.
     /// </summary>
     public unsafe bool bEnableChanceOfPhysicsChunkOverride
     {
@@ -1755,7 +1737,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bLimitExplosionChunkSize
+    /// If TRUE, limit the max dimension of the bounding box of a fracture chunk due to explosion to MaxExplosionChunkSize
     /// </summary>
     public unsafe bool bLimitExplosionChunkSize
     {
@@ -1764,7 +1746,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bLimitDamageChunkSize
+    /// If TRUE, limit the max dimension of the bounding box of a fracture chunk due to weapon damage to bLimitDamageChunkSize
     /// </summary>
     public unsafe bool bLimitDamageChunkSize
     {
@@ -1773,7 +1755,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bPrecomputeVisibility
+    /// Whether to place visibility cells inside Precomputed Visibility Volumes and along camera tracks in this level. Precomputing visibility reduces rendering thread time at the cost of some runtime memory and somewhat increased lighting build times.
     /// </summary>
     public unsafe bool bPrecomputeVisibility
     {
@@ -1782,7 +1764,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bPlaceCellsOnSurfaces
+    /// Whether to place visibility cells on shadow casting surfaces only, or everywhere inside Precomputed Visibility Volumes. Placing cells everywhere in the volumes is useful for games where the camera is not restrained to an area around the ground, But generates a lot more cells than just placing on surfaces, so build times and memory usage will increase.
     /// </summary>
     public unsafe bool bPlaceCellsOnSurfaces
     {
@@ -1790,27 +1772,18 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 848); var newMask = value ? (currentMask | 67108864) : (currentMask & ~67108864); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 848); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAllowLightEnvSphericalHarmonicLights
-    /// </summary>
     public unsafe bool bAllowLightEnvSphericalHarmonicLights
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 848) & 134217728) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 848); var newMask = value ? (currentMask | 134217728) : (currentMask & ~134217728); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 848); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAllowModulateBetterShadows
-    /// </summary>
     public unsafe bool bAllowModulateBetterShadows
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 848) & 268435456) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 848); var newMask = value ? (currentMask | 268435456) : (currentMask & ~268435456); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 848); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIncreaseFogNearPrecision
-    /// </summary>
     public unsafe bool bIncreaseFogNearPrecision
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 848) & 536870912) != 0; }
@@ -1818,7 +1791,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bUseGlobalIllumination
+    /// Whether this level should be using fully-featured global illumination. If not, it will use old-style direct lightmaps.
     /// </summary>
     public unsafe bool bUseGlobalIllumination
     {
@@ -1827,7 +1800,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bForceNoPrecomputedLighting
+    /// Whether to force lightmaps and other precomputed lighting to not be created even when the engine thinks they are needed. This is useful for improving iteration in levels with fully dynamic lighting and shadowing. Note that any lighting and shadowing interactions that are usually precomputed will be lost if this is enabled.
     /// </summary>
     public unsafe bool bForceNoPrecomputedLighting
     {
@@ -1835,9 +1808,6 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 848); var newMask = value ? (currentMask | -2147483648) : (currentMask & ~-2147483648); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 848); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSimpleLightmapsStoredInLinearSpace
-    /// </summary>
     public unsafe bool bSimpleLightmapsStoredInLinearSpace
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 852) & 1) != 0; }
@@ -1845,7 +1815,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bHaveActiveCrowd
+    /// Set if any CrowdAgents are currently spawned in this world - needs to be set when agent is spawned
     /// </summary>
     public unsafe bool bHaveActiveCrowd
     {
@@ -1853,9 +1823,6 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 852); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 852); }
     }
 
-    /// <summary>
-    /// BoolProperty: bMapAudioMode
-    /// </summary>
     public unsafe bool bMapAudioMode
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 852) & 4) != 0; }
@@ -1863,7 +1830,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bAllowHostMigration
+    /// Config if TRUE then host migration is allowed to occur
     /// </summary>
     public unsafe bool bAllowHostMigration
     {
@@ -1872,7 +1839,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: SquintModeKernelSize
+    /// Squint mode kernel size (same as DOF).
     /// </summary>
     public unsafe float SquintModeKernelSize
     {
@@ -1881,7 +1848,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: HighestPriorityPostProcessVolume
+    /// Linked list of post processing volumes, sorted in descending order of priority.
     /// </summary>
     public unsafe BmSDK.Engine.PostProcessVolume HighestPriorityPostProcessVolume
     {
@@ -1889,9 +1856,6 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 860); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ForcedActivePostProcessVolume
-    /// </summary>
     public unsafe BmSDK.Engine.PostProcessVolume ForcedActivePostProcessVolume
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PostProcessVolume>(Ptr + 864); }
@@ -1899,7 +1863,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: MassiveLODOverrideVolumes
+    /// Array of AMassiveLODOverrideVolume's in the world.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.MassiveLODOverrideVolume> MassiveLODOverrideVolumes
     {
@@ -1908,7 +1872,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: PortalVolumes
+    /// A array of portal volumes
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.PortalVolume> PortalVolumes
     {
@@ -1917,7 +1881,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: EnvironmentVolumes
+    /// An array of environment volumes
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.EnvironmentVolume> EnvironmentVolumes
     {
@@ -1926,7 +1890,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: StreamingLevels
+    /// Level collection. ULevels are referenced by FName (Package name) to avoid serialized references. Also contains offsets in world units
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.LevelStreaming> StreamingLevels
     {
@@ -1935,7 +1899,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: LastTimeUnbuiltLightingWasEncountered
+    /// Time in appSeconds unbuilt time was last encountered. 0 means not yet.
     /// </summary>
     public unsafe double LastTimeUnbuiltLightingWasEncountered
     {
@@ -1944,12 +1908,12 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// InlineArray{ObjectProperty}: BookMarks
+    /// Level bookmarks
     /// </summary>
     public InlineArray<BmSDK.Engine.BookMark> BookMarks => new(10, Ptr + 924, 4, this);
 
     /// <summary>
-    /// ObjectProperty: BookMarks
+    /// Level bookmarks
     /// </summary>
     public unsafe BmSDK.Engine.BookMark BookMarks_0
     {
@@ -1957,7 +1921,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 924); }
     }
     /// <summary>
-    /// ObjectProperty: BookMarks
+    /// Level bookmarks
     /// </summary>
     public unsafe BmSDK.Engine.BookMark BookMarks_1
     {
@@ -1965,7 +1929,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 928); }
     }
     /// <summary>
-    /// ObjectProperty: BookMarks
+    /// Level bookmarks
     /// </summary>
     public unsafe BmSDK.Engine.BookMark BookMarks_2
     {
@@ -1973,7 +1937,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 932); }
     }
     /// <summary>
-    /// ObjectProperty: BookMarks
+    /// Level bookmarks
     /// </summary>
     public unsafe BmSDK.Engine.BookMark BookMarks_3
     {
@@ -1981,7 +1945,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 936); }
     }
     /// <summary>
-    /// ObjectProperty: BookMarks
+    /// Level bookmarks
     /// </summary>
     public unsafe BmSDK.Engine.BookMark BookMarks_4
     {
@@ -1989,7 +1953,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 940); }
     }
     /// <summary>
-    /// ObjectProperty: BookMarks
+    /// Level bookmarks
     /// </summary>
     public unsafe BmSDK.Engine.BookMark BookMarks_5
     {
@@ -1997,7 +1961,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 944); }
     }
     /// <summary>
-    /// ObjectProperty: BookMarks
+    /// Level bookmarks
     /// </summary>
     public unsafe BmSDK.Engine.BookMark BookMarks_6
     {
@@ -2005,7 +1969,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 948); }
     }
     /// <summary>
-    /// ObjectProperty: BookMarks
+    /// Level bookmarks
     /// </summary>
     public unsafe BmSDK.Engine.BookMark BookMarks_7
     {
@@ -2013,7 +1977,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 952); }
     }
     /// <summary>
-    /// ObjectProperty: BookMarks
+    /// Level bookmarks
     /// </summary>
     public unsafe BmSDK.Engine.BookMark BookMarks_8
     {
@@ -2021,7 +1985,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 956); }
     }
     /// <summary>
-    /// ObjectProperty: BookMarks
+    /// Level bookmarks
     /// </summary>
     public unsafe BmSDK.Engine.BookMark BookMarks_9
     {
@@ -2030,12 +1994,12 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// InlineArray{ObjectProperty}: KismetBookMarks
+    /// Kismet bookmarks
     /// </summary>
     public InlineArray<BmSDK.Engine.KismetBookMark> KismetBookMarks => new(10, Ptr + 964, 4, this);
 
     /// <summary>
-    /// ObjectProperty: KismetBookMarks
+    /// Kismet bookmarks
     /// </summary>
     public unsafe BmSDK.Engine.KismetBookMark KismetBookMarks_0
     {
@@ -2043,7 +2007,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 964); }
     }
     /// <summary>
-    /// ObjectProperty: KismetBookMarks
+    /// Kismet bookmarks
     /// </summary>
     public unsafe BmSDK.Engine.KismetBookMark KismetBookMarks_1
     {
@@ -2051,7 +2015,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 968); }
     }
     /// <summary>
-    /// ObjectProperty: KismetBookMarks
+    /// Kismet bookmarks
     /// </summary>
     public unsafe BmSDK.Engine.KismetBookMark KismetBookMarks_2
     {
@@ -2059,7 +2023,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 972); }
     }
     /// <summary>
-    /// ObjectProperty: KismetBookMarks
+    /// Kismet bookmarks
     /// </summary>
     public unsafe BmSDK.Engine.KismetBookMark KismetBookMarks_3
     {
@@ -2067,7 +2031,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 976); }
     }
     /// <summary>
-    /// ObjectProperty: KismetBookMarks
+    /// Kismet bookmarks
     /// </summary>
     public unsafe BmSDK.Engine.KismetBookMark KismetBookMarks_4
     {
@@ -2075,7 +2039,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 980); }
     }
     /// <summary>
-    /// ObjectProperty: KismetBookMarks
+    /// Kismet bookmarks
     /// </summary>
     public unsafe BmSDK.Engine.KismetBookMark KismetBookMarks_5
     {
@@ -2083,7 +2047,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 984); }
     }
     /// <summary>
-    /// ObjectProperty: KismetBookMarks
+    /// Kismet bookmarks
     /// </summary>
     public unsafe BmSDK.Engine.KismetBookMark KismetBookMarks_6
     {
@@ -2091,7 +2055,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 988); }
     }
     /// <summary>
-    /// ObjectProperty: KismetBookMarks
+    /// Kismet bookmarks
     /// </summary>
     public unsafe BmSDK.Engine.KismetBookMark KismetBookMarks_7
     {
@@ -2099,7 +2063,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 992); }
     }
     /// <summary>
-    /// ObjectProperty: KismetBookMarks
+    /// Kismet bookmarks
     /// </summary>
     public unsafe BmSDK.Engine.KismetBookMark KismetBookMarks_8
     {
@@ -2107,7 +2071,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 996); }
     }
     /// <summary>
-    /// ObjectProperty: KismetBookMarks
+    /// Kismet bookmarks
     /// </summary>
     public unsafe BmSDK.Engine.KismetBookMark KismetBookMarks_9
     {
@@ -2116,7 +2080,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: ClipPadEntries
+    /// Clip pad entries
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ClipPadEntry> ClipPadEntries
     {
@@ -2125,7 +2089,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: TimeDilation
+    /// Normally 1 - scales real time passage.
     /// </summary>
     public unsafe float TimeDilation
     {
@@ -2134,7 +2098,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: DemoPlayTimeDilation
+    /// additional TimeDilation applied only during demo playback
     /// </summary>
     public unsafe float DemoPlayTimeDilation
     {
@@ -2143,7 +2107,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: TimeSeconds
+    /// Time in seconds since level began play, but IS paused when the game is paused, and IS dilated/clamped.
     /// </summary>
     public unsafe float TimeSeconds
     {
@@ -2152,7 +2116,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: RealTimeSeconds
+    /// Time in seconds since level began play, but is NOT paused when the game is paused, and is NOT dilated/clamped.
     /// </summary>
     public unsafe float RealTimeSeconds
     {
@@ -2161,7 +2125,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: AudioTimeSeconds
+    /// Time in seconds since level began play, but IS paused when the game is paused, and is NOT dilated/clamped.
     /// </summary>
     public unsafe float AudioTimeSeconds
     {
@@ -2170,7 +2134,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: DeltaSeconds
+    /// Frame delta time in seconds adjusted by e.g. time dilation.
     /// </summary>
     public unsafe float DeltaSeconds
     {
@@ -2179,7 +2143,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: PauseDelay
+    /// time at which to start pause
     /// </summary>
     public unsafe float PauseDelay
     {
@@ -2188,7 +2152,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: RealTimeToUnPause
+    /// If non-zero, when RealTimeSeconds reaches this, unpause the game.
     /// </summary>
     public unsafe float RealTimeToUnPause
     {
@@ -2196,9 +2160,6 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1044); }
     }
 
-    /// <summary>
-    /// FloatProperty: SubtitleTimeSeconds
-    /// </summary>
     public unsafe float SubtitleTimeSeconds
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1048); }
@@ -2206,7 +2167,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: Pauser
+    /// If paused, name of person pausing the game.
     /// </summary>
     public unsafe BmSDK.Engine.PlayerReplicationInfo Pauser
     {
@@ -2215,7 +2176,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StrProperty: VisibleGroups
+    /// List of the group names which were checked when the level was last saved
     /// </summary>
     public unsafe BmSDK.FString VisibleGroups
     {
@@ -2223,54 +2184,36 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1056); }
     }
 
-    /// <summary>
-    /// StrProperty: SelectedGroups
-    /// </summary>
     public unsafe BmSDK.FString SelectedGroups
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 1068); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1068); }
     }
 
-    /// <summary>
-    /// ObjectProperty: DefaultTexture
-    /// </summary>
     public unsafe BmSDK.Engine.Texture2D DefaultTexture
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Texture2D>(Ptr + 1080); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1080); }
     }
 
-    /// <summary>
-    /// ObjectProperty: WireframeTexture
-    /// </summary>
     public unsafe BmSDK.Engine.Texture2D WireframeTexture
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Texture2D>(Ptr + 1084); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1084); }
     }
 
-    /// <summary>
-    /// ObjectProperty: WhiteSquareTexture
-    /// </summary>
     public unsafe BmSDK.Engine.Texture2D WhiteSquareTexture
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Texture2D>(Ptr + 1088); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1088); }
     }
 
-    /// <summary>
-    /// ObjectProperty: LargeVertex
-    /// </summary>
     public unsafe BmSDK.Engine.Texture2D LargeVertex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Texture2D>(Ptr + 1092); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1092); }
     }
 
-    /// <summary>
-    /// ObjectProperty: BSPVertex
-    /// </summary>
     public unsafe BmSDK.Engine.Texture2D BSPVertex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Texture2D>(Ptr + 1096); }
@@ -2278,7 +2221,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: DeferredExecs
+    /// This is the array of string which will be called after a tick has occurred. This allows functions which GC and/or delete objects to be executed from .uc land!
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> DeferredExecs
     {
@@ -2286,18 +2229,12 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1100); }
     }
 
-    /// <summary>
-    /// ObjectProperty: GRI
-    /// </summary>
     public unsafe BmSDK.Engine.GameReplicationInfo GRI
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.GameReplicationInfo>(Ptr + 1112); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1112); }
     }
 
-    /// <summary>
-    /// ByteProperty: NetMode
-    /// </summary>
     public unsafe BmSDK.Engine.WorldInfo.ENetMode NetMode
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.WorldInfo.ENetMode>(Ptr + 1116); }
@@ -2305,7 +2242,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ByteProperty: NextTravelType
+    /// The type of travel to perform next when doing a server travel
     /// </summary>
     public unsafe BmSDK.Engine.Actor.ETravelType NextTravelType
     {
@@ -2314,7 +2251,8 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ByteProperty: VisibilityAggressiveness
+    /// Determines how aggressive precomputed visibility should be.
+    /// <br/>More aggressive settings cull more objects but also cause more visibility errors like popping.
     /// </summary>
     public unsafe BmSDK.Engine.WorldInfo.EVisibilityAggressiveness VisibilityAggressiveness
     {
@@ -2323,7 +2261,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ByteProperty: LevelLightingQuality
+    /// The lighting quality the level was last built with
     /// </summary>
     public unsafe BmSDK.Engine.EngineTypes.ELightingBuildQuality LevelLightingQuality
     {
@@ -2332,7 +2270,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StrProperty: ComputerName
+    /// Machine's name according to the OS.
     /// </summary>
     public unsafe BmSDK.FString ComputerName
     {
@@ -2341,7 +2279,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StrProperty: EngineVersion
+    /// Engine version.
     /// </summary>
     public unsafe BmSDK.FString EngineVersion
     {
@@ -2350,7 +2288,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StrProperty: MinNetVersion
+    /// Min engine version that is net compatible.
     /// </summary>
     public unsafe BmSDK.FString MinNetVersion
     {
@@ -2358,9 +2296,6 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1144); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Game
-    /// </summary>
     public unsafe BmSDK.Engine.GameInfo Game
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.GameInfo>(Ptr + 1156); }
@@ -2368,7 +2303,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: StallZ
+    /// vehicles stall if they reach this
     /// </summary>
     public unsafe float StallZ
     {
@@ -2377,7 +2312,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: WorldGravityZ
+    /// current gravity actually being used
     /// </summary>
     public unsafe float WorldGravityZ
     {
@@ -2386,7 +2321,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: DefaultGravityZ
+    /// default gravity (game specific) - set in defaultgame.ini
     /// </summary>
     public unsafe float DefaultGravityZ
     {
@@ -2395,7 +2330,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: GlobalGravityZ
+    /// optional level specific gravity override set by level designer
     /// </summary>
     public unsafe float GlobalGravityZ
     {
@@ -2404,7 +2339,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: RBPhysicsGravityScaling
+    /// used to scale gravity for rigid body physics
     /// </summary>
     public unsafe float RBPhysicsGravityScaling
     {
@@ -2412,54 +2347,36 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1176); }
     }
 
-    /// <summary>
-    /// ObjectProperty: NavigationPointList
-    /// </summary>
     public unsafe BmSDK.Engine.NavigationPoint NavigationPointList
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.NavigationPoint>(Ptr + 1180); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1180); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ControllerList
-    /// </summary>
     public unsafe BmSDK.Engine.Controller ControllerList
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Controller>(Ptr + 1184); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1184); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PawnList
-    /// </summary>
     public unsafe BmSDK.Engine.Pawn PawnList
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Pawn>(Ptr + 1188); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1188); }
     }
 
-    /// <summary>
-    /// ObjectProperty: CoverList
-    /// </summary>
     public unsafe BmSDK.Engine.CoverLink CoverList
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.CoverLink>(Ptr + 1192); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1192); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PylonList
-    /// </summary>
     public unsafe BmSDK.Engine.Pylon PylonList
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Pylon>(Ptr + 1196); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1196); }
     }
 
-    /// <summary>
-    /// FloatProperty: MoveRepSize
-    /// </summary>
     public unsafe float MoveRepSize
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1200); }
@@ -2467,7 +2384,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: ReplicationViewers
+    /// valid only during replication - information about the player(s) being replicated to (there could be more than one in the case of a splitscreen client)
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.WorldInfo.FNetViewer> ReplicationViewers
     {
@@ -2475,18 +2392,12 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1204); }
     }
 
-    /// <summary>
-    /// StrProperty: NextURL
-    /// </summary>
     public unsafe BmSDK.FString NextURL
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 1216); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1216); }
     }
 
-    /// <summary>
-    /// FloatProperty: NextSwitchCountdown
-    /// </summary>
     public unsafe float NextSwitchCountdown
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1228); }
@@ -2494,7 +2405,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: PackedLightAndShadowMapTextureSize
+    /// Maximum size of textures for packed light and shadow maps
     /// </summary>
     public unsafe int PackedLightAndShadowMapTextureSize
     {
@@ -2503,13 +2414,13 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: DefaultColorScale
+    /// Default color scale for the level
     /// </summary>
     public unsafe ref System.Numerics.Vector3 DefaultColorScale
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 1236);
 
     /// <summary>
-    /// ArrayProperty: GameTypesSupportedOnThisMap
+    /// This is the list of GameTypes which this map can support. This is used for SeekFree loading code so the map has a reference to the game type it will be played with so it can cook all of the specific assets
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Class> GameTypesSupportedOnThisMap
     {
@@ -2518,7 +2429,8 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ClassProperty: GameTypeForPIE
+    /// This is the gametype that should be used when starting the map in PIE.
+    /// <br/>Note: if this value is not NULL it will override the DefaultGameType value when running PIE
     /// </summary>
     public unsafe BmSDK.Class GameTypeForPIE
     {
@@ -2527,7 +2439,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: ClientDestroyedActorContent
+    /// list of objects referenced by Actors that will be destroyed by the client on load (because they have bStatic and bNoDelete == false) this is so that they will persist in memory on the client in case the server needs to replicate them (generated at editor time so that server and client memory usage is more consistent)
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.GameObject> ClientDestroyedActorContent
     {
@@ -2536,7 +2448,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: PreparingLevelNames
+    /// array of levels that were loaded into this map via PrepareMapChange() / CommitMapChange() (to inform newly joining clients)
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> PreparingLevelNames
     {
@@ -2544,18 +2456,12 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1276); }
     }
 
-    /// <summary>
-    /// NameProperty: CommittedPersistentLevelName
-    /// </summary>
     public unsafe BmSDK.FName CommittedPersistentLevelName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 1288); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1288); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PersistentMapForcedObjects
-    /// </summary>
     public unsafe BmSDK.Engine.ObjectReferencer PersistentMapForcedObjects
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ObjectReferencer>(Ptr + 1296); }
@@ -2563,7 +2469,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StrProperty: Title
+    /// title of the map displayed in the UI
     /// </summary>
     public unsafe BmSDK.FString Title
     {
@@ -2572,7 +2478,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: MyMapInfo
+    /// game specific map information - access through GetMapInfo()/SetMapInfo()
     /// </summary>
     public unsafe BmSDK.Engine.MapInfo MyMapInfo
     {
@@ -2580,27 +2486,18 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1312); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ParticleAttractorComponents
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.RParticleAttractorComponent> ParticleAttractorComponents
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.RParticleAttractorComponent>>(Ptr + 1316); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1316); }
     }
 
-    /// <summary>
-    /// StrProperty: SetFlagsInPIE
-    /// </summary>
     public unsafe BmSDK.FString SetFlagsInPIE
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 1328); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1328); }
     }
 
-    /// <summary>
-    /// NameProperty: PlayerCharacterName
-    /// </summary>
     public unsafe BmSDK.FName PlayerCharacterName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 1340); }
@@ -2608,7 +2505,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StrProperty: EmitterPoolClassPath
+    /// particle emitter pool for gameplay effects that are spawned independent of their owning Actor
     /// </summary>
     public unsafe BmSDK.FString EmitterPoolClassPath
     {
@@ -2616,9 +2513,6 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1348); }
     }
 
-    /// <summary>
-    /// ObjectProperty: MyEmitterPool
-    /// </summary>
     public unsafe BmSDK.Engine.EmitterPool MyEmitterPool
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.EmitterPool>(Ptr + 1360); }
@@ -2626,7 +2520,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StrProperty: DecalManagerClassPath
+    /// decal pool and lifetime manager
     /// </summary>
     public unsafe BmSDK.FString DecalManagerClassPath
     {
@@ -2634,9 +2528,6 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1364); }
     }
 
-    /// <summary>
-    /// ObjectProperty: MyDecalManager
-    /// </summary>
     public unsafe BmSDK.Engine.DecalManager MyDecalManager
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.DecalManager>(Ptr + 1376); }
@@ -2644,7 +2535,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StrProperty: FractureManagerClassPath
+    /// fractured mesh manager
     /// </summary>
     public unsafe BmSDK.FString FractureManagerClassPath
     {
@@ -2652,9 +2543,6 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1380); }
     }
 
-    /// <summary>
-    /// ObjectProperty: MyFractureManager
-    /// </summary>
     public unsafe BmSDK.Engine.FractureManager MyFractureManager
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.FractureManager>(Ptr + 1392); }
@@ -2662,7 +2550,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StrProperty: ParticleEventManagerClassPath
+    /// Particle event manager
     /// </summary>
     public unsafe BmSDK.FString ParticleEventManagerClassPath
     {
@@ -2670,9 +2558,6 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1396); }
     }
 
-    /// <summary>
-    /// ObjectProperty: MyParticleEventManager
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleEventManager MyParticleEventManager
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleEventManager>(Ptr + 1408); }
@@ -2680,7 +2565,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: MaxPhysicsDeltaTime
+    /// The maximum frame time allowed for physics calculations
     /// </summary>
     public unsafe float MaxPhysicsDeltaTime
     {
@@ -2689,7 +2574,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: MaxPhysicsSubsteps
+    /// The maximum number of substeps allowed in any physics scene/partition.
     /// </summary>
     public unsafe int MaxPhysicsSubsteps
     {
@@ -2698,13 +2583,13 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: PhysicsProperties
+    /// Timing parameters for the scene, primary and compartments.
     /// </summary>
     public unsafe ref BmSDK.Engine.WorldInfo.FPhysXSceneProperties PhysicsProperties
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.WorldInfo.FPhysXSceneProperties>(Ptr + 1420);
 
     /// <summary>
-    /// ArrayProperty: CompartmentRunFrames
+    /// Which compartments run on which frames (list is cyclic). An empty list means all compartments run on all frames.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.WorldInfo.FCompartmentRunList> CompartmentRunFrames
     {
@@ -2713,7 +2598,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: DefaultSkinWidth
+    /// Default skin width
     /// </summary>
     public unsafe float DefaultSkinWidth
     {
@@ -2722,7 +2607,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: ApexLODResourceBudget
+    /// Global APEX resource budget override. If negative the INI setting will be used instead.
     /// </summary>
     public unsafe float ApexLODResourceBudget
     {
@@ -2730,14 +2615,11 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1516); }
     }
 
-    /// <summary>
-    /// StructProperty: DestructibleSettings
-    /// </summary>
     public unsafe ref BmSDK.Engine.WorldInfo.FApexModuleDestructibleSettings DestructibleSettings
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.WorldInfo.FApexModuleDestructibleSettings>(Ptr + 1520);
 
     /// <summary>
-    /// ObjectProperty: EmitterVertical
+    /// Verticals
     /// </summary>
     public unsafe BmSDK.Engine.PhysicsLODVerticalEmitter EmitterVertical
     {
@@ -2746,13 +2628,13 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: VerticalProperties
+    /// Vertical parameters.
     /// </summary>
     public unsafe ref BmSDK.Engine.WorldInfo.FPhysXVerticalProperties VerticalProperties
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.WorldInfo.FPhysXVerticalProperties>(Ptr + 1540);
 
     /// <summary>
-    /// FloatProperty: ChanceOfPhysicsChunkOverride
+    /// Allows global override of the ChanceOfPhysicsChunk setting.
     /// </summary>
     public unsafe float ChanceOfPhysicsChunkOverride
     {
@@ -2761,7 +2643,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: MaxExplosionChunkSize
+    /// Max dimension of the bounding box of a fracture chunk due to explosion.
     /// </summary>
     public unsafe float MaxExplosionChunkSize
     {
@@ -2770,7 +2652,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: MaxDamageChunkSize
+    /// Max dimension of the bounding box of a fracture chunk due to weapon damage.
     /// </summary>
     public unsafe float MaxDamageChunkSize
     {
@@ -2779,7 +2661,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: FractureExplosionVelScale
+    /// Scaling for chunk thrown out during explosion on a fractured mesh
     /// </summary>
     public unsafe float FractureExplosionVelScale
     {
@@ -2788,7 +2670,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: MaxNumFacturedChunksToSpawnInAFrame
+    /// Max number of Fractured Chunks to Spawn in a frame.
     /// </summary>
     public unsafe int MaxNumFacturedChunksToSpawnInAFrame
     {
@@ -2797,7 +2679,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: NumFacturedChunksSpawnedThisFrame
+    /// Number of chunks already spawned this frame
     /// </summary>
     public unsafe int NumFacturedChunksSpawnedThisFrame
     {
@@ -2806,7 +2688,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: FracturedMeshWeaponDamage
+    /// How much damage weapons do to fractured static meshes.
     /// </summary>
     public unsafe float FracturedMeshWeaponDamage
     {
@@ -2815,7 +2697,8 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: VisibilityCellSize
+    /// World space size of precomputed visibility cells in x and y.
+    /// <br/>Smaller sizes produce more effective occlusion culling at the cost of increased runtime memory usage and lighting build times.
     /// </summary>
     public unsafe int VisibilityCellSize
     {
@@ -2824,7 +2707,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: CharacterLitIndirectBrightness
+    /// Brightness applied to the indirect lighting of character light environments that are lit by any dominant light.
     /// </summary>
     public unsafe float CharacterLitIndirectBrightness
     {
@@ -2833,7 +2716,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: CharacterLitIndirectContrastFactor
+    /// Contrast factor applied to the indirect lighting of character light environments that are lit by any dominant light.
     /// </summary>
     public unsafe float CharacterLitIndirectContrastFactor
     {
@@ -2842,7 +2725,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: CharacterShadowedIndirectBrightness
+    /// Brightness applied to the indirect lighting of character light environments that are shadowed by all dominant lights.
     /// </summary>
     public unsafe float CharacterShadowedIndirectBrightness
     {
@@ -2851,7 +2734,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: CharacterShadowedIndirectContrastFactor
+    /// Contrast factor applied to the indirect lighting of character light environments that are shadowed by all dominant lights.
     /// </summary>
     public unsafe float CharacterShadowedIndirectContrastFactor
     {
@@ -2860,7 +2743,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: CharacterLightingContrastFactor
+    /// Increases the contrast of light environment lighting on characters by scaling up the brightest directions and scaling down the rest by this factor. Note that this setting only affects light environments completely in shadow from all dominant lights.
     /// </summary>
     public unsafe float CharacterLightingContrastFactor
     {
@@ -2869,7 +2752,9 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: ImageReflectionEnvironmentTexture
+    /// Panoramic environment texture for image reflections.
+    /// <br/>The texture should be laid out so that the horizon is along the bottom (v = 0) and straight up in world space is along the top (v = 1).
+    /// <br/>The u direction of the texture then corresponds to rotation around the Z world axis.
     /// </summary>
     public unsafe BmSDK.Engine.Texture2D ImageReflectionEnvironmentTexture
     {
@@ -2878,13 +2763,13 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: ImageReflectionEnvironmentColor
+    /// Color to be multiplied against ImageReflectionEnvironmentTexture. Alpha controls brightness.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FLinearColor ImageReflectionEnvironmentColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FLinearColor>(Ptr + 1620);
 
     /// <summary>
-    /// FloatProperty: ImageReflectionEnvironmentRotation
+    /// Angle to rotate the environment texture around the world Z axis, in degrees.
     /// </summary>
     public unsafe float ImageReflectionEnvironmentRotation
     {
@@ -2893,13 +2778,13 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: ScreenMessages
+    /// A collection of messages to display on-screen.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FMap_Mirror ScreenMessages
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FMap_Mirror>(Ptr + 1640);
 
     /// <summary>
-    /// ArrayProperty: PriorityScreenMessages
+    /// A collection of messages to display on-screen.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.WorldInfo.FScreenMessageString> PriorityScreenMessages
     {
@@ -2908,7 +2793,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: MaxTrianglesPerLeaf
+    /// The number of triangles per leaf of the kdop tree in lightmass
     /// </summary>
     public unsafe int MaxTrianglesPerLeaf
     {
@@ -2916,39 +2801,24 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1712); }
     }
 
-    /// <summary>
-    /// ComponentProperty: InteractionManager
-    /// </summary>
     public unsafe BmSDK.Engine.RInteractionManager InteractionManager
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RInteractionManager>(Ptr + 1716); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1716); }
     }
 
-    /// <summary>
-    /// StructProperty: PlayerLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 PlayerLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 1720);
 
-    /// <summary>
-    /// StructProperty: LightmassSettings
-    /// </summary>
     public unsafe ref BmSDK.Engine.WorldInfo.FLightmassWorldInfoSettings LightmassSettings
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.WorldInfo.FLightmassWorldInfoSettings>(Ptr + 1732);
 
-    /// <summary>
-    /// MapProperty: NavMeshPathConstraintCache
-    /// </summary>
     public unsafe BmSDK.TMap<object, object> /* TODO */ NavMeshPathConstraintCache
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TMap<object, object> /* TODO */>(Ptr + 1792); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1792); }
     }
 
-    /// <summary>
-    /// MapProperty: NavMeshPathGoalEvaluatorCache
-    /// </summary>
     public unsafe BmSDK.TMap<object, object> /* TODO */ NavMeshPathGoalEvaluatorCache
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TMap<object, object> /* TODO */>(Ptr + 1852); }
@@ -2956,13 +2826,13 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: PeerHostMigration
+    /// Info relevant to migrating a client peer to new host
     /// </summary>
     public unsafe ref BmSDK.Engine.WorldInfo.FHostMigrationState PeerHostMigration
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.WorldInfo.FHostMigrationState>(Ptr + 1912);
 
     /// <summary>
-    /// FloatProperty: HostMigrationTimeout
+    /// Started as soon as a client peer disconnects. If migration does succeed within this time then fall back to server disconnect failure
     /// </summary>
     public unsafe float HostMigrationTimeout
     {

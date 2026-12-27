@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: KAssetSpawnable<br/>
-/// (size = 456)
-/// (flags = 8388626)
+/// Version of KAsset that can be dynamically spawned and destroyed during gameplay
 /// </summary>
 public partial class KAssetSpawnable : BmSDK.Engine.KAsset, BmSDK.IGameObject
 {

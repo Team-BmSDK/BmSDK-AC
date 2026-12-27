@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: PostProcessChain<br/>
-/// (size = 56)
-/// (flags = 134217874)
-/// </summary>
 public partial class PostProcessChain : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,7 +72,7 @@ public partial class PostProcessChain : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_FindPostProcessEffect;
     /// <summary>
-    /// Function: FindPostProcessEffect
+    /// Returns the index of the named post process effect, None if not found.
     /// </summary>
     public unsafe virtual BmSDK.Engine.PostProcessEffect FindPostProcessEffect(BmSDK.FName EffectName)
     {
@@ -100,7 +92,7 @@ public partial class PostProcessChain : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: Effects
+    /// Post process effects active in this chain. Rendered in order
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.PostProcessEffect> Effects
     {

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAEC_Casualty_Sub_TerrorCas<br/>
-/// (size = 460)
-/// (flags = 8388626)
-/// </summary>
 public partial class RAEC_Casualty_Sub_TerrorCas : BmSDK.BmGame.RAEC_Casualty_Sub_Solo, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RAEC_Casualty_Sub_TerrorCas : BmSDK.BmGame.RAEC_Casualty_Su
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PlayDiscoverBark;
-    /// <summary>
-    /// Function: PlayDiscoverBark
-    /// </summary>
     public unsafe override void PlayDiscoverBark()
     {
         if (__name_PlayDiscoverBark.Index == 0) __name_PlayDiscoverBark = new("PlayDiscoverBark");
@@ -92,9 +81,6 @@ public partial class RAEC_Casualty_Sub_TerrorCas : BmSDK.BmGame.RAEC_Casualty_Su
     }
 
     private static BmSDK.FName __name_AssignCasualty;
-    /// <summary>
-    /// Function: AssignCasualty
-    /// </summary>
     public unsafe override void AssignCasualty(BmSDK.BmGame.RPawnVillain NewCas)
     {
         if (__name_AssignCasualty.Index == 0) __name_AssignCasualty = new("AssignCasualty");

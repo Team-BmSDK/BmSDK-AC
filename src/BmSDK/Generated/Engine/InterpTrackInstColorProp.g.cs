@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: InterpTrackInstColorProp<br/>
-/// (size = 60)
-/// (flags = 134217874)
-/// </summary>
 public partial class InterpTrackInstColorProp : BmSDK.Engine.InterpTrackInstProperty, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class InterpTrackInstColorProp : BmSDK.Engine.InterpTrackInstProp
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: ColorProp
+    /// Pointer to color property in TrackObject.
     /// </summary>
     public unsafe System.IntPtr ColorProp
     {
@@ -88,7 +80,7 @@ public partial class InterpTrackInstColorProp : BmSDK.Engine.InterpTrackInstProp
     }
 
     /// <summary>
-    /// StructProperty: ResetColor
+    /// Saved value for restoring state when exiting Matinee.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FColor ResetColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 56);

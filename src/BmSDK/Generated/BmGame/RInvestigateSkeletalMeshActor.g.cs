@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RInvestigateSkeletalMeshActor<br/>
-/// (size = 556)
-/// (flags = 142606994)
-/// </summary>
 public partial class RInvestigateSkeletalMeshActor : BmSDK.BmGame.RSkeletalMeshActor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RInvestigateSkeletalMeshActor : BmSDK.BmGame.RSkeletalMeshA
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -92,9 +81,6 @@ public partial class RInvestigateSkeletalMeshActor : BmSDK.BmGame.RSkeletalMeshA
     }
 
     private static BmSDK.Function __fn_HasActiveInvestigateInfoWithFlagCheck;
-    /// <summary>
-    /// Function: HasActiveInvestigateInfoWithFlagCheck
-    /// </summary>
     public unsafe virtual bool HasActiveInvestigateInfoWithFlagCheck()
     {
         if (__fn_HasActiveInvestigateInfoWithFlagCheck?.IsValid != true) __fn_HasActiveInvestigateInfoWithFlagCheck = this.FindFunction("HasActiveInvestigateInfoWithFlagCheck", true);
@@ -104,42 +90,27 @@ public partial class RInvestigateSkeletalMeshActor : BmSDK.BmGame.RSkeletalMeshA
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// ObjectProperty: XrayMat
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface XrayMat
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 528); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 528); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ThermalMat
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface ThermalMat
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 532); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 532); }
     }
 
-    /// <summary>
-    /// ObjectProperty: InvestigateMat
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface InvestigateMat
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 536); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 536); }
     }
 
-    /// <summary>
-    /// StructProperty: InvestigateOffset
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 InvestigateOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 540);
 
-    /// <summary>
-    /// BoolProperty: bThroughWalls
-    /// </summary>
     public unsafe bool bThroughWalls
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 552) & 1) != 0; }

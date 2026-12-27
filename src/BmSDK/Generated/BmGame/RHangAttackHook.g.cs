@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RHangAttackHook<br/>
-/// (size = 944)
-/// (flags = 2155872786)
-/// </summary>
 public partial class RHangAttackHook : BmSDK.BmGame.RHidePoint, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RHangAttackHook : BmSDK.BmGame.RHidePoint, BmSDK.IGameObjec
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_LeaveHangPoint;
-    /// <summary>
-    /// Function: LeaveHangPoint
-    /// </summary>
     public unsafe virtual void LeaveHangPoint()
     {
         if (__name_LeaveHangPoint.Index == 0) __name_LeaveHangPoint = new("LeaveHangPoint");
@@ -92,9 +81,6 @@ public partial class RHangAttackHook : BmSDK.BmGame.RHidePoint, BmSDK.IGameObjec
     }
 
     private static BmSDK.FName __name_MovePawnTo;
-    /// <summary>
-    /// Function: MovePawnTo
-    /// </summary>
     public unsafe override void MovePawnTo(BmSDK.Engine.Pawn PawnToMove)
     {
         if (__name_MovePawnTo.Index == 0) __name_MovePawnTo = new("MovePawnTo");
@@ -106,9 +92,6 @@ public partial class RHangAttackHook : BmSDK.BmGame.RHidePoint, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_Deactivate;
-    /// <summary>
-    /// Function: Deactivate
-    /// </summary>
     public unsafe virtual void Deactivate()
     {
         if (__fn_Deactivate?.IsValid != true) __fn_Deactivate = this.FindFunction("Deactivate", true);
@@ -118,9 +101,6 @@ public partial class RHangAttackHook : BmSDK.BmGame.RHidePoint, BmSDK.IGameObjec
         return;
     }
 
-    /// <summary>
-    /// FloatProperty: HangDistance
-    /// </summary>
     public unsafe float HangDistance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 940); }

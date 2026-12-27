@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RPawnVillainThugTough<br/>
-/// (size = 3564)
-/// (flags = 10485814)
-/// </summary>
 public partial class RPawnVillainThugTough : BmSDK.BmGame.RPawnVillainThug, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPawnVillainThugTough : BmSDK.BmGame.RPawnVillainThug, BmSD
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetFailedPairedAnimMoveAnimsetCw;
-    /// <summary>
-    /// Function: GetFailedPairedAnimMoveAnimsetCw
-    /// </summary>
     public unsafe override BmSDK.Engine.AnimSet GetFailedPairedAnimMoveAnimsetCw()
     {
         if (__name_GetFailedPairedAnimMoveAnimsetCw.Index == 0) __name_GetFailedPairedAnimMoveAnimsetCw = new("GetFailedPairedAnimMoveAnimsetCw");
@@ -92,9 +81,6 @@ public partial class RPawnVillainThugTough : BmSDK.BmGame.RPawnVillainThug, BmSD
     }
 
     private static BmSDK.FName __name_GetFailedPairedAnimMoveAnimsetBm;
-    /// <summary>
-    /// Function: GetFailedPairedAnimMoveAnimsetBm
-    /// </summary>
     public unsafe override BmSDK.Engine.AnimSet GetFailedPairedAnimMoveAnimsetBm()
     {
         if (__name_GetFailedPairedAnimMoveAnimsetBm.Index == 0) __name_GetFailedPairedAnimMoveAnimsetBm = new("GetFailedPairedAnimMoveAnimsetBm");
@@ -105,9 +91,6 @@ public partial class RPawnVillainThugTough : BmSDK.BmGame.RPawnVillainThug, BmSD
     }
 
     private static BmSDK.FName __name_GetFailedPairedAnimMoveAnimset;
-    /// <summary>
-    /// Function: GetFailedPairedAnimMoveAnimset
-    /// </summary>
     public unsafe override void GetFailedPairedAnimMoveAnimset(out BmSDK.Engine.AnimSet MyAnimset, BmSDK.BmGame.RPawnCombat OtherPawn)
     {
         if (__name_GetFailedPairedAnimMoveAnimset.Index == 0) __name_GetFailedPairedAnimMoveAnimset = new("GetFailedPairedAnimMoveAnimset");
@@ -120,9 +103,6 @@ public partial class RPawnVillainThugTough : BmSDK.BmGame.RPawnVillainThug, BmSD
     }
 
     private static BmSDK.FName __name_SetHealth;
-    /// <summary>
-    /// Function: SetHealth
-    /// </summary>
     public unsafe override void SetHealth()
     {
         if (__name_SetHealth.Index == 0) __name_SetHealth = new("SetHealth");

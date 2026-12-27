@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RBMWeaponRiflePredBase<br/>
-/// (size = 1116)
-/// (flags = 8388659)
-/// </summary>
 public partial class RBMWeaponRiflePredBase : BmSDK.BmGame.RBMWeaponRanged, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RBMWeaponRiflePredBase : BmSDK.BmGame.RBMWeaponRanged, BmSD
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetDamage;
-    /// <summary>
-    /// Function: GetDamage
-    /// </summary>
     public unsafe override float GetDamage(BmSDK.Engine.Actor Target)
     {
         if (__name_GetDamage.Index == 0) __name_GetDamage = new("GetDamage");
@@ -88,9 +77,6 @@ public partial class RBMWeaponRiflePredBase : BmSDK.BmGame.RBMWeaponRanged, BmSD
     }
 
     private static BmSDK.Function __fn_CanBeUsedByFriendly;
-    /// <summary>
-    /// Function: CanBeUsedByFriendly
-    /// </summary>
     public unsafe static bool CanBeUsedByFriendly()
     {
         if (__fn_CanBeUsedByFriendly?.IsValid != true) __fn_CanBeUsedByFriendly = StaticClass().DefaultObject.FindFunction("CanBeUsedByFriendly", true);
@@ -101,9 +87,6 @@ public partial class RBMWeaponRiflePredBase : BmSDK.BmGame.RBMWeaponRanged, BmSD
     }
 
     private static BmSDK.FName __name_GetRECHitReactionAnimset;
-    /// <summary>
-    /// Function: GetRECHitReactionAnimset
-    /// </summary>
     public unsafe override BmSDK.Engine.AnimSet GetRECHitReactionAnimset()
     {
         if (__name_GetRECHitReactionAnimset.Index == 0) __name_GetRECHitReactionAnimset = new("GetRECHitReactionAnimset");
@@ -114,9 +97,6 @@ public partial class RBMWeaponRiflePredBase : BmSDK.BmGame.RBMWeaponRanged, BmSD
     }
 
     private static BmSDK.Function __fn_CreateBasicGunWeaponConfig;
-    /// <summary>
-    /// Function: CreateBasicGunWeaponConfig
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RWeaponConfig CreateBasicGunWeaponConfig(BmSDK.GameObject NewOwner, BmSDK.Engine.AnimSet AnimSet1, BmSDK.Engine.AnimSet AnimSet2, BmSDK.Engine.AnimSet AnimSet3 = default, BmSDK.Engine.AnimSet AnimSet4 = default)
     {
         if (__fn_CreateBasicGunWeaponConfig?.IsValid != true) __fn_CreateBasicGunWeaponConfig = this.FindFunction("CreateBasicGunWeaponConfig", true);
@@ -132,9 +112,6 @@ public partial class RBMWeaponRiflePredBase : BmSDK.BmGame.RBMWeaponRanged, BmSD
     }
 
     private static BmSDK.Function __fn_GetWeaponUpAimingConfig;
-    /// <summary>
-    /// Function: GetWeaponUpAimingConfig
-    /// </summary>
     public unsafe static BmSDK.BmGame.RAimingConfig GetWeaponUpAimingConfig()
     {
         if (__fn_GetWeaponUpAimingConfig?.IsValid != true) __fn_GetWeaponUpAimingConfig = StaticClass().DefaultObject.FindFunction("GetWeaponUpAimingConfig", true);
@@ -144,18 +121,12 @@ public partial class RBMWeaponRiflePredBase : BmSDK.BmGame.RBMWeaponRanged, BmSD
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAimingConfig>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// NameProperty: ReloadAnimName
-    /// </summary>
     public unsafe BmSDK.FName ReloadAnimName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 1104); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1104); }
     }
 
-    /// <summary>
-    /// ClassProperty: GrenadeClass
-    /// </summary>
     public unsafe BmSDK.Class GrenadeClass
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(Ptr + 1112); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqAct_LockDown<br/>
-/// (size = 208)
-/// (flags = 134226066)
-/// </summary>
 public partial class RSeqAct_LockDown : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_LockDown : BmSDK.Engine.SequenceAction, BmSDK.IGame
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -91,54 +80,36 @@ public partial class RSeqAct_LockDown : BmSDK.Engine.SequenceAction, BmSDK.IGame
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// BoolProperty: bLockAutomatedLevelStreaming
-    /// </summary>
     public unsafe bool bLockAutomatedLevelStreaming
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 204); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUnlockAutomatedLevelStreaming
-    /// </summary>
     public unsafe bool bUnlockAutomatedLevelStreaming
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 204); }
     }
 
-    /// <summary>
-    /// BoolProperty: bMakeLevelsVisibleOnLoad
-    /// </summary>
     public unsafe bool bMakeLevelsVisibleOnLoad
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 204); }
     }
 
-    /// <summary>
-    /// BoolProperty: bForceUnload
-    /// </summary>
     public unsafe bool bForceUnload
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 204); }
     }
 
-    /// <summary>
-    /// BoolProperty: bForceCinematicModeOnTeleport
-    /// </summary>
     public unsafe bool bForceCinematicModeOnTeleport
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 204); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSkipMovingPlayerOnTeleport
-    /// </summary>
     public unsafe bool bSkipMovingPlayerOnTeleport
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204) & 32) != 0; }

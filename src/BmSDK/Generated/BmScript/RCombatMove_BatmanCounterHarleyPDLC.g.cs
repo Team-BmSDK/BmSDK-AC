@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RCombatMove_BatmanCounterHarleyPDLC<br/>
-/// (size = 876)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_BatmanCounterHarleyPDLC : BmSDK.BmGame.RCombatMove_BatmanCounter, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_BatmanCounterHarleyPDLC : BmSDK.BmGame.RCombatM
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_TriggerEndAnims;
-    /// <summary>
-    /// Function: TriggerEndAnims
-    /// </summary>
     public unsafe virtual void TriggerEndAnims()
     {
         if (__name_TriggerEndAnims.Index == 0) __name_TriggerEndAnims = new("TriggerEndAnims");
@@ -92,9 +81,6 @@ public partial class RCombatMove_BatmanCounterHarleyPDLC : BmSDK.BmGame.RCombatM
     }
 
     private static BmSDK.FName __name_ForcePlayCameraAnim;
-    /// <summary>
-    /// Function: ForcePlayCameraAnim
-    /// </summary>
     public unsafe virtual bool ForcePlayCameraAnim(System.Numerics.Vector3 CamRootLocation, BmSDK.Rotator CamRootRotation, BmSDK.FName AnimationName, BmSDK.Engine.AnimSet TheAnimSet, bool bCamMirrored, float FOV = default, bool bHardCut = default, float BlendInTime = default)
     {
         if (__name_ForcePlayCameraAnim.Index == 0) __name_ForcePlayCameraAnim = new("ForcePlayCameraAnim");
@@ -113,9 +99,6 @@ public partial class RCombatMove_BatmanCounterHarleyPDLC : BmSDK.BmGame.RCombatM
     }
 
     private static BmSDK.FName __name_PlayTargetAnimation;
-    /// <summary>
-    /// Function: PlayTargetAnimation
-    /// </summary>
     public unsafe override void PlayTargetAnimation(BmSDK.BmGame.RAnimUtil.EMirrorChoice MC, float WindingStartTime)
     {
         if (__name_PlayTargetAnimation.Index == 0) __name_PlayTargetAnimation = new("PlayTargetAnimation");
@@ -128,9 +111,6 @@ public partial class RCombatMove_BatmanCounterHarleyPDLC : BmSDK.BmGame.RCombatM
     }
 
     private static BmSDK.FName __name_PlayBatmanAnimation;
-    /// <summary>
-    /// Function: PlayBatmanAnimation
-    /// </summary>
     public unsafe override void PlayBatmanAnimation(BmSDK.BmGame.RAnimUtil.EMirrorChoice MC, float WindingStartTime)
     {
         if (__name_PlayBatmanAnimation.Index == 0) __name_PlayBatmanAnimation = new("PlayBatmanAnimation");
@@ -143,9 +123,6 @@ public partial class RCombatMove_BatmanCounterHarleyPDLC : BmSDK.BmGame.RCombatM
     }
 
     private static BmSDK.FName __name_GetCounterAnim;
-    /// <summary>
-    /// Function: GetCounterAnim
-    /// </summary>
     public unsafe override BmSDK.FName GetCounterAnim()
     {
         if (__name_GetCounterAnim.Index == 0) __name_GetCounterAnim = new("GetCounterAnim");
@@ -156,9 +133,6 @@ public partial class RCombatMove_BatmanCounterHarleyPDLC : BmSDK.BmGame.RCombatM
     }
 
     private static BmSDK.FName __name_ExitMoveForPawn;
-    /// <summary>
-    /// Function: ExitMoveForPawn
-    /// </summary>
     public unsafe override void ExitMoveForPawn(BmSDK.BmGame.RPawnCombat ExitPawn)
     {
         if (__name_ExitMoveForPawn.Index == 0) __name_ExitMoveForPawn = new("ExitMoveForPawn");
@@ -170,9 +144,6 @@ public partial class RCombatMove_BatmanCounterHarleyPDLC : BmSDK.BmGame.RCombatM
     }
 
     private static BmSDK.FName __name_InitialiseSimulated;
-    /// <summary>
-    /// Function: InitialiseSimulated
-    /// </summary>
     public unsafe override void InitialiseSimulated()
     {
         if (__name_InitialiseSimulated.Index == 0) __name_InitialiseSimulated = new("InitialiseSimulated");
@@ -183,9 +154,6 @@ public partial class RCombatMove_BatmanCounterHarleyPDLC : BmSDK.BmGame.RCombatM
     }
 
     private static BmSDK.FName __name_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe override void Initialise()
     {
         if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");
@@ -196,9 +164,6 @@ public partial class RCombatMove_BatmanCounterHarleyPDLC : BmSDK.BmGame.RCombatM
     }
 
     private static BmSDK.FName __name_PlayCapeAnim;
-    /// <summary>
-    /// Function: PlayCapeAnim
-    /// </summary>
     public unsafe override void PlayCapeAnim(BmSDK.FName DestCapeState, BmSDK.FName CapeAnimName = default)
     {
         if (__name_PlayCapeAnim.Index == 0) __name_PlayCapeAnim = new("PlayCapeAnim");
@@ -211,9 +176,6 @@ public partial class RCombatMove_BatmanCounterHarleyPDLC : BmSDK.BmGame.RCombatM
     }
 
     private static BmSDK.FName __name_DamageTarget;
-    /// <summary>
-    /// Function: DamageTarget
-    /// </summary>
     public unsafe override void DamageTarget()
     {
         if (__name_DamageTarget.Index == 0) __name_DamageTarget = new("DamageTarget");
@@ -224,9 +186,6 @@ public partial class RCombatMove_BatmanCounterHarleyPDLC : BmSDK.BmGame.RCombatM
     }
 
     private static BmSDK.FName __name_GetNewMovementStance;
-    /// <summary>
-    /// Function: GetNewMovementStance
-    /// </summary>
     public unsafe virtual BmSDK.FName GetNewMovementStance()
     {
         if (__name_GetNewMovementStance.Index == 0) __name_GetNewMovementStance = new("GetNewMovementStance");
@@ -236,9 +195,6 @@ public partial class RCombatMove_BatmanCounterHarleyPDLC : BmSDK.BmGame.RCombatM
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// BoolProperty: playedEndAnim
-    /// </summary>
     public unsafe bool playedEndAnim
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 872) & 1) != 0; }

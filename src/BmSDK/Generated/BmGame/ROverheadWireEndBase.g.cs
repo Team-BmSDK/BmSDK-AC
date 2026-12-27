@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: ROverheadWireEndBase<br/>
-/// (size = 444)
-/// (flags = 142606994)
-/// </summary>
 public partial class ROverheadWireEndBase : BmSDK.BmGame.RSnapToPositionActor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class ROverheadWireEndBase : BmSDK.BmGame.RSnapToPositionActor, B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_UnlinkToActor;
-    /// <summary>
-    /// Function: UnlinkToActor
-    /// </summary>
     public unsafe override bool UnlinkToActor(BmSDK.Engine.Actor LinkTarget)
     {
         if (__name_UnlinkToActor.Index == 0) __name_UnlinkToActor = new("UnlinkToActor");
@@ -93,9 +82,6 @@ public partial class ROverheadWireEndBase : BmSDK.BmGame.RSnapToPositionActor, B
     }
 
     private static BmSDK.FName __name_LinkToActor;
-    /// <summary>
-    /// Function: LinkToActor
-    /// </summary>
     public unsafe override bool LinkToActor(BmSDK.Engine.Actor LinkTarget)
     {
         if (__name_LinkToActor.Index == 0) __name_LinkToActor = new("LinkToActor");
@@ -107,9 +93,6 @@ public partial class ROverheadWireEndBase : BmSDK.BmGame.RSnapToPositionActor, B
     }
 
     private static BmSDK.Function __fn_LinkToOtherEnd;
-    /// <summary>
-    /// Function: LinkToOtherEnd
-    /// </summary>
     public unsafe virtual void LinkToOtherEnd(BmSDK.BmGame.ROverheadWireEndBase OtherEnd)
     {
         if (__fn_LinkToOtherEnd?.IsValid != true) __fn_LinkToOtherEnd = this.FindFunction("LinkToOtherEnd", true);
@@ -128,9 +111,6 @@ public partial class ROverheadWireEndBase : BmSDK.BmGame.RSnapToPositionActor, B
     }
 
     private static BmSDK.Function __fn_AdjustWire;
-    /// <summary>
-    /// Function: AdjustWire
-    /// </summary>
     public unsafe virtual void AdjustWire()
     {
         if (__fn_AdjustWire?.IsValid != true) __fn_AdjustWire = this.FindFunction("AdjustWire", true);
@@ -147,36 +127,24 @@ public partial class ROverheadWireEndBase : BmSDK.BmGame.RSnapToPositionActor, B
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: ConnectedWire
-    /// </summary>
     public unsafe BmSDK.BmGame.RHidePoint_RopeBase ConnectedWire
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RHidePoint_RopeBase>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// ObjectProperty: OtherNode
-    /// </summary>
     public unsafe BmSDK.BmGame.ROverheadWireEndBase OtherNode
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.ROverheadWireEndBase>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// FloatProperty: RopeSlackDist
-    /// </summary>
     public unsafe float RopeSlackDist
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 436); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 436); }
     }
 
-    /// <summary>
-    /// ClassProperty: WireClass
-    /// </summary>
     public unsafe BmSDK.Class WireClass
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(Ptr + 440); }

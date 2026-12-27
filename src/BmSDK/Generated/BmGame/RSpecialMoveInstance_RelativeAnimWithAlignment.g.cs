@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSpecialMoveInstance_RelativeAnimWithAlignment<br/>
-/// (size = 680)
-/// (flags = 142606482)
-/// </summary>
 public partial class RSpecialMoveInstance_RelativeAnimWithAlignment : BmSDK.BmGame.RSpecialMoveInstance_RelativeAnimMove, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSpecialMoveInstance_RelativeAnimWithAlignment : BmSDK.BmGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_AnimationStarted;
-    /// <summary>
-    /// Function: AnimationStarted
-    /// </summary>
     public unsafe virtual void AnimationStarted()
     {
         if (__name_AnimationStarted.Index == 0) __name_AnimationStarted = new("AnimationStarted");
@@ -92,9 +81,6 @@ public partial class RSpecialMoveInstance_RelativeAnimWithAlignment : BmSDK.BmGa
     }
 
     private static BmSDK.Function __fn_SetSyncSkeletalMeshAnim;
-    /// <summary>
-    /// Function: SetSyncSkeletalMeshAnim
-    /// </summary>
     public unsafe virtual void SetSyncSkeletalMeshAnim(BmSDK.Engine.SkeletalMeshComponent SyncSkelMeshComp, BmSDK.FName SyncSkelMeshAnim)
     {
         if (__fn_SetSyncSkeletalMeshAnim?.IsValid != true) __fn_SetSyncSkeletalMeshAnim = this.FindFunction("SetSyncSkeletalMeshAnim", true);
@@ -107,9 +93,6 @@ public partial class RSpecialMoveInstance_RelativeAnimWithAlignment : BmSDK.BmGa
     }
 
     private static BmSDK.FName __name_TriggerSpecialMove;
-    /// <summary>
-    /// Function: TriggerSpecialMove
-    /// </summary>
     public unsafe override void TriggerSpecialMove(BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator MoveLocation)
     {
         if (__name_TriggerSpecialMove.Index == 0) __name_TriggerSpecialMove = new("TriggerSpecialMove");
@@ -120,33 +103,21 @@ public partial class RSpecialMoveInstance_RelativeAnimWithAlignment : BmSDK.BmGa
         return;
     }
 
-    /// <summary>
-    /// FloatProperty: HackTimer
-    /// </summary>
     public unsafe float HackTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 652); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 652); }
     }
 
-    /// <summary>
-    /// StructProperty: MoveStart
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 MoveStart
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 656);
 
-    /// <summary>
-    /// ComponentProperty: SyncSkeletalMeshComponent
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMeshComponent SyncSkeletalMeshComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMeshComponent>(Ptr + 668); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 668); }
     }
 
-    /// <summary>
-    /// NameProperty: SyncSkeletalMeshAnim
-    /// </summary>
     public unsafe BmSDK.FName SyncSkeletalMeshAnim
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 672); }

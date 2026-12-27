@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMSeqEvent_WanderPointActivated<br/>
-/// (size = 244)
-/// (flags = 134217874)
-/// </summary>
 public partial class RBMSeqEvent_WanderPointActivated : BmSDK.BmGame.RBMSeqEvent_BehaviourRoot, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMSeqEvent_WanderPointActivated : BmSDK.BmGame.RBMSeqEvent
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_ActivateForPawn;
-    /// <summary>
-    /// Function: ActivateForPawn
-    /// </summary>
     public unsafe virtual bool ActivateForPawn(BmSDK.BmGame.RBMPawnAI NewUser, BmSDK.BmGame.RWanderPoint WanderPoint)
     {
         if (__fn_ActivateForPawn?.IsValid != true) __fn_ActivateForPawn = this.FindFunction("ActivateForPawn", true);
@@ -94,9 +83,6 @@ public partial class RBMSeqEvent_WanderPointActivated : BmSDK.BmGame.RBMSeqEvent
     }
 
     private static BmSDK.Function __fn_HasOutputForPawn;
-    /// <summary>
-    /// Function: HasOutputForPawn
-    /// </summary>
     public unsafe virtual bool HasOutputForPawn(BmSDK.BmGame.RBMPawnAI TestPawn)
     {
         if (__fn_HasOutputForPawn?.IsValid != true) __fn_HasOutputForPawn = this.FindFunction("HasOutputForPawn", true);
@@ -108,9 +94,6 @@ public partial class RBMSeqEvent_WanderPointActivated : BmSDK.BmGame.RBMSeqEvent
     }
 
     private static BmSDK.Function __fn_GetOutputsForWeapon;
-    /// <summary>
-    /// Function: GetOutputsForWeapon
-    /// </summary>
     public unsafe virtual BmSDK.TArray<int> GetOutputsForWeapon(BmSDK.BmGame.RBMWeapon TestWeapon)
     {
         if (__fn_GetOutputsForWeapon?.IsValid != true) __fn_GetOutputsForWeapon = this.FindFunction("GetOutputsForWeapon", true);
@@ -121,18 +104,12 @@ public partial class RBMSeqEvent_WanderPointActivated : BmSDK.BmGame.RBMSeqEvent
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(paramsPtr + 4);
     }
 
-    /// <summary>
-    /// IntProperty: NumOutputs
-    /// </summary>
     public unsafe int NumOutputs
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 228); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 228); }
     }
 
-    /// <summary>
-    /// ArrayProperty: RequiredWeapon
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Class> RequiredWeapon
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Class>>(Ptr + 232); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RDisruptableControlBoxTimed<br/>
-/// (size = 632)
-/// (flags = 8389138)
-/// </summary>
 public partial class RDisruptableControlBoxTimed : BmSDK.BmGame.RDisruptableObjectBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RDisruptableControlBoxTimed : BmSDK.BmGame.RDisruptableObje
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetNoCodesFailedDialogueLine;
-    /// <summary>
-    /// Function: GetNoCodesFailedDialogueLine
-    /// </summary>
     public unsafe override BmSDK.Engine.RDialogueLine GetNoCodesFailedDialogueLine()
     {
         if (__name_GetNoCodesFailedDialogueLine.Index == 0) __name_GetNoCodesFailedDialogueLine = new("GetNoCodesFailedDialogueLine");
@@ -92,9 +81,6 @@ public partial class RDisruptableControlBoxTimed : BmSDK.BmGame.RDisruptableObje
     }
 
     private static BmSDK.FName __name_PostEditChangeScript;
-    /// <summary>
-    /// Function: PostEditChangeScript
-    /// </summary>
     public unsafe override void PostEditChangeScript()
     {
         if (__name_PostEditChangeScript.Index == 0) __name_PostEditChangeScript = new("PostEditChangeScript");
@@ -105,9 +91,6 @@ public partial class RDisruptableControlBoxTimed : BmSDK.BmGame.RDisruptableObje
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -118,9 +101,6 @@ public partial class RDisruptableControlBoxTimed : BmSDK.BmGame.RDisruptableObje
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -132,9 +112,6 @@ public partial class RDisruptableControlBoxTimed : BmSDK.BmGame.RDisruptableObje
     }
 
     private static BmSDK.Function __fn_Recharged;
-    /// <summary>
-    /// Function: Recharged
-    /// </summary>
     public unsafe virtual void Recharged()
     {
         if (__fn_Recharged?.IsValid != true) __fn_Recharged = this.FindFunction("Recharged", true);
@@ -145,9 +122,6 @@ public partial class RDisruptableControlBoxTimed : BmSDK.BmGame.RDisruptableObje
     }
 
     private static BmSDK.FName __name_SuccessfullyDisrupted;
-    /// <summary>
-    /// Function: SuccessfullyDisrupted
-    /// </summary>
     public unsafe override void SuccessfullyDisrupted()
     {
         if (__name_SuccessfullyDisrupted.Index == 0) __name_SuccessfullyDisrupted = new("SuccessfullyDisrupted");
@@ -158,9 +132,6 @@ public partial class RDisruptableControlBoxTimed : BmSDK.BmGame.RDisruptableObje
     }
 
     private static BmSDK.Function __fn_Discharge;
-    /// <summary>
-    /// Function: Discharge
-    /// </summary>
     public unsafe virtual void Discharge()
     {
         if (__fn_Discharge?.IsValid != true) __fn_Discharge = this.FindFunction("Discharge", true);
@@ -171,9 +142,6 @@ public partial class RDisruptableControlBoxTimed : BmSDK.BmGame.RDisruptableObje
     }
 
     private static BmSDK.FName __name_StillDisruptable;
-    /// <summary>
-    /// Function: StillDisruptable
-    /// </summary>
     public unsafe override bool StillDisruptable()
     {
         if (__name_StillDisruptable.Index == 0) __name_StillDisruptable = new("StillDisruptable");
@@ -184,9 +152,6 @@ public partial class RDisruptableControlBoxTimed : BmSDK.BmGame.RDisruptableObje
     }
 
     private static BmSDK.Function __fn_OnToggle;
-    /// <summary>
-    /// Function: OnToggle
-    /// </summary>
     public unsafe virtual void OnToggle(BmSDK.Engine.SeqAct_Toggle Action)
     {
         if (__fn_OnToggle?.IsValid != true) __fn_OnToggle = this.FindFunction("OnToggle", true);
@@ -198,9 +163,6 @@ public partial class RDisruptableControlBoxTimed : BmSDK.BmGame.RDisruptableObje
     }
 
     private static BmSDK.Function __fn_EnableControlBox;
-    /// <summary>
-    /// Function: EnableControlBox
-    /// </summary>
     public unsafe virtual void EnableControlBox()
     {
         if (__fn_EnableControlBox?.IsValid != true) __fn_EnableControlBox = this.FindFunction("EnableControlBox", true);
@@ -211,9 +173,6 @@ public partial class RDisruptableControlBoxTimed : BmSDK.BmGame.RDisruptableObje
     }
 
     private static BmSDK.Function __fn_DisableControlBox;
-    /// <summary>
-    /// Function: DisableControlBox
-    /// </summary>
     public unsafe virtual void DisableControlBox()
     {
         if (__fn_DisableControlBox?.IsValid != true) __fn_DisableControlBox = this.FindFunction("DisableControlBox", true);
@@ -223,177 +182,111 @@ public partial class RDisruptableControlBoxTimed : BmSDK.BmGame.RDisruptableObje
         return;
     }
 
-    /// <summary>
-    /// FloatProperty: RechargeTime
-    /// </summary>
     public unsafe float RechargeTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 564); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 564); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPauseTimerDuringCinematicMode
-    /// </summary>
     public unsafe bool bPauseTimerDuringCinematicMode
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 568) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 568); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 568); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAllowReResonating
-    /// </summary>
     public unsafe bool bAllowReResonating
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 568) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 568); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 568); }
     }
 
-    /// <summary>
-    /// BoolProperty: bTurnedOff
-    /// </summary>
     public unsafe bool bTurnedOff
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 568) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 568); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 568); }
     }
 
-    /// <summary>
-    /// InlineArray{ObjectProperty}: ScreenMats
-    /// </summary>
     public InlineArray<BmSDK.Engine.MaterialInterface> ScreenMats => new(4, Ptr + 572, 4, this);
 
-    /// <summary>
-    /// ObjectProperty: ScreenMats
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface ScreenMats_0
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 572); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 572); }
     }
-    /// <summary>
-    /// ObjectProperty: ScreenMats
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface ScreenMats_1
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 576); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 576); }
     }
-    /// <summary>
-    /// ObjectProperty: ScreenMats
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface ScreenMats_2
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 580); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 580); }
     }
-    /// <summary>
-    /// ObjectProperty: ScreenMats
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface ScreenMats_3
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 584); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 584); }
     }
 
-    /// <summary>
-    /// InlineArray{ObjectProperty}: BoxMats
-    /// </summary>
     public InlineArray<BmSDK.Engine.MaterialInterface> BoxMats => new(4, Ptr + 588, 4, this);
 
-    /// <summary>
-    /// ObjectProperty: BoxMats
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface BoxMats_0
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 588); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 588); }
     }
-    /// <summary>
-    /// ObjectProperty: BoxMats
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface BoxMats_1
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 592); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 592); }
     }
-    /// <summary>
-    /// ObjectProperty: BoxMats
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface BoxMats_2
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 596); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 596); }
     }
-    /// <summary>
-    /// ObjectProperty: BoxMats
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface BoxMats_3
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 600); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 600); }
     }
 
-    /// <summary>
-    /// InlineArray{ObjectProperty}: BoxMesh
-    /// </summary>
     public InlineArray<BmSDK.Engine.StaticMesh> BoxMesh => new(4, Ptr + 604, 4, this);
 
-    /// <summary>
-    /// ObjectProperty: BoxMesh
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMesh BoxMesh_0
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMesh>(Ptr + 604); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 604); }
     }
-    /// <summary>
-    /// ObjectProperty: BoxMesh
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMesh BoxMesh_1
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMesh>(Ptr + 608); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 608); }
     }
-    /// <summary>
-    /// ObjectProperty: BoxMesh
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMesh BoxMesh_2
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMesh>(Ptr + 612); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 612); }
     }
-    /// <summary>
-    /// ObjectProperty: BoxMesh
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMesh BoxMesh_3
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMesh>(Ptr + 616); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 616); }
     }
 
-    /// <summary>
-    /// FloatProperty: CurrentPower
-    /// </summary>
     public unsafe float CurrentPower
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 620); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 620); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ScreenMat
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInstanceConstant ScreenMat
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInstanceConstant>(Ptr + 624); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 624); }
     }
 
-    /// <summary>
-    /// ComponentProperty: Interactions
-    /// </summary>
     public unsafe BmSDK.Engine.RInteractionComponent Interactions
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RInteractionComponent>(Ptr + 628); }

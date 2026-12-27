@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RPawnVillainFreezeBase<br/>
-/// (size = 3600)
-/// (flags = 144703670)
-/// </summary>
 public partial class RPawnVillainFreezeBase : BmSDK.BmGame.RPawnVillain, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPawnVillainFreezeBase : BmSDK.BmGame.RPawnVillain, BmSDK.I
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetParameterInterference;
-    /// <summary>
-    /// Function: GetParameterInterference
-    /// </summary>
     public unsafe override BmSDK.Engine.AkParameterName GetParameterInterference()
     {
         if (__name_GetParameterInterference.Index == 0) __name_GetParameterInterference = new("GetParameterInterference");
@@ -92,9 +81,6 @@ public partial class RPawnVillainFreezeBase : BmSDK.BmGame.RPawnVillain, BmSDK.I
     }
 
     private static BmSDK.FName __name_GetParameterAngle;
-    /// <summary>
-    /// Function: GetParameterAngle
-    /// </summary>
     public unsafe override BmSDK.Engine.AkParameterName GetParameterAngle()
     {
         if (__name_GetParameterAngle.Index == 0) __name_GetParameterAngle = new("GetParameterAngle");
@@ -105,9 +91,6 @@ public partial class RPawnVillainFreezeBase : BmSDK.BmGame.RPawnVillain, BmSDK.I
     }
 
     private static BmSDK.FName __name_ShouldAutoClimbAfterGrapple;
-    /// <summary>
-    /// Function: ShouldAutoClimbAfterGrapple
-    /// </summary>
     public unsafe virtual bool ShouldAutoClimbAfterGrapple(System.Numerics.Vector3 ClimbLocation)
     {
         if (__name_ShouldAutoClimbAfterGrapple.Index == 0) __name_ShouldAutoClimbAfterGrapple = new("ShouldAutoClimbAfterGrapple");
@@ -119,9 +102,6 @@ public partial class RPawnVillainFreezeBase : BmSDK.BmGame.RPawnVillain, BmSDK.I
     }
 
     private static BmSDK.FName __name_CanOpenBackScreen;
-    /// <summary>
-    /// Function: CanOpenBackScreen
-    /// </summary>
     public unsafe virtual bool CanOpenBackScreen()
     {
         if (__name_CanOpenBackScreen.Index == 0) __name_CanOpenBackScreen = new("CanOpenBackScreen");
@@ -132,9 +112,6 @@ public partial class RPawnVillainFreezeBase : BmSDK.BmGame.RPawnVillain, BmSDK.I
     }
 
     private static BmSDK.FName __name_HitByFreezeCluster;
-    /// <summary>
-    /// Function: HitByFreezeCluster
-    /// </summary>
     public unsafe virtual void HitByFreezeCluster(System.Numerics.Vector3 ClusterLocation)
     {
         if (__name_HitByFreezeCluster.Index == 0) __name_HitByFreezeCluster = new("HitByFreezeCluster");
@@ -146,9 +123,6 @@ public partial class RPawnVillainFreezeBase : BmSDK.BmGame.RPawnVillain, BmSDK.I
     }
 
     private static BmSDK.FName __name_HitByFreezeBlast;
-    /// <summary>
-    /// Function: HitByFreezeBlast
-    /// </summary>
     public unsafe virtual void HitByFreezeBlast()
     {
         if (__name_HitByFreezeBlast.Index == 0) __name_HitByFreezeBlast = new("HitByFreezeBlast");
@@ -159,9 +133,6 @@ public partial class RPawnVillainFreezeBase : BmSDK.BmGame.RPawnVillain, BmSDK.I
     }
 
     private static BmSDK.FName __name_HitByJammerGadgetCharge;
-    /// <summary>
-    /// Function: HitByJammerGadgetCharge
-    /// </summary>
     public unsafe virtual void HitByJammerGadgetCharge()
     {
         if (__name_HitByJammerGadgetCharge.Index == 0) __name_HitByJammerGadgetCharge = new("HitByJammerGadgetCharge");
@@ -172,9 +143,6 @@ public partial class RPawnVillainFreezeBase : BmSDK.BmGame.RPawnVillain, BmSDK.I
     }
 
     private static BmSDK.FName __name_IsVulnerableToJammerGadget;
-    /// <summary>
-    /// Function: IsVulnerableToJammerGadget
-    /// </summary>
     public unsafe virtual bool IsVulnerableToJammerGadget()
     {
         if (__name_IsVulnerableToJammerGadget.Index == 0) __name_IsVulnerableToJammerGadget = new("IsVulnerableToJammerGadget");
@@ -185,9 +153,6 @@ public partial class RPawnVillainFreezeBase : BmSDK.BmGame.RPawnVillain, BmSDK.I
     }
 
     private static BmSDK.FName __name_IsVulnerableToBossStrike;
-    /// <summary>
-    /// Function: IsVulnerableToBossStrike
-    /// </summary>
     public unsafe virtual bool IsVulnerableToBossStrike()
     {
         if (__name_IsVulnerableToBossStrike.Index == 0) __name_IsVulnerableToBossStrike = new("IsVulnerableToBossStrike");
@@ -198,9 +163,6 @@ public partial class RPawnVillainFreezeBase : BmSDK.BmGame.RPawnVillain, BmSDK.I
     }
 
     private static BmSDK.FName __name_GetMagneticBlastDuration;
-    /// <summary>
-    /// Function: GetMagneticBlastDuration
-    /// </summary>
     public unsafe virtual float GetMagneticBlastDuration()
     {
         if (__name_GetMagneticBlastDuration.Index == 0) __name_GetMagneticBlastDuration = new("GetMagneticBlastDuration");
@@ -211,9 +173,6 @@ public partial class RPawnVillainFreezeBase : BmSDK.BmGame.RPawnVillain, BmSDK.I
     }
 
     private static BmSDK.FName __name_TickMagneticBlast;
-    /// <summary>
-    /// Function: TickMagneticBlast
-    /// </summary>
     public unsafe virtual void TickMagneticBlast(float DeltaTime)
     {
         if (__name_TickMagneticBlast.Index == 0) __name_TickMagneticBlast = new("TickMagneticBlast");
@@ -225,9 +184,6 @@ public partial class RPawnVillainFreezeBase : BmSDK.BmGame.RPawnVillain, BmSDK.I
     }
 
     private static BmSDK.FName __name_DoMagneticBlastAttract;
-    /// <summary>
-    /// Function: DoMagneticBlastAttract
-    /// </summary>
     public unsafe virtual void DoMagneticBlastAttract(System.Numerics.Vector3 magnet_source, BmSDK.Rotator wall_normal)
     {
         if (__name_DoMagneticBlastAttract.Index == 0) __name_DoMagneticBlastAttract = new("DoMagneticBlastAttract");
@@ -240,9 +196,6 @@ public partial class RPawnVillainFreezeBase : BmSDK.BmGame.RPawnVillain, BmSDK.I
     }
 
     private static BmSDK.FName __name_RespondToLineLauncher;
-    /// <summary>
-    /// Function: RespondToLineLauncher
-    /// </summary>
     public unsafe virtual void RespondToLineLauncher(System.Numerics.Vector3 batmans_position, bool be_knocked_down)
     {
         if (__name_RespondToLineLauncher.Index == 0) __name_RespondToLineLauncher = new("RespondToLineLauncher");
@@ -255,9 +208,6 @@ public partial class RPawnVillainFreezeBase : BmSDK.BmGame.RPawnVillain, BmSDK.I
     }
 
     private static BmSDK.FName __name_AdjustGlideKickZ;
-    /// <summary>
-    /// Function: AdjustGlideKickZ
-    /// </summary>
     public unsafe override float AdjustGlideKickZ()
     {
         if (__name_AdjustGlideKickZ.Index == 0) __name_AdjustGlideKickZ = new("AdjustGlideKickZ");
@@ -268,9 +218,6 @@ public partial class RPawnVillainFreezeBase : BmSDK.BmGame.RPawnVillain, BmSDK.I
     }
 
     private static BmSDK.FName __name_KickedByBatman;
-    /// <summary>
-    /// Function: KickedByBatman
-    /// </summary>
     public unsafe virtual void KickedByBatman(System.Numerics.Vector3 batman_origin)
     {
         if (__name_KickedByBatman.Index == 0) __name_KickedByBatman = new("KickedByBatman");
@@ -282,9 +229,6 @@ public partial class RPawnVillainFreezeBase : BmSDK.BmGame.RPawnVillain, BmSDK.I
     }
 
     private static BmSDK.FName __name_HitWithGooMineEnhanced;
-    /// <summary>
-    /// Function: HitWithGooMineEnhanced
-    /// </summary>
     public unsafe virtual void HitWithGooMineEnhanced(System.Numerics.Vector3 goo_origin, bool is_glass)
     {
         if (__name_HitWithGooMineEnhanced.Index == 0) __name_HitWithGooMineEnhanced = new("HitWithGooMineEnhanced");
@@ -297,9 +241,6 @@ public partial class RPawnVillainFreezeBase : BmSDK.BmGame.RPawnVillain, BmSDK.I
     }
 
     private static BmSDK.FName __name_StunPush;
-    /// <summary>
-    /// Function: StunPush
-    /// </summary>
     public unsafe virtual bool StunPush(System.Numerics.Vector3 goo_origin, float OrientationProportion = default)
     {
         if (__name_StunPush.Index == 0) __name_StunPush = new("StunPush");
@@ -312,9 +253,6 @@ public partial class RPawnVillainFreezeBase : BmSDK.BmGame.RPawnVillain, BmSDK.I
     }
 
     private static BmSDK.FName __name_StunPull;
-    /// <summary>
-    /// Function: StunPull
-    /// </summary>
     public unsafe virtual bool StunPull(System.Numerics.Vector3 harpoon_origin)
     {
         if (__name_StunPull.Index == 0) __name_StunPull = new("StunPull");
@@ -326,9 +264,6 @@ public partial class RPawnVillainFreezeBase : BmSDK.BmGame.RPawnVillain, BmSDK.I
     }
 
     private static BmSDK.FName __name_SuspendBehaviour;
-    /// <summary>
-    /// Function: SuspendBehaviour
-    /// </summary>
     public unsafe virtual void SuspendBehaviour(bool OnlyIfNoVisualContact = default)
     {
         if (__name_SuspendBehaviour.Index == 0) __name_SuspendBehaviour = new("SuspendBehaviour");
@@ -340,9 +275,6 @@ public partial class RPawnVillainFreezeBase : BmSDK.BmGame.RPawnVillain, BmSDK.I
     }
 
     private static BmSDK.FName __name_LineLauncherSuspendBehaviour;
-    /// <summary>
-    /// Function: LineLauncherSuspendBehaviour
-    /// </summary>
     public unsafe virtual void LineLauncherSuspendBehaviour(bool OnlyIfNoVisualContact = default)
     {
         if (__name_LineLauncherSuspendBehaviour.Index == 0) __name_LineLauncherSuspendBehaviour = new("LineLauncherSuspendBehaviour");
@@ -354,9 +286,6 @@ public partial class RPawnVillainFreezeBase : BmSDK.BmGame.RPawnVillain, BmSDK.I
     }
 
     private static BmSDK.FName __name_Electrify;
-    /// <summary>
-    /// Function: Electrify
-    /// </summary>
     public unsafe virtual void Electrify()
     {
         if (__name_Electrify.Index == 0) __name_Electrify = new("Electrify");
@@ -367,9 +296,6 @@ public partial class RPawnVillainFreezeBase : BmSDK.BmGame.RPawnVillain, BmSDK.I
     }
 
     private static BmSDK.FName __name_CanBeKnockedDown;
-    /// <summary>
-    /// Function: CanBeKnockedDown
-    /// </summary>
     public unsafe virtual bool CanBeKnockedDown(BmSDK.FString takedown = default)
     {
         if (__name_CanBeKnockedDown.Index == 0) __name_CanBeKnockedDown = new("CanBeKnockedDown");
@@ -381,9 +307,6 @@ public partial class RPawnVillainFreezeBase : BmSDK.BmGame.RPawnVillain, BmSDK.I
     }
 
     private static BmSDK.FName __name_ShouldStopControllableBatarang;
-    /// <summary>
-    /// Function: ShouldStopControllableBatarang
-    /// </summary>
     public unsafe override bool ShouldStopControllableBatarang()
     {
         if (__name_ShouldStopControllableBatarang.Index == 0) __name_ShouldStopControllableBatarang = new("ShouldStopControllableBatarang");
@@ -394,9 +317,6 @@ public partial class RPawnVillainFreezeBase : BmSDK.BmGame.RPawnVillain, BmSDK.I
     }
 
     private static BmSDK.FName __name_BatmanEntersVent;
-    /// <summary>
-    /// Function: BatmanEntersVent
-    /// </summary>
     public unsafe virtual void BatmanEntersVent()
     {
         if (__name_BatmanEntersVent.Index == 0) __name_BatmanEntersVent = new("BatmanEntersVent");
@@ -407,9 +327,6 @@ public partial class RPawnVillainFreezeBase : BmSDK.BmGame.RPawnVillain, BmSDK.I
     }
 
     private static BmSDK.FName __name_AlertToBrokenGlassSound;
-    /// <summary>
-    /// Function: AlertToBrokenGlassSound
-    /// </summary>
     public unsafe virtual void AlertToBrokenGlassSound(System.Numerics.Vector3 BreakageLocation)
     {
         if (__name_AlertToBrokenGlassSound.Index == 0) __name_AlertToBrokenGlassSound = new("AlertToBrokenGlassSound");
@@ -421,9 +338,6 @@ public partial class RPawnVillainFreezeBase : BmSDK.BmGame.RPawnVillain, BmSDK.I
     }
 
     private static BmSDK.FName __name_TriggerDropFromIcyLedge;
-    /// <summary>
-    /// Function: TriggerDropFromIcyLedge
-    /// </summary>
     public unsafe virtual void TriggerDropFromIcyLedge()
     {
         if (__name_TriggerDropFromIcyLedge.Index == 0) __name_TriggerDropFromIcyLedge = new("TriggerDropFromIcyLedge");
@@ -434,9 +348,6 @@ public partial class RPawnVillainFreezeBase : BmSDK.BmGame.RPawnVillain, BmSDK.I
     }
 
     private static BmSDK.FName __name_TriggerFailedGlideMove;
-    /// <summary>
-    /// Function: TriggerFailedGlideMove
-    /// </summary>
     public unsafe virtual void TriggerFailedGlideMove(BmSDK.BmGame.RPlayerController RPC, BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator Loc)
     {
         if (__name_TriggerFailedGlideMove.Index == 0) __name_TriggerFailedGlideMove = new("TriggerFailedGlideMove");
@@ -449,9 +360,6 @@ public partial class RPawnVillainFreezeBase : BmSDK.BmGame.RPawnVillain, BmSDK.I
     }
 
     private static BmSDK.FName __name_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe virtual void Initialise()
     {
         if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");
@@ -461,81 +369,54 @@ public partial class RPawnVillainFreezeBase : BmSDK.BmGame.RPawnVillain, BmSDK.I
         return;
     }
 
-    /// <summary>
-    /// IntProperty: iHitsLanded
-    /// </summary>
     public unsafe int iHitsLanded
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3560); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3560); }
     }
 
-    /// <summary>
-    /// BoolProperty: bRepelAttackActive
-    /// </summary>
     public unsafe bool bRepelAttackActive
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3564) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3564); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 3564); }
     }
 
-    /// <summary>
-    /// BoolProperty: bRearRepelActive
-    /// </summary>
     public unsafe bool bRearRepelActive
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3564) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3564); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 3564); }
     }
 
-    /// <summary>
-    /// StrProperty: sMostRecentTakedownQuery
-    /// </summary>
     public unsafe BmSDK.FString sMostRecentTakedownQuery
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 3568); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3568); }
     }
 
-    /// <summary>
-    /// IntProperty: iInitialHealth
-    /// </summary>
     public unsafe int iInitialHealth
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3580); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3580); }
     }
 
-    /// <summary>
-    /// IntProperty: StrikesBeforeFinal
-    /// </summary>
     public unsafe int StrikesBeforeFinal
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3584); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3584); }
     }
 
-    /// <summary>
-    /// ObjectProperty: FreezeGlideKickMove
-    /// </summary>
     public unsafe BmSDK.BmGame.RSpecialMoveConfig FreezeGlideKickMove
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSpecialMoveConfig>(Ptr + 3588); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3588); }
     }
 
-    /// <summary>
-    /// ObjectProperty: FreezeFailedGlideMove
-    /// </summary>
     public unsafe BmSDK.BmGame.RSpecialMoveConfig FreezeFailedGlideMove
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSpecialMoveConfig>(Ptr + 3592); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3592); }
     }
 
-    /// <summary>
-    /// FloatProperty: MagneticSurfaceRecoveryTime
-    /// </summary>
     public unsafe float MagneticSurfaceRecoveryTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 3596); }

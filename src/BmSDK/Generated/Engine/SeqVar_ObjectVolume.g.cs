@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SeqVar_ObjectVolume<br/>
-/// (size = 188)
-/// (flags = 134217874)
+/// An ObjectVolume will replace the normal object references with anything contained within the assigned volume at runtime, allowing designers to quickly reference large areas.
 /// </summary>
 public partial class SeqVar_ObjectVolume : BmSDK.Engine.SeqVar_Object, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class SeqVar_ObjectVolume : BmSDK.Engine.SeqVar_Object, BmSDK.IGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// FloatProperty: LastUpdateTime
+    /// Last time ContainedObjects was updated
     /// </summary>
     public unsafe float LastUpdateTime
     {
@@ -88,7 +83,7 @@ public partial class SeqVar_ObjectVolume : BmSDK.Engine.SeqVar_Object, BmSDK.IGa
     }
 
     /// <summary>
-    /// ArrayProperty: ContainedObjects
+    /// List of objects contained within the volume
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.GameObject> ContainedObjects
     {
@@ -97,7 +92,7 @@ public partial class SeqVar_ObjectVolume : BmSDK.Engine.SeqVar_Object, BmSDK.IGa
     }
 
     /// <summary>
-    /// ArrayProperty: ExcludeClassList
+    /// List of object types to exclude
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Class> ExcludeClassList
     {
@@ -106,7 +101,7 @@ public partial class SeqVar_ObjectVolume : BmSDK.Engine.SeqVar_Object, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bCollidingOnly
+    /// Should this volume account for non-colliding as well?
     /// </summary>
     public unsafe bool bCollidingOnly
     {

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ParticleSystemReplay<br/>
-/// (size = 60)
-/// (flags = 134217874)
-/// </summary>
 public partial class ParticleSystemReplay : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class ParticleSystemReplay : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// IntProperty: ClipIDNumber
+    /// Unique ID number for this replay clip
     /// </summary>
     public unsafe int ClipIDNumber
     {
@@ -88,7 +80,7 @@ public partial class ParticleSystemReplay : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: Frames
+    /// Ordered list of frames
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ParticleSystemReplay.FParticleSystemReplayFrame> Frames
     {
@@ -97,13 +89,13 @@ public partial class ParticleSystemReplay : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FParticleSystemReplayFrame
+    /// A single frame within this replay
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FParticleSystemReplayFrame
     {
         /// <summary>
-        /// ArrayProperty: Emitters
+        /// Emitter frame state data
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.ParticleSystemReplay.FParticleEmitterReplayFrame> Emitters
         {
@@ -112,14 +104,11 @@ public partial class ParticleSystemReplay : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FParticleEmitterReplayFrame
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FParticleEmitterReplayFrame
     {
         /// <summary>
-        /// IntProperty: EmitterType
+        /// Type of emitter (EDynamicEmitterType)
         /// </summary>
         public unsafe int EmitterType
         {
@@ -128,7 +117,7 @@ public partial class ParticleSystemReplay : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: OriginalEmitterIndex
+        /// Original index into the particle systems list of particle emitter indices. This is currently only needed for mesh emitters.
         /// </summary>
         public unsafe int OriginalEmitterIndex
         {
@@ -137,7 +126,7 @@ public partial class ParticleSystemReplay : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: FrameState
+        /// State for the emitter this frame. The actual object type
         /// </summary>
         public unsafe System.IntPtr FrameState
         {

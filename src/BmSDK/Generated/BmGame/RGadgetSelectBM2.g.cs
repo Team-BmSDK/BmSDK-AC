@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RGadgetSelectBM2<br/>
-/// (size = 172)
-/// (flags = 18)
-/// </summary>
 public partial class RGadgetSelectBM2 : BmSDK.BmGame.RGadgetSelect, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RGadgetSelectBM2 : BmSDK.BmGame.RGadgetSelect, BmSDK.IGameO
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PawnChanged;
-    /// <summary>
-    /// Function: PawnChanged
-    /// </summary>
     public unsafe override void PawnChanged()
     {
         if (__name_PawnChanged.Index == 0) __name_PawnChanged = new("PawnChanged");
@@ -92,9 +81,6 @@ public partial class RGadgetSelectBM2 : BmSDK.BmGame.RGadgetSelect, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_HideGadgetSelect;
-    /// <summary>
-    /// Function: HideGadgetSelect
-    /// </summary>
     public unsafe override void HideGadgetSelect()
     {
         if (__name_HideGadgetSelect.Index == 0) __name_HideGadgetSelect = new("HideGadgetSelect");
@@ -105,9 +91,6 @@ public partial class RGadgetSelectBM2 : BmSDK.BmGame.RGadgetSelect, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_GadgetSelectedInternal;
-    /// <summary>
-    /// Function: GadgetSelectedInternal
-    /// </summary>
     public unsafe virtual void GadgetSelectedInternal(byte Row, byte Column)
     {
         if (__fn_GadgetSelectedInternal?.IsValid != true) __fn_GadgetSelectedInternal = this.FindFunction("GadgetSelectedInternal", true);
@@ -120,9 +103,6 @@ public partial class RGadgetSelectBM2 : BmSDK.BmGame.RGadgetSelect, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_IsGadgetPresent;
-    /// <summary>
-    /// Function: IsGadgetPresent
-    /// </summary>
     public unsafe virtual bool IsGadgetPresent(int GadgetIndex, bool OuterRing)
     {
         if (__fn_IsGadgetPresent?.IsValid != true) __fn_IsGadgetPresent = this.FindFunction("IsGadgetPresent", true);
@@ -135,9 +115,6 @@ public partial class RGadgetSelectBM2 : BmSDK.BmGame.RGadgetSelect, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_GadgetSelected;
-    /// <summary>
-    /// Function: GadgetSelected
-    /// </summary>
     public unsafe override void GadgetSelected(byte Row, byte Column)
     {
         if (__name_GadgetSelected.Index == 0) __name_GadgetSelected = new("GadgetSelected");
@@ -150,9 +127,6 @@ public partial class RGadgetSelectBM2 : BmSDK.BmGame.RGadgetSelect, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_DoubleGadget;
-    /// <summary>
-    /// Function: DoubleGadget
-    /// </summary>
     public unsafe override void DoubleGadget(byte Row, byte Column)
     {
         if (__name_DoubleGadget.Index == 0) __name_DoubleGadget = new("DoubleGadget");
@@ -165,9 +139,6 @@ public partial class RGadgetSelectBM2 : BmSDK.BmGame.RGadgetSelect, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -179,9 +150,6 @@ public partial class RGadgetSelectBM2 : BmSDK.BmGame.RGadgetSelect, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_GetGadgetIndexPC;
-    /// <summary>
-    /// Function: GetGadgetIndexPC
-    /// </summary>
     public unsafe virtual int GetGadgetIndexPC(BmSDK.FName GadgetName)
     {
         if (__fn_GetGadgetIndexPC?.IsValid != true) __fn_GetGadgetIndexPC = this.FindFunction("GetGadgetIndexPC", true);
@@ -193,9 +161,6 @@ public partial class RGadgetSelectBM2 : BmSDK.BmGame.RGadgetSelect, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_GetGadgetIndex;
-    /// <summary>
-    /// Function: GetGadgetIndex
-    /// </summary>
     public unsafe virtual int GetGadgetIndex(BmSDK.FName GadgetName)
     {
         if (__fn_GetGadgetIndex?.IsValid != true) __fn_GetGadgetIndex = this.FindFunction("GetGadgetIndex", true);
@@ -207,9 +172,6 @@ public partial class RGadgetSelectBM2 : BmSDK.BmGame.RGadgetSelect, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_ShowRequiredGadget;
-    /// <summary>
-    /// Function: ShowRequiredGadget
-    /// </summary>
     public unsafe override void ShowRequiredGadget(BmSDK.FName GadgetName)
     {
         if (__name_ShowRequiredGadget.Index == 0) __name_ShowRequiredGadget = new("ShowRequiredGadget");
@@ -221,9 +183,6 @@ public partial class RGadgetSelectBM2 : BmSDK.BmGame.RGadgetSelect, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_ShowFailedGadget;
-    /// <summary>
-    /// Function: ShowFailedGadget
-    /// </summary>
     public unsafe override void ShowFailedGadget(BmSDK.BmGame.RInventoryGadget TheGadget)
     {
         if (__name_ShowFailedGadget.Index == 0) __name_ShowFailedGadget = new("ShowFailedGadget");
@@ -235,9 +194,6 @@ public partial class RGadgetSelectBM2 : BmSDK.BmGame.RGadgetSelect, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_ChangeState;
-    /// <summary>
-    /// Function: ChangeState
-    /// </summary>
     public unsafe virtual void ChangeState(BmSDK.BmGame.RGadgetSelectBM2.EGadgetSelectState NewState)
     {
         if (__fn_ChangeState?.IsValid != true) __fn_ChangeState = this.FindFunction("ChangeState", true);
@@ -249,9 +205,6 @@ public partial class RGadgetSelectBM2 : BmSDK.BmGame.RGadgetSelect, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_CoordinatesToGadgetIndex;
-    /// <summary>
-    /// Function: CoordinatesToGadgetIndex
-    /// </summary>
     public unsafe virtual int CoordinatesToGadgetIndex(int Column, int Row)
     {
         if (__fn_CoordinatesToGadgetIndex?.IsValid != true) __fn_CoordinatesToGadgetIndex = this.FindFunction("CoordinatesToGadgetIndex", true);
@@ -264,9 +217,6 @@ public partial class RGadgetSelectBM2 : BmSDK.BmGame.RGadgetSelect, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_UpdateGadgetList;
-    /// <summary>
-    /// Function: UpdateGadgetList
-    /// </summary>
     public unsafe virtual void UpdateGadgetList()
     {
         if (__fn_UpdateGadgetList?.IsValid != true) __fn_UpdateGadgetList = this.FindFunction("UpdateGadgetList", true);
@@ -277,9 +227,6 @@ public partial class RGadgetSelectBM2 : BmSDK.BmGame.RGadgetSelect, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_AutoSelectGadgetAndOpenHud;
-    /// <summary>
-    /// Function: AutoSelectGadgetAndOpenHud
-    /// </summary>
     public unsafe override void AutoSelectGadgetAndOpenHud(BmSDK.Class GadgetClass, bool ShowChangeOnHud = default)
     {
         if (__name_AutoSelectGadgetAndOpenHud.Index == 0) __name_AutoSelectGadgetAndOpenHud = new("AutoSelectGadgetAndOpenHud");
@@ -292,9 +239,6 @@ public partial class RGadgetSelectBM2 : BmSDK.BmGame.RGadgetSelect, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_DisplayedGadgetChanged;
-    /// <summary>
-    /// Function: DisplayedGadgetChanged
-    /// </summary>
     public unsafe override void DisplayedGadgetChanged()
     {
         if (__name_DisplayedGadgetChanged.Index == 0) __name_DisplayedGadgetChanged = new("DisplayedGadgetChanged");
@@ -305,9 +249,6 @@ public partial class RGadgetSelectBM2 : BmSDK.BmGame.RGadgetSelect, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_Synchronise;
-    /// <summary>
-    /// Function: Synchronise
-    /// </summary>
     public unsafe virtual void Synchronise()
     {
         if (__fn_Synchronise?.IsValid != true) __fn_Synchronise = this.FindFunction("Synchronise", true);
@@ -318,9 +259,6 @@ public partial class RGadgetSelectBM2 : BmSDK.BmGame.RGadgetSelect, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_Init;
-    /// <summary>
-    /// Function: Init
-    /// </summary>
     public unsafe override void Init(BmSDK.BmGame.RPlayerController PC)
     {
         if (__name_Init.Index == 0) __name_Init = new("Init");
@@ -331,9 +269,6 @@ public partial class RGadgetSelectBM2 : BmSDK.BmGame.RGadgetSelect, BmSDK.IGameO
         return;
     }
 
-    /// <summary>
-    /// Enum: EGadgetSelectState
-    /// </summary>
     public enum EGadgetSelectState : byte
     {
         GSS_UnInitialised = 0,
@@ -343,133 +278,85 @@ public partial class RGadgetSelectBM2 : BmSDK.BmGame.RGadgetSelect, BmSDK.IGameO
         GSS_MAX = 4,
     }
 
-    /// <summary>
-    /// InlineArray{NameProperty}: CurrentGadgets
-    /// </summary>
     public InlineArray<BmSDK.FName> CurrentGadgets => new(8, Ptr + 84, 8, this);
 
-    /// <summary>
-    /// NameProperty: CurrentGadgets
-    /// </summary>
     public unsafe BmSDK.FName CurrentGadgets_0
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 84); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 84); }
     }
-    /// <summary>
-    /// NameProperty: CurrentGadgets
-    /// </summary>
     public unsafe BmSDK.FName CurrentGadgets_1
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 92); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 92); }
     }
-    /// <summary>
-    /// NameProperty: CurrentGadgets
-    /// </summary>
     public unsafe BmSDK.FName CurrentGadgets_2
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 100); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 100); }
     }
-    /// <summary>
-    /// NameProperty: CurrentGadgets
-    /// </summary>
     public unsafe BmSDK.FName CurrentGadgets_3
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 108); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 108); }
     }
-    /// <summary>
-    /// NameProperty: CurrentGadgets
-    /// </summary>
     public unsafe BmSDK.FName CurrentGadgets_4
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 116); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 116); }
     }
-    /// <summary>
-    /// NameProperty: CurrentGadgets
-    /// </summary>
     public unsafe BmSDK.FName CurrentGadgets_5
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 124); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 124); }
     }
-    /// <summary>
-    /// NameProperty: CurrentGadgets
-    /// </summary>
     public unsafe BmSDK.FName CurrentGadgets_6
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 132); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 132); }
     }
-    /// <summary>
-    /// NameProperty: CurrentGadgets
-    /// </summary>
     public unsafe BmSDK.FName CurrentGadgets_7
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 140); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 140); }
     }
 
-    /// <summary>
-    /// IntProperty: CurrentDisplayGadget
-    /// </summary>
     public unsafe int CurrentDisplayGadget
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 148); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 148); }
     }
 
-    /// <summary>
-    /// IntProperty: CurrentDoubleGadgetIndex
-    /// </summary>
     public unsafe int CurrentDoubleGadgetIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 152); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 152); }
     }
 
-    /// <summary>
-    /// IntProperty: RequiredGadgetIndex
-    /// </summary>
     public unsafe int RequiredGadgetIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 156); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 156); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PreviouslySelectedGadget
-    /// </summary>
     public unsafe BmSDK.BmGame.RInventoryGadget PreviouslySelectedGadget
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RInventoryGadget>(Ptr + 160); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 160); }
     }
 
-    /// <summary>
-    /// ByteProperty: CurrentState
-    /// </summary>
     public unsafe BmSDK.BmGame.RGadgetSelectBM2.EGadgetSelectState CurrentState
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RGadgetSelectBM2.EGadgetSelectState>(Ptr + 164); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 164); }
     }
 
-    /// <summary>
-    /// ByteProperty: PreviousOpenState
-    /// </summary>
     public unsafe BmSDK.BmGame.RGadgetSelectBM2.EGadgetSelectState PreviousOpenState
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RGadgetSelectBM2.EGadgetSelectState>(Ptr + 165); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 165); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIsSynced
-    /// </summary>
     public unsafe bool bIsSynced
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 168) & 1) != 0; }

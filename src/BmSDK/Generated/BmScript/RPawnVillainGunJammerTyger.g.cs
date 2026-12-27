@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RPawnVillainGunJammerTyger<br/>
-/// (size = 3676)
-/// (flags = 10485814)
-/// </summary>
 public partial class RPawnVillainGunJammerTyger : BmSDK.BmScript.RPawnVillainGunJammerBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPawnVillainGunJammerTyger : BmSDK.BmScript.RPawnVillainGun
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_AddPawnProps;
-    /// <summary>
-    /// Function: AddPawnProps
-    /// </summary>
     public unsafe override void AddPawnProps()
     {
         if (__name_AddPawnProps.Index == 0) __name_AddPawnProps = new("AddPawnProps");

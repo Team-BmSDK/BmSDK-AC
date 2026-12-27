@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RStealthTakeDownStage_CornerGrab<br/>
-/// (size = 1041)
-/// (flags = 8388626)
-/// </summary>
 public partial class RStealthTakeDownStage_CornerGrab : BmSDK.BmGame.RStealthTakeDownStage, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RStealthTakeDownStage_CornerGrab : BmSDK.BmGame.RStealthTak
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Begin;
-    /// <summary>
-    /// Function: Begin
-    /// </summary>
     public unsafe override void Begin()
     {
         if (__name_Begin.Index == 0) __name_Begin = new("Begin");
@@ -92,9 +81,6 @@ public partial class RStealthTakeDownStage_CornerGrab : BmSDK.BmGame.RStealthTak
     }
 
     private static BmSDK.FName __name_GotoStage;
-    /// <summary>
-    /// Function: GotoStage
-    /// </summary>
     public unsafe override void GotoStage(BmSDK.BmGame.RPawnPlayer.EStealthTakeDownStages NextStageClass)
     {
         if (__name_GotoStage.Index == 0) __name_GotoStage = new("GotoStage");
@@ -106,9 +92,6 @@ public partial class RStealthTakeDownStage_CornerGrab : BmSDK.BmGame.RStealthTak
     }
 
     private static BmSDK.FName __name_GetNextStage;
-    /// <summary>
-    /// Function: GetNextStage
-    /// </summary>
     public unsafe override BmSDK.BmGame.RPawnPlayer.EStealthTakeDownStages GetNextStage()
     {
         if (__name_GetNextStage.Index == 0) __name_GetNextStage = new("GetNextStage");
@@ -119,9 +102,6 @@ public partial class RStealthTakeDownStage_CornerGrab : BmSDK.BmGame.RStealthTak
     }
 
     private static BmSDK.FName __name_GetStageAnim;
-    /// <summary>
-    /// Function: GetStageAnim
-    /// </summary>
     public unsafe override int GetStageAnim()
     {
         if (__name_GetStageAnim.Index == 0) __name_GetStageAnim = new("GetStageAnim");
@@ -132,9 +112,6 @@ public partial class RStealthTakeDownStage_CornerGrab : BmSDK.BmGame.RStealthTak
     }
 
     private static BmSDK.FName __name_GetReferencePosition;
-    /// <summary>
-    /// Function: GetReferencePosition
-    /// </summary>
     public unsafe override void GetReferencePosition(out System.Numerics.Vector3 ReferencePosition, out BmSDK.Rotator ReferenceRotation)
     {
         if (__name_GetReferencePosition.Index == 0) __name_GetReferencePosition = new("GetReferencePosition");
@@ -146,27 +123,18 @@ public partial class RStealthTakeDownStage_CornerGrab : BmSDK.BmGame.RStealthTak
         return;
     }
 
-    /// <summary>
-    /// IntProperty: YawOffset
-    /// </summary>
     public unsafe int YawOffset
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1032); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1032); }
     }
 
-    /// <summary>
-    /// FloatProperty: StageDelay
-    /// </summary>
     public unsafe float StageDelay
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1036); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1036); }
     }
 
-    /// <summary>
-    /// ByteProperty: NextStageUnaware
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnPlayer.EStealthTakeDownStages NextStageUnaware
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnPlayer.EStealthTakeDownStages>(Ptr + 1040); }

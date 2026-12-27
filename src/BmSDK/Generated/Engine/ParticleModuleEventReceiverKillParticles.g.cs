@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ParticleModuleEventReceiverKillParticles<br/>
-/// (size = 72)
-/// (flags = 134221970)
-/// </summary>
 public partial class ParticleModuleEventReceiverKillParticles : BmSDK.Engine.ParticleModuleEventReceiverBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class ParticleModuleEventReceiverKillParticles : BmSDK.Engine.Par
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// BoolProperty: bStopSpawning
+    /// If TRUE, stop this emitter from spawning as well.
     /// </summary>
     public unsafe bool bStopSpawning
     {

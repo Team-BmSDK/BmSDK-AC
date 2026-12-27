@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RRobinBatClaw<br/>
-/// (size = 1224)
-/// (flags = 8388658)
-/// </summary>
 public partial class RRobinBatClaw : BmSDK.BmGame.RHarpoonGun, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RRobinBatClaw : BmSDK.BmGame.RHarpoonGun, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_CalculateEquipBoneName;
-    /// <summary>
-    /// Function: CalculateEquipBoneName
-    /// </summary>
     public unsafe override void CalculateEquipBoneName(out BmSDK.FName OutEquipBoneName, out BmSDK.FName OutEquipBoneName2, out BmSDK.Rotator OutRelativeRotation, BmSDK.FName CustomBone = default)
     {
         if (__name_CalculateEquipBoneName.Index == 0) __name_CalculateEquipBoneName = new("CalculateEquipBoneName");
@@ -96,9 +85,6 @@ public partial class RRobinBatClaw : BmSDK.BmGame.RHarpoonGun, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_ProjectileCam;
-    /// <summary>
-    /// Function: ProjectileCam
-    /// </summary>
     public unsafe override void ProjectileCam()
     {
         if (__name_ProjectileCam.Index == 0) __name_ProjectileCam = new("ProjectileCam");
@@ -109,9 +95,6 @@ public partial class RRobinBatClaw : BmSDK.BmGame.RHarpoonGun, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_StartPullMove;
-    /// <summary>
-    /// Function: StartPullMove
-    /// </summary>
     public unsafe override void StartPullMove()
     {
         if (__name_StartPullMove.Index == 0) __name_StartPullMove = new("StartPullMove");
@@ -122,9 +105,6 @@ public partial class RRobinBatClaw : BmSDK.BmGame.RHarpoonGun, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_CheckAutoTarget;
-    /// <summary>
-    /// Function: CheckAutoTarget
-    /// </summary>
     public unsafe override bool CheckAutoTarget(BmSDK.Engine.Actor Target, out System.Numerics.Vector3 TargetPosition, out float OverridePriority, out float OverrideMaxRange)
     {
         if (__name_CheckAutoTarget.Index == 0) __name_CheckAutoTarget = new("CheckAutoTarget");
@@ -139,9 +119,6 @@ public partial class RRobinBatClaw : BmSDK.BmGame.RHarpoonGun, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_UpdateHarpoonTarget;
-    /// <summary>
-    /// Function: UpdateHarpoonTarget
-    /// </summary>
     public unsafe override bool UpdateHarpoonTarget(bool bInFlight = default)
     {
         if (__name_UpdateHarpoonTarget.Index == 0) __name_UpdateHarpoonTarget = new("UpdateHarpoonTarget");
@@ -153,9 +130,6 @@ public partial class RRobinBatClaw : BmSDK.BmGame.RHarpoonGun, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_UpdateTarget;
-    /// <summary>
-    /// Function: UpdateTarget
-    /// </summary>
     public unsafe override void UpdateTarget()
     {
         if (__name_UpdateTarget.Index == 0) __name_UpdateTarget = new("UpdateTarget");
@@ -166,9 +140,6 @@ public partial class RRobinBatClaw : BmSDK.BmGame.RHarpoonGun, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_FinalBlowCam;
-    /// <summary>
-    /// Function: FinalBlowCam
-    /// </summary>
     public unsafe virtual void FinalBlowCam()
     {
         if (__fn_FinalBlowCam?.IsValid != true) __fn_FinalBlowCam = this.FindFunction("FinalBlowCam", true);
@@ -179,9 +150,6 @@ public partial class RRobinBatClaw : BmSDK.BmGame.RHarpoonGun, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_DoFireMove;
-    /// <summary>
-    /// Function: DoFireMove
-    /// </summary>
     public unsafe override void DoFireMove()
     {
         if (__name_DoFireMove.Index == 0) __name_DoFireMove = new("DoFireMove");
@@ -192,9 +160,6 @@ public partial class RRobinBatClaw : BmSDK.BmGame.RHarpoonGun, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_FireGadgetCombat;
-    /// <summary>
-    /// Function: FireGadgetCombat
-    /// </summary>
     public unsafe override bool FireGadgetCombat()
     {
         if (__name_FireGadgetCombat.Index == 0) __name_FireGadgetCombat = new("FireGadgetCombat");
@@ -205,9 +170,6 @@ public partial class RRobinBatClaw : BmSDK.BmGame.RHarpoonGun, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_GetPrimedPose;
-    /// <summary>
-    /// Function: GetPrimedPose
-    /// </summary>
     public unsafe override BmSDK.FName GetPrimedPose(out BmSDK.BmGame.RInventoryGadget.PlayerWantsToCrouch StanceIsCrouched, out BmSDK.BmGame.RAnimUtil.EMirrorChoice MirroredNess, bool InSoftCover, BmSDK.BmGame.RInventoryGadget.CoverCornerType CornerType, out BmSDK.FName OutCapeState)
     {
         if (__name_GetPrimedPose.Index == 0) __name_GetPrimedPose = new("GetPrimedPose");
@@ -223,9 +185,6 @@ public partial class RRobinBatClaw : BmSDK.BmGame.RHarpoonGun, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -235,63 +194,42 @@ public partial class RRobinBatClaw : BmSDK.BmGame.RHarpoonGun, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: HarpoonFireMissMove
-    /// </summary>
     public unsafe BmSDK.BmGame.RSpecialMoveConfig HarpoonFireMissMove
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSpecialMoveConfig>(Ptr + 1196); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1196); }
     }
 
-    /// <summary>
-    /// ObjectProperty: VantageFireMove
-    /// </summary>
     public unsafe BmSDK.BmGame.RSpecialMoveConfig VantageFireMove
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSpecialMoveConfig>(Ptr + 1200); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1200); }
     }
 
-    /// <summary>
-    /// ObjectProperty: VantageFailMove
-    /// </summary>
     public unsafe BmSDK.BmGame.RSpecialMoveConfig VantageFailMove
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSpecialMoveConfig>(Ptr + 1204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1204); }
     }
 
-    /// <summary>
-    /// ObjectProperty: RailingFireMove
-    /// </summary>
     public unsafe BmSDK.BmGame.RSpecialMoveConfig RailingFireMove
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSpecialMoveConfig>(Ptr + 1208); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1208); }
     }
 
-    /// <summary>
-    /// ObjectProperty: RailingFailMove
-    /// </summary>
     public unsafe BmSDK.BmGame.RSpecialMoveConfig RailingFailMove
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSpecialMoveConfig>(Ptr + 1212); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1212); }
     }
 
-    /// <summary>
-    /// ByteProperty: ZipKickThrowType
-    /// </summary>
     public unsafe BmSDK.BmGame.RInventoryGadget.BatarangThrowType ZipKickThrowType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RInventoryGadget.BatarangThrowType>(Ptr + 1216); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1216); }
     }
 
-    /// <summary>
-    /// IntProperty: DamageGiven
-    /// </summary>
     public unsafe int DamageGiven
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1220); }

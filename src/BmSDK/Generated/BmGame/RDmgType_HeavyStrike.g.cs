@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RDmgType_HeavyStrike<br/>
-/// (size = 140)
-/// (flags = 18)
-/// </summary>
 public partial class RDmgType_HeavyStrike : BmSDK.BmGame.RDmgType_Strike, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

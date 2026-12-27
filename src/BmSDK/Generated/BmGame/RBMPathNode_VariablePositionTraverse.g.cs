@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RBMPathNode_VariablePositionTraverse<br/>
-/// (size = 732)
-/// (flags = 142606995)
-/// </summary>
 public partial class RBMPathNode_VariablePositionTraverse : BmSDK.BmGame.RBMPathNode_SpecialMove, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RBMPathNode_VariablePositionTraverse : BmSDK.BmGame.RBMPath
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_TryUpwards;
-    /// <summary>
-    /// Function: TryUpwards
-    /// </summary>
     public unsafe virtual float TryUpwards(float StartPoint)
     {
         if (__fn_TryUpwards?.IsValid != true) __fn_TryUpwards = this.FindFunction("TryUpwards", true);
@@ -88,9 +77,6 @@ public partial class RBMPathNode_VariablePositionTraverse : BmSDK.BmGame.RBMPath
     }
 
     private static BmSDK.Function __fn_TryDownwards;
-    /// <summary>
-    /// Function: TryDownwards
-    /// </summary>
     public unsafe virtual float TryDownwards(float StartPoint)
     {
         if (__fn_TryDownwards?.IsValid != true) __fn_TryDownwards = this.FindFunction("TryDownwards", true);
@@ -102,9 +88,6 @@ public partial class RBMPathNode_VariablePositionTraverse : BmSDK.BmGame.RBMPath
     }
 
     private static BmSDK.Function __fn_IsFree;
-    /// <summary>
-    /// Function: IsFree
-    /// </summary>
     public unsafe virtual bool IsFree(float TestPos)
     {
         if (__fn_IsFree?.IsValid != true) __fn_IsFree = this.FindFunction("IsFree", true);
@@ -116,9 +99,6 @@ public partial class RBMPathNode_VariablePositionTraverse : BmSDK.BmGame.RBMPath
     }
 
     private static BmSDK.Function __fn_GetNearestEdgeUp;
-    /// <summary>
-    /// Function: GetNearestEdgeUp
-    /// </summary>
     public unsafe virtual float GetNearestEdgeUp(float TestPos)
     {
         if (__fn_GetNearestEdgeUp?.IsValid != true) __fn_GetNearestEdgeUp = this.FindFunction("GetNearestEdgeUp", true);
@@ -130,9 +110,6 @@ public partial class RBMPathNode_VariablePositionTraverse : BmSDK.BmGame.RBMPath
     }
 
     private static BmSDK.Function __fn_GetNearestEdgeDown;
-    /// <summary>
-    /// Function: GetNearestEdgeDown
-    /// </summary>
     public unsafe virtual float GetNearestEdgeDown(float TestPos)
     {
         if (__fn_GetNearestEdgeDown?.IsValid != true) __fn_GetNearestEdgeDown = this.FindFunction("GetNearestEdgeDown", true);
@@ -144,9 +121,6 @@ public partial class RBMPathNode_VariablePositionTraverse : BmSDK.BmGame.RBMPath
     }
 
     private static BmSDK.Function __fn_AttemptLockForProxy;
-    /// <summary>
-    /// Function: AttemptLockForProxy
-    /// </summary>
     public unsafe virtual bool AttemptLockForProxy(BmSDK.BmGame.RPawn User, System.Numerics.Vector3 DestPoint, BmSDK.BmGame.RBMPathNode_VariablePositionTraverseProxy Proxy, out System.Numerics.Vector3 SlotLocation)
     {
         if (__fn_AttemptLockForProxy?.IsValid != true) __fn_AttemptLockForProxy = this.FindFunction("AttemptLockForProxy", true);
@@ -161,9 +135,6 @@ public partial class RBMPathNode_VariablePositionTraverse : BmSDK.BmGame.RBMPath
     }
 
     private static BmSDK.Function __fn_GetClosestPoint;
-    /// <summary>
-    /// Function: GetClosestPoint
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetClosestPoint(BmSDK.BmGame.RPawn User, BmSDK.BmGame.RBMPathNode_VariablePositionTraverseProxy Proxy, out System.Numerics.Vector3 PreferredLocVect, out float DistAlongLine)
     {
         if (__fn_GetClosestPoint?.IsValid != true) __fn_GetClosestPoint = this.FindFunction("GetClosestPoint", true);
@@ -178,9 +149,6 @@ public partial class RBMPathNode_VariablePositionTraverse : BmSDK.BmGame.RBMPath
     }
 
     private static BmSDK.Function __fn_GetJumpLockLocation;
-    /// <summary>
-    /// Function: GetJumpLockLocation
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetJumpLockLocation(BmSDK.BmGame.RPawn User)
     {
         if (__fn_GetJumpLockLocation?.IsValid != true) __fn_GetJumpLockLocation = this.FindFunction("GetJumpLockLocation", true);
@@ -192,9 +160,6 @@ public partial class RBMPathNode_VariablePositionTraverse : BmSDK.BmGame.RBMPath
     }
 
     private static BmSDK.Function __fn_IsInJumpLockList;
-    /// <summary>
-    /// Function: IsInJumpLockList
-    /// </summary>
     public unsafe virtual bool IsInJumpLockList(BmSDK.BmGame.RPawn User)
     {
         if (__fn_IsInJumpLockList?.IsValid != true) __fn_IsInJumpLockList = this.FindFunction("IsInJumpLockList", true);
@@ -206,9 +171,6 @@ public partial class RBMPathNode_VariablePositionTraverse : BmSDK.BmGame.RBMPath
     }
 
     private static BmSDK.Function __fn_JumpUnlock;
-    /// <summary>
-    /// Function: JumpUnlock
-    /// </summary>
     public unsafe virtual void JumpUnlock(BmSDK.BmGame.RPawn User)
     {
         if (__fn_JumpUnlock?.IsValid != true) __fn_JumpUnlock = this.FindFunction("JumpUnlock", true);
@@ -220,9 +182,6 @@ public partial class RBMPathNode_VariablePositionTraverse : BmSDK.BmGame.RBMPath
     }
 
     private static BmSDK.Function __fn_DrawDebugInfo;
-    /// <summary>
-    /// Function: DrawDebugInfo
-    /// </summary>
     public unsafe virtual void DrawDebugInfo()
     {
         if (__fn_DrawDebugInfo?.IsValid != true) __fn_DrawDebugInfo = this.FindFunction("DrawDebugInfo", true);
@@ -233,9 +192,6 @@ public partial class RBMPathNode_VariablePositionTraverse : BmSDK.BmGame.RBMPath
     }
 
     private static BmSDK.Function __fn_IsNaN;
-    /// <summary>
-    /// Function: IsNaN
-    /// </summary>
     public unsafe virtual bool IsNaN(System.Numerics.Vector3 TestVector)
     {
         if (__fn_IsNaN?.IsValid != true) __fn_IsNaN = this.FindFunction("IsNaN", true);
@@ -253,9 +209,6 @@ public partial class RBMPathNode_VariablePositionTraverse : BmSDK.BmGame.RBMPath
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 12);
     }
 
-    /// <summary>
-    /// Enum: FenceJumpEdgeType
-    /// </summary>
     public enum FenceJumpEdgeType : byte
     {
         FENCEEDGE_Drop = 0,
@@ -266,51 +219,33 @@ public partial class RBMPathNode_VariablePositionTraverse : BmSDK.BmGame.RBMPath
         FenceJumpEdgeType_MAX = 5,
     }
 
-    /// <summary>
-    /// Struct: FJumperAssignment
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 36)]
     public partial record struct FJumperAssignment
     {
-        /// <summary>
-        /// FloatProperty: Start
-        /// </summary>
         public unsafe float Start
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: End
-        /// </summary>
         public unsafe float End
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// StructProperty: refPoint
-        /// </summary>
         public unsafe System.Numerics.Vector3 refPoint
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: Jumper
-        /// </summary>
         public unsafe BmSDK.BmGame.RPawn Jumper
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawn>(Ptr + 20); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 20); }; }
         }
 
-        /// <summary>
-        /// StructProperty: LandLoc
-        /// </summary>
         public unsafe System.Numerics.Vector3 LandLoc
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 24); }; }
@@ -318,87 +253,57 @@ public partial class RBMPathNode_VariablePositionTraverse : BmSDK.BmGame.RBMPath
         }
     }
 
-    /// <summary>
-    /// ObjectProperty: Proxy1
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMPathNode_VariablePositionTraverseProxy Proxy1
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMPathNode_VariablePositionTraverseProxy>(Ptr + 676); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 676); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Proxy2
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMPathNode_VariablePositionTraverseProxy Proxy2
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMPathNode_VariablePositionTraverseProxy>(Ptr + 680); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 680); }
     }
 
-    /// <summary>
-    /// ClassProperty: ProxyClass
-    /// </summary>
     public unsafe BmSDK.Class ProxyClass
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(Ptr + 684); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 684); }
     }
 
-    /// <summary>
-    /// ObjectProperty: EndPoint1
-    /// </summary>
     public unsafe BmSDK.BmGame.REndPointMarker EndPoint1
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.REndPointMarker>(Ptr + 688); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 688); }
     }
 
-    /// <summary>
-    /// ObjectProperty: EndPoint2
-    /// </summary>
     public unsafe BmSDK.BmGame.REndPointMarker EndPoint2
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.REndPointMarker>(Ptr + 692); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 692); }
     }
 
-    /// <summary>
-    /// StructProperty: JumpNormal
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 JumpNormal
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 696);
 
-    /// <summary>
-    /// ArrayProperty: JumpLockList
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RBMPathNode_VariablePositionTraverse.FJumperAssignment> JumpLockList
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RBMPathNode_VariablePositionTraverse.FJumperAssignment>>(Ptr + 708); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 708); }
     }
 
-    /// <summary>
-    /// FloatProperty: ExtentSize
-    /// </summary>
     public unsafe float ExtentSize
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 720); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 720); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUseClosestPoint
-    /// </summary>
     public unsafe bool bUseClosestPoint
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 724) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 724); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 724); }
     }
 
-    /// <summary>
-    /// FloatProperty: DistBetweenProxys
-    /// </summary>
     public unsafe float DistBetweenProxys
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 728); }

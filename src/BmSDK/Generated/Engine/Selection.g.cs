@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: Selection<br/>
-/// (size = 80)
-/// (flags = 268435592)
+/// Manages selections of objects. Used in the editor for selecting objects in the various browser windows.
 /// </summary>
 public partial class Selection : BmSDK.GameObject, BmSDK.IGameObject
 {

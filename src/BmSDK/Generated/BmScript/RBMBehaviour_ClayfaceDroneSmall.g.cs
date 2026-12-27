@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMBehaviour_ClayfaceDroneSmall<br/>
-/// (size = 872)
-/// (flags = 8210)
-/// </summary>
 public partial class RBMBehaviour_ClayfaceDroneSmall : BmSDK.BmGame.RBMBehaviour_CombatAI, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMBehaviour_ClayfaceDroneSmall : BmSDK.BmGame.RBMBehaviour
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_HurtBatman;
-    /// <summary>
-    /// Function: HurtBatman
-    /// </summary>
     public unsafe virtual void HurtBatman()
     {
         if (__fn_HurtBatman?.IsValid != true) __fn_HurtBatman = this.FindFunction("HurtBatman", true);
@@ -92,9 +81,6 @@ public partial class RBMBehaviour_ClayfaceDroneSmall : BmSDK.BmGame.RBMBehaviour
     }
 
     private static BmSDK.FName __name_GetPossibleMoves;
-    /// <summary>
-    /// Function: GetPossibleMoves
-    /// </summary>
     public unsafe override void GetPossibleMoves(out BmSDK.TArray<BmSDK.Class> PossibleMoves)
     {
         if (__name_GetPossibleMoves.Index == 0) __name_GetPossibleMoves = new("GetPossibleMoves");
@@ -106,9 +92,6 @@ public partial class RBMBehaviour_ClayfaceDroneSmall : BmSDK.BmGame.RBMBehaviour
     }
 
     private static BmSDK.FName __name_OnEndInterrupt;
-    /// <summary>
-    /// Function: OnEndInterrupt
-    /// </summary>
     public unsafe override void OnEndInterrupt()
     {
         if (__name_OnEndInterrupt.Index == 0) __name_OnEndInterrupt = new("OnEndInterrupt");
@@ -119,9 +102,6 @@ public partial class RBMBehaviour_ClayfaceDroneSmall : BmSDK.BmGame.RBMBehaviour
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -131,198 +111,129 @@ public partial class RBMBehaviour_ClayfaceDroneSmall : BmSDK.BmGame.RBMBehaviour
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: Batman
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnPlayer Batman
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnPlayer>(Ptr + 764); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 764); }
     }
 
-    /// <summary>
-    /// FloatProperty: DelayAttackTime
-    /// </summary>
     public unsafe float DelayAttackTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 768); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 768); }
     }
 
-    /// <summary>
-    /// FloatProperty: RunTimer
-    /// </summary>
     public unsafe float RunTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 772); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 772); }
     }
 
-    /// <summary>
-    /// FloatProperty: AttackTimer
-    /// </summary>
     public unsafe float AttackTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 776); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 776); }
     }
 
-    /// <summary>
-    /// FloatProperty: TooLongForAttack
-    /// </summary>
     public unsafe float TooLongForAttack
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 780); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 780); }
     }
 
-    /// <summary>
-    /// FloatProperty: StationaryTime
-    /// </summary>
     public unsafe float StationaryTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 784); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 784); }
     }
 
-    /// <summary>
-    /// FloatProperty: StandingJumpTimer
-    /// </summary>
     public unsafe float StandingJumpTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 788); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 788); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeTillStandingJump
-    /// </summary>
     public unsafe float TimeTillStandingJump
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 792); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 792); }
     }
 
-    /// <summary>
-    /// FloatProperty: DistanceForStandingJump
-    /// </summary>
     public unsafe float DistanceForStandingJump
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 796); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 796); }
     }
 
-    /// <summary>
-    /// FloatProperty: OutOfRangeForStandingJump
-    /// </summary>
     public unsafe float OutOfRangeForStandingJump
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 800); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 800); }
     }
 
-    /// <summary>
-    /// FloatProperty: DistanceForRunningJump
-    /// </summary>
     public unsafe float DistanceForRunningJump
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 804); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 804); }
     }
 
-    /// <summary>
-    /// FloatProperty: SplatDistance
-    /// </summary>
     public unsafe float SplatDistance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 808); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 808); }
     }
 
-    /// <summary>
-    /// FloatProperty: BatmanDist
-    /// </summary>
     public unsafe float BatmanDist
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 812); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 812); }
     }
 
-    /// <summary>
-    /// FloatProperty: BatmanDiveDist
-    /// </summary>
     public unsafe float BatmanDiveDist
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 816); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 816); }
     }
 
-    /// <summary>
-    /// StructProperty: DroneToBats
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 DroneToBats
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 820);
 
-    /// <summary>
-    /// FloatProperty: SavedJumpYaw
-    /// </summary>
     public unsafe float SavedJumpYaw
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 832); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 832); }
     }
 
-    /// <summary>
-    /// StructProperty: JumpId
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId JumpId
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 836);
 
-    /// <summary>
-    /// FloatProperty: ExplodeLeeway
-    /// </summary>
     public unsafe float ExplodeLeeway
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 840); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 840); }
     }
 
-    /// <summary>
-    /// StructProperty: SavedStartLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 SavedStartLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 844);
 
-    /// <summary>
-    /// FloatProperty: TimeBeforePuddleMove
-    /// </summary>
     public unsafe float TimeBeforePuddleMove
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 856); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 856); }
     }
 
-    /// <summary>
-    /// FloatProperty: PuddleMoveSpeed
-    /// </summary>
     public unsafe float PuddleMoveSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 860); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 860); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ClayfaceCoup
-    /// </summary>
     public unsafe BmSDK.BmScript.RPawnBossClayfaceCoup ClayfaceCoup
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RPawnBossClayfaceCoup>(Ptr + 864); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 864); }
     }
 
-    /// <summary>
-    /// FloatProperty: FreezeTime
-    /// </summary>
     public unsafe float FreezeTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 868); }

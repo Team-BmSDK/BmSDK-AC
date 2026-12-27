@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: AnimNodeMirror<br/>
-/// (size = 232)
-/// (flags = 144703634)
-/// </summary>
 public partial class AnimNodeMirror : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class AnimNodeMirror : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGam
         where TComponent : class, Framework.IScriptComponent<AnimNodeMirror>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// BoolProperty: bEnableMirroring
-    /// </summary>
     public unsafe bool bEnableMirroring
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 228) & 1) != 0; }

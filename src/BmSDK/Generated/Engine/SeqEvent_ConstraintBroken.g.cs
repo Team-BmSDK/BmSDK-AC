@@ -1,12 +1,11 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SeqEvent_ConstraintBroken<br/>
-/// (size = 228)
-/// (flags = 134217874)
+/// Event which is activated by the physics system when a joint is broken.
+/// <list type="bullet">
+/// <item>Originator: the actor that owns the join which was broken</item>
+/// <item>Instigator: the Actor that owns the joint which was broken.</item>
+/// </list>
 /// </summary>
 public partial class SeqEvent_ConstraintBroken : BmSDK.Engine.SequenceEvent, BmSDK.IGameObject
 {

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSpecialMoveInstance_PlaceGooMine<br/>
-/// (size = 708)
-/// (flags = 8388626)
-/// </summary>
 public partial class RSpecialMoveInstance_PlaceGooMine : BmSDK.BmGame.RSpecialMoveInstance_PlaceActor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSpecialMoveInstance_PlaceGooMine : BmSDK.BmGame.RSpecialMo
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_SafeToCancel;
-    /// <summary>
-    /// Function: SafeToCancel
-    /// </summary>
     public unsafe virtual void SafeToCancel()
     {
         if (__fn_SafeToCancel?.IsValid != true) __fn_SafeToCancel = this.FindFunction("SafeToCancel", true);
@@ -92,9 +81,6 @@ public partial class RSpecialMoveInstance_PlaceGooMine : BmSDK.BmGame.RSpecialMo
     }
 
     private static BmSDK.Function __fn_SwitchToExtraCam;
-    /// <summary>
-    /// Function: SwitchToExtraCam
-    /// </summary>
     public unsafe virtual void SwitchToExtraCam()
     {
         if (__fn_SwitchToExtraCam?.IsValid != true) __fn_SwitchToExtraCam = this.FindFunction("SwitchToExtraCam", true);
@@ -105,9 +91,6 @@ public partial class RSpecialMoveInstance_PlaceGooMine : BmSDK.BmGame.RSpecialMo
     }
 
     private static BmSDK.FName __name_FallTimeOut;
-    /// <summary>
-    /// Function: FallTimeOut
-    /// </summary>
     public unsafe override void FallTimeOut()
     {
         if (__name_FallTimeOut.Index == 0) __name_FallTimeOut = new("FallTimeOut");
@@ -118,9 +101,6 @@ public partial class RSpecialMoveInstance_PlaceGooMine : BmSDK.BmGame.RSpecialMo
     }
 
     private static BmSDK.Function __fn_StartGelSound;
-    /// <summary>
-    /// Function: StartGelSound
-    /// </summary>
     public unsafe virtual void StartGelSound()
     {
         if (__fn_StartGelSound?.IsValid != true) __fn_StartGelSound = this.FindFunction("StartGelSound", true);
@@ -131,9 +111,6 @@ public partial class RSpecialMoveInstance_PlaceGooMine : BmSDK.BmGame.RSpecialMo
     }
 
     private static BmSDK.FName __name_CancelSpecialMove;
-    /// <summary>
-    /// Function: CancelSpecialMove
-    /// </summary>
     public unsafe override void CancelSpecialMove(BmSDK.BmGame.RSpecialMoveConfig NextSpecialMove)
     {
         if (__name_CancelSpecialMove.Index == 0) __name_CancelSpecialMove = new("CancelSpecialMove");
@@ -145,9 +122,6 @@ public partial class RSpecialMoveInstance_PlaceGooMine : BmSDK.BmGame.RSpecialMo
     }
 
     private static BmSDK.Function __fn_TriggerGooActivateEvent;
-    /// <summary>
-    /// Function: TriggerGooActivateEvent
-    /// </summary>
     public unsafe virtual void TriggerGooActivateEvent(int Output, BmSDK.BmGame.RPlayerController RPC)
     {
         if (__fn_TriggerGooActivateEvent?.IsValid != true) __fn_TriggerGooActivateEvent = this.FindFunction("TriggerGooActivateEvent", true);
@@ -160,9 +134,6 @@ public partial class RSpecialMoveInstance_PlaceGooMine : BmSDK.BmGame.RSpecialMo
     }
 
     private static BmSDK.FName __name_AnimationStarted;
-    /// <summary>
-    /// Function: AnimationStarted
-    /// </summary>
     public unsafe override void AnimationStarted()
     {
         if (__name_AnimationStarted.Index == 0) __name_AnimationStarted = new("AnimationStarted");
@@ -173,9 +144,6 @@ public partial class RSpecialMoveInstance_PlaceGooMine : BmSDK.BmGame.RSpecialMo
     }
 
     private static BmSDK.FName __name_FinishSpecialMove;
-    /// <summary>
-    /// Function: FinishSpecialMove
-    /// </summary>
     public unsafe override void FinishSpecialMove()
     {
         if (__name_FinishSpecialMove.Index == 0) __name_FinishSpecialMove = new("FinishSpecialMove");
@@ -186,9 +154,6 @@ public partial class RSpecialMoveInstance_PlaceGooMine : BmSDK.BmGame.RSpecialMo
     }
 
     private static BmSDK.FName __name_PlaceActor;
-    /// <summary>
-    /// Function: PlaceActor
-    /// </summary>
     public unsafe override void PlaceActor()
     {
         if (__name_PlaceActor.Index == 0) __name_PlaceActor = new("PlaceActor");
@@ -199,9 +164,6 @@ public partial class RSpecialMoveInstance_PlaceGooMine : BmSDK.BmGame.RSpecialMo
     }
 
     private static BmSDK.FName __name_CanDoCombat;
-    /// <summary>
-    /// Function: CanDoCombat
-    /// </summary>
     public unsafe override bool CanDoCombat(bool CheckForEvade = default)
     {
         if (__name_CanDoCombat.Index == 0) __name_CanDoCombat = new("CanDoCombat");
@@ -213,9 +175,6 @@ public partial class RSpecialMoveInstance_PlaceGooMine : BmSDK.BmGame.RSpecialMo
     }
 
     private static BmSDK.FName __name_TriggerSpecialMove;
-    /// <summary>
-    /// Function: TriggerSpecialMove
-    /// </summary>
     public unsafe override void TriggerSpecialMove(BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator MoveLocation)
     {
         if (__name_TriggerSpecialMove.Index == 0) __name_TriggerSpecialMove = new("TriggerSpecialMove");
@@ -226,54 +185,36 @@ public partial class RSpecialMoveInstance_PlaceGooMine : BmSDK.BmGame.RSpecialMo
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bPlacedActor
-    /// </summary>
     public unsafe bool bPlacedActor
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 680) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 680); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 680); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSafeToCancel
-    /// </summary>
     public unsafe bool bSafeToCancel
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 680) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 680); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 680); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Mine
-    /// </summary>
     public unsafe BmSDK.BmGame.RExplosiveGooMine Mine
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RExplosiveGooMine>(Ptr + 684); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 684); }
     }
 
-    /// <summary>
-    /// ObjectProperty: GelSprayAudio
-    /// </summary>
     public unsafe BmSDK.Engine.AkEvent GelSprayAudio
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 688); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 688); }
     }
 
-    /// <summary>
-    /// ObjectProperty: OldGadget
-    /// </summary>
     public unsafe BmSDK.BmGame.RInventoryGadget OldGadget
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RInventoryGadget>(Ptr + 692); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 692); }
     }
 
-    /// <summary>
-    /// StructProperty: GelSpraySoundHandle
-    /// </summary>
     public unsafe ref BmSDK.Engine.AkWwise.FAkSoundHandle GelSpraySoundHandle
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.AkWwise.FAkSoundHandle>(Ptr + 696);
 }

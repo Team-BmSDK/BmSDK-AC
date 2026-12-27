@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: AnimNotify_Trails<br/>
-/// (size = 128)
-/// (flags = 134230162)
+/// AnimNotify for having a Trails emitter spawn based on an animation.
 /// </summary>
 public partial class AnimNotify_Trails : BmSDK.Engine.AnimNotify, BmSDK.IGameObject
 {
@@ -78,14 +73,11 @@ public partial class AnimNotify_Trails : BmSDK.Engine.AnimNotify, BmSDK.IGameObj
         where TComponent : class, Framework.IScriptComponent<AnimNotify_Trails>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// Struct: FTrailSample
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 40)]
     public partial record struct FTrailSample
     {
         /// <summary>
-        /// FloatProperty: RelativeTime
+        /// The time value at this sample point, relative to the starting time.
         /// </summary>
         public unsafe float RelativeTime
         {
@@ -94,7 +86,7 @@ public partial class AnimNotify_Trails : BmSDK.Engine.AnimNotify, BmSDK.IGameObj
         }
 
         /// <summary>
-        /// StructProperty: FirstEdgeSample
+        /// The sample for the first edge
         /// </summary>
         public unsafe System.Numerics.Vector3 FirstEdgeSample
         {
@@ -103,7 +95,7 @@ public partial class AnimNotify_Trails : BmSDK.Engine.AnimNotify, BmSDK.IGameObj
         }
 
         /// <summary>
-        /// StructProperty: ControlPointSample
+        /// The sample for the control point
         /// </summary>
         public unsafe System.Numerics.Vector3 ControlPointSample
         {
@@ -112,7 +104,7 @@ public partial class AnimNotify_Trails : BmSDK.Engine.AnimNotify, BmSDK.IGameObj
         }
 
         /// <summary>
-        /// StructProperty: SecondEdgeSample
+        /// The sample for the second edge
         /// </summary>
         public unsafe System.Numerics.Vector3 SecondEdgeSample
         {
@@ -121,14 +113,11 @@ public partial class AnimNotify_Trails : BmSDK.Engine.AnimNotify, BmSDK.IGameObj
         }
     }
 
-    /// <summary>
-    /// Struct: FTrailSamplePoint
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 76)]
     public partial record struct FTrailSamplePoint
     {
         /// <summary>
-        /// FloatProperty: RelativeTime
+        /// The time value at this sample point, relative to the starting time.
         /// </summary>
         public unsafe float RelativeTime
         {
@@ -137,7 +126,7 @@ public partial class AnimNotify_Trails : BmSDK.Engine.AnimNotify, BmSDK.IGameObj
         }
 
         /// <summary>
-        /// StructProperty: FirstEdgeSample
+        /// The sample for the first edge
         /// </summary>
         public unsafe BmSDK.Engine.AnimNotify_Trails.FTrailSocketSamplePoint FirstEdgeSample
         {
@@ -146,7 +135,7 @@ public partial class AnimNotify_Trails : BmSDK.Engine.AnimNotify, BmSDK.IGameObj
         }
 
         /// <summary>
-        /// StructProperty: ControlPointSample
+        /// The sample for the control point
         /// </summary>
         public unsafe BmSDK.Engine.AnimNotify_Trails.FTrailSocketSamplePoint ControlPointSample
         {
@@ -155,7 +144,7 @@ public partial class AnimNotify_Trails : BmSDK.Engine.AnimNotify, BmSDK.IGameObj
         }
 
         /// <summary>
-        /// StructProperty: SecondEdgeSample
+        /// The sample for the second edge
         /// </summary>
         public unsafe BmSDK.Engine.AnimNotify_Trails.FTrailSocketSamplePoint SecondEdgeSample
         {
@@ -164,14 +153,11 @@ public partial class AnimNotify_Trails : BmSDK.Engine.AnimNotify, BmSDK.IGameObj
         }
     }
 
-    /// <summary>
-    /// Struct: FTrailSocketSamplePoint
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FTrailSocketSamplePoint
     {
         /// <summary>
-        /// StructProperty: Position
+        /// Position of the socket relative to the root-bone at the sample point
         /// </summary>
         public unsafe System.Numerics.Vector3 Position
         {
@@ -180,7 +166,7 @@ public partial class AnimNotify_Trails : BmSDK.Engine.AnimNotify, BmSDK.IGameObj
         }
 
         /// <summary>
-        /// StructProperty: Velocity
+        /// Velocity of the socket at the sample point
         /// </summary>
         public unsafe System.Numerics.Vector3 Velocity
         {
@@ -190,7 +176,7 @@ public partial class AnimNotify_Trails : BmSDK.Engine.AnimNotify, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// ObjectProperty: PSTemplate
+    /// The Particle system to play
     /// </summary>
     public unsafe BmSDK.Engine.ParticleSystem PSTemplate
     {
@@ -199,7 +185,7 @@ public partial class AnimNotify_Trails : BmSDK.Engine.AnimNotify, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// BoolProperty: bIsExtremeContent
+    /// If this effect should be considered extreme content
     /// </summary>
     public unsafe bool bIsExtremeContent
     {
@@ -208,7 +194,7 @@ public partial class AnimNotify_Trails : BmSDK.Engine.AnimNotify, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// BoolProperty: bPreview
+    /// If TRUE, the particle system will play in the viewer as well as in game
     /// </summary>
     public unsafe bool bPreview
     {
@@ -217,7 +203,7 @@ public partial class AnimNotify_Trails : BmSDK.Engine.AnimNotify, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// BoolProperty: bSkipIfOwnerIsHidden
+    /// If Owner is hidden, skip particle effect
     /// </summary>
     public unsafe bool bSkipIfOwnerIsHidden
     {
@@ -225,9 +211,6 @@ public partial class AnimNotify_Trails : BmSDK.Engine.AnimNotify, BmSDK.IGameObj
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 48); }
     }
 
-    /// <summary>
-    /// BoolProperty: bResampleRequired
-    /// </summary>
     public unsafe bool bResampleRequired
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48) & 8) != 0; }
@@ -235,7 +218,7 @@ public partial class AnimNotify_Trails : BmSDK.Engine.AnimNotify, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// NameProperty: FirstEdgeSocketName
+    /// The first edge socket - with the second edge defines the edges of the trail
     /// </summary>
     public unsafe BmSDK.FName FirstEdgeSocketName
     {
@@ -244,7 +227,7 @@ public partial class AnimNotify_Trails : BmSDK.Engine.AnimNotify, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// NameProperty: ControlPointSocketName
+    /// The control point socket - controls the UV tiling as well as tapering the two edges to this point.
     /// </summary>
     public unsafe BmSDK.FName ControlPointSocketName
     {
@@ -253,7 +236,7 @@ public partial class AnimNotify_Trails : BmSDK.Engine.AnimNotify, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// NameProperty: SecondEdgeSocketName
+    /// The second edge socket - with the first edge defines the edges of the trail
     /// </summary>
     public unsafe BmSDK.FName SecondEdgeSocketName
     {
@@ -262,7 +245,7 @@ public partial class AnimNotify_Trails : BmSDK.Engine.AnimNotify, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// FloatProperty: LastStartTime
+    /// Locally store 'start' time to determine when regenerating the curve data is required.
     /// </summary>
     public unsafe float LastStartTime
     {
@@ -271,7 +254,7 @@ public partial class AnimNotify_Trails : BmSDK.Engine.AnimNotify, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// FloatProperty: EndTime
+    /// The end time (will auto-adjust Duration setting, and vice-versa)
     /// </summary>
     public unsafe float EndTime
     {
@@ -280,7 +263,7 @@ public partial class AnimNotify_Trails : BmSDK.Engine.AnimNotify, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// FloatProperty: SampleTimeStep
+    /// The timestep at which to sample the animation for trail points
     /// </summary>
     public unsafe float SampleTimeStep
     {
@@ -288,9 +271,6 @@ public partial class AnimNotify_Trails : BmSDK.Engine.AnimNotify, BmSDK.IGameObj
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 84); }
     }
 
-    /// <summary>
-    /// ArrayProperty: TrailSampleData
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.AnimNotify_Trails.FTrailSamplePoint> TrailSampleData
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.AnimNotify_Trails.FTrailSamplePoint>>(Ptr + 88); }
@@ -298,7 +278,7 @@ public partial class AnimNotify_Trails : BmSDK.Engine.AnimNotify, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// FloatProperty: SamplesPerSecond
+    /// The frame rate (FPS) to sample the animation at for trail points
     /// </summary>
     public unsafe float SamplesPerSecond
     {
@@ -307,7 +287,7 @@ public partial class AnimNotify_Trails : BmSDK.Engine.AnimNotify, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// ArrayProperty: TrailSampledData
+    /// The sampled data for the trail
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.AnimNotify_Trails.FTrailSample> TrailSampledData
     {
@@ -316,7 +296,7 @@ public partial class AnimNotify_Trails : BmSDK.Engine.AnimNotify, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// FloatProperty: CurrentTime
+    /// Used by the event functions...
     /// </summary>
     public unsafe float CurrentTime
     {
@@ -324,18 +304,12 @@ public partial class AnimNotify_Trails : BmSDK.Engine.AnimNotify, BmSDK.IGameObj
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 116); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeStep
-    /// </summary>
     public unsafe float TimeStep
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 120); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 120); }
     }
 
-    /// <summary>
-    /// ObjectProperty: AnimNodeSeq
-    /// </summary>
     public unsafe BmSDK.Engine.AnimNodeSequence AnimNodeSeq
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimNodeSequence>(Ptr + 124); }

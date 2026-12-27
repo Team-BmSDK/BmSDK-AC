@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCombatMove_CatwomanGroupTrip<br/>
-/// (size = 604)
-/// (flags = 142606482)
-/// </summary>
 public partial class RCombatMove_CatwomanGroupTrip : BmSDK.BmGame.RCombatMove_PlayerSpecial, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_CatwomanGroupTrip : BmSDK.BmGame.RCombatMove_Pl
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_TripStart;
-    /// <summary>
-    /// Function: TripStart
-    /// </summary>
     public unsafe virtual void TripStart()
     {
         if (__fn_TripStart?.IsValid != true) __fn_TripStart = this.FindFunction("TripStart", true);
@@ -92,9 +81,6 @@ public partial class RCombatMove_CatwomanGroupTrip : BmSDK.BmGame.RCombatMove_Pl
     }
 
     private static BmSDK.Function __fn_TripEnemy;
-    /// <summary>
-    /// Function: TripEnemy
-    /// </summary>
     public unsafe virtual void TripEnemy(BmSDK.BmGame.RPawnVillain Victim, System.Numerics.Vector3 Impulse)
     {
         if (__fn_TripEnemy?.IsValid != true) __fn_TripEnemy = this.FindFunction("TripEnemy", true);
@@ -107,9 +93,6 @@ public partial class RCombatMove_CatwomanGroupTrip : BmSDK.BmGame.RCombatMove_Pl
     }
 
     private static BmSDK.Function __fn_IsValidTarget;
-    /// <summary>
-    /// Function: IsValidTarget
-    /// </summary>
     public unsafe virtual bool IsValidTarget(BmSDK.BmGame.RPawnCombat Enemy)
     {
         if (__fn_IsValidTarget?.IsValid != true) __fn_IsValidTarget = this.FindFunction("IsValidTarget", true);
@@ -121,9 +104,6 @@ public partial class RCombatMove_CatwomanGroupTrip : BmSDK.BmGame.RCombatMove_Pl
     }
 
     private static BmSDK.FName __name_ExitMove;
-    /// <summary>
-    /// Function: ExitMove
-    /// </summary>
     public unsafe override void ExitMove()
     {
         if (__name_ExitMove.Index == 0) __name_ExitMove = new("ExitMove");
@@ -134,9 +114,6 @@ public partial class RCombatMove_CatwomanGroupTrip : BmSDK.BmGame.RCombatMove_Pl
     }
 
     private static BmSDK.FName __name_MoveOverridenForPawn;
-    /// <summary>
-    /// Function: MoveOverridenForPawn
-    /// </summary>
     public unsafe override void MoveOverridenForPawn(BmSDK.BmGame.RPawnCombat OverridenPawn, BmSDK.BmGame.RCombatMove NewMove)
     {
         if (__name_MoveOverridenForPawn.Index == 0) __name_MoveOverridenForPawn = new("MoveOverridenForPawn");
@@ -149,9 +126,6 @@ public partial class RCombatMove_CatwomanGroupTrip : BmSDK.BmGame.RCombatMove_Pl
     }
 
     private static BmSDK.FName __name_CanBeTargettedByPlayer;
-    /// <summary>
-    /// Function: CanBeTargettedByPlayer
-    /// </summary>
     public unsafe override bool CanBeTargettedByPlayer(BmSDK.BmGame.RPawnCombat TestPawn, BmSDK.Class DamageType)
     {
         if (__name_CanBeTargettedByPlayer.Index == 0) __name_CanBeTargettedByPlayer = new("CanBeTargettedByPlayer");
@@ -164,9 +138,6 @@ public partial class RCombatMove_CatwomanGroupTrip : BmSDK.BmGame.RCombatMove_Pl
     }
 
     private static BmSDK.FName __name_CanReceiveAttackFromPawn;
-    /// <summary>
-    /// Function: CanReceiveAttackFromPawn
-    /// </summary>
     public unsafe override bool CanReceiveAttackFromPawn(BmSDK.BmGame.RPawnCombat TestPawn, BmSDK.BmGame.RPawnCombat NewAttacker)
     {
         if (__name_CanReceiveAttackFromPawn.Index == 0) __name_CanReceiveAttackFromPawn = new("CanReceiveAttackFromPawn");
@@ -179,9 +150,6 @@ public partial class RCombatMove_CatwomanGroupTrip : BmSDK.BmGame.RCombatMove_Pl
     }
 
     private static BmSDK.FName __name_AllowNextStrike;
-    /// <summary>
-    /// Function: AllowNextStrike
-    /// </summary>
     public unsafe override void AllowNextStrike()
     {
         if (__name_AllowNextStrike.Index == 0) __name_AllowNextStrike = new("AllowNextStrike");
@@ -192,9 +160,6 @@ public partial class RCombatMove_CatwomanGroupTrip : BmSDK.BmGame.RCombatMove_Pl
     }
 
     private static BmSDK.FName __name_InitialiseSimulated;
-    /// <summary>
-    /// Function: InitialiseSimulated
-    /// </summary>
     public unsafe override void InitialiseSimulated()
     {
         if (__name_InitialiseSimulated.Index == 0) __name_InitialiseSimulated = new("InitialiseSimulated");
@@ -205,9 +170,6 @@ public partial class RCombatMove_CatwomanGroupTrip : BmSDK.BmGame.RCombatMove_Pl
     }
 
     private static BmSDK.FName __name_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe override void Initialise()
     {
         if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");
@@ -218,9 +180,6 @@ public partial class RCombatMove_CatwomanGroupTrip : BmSDK.BmGame.RCombatMove_Pl
     }
 
     private static BmSDK.Function __fn_UpdateTrip;
-    /// <summary>
-    /// Function: UpdateTrip
-    /// </summary>
     public unsafe virtual void UpdateTrip(float DeltaTime)
     {
         if (__fn_UpdateTrip?.IsValid != true) __fn_UpdateTrip = this.FindFunction("UpdateTrip", true);
@@ -238,96 +197,63 @@ public partial class RCombatMove_CatwomanGroupTrip : BmSDK.BmGame.RCombatMove_Pl
         return;
     }
 
-    /// <summary>
-    /// StructProperty: BatmanAnimID
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId BatmanAnimID
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 560);
 
-    /// <summary>
-    /// FloatProperty: StartTripAngle
-    /// </summary>
     public unsafe float StartTripAngle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 564); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 564); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaxTripAngle
-    /// </summary>
     public unsafe float MaxTripAngle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 568); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 568); }
     }
 
-    /// <summary>
-    /// FloatProperty: CurrTripTime
-    /// </summary>
     public unsafe float CurrTripTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 572); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 572); }
     }
 
-    /// <summary>
-    /// FloatProperty: TotalTripTime
-    /// </summary>
     public unsafe float TotalTripTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 576); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 576); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaxTripRadius
-    /// </summary>
     public unsafe float MaxTripRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 580); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 580); }
     }
 
-    /// <summary>
-    /// BoolProperty: IsTripping
-    /// </summary>
     public unsafe bool IsTripping
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 584) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 584); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 584); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDebugDamage
-    /// </summary>
     public unsafe bool bDebugDamage
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 584) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 584); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 584); }
     }
 
-    /// <summary>
-    /// BoolProperty: bLastThugWasRagdoll
-    /// </summary>
     public unsafe bool bLastThugWasRagdoll
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 584) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 584); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 584); }
     }
 
-    /// <summary>
-    /// ArrayProperty: HitTargets
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RPawnCombat> HitTargets
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RPawnCombat>>(Ptr + 588); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 588); }
     }
 
-    /// <summary>
-    /// IntProperty: NumRagdolls
-    /// </summary>
     public unsafe int NumRagdolls
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 600); }

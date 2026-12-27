@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SkyLightToggleable<br/>
-/// (size = 444)
-/// (flags = 142606994)
-/// </summary>
 public partial class SkyLightToggleable : BmSDK.Engine.SkyLight, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

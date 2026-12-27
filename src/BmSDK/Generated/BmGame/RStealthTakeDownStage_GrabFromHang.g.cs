@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RStealthTakeDownStage_GrabFromHang<br/>
-/// (size = 1032)
-/// (flags = 8388626)
-/// </summary>
 public partial class RStealthTakeDownStage_GrabFromHang : BmSDK.BmGame.RStealthTakeDownStage, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RStealthTakeDownStage_GrabFromHang : BmSDK.BmGame.RStealthT
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetStageAnim;
-    /// <summary>
-    /// Function: GetStageAnim
-    /// </summary>
     public unsafe override int GetStageAnim()
     {
         if (__name_GetStageAnim.Index == 0) __name_GetStageAnim = new("GetStageAnim");
@@ -92,9 +81,6 @@ public partial class RStealthTakeDownStage_GrabFromHang : BmSDK.BmGame.RStealthT
     }
 
     private static BmSDK.FName __name_PlaySpecialCameraAnim;
-    /// <summary>
-    /// Function: PlaySpecialCameraAnim
-    /// </summary>
     public unsafe override bool PlaySpecialCameraAnim(BmSDK.FName AnimName, bool bCamMirrored, bool CameraCollision = default, float FOV = default, BmSDK.Engine.AnimSet CustomAnimSet = default, float BlendTime = default)
     {
         if (__name_PlaySpecialCameraAnim.Index == 0) __name_PlaySpecialCameraAnim = new("PlaySpecialCameraAnim");
@@ -111,9 +97,6 @@ public partial class RStealthTakeDownStage_GrabFromHang : BmSDK.BmGame.RStealthT
     }
 
     private static BmSDK.FName __name_AttackerDamaged;
-    /// <summary>
-    /// Function: AttackerDamaged
-    /// </summary>
     public unsafe override void AttackerDamaged()
     {
         if (__name_AttackerDamaged.Index == 0) __name_AttackerDamaged = new("AttackerDamaged");
@@ -124,9 +107,6 @@ public partial class RStealthTakeDownStage_GrabFromHang : BmSDK.BmGame.RStealthT
     }
 
     private static BmSDK.FName __name_Begin;
-    /// <summary>
-    /// Function: Begin
-    /// </summary>
     public unsafe override void Begin()
     {
         if (__name_Begin.Index == 0) __name_Begin = new("Begin");
@@ -137,9 +117,6 @@ public partial class RStealthTakeDownStage_GrabFromHang : BmSDK.BmGame.RStealthT
     }
 
     private static BmSDK.Function __fn_CalcRopeLength;
-    /// <summary>
-    /// Function: CalcRopeLength
-    /// </summary>
     public unsafe virtual void CalcRopeLength()
     {
         if (__fn_CalcRopeLength?.IsValid != true) __fn_CalcRopeLength = this.FindFunction("CalcRopeLength", true);

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionComponentMask<br/>
-/// (size = 124)
-/// (flags = 134226066)
-/// </summary>
 public partial class MaterialExpressionComponentMask : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,42 +70,27 @@ public partial class MaterialExpressionComponentMask : BmSDK.Engine.MaterialExpr
         where TComponent : class, Framework.IScriptComponent<MaterialExpressionComponentMask>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: Input
-    /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput Input
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 92);
 
-    /// <summary>
-    /// BoolProperty: R
-    /// </summary>
     public unsafe bool R
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 120) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 120); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 120); }
     }
 
-    /// <summary>
-    /// BoolProperty: G
-    /// </summary>
     public unsafe bool G
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 120) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 120); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 120); }
     }
 
-    /// <summary>
-    /// BoolProperty: B
-    /// </summary>
     public unsafe bool B
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 120) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 120); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 120); }
     }
 
-    /// <summary>
-    /// BoolProperty: A
-    /// </summary>
     public unsafe bool A
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 120) & 8) != 0; }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RCharacter_Outcast4Fat<br/>
-/// (size = 584)
-/// (flags = 18)
-/// </summary>
 public partial class RCharacter_Outcast4Fat : BmSDK.BmScript.RCharacter_OutcastBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

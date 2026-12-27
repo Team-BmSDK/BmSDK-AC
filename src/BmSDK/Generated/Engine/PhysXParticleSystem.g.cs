@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: PhysXParticleSystem<br/>
-/// (size = 148)
-/// (flags = 134217874)
+/// PhysX Emitter Source.
 /// </summary>
 public partial class PhysXParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class PhysXParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// IntProperty: MaxParticles
+    /// Maximum number of particles to simulate.
     /// </summary>
     public unsafe int MaxParticles
     {
@@ -88,7 +83,7 @@ public partial class PhysXParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: ParticleSpawnReserve
+    /// Maximum number of particles that will be deleted per frame to make room for newly spawned particles if MaxParticles is reached.
     /// </summary>
     public unsafe int ParticleSpawnReserve
     {
@@ -97,7 +92,7 @@ public partial class PhysXParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ByteProperty: RBChannel
+    /// Enum indicating what type of object this particle should be considered for rigid body collision.
     /// </summary>
     public unsafe BmSDK.Engine.PrimitiveComponent.ERBCollisionChannel RBChannel
     {
@@ -106,7 +101,7 @@ public partial class PhysXParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ByteProperty: SimulationMethod
+    /// Use SPH particles if you want particles to interact with each other.
     /// </summary>
     public unsafe BmSDK.Engine.PhysXParticleSystem.ESimulationMethod SimulationMethod
     {
@@ -115,7 +110,7 @@ public partial class PhysXParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ByteProperty: PacketSizeMultiplier
+    /// Packet size can influence collision performance.
     /// </summary>
     public unsafe BmSDK.Engine.PhysXParticleSystem.EPacketSizeMultiplier PacketSizeMultiplier
     {
@@ -124,13 +119,13 @@ public partial class PhysXParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: RBCollideWithChannels
+    /// Types of objects that this particle will collide with.
     /// </summary>
     public unsafe ref BmSDK.Engine.PrimitiveComponent.FRBCollisionChannelContainer RBCollideWithChannels
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.PrimitiveComponent.FRBCollisionChannelContainer>(Ptr + 56);
 
     /// <summary>
-    /// FloatProperty: CollisionDistance
+    /// Distance between particles and collision geometry maintained during simulation.
     /// </summary>
     public unsafe float CollisionDistance
     {
@@ -139,7 +134,7 @@ public partial class PhysXParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: RestitutionWithStaticShapes
+    /// "Bounciness" against static objects.
     /// </summary>
     public unsafe float RestitutionWithStaticShapes
     {
@@ -148,7 +143,7 @@ public partial class PhysXParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: RestitutionWithDynamicShapes
+    /// "Bounciness" against dynamic objects.
     /// </summary>
     public unsafe float RestitutionWithDynamicShapes
     {
@@ -157,7 +152,7 @@ public partial class PhysXParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: FrictionWithStaticShapes
+    /// Dynamic friction with static objects.
     /// </summary>
     public unsafe float FrictionWithStaticShapes
     {
@@ -166,7 +161,7 @@ public partial class PhysXParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: FrictionWithDynamicShapes
+    /// Dynamic friction with dynamic objects.
     /// </summary>
     public unsafe float FrictionWithDynamicShapes
     {
@@ -175,7 +170,7 @@ public partial class PhysXParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: StaticFrictionWithStaticShapes
+    /// Static friction with static objects.
     /// </summary>
     public unsafe float StaticFrictionWithStaticShapes
     {
@@ -184,7 +179,7 @@ public partial class PhysXParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: StaticFrictionWithDynamicShapes
+    /// Static friction with dynamic objects.
     /// </summary>
     public unsafe float StaticFrictionWithDynamicShapes
     {
@@ -193,7 +188,7 @@ public partial class PhysXParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bDynamicCollision
+    /// Whether to collide with dynamic shapes. Disabling this option can improve performance.
     /// </summary>
     public unsafe bool bDynamicCollision
     {
@@ -202,7 +197,7 @@ public partial class PhysXParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bDisableGravity
+    /// Disable gravity.
     /// </summary>
     public unsafe bool bDisableGravity
     {
@@ -211,7 +206,7 @@ public partial class PhysXParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bStaticCollision
+    /// Whether to collide with static shapes. Disabling this flag isn't recommended.
     /// </summary>
     public unsafe bool bStaticCollision
     {
@@ -220,7 +215,7 @@ public partial class PhysXParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bTwoWayCollision
+    /// Whether dynamic particle collision affects the shapes the particles collide with.
     /// </summary>
     public unsafe bool bTwoWayCollision
     {
@@ -228,27 +223,18 @@ public partial class PhysXParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 88); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 88); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDestroy
-    /// </summary>
     public unsafe bool bDestroy
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 88) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 88); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 88); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSyncFailed
-    /// </summary>
     public unsafe bool bSyncFailed
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 88) & 32) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 88); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 88); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIsInGame
-    /// </summary>
     public unsafe bool bIsInGame
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 88) & 64) != 0; }
@@ -256,7 +242,7 @@ public partial class PhysXParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: MaxMotionDistance
+    /// Distance fluid can travel in one simulation step. Decreasing this value can improve performance.
     /// </summary>
     public unsafe float MaxMotionDistance
     {
@@ -265,7 +251,7 @@ public partial class PhysXParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: Damping
+    /// Velocity damping coefficient.
     /// </summary>
     public unsafe float Damping
     {
@@ -274,13 +260,13 @@ public partial class PhysXParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: ExternalAcceleration
+    /// Acceleration applied to each particle.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 ExternalAcceleration
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 100);
 
     /// <summary>
-    /// FloatProperty: RestParticleDistance
+    /// Particle mass = RestParticleDistance^3 * RestDensity. Also rest state for SPH fluid particles.
     /// </summary>
     public unsafe float RestParticleDistance
     {
@@ -289,7 +275,7 @@ public partial class PhysXParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: RestDensity
+    /// Particle mass = RestParticleDistance^3 * RestDensity. Also target density for SPH fluid particles.
     /// </summary>
     public unsafe float RestDensity
     {
@@ -298,7 +284,7 @@ public partial class PhysXParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: KernelRadiusMultiplier
+    /// Sphere of influence for SPH fluid particles.
     /// </summary>
     public unsafe float KernelRadiusMultiplier
     {
@@ -307,7 +293,7 @@ public partial class PhysXParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: Stiffness
+    /// Affects compressibility of SPH fluid particles. Low values are more compressible. Higher values could result in unstable simulation.
     /// </summary>
     public unsafe float Stiffness
     {
@@ -316,7 +302,7 @@ public partial class PhysXParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: Viscosity
+    /// Viscosity for SPH fluid particles. Higher values will result in honey-like behavior.
     /// </summary>
     public unsafe float Viscosity
     {
@@ -325,7 +311,7 @@ public partial class PhysXParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: CollisionResponseCoefficient
+    /// Impulse transfer from particles to colliding dynamic shapes, if bTwoWayCollision has been set.
     /// </summary>
     public unsafe float CollisionResponseCoefficient
     {
@@ -333,36 +319,24 @@ public partial class PhysXParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 132); }
     }
 
-    /// <summary>
-    /// IntProperty: ParticleReserve
-    /// </summary>
     public unsafe int ParticleReserve
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 136); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 136); }
     }
 
-    /// <summary>
-    /// StructProperty: CascadeScene
-    /// </summary>
     public unsafe System.IntPtr CascadeScene
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 140); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 140); }
     }
 
-    /// <summary>
-    /// StructProperty: PSys
-    /// </summary>
     public unsafe System.IntPtr PSys
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 144); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 144); }
     }
 
-    /// <summary>
-    /// Enum: EPacketSizeMultiplier
-    /// </summary>
     public enum EPacketSizeMultiplier : byte
     {
         EPSM_4 = 0,
@@ -374,9 +348,6 @@ public partial class PhysXParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
         EPSM_MAX = 6,
     }
 
-    /// <summary>
-    /// Enum: ESimulationMethod
-    /// </summary>
     public enum ESimulationMethod : byte
     {
         ESM_SPH = 0,

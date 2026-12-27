@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SpotLightToggleable<br/>
-/// (size = 444)
-/// (flags = 142606994)
+/// Toggleable version of SpotLight.
 /// </summary>
 public partial class SpotLightToggleable : BmSDK.Engine.SpotLight, BmSDK.IGameObject
 {
@@ -78,15 +73,9 @@ public partial class SpotLightToggleable : BmSDK.Engine.SpotLight, BmSDK.IGameOb
         where TComponent : class, Framework.IScriptComponent<SpotLightToggleable>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// Struct: FCheckpointRecord
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 4)]
     public partial record struct FCheckpointRecord
     {
-        /// <summary>
-        /// BoolProperty: bEnabled
-        /// </summary>
         public unsafe bool bEnabled
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 1) != 0; }; }

@@ -1,12 +1,9 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: BlockingVolume<br/>
-/// (size = 480)
-/// (flags = 142606482)
+/// a bounding volume
+/// <br/>used to block certain classes of actors
+/// <br/>primary use is to provide collision for non-zero extent traces around static meshes
 /// </summary>
 public partial class BlockingVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
 {
@@ -80,7 +77,7 @@ public partial class BlockingVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
 
     private static BmSDK.FName __name_OnToggle;
     /// <summary>
-    /// Function: OnToggle
+    /// Handling Toggle event from Kismet.
     /// </summary>
     public unsafe override void OnToggle(BmSDK.Engine.SeqAct_Toggle Action)
     {
@@ -93,7 +90,7 @@ public partial class BlockingVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bBlockCamera
+    /// GameCameras ignore BlockingVolumes with bBlockCamera=false
     /// </summary>
     public unsafe bool bBlockCamera
     {
@@ -101,9 +98,6 @@ public partial class BlockingVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 472); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 472); }
     }
 
-    /// <summary>
-    /// StructProperty: DebugRenderingColor
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FColor DebugRenderingColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 476);
 }

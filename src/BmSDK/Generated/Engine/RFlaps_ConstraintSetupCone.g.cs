@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: RFlaps_ConstraintSetupCone<br/>
-/// (size = 208)
-/// (flags = 134217874)
-/// </summary>
 public partial class RFlaps_ConstraintSetupCone : BmSDK.Engine.RFlaps_ConstraintSetup, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,85 +70,46 @@ public partial class RFlaps_ConstraintSetupCone : BmSDK.Engine.RFlaps_Constraint
         where TComponent : class, Framework.IScriptComponent<RFlaps_ConstraintSetupCone>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// InlineArray{StructProperty}: ConstrainedParticles
-    /// </summary>
     public InlineArray<BmSDK.Engine.RFlaps_ConstraintSetup.FRFlapsParticleReference> ConstrainedParticles => new(5, Ptr + 64, 16, this);
 
-    /// <summary>
-    /// StructProperty: ConstrainedParticles
-    /// </summary>
     public unsafe ref BmSDK.Engine.RFlaps_ConstraintSetup.FRFlapsParticleReference ConstrainedParticles_0
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.RFlaps_ConstraintSetup.FRFlapsParticleReference>(Ptr + 64);
-    /// <summary>
-    /// StructProperty: ConstrainedParticles
-    /// </summary>
     public unsafe ref BmSDK.Engine.RFlaps_ConstraintSetup.FRFlapsParticleReference ConstrainedParticles_1
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.RFlaps_ConstraintSetup.FRFlapsParticleReference>(Ptr + 80);
-    /// <summary>
-    /// StructProperty: ConstrainedParticles
-    /// </summary>
     public unsafe ref BmSDK.Engine.RFlaps_ConstraintSetup.FRFlapsParticleReference ConstrainedParticles_2
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.RFlaps_ConstraintSetup.FRFlapsParticleReference>(Ptr + 96);
-    /// <summary>
-    /// StructProperty: ConstrainedParticles
-    /// </summary>
     public unsafe ref BmSDK.Engine.RFlaps_ConstraintSetup.FRFlapsParticleReference ConstrainedParticles_3
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.RFlaps_ConstraintSetup.FRFlapsParticleReference>(Ptr + 112);
-    /// <summary>
-    /// StructProperty: ConstrainedParticles
-    /// </summary>
     public unsafe ref BmSDK.Engine.RFlaps_ConstraintSetup.FRFlapsParticleReference ConstrainedParticles_4
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.RFlaps_ConstraintSetup.FRFlapsParticleReference>(Ptr + 128);
 
-    /// <summary>
-    /// StructProperty: BaseParticle
-    /// </summary>
     public unsafe ref BmSDK.Engine.RFlaps_ConstraintSetup.FRFlapsParticleReference BaseParticle
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.RFlaps_ConstraintSetup.FRFlapsParticleReference>(Ptr + 144);
 
-    /// <summary>
-    /// StructProperty: NormalDirParticle
-    /// </summary>
     public unsafe ref BmSDK.Engine.RFlaps_ConstraintSetup.FRFlapsParticleReference NormalDirParticle
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.RFlaps_ConstraintSetup.FRFlapsParticleReference>(Ptr + 160);
 
-    /// <summary>
-    /// StructProperty: PerpDirParticle
-    /// </summary>
     public unsafe ref BmSDK.Engine.RFlaps_ConstraintSetup.FRFlapsParticleReference PerpDirParticle
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.RFlaps_ConstraintSetup.FRFlapsParticleReference>(Ptr + 176);
 
-    /// <summary>
-    /// FloatProperty: ConeAngle
-    /// </summary>
     public unsafe float ConeAngle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 192); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 192); }
     }
 
-    /// <summary>
-    /// FloatProperty: ConePerpAngle
-    /// </summary>
     public unsafe float ConePerpAngle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 196); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 196); }
     }
 
-    /// <summary>
-    /// FloatProperty: ConeLimitSpring
-    /// </summary>
     public unsafe float ConeLimitSpring
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 200); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 200); }
     }
 
-    /// <summary>
-    /// FloatProperty: ConeLimitDamping
-    /// </summary>
     public unsafe float ConeLimitDamping
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 204); }

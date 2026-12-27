@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: InterpTrackSoundFade<br/>
-/// (size = 188)
-/// (flags = 134226066)
-/// </summary>
 public partial class InterpTrackSoundFade : BmSDK.Engine.InterpTrackFloatBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class InterpTrackSoundFade : BmSDK.Engine.InterpTrackFloatBase, B
         where TComponent : class, Framework.IScriptComponent<InterpTrackSoundFade>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// BoolProperty: ResetVolume
-    /// </summary>
     public unsafe bool ResetVolume
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 184) & 1) != 0; }

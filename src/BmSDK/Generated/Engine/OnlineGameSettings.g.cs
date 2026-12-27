@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: OnlineGameSettings<br/>
-/// (size = 156)
-/// (flags = 134217906)
+/// Holds the base configuration settings for an online game
 /// </summary>
 public partial class OnlineGameSettings : BmSDK.Engine.Settings, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class OnlineGameSettings : BmSDK.Engine.Settings, BmSDK.IGameObje
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// IntProperty: NumPublicConnections
+    /// The number of publicly available connections advertised
     /// </summary>
     public unsafe int NumPublicConnections
     {
@@ -88,7 +83,7 @@ public partial class OnlineGameSettings : BmSDK.Engine.Settings, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// IntProperty: NumPrivateConnections
+    /// The number of connections that are private (invite/password) only
     /// </summary>
     public unsafe int NumPrivateConnections
     {
@@ -97,7 +92,7 @@ public partial class OnlineGameSettings : BmSDK.Engine.Settings, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// IntProperty: NumOpenPublicConnections
+    /// The number of publicly available connections that are available (read only)
     /// </summary>
     public unsafe int NumOpenPublicConnections
     {
@@ -106,7 +101,7 @@ public partial class OnlineGameSettings : BmSDK.Engine.Settings, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// IntProperty: NumOpenPrivateConnections
+    /// The number of private connections that are available (read only)
     /// </summary>
     public unsafe int NumOpenPrivateConnections
     {
@@ -115,7 +110,7 @@ public partial class OnlineGameSettings : BmSDK.Engine.Settings, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// StructProperty: ServerNonce
+    /// The server's nonce for this session
     /// </summary>
     public unsafe ulong ServerNonce
     {
@@ -124,7 +119,7 @@ public partial class OnlineGameSettings : BmSDK.Engine.Settings, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bShouldAdvertise
+    /// Whether this match is publicly advertised on the online service
     /// </summary>
     public unsafe bool bShouldAdvertise
     {
@@ -133,7 +128,7 @@ public partial class OnlineGameSettings : BmSDK.Engine.Settings, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bIsLanMatch
+    /// This game will be lan only and not be visible to external players
     /// </summary>
     public unsafe bool bIsLanMatch
     {
@@ -141,9 +136,6 @@ public partial class OnlineGameSettings : BmSDK.Engine.Settings, BmSDK.IGameObje
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 116); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 116); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIsSinglePlayer
-    /// </summary>
     public unsafe bool bIsSinglePlayer
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 116) & 4) != 0; }
@@ -151,7 +143,7 @@ public partial class OnlineGameSettings : BmSDK.Engine.Settings, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bUsesStats
+    /// Whether the match should gather stats or not
     /// </summary>
     public unsafe bool bUsesStats
     {
@@ -160,7 +152,7 @@ public partial class OnlineGameSettings : BmSDK.Engine.Settings, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bAllowJoinInProgress
+    /// Whether joining in progress is allowed or not
     /// </summary>
     public unsafe bool bAllowJoinInProgress
     {
@@ -169,7 +161,7 @@ public partial class OnlineGameSettings : BmSDK.Engine.Settings, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bAllowInvites
+    /// Whether the match allows invitations for this session or not
     /// </summary>
     public unsafe bool bAllowInvites
     {
@@ -178,7 +170,7 @@ public partial class OnlineGameSettings : BmSDK.Engine.Settings, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bUsesPresence
+    /// Whether to display user presence information or not
     /// </summary>
     public unsafe bool bUsesPresence
     {
@@ -187,7 +179,7 @@ public partial class OnlineGameSettings : BmSDK.Engine.Settings, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bAllowJoinViaPresence
+    /// Whether joining via player presence is allowed or not
     /// </summary>
     public unsafe bool bAllowJoinViaPresence
     {
@@ -196,7 +188,7 @@ public partial class OnlineGameSettings : BmSDK.Engine.Settings, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bAllowJoinViaPresenceFriendsOnly
+    /// Whether joining via player presence is allowed for friends only or not
     /// </summary>
     public unsafe bool bAllowJoinViaPresenceFriendsOnly
     {
@@ -205,7 +197,7 @@ public partial class OnlineGameSettings : BmSDK.Engine.Settings, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bUsesArbitration
+    /// Whether the session should use arbitration or not
     /// </summary>
     public unsafe bool bUsesArbitration
     {
@@ -214,7 +206,7 @@ public partial class OnlineGameSettings : BmSDK.Engine.Settings, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bAntiCheatProtected
+    /// Whether the server employs anti-cheat (punkbuster, vac, etc)
     /// </summary>
     public unsafe bool bAntiCheatProtected
     {
@@ -223,7 +215,7 @@ public partial class OnlineGameSettings : BmSDK.Engine.Settings, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bWasFromInvite
+    /// Whether the game is an invitation or searched for game
     /// </summary>
     public unsafe bool bWasFromInvite
     {
@@ -232,7 +224,7 @@ public partial class OnlineGameSettings : BmSDK.Engine.Settings, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bIsDedicated
+    /// Whether this server is a dedicated server or not
     /// </summary>
     public unsafe bool bIsDedicated
     {
@@ -241,7 +233,7 @@ public partial class OnlineGameSettings : BmSDK.Engine.Settings, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bHasSkillUpdateInProgress
+    /// Whether there is a skill update in progress or not (don't do multiple at once)
     /// </summary>
     public unsafe bool bHasSkillUpdateInProgress
     {
@@ -250,7 +242,7 @@ public partial class OnlineGameSettings : BmSDK.Engine.Settings, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// StrProperty: OwningPlayerName
+    /// The owner of the game
     /// </summary>
     public unsafe BmSDK.FString OwningPlayerName
     {
@@ -259,13 +251,13 @@ public partial class OnlineGameSettings : BmSDK.Engine.Settings, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// StructProperty: OwningPlayerId
+    /// The unique net id of the player that owns this game
     /// </summary>
     public unsafe ref BmSDK.Engine.OnlineSubsystem.FUniqueNetId OwningPlayerId
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.OnlineSubsystem.FUniqueNetId>(Ptr + 132);
 
     /// <summary>
-    /// IntProperty: PingInMs
+    /// The ping of the server in milliseconds (-1 means the server was unreachable)
     /// </summary>
     public unsafe int PingInMs
     {
@@ -274,7 +266,7 @@ public partial class OnlineGameSettings : BmSDK.Engine.Settings, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: MatchQuality
+    /// Represents how good a match this is in a range from 0 to 1
     /// </summary>
     public unsafe float MatchQuality
     {
@@ -283,7 +275,7 @@ public partial class OnlineGameSettings : BmSDK.Engine.Settings, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ByteProperty: GameState
+    /// The current state of the online game
     /// </summary>
     public unsafe BmSDK.Engine.OnlineSubsystem.EOnlineGameState GameState
     {
@@ -292,7 +284,7 @@ public partial class OnlineGameSettings : BmSDK.Engine.Settings, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// IntProperty: BuildUniqueId
+    /// Used to keep different builds from seeing each other during searches
     /// </summary>
     public unsafe int BuildUniqueId
     {

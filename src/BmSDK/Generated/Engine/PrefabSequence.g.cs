@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: PrefabSequence<br/>
-/// (size = 276)
-/// (flags = 134217874)
+/// Sequence for a PrefabInstance.
 /// </summary>
 public partial class PrefabSequence : BmSDK.Engine.Sequence, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class PrefabSequence : BmSDK.Engine.Sequence, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ObjectProperty: OwnerPrefab
+    /// the PrefabInstance actor that created this PrefabSequence.
     /// </summary>
     public unsafe BmSDK.Engine.PrefabInstance OwnerPrefab
     {

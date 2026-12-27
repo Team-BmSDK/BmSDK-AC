@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.IpDrv;
 
 /// <summary>
-/// Class: ClientBeaconAddressResolver<br/>
-/// (size = 56)
-/// (flags = 134217874)
+/// Allows a client to register and resolve the address for a host that it wants to connect to. The platform specific implementation for this resolver will handle the specifics of generating a secure key to allow for a connection.
 /// </summary>
 public partial class ClientBeaconAddressResolver : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class ClientBeaconAddressResolver : BmSDK.GameObject, BmSDK.IGame
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// IntProperty: BeaconPort
+    /// The port that the beacon will listen on
     /// </summary>
     public unsafe int BeaconPort
     {
@@ -88,7 +83,7 @@ public partial class ClientBeaconAddressResolver : BmSDK.GameObject, BmSDK.IGame
     }
 
     /// <summary>
-    /// NameProperty: BeaconName
+    /// The name to use when logging (helps debugging)
     /// </summary>
     public unsafe BmSDK.FName BeaconName
     {

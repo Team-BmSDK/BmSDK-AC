@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RRiddleAzraelGlyph<br/>
-/// (size = 476)
-/// (flags = 8389138)
-/// </summary>
 public partial class RRiddleAzraelGlyph : BmSDK.BmGame.RRiddleSolutionBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RRiddleAzraelGlyph : BmSDK.BmGame.RRiddleSolutionBase, BmSD
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -92,9 +81,6 @@ public partial class RRiddleAzraelGlyph : BmSDK.BmGame.RRiddleSolutionBase, BmSD
     }
 
     private static BmSDK.Function __fn_FinalGlyphScan;
-    /// <summary>
-    /// Function: FinalGlyphScan
-    /// </summary>
     public unsafe virtual void FinalGlyphScan(BmSDK.BmGame.RPlayerController PC)
     {
         if (__fn_FinalGlyphScan?.IsValid != true) __fn_FinalGlyphScan = this.FindFunction("FinalGlyphScan", true);
@@ -106,9 +92,6 @@ public partial class RRiddleAzraelGlyph : BmSDK.BmGame.RRiddleSolutionBase, BmSD
     }
 
     private static BmSDK.FName __name_RiddleReScanned;
-    /// <summary>
-    /// Function: RiddleReScanned
-    /// </summary>
     public unsafe override void RiddleReScanned(BmSDK.BmGame.RPlayerController PC)
     {
         if (__name_RiddleReScanned.Index == 0) __name_RiddleReScanned = new("RiddleReScanned");
@@ -120,9 +103,6 @@ public partial class RRiddleAzraelGlyph : BmSDK.BmGame.RRiddleSolutionBase, BmSD
     }
 
     private static BmSDK.Function __fn_TurnOnMinigame;
-    /// <summary>
-    /// Function: TurnOnMinigame
-    /// </summary>
     public unsafe virtual void TurnOnMinigame()
     {
         if (__fn_TurnOnMinigame?.IsValid != true) __fn_TurnOnMinigame = this.FindFunction("TurnOnMinigame", true);
@@ -133,9 +113,6 @@ public partial class RRiddleAzraelGlyph : BmSDK.BmGame.RRiddleSolutionBase, BmSD
     }
 
     private static BmSDK.FName __name_RiddleFound;
-    /// <summary>
-    /// Function: RiddleFound
-    /// </summary>
     public unsafe override void RiddleFound(BmSDK.BmGame.RPlayerController PC)
     {
         if (__name_RiddleFound.Index == 0) __name_RiddleFound = new("RiddleFound");
@@ -147,9 +124,6 @@ public partial class RRiddleAzraelGlyph : BmSDK.BmGame.RRiddleSolutionBase, BmSD
     }
 
     private static BmSDK.FName __name_CheckVisibility;
-    /// <summary>
-    /// Function: CheckVisibility
-    /// </summary>
     public unsafe override bool CheckVisibility(BmSDK.GameObject.FTPOV CameraPOV, out BmSDK.BmGame.RRiddleBase.FVisibilityResult ReasonItFailed)
     {
         if (__name_CheckVisibility.Index == 0) __name_CheckVisibility = new("CheckVisibility");
@@ -162,9 +136,6 @@ public partial class RRiddleAzraelGlyph : BmSDK.BmGame.RRiddleSolutionBase, BmSD
     }
 
     private static BmSDK.FName __name_IsAzraelGlyph;
-    /// <summary>
-    /// Function: IsAzraelGlyph
-    /// </summary>
     public unsafe override bool IsAzraelGlyph()
     {
         if (__name_IsAzraelGlyph.Index == 0) __name_IsAzraelGlyph = new("IsAzraelGlyph");
@@ -175,9 +146,6 @@ public partial class RRiddleAzraelGlyph : BmSDK.BmGame.RRiddleSolutionBase, BmSD
     }
 
     private static BmSDK.FName __name_GetObjectName;
-    /// <summary>
-    /// Function: GetObjectName
-    /// </summary>
     public unsafe override BmSDK.FString GetObjectName()
     {
         if (__name_GetObjectName.Index == 0) __name_GetObjectName = new("GetObjectName");
@@ -187,36 +155,24 @@ public partial class RRiddleAzraelGlyph : BmSDK.BmGame.RRiddleSolutionBase, BmSD
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// IntProperty: AzraelGlyphIndex
-    /// </summary>
     public unsafe int AzraelGlyphIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 464); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 464); }
     }
 
-    /// <summary>
-    /// BoolProperty: SpecialFinalGlyph
-    /// </summary>
     public unsafe bool SpecialFinalGlyph
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 468) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 468); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 468); }
     }
 
-    /// <summary>
-    /// BoolProperty: GlyphEnabled
-    /// </summary>
     public unsafe bool GlyphEnabled
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 468) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 468); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 468); }
     }
 
-    /// <summary>
-    /// ObjectProperty: RPC
-    /// </summary>
     public unsafe BmSDK.BmGame.RPlayerController RPC
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPlayerController>(Ptr + 472); }

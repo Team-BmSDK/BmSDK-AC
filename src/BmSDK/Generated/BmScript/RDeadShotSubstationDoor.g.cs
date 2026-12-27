@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RDeadShotSubstationDoor<br/>
-/// (size = 768)
-/// (flags = 10486290)
-/// </summary>
 public partial class RDeadShotSubstationDoor : BmSDK.BmGame.RRemoveableGrate, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RDeadShotSubstationDoor : BmSDK.BmGame.RRemoveableGrate, Bm
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_OnToggle;
-    /// <summary>
-    /// Function: OnToggle
-    /// </summary>
     public unsafe override void OnToggle(BmSDK.Engine.SeqAct_Toggle Action)
     {
         if (__name_OnToggle.Index == 0) __name_OnToggle = new("OnToggle");
@@ -92,9 +81,6 @@ public partial class RDeadShotSubstationDoor : BmSDK.BmGame.RRemoveableGrate, Bm
         return;
     }
 
-    /// <summary>
-    /// ComponentProperty: LightEnvironment
-    /// </summary>
     public unsafe BmSDK.Engine.DynamicLightEnvironmentComponent LightEnvironment
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.DynamicLightEnvironmentComponent>(Ptr + 764); }

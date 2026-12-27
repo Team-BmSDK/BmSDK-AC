@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: DecalActorBase<br/>
-/// (size = 432)
-/// (flags = 142606483)
-/// </summary>
 public partial class DecalActorBase : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -73,9 +65,6 @@ public partial class DecalActorBase : BmSDK.Engine.Actor, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<DecalActorBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ComponentProperty: Decal
-    /// </summary>
     public unsafe BmSDK.Engine.DecalComponent Decal
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.DecalComponent>(Ptr + 428); }

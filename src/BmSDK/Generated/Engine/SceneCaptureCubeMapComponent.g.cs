@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SceneCaptureCubeMapComponent<br/>
-/// (size = 164)
-/// (flags = 134217874)
+/// Allows a scene capture to up to 6 2D texture render targets
 /// </summary>
 public partial class SceneCaptureCubeMapComponent : BmSDK.Engine.SceneCaptureComponent, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class SceneCaptureCubeMapComponent : BmSDK.Engine.SceneCaptureCom
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ObjectProperty: TextureTarget
+    /// texture targets for the six cubemap faces
     /// </summary>
     public unsafe BmSDK.Engine.TextureRenderTargetCube TextureTarget
     {
@@ -88,7 +83,7 @@ public partial class SceneCaptureCubeMapComponent : BmSDK.Engine.SceneCaptureCom
     }
 
     /// <summary>
-    /// FloatProperty: NearPlane
+    /// near plane clip distance
     /// </summary>
     public unsafe float NearPlane
     {
@@ -97,7 +92,7 @@ public partial class SceneCaptureCubeMapComponent : BmSDK.Engine.SceneCaptureCom
     }
 
     /// <summary>
-    /// FloatProperty: FarPlane
+    /// far plane clip distance
     /// </summary>
     public unsafe float FarPlane
     {
@@ -106,7 +101,7 @@ public partial class SceneCaptureCubeMapComponent : BmSDK.Engine.SceneCaptureCom
     }
 
     /// <summary>
-    /// StructProperty: WorldLocation
+    /// world location based on parent transform
     /// </summary>
     public unsafe ref System.Numerics.Vector3 WorldLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 152);

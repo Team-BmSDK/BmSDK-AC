@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ParticleModuleAccelerationOverLifetime<br/>
-/// (size = 88)
-/// (flags = 142610578)
-/// </summary>
 public partial class ParticleModuleAccelerationOverLifetime : BmSDK.Engine.ParticleModuleAccelerationBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,9 @@ public partial class ParticleModuleAccelerationOverLifetime : BmSDK.Engine.Parti
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: AccelOverLife
+    /// The acceleration of the particle over its lifetime. Value is obtained using the RelativeTime of the partice. The current and base velocity values of the particle are then updated using the formula
+    /// <br/>velocity += acceleration* DeltaTime
+    /// <br/>where DeltaTime is the time passed since the last frame.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector AccelOverLife
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 60);

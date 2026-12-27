@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: MaterialInterface<br/>
-/// (size = 96)
-/// (flags = 134217875)
-/// </summary>
 public partial class MaterialInterface : BmSDK.Engine.Surface, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -75,8 +67,20 @@ public partial class MaterialInterface : BmSDK.Engine.Surface, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetForceMipLevelsToBeResident;
     /// <summary>
-    /// Function: SetForceMipLevelsToBeResident
+    /// Forces the streaming system to disregard the normal logic for the specified duration and instead always load all mip-levels for all textures used by this material.
     /// </summary>
+    /// <param name="OverrideForceMiplevelsToBeResident">
+    /// Whether to use (TRUE) or ignore (FALSE) the bForceMiplevelsToBeResidentValue parameter.
+    /// </param>
+    /// <param name="bForceMiplevelsToBeResidentValue">
+    /// TRUE forces all mips to stream in. FALSE lets other factors decide what to do with the mips.
+    /// </param>
+    /// <param name="ForceDuration">
+    /// Number of seconds to keep all mip-levels in memory, disregarding the normal priority logic. Negative value turns it off.
+    /// </param>
+    /// <param name="CinematicTextureGroups">
+    /// Bitfield indicating texture groups that should use extra high-resolution mips
+    /// </param>
     public unsafe virtual void SetForceMipLevelsToBeResident(bool OverrideForceMiplevelsToBeResident, bool bForceMiplevelsToBeResidentValue, float ForceDuration, int CinematicTextureGroups = default)
     {
         if (__fn_SetForceMipLevelsToBeResident?.IsValid != true) __fn_SetForceMipLevelsToBeResident = this.FindFunction("SetForceMipLevelsToBeResident", true);
@@ -98,9 +102,6 @@ public partial class MaterialInterface : BmSDK.Engine.Surface, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetVectorParameterValue;
-    /// <summary>
-    /// Function: GetVectorParameterValue
-    /// </summary>
     public unsafe virtual bool GetVectorParameterValue(BmSDK.FName ParameterName, out BmSDK.GameObject.FLinearColor OutValue)
     {
         if (__fn_GetVectorParameterValue?.IsValid != true) __fn_GetVectorParameterValue = this.FindFunction("GetVectorParameterValue", true);
@@ -120,9 +121,6 @@ public partial class MaterialInterface : BmSDK.Engine.Surface, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetScalarParameterValue;
-    /// <summary>
-    /// Function: GetScalarParameterValue
-    /// </summary>
     public unsafe virtual bool GetScalarParameterValue(BmSDK.FName ParameterName, out float OutValue)
     {
         if (__fn_GetScalarParameterValue?.IsValid != true) __fn_GetScalarParameterValue = this.FindFunction("GetScalarParameterValue", true);
@@ -142,9 +140,6 @@ public partial class MaterialInterface : BmSDK.Engine.Surface, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetMaterial;
-    /// <summary>
-    /// Function: GetMaterial
-    /// </summary>
     public unsafe virtual BmSDK.Engine.Material GetMaterial()
     {
         if (__fn_GetMaterial?.IsValid != true) __fn_GetMaterial = this.FindFunction("GetMaterial", true);
@@ -162,13 +157,13 @@ public partial class MaterialInterface : BmSDK.Engine.Surface, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FLightmassMaterialInterfaceSettings
+    /// Material interface settings for Lightmass
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 28)]
     public partial record struct FLightmassMaterialInterfaceSettings
     {
         /// <summary>
-        /// BoolProperty: bCastShadowAsMasked
+        /// If TRUE, forces translucency to cast static shadows as if the material were masked.
         /// </summary>
         public unsafe bool bCastShadowAsMasked
         {
@@ -177,7 +172,7 @@ public partial class MaterialInterface : BmSDK.Engine.Surface, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: EmissiveBoost
+        /// Scales the emissive contribution of this material to static lighting.
         /// </summary>
         public unsafe float EmissiveBoost
         {
@@ -186,7 +181,7 @@ public partial class MaterialInterface : BmSDK.Engine.Surface, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: DiffuseBoost
+        /// Scales the diffuse contribution of this material to static lighting.
         /// </summary>
         public unsafe float DiffuseBoost
         {
@@ -195,7 +190,7 @@ public partial class MaterialInterface : BmSDK.Engine.Surface, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: SpecularBoost
+        /// Scales the specular contribution of this material to static lighting.
         /// </summary>
         public unsafe float SpecularBoost
         {
@@ -204,7 +199,7 @@ public partial class MaterialInterface : BmSDK.Engine.Surface, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: ExportResolutionScale
+        /// Scales the resolution that this material's attributes were exported at. This is useful for increasing material resolution when details are needed.
         /// </summary>
         public unsafe float ExportResolutionScale
         {
@@ -213,7 +208,7 @@ public partial class MaterialInterface : BmSDK.Engine.Surface, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: DistanceFieldPenumbraScale
+        /// Scales the penumbra size of distance field shadows. This is useful to get softer precomputed shadows on certain material types like foliage.
         /// </summary>
         public unsafe float DistanceFieldPenumbraScale
         {
@@ -222,7 +217,7 @@ public partial class MaterialInterface : BmSDK.Engine.Surface, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bOverrideCastShadowAsMasked
+        /// If TRUE, override the bCastShadowAsMasked setting of the parent material.
         /// </summary>
         public unsafe bool bOverrideCastShadowAsMasked
         {
@@ -231,7 +226,7 @@ public partial class MaterialInterface : BmSDK.Engine.Surface, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bOverrideEmissiveBoost
+        /// If TRUE, override the emissive boost setting of the parent material.
         /// </summary>
         public unsafe bool bOverrideEmissiveBoost
         {
@@ -240,7 +235,7 @@ public partial class MaterialInterface : BmSDK.Engine.Surface, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bOverrideDiffuseBoost
+        /// If TRUE, override the diffuse boost setting of the parent material.
         /// </summary>
         public unsafe bool bOverrideDiffuseBoost
         {
@@ -249,7 +244,7 @@ public partial class MaterialInterface : BmSDK.Engine.Surface, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bOverrideSpecularBoost
+        /// If TRUE, override the specular boost setting of the parent material.
         /// </summary>
         public unsafe bool bOverrideSpecularBoost
         {
@@ -258,7 +253,7 @@ public partial class MaterialInterface : BmSDK.Engine.Surface, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bOverrideExportResolutionScale
+        /// If TRUE, override the export resolution scale setting of the parent material.
         /// </summary>
         public unsafe bool bOverrideExportResolutionScale
         {
@@ -267,7 +262,7 @@ public partial class MaterialInterface : BmSDK.Engine.Surface, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bOverrideDistanceFieldPenumbraScale
+        /// If TRUE, override the distance field penumbra scale setting of the parent material.
         /// </summary>
         public unsafe bool bOverrideDistanceFieldPenumbraScale
         {
@@ -276,24 +271,15 @@ public partial class MaterialInterface : BmSDK.Engine.Surface, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FPhysicalMaterialColorPair
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FPhysicalMaterialColorPair
     {
-        /// <summary>
-        /// StructProperty: Color
-        /// </summary>
         public unsafe BmSDK.GameObject.FColor Color
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FColor>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: PhysMaterial
-        /// </summary>
         public unsafe BmSDK.Engine.PhysicalMaterial PhysMaterial
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PhysicalMaterial>(Ptr + 4); }; }
@@ -302,41 +288,29 @@ public partial class MaterialInterface : BmSDK.Engine.Surface, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: ParentRefFence
+    /// A fence to track when the primitive is no longer used as a parent
     /// </summary>
     public unsafe ref BmSDK.GameObject.FRenderCommandFence_Mirror ParentRefFence
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FRenderCommandFence_Mirror>(Ptr + 44);
 
-    /// <summary>
-    /// ObjectProperty: PhysicalMaterialTexture
-    /// </summary>
     public unsafe BmSDK.Engine.RPhysicalMaterialTexture PhysicalMaterialTexture
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RPhysicalMaterialTexture>(Ptr + 48); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 48); }
     }
 
-    /// <summary>
-    /// ArrayProperty: PhysicalMaterialLookup
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.PhysicalMaterial> PhysicalMaterialLookup
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.PhysicalMaterial>>(Ptr + 52); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 52); }
     }
 
-    /// <summary>
-    /// ArrayProperty: PhysMaterialColourMap
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.MaterialInterface.FPhysicalMaterialColorPair> PhysMaterialColourMap
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.MaterialInterface.FPhysicalMaterialColorPair>>(Ptr + 64); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 64); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PhysMaterial
-    /// </summary>
     public unsafe BmSDK.Engine.PhysicalMaterial PhysMaterial
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PhysicalMaterial>(Ptr + 76); }
@@ -344,7 +318,7 @@ public partial class MaterialInterface : BmSDK.Engine.Surface, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StrProperty: PreviewMesh
+    /// The mesh used by the material editor to preview the material.
     /// </summary>
     public unsafe BmSDK.FString PreviewMesh
     {
@@ -353,14 +327,11 @@ public partial class MaterialInterface : BmSDK.Engine.Surface, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: LightingGuid
+    /// Unique ID for this material, used for caching during distributed lighting
     /// </summary>
     public unsafe ref BmSDK.GameObject.FGuid LightingGuid
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FGuid>(Ptr + 92);
 
-    /// <summary>
-    /// Enum: EMaterialUsage
-    /// </summary>
     public enum EMaterialUsage : byte
     {
         MATUSAGE_SkeletalMesh = 0,

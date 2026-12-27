@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: MaterialExpressionLightmapUVs<br/>
-/// (size = 92)
-/// (flags = 134226066)
+/// A material expression that routes LightmapUVs to the material.
 /// </summary>
 public partial class MaterialExpressionLightmapUVs : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {

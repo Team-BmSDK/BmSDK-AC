@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK;
 
 /// <summary>
-/// Class: ByteProperty<br/>
-/// (size = 92)
-/// (flags = 268435584)
+/// Describes an unsigned byte value or 255-value enumeration variable.
 /// </summary>
 public partial class ByteProperty : BmSDK.Property, BmSDK.IGameObject
 {

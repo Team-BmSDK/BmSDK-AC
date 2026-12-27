@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCombatMove_VillainEvade<br/>
-/// (size = 492)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_VillainEvade : BmSDK.BmGame.RCombatMove, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_VillainEvade : BmSDK.BmGame.RCombatMove, BmSDK.
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_TargetGoRagdoll;
-    /// <summary>
-    /// Function: TargetGoRagdoll
-    /// </summary>
     public unsafe virtual void TargetGoRagdoll()
     {
         if (__fn_TargetGoRagdoll?.IsValid != true) __fn_TargetGoRagdoll = this.FindFunction("TargetGoRagdoll", true);
@@ -92,9 +81,6 @@ public partial class RCombatMove_VillainEvade : BmSDK.BmGame.RCombatMove, BmSDK.
     }
 
     private static BmSDK.FName __name_ExitMove;
-    /// <summary>
-    /// Function: ExitMove
-    /// </summary>
     public unsafe override void ExitMove()
     {
         if (__name_ExitMove.Index == 0) __name_ExitMove = new("ExitMove");
@@ -105,9 +91,6 @@ public partial class RCombatMove_VillainEvade : BmSDK.BmGame.RCombatMove, BmSDK.
     }
 
     private static BmSDK.Function __fn_GetEvadeDirection;
-    /// <summary>
-    /// Function: GetEvadeDirection
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetEvadeDirection()
     {
         if (__fn_GetEvadeDirection?.IsValid != true) __fn_GetEvadeDirection = this.FindFunction("GetEvadeDirection", true);
@@ -118,9 +101,6 @@ public partial class RCombatMove_VillainEvade : BmSDK.BmGame.RCombatMove, BmSDK.
     }
 
     private static BmSDK.FName __name_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe override void Initialise()
     {
         if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");
@@ -130,24 +110,15 @@ public partial class RCombatMove_VillainEvade : BmSDK.BmGame.RCombatMove, BmSDK.
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: Villain
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnVillain Villain
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnVillain>(Ptr + 464); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 464); }
     }
 
-    /// <summary>
-    /// StructProperty: DangerOrigin
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 DangerOrigin
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 468);
 
-    /// <summary>
-    /// StructProperty: DangerDirection
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 DangerDirection
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 480);
 }

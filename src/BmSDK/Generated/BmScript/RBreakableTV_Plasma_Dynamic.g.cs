@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBreakableTV_Plasma_Dynamic<br/>
-/// (size = 476)
-/// (flags = 8389138)
-/// </summary>
 public partial class RBreakableTV_Plasma_Dynamic : BmSDK.BmScript.RBreakableTV_Plasma, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class RBreakableTV_Plasma_Dynamic : BmSDK.BmScript.RBreakableTV_P
         where TComponent : class, Framework.IScriptComponent<RBreakableTV_Plasma_Dynamic>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ComponentProperty: LightEnvironment
-    /// </summary>
     public unsafe BmSDK.Engine.LightEnvironmentComponent LightEnvironment
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.LightEnvironmentComponent>(Ptr + 472); }

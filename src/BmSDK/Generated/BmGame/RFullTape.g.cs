@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RFullTape<br/>
-/// (size = 80)
-/// (flags = 134226098)
-/// </summary>
 public partial class RFullTape : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,87 +70,57 @@ public partial class RFullTape : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RFullTape>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ObjectProperty: Conversation
-    /// </summary>
     public unsafe BmSDK.BmGame.RScriptConversation Conversation
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RScriptConversation>(Ptr + 44); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// ObjectProperty: FullTapeLine
-    /// </summary>
     public unsafe BmSDK.Engine.AkEvent FullTapeLine
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 48); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 48); }
     }
 
-    /// <summary>
-    /// BoolProperty: FullTape
-    /// </summary>
     public unsafe bool FullTape
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 52) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 52); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 52); }
     }
 
-    /// <summary>
-    /// BoolProperty: bFullyCooked
-    /// </summary>
     public unsafe bool bFullyCooked
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 52) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 52); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 52); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ArraySubtitles
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RFullTape.FRArraySubtitleCue> ArraySubtitles
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RFullTape.FRArraySubtitleCue>>(Ptr + 56); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 56); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ArrayOfSubs
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RFullTape.FRArrayLocalizedSubtitles> ArrayOfSubs
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RFullTape.FRArrayLocalizedSubtitles>>(Ptr + 68); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 68); }
     }
 
-    /// <summary>
-    /// Struct: FRArraySubtitleCue
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 28)]
     public partial record struct FRArraySubtitleCue
     {
-        /// <summary>
-        /// FloatProperty: Duration
-        /// </summary>
         public unsafe float Duration
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StrProperty: SubtitleCharacterName
-        /// </summary>
         public unsafe BmSDK.FString SubtitleCharacterName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// ArrayProperty: Subtitles
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.EngineTypes.FSubtitleCue> Subtitles
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.EngineTypes.FSubtitleCue>>(Ptr + 16); }; }
@@ -166,15 +128,9 @@ public partial class RFullTape : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FRArrayLocalizedSubtitles
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FRArrayLocalizedSubtitles
     {
-        /// <summary>
-        /// ArrayProperty: SubtitleArray
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.BmGame.RFullTape.FRLocalizedSubtitles> SubtitleArray
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RFullTape.FRLocalizedSubtitles>>(Ptr + 0); }; }
@@ -182,24 +138,15 @@ public partial class RFullTape : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FRLocalizedSubtitles
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FRLocalizedSubtitles
     {
-        /// <summary>
-        /// StrProperty: Language
-        /// </summary>
         public unsafe BmSDK.FString Language
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ArrayProperty: Subtitles
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.EngineTypes.FSubtitleCue> Subtitles
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.EngineTypes.FSubtitleCue>>(Ptr + 12); }; }

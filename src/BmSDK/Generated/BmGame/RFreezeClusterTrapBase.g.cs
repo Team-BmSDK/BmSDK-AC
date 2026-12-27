@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RFreezeClusterTrapBase<br/>
-/// (size = 440)
-/// (flags = 142606482)
-/// </summary>
 public partial class RFreezeClusterTrapBase : BmSDK.BmGame.RThugTrap, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RFreezeClusterTrapBase : BmSDK.BmGame.RThugTrap, BmSDK.IGam
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_ForceFindTouchingActors;
-    /// <summary>
-    /// Function: ForceFindTouchingActors
-    /// </summary>
     public unsafe virtual void ForceFindTouchingActors()
     {
         if (__fn_ForceFindTouchingActors?.IsValid != true) __fn_ForceFindTouchingActors = this.FindFunction("ForceFindTouchingActors", true);

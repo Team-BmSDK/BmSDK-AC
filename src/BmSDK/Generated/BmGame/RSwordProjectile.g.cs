@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSwordProjectile<br/>
-/// (size = 580)
-/// (flags = 8388626)
-/// </summary>
 public partial class RSwordProjectile : BmSDK.BmGame.RProjectile, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSwordProjectile : BmSDK.BmGame.RProjectile, BmSDK.IGameObj
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetTargetPosition;
-    /// <summary>
-    /// Function: GetTargetPosition
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetTargetPosition()
     {
         if (__fn_GetTargetPosition?.IsValid != true) __fn_GetTargetPosition = this.FindFunction("GetTargetPosition", true);
@@ -91,99 +80,63 @@ public partial class RSwordProjectile : BmSDK.BmGame.RProjectile, BmSDK.IGameObj
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// ComponentProperty: SwordMesh
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMeshComponent SwordMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMeshComponent>(Ptr + 504); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 504); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Target
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnCombat Target
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnCombat>(Ptr + 508); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 508); }
     }
 
-    /// <summary>
-    /// NameProperty: TargetBoneName
-    /// </summary>
     public unsafe BmSDK.FName TargetBoneName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 512); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 512); }
     }
 
-    /// <summary>
-    /// FloatProperty: ProjectileSpeed
-    /// </summary>
     public unsafe float ProjectileSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 520); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 520); }
     }
 
-    /// <summary>
-    /// FloatProperty: ProjectileRevPerSec
-    /// </summary>
     public unsafe float ProjectileRevPerSec
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 524); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 524); }
     }
 
-    /// <summary>
-    /// StructProperty: SwordRot
-    /// </summary>
     public unsafe ref BmSDK.Rotator SwordRot
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 528);
 
-    /// <summary>
-    /// FloatProperty: PitchMeetingPoint
-    /// </summary>
     public unsafe float PitchMeetingPoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 540); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 540); }
     }
 
-    /// <summary>
-    /// StructProperty: ToTarget
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 ToTarget
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 544);
 
-    /// <summary>
-    /// StructProperty: SpawnLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 SpawnLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 556);
 
-    /// <summary>
-    /// FloatProperty: FlightTime
-    /// </summary>
     public unsafe float FlightTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 568); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 568); }
     }
 
-    /// <summary>
-    /// FloatProperty: TotalFlightTime
-    /// </summary>
     public unsafe float TotalFlightTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 572); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 572); }
     }
 
-    /// <summary>
-    /// FloatProperty: NumRevs
-    /// </summary>
     public unsafe float NumRevs
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 576); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMAIAction_Glance<br/>
-/// (size = 584)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMAIAction_Glance : BmSDK.BmGame.RBMAIAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMAIAction_Glance : BmSDK.BmGame.RBMAIAction, BmSDK.IGameO
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_HandlesGlance;
-    /// <summary>
-    /// Function: HandlesGlance
-    /// </summary>
     public unsafe override bool HandlesGlance()
     {
         if (__name_HandlesGlance.Index == 0) __name_HandlesGlance = new("HandlesGlance");
@@ -92,9 +81,6 @@ public partial class RBMAIAction_Glance : BmSDK.BmGame.RBMAIAction, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_ActionTick;
-    /// <summary>
-    /// Function: ActionTick
-    /// </summary>
     public unsafe override BmSDK.BmGame.RBMAIAction.ActionTickResult ActionTick(float DeltaTime)
     {
         if (__name_ActionTick.Index == 0) __name_ActionTick = new("ActionTick");
@@ -106,9 +92,6 @@ public partial class RBMAIAction_Glance : BmSDK.BmGame.RBMAIAction, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_StartGlanceStance;
-    /// <summary>
-    /// Function: StartGlanceStance
-    /// </summary>
     public unsafe virtual void StartGlanceStance()
     {
         if (__fn_StartGlanceStance?.IsValid != true) __fn_StartGlanceStance = this.FindFunction("StartGlanceStance", true);
@@ -119,9 +102,6 @@ public partial class RBMAIAction_Glance : BmSDK.BmGame.RBMAIAction, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -131,9 +111,6 @@ public partial class RBMAIAction_Glance : BmSDK.BmGame.RBMAIAction, BmSDK.IGameO
         return;
     }
 
-    /// <summary>
-    /// StructProperty: TargetRot
-    /// </summary>
     public unsafe ref BmSDK.Rotator TargetRot
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 572);
 }

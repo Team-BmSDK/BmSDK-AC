@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK;
 
 /// <summary>
-/// Class: LinkerSave<br/>
-/// (size = 488)
-/// (flags = 268435592)
+/// Handles saving Unreal package files.
 /// </summary>
 public partial class LinkerSave : BmSDK.Linker, BmSDK.IGameObject
 {

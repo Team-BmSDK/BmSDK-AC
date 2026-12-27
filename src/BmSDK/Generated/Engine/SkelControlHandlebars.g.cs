@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SkelControlHandlebars<br/>
-/// (size = 240)
-/// (flags = 142606482)
-/// </summary>
 public partial class SkelControlHandlebars : BmSDK.Engine.SkelControlSingleBone, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class SkelControlHandlebars : BmSDK.Engine.SkelControlSingleBone,
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ByteProperty: WheelRollAxis
+    /// Axis around which wheel rolling occurs.
     /// </summary>
     public unsafe BmSDK.GameObject.EAxis WheelRollAxis
     {
@@ -88,7 +80,7 @@ public partial class SkelControlHandlebars : BmSDK.Engine.SkelControlSingleBone,
     }
 
     /// <summary>
-    /// ByteProperty: HandlebarRotateAxis
+    /// Axis around which steering occurs.
     /// </summary>
     public unsafe BmSDK.GameObject.EAxis HandlebarRotateAxis
     {
@@ -97,7 +89,7 @@ public partial class SkelControlHandlebars : BmSDK.Engine.SkelControlSingleBone,
     }
 
     /// <summary>
-    /// NameProperty: WheelBoneName
+    /// Name of the bone whose rotation will control the steering
     /// </summary>
     public unsafe BmSDK.FName WheelBoneName
     {
@@ -105,9 +97,6 @@ public partial class SkelControlHandlebars : BmSDK.Engine.SkelControlSingleBone,
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 224); }
     }
 
-    /// <summary>
-    /// BoolProperty: bInvertRotation
-    /// </summary>
     public unsafe bool bInvertRotation
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 232) & 1) != 0; }
@@ -115,7 +104,7 @@ public partial class SkelControlHandlebars : BmSDK.Engine.SkelControlSingleBone,
     }
 
     /// <summary>
-    /// IntProperty: SteerWheelBoneIndex
+    /// Cached index of the wheel bone
     /// </summary>
     public unsafe int SteerWheelBoneIndex
     {

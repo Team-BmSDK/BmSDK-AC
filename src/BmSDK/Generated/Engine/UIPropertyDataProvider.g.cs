@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: UIPropertyDataProvider<br/>
-/// (size = 76)
-/// (flags = 134217883)
+/// Base class for data providers which provide data pulled directly from member UProperties.
 /// </summary>
 public partial class UIPropertyDataProvider : BmSDK.Engine.UIDataProvider, BmSDK.IGameObject
 {

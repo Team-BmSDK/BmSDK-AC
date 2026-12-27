@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSeqAct_ClearDeadBodies<br/>
-/// (size = 240)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_ClearDeadBodies : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_ClearDeadBodies : BmSDK.Engine.SeqAct_Latent, BmSDK
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Update;
-    /// <summary>
-    /// Function: Update
-    /// </summary>
     public unsafe override bool Update(float DeltaTime)
     {
         if (__name_Update.Index == 0) __name_Update = new("Update");
@@ -93,9 +82,6 @@ public partial class RSeqAct_ClearDeadBodies : BmSDK.Engine.SeqAct_Latent, BmSDK
     }
 
     private static BmSDK.Function __fn_ClearBodies;
-    /// <summary>
-    /// Function: ClearBodies
-    /// </summary>
     public unsafe virtual void ClearBodies(int numDead, int numClear)
     {
         if (__fn_ClearBodies?.IsValid != true) __fn_ClearBodies = this.FindFunction("ClearBodies", true);
@@ -108,9 +94,6 @@ public partial class RSeqAct_ClearDeadBodies : BmSDK.Engine.SeqAct_Latent, BmSDK
     }
 
     private static BmSDK.Function __fn_IsOffScreen;
-    /// <summary>
-    /// Function: IsOffScreen
-    /// </summary>
     public unsafe virtual bool IsOffScreen(BmSDK.BmGame.RPawnVillain Pawn)
     {
         if (__fn_IsOffScreen?.IsValid != true) __fn_IsOffScreen = this.FindFunction("IsOffScreen", true);
@@ -121,45 +104,30 @@ public partial class RSeqAct_ClearDeadBodies : BmSDK.Engine.SeqAct_Latent, BmSDK
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
-    /// <summary>
-    /// FloatProperty: MinNumBeforeClear
-    /// </summary>
     public unsafe float MinNumBeforeClear
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 220); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 220); }
     }
 
-    /// <summary>
-    /// FloatProperty: NumToClear
-    /// </summary>
     public unsafe float NumToClear
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 224); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 224); }
     }
 
-    /// <summary>
-    /// FloatProperty: PercBeforeOOSCheck
-    /// </summary>
     public unsafe float PercBeforeOOSCheck
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 228); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 228); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeTillNextClear
-    /// </summary>
     public unsafe float TimeTillNextClear
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 232); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 232); }
     }
 
-    /// <summary>
-    /// BoolProperty: bRunning
-    /// </summary>
     public unsafe bool bRunning
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 236) & 1) != 0; }

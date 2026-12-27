@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCombatMove_BatmanStunStrike<br/>
-/// (size = 1076)
-/// (flags = 142606482)
-/// </summary>
 public partial class RCombatMove_BatmanStunStrike : BmSDK.BmGame.RCombatMove_BatmanStrike, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_BatmanStunStrike : BmSDK.BmGame.RCombatMove_Bat
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ShouldTrackTargetThisFrame;
-    /// <summary>
-    /// Function: ShouldTrackTargetThisFrame
-    /// </summary>
     public unsafe override bool ShouldTrackTargetThisFrame()
     {
         if (__name_ShouldTrackTargetThisFrame.Index == 0) __name_ShouldTrackTargetThisFrame = new("ShouldTrackTargetThisFrame");
@@ -92,9 +81,6 @@ public partial class RCombatMove_BatmanStunStrike : BmSDK.BmGame.RCombatMove_Bat
     }
 
     private static BmSDK.FName __name_CanForceSlowStrike;
-    /// <summary>
-    /// Function: CanForceSlowStrike
-    /// </summary>
     public unsafe override bool CanForceSlowStrike()
     {
         if (__name_CanForceSlowStrike.Index == 0) __name_CanForceSlowStrike = new("CanForceSlowStrike");
@@ -105,9 +91,6 @@ public partial class RCombatMove_BatmanStunStrike : BmSDK.BmGame.RCombatMove_Bat
     }
 
     private static BmSDK.FName __name_GetStartSlowMoTime;
-    /// <summary>
-    /// Function: GetStartSlowMoTime
-    /// </summary>
     public unsafe override float GetStartSlowMoTime()
     {
         if (__name_GetStartSlowMoTime.Index == 0) __name_GetStartSlowMoTime = new("GetStartSlowMoTime");
@@ -118,9 +101,6 @@ public partial class RCombatMove_BatmanStunStrike : BmSDK.BmGame.RCombatMove_Bat
     }
 
     private static BmSDK.FName __name_GetEndSlowMoTime;
-    /// <summary>
-    /// Function: GetEndSlowMoTime
-    /// </summary>
     public unsafe override float GetEndSlowMoTime()
     {
         if (__name_GetEndSlowMoTime.Index == 0) __name_GetEndSlowMoTime = new("GetEndSlowMoTime");
@@ -131,9 +111,6 @@ public partial class RCombatMove_BatmanStunStrike : BmSDK.BmGame.RCombatMove_Bat
     }
 
     private static BmSDK.FName __name_CanPerformSecondaryGroupMove;
-    /// <summary>
-    /// Function: CanPerformSecondaryGroupMove
-    /// </summary>
     public unsafe override bool CanPerformSecondaryGroupMove()
     {
         if (__name_CanPerformSecondaryGroupMove.Index == 0) __name_CanPerformSecondaryGroupMove = new("CanPerformSecondaryGroupMove");
@@ -144,9 +121,6 @@ public partial class RCombatMove_BatmanStunStrike : BmSDK.BmGame.RCombatMove_Bat
     }
 
     private static BmSDK.FName __name_BotTryNextStrike;
-    /// <summary>
-    /// Function: BotTryNextStrike
-    /// </summary>
     public unsafe override void BotTryNextStrike()
     {
         if (__name_BotTryNextStrike.Index == 0) __name_BotTryNextStrike = new("BotTryNextStrike");
@@ -157,9 +131,6 @@ public partial class RCombatMove_BatmanStunStrike : BmSDK.BmGame.RCombatMove_Bat
     }
 
     private static BmSDK.FName __name_CanPerformNextComboMove;
-    /// <summary>
-    /// Function: CanPerformNextComboMove
-    /// </summary>
     public unsafe override bool CanPerformNextComboMove(bool bSpecialMove = default, bool bStrike = default)
     {
         if (__name_CanPerformNextComboMove.Index == 0) __name_CanPerformNextComboMove = new("CanPerformNextComboMove");
@@ -172,9 +143,6 @@ public partial class RCombatMove_BatmanStunStrike : BmSDK.BmGame.RCombatMove_Bat
     }
 
     private static BmSDK.FName __name_AllowNextStrike;
-    /// <summary>
-    /// Function: AllowNextStrike
-    /// </summary>
     public unsafe override void AllowNextStrike()
     {
         if (__name_AllowNextStrike.Index == 0) __name_AllowNextStrike = new("AllowNextStrike");
@@ -185,9 +153,6 @@ public partial class RCombatMove_BatmanStunStrike : BmSDK.BmGame.RCombatMove_Bat
     }
 
     private static BmSDK.FName __name_ExitMove;
-    /// <summary>
-    /// Function: ExitMove
-    /// </summary>
     public unsafe override void ExitMove()
     {
         if (__name_ExitMove.Index == 0) __name_ExitMove = new("ExitMove");
@@ -198,9 +163,6 @@ public partial class RCombatMove_BatmanStunStrike : BmSDK.BmGame.RCombatMove_Bat
     }
 
     private static BmSDK.Function __fn_StopStunFX;
-    /// <summary>
-    /// Function: StopStunFX
-    /// </summary>
     public unsafe virtual void StopStunFX()
     {
         if (__fn_StopStunFX?.IsValid != true) __fn_StopStunFX = this.FindFunction("StopStunFX", true);
@@ -211,9 +173,6 @@ public partial class RCombatMove_BatmanStunStrike : BmSDK.BmGame.RCombatMove_Bat
     }
 
     private static BmSDK.Function __fn_StartStunFX;
-    /// <summary>
-    /// Function: StartStunFX
-    /// </summary>
     public unsafe virtual void StartStunFX()
     {
         if (__fn_StartStunFX?.IsValid != true) __fn_StartStunFX = this.FindFunction("StartStunFX", true);
@@ -224,9 +183,6 @@ public partial class RCombatMove_BatmanStunStrike : BmSDK.BmGame.RCombatMove_Bat
     }
 
     private static BmSDK.Function __fn_RemoveSprayCan;
-    /// <summary>
-    /// Function: RemoveSprayCan
-    /// </summary>
     public unsafe virtual void RemoveSprayCan()
     {
         if (__fn_RemoveSprayCan?.IsValid != true) __fn_RemoveSprayCan = this.FindFunction("RemoveSprayCan", true);
@@ -237,9 +193,6 @@ public partial class RCombatMove_BatmanStunStrike : BmSDK.BmGame.RCombatMove_Bat
     }
 
     private static BmSDK.Function __fn_SpawnSprayCan;
-    /// <summary>
-    /// Function: SpawnSprayCan
-    /// </summary>
     public unsafe virtual void SpawnSprayCan(bool bLeftHand)
     {
         if (__fn_SpawnSprayCan?.IsValid != true) __fn_SpawnSprayCan = this.FindFunction("SpawnSprayCan", true);
@@ -251,9 +204,6 @@ public partial class RCombatMove_BatmanStunStrike : BmSDK.BmGame.RCombatMove_Bat
     }
 
     private static BmSDK.Function __fn_SpawnSprayCanRight;
-    /// <summary>
-    /// Function: SpawnSprayCanRight
-    /// </summary>
     public unsafe virtual void SpawnSprayCanRight()
     {
         if (__fn_SpawnSprayCanRight?.IsValid != true) __fn_SpawnSprayCanRight = this.FindFunction("SpawnSprayCanRight", true);
@@ -264,9 +214,6 @@ public partial class RCombatMove_BatmanStunStrike : BmSDK.BmGame.RCombatMove_Bat
     }
 
     private static BmSDK.Function __fn_SpawnSprayCanLeft;
-    /// <summary>
-    /// Function: SpawnSprayCanLeft
-    /// </summary>
     public unsafe virtual void SpawnSprayCanLeft()
     {
         if (__fn_SpawnSprayCanLeft?.IsValid != true) __fn_SpawnSprayCanLeft = this.FindFunction("SpawnSprayCanLeft", true);
@@ -277,9 +224,6 @@ public partial class RCombatMove_BatmanStunStrike : BmSDK.BmGame.RCombatMove_Bat
     }
 
     private static BmSDK.FName __name_CanReceiveAttackFromPawn;
-    /// <summary>
-    /// Function: CanReceiveAttackFromPawn
-    /// </summary>
     public unsafe override bool CanReceiveAttackFromPawn(BmSDK.BmGame.RPawnCombat TestPawn, BmSDK.BmGame.RPawnCombat NewAttacker)
     {
         if (__name_CanReceiveAttackFromPawn.Index == 0) __name_CanReceiveAttackFromPawn = new("CanReceiveAttackFromPawn");
@@ -292,9 +236,6 @@ public partial class RCombatMove_BatmanStunStrike : BmSDK.BmGame.RCombatMove_Bat
     }
 
     private static BmSDK.FName __name_CanNewAttackBeStarted;
-    /// <summary>
-    /// Function: CanNewAttackBeStarted
-    /// </summary>
     public unsafe override bool CanNewAttackBeStarted()
     {
         if (__name_CanNewAttackBeStarted.Index == 0) __name_CanNewAttackBeStarted = new("CanNewAttackBeStarted");
@@ -305,9 +246,6 @@ public partial class RCombatMove_BatmanStunStrike : BmSDK.BmGame.RCombatMove_Bat
     }
 
     private static BmSDK.FName __name_CanPerformPrimaryGroupMove;
-    /// <summary>
-    /// Function: CanPerformPrimaryGroupMove
-    /// </summary>
     public unsafe override bool CanPerformPrimaryGroupMove()
     {
         if (__name_CanPerformPrimaryGroupMove.Index == 0) __name_CanPerformPrimaryGroupMove = new("CanPerformPrimaryGroupMove");
@@ -318,9 +256,6 @@ public partial class RCombatMove_BatmanStunStrike : BmSDK.BmGame.RCombatMove_Bat
     }
 
     private static BmSDK.FName __name_CanPerformTakedownWithStun;
-    /// <summary>
-    /// Function: CanPerformTakedownWithStun
-    /// </summary>
     public unsafe override bool CanPerformTakedownWithStun()
     {
         if (__name_CanPerformTakedownWithStun.Index == 0) __name_CanPerformTakedownWithStun = new("CanPerformTakedownWithStun");
@@ -331,9 +266,6 @@ public partial class RCombatMove_BatmanStunStrike : BmSDK.BmGame.RCombatMove_Bat
     }
 
     private static BmSDK.FName __name_CanPerformTakedownWithCounter;
-    /// <summary>
-    /// Function: CanPerformTakedownWithCounter
-    /// </summary>
     public unsafe override bool CanPerformTakedownWithCounter()
     {
         if (__name_CanPerformTakedownWithCounter.Index == 0) __name_CanPerformTakedownWithCounter = new("CanPerformTakedownWithCounter");
@@ -344,9 +276,6 @@ public partial class RCombatMove_BatmanStunStrike : BmSDK.BmGame.RCombatMove_Bat
     }
 
     private static BmSDK.FName __name_GetDamageDirection;
-    /// <summary>
-    /// Function: GetDamageDirection
-    /// </summary>
     public unsafe override System.Numerics.Vector3 GetDamageDirection(BmSDK.BmGame.RPawnCombat HitPawn)
     {
         if (__name_GetDamageDirection.Index == 0) __name_GetDamageDirection = new("GetDamageDirection");
@@ -358,9 +287,6 @@ public partial class RCombatMove_BatmanStunStrike : BmSDK.BmGame.RCombatMove_Bat
     }
 
     private static BmSDK.FName __name_GetDamageAmount;
-    /// <summary>
-    /// Function: GetDamageAmount
-    /// </summary>
     public unsafe override float GetDamageAmount(BmSDK.BmGame.RPawnCombat DamageReceiver)
     {
         if (__name_GetDamageAmount.Index == 0) __name_GetDamageAmount = new("GetDamageAmount");
@@ -372,9 +298,6 @@ public partial class RCombatMove_BatmanStunStrike : BmSDK.BmGame.RCombatMove_Bat
     }
 
     private static BmSDK.FName __name_UpdateStunning;
-    /// <summary>
-    /// Function: UpdateStunning
-    /// </summary>
     public unsafe virtual void UpdateStunning(float DeltaTime)
     {
         if (__name_UpdateStunning.Index == 0) __name_UpdateStunning = new("UpdateStunning");
@@ -393,9 +316,6 @@ public partial class RCombatMove_BatmanStunStrike : BmSDK.BmGame.RCombatMove_Bat
     }
 
     private static BmSDK.Function __fn_IsValidTarget;
-    /// <summary>
-    /// Function: IsValidTarget
-    /// </summary>
     public unsafe virtual bool IsValidTarget(BmSDK.BmGame.RPawnCombat Enemy)
     {
         if (__fn_IsValidTarget?.IsValid != true) __fn_IsValidTarget = this.FindFunction("IsValidTarget", true);
@@ -414,9 +334,6 @@ public partial class RCombatMove_BatmanStunStrike : BmSDK.BmGame.RCombatMove_Bat
     }
 
     private static BmSDK.Function __fn_GetRadiusForAngle;
-    /// <summary>
-    /// Function: GetRadiusForAngle
-    /// </summary>
     public unsafe virtual float GetRadiusForAngle(float TestAngle)
     {
         if (__fn_GetRadiusForAngle?.IsValid != true) __fn_GetRadiusForAngle = this.FindFunction("GetRadiusForAngle", true);
@@ -435,9 +352,6 @@ public partial class RCombatMove_BatmanStunStrike : BmSDK.BmGame.RCombatMove_Bat
     }
 
     private static BmSDK.FName __name_DrawArcSegment;
-    /// <summary>
-    /// Function: DrawArcSegment
-    /// </summary>
     public unsafe virtual void DrawArcSegment(float MinAngle, float MaxAngle)
     {
         if (__name_DrawArcSegment.Index == 0) __name_DrawArcSegment = new("DrawArcSegment");
@@ -450,9 +364,6 @@ public partial class RCombatMove_BatmanStunStrike : BmSDK.BmGame.RCombatMove_Bat
     }
 
     private static BmSDK.FName __name_DoHitPawn;
-    /// <summary>
-    /// Function: DoHitPawn
-    /// </summary>
     public unsafe override void DoHitPawn(BmSDK.BmGame.RPawnCombat DamageReceiver)
     {
         if (__name_DoHitPawn.Index == 0) __name_DoHitPawn = new("DoHitPawn");
@@ -464,9 +375,6 @@ public partial class RCombatMove_BatmanStunStrike : BmSDK.BmGame.RCombatMove_Bat
     }
 
     private static BmSDK.Function __fn_StunEnemy;
-    /// <summary>
-    /// Function: StunEnemy
-    /// </summary>
     public unsafe virtual void StunEnemy(BmSDK.BmGame.RPawnCombat Enemy)
     {
         if (__fn_StunEnemy?.IsValid != true) __fn_StunEnemy = this.FindFunction("StunEnemy", true);
@@ -478,9 +386,6 @@ public partial class RCombatMove_BatmanStunStrike : BmSDK.BmGame.RCombatMove_Bat
     }
 
     private static BmSDK.FName __name_PlayImpactSound;
-    /// <summary>
-    /// Function: PlayImpactSound
-    /// </summary>
     public unsafe override void PlayImpactSound(BmSDK.BmGame.RPawnCombat DamageReceiver, BmSDK.BmGame.RPawnCombat.DamageResult DmgResult)
     {
         if (__name_PlayImpactSound.Index == 0) __name_PlayImpactSound = new("PlayImpactSound");
@@ -493,9 +398,6 @@ public partial class RCombatMove_BatmanStunStrike : BmSDK.BmGame.RCombatMove_Bat
     }
 
     private static BmSDK.FName __name_PlayFirstHitSound;
-    /// <summary>
-    /// Function: PlayFirstHitSound
-    /// </summary>
     public unsafe override void PlayFirstHitSound(BmSDK.BmGame.RPawnCombat DamageReceiver)
     {
         if (__name_PlayFirstHitSound.Index == 0) __name_PlayFirstHitSound = new("PlayFirstHitSound");
@@ -507,9 +409,6 @@ public partial class RCombatMove_BatmanStunStrike : BmSDK.BmGame.RCombatMove_Bat
     }
 
     private static BmSDK.FName __name_ForceHitTarget;
-    /// <summary>
-    /// Function: ForceHitTarget
-    /// </summary>
     public unsafe override void ForceHitTarget()
     {
         if (__name_ForceHitTarget.Index == 0) __name_ForceHitTarget = new("ForceHitTarget");
@@ -520,9 +419,6 @@ public partial class RCombatMove_BatmanStunStrike : BmSDK.BmGame.RCombatMove_Bat
     }
 
     private static BmSDK.FName __name_StrikeContact;
-    /// <summary>
-    /// Function: StrikeContact
-    /// </summary>
     public unsafe override void StrikeContact(bool bPreStrike)
     {
         if (__name_StrikeContact.Index == 0) __name_StrikeContact = new("StrikeContact");
@@ -534,9 +430,6 @@ public partial class RCombatMove_BatmanStunStrike : BmSDK.BmGame.RCombatMove_Bat
     }
 
     private static BmSDK.FName __name_ProcessDamageResult;
-    /// <summary>
-    /// Function: ProcessDamageResult
-    /// </summary>
     public unsafe override void ProcessDamageResult(BmSDK.BmGame.RPawnCombat.DamageResult DmgResult, BmSDK.BmGame.RPawnCombat DamageReceiver)
     {
         if (__name_ProcessDamageResult.Index == 0) __name_ProcessDamageResult = new("ProcessDamageResult");
@@ -549,9 +442,6 @@ public partial class RCombatMove_BatmanStunStrike : BmSDK.BmGame.RCombatMove_Bat
     }
 
     private static BmSDK.FName __name_TriggerEvade;
-    /// <summary>
-    /// Function: TriggerEvade
-    /// </summary>
     public unsafe override bool TriggerEvade()
     {
         if (__name_TriggerEvade.Index == 0) __name_TriggerEvade = new("TriggerEvade");
@@ -562,9 +452,6 @@ public partial class RCombatMove_BatmanStunStrike : BmSDK.BmGame.RCombatMove_Bat
     }
 
     private static BmSDK.FName __name_TriggerStrikeAttempted;
-    /// <summary>
-    /// Function: TriggerStrikeAttempted
-    /// </summary>
     public unsafe override void TriggerStrikeAttempted(bool bStun = default)
     {
         if (__name_TriggerStrikeAttempted.Index == 0) __name_TriggerStrikeAttempted = new("TriggerStrikeAttempted");
@@ -576,9 +463,6 @@ public partial class RCombatMove_BatmanStunStrike : BmSDK.BmGame.RCombatMove_Bat
     }
 
     private static BmSDK.FName __name_ShouldSlowMo;
-    /// <summary>
-    /// Function: ShouldSlowMo
-    /// </summary>
     public unsafe override bool ShouldSlowMo()
     {
         if (__name_ShouldSlowMo.Index == 0) __name_ShouldSlowMo = new("ShouldSlowMo");
@@ -589,9 +473,6 @@ public partial class RCombatMove_BatmanStunStrike : BmSDK.BmGame.RCombatMove_Bat
     }
 
     private static BmSDK.FName __name_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe override void Initialise()
     {
         if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");
@@ -602,9 +483,6 @@ public partial class RCombatMove_BatmanStunStrike : BmSDK.BmGame.RCombatMove_Bat
     }
 
     private static BmSDK.FName __name_GetStrikeDurationScale;
-    /// <summary>
-    /// Function: GetStrikeDurationScale
-    /// </summary>
     public unsafe override float GetStrikeDurationScale()
     {
         if (__name_GetStrikeDurationScale.Index == 0) __name_GetStrikeDurationScale = new("GetStrikeDurationScale");
@@ -614,126 +492,84 @@ public partial class RCombatMove_BatmanStunStrike : BmSDK.BmGame.RCombatMove_Bat
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// BoolProperty: bIsStunning
-    /// </summary>
     public unsafe bool bIsStunning
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1036) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1036); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1036); }
     }
 
-    /// <summary>
-    /// BoolProperty: bRegisteredAction
-    /// </summary>
     public unsafe bool bRegisteredAction
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1036) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1036); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1036); }
     }
 
-    /// <summary>
-    /// BoolProperty: bStunPropInLeftHand
-    /// </summary>
     public unsafe bool bStunPropInLeftHand
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1036) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1036); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1036); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCanDoSuperStun
-    /// </summary>
     public unsafe bool bCanDoSuperStun
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1036) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1036); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1036); }
     }
 
-    /// <summary>
-    /// BoolProperty: bOnlyHitTarget
-    /// </summary>
     public unsafe bool bOnlyHitTarget
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1036) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1036); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1036); }
     }
 
-    /// <summary>
-    /// FloatProperty: CurrStunAngle
-    /// </summary>
     public unsafe float CurrStunAngle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1040); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1040); }
     }
 
-    /// <summary>
-    /// FloatProperty: CurrStunTime
-    /// </summary>
     public unsafe float CurrStunTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1044); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1044); }
     }
 
-    /// <summary>
-    /// FloatProperty: TotalStunTime
-    /// </summary>
     public unsafe float TotalStunTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1048); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1048); }
     }
 
-    /// <summary>
-    /// IntProperty: StunAngleDir
-    /// </summary>
     public unsafe int StunAngleDir
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1052); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1052); }
     }
 
-    /// <summary>
-    /// FloatProperty: MinStunRadius
-    /// </summary>
     public unsafe float MinStunRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1056); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1056); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaxStunRadius
-    /// </summary>
     public unsafe float MaxStunRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1060); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1060); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaxStunAngle
-    /// </summary>
     public unsafe float MaxStunAngle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1064); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1064); }
     }
 
-    /// <summary>
-    /// ComponentProperty: StunPropComponent
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMeshComponent StunPropComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMeshComponent>(Ptr + 1068); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1068); }
     }
 
-    /// <summary>
-    /// IntProperty: ConsecutiveStuns
-    /// </summary>
     public unsafe int ConsecutiveStuns
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1072); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RTunnelFunnel<br/>
-/// (size = 444)
-/// (flags = 142606994)
-/// </summary>
 public partial class RTunnelFunnel : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,45 +70,30 @@ public partial class RTunnelFunnel : BmSDK.Engine.Actor, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RTunnelFunnel>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ByteProperty: FunnelType
-    /// </summary>
     public unsafe BmSDK.BmGame.RTunnelFunnel.TunnelFunnelType FunnelType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RTunnelFunnel.TunnelFunnelType>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// FloatProperty: CatchCosAngle
-    /// </summary>
     public unsafe float CatchCosAngle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// ComponentProperty: LeftArrow
-    /// </summary>
     public unsafe BmSDK.Engine.ArrowComponent LeftArrow
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ArrowComponent>(Ptr + 436); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 436); }
     }
 
-    /// <summary>
-    /// ComponentProperty: RightArrow
-    /// </summary>
     public unsafe BmSDK.Engine.ArrowComponent RightArrow
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ArrowComponent>(Ptr + 440); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 440); }
     }
 
-    /// <summary>
-    /// Enum: TunnelFunnelType
-    /// </summary>
     public enum TunnelFunnelType : byte
     {
         ETFT_BothDirections = 0,

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: RB_Thruster<br/>
-/// (size = 436)
-/// (flags = 142606994)
+/// Base one of these on an Actor using PHYS_RigidBody and it will apply a force down the negative-X direction ie. point X in the direction you want the thrust in.
 /// </summary>
 public partial class RB_Thruster : BmSDK.Engine.RigidBodyBase, BmSDK.IGameObject
 {
@@ -80,7 +75,7 @@ public partial class RB_Thruster : BmSDK.Engine.RigidBodyBase, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_OnToggle;
     /// <summary>
-    /// Function: OnToggle
+    /// Handling Toggle event from Kismet.
     /// </summary>
     public unsafe virtual void OnToggle(BmSDK.Engine.SeqAct_Toggle Action)
     {
@@ -93,7 +88,7 @@ public partial class RB_Thruster : BmSDK.Engine.RigidBodyBase, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bThrustEnabled
+    /// If thrust should be applied at the moment.
     /// </summary>
     public unsafe bool bThrustEnabled
     {
@@ -102,7 +97,7 @@ public partial class RB_Thruster : BmSDK.Engine.RigidBodyBase, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: ThrustStrength
+    /// Strength of thrust force applied to the base object.
     /// </summary>
     public unsafe float ThrustStrength
     {

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RHUDPrompt<br/>
-/// (size = 176)
-/// (flags = 134217874)
-/// </summary>
 public partial class RHUDPrompt : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RHUDPrompt : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_SetHighPriorityInstructions;
-    /// <summary>
-    /// Function: SetHighPriorityInstructions
-    /// </summary>
     public unsafe virtual void SetHighPriorityInstructions(BmSDK.FString NewInstructions)
     {
         if (__fn_SetHighPriorityInstructions?.IsValid != true) __fn_SetHighPriorityInstructions = this.FindFunction("SetHighPriorityInstructions", true);
@@ -93,9 +82,6 @@ public partial class RHUDPrompt : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetInstructions;
-    /// <summary>
-    /// Function: SetInstructions
-    /// </summary>
     public unsafe virtual bool SetInstructions(BmSDK.FString NewInstructions, bool CanOverrideEmptyKismet = default)
     {
         if (__fn_SetInstructions?.IsValid != true) __fn_SetInstructions = this.FindFunction("SetInstructions", true);
@@ -108,9 +94,6 @@ public partial class RHUDPrompt : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetLines;
-    /// <summary>
-    /// Function: GetLines
-    /// </summary>
     public unsafe virtual void GetLines()
     {
         if (__fn_GetLines?.IsValid != true) __fn_GetLines = this.FindFunction("GetLines", true);
@@ -121,9 +104,6 @@ public partial class RHUDPrompt : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetOverridePrompt;
-    /// <summary>
-    /// Function: SetOverridePrompt
-    /// </summary>
     public unsafe virtual void SetOverridePrompt(BmSDK.FString Text, BmSDK.BmGame.RHUDPrompt.EControlIcon Icon = default)
     {
         if (__fn_SetOverridePrompt?.IsValid != true) __fn_SetOverridePrompt = this.FindFunction("SetOverridePrompt", true);
@@ -136,9 +116,6 @@ public partial class RHUDPrompt : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DrawHUD;
-    /// <summary>
-    /// Function: DrawHUD
-    /// </summary>
     public unsafe virtual void DrawHUD()
     {
         if (__fn_DrawHUD?.IsValid != true) __fn_DrawHUD = this.FindFunction("DrawHUD", true);
@@ -156,9 +133,6 @@ public partial class RHUDPrompt : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ResetLines;
-    /// <summary>
-    /// Function: ResetLines
-    /// </summary>
     public unsafe virtual void ResetLines()
     {
         if (__fn_ResetLines?.IsValid != true) __fn_ResetLines = this.FindFunction("ResetLines", true);
@@ -176,9 +150,6 @@ public partial class RHUDPrompt : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_AddLine;
-    /// <summary>
-    /// Function: AddLine
-    /// </summary>
     public unsafe virtual void AddLine(BmSDK.FString Text, BmSDK.BmGame.RHUDPrompt.EControlIcon Icon = default, bool Main = default, bool bHammerButton = default, bool bAddHighlight = default)
     {
         if (__fn_AddLine?.IsValid != true) __fn_AddLine = this.FindFunction("AddLine", true);
@@ -201,9 +172,6 @@ public partial class RHUDPrompt : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_AddTutorialLineLoc;
-    /// <summary>
-    /// Function: AddTutorialLineLoc
-    /// </summary>
     public unsafe virtual void AddTutorialLineLoc(BmSDK.FString Text, BmSDK.BmGame.RHUDPrompt.EControlIcon Icon = default, bool Main = default, bool bHammerButton = default, bool bAddHighlight = default)
     {
         if (__fn_AddTutorialLineLoc?.IsValid != true) __fn_AddTutorialLineLoc = this.FindFunction("AddTutorialLineLoc", true);
@@ -219,9 +187,6 @@ public partial class RHUDPrompt : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_AddGadgetLineLoc;
-    /// <summary>
-    /// Function: AddGadgetLineLoc
-    /// </summary>
     public unsafe virtual void AddGadgetLineLoc(BmSDK.FString Text, BmSDK.BmGame.RHUDPrompt.EControlIcon Icon = default, bool Main = default, bool bHammerButton = default, bool bAddHighlight = default)
     {
         if (__fn_AddGadgetLineLoc?.IsValid != true) __fn_AddGadgetLineLoc = this.FindFunction("AddGadgetLineLoc", true);
@@ -237,9 +202,6 @@ public partial class RHUDPrompt : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_AddLineLoc;
-    /// <summary>
-    /// Function: AddLineLoc
-    /// </summary>
     public unsafe virtual void AddLineLoc(BmSDK.FString Text, BmSDK.BmGame.RHUDPrompt.EControlIcon Icon = default, bool Main = default, bool bHammerButton = default, bool bAddHighlight = default)
     {
         if (__fn_AddLineLoc?.IsValid != true) __fn_AddLineLoc = this.FindFunction("AddLineLoc", true);
@@ -254,132 +216,84 @@ public partial class RHUDPrompt : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: PC
-    /// </summary>
     public unsafe BmSDK.BmGame.RPlayerController PC
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPlayerController>(Ptr + 44); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// BoolProperty: bOverridePromptIsActive
-    /// </summary>
     public unsafe bool bOverridePromptIsActive
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 48); }
     }
 
-    /// <summary>
-    /// BoolProperty: bOverridePromptShouldBeActive
-    /// </summary>
     public unsafe bool bOverridePromptShouldBeActive
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 48); }
     }
 
-    /// <summary>
-    /// StructProperty: OverridePrompt
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RHUDPrompt.FHelpLine OverridePrompt
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RHUDPrompt.FHelpLine>(Ptr + 52);
 
-    /// <summary>
-    /// StructProperty: MainLine
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RHUDPrompt.FHelpLine MainLine
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RHUDPrompt.FHelpLine>(Ptr + 72);
 
-    /// <summary>
-    /// StructProperty: MainLineLast
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RHUDPrompt.FHelpLine MainLineLast
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RHUDPrompt.FHelpLine>(Ptr + 92);
 
-    /// <summary>
-    /// ArrayProperty: Lines
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RHUDPrompt.FHelpLine> Lines
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RHUDPrompt.FHelpLine>>(Ptr + 112); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 112); }
     }
 
-    /// <summary>
-    /// ArrayProperty: LinesLast
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RHUDPrompt.FHelpLine> LinesLast
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RHUDPrompt.FHelpLine>>(Ptr + 124); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 124); }
     }
 
-    /// <summary>
-    /// StrProperty: Instructions
-    /// </summary>
     public unsafe BmSDK.FString Instructions
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 136); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 136); }
     }
 
-    /// <summary>
-    /// StrProperty: InstructionsLast
-    /// </summary>
     public unsafe BmSDK.FString InstructionsLast
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 148); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 148); }
     }
 
-    /// <summary>
-    /// StrProperty: HighPriorityInstructions
-    /// </summary>
     public unsafe BmSDK.FString HighPriorityInstructions
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 160); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 160); }
     }
 
-    /// <summary>
-    /// ObjectProperty: FromKismet
-    /// </summary>
     public unsafe BmSDK.BmGame.RSeqAct_HelpText FromKismet
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSeqAct_HelpText>(Ptr + 172); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 172); }
     }
 
-    /// <summary>
-    /// Struct: FHelpLine
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 20)]
     public partial record struct FHelpLine
     {
-        /// <summary>
-        /// StrProperty: Line
-        /// </summary>
         public unsafe BmSDK.FString Line
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: Icon
-        /// </summary>
         public unsafe BmSDK.BmGame.RHUDPrompt.EControlIcon Icon
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RHUDPrompt.EControlIcon>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// IntProperty: Alpha
-        /// </summary>
         public unsafe int Alpha
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 16); }; }
@@ -387,9 +301,6 @@ public partial class RHUDPrompt : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Enum: EControlIcon
-    /// </summary>
     public enum EControlIcon : byte
     {
         CI_None = 0,

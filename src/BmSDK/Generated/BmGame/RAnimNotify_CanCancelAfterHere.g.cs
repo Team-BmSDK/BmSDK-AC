@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAnimNotify_CanCancelAfterHere<br/>
-/// (size = 44)
-/// (flags = 134230162)
-/// </summary>
 public partial class RAnimNotify_CanCancelAfterHere : BmSDK.Engine.AnimNotify, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

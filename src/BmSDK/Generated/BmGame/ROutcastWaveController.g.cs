@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: ROutcastWaveController<br/>
-/// (size = 264)
-/// (flags = 134226066)
-/// </summary>
 public partial class ROutcastWaveController : BmSDK.BmGame.RBMWaveController, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class ROutcastWaveController : BmSDK.BmGame.RBMWaveController, Bm
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -91,45 +80,30 @@ public partial class ROutcastWaveController : BmSDK.BmGame.RBMWaveController, Bm
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// IntProperty: FleeingOutcasts_Min
-    /// </summary>
     public unsafe int FleeingOutcasts_Min
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 252); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 252); }
     }
 
-    /// <summary>
-    /// IntProperty: FleeingOutcasts_Max
-    /// </summary>
     public unsafe int FleeingOutcasts_Max
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 256); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 256); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSetFleeFlags
-    /// </summary>
     public unsafe bool bSetFleeFlags
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 260) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 260); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 260); }
     }
 
-    /// <summary>
-    /// BoolProperty: bForceAllToFleePoints
-    /// </summary>
     public unsafe bool bForceAllToFleePoints
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 260) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 260); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 260); }
     }
 
-    /// <summary>
-    /// BoolProperty: bForceAllToIdlePoints
-    /// </summary>
     public unsafe bool bForceAllToIdlePoints
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 260) & 4) != 0; }

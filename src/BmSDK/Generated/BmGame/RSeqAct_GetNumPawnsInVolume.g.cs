@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqAct_GetNumPawnsInVolume<br/>
-/// (size = 240)
-/// (flags = 134226066)
-/// </summary>
 public partial class RSeqAct_GetNumPawnsInVolume : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_GetNumPawnsInVolume : BmSDK.Engine.SequenceAction, 
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetPawnFromActor;
-    /// <summary>
-    /// Function: GetPawnFromActor
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RPawnCharacter GetPawnFromActor(BmSDK.Engine.Actor Act)
     {
         if (__fn_GetPawnFromActor?.IsValid != true) __fn_GetPawnFromActor = this.FindFunction("GetPawnFromActor", true);
@@ -93,9 +82,6 @@ public partial class RSeqAct_GetNumPawnsInVolume : BmSDK.Engine.SequenceAction, 
     }
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -106,9 +92,6 @@ public partial class RSeqAct_GetNumPawnsInVolume : BmSDK.Engine.SequenceAction, 
     }
 
     private static BmSDK.Function __fn_ShouldCheckPawn;
-    /// <summary>
-    /// Function: ShouldCheckPawn
-    /// </summary>
     public unsafe virtual bool ShouldCheckPawn(BmSDK.BmGame.RPawnCharacter TestPawn)
     {
         if (__fn_ShouldCheckPawn?.IsValid != true) __fn_ShouldCheckPawn = this.FindFunction("ShouldCheckPawn", true);
@@ -119,63 +102,42 @@ public partial class RSeqAct_GetNumPawnsInVolume : BmSDK.Engine.SequenceAction, 
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
-    /// <summary>
-    /// ObjectProperty: CheckVolume
-    /// </summary>
     public unsafe BmSDK.Engine.Volume CheckVolume
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Volume>(Ptr + 204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ActorList
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Actor> ActorList
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.Actor>>(Ptr + 208); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 208); }
     }
 
-    /// <summary>
-    /// ArrayProperty: FirstActorList
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Actor> FirstActorList
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.Actor>>(Ptr + 220); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 220); }
     }
 
-    /// <summary>
-    /// ClassProperty: PawnType
-    /// </summary>
     public unsafe BmSDK.Class PawnType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(Ptr + 232); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 232); }
     }
 
-    /// <summary>
-    /// BoolProperty: bRagdollsAreCounted
-    /// </summary>
     public unsafe bool bRagdollsAreCounted
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 236) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 236); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 236); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDeadPawnsAreCounted
-    /// </summary>
     public unsafe bool bDeadPawnsAreCounted
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 236) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 236); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 236); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUseGlobalPawnList
-    /// </summary>
     public unsafe bool bUseGlobalPawnList
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 236) & 4) != 0; }

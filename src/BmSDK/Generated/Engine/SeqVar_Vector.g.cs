@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqVar_Vector<br/>
-/// (size = 140)
-/// (flags = 134217874)
-/// </summary>
 public partial class SeqVar_Vector : BmSDK.Engine.SequenceVariable, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class SeqVar_Vector : BmSDK.Engine.SequenceVariable, BmSDK.IGameO
         where TComponent : class, Framework.IScriptComponent<SeqVar_Vector>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: VectValue
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 VectValue
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 128);
 }

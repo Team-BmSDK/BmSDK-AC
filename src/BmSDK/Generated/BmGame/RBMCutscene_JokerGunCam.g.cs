@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMCutscene_JokerGunCam<br/>
-/// (size = 136)
-/// (flags = 18)
-/// </summary>
 public partial class RBMCutscene_JokerGunCam : BmSDK.BmGame.RBMCutscene_BatClawCam, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMCutscene_JokerGunCam : BmSDK.BmGame.RBMCutscene_BatClawC
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_CanUseCam;
-    /// <summary>
-    /// Function: CanUseCam
-    /// </summary>
     public unsafe static bool CanUseCam(BmSDK.BmGame.RBMCutsceneBase CheckCutscene)
     {
         if (__fn_CanUseCam?.IsValid != true) __fn_CanUseCam = StaticClass().DefaultObject.FindFunction("CanUseCam", true);

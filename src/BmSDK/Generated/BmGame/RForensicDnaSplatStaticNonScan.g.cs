@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RForensicDnaSplatStaticNonScan<br/>
-/// (size = 528)
-/// (flags = 142606994)
-/// </summary>
 public partial class RForensicDnaSplatStaticNonScan : BmSDK.BmGame.RForensicDnaSplatStatic, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RForensicDnaSplatStaticNonScan : BmSDK.BmGame.RForensicDnaS
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_RegisterEvidence;
-    /// <summary>
-    /// Function: RegisterEvidence
-    /// </summary>
     public unsafe override void RegisterEvidence()
     {
         if (__name_RegisterEvidence.Index == 0) __name_RegisterEvidence = new("RegisterEvidence");
@@ -92,9 +81,6 @@ public partial class RForensicDnaSplatStaticNonScan : BmSDK.BmGame.RForensicDnaS
     }
 
     private static BmSDK.FName __name_show;
-    /// <summary>
-    /// Function: show
-    /// </summary>
     public unsafe override void show(float _show, int ShowMode = default)
     {
         if (__name_show.Index == 0) __name_show = new("show");
@@ -107,9 +93,6 @@ public partial class RForensicDnaSplatStaticNonScan : BmSDK.BmGame.RForensicDnaS
     }
 
     private static BmSDK.FName __name_CanBeScanned;
-    /// <summary>
-    /// Function: CanBeScanned
-    /// </summary>
     public unsafe override bool CanBeScanned()
     {
         if (__name_CanBeScanned.Index == 0) __name_CanBeScanned = new("CanBeScanned");
@@ -119,27 +102,18 @@ public partial class RForensicDnaSplatStaticNonScan : BmSDK.BmGame.RForensicDnaS
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// BoolProperty: OldEvidenceToBeFiltered
-    /// </summary>
     public unsafe bool OldEvidenceToBeFiltered
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 516) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 516); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 516); }
     }
 
-    /// <summary>
-    /// FloatProperty: RandomFilterOutTimer
-    /// </summary>
     public unsafe float RandomFilterOutTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 520); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 520); }
     }
 
-    /// <summary>
-    /// FloatProperty: CurrentRandomFilterTimer
-    /// </summary>
     public unsafe float CurrentRandomFilterTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 524); }

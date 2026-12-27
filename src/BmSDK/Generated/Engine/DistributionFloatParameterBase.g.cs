@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: DistributionFloatParameterBase<br/>
-/// (size = 93)
-/// (flags = 134230163)
-/// </summary>
 public partial class DistributionFloatParameterBase : BmSDK.Engine.DistributionFloatConstant, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -73,9 +65,6 @@ public partial class DistributionFloatParameterBase : BmSDK.Engine.DistributionF
         where TComponent : class, Framework.IScriptComponent<DistributionFloatParameterBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// Enum: DistributionParamMode
-    /// </summary>
     public enum DistributionParamMode : byte
     {
         DPM_Normal = 0,
@@ -84,54 +73,36 @@ public partial class DistributionFloatParameterBase : BmSDK.Engine.DistributionF
         DPM_MAX = 3,
     }
 
-    /// <summary>
-    /// NameProperty: ParameterName
-    /// </summary>
     public unsafe BmSDK.FName ParameterName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 68); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 68); }
     }
 
-    /// <summary>
-    /// FloatProperty: MinInput
-    /// </summary>
     public unsafe float MinInput
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 76); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 76); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaxInput
-    /// </summary>
     public unsafe float MaxInput
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 80); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 80); }
     }
 
-    /// <summary>
-    /// FloatProperty: MinOutput
-    /// </summary>
     public unsafe float MinOutput
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 84); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 84); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaxOutput
-    /// </summary>
     public unsafe float MaxOutput
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 88); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 88); }
     }
 
-    /// <summary>
-    /// ByteProperty: ParamMode
-    /// </summary>
     public unsafe BmSDK.Engine.DistributionFloatParameterBase.DistributionParamMode ParamMode
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.DistributionFloatParameterBase.DistributionParamMode>(Ptr + 92); }

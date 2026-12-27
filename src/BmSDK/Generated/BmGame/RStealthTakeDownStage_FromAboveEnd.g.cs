@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RStealthTakeDownStage_FromAboveEnd<br/>
-/// (size = 1044)
-/// (flags = 8388626)
-/// </summary>
 public partial class RStealthTakeDownStage_FromAboveEnd : BmSDK.BmGame.RStealthTakeDownStage, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RStealthTakeDownStage_FromAboveEnd : BmSDK.BmGame.RStealthT
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_IgnoreHitReaction;
-    /// <summary>
-    /// Function: IgnoreHitReaction
-    /// </summary>
     public unsafe override bool IgnoreHitReaction()
     {
         if (__name_IgnoreHitReaction.Index == 0) __name_IgnoreHitReaction = new("IgnoreHitReaction");
@@ -92,9 +81,6 @@ public partial class RStealthTakeDownStage_FromAboveEnd : BmSDK.BmGame.RStealthT
     }
 
     private static BmSDK.Function __fn_ReleaseSwingRope;
-    /// <summary>
-    /// Function: ReleaseSwingRope
-    /// </summary>
     public unsafe virtual void ReleaseSwingRope()
     {
         if (__fn_ReleaseSwingRope?.IsValid != true) __fn_ReleaseSwingRope = this.FindFunction("ReleaseSwingRope", true);
@@ -105,9 +91,6 @@ public partial class RStealthTakeDownStage_FromAboveEnd : BmSDK.BmGame.RStealthT
     }
 
     private static BmSDK.Function __fn_SwingFireGrapple;
-    /// <summary>
-    /// Function: SwingFireGrapple
-    /// </summary>
     public unsafe virtual void SwingFireGrapple()
     {
         if (__fn_SwingFireGrapple?.IsValid != true) __fn_SwingFireGrapple = this.FindFunction("SwingFireGrapple", true);
@@ -118,9 +101,6 @@ public partial class RStealthTakeDownStage_FromAboveEnd : BmSDK.BmGame.RStealthT
     }
 
     private static BmSDK.FName __name_Begin;
-    /// <summary>
-    /// Function: Begin
-    /// </summary>
     public unsafe override void Begin()
     {
         if (__name_Begin.Index == 0) __name_Begin = new("Begin");
@@ -131,9 +111,6 @@ public partial class RStealthTakeDownStage_FromAboveEnd : BmSDK.BmGame.RStealthT
     }
 
     private static BmSDK.FName __name_Cancel;
-    /// <summary>
-    /// Function: Cancel
-    /// </summary>
     public unsafe override void Cancel(bool SetState = default)
     {
         if (__name_Cancel.Index == 0) __name_Cancel = new("Cancel");
@@ -145,9 +122,6 @@ public partial class RStealthTakeDownStage_FromAboveEnd : BmSDK.BmGame.RStealthT
     }
 
     private static BmSDK.FName __name_End;
-    /// <summary>
-    /// Function: End
-    /// </summary>
     public unsafe override void End(bool bLastStage = default)
     {
         if (__name_End.Index == 0) __name_End = new("End");
@@ -159,9 +133,6 @@ public partial class RStealthTakeDownStage_FromAboveEnd : BmSDK.BmGame.RStealthT
     }
 
     private static BmSDK.FName __name_GetReferencePosition;
-    /// <summary>
-    /// Function: GetReferencePosition
-    /// </summary>
     public unsafe override void GetReferencePosition(out System.Numerics.Vector3 ReferencePosition, out BmSDK.Rotator ReferenceRotation)
     {
         if (__name_GetReferencePosition.Index == 0) __name_GetReferencePosition = new("GetReferencePosition");
@@ -173,9 +144,6 @@ public partial class RStealthTakeDownStage_FromAboveEnd : BmSDK.BmGame.RStealthT
         return;
     }
 
-    /// <summary>
-    /// StructProperty: GrappleLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 GrappleLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 1032);
 }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: InterpTrackInstVectorMaterialParam<br/>
-/// (size = 60)
-/// (flags = 134217874)
-/// </summary>
 public partial class InterpTrackInstVectorMaterialParam : BmSDK.Engine.InterpTrackInst, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class InterpTrackInstVectorMaterialParam : BmSDK.Engine.InterpTra
         where TComponent : class, Framework.IScriptComponent<InterpTrackInstVectorMaterialParam>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ArrayProperty: MICInfos
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.InterpTrackInstVectorMaterialParam.FVectorMaterialParamMICData> MICInfos
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.InterpTrackInstVectorMaterialParam.FVectorMaterialParamMICData>>(Ptr + 44); }
@@ -88,7 +77,7 @@ public partial class InterpTrackInstVectorMaterialParam : BmSDK.Engine.InterpTra
     }
 
     /// <summary>
-    /// ObjectProperty: InstancedTrack
+    /// track we are an instance of - used in the editor to propagate changes to the track's Materials array immediately
     /// </summary>
     public unsafe BmSDK.Engine.InterpTrackVectorMaterialParam InstancedTrack
     {
@@ -97,13 +86,13 @@ public partial class InterpTrackInstVectorMaterialParam : BmSDK.Engine.InterpTra
     }
 
     /// <summary>
-    /// Struct: FVectorMaterialParamMICData
+    /// list of MICs we are using and optionally also the original value of the parameter we're editing array size should match owner track's Materials array
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FVectorMaterialParamMICData
     {
         /// <summary>
-        /// ArrayProperty: MICs
+        /// MICs we're using to set the desired parameter on PrimitiveComponents - size of array should match track's AffectedMaterialRefs
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.MaterialInstanceConstant> MICs
         {
@@ -112,7 +101,7 @@ public partial class InterpTrackInstVectorMaterialParam : BmSDK.Engine.InterpTra
         }
 
         /// <summary>
-        /// ArrayProperty: MICResetVectors
+        /// saved values for restoring state when exiting Matinee - size of array should match MICs
         /// </summary>
         public unsafe BmSDK.TArray<System.Numerics.Vector3> MICResetVectors
         {

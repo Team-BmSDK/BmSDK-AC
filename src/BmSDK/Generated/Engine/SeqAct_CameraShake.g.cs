@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqAct_CameraShake<br/>
-/// (size = 236)
-/// (flags = 136323218)
-/// </summary>
 public partial class SeqAct_CameraShake : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,8 +72,11 @@ public partial class SeqAct_CameraShake : BmSDK.Engine.SequenceAction, BmSDK.IGa
 
     private static BmSDK.Function __fn_GetObjClassVersion;
     /// <summary>
-    /// Function: GetObjClassVersion
+    /// Return the version number for this class. Child classes should increment this method by calling Super then adding a individual class version to the result. When a class is first created, the number should be 0; each time one of the link arrays is modified (VariableLinks, OutputLinks, InputLinks, etc.), the number that is added to the result of Super.GetObjClassVersion() should be incremented by 1.
     /// </summary>
+    /// <returns>
+    /// the version number for this specific class.
+    /// </returns>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,7 +87,7 @@ public partial class SeqAct_CameraShake : BmSDK.Engine.SequenceAction, BmSDK.IGa
     }
 
     /// <summary>
-    /// ObjectProperty: Shake
+    /// Parameters that define the shake.
     /// </summary>
     public unsafe BmSDK.Engine.CameraShake Shake
     {
@@ -101,7 +96,7 @@ public partial class SeqAct_CameraShake : BmSDK.Engine.SequenceAction, BmSDK.IGa
     }
 
     /// <summary>
-    /// FloatProperty: ShakeScale
+    /// For easy overall scaling without tweaking the individual parameters. For oscillating shakes, scales amplitude only.
     /// </summary>
     public unsafe float ShakeScale
     {
@@ -110,7 +105,7 @@ public partial class SeqAct_CameraShake : BmSDK.Engine.SequenceAction, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bDoControllerVibration
+    /// Whether or not to do do controller vibration. Code shakes only for now.
     /// </summary>
     public unsafe bool bDoControllerVibration
     {
@@ -119,7 +114,7 @@ public partial class SeqAct_CameraShake : BmSDK.Engine.SequenceAction, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bRadialShake
+    /// A radial shake shakes the camera for all nearby players. If FALSE, shake only the cameras of specified players.
     /// </summary>
     public unsafe bool bRadialShake
     {
@@ -128,7 +123,7 @@ public partial class SeqAct_CameraShake : BmSDK.Engine.SequenceAction, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bOrientTowardRadialEpicenter
+    /// If true, camera shake is rotated to be relative to the shake epicenter before application (e.g. a shake that moves -X will always move away from the shake's origin). Only valid for Radial shakes. Overrides PlaySpace.
     /// </summary>
     public unsafe bool bOrientTowardRadialEpicenter
     {
@@ -137,7 +132,7 @@ public partial class SeqAct_CameraShake : BmSDK.Engine.SequenceAction, BmSDK.IGa
     }
 
     /// <summary>
-    /// FloatProperty: RadialShake_InnerRadius
+    /// Radius inside which the shake is full magnitude. For radial shakes only.
     /// </summary>
     public unsafe float RadialShake_InnerRadius
     {
@@ -146,7 +141,7 @@ public partial class SeqAct_CameraShake : BmSDK.Engine.SequenceAction, BmSDK.IGa
     }
 
     /// <summary>
-    /// FloatProperty: RadialShake_OuterRadius
+    /// Radius at which the shake reaches 0 magnitude. For radial shakes only.
     /// </summary>
     public unsafe float RadialShake_OuterRadius
     {
@@ -155,7 +150,7 @@ public partial class SeqAct_CameraShake : BmSDK.Engine.SequenceAction, BmSDK.IGa
     }
 
     /// <summary>
-    /// FloatProperty: RadialShake_Falloff
+    /// Falloff exponent, defines falloff between inner and outer radii. For CST_Radial shakes only.
     /// </summary>
     public unsafe float RadialShake_Falloff
     {
@@ -164,7 +159,7 @@ public partial class SeqAct_CameraShake : BmSDK.Engine.SequenceAction, BmSDK.IGa
     }
 
     /// <summary>
-    /// ByteProperty: PlaySpace
+    /// Defined how to orient the shaking offsets before applying to the camera. CameraLocal is normal. Is UserDefined, rotation of the LocationActor is used. Ignored for Radial Shakes
     /// </summary>
     public unsafe BmSDK.Engine.Camera.ECameraAnimPlaySpace PlaySpace
     {
@@ -172,9 +167,6 @@ public partial class SeqAct_CameraShake : BmSDK.Engine.SequenceAction, BmSDK.IGa
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 228); }
     }
 
-    /// <summary>
-    /// ObjectProperty: LocationActor
-    /// </summary>
     public unsafe BmSDK.Engine.Actor LocationActor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 232); }

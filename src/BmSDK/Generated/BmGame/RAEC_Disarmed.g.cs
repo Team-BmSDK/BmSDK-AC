@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAEC_Disarmed<br/>
-/// (size = 476)
-/// (flags = 8388626)
-/// </summary>
 public partial class RAEC_Disarmed : BmSDK.BmGame.RAlertEventCoordinatorBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RAEC_Disarmed : BmSDK.BmGame.RAlertEventCoordinatorBase, Bm
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_PuncherIsActive;
-    /// <summary>
-    /// Function: PuncherIsActive
-    /// </summary>
     public unsafe virtual bool PuncherIsActive()
     {
         if (__fn_PuncherIsActive?.IsValid != true) __fn_PuncherIsActive = this.FindFunction("PuncherIsActive", true);
@@ -92,9 +81,6 @@ public partial class RAEC_Disarmed : BmSDK.BmGame.RAlertEventCoordinatorBase, Bm
     }
 
     private static BmSDK.FName __name_IsAssigningThugs;
-    /// <summary>
-    /// Function: IsAssigningThugs
-    /// </summary>
     public unsafe virtual bool IsAssigningThugs()
     {
         if (__name_IsAssigningThugs.Index == 0) __name_IsAssigningThugs = new("IsAssigningThugs");
@@ -105,9 +91,6 @@ public partial class RAEC_Disarmed : BmSDK.BmGame.RAlertEventCoordinatorBase, Bm
     }
 
     private static BmSDK.Function __fn_ClearThugSearch;
-    /// <summary>
-    /// Function: ClearThugSearch
-    /// </summary>
     public unsafe virtual void ClearThugSearch()
     {
         if (__fn_ClearThugSearch?.IsValid != true) __fn_ClearThugSearch = this.FindFunction("ClearThugSearch", true);
@@ -118,9 +101,6 @@ public partial class RAEC_Disarmed : BmSDK.BmGame.RAlertEventCoordinatorBase, Bm
     }
 
     private static BmSDK.Function __fn_ThugInterrupted;
-    /// <summary>
-    /// Function: ThugInterrupted
-    /// </summary>
     public unsafe virtual void ThugInterrupted(BmSDK.BmGame.RBMAIController InterruptedCon)
     {
         if (__fn_ThugInterrupted?.IsValid != true) __fn_ThugInterrupted = this.FindFunction("ThugInterrupted", true);
@@ -132,9 +112,6 @@ public partial class RAEC_Disarmed : BmSDK.BmGame.RAlertEventCoordinatorBase, Bm
     }
 
     private static BmSDK.Function __fn_ClearThugFromSearch;
-    /// <summary>
-    /// Function: ClearThugFromSearch
-    /// </summary>
     public unsafe virtual void ClearThugFromSearch(BmSDK.BmGame.RBMAIController AICon)
     {
         if (__fn_ClearThugFromSearch?.IsValid != true) __fn_ClearThugFromSearch = this.FindFunction("ClearThugFromSearch", true);
@@ -146,9 +123,6 @@ public partial class RAEC_Disarmed : BmSDK.BmGame.RAlertEventCoordinatorBase, Bm
     }
 
     private static BmSDK.Function __fn_Reroute;
-    /// <summary>
-    /// Function: Reroute
-    /// </summary>
     public unsafe virtual void Reroute(BmSDK.BmGame.RBMPawnAI SearchPawn)
     {
         if (__fn_Reroute?.IsValid != true) __fn_Reroute = this.FindFunction("Reroute", true);
@@ -160,9 +134,6 @@ public partial class RAEC_Disarmed : BmSDK.BmGame.RAlertEventCoordinatorBase, Bm
     }
 
     private static BmSDK.Function __fn_InsertThugIntoSearch;
-    /// <summary>
-    /// Function: InsertThugIntoSearch
-    /// </summary>
     public unsafe virtual void InsertThugIntoSearch(BmSDK.BmGame.RBMPawnAI SearchPawn)
     {
         if (__fn_InsertThugIntoSearch?.IsValid != true) __fn_InsertThugIntoSearch = this.FindFunction("InsertThugIntoSearch", true);
@@ -174,9 +145,6 @@ public partial class RAEC_Disarmed : BmSDK.BmGame.RAlertEventCoordinatorBase, Bm
     }
 
     private static BmSDK.Function __fn_InitPaths;
-    /// <summary>
-    /// Function: InitPaths
-    /// </summary>
     public unsafe virtual void InitPaths()
     {
         if (__fn_InitPaths?.IsValid != true) __fn_InitPaths = this.FindFunction("InitPaths", true);
@@ -187,9 +155,6 @@ public partial class RAEC_Disarmed : BmSDK.BmGame.RAlertEventCoordinatorBase, Bm
     }
 
     private static BmSDK.Function __fn_StartThugWaitingToFindGun;
-    /// <summary>
-    /// Function: StartThugWaitingToFindGun
-    /// </summary>
     public unsafe virtual void StartThugWaitingToFindGun(BmSDK.BmGame.RBMAIController NewSearcher)
     {
         if (__fn_StartThugWaitingToFindGun?.IsValid != true) __fn_StartThugWaitingToFindGun = this.FindFunction("StartThugWaitingToFindGun", true);
@@ -201,9 +166,6 @@ public partial class RAEC_Disarmed : BmSDK.BmGame.RAlertEventCoordinatorBase, Bm
     }
 
     private static BmSDK.Function __fn_StartThugLookingForGun;
-    /// <summary>
-    /// Function: StartThugLookingForGun
-    /// </summary>
     public unsafe virtual void StartThugLookingForGun(BmSDK.BmGame.RBMAIController NewSearcher)
     {
         if (__fn_StartThugLookingForGun?.IsValid != true) __fn_StartThugLookingForGun = this.FindFunction("StartThugLookingForGun", true);
@@ -215,9 +177,6 @@ public partial class RAEC_Disarmed : BmSDK.BmGame.RAlertEventCoordinatorBase, Bm
     }
 
     private static BmSDK.Function __fn_GetDisarmSub;
-    /// <summary>
-    /// Function: GetDisarmSub
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RAEC_Sub_Disarmed GetDisarmSub(BmSDK.BmGame.RBMAIController AICon)
     {
         if (__fn_GetDisarmSub?.IsValid != true) __fn_GetDisarmSub = this.FindFunction("GetDisarmSub", true);
@@ -229,9 +188,6 @@ public partial class RAEC_Disarmed : BmSDK.BmGame.RAlertEventCoordinatorBase, Bm
     }
 
     private static BmSDK.Function __fn_Assign;
-    /// <summary>
-    /// Function: Assign
-    /// </summary>
     public unsafe virtual void Assign(BmSDK.BmGame.RBMAIController NewMember)
     {
         if (__fn_Assign?.IsValid != true) __fn_Assign = this.FindFunction("Assign", true);
@@ -243,9 +199,6 @@ public partial class RAEC_Disarmed : BmSDK.BmGame.RAlertEventCoordinatorBase, Bm
     }
 
     private static BmSDK.FName __name_PreStreamOut;
-    /// <summary>
-    /// Function: PreStreamOut
-    /// </summary>
     public unsafe override void PreStreamOut()
     {
         if (__name_PreStreamOut.Index == 0) __name_PreStreamOut = new("PreStreamOut");
@@ -255,42 +208,27 @@ public partial class RAEC_Disarmed : BmSDK.BmGame.RAlertEventCoordinatorBase, Bm
         return;
     }
 
-    /// <summary>
-    /// ArrayProperty: PotentialGunSource
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RAEC_Disarmed.FGunSource> PotentialGunSource
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RAEC_Disarmed.FGunSource>>(Ptr + 452); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ThugSearch
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RMultiNavHandleWrapper_DisarmedSearch> ThugSearch
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RMultiNavHandleWrapper_DisarmedSearch>>(Ptr + 464); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 464); }
     }
 
-    /// <summary>
-    /// Struct: FGunSource
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FGunSource
     {
-        /// <summary>
-        /// ObjectProperty: GunPickup
-        /// </summary>
         public unsafe BmSDK.BmGame.RBMCombatThrownObject_Predator GunPickup
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMCombatThrownObject_Predator>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: GunLocker
-        /// </summary>
         public unsafe BmSDK.BmGame.RPredatorGunLockerBase GunLocker
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPredatorGunLockerBase>(Ptr + 4); }; }

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SeqAct_Timer<br/>
-/// (size = 212)
-/// (flags = 134226066)
+/// Simple action that records the amount of time elapsed between activating the first link "Start" and the second link "Stop".
 /// </summary>
 public partial class SeqAct_Timer : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class SeqAct_Timer : BmSDK.Engine.SequenceAction, BmSDK.IGameObje
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// FloatProperty: ActivationTime
+    /// World time at point of activation
     /// </summary>
     public unsafe float ActivationTime
     {
@@ -88,7 +83,7 @@ public partial class SeqAct_Timer : BmSDK.Engine.SequenceAction, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: Time
+    /// Amount of time this timer has been active
     /// </summary>
     public unsafe float Time
     {

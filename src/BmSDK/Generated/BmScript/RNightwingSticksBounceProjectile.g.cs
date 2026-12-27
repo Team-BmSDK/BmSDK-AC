@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RNightwingSticksBounceProjectile<br/>
-/// (size = 892)
-/// (flags = 8388626)
-/// </summary>
 public partial class RNightwingSticksBounceProjectile : BmSDK.BmGame.RBatarangProjectile, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RNightwingSticksBounceProjectile : BmSDK.BmGame.RBatarangPr
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_VillainHit;
-    /// <summary>
-    /// Function: VillainHit
-    /// </summary>
     public unsafe override void VillainHit(BmSDK.BmGame.RPawnVillain Target)
     {
         if (__name_VillainHit.Index == 0) __name_VillainHit = new("VillainHit");
@@ -93,9 +82,6 @@ public partial class RNightwingSticksBounceProjectile : BmSDK.BmGame.RBatarangPr
     }
 
     private static BmSDK.Function __fn_CollideRicochetStick;
-    /// <summary>
-    /// Function: CollideRicochetStick
-    /// </summary>
     public unsafe virtual void CollideRicochetStick(float DeltaTime)
     {
         if (__fn_CollideRicochetStick?.IsValid != true) __fn_CollideRicochetStick = this.FindFunction("CollideRicochetStick", true);
@@ -107,9 +93,6 @@ public partial class RNightwingSticksBounceProjectile : BmSDK.BmGame.RBatarangPr
     }
 
     private static BmSDK.Function __fn_OrientAlongVelocity;
-    /// <summary>
-    /// Function: OrientAlongVelocity
-    /// </summary>
     public unsafe virtual void OrientAlongVelocity(float DeltaTime)
     {
         if (__fn_OrientAlongVelocity?.IsValid != true) __fn_OrientAlongVelocity = this.FindFunction("OrientAlongVelocity", true);
@@ -121,9 +104,6 @@ public partial class RNightwingSticksBounceProjectile : BmSDK.BmGame.RBatarangPr
     }
 
     private static BmSDK.Function __fn_DoSticksRicochet;
-    /// <summary>
-    /// Function: DoSticksRicochet
-    /// </summary>
     public unsafe virtual void DoSticksRicochet(System.Numerics.Vector3 HitNormal, BmSDK.Engine.Actor HitActor)
     {
         if (__fn_DoSticksRicochet?.IsValid != true) __fn_DoSticksRicochet = this.FindFunction("DoSticksRicochet", true);
@@ -136,9 +116,6 @@ public partial class RNightwingSticksBounceProjectile : BmSDK.BmGame.RBatarangPr
     }
 
     private static BmSDK.Function __fn_DeactivateTrail;
-    /// <summary>
-    /// Function: DeactivateTrail
-    /// </summary>
     public unsafe virtual void DeactivateTrail()
     {
         if (__fn_DeactivateTrail?.IsValid != true) __fn_DeactivateTrail = this.FindFunction("DeactivateTrail", true);
@@ -149,9 +126,6 @@ public partial class RNightwingSticksBounceProjectile : BmSDK.BmGame.RBatarangPr
     }
 
     private static BmSDK.Function __fn_EnablePhysics;
-    /// <summary>
-    /// Function: EnablePhysics
-    /// </summary>
     public unsafe virtual void EnablePhysics()
     {
         if (__fn_EnablePhysics?.IsValid != true) __fn_EnablePhysics = this.FindFunction("EnablePhysics", true);
@@ -162,9 +136,6 @@ public partial class RNightwingSticksBounceProjectile : BmSDK.BmGame.RBatarangPr
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -174,108 +145,69 @@ public partial class RNightwingSticksBounceProjectile : BmSDK.BmGame.RBatarangPr
         return;
     }
 
-    /// <summary>
-    /// ArrayProperty: BouncePoints
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RPawnPlayerNightwingBase.FNwStickBouncePoint> BouncePoints
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RPawnPlayerNightwingBase.FNwStickBouncePoint>>(Ptr + 800); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 800); }
     }
 
-    /// <summary>
-    /// IntProperty: NextBouncePoint
-    /// </summary>
     public unsafe int NextBouncePoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 812); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 812); }
     }
 
-    /// <summary>
-    /// StructProperty: NextTargetLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 NextTargetLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 816);
 
-    /// <summary>
-    /// FloatProperty: TimeUntilCatch
-    /// </summary>
     public unsafe float TimeUntilCatch
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 828); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 828); }
     }
 
-    /// <summary>
-    /// StructProperty: RicochetDelta
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 RicochetDelta
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 832);
 
-    /// <summary>
-    /// FloatProperty: CatchAnimDelay
-    /// </summary>
     public unsafe float CatchAnimDelay
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 844); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 844); }
     }
 
-    /// <summary>
-    /// FloatProperty: ReturnSpeed
-    /// </summary>
     public unsafe float ReturnSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 848); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 848); }
     }
 
-    /// <summary>
-    /// FloatProperty: ReturnArcScale
-    /// </summary>
     public unsafe float ReturnArcScale
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 852); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 852); }
     }
 
-    /// <summary>
-    /// StructProperty: ReturnPerp
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 ReturnPerp
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 856);
 
-    /// <summary>
-    /// ObjectProperty: TrackingCamHitActor
-    /// </summary>
     public unsafe BmSDK.Engine.Actor TrackingCamHitActor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 868); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 868); }
     }
 
-    /// <summary>
-    /// BoolProperty: PlayedCatchAnim
-    /// </summary>
     public unsafe bool PlayedCatchAnim
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 872) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 872); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 872); }
     }
 
-    /// <summary>
-    /// ArrayProperty: KnockedDown
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RPawnVillain> KnockedDown
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RPawnVillain>>(Ptr + 876); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 876); }
     }
 
-    /// <summary>
-    /// ObjectProperty: LastVillainHit
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnVillain LastVillainHit
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnVillain>(Ptr + 888); }

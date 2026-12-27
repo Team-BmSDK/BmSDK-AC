@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: AnimNodeBlendMultiBone<br/>
-/// (size = 252)
-/// (flags = 144703634)
-/// </summary>
 public partial class AnimNodeBlendMultiBone : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class AnimNodeBlendMultiBone : BmSDK.Engine.AnimNodeBlendBase, Bm
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ArrayProperty: BlendTargetList
+    /// List of blend targets - one per bone to blend
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.AnimNodeBlendMultiBone.FChildBoneBlendInfo> BlendTargetList
     {
@@ -88,7 +80,7 @@ public partial class AnimNodeBlendMultiBone : BmSDK.Engine.AnimNodeBlendBase, Bm
     }
 
     /// <summary>
-    /// ArrayProperty: SourceRequiredBones
+    /// Indices of bones required from Source (at LOD 0), if Target's weight is 1.0. Bones are only in this array if their per-bone weight is &lt;1.0 (or they have a child in the array). Indices should be strictly increasing.
     /// </summary>
     public unsafe BmSDK.TArray<byte> SourceRequiredBones
     {
@@ -96,14 +88,11 @@ public partial class AnimNodeBlendMultiBone : BmSDK.Engine.AnimNodeBlendBase, Bm
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 240); }
     }
 
-    /// <summary>
-    /// Struct: FChildBoneBlendInfo
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 48)]
     public partial record struct FChildBoneBlendInfo
     {
         /// <summary>
-        /// ArrayProperty: TargetPerBoneWeight
+        /// Weight scaling for each bone of the skeleton. Must be same size as RefSkeleton of SkeletalMesh. If all 0.0, no animation can ever be drawn from Child2.
         /// </summary>
         public unsafe BmSDK.TArray<float> TargetPerBoneWeight
         {
@@ -112,7 +101,7 @@ public partial class AnimNodeBlendMultiBone : BmSDK.Engine.AnimNodeBlendBase, Bm
         }
 
         /// <summary>
-        /// NameProperty: InitTargetStartBone
+        /// Used in InitAnim, so you can set up partial blending in the defaultproperties. See SetTargetStartBone.
         /// </summary>
         public unsafe BmSDK.FName InitTargetStartBone
         {
@@ -121,7 +110,7 @@ public partial class AnimNodeBlendMultiBone : BmSDK.Engine.AnimNodeBlendBase, Bm
         }
 
         /// <summary>
-        /// FloatProperty: InitPerBoneIncrease
+        /// Used in InitAnim, so you can set up partial blending in the defaultproperties. See SetTargetStartBone.
         /// </summary>
         public unsafe float InitPerBoneIncrease
         {
@@ -130,7 +119,7 @@ public partial class AnimNodeBlendMultiBone : BmSDK.Engine.AnimNodeBlendBase, Bm
         }
 
         /// <summary>
-        /// NameProperty: OldStartBone
+        /// Old StartBone, to monitor changes
         /// </summary>
         public unsafe BmSDK.FName OldStartBone
         {
@@ -139,7 +128,7 @@ public partial class AnimNodeBlendMultiBone : BmSDK.Engine.AnimNodeBlendBase, Bm
         }
 
         /// <summary>
-        /// FloatProperty: OldBoneIncrease
+        /// Old OldBoneIncrease, to monitor changes
         /// </summary>
         public unsafe float OldBoneIncrease
         {
@@ -148,7 +137,7 @@ public partial class AnimNodeBlendMultiBone : BmSDK.Engine.AnimNodeBlendBase, Bm
         }
 
         /// <summary>
-        /// ArrayProperty: TargetRequiredBones
+        /// Indices of bones required from Target (at LOD 0), if Target's weight is &gt;0.0. Bones are only in this array if their per-bone weight is &gt;0.0 (or they have a child in the array). Indices should be strictly increasing.
         /// </summary>
         public unsafe BmSDK.TArray<byte> TargetRequiredBones
         {

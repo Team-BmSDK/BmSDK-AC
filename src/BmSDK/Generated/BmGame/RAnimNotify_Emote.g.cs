@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAnimNotify_Emote<br/>
-/// (size = 69)
-/// (flags = 134230162)
-/// </summary>
 public partial class RAnimNotify_Emote : BmSDK.BmGame.RAnimNotify_Script, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,18 +70,12 @@ public partial class RAnimNotify_Emote : BmSDK.BmGame.RAnimNotify_Script, BmSDK.
         where TComponent : class, Framework.IScriptComponent<RAnimNotify_Emote>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ByteProperty: EmoteType
-    /// </summary>
     public unsafe BmSDK.BmGame.RAnimNotify_Emote.EEmoteType EmoteType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAnimNotify_Emote.EEmoteType>(Ptr + 68); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 68); }
     }
 
-    /// <summary>
-    /// Enum: EEmoteType
-    /// </summary>
     public enum EEmoteType : byte
     {
         Emote_Dazed = 0,

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: InterpGroupAI<br/>
-/// (size = 120)
-/// (flags = 134226066)
-/// </summary>
 public partial class InterpGroupAI : BmSDK.Engine.InterpGroup, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class InterpGroupAI : BmSDK.Engine.InterpGroup, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ClassProperty: PreviewPawnClass
+    /// Preview Pawn class for this track
     /// </summary>
     public unsafe BmSDK.Class PreviewPawnClass
     {
@@ -88,7 +80,7 @@ public partial class InterpGroupAI : BmSDK.Engine.InterpGroup, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// NameProperty: StageMarkGroup
+    /// Name of Stage Mark Group - used for locator
     /// </summary>
     public unsafe BmSDK.FName StageMarkGroup
     {
@@ -96,18 +88,12 @@ public partial class InterpGroupAI : BmSDK.Engine.InterpGroup, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 100); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PreviewPawn
-    /// </summary>
     public unsafe BmSDK.Engine.Pawn PreviewPawn
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Pawn>(Ptr + 108); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 108); }
     }
 
-    /// <summary>
-    /// ObjectProperty: StageMarkActor
-    /// </summary>
     public unsafe BmSDK.Engine.Actor StageMarkActor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 112); }
@@ -115,7 +101,7 @@ public partial class InterpGroupAI : BmSDK.Engine.InterpGroup, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: SnapToRootBoneLocationWhenFinished
+    /// Snap AI to root bone location when finished
     /// </summary>
     public unsafe bool SnapToRootBoneLocationWhenFinished
     {
@@ -124,7 +110,7 @@ public partial class InterpGroupAI : BmSDK.Engine.InterpGroup, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bNoEncroachmentCheck
+    /// Disable Collision Check when initializing first time
     /// </summary>
     public unsafe bool bNoEncroachmentCheck
     {

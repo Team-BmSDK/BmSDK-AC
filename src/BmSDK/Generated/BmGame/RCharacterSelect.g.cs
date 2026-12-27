@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCharacterSelect<br/>
-/// (size = 605)
-/// (flags = 142606994)
-/// </summary>
 public partial class RCharacterSelect : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCharacterSelect : BmSDK.Engine.Actor, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_SetCharacters;
-    /// <summary>
-    /// Function: SetCharacters
-    /// </summary>
     public unsafe virtual void SetCharacters(BmSDK.FString LeftCharacterName, BmSDK.FString RightCharacterName, bool Player1Ready, bool Player2Ready)
     {
         if (__fn_SetCharacters?.IsValid != true) __fn_SetCharacters = this.FindFunction("SetCharacters", true);
@@ -96,9 +85,6 @@ public partial class RCharacterSelect : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetCharacterConfigIndex;
-    /// <summary>
-    /// Function: GetCharacterConfigIndex
-    /// </summary>
     public unsafe virtual int GetCharacterConfigIndex(BmSDK.FString CharacterName)
     {
         if (__fn_GetCharacterConfigIndex?.IsValid != true) __fn_GetCharacterConfigIndex = this.FindFunction("GetCharacterConfigIndex", true);
@@ -110,9 +96,6 @@ public partial class RCharacterSelect : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaSeconds)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -124,9 +107,6 @@ public partial class RCharacterSelect : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_TickPlayer;
-    /// <summary>
-    /// Function: TickPlayer
-    /// </summary>
     public unsafe virtual void TickPlayer(float DeltaSeconds, out BmSDK.BmGame.RCharacterSelect.FCharacterSelectPlayer Player, BmSDK.Engine.Actor PositionDummy)
     {
         if (__fn_TickPlayer?.IsValid != true) __fn_TickPlayer = this.FindFunction("TickPlayer", true);
@@ -140,9 +120,6 @@ public partial class RCharacterSelect : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -153,9 +130,6 @@ public partial class RCharacterSelect : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_RightPlayerBlendToIdle;
-    /// <summary>
-    /// Function: RightPlayerBlendToIdle
-    /// </summary>
     public unsafe virtual void RightPlayerBlendToIdle()
     {
         if (__fn_RightPlayerBlendToIdle?.IsValid != true) __fn_RightPlayerBlendToIdle = this.FindFunction("RightPlayerBlendToIdle", true);
@@ -166,9 +140,6 @@ public partial class RCharacterSelect : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_LeftPlayerBlendToIdle;
-    /// <summary>
-    /// Function: LeftPlayerBlendToIdle
-    /// </summary>
     public unsafe virtual void LeftPlayerBlendToIdle()
     {
         if (__fn_LeftPlayerBlendToIdle?.IsValid != true) __fn_LeftPlayerBlendToIdle = this.FindFunction("LeftPlayerBlendToIdle", true);
@@ -179,9 +150,6 @@ public partial class RCharacterSelect : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetReady;
-    /// <summary>
-    /// Function: SetReady
-    /// </summary>
     public unsafe virtual void SetReady(out BmSDK.BmGame.RCharacterSelect.FCharacterSelectPlayer Player, bool bNewValue, BmSDK.FName BlendToIdleFunction)
     {
         if (__fn_SetReady?.IsValid != true) __fn_SetReady = this.FindFunction("SetReady", true);
@@ -195,9 +163,6 @@ public partial class RCharacterSelect : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetConfig;
-    /// <summary>
-    /// Function: GetConfig
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RAddContentCharacterSelect GetConfig(int Index)
     {
         if (__fn_GetConfig?.IsValid != true) __fn_GetConfig = this.FindFunction("GetConfig", true);
@@ -209,9 +174,6 @@ public partial class RCharacterSelect : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SyncMesh;
-    /// <summary>
-    /// Function: SyncMesh
-    /// </summary>
     public unsafe virtual void SyncMesh(out BmSDK.BmGame.RCharacterSelect.FCharacterSelectPlayer Player, BmSDK.BmGame.RAddContentCharacterSelect Config, BmSDK.Engine.Actor PositionDummy)
     {
         if (__fn_SyncMesh?.IsValid != true) __fn_SyncMesh = this.FindFunction("SyncMesh", true);
@@ -225,9 +187,6 @@ public partial class RCharacterSelect : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ClearMaterials;
-    /// <summary>
-    /// Function: ClearMaterials
-    /// </summary>
     public unsafe virtual void ClearMaterials(BmSDK.Engine.SkeletalMeshComponent Mesh)
     {
         if (__fn_ClearMaterials?.IsValid != true) __fn_ClearMaterials = this.FindFunction("ClearMaterials", true);
@@ -239,9 +198,6 @@ public partial class RCharacterSelect : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SyncMeshPosition;
-    /// <summary>
-    /// Function: SyncMeshPosition
-    /// </summary>
     public unsafe virtual void SyncMeshPosition(BmSDK.Engine.SkeletalMeshComponent Mesh, BmSDK.Engine.Actor PositionDummy, System.Numerics.Vector3 PositionOffset)
     {
         if (__fn_SyncMeshPosition?.IsValid != true) __fn_SyncMeshPosition = this.FindFunction("SyncMeshPosition", true);
@@ -255,9 +211,6 @@ public partial class RCharacterSelect : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ConstructCape;
-    /// <summary>
-    /// Function: ConstructCape
-    /// </summary>
     public unsafe virtual void ConstructCape(out BmSDK.BmGame.RCharacterSelect.FCharacterSelectPlayer Player, BmSDK.Engine.Actor PositionDummy, BmSDK.Engine.SkeletalMeshComponent Parent)
     {
         if (__fn_ConstructCape?.IsValid != true) __fn_ConstructCape = this.FindFunction("ConstructCape", true);
@@ -271,9 +224,6 @@ public partial class RCharacterSelect : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ConstructAttachMesh;
-    /// <summary>
-    /// Function: ConstructAttachMesh
-    /// </summary>
     public unsafe virtual BmSDK.Engine.SkeletalMeshComponent ConstructAttachMesh()
     {
         if (__fn_ConstructAttachMesh?.IsValid != true) __fn_ConstructAttachMesh = this.FindFunction("ConstructAttachMesh", true);
@@ -284,9 +234,6 @@ public partial class RCharacterSelect : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ConstructExtraMesh;
-    /// <summary>
-    /// Function: ConstructExtraMesh
-    /// </summary>
     public unsafe virtual BmSDK.Engine.SkeletalMeshComponent ConstructExtraMesh(BmSDK.Engine.Actor PositionDummy, BmSDK.Engine.SkeletalMeshComponent Parent)
     {
         if (__fn_ConstructExtraMesh?.IsValid != true) __fn_ConstructExtraMesh = this.FindFunction("ConstructExtraMesh", true);
@@ -299,9 +246,6 @@ public partial class RCharacterSelect : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ConstructMainMesh;
-    /// <summary>
-    /// Function: ConstructMainMesh
-    /// </summary>
     public unsafe virtual BmSDK.Engine.SkeletalMeshComponent ConstructMainMesh(BmSDK.Engine.Actor PositionDummy)
     {
         if (__fn_ConstructMainMesh?.IsValid != true) __fn_ConstructMainMesh = this.FindFunction("ConstructMainMesh", true);
@@ -313,9 +257,6 @@ public partial class RCharacterSelect : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_RemoveAllConfigs;
-    /// <summary>
-    /// Function: RemoveAllConfigs
-    /// </summary>
     public unsafe virtual void RemoveAllConfigs()
     {
         if (__name_RemoveAllConfigs.Index == 0) __name_RemoveAllConfigs = new("RemoveAllConfigs");
@@ -326,9 +267,6 @@ public partial class RCharacterSelect : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_AddConfig;
-    /// <summary>
-    /// Function: AddConfig
-    /// </summary>
     public unsafe virtual void AddConfig(BmSDK.BmGame.RAddContentCharacterSelect CharConfig)
     {
         if (__fn_AddConfig?.IsValid != true) __fn_AddConfig = this.FindFunction("AddConfig", true);
@@ -340,9 +278,6 @@ public partial class RCharacterSelect : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_LoadBanks;
-    /// <summary>
-    /// Function: LoadBanks
-    /// </summary>
     public unsafe virtual void LoadBanks(BmSDK.BmGame.RAddContentCharacterSelect Config)
     {
         if (__fn_LoadBanks?.IsValid != true) __fn_LoadBanks = this.FindFunction("LoadBanks", true);
@@ -361,9 +296,6 @@ public partial class RCharacterSelect : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_UnloadBanks;
-    /// <summary>
-    /// Function: UnloadBanks
-    /// </summary>
     public unsafe virtual void UnloadBanks()
     {
         if (__fn_UnloadBanks?.IsValid != true) __fn_UnloadBanks = this.FindFunction("UnloadBanks", true);
@@ -381,9 +313,6 @@ public partial class RCharacterSelect : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_TermCharacterSelectPhysics;
-    /// <summary>
-    /// Function: TermCharacterSelectPhysics
-    /// </summary>
     public unsafe virtual void TermCharacterSelectPhysics()
     {
         if (__fn_TermCharacterSelectPhysics?.IsValid != true) __fn_TermCharacterSelectPhysics = this.FindFunction("TermCharacterSelectPhysics", true);
@@ -401,9 +330,6 @@ public partial class RCharacterSelect : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_InitCharacterSelectPhysics;
-    /// <summary>
-    /// Function: InitCharacterSelectPhysics
-    /// </summary>
     public unsafe virtual void InitCharacterSelectPhysics()
     {
         if (__fn_InitCharacterSelectPhysics?.IsValid != true) __fn_InitCharacterSelectPhysics = this.FindFunction("InitCharacterSelectPhysics", true);
@@ -420,105 +346,69 @@ public partial class RCharacterSelect : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// Struct: FCharacterSelectPlayer
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 64)]
     public partial record struct FCharacterSelectPlayer
     {
-        /// <summary>
-        /// ComponentProperty: Mesh
-        /// </summary>
         public unsafe BmSDK.Engine.SkeletalMeshComponent Mesh
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMeshComponent>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ArrayProperty: ExtraMeshes
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.SkeletalMeshComponent> ExtraMeshes
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.SkeletalMeshComponent>>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// ArrayProperty: AttachMeshes
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.SkeletalMeshComponent> AttachMeshes
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.SkeletalMeshComponent>>(Ptr + 16); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
 
-        /// <summary>
-        /// ComponentProperty: CapeMesh
-        /// </summary>
         public unsafe BmSDK.BmGame.RCapeSkeletalMeshComponent CapeMesh
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RCapeSkeletalMeshComponent>(Ptr + 28); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 28); }; }
         }
 
-        /// <summary>
-        /// ComponentProperty: CapeComponent
-        /// </summary>
         public unsafe BmSDK.BmGame.RCapeComponent CapeComponent
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RCapeComponent>(Ptr + 32); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 32); }; }
         }
 
-        /// <summary>
-        /// ComponentProperty: CapeRenderingComponent
-        /// </summary>
         public unsafe BmSDK.BmGame.RCapeRenderingComponent CapeRenderingComponent
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RCapeRenderingComponent>(Ptr + 36); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 36); }; }
         }
 
-        /// <summary>
-        /// IntProperty: CurrentConfigIndex
-        /// </summary>
         public unsafe int CurrentConfigIndex
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 40); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 40); }; }
         }
 
-        /// <summary>
-        /// IntProperty: PendingConfigIndex
-        /// </summary>
         public unsafe int PendingConfigIndex
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 44); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: CachedReady
-        /// </summary>
         public unsafe bool CachedReady
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48) & 1) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 48); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: CurrentTimeTillRandomAnimation
-        /// </summary>
         public unsafe float CurrentTimeTillRandomAnimation
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 52); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 52); }; }
         }
 
-        /// <summary>
-        /// NameProperty: BlendToIdleFunctionName
-        /// </summary>
         public unsafe BmSDK.FName BlendToIdleFunctionName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 56); }; }
@@ -526,90 +416,57 @@ public partial class RCharacterSelect : BmSDK.Engine.Actor, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// ArrayProperty: CharacterConfigs
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RAddContentCharacterSelect> CharacterConfigs
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RAddContentCharacterSelect>>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// ObjectProperty: CapeConfig
-    /// </summary>
     public unsafe BmSDK.BmGame.RCapeConfig CapeConfig
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RCapeConfig>(Ptr + 440); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 440); }
     }
 
-    /// <summary>
-    /// ComponentProperty: CapeComponent
-    /// </summary>
     public unsafe BmSDK.BmGame.RCapeComponent CapeComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RCapeComponent>(Ptr + 444); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 444); }
     }
 
-    /// <summary>
-    /// ArrayProperty: LoadedBanks
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.AkBank> LoadedBanks
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.AkBank>>(Ptr + 448); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 448); }
     }
 
-    /// <summary>
-    /// StructProperty: LeftPlayer
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RCharacterSelect.FCharacterSelectPlayer LeftPlayer
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RCharacterSelect.FCharacterSelectPlayer>(Ptr + 460);
 
-    /// <summary>
-    /// StructProperty: RightPlayer
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RCharacterSelect.FCharacterSelectPlayer RightPlayer
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RCharacterSelect.FCharacterSelectPlayer>(Ptr + 524);
 
-    /// <summary>
-    /// ObjectProperty: LeftPositionDummy
-    /// </summary>
     public unsafe BmSDK.Engine.Actor LeftPositionDummy
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 588); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 588); }
     }
 
-    /// <summary>
-    /// ObjectProperty: RightPositionDummy
-    /// </summary>
     public unsafe BmSDK.Engine.Actor RightPositionDummy
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 592); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 592); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeTillRandomAnimation
-    /// </summary>
     public unsafe float TimeTillRandomAnimation
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 596); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 596); }
     }
 
-    /// <summary>
-    /// StructProperty: LightingChannels
-    /// </summary>
     public unsafe ref BmSDK.Engine.LightComponent.FLightingChannelContainer LightingChannels
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.LightComponent.FLightingChannelContainer>(Ptr + 600);
 
-    /// <summary>
-    /// ByteProperty: DepthPriorityGroup
-    /// </summary>
     public unsafe BmSDK.Engine.Scene.ESceneDepthPriorityGroup DepthPriorityGroup
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Scene.ESceneDepthPriorityGroup>(Ptr + 604); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RGuardPoint<br/>
-/// (size = 449)
-/// (flags = 8389138)
-/// </summary>
 public partial class RGuardPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RGuardPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetTagString;
-    /// <summary>
-    /// Function: GetTagString
-    /// </summary>
     public unsafe virtual BmSDK.FString GetTagString()
     {
         if (__fn_GetTagString?.IsValid != true) __fn_GetTagString = this.FindFunction("GetTagString", true);
@@ -92,9 +81,6 @@ public partial class RGuardPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_OnToggle;
-    /// <summary>
-    /// Function: OnToggle
-    /// </summary>
     public unsafe virtual void OnToggle(BmSDK.Engine.SeqAct_Toggle inAction)
     {
         if (__fn_OnToggle?.IsValid != true) __fn_OnToggle = this.FindFunction("OnToggle", true);
@@ -106,9 +92,6 @@ public partial class RGuardPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IsLocked;
-    /// <summary>
-    /// Function: IsLocked
-    /// </summary>
     public unsafe virtual bool IsLocked()
     {
         if (__fn_IsLocked?.IsValid != true) __fn_IsLocked = this.FindFunction("IsLocked", true);
@@ -119,9 +102,6 @@ public partial class RGuardPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Unlock;
-    /// <summary>
-    /// Function: Unlock
-    /// </summary>
     public unsafe virtual void Unlock(BmSDK.BmGame.RAEC_Search_Sub_Guard Unlocker)
     {
         if (__fn_Unlock?.IsValid != true) __fn_Unlock = this.FindFunction("Unlock", true);
@@ -133,9 +113,6 @@ public partial class RGuardPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Steal;
-    /// <summary>
-    /// Function: Steal
-    /// </summary>
     public unsafe virtual void Steal(BmSDK.BmGame.RAEC_Search_Sub_Guard NewLockedBy)
     {
         if (__fn_Steal?.IsValid != true) __fn_Steal = this.FindFunction("Steal", true);
@@ -147,9 +124,6 @@ public partial class RGuardPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -159,9 +133,6 @@ public partial class RGuardPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// Enum: GuardLocationType
-    /// </summary>
     public enum GuardLocationType : byte
     {
         GLC_Generic = 0,
@@ -174,45 +145,30 @@ public partial class RGuardPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
         GLC_MAX = 7,
     }
 
-    /// <summary>
-    /// ObjectProperty: LockedBy
-    /// </summary>
     public unsafe BmSDK.BmGame.RAEC_Search_Sub_Guard LockedBy
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAEC_Search_Sub_Guard>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// ArrayProperty: WatchPoints
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Actor> WatchPoints
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.Actor>>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// BoolProperty: bActive
-    /// </summary>
     public unsafe bool bActive
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 444) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 444); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 444); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHoldDuringAttack
-    /// </summary>
     public unsafe bool bHoldDuringAttack
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 444) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 444); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 444); }
     }
 
-    /// <summary>
-    /// ByteProperty: LocationType
-    /// </summary>
     public unsafe BmSDK.BmGame.RGuardPoint.GuardLocationType LocationType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RGuardPoint.GuardLocationType>(Ptr + 448); }

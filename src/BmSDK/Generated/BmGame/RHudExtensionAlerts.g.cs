@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RHudExtensionAlerts<br/>
-/// (size = 208)
-/// (flags = 18)
-/// </summary>
 public partial class RHudExtensionAlerts : BmSDK.BmGame.RHudExtension, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RHudExtensionAlerts : BmSDK.BmGame.RHudExtension, BmSDK.IGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_SetInvestigateModeActive;
-    /// <summary>
-    /// Function: SetInvestigateModeActive
-    /// </summary>
     public unsafe virtual void SetInvestigateModeActive(bool InvModeActive)
     {
         if (__fn_SetInvestigateModeActive?.IsValid != true) __fn_SetInvestigateModeActive = this.FindFunction("SetInvestigateModeActive", true);
@@ -93,9 +82,6 @@ public partial class RHudExtensionAlerts : BmSDK.BmGame.RHudExtension, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_SetIsInvestigateModeAuto;
-    /// <summary>
-    /// Function: SetIsInvestigateModeAuto
-    /// </summary>
     public unsafe virtual void SetIsInvestigateModeAuto()
     {
         if (__fn_SetIsInvestigateModeAuto?.IsValid != true) __fn_SetIsInvestigateModeAuto = this.FindFunction("SetIsInvestigateModeAuto", true);
@@ -106,9 +92,6 @@ public partial class RHudExtensionAlerts : BmSDK.BmGame.RHudExtension, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_SetMovieState;
-    /// <summary>
-    /// Function: SetMovieState
-    /// </summary>
     public unsafe virtual void SetMovieState(BmSDK.FString movie_name, BmSDK.FString target_frame)
     {
         if (__fn_SetMovieState?.IsValid != true) __fn_SetMovieState = this.FindFunction("SetMovieState", true);
@@ -121,9 +104,6 @@ public partial class RHudExtensionAlerts : BmSDK.BmGame.RHudExtension, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_HideForensicAlert;
-    /// <summary>
-    /// Function: HideForensicAlert
-    /// </summary>
     public unsafe virtual void HideForensicAlert()
     {
         if (__fn_HideForensicAlert?.IsValid != true) __fn_HideForensicAlert = this.FindFunction("HideForensicAlert", true);
@@ -134,9 +114,6 @@ public partial class RHudExtensionAlerts : BmSDK.BmGame.RHudExtension, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_SetForensicAlert;
-    /// <summary>
-    /// Function: SetForensicAlert
-    /// </summary>
     public unsafe virtual void SetForensicAlert(BmSDK.FString forensic_text)
     {
         if (__fn_SetForensicAlert?.IsValid != true) __fn_SetForensicAlert = this.FindFunction("SetForensicAlert", true);
@@ -148,9 +125,6 @@ public partial class RHudExtensionAlerts : BmSDK.BmGame.RHudExtension, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_HideAudioAlert;
-    /// <summary>
-    /// Function: HideAudioAlert
-    /// </summary>
     public unsafe virtual void HideAudioAlert()
     {
         if (__fn_HideAudioAlert?.IsValid != true) __fn_HideAudioAlert = this.FindFunction("HideAudioAlert", true);
@@ -161,9 +135,6 @@ public partial class RHudExtensionAlerts : BmSDK.BmGame.RHudExtension, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_SetRingingPhoneAngleAndDistance;
-    /// <summary>
-    /// Function: SetRingingPhoneAngleAndDistance
-    /// </summary>
     public unsafe virtual void SetRingingPhoneAngleAndDistance(float the_angle, int distance_metres)
     {
         if (__fn_SetRingingPhoneAngleAndDistance?.IsValid != true) __fn_SetRingingPhoneAngleAndDistance = this.FindFunction("SetRingingPhoneAngleAndDistance", true);
@@ -176,9 +147,6 @@ public partial class RHudExtensionAlerts : BmSDK.BmGame.RHudExtension, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_SetRingingPhoneDetail;
-    /// <summary>
-    /// Function: SetRingingPhoneDetail
-    /// </summary>
     public unsafe virtual void SetRingingPhoneDetail(BmSDK.FString telephone_number)
     {
         if (__fn_SetRingingPhoneDetail?.IsValid != true) __fn_SetRingingPhoneDetail = this.FindFunction("SetRingingPhoneDetail", true);
@@ -190,9 +158,6 @@ public partial class RHudExtensionAlerts : BmSDK.BmGame.RHudExtension, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_SetInterceptAngleAndRange;
-    /// <summary>
-    /// Function: SetInterceptAngleAndRange
-    /// </summary>
     public unsafe virtual void SetInterceptAngleAndRange(float intercept_angle, int distance_metres)
     {
         if (__fn_SetInterceptAngleAndRange?.IsValid != true) __fn_SetInterceptAngleAndRange = this.FindFunction("SetInterceptAngleAndRange", true);
@@ -205,9 +170,6 @@ public partial class RHudExtensionAlerts : BmSDK.BmGame.RHudExtension, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_SetRadioInterceptAlert;
-    /// <summary>
-    /// Function: SetRadioInterceptAlert
-    /// </summary>
     public unsafe virtual void SetRadioInterceptAlert(BmSDK.FString text1, BmSDK.FString text2)
     {
         if (__fn_SetRadioInterceptAlert?.IsValid != true) __fn_SetRadioInterceptAlert = this.FindFunction("SetRadioInterceptAlert", true);
@@ -220,9 +182,6 @@ public partial class RHudExtensionAlerts : BmSDK.BmGame.RHudExtension, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_SetAudioFrame;
-    /// <summary>
-    /// Function: SetAudioFrame
-    /// </summary>
     public unsafe virtual void SetAudioFrame(BmSDK.FString new_frame)
     {
         if (__fn_SetAudioFrame?.IsValid != true) __fn_SetAudioFrame = this.FindFunction("SetAudioFrame", true);
@@ -234,9 +193,6 @@ public partial class RHudExtensionAlerts : BmSDK.BmGame.RHudExtension, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_Close;
-    /// <summary>
-    /// Function: Close
-    /// </summary>
     public unsafe override void Close()
     {
         if (__name_Close.Index == 0) __name_Close = new("Close");
@@ -247,9 +203,6 @@ public partial class RHudExtensionAlerts : BmSDK.BmGame.RHudExtension, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_Init;
-    /// <summary>
-    /// Function: Init
-    /// </summary>
     public unsafe override bool Init(BmSDK.BmGame.RPlayerController _RPC, BmSDK.FString _ExtensionName, BmSDK.FString _ExtensionPath)
     {
         if (__name_Init.Index == 0) __name_Init = new("Init");
@@ -262,63 +215,42 @@ public partial class RHudExtensionAlerts : BmSDK.BmGame.RHudExtension, BmSDK.IGa
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 28);
     }
 
-    /// <summary>
-    /// ObjectProperty: MovieInfo
-    /// </summary>
     public unsafe BmSDK.GFxUI.SwfMovie MovieInfo
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GFxUI.SwfMovie>(Ptr + 132); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 132); }
     }
 
-    /// <summary>
-    /// StrProperty: AudioSurvFrame
-    /// </summary>
     public unsafe BmSDK.FString AudioSurvFrame
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 136); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 136); }
     }
 
-    /// <summary>
-    /// StrProperty: CachedFunction_SetAudioText
-    /// </summary>
     public unsafe BmSDK.FString CachedFunction_SetAudioText
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 148); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 148); }
     }
 
-    /// <summary>
-    /// StrProperty: CachedFunction_SetInterceptAngle
-    /// </summary>
     public unsafe BmSDK.FString CachedFunction_SetInterceptAngle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 160); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 160); }
     }
 
-    /// <summary>
-    /// StrProperty: CachedFunction_SetTrailText
-    /// </summary>
     public unsafe BmSDK.FString CachedFunction_SetTrailText
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 172); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 172); }
     }
 
-    /// <summary>
-    /// StrProperty: CachedFunction_SetMovieState
-    /// </summary>
     public unsafe BmSDK.FString CachedFunction_SetMovieState
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 184); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 184); }
     }
 
-    /// <summary>
-    /// StrProperty: CachedFunction_SetPhoneAngle
-    /// </summary>
     public unsafe BmSDK.FString CachedFunction_SetPhoneAngle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 196); }

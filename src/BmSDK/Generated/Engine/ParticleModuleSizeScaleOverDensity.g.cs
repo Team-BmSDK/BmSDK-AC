@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: ParticleModuleSizeScaleOverDensity<br/>
-/// (size = 84)
-/// (flags = 142610578)
+/// Particle Module to scale size over density
 /// </summary>
 public partial class ParticleModuleSizeScaleOverDensity : BmSDK.Engine.ParticleModuleSizeBase, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class ParticleModuleSizeScaleOverDensity : BmSDK.Engine.ParticleM
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: SizeScaleOverDensity
+    /// The size scale to apply to the particle, as a function of the particle Density.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector SizeScaleOverDensity
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 56);

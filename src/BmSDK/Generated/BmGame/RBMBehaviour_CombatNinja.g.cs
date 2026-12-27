@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMBehaviour_CombatNinja<br/>
-/// (size = 772)
-/// (flags = 134226066)
-/// </summary>
 public partial class RBMBehaviour_CombatNinja : BmSDK.BmGame.RBMBehaviour_CombatAI, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMBehaviour_CombatNinja : BmSDK.BmGame.RBMBehaviour_Combat
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetPossibleMoves;
-    /// <summary>
-    /// Function: GetPossibleMoves
-    /// </summary>
     public unsafe override void GetPossibleMoves(out BmSDK.TArray<BmSDK.Class> PossibleMoves)
     {
         if (__name_GetPossibleMoves.Index == 0) __name_GetPossibleMoves = new("GetPossibleMoves");
@@ -93,9 +82,6 @@ public partial class RBMBehaviour_CombatNinja : BmSDK.BmGame.RBMBehaviour_Combat
     }
 
     private static BmSDK.Function __fn_AnimDestroy;
-    /// <summary>
-    /// Function: AnimDestroy
-    /// </summary>
     public unsafe virtual void AnimDestroy()
     {
         if (__fn_AnimDestroy?.IsValid != true) __fn_AnimDestroy = this.FindFunction("AnimDestroy", true);
@@ -106,9 +92,6 @@ public partial class RBMBehaviour_CombatNinja : BmSDK.BmGame.RBMBehaviour_Combat
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -120,9 +103,6 @@ public partial class RBMBehaviour_CombatNinja : BmSDK.BmGame.RBMBehaviour_Combat
     }
 
     private static BmSDK.Function __fn_TeleportInFrontOfBM;
-    /// <summary>
-    /// Function: TeleportInFrontOfBM
-    /// </summary>
     public unsafe virtual void TeleportInFrontOfBM()
     {
         if (__fn_TeleportInFrontOfBM?.IsValid != true) __fn_TeleportInFrontOfBM = this.FindFunction("TeleportInFrontOfBM", true);
@@ -133,9 +113,6 @@ public partial class RBMBehaviour_CombatNinja : BmSDK.BmGame.RBMBehaviour_Combat
     }
 
     private static BmSDK.FName __name_ProcessTauntAnims;
-    /// <summary>
-    /// Function: ProcessTauntAnims
-    /// </summary>
     public unsafe override void ProcessTauntAnims(float DeltaTime)
     {
         if (__name_ProcessTauntAnims.Index == 0) __name_ProcessTauntAnims = new("ProcessTauntAnims");
@@ -147,9 +124,6 @@ public partial class RBMBehaviour_CombatNinja : BmSDK.BmGame.RBMBehaviour_Combat
     }
 
     private static BmSDK.Function __fn_SpawnCombatRoll;
-    /// <summary>
-    /// Function: SpawnCombatRoll
-    /// </summary>
     public unsafe virtual void SpawnCombatRoll()
     {
         if (__fn_SpawnCombatRoll?.IsValid != true) __fn_SpawnCombatRoll = this.FindFunction("SpawnCombatRoll", true);
@@ -160,9 +134,6 @@ public partial class RBMBehaviour_CombatNinja : BmSDK.BmGame.RBMBehaviour_Combat
     }
 
     private static BmSDK.Function __fn_CanCombatRoll;
-    /// <summary>
-    /// Function: CanCombatRoll
-    /// </summary>
     public unsafe virtual bool CanCombatRoll()
     {
         if (__fn_CanCombatRoll?.IsValid != true) __fn_CanCombatRoll = this.FindFunction("CanCombatRoll", true);
@@ -173,9 +144,6 @@ public partial class RBMBehaviour_CombatNinja : BmSDK.BmGame.RBMBehaviour_Combat
     }
 
     private static BmSDK.FName __name_ShouldUseEnvironment;
-    /// <summary>
-    /// Function: ShouldUseEnvironment
-    /// </summary>
     public unsafe override bool ShouldUseEnvironment(float DeltaTime, bool bForceCheck)
     {
         if (__name_ShouldUseEnvironment.Index == 0) __name_ShouldUseEnvironment = new("ShouldUseEnvironment");
@@ -188,9 +156,6 @@ public partial class RBMBehaviour_CombatNinja : BmSDK.BmGame.RBMBehaviour_Combat
     }
 
     private static BmSDK.Function __fn_FindBestTeleportLocation;
-    /// <summary>
-    /// Function: FindBestTeleportLocation
-    /// </summary>
     public unsafe virtual bool FindBestTeleportLocation(BmSDK.BmGame.RPlayerController PC, out System.Numerics.Vector3 teleportLocation)
     {
         if (__fn_FindBestTeleportLocation?.IsValid != true) __fn_FindBestTeleportLocation = this.FindFunction("FindBestTeleportLocation", true);
@@ -209,33 +174,21 @@ public partial class RBMBehaviour_CombatNinja : BmSDK.BmGame.RBMBehaviour_Combat
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 16);
     }
 
-    /// <summary>
-    /// Struct: FTeleportLocationScore
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FTeleportLocationScore
     {
-        /// <summary>
-        /// FloatProperty: DotProd
-        /// </summary>
         public unsafe float DotProd
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: distScore
-        /// </summary>
         public unsafe float distScore
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: gotLOS
-        /// </summary>
         public unsafe bool gotLOS
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 8) & 1) != 0; }; }
@@ -243,18 +196,12 @@ public partial class RBMBehaviour_CombatNinja : BmSDK.BmGame.RBMBehaviour_Combat
         }
     }
 
-    /// <summary>
-    /// BoolProperty: bDestroyNextTick
-    /// </summary>
     public unsafe bool bDestroyNextTick
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 764) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 764); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 764); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeUntilNextCombatRoll
-    /// </summary>
     public unsafe float TimeUntilNextCombatRoll
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 768); }

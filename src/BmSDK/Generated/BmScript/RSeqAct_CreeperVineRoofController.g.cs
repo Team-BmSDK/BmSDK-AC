@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSeqAct_CreeperVineRoofController<br/>
-/// (size = 240)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_CreeperVineRoofController : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_CreeperVineRoofController : BmSDK.Engine.SequenceAc
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -92,9 +81,6 @@ public partial class RSeqAct_CreeperVineRoofController : BmSDK.Engine.SequenceAc
     }
 
     private static BmSDK.Function __fn_CreateVineSpawn;
-    /// <summary>
-    /// Function: CreateVineSpawn
-    /// </summary>
     public unsafe virtual BmSDK.BmScript.RCreeperVine CreateVineSpawn(System.Numerics.Vector3 SpawnPoint, BmSDK.Engine.Actor VineOwner)
     {
         if (__fn_CreateVineSpawn?.IsValid != true) __fn_CreateVineSpawn = this.FindFunction("CreateVineSpawn", true);
@@ -107,9 +93,6 @@ public partial class RSeqAct_CreeperVineRoofController : BmSDK.Engine.SequenceAc
     }
 
     private static BmSDK.Function __fn_InitialiseVines;
-    /// <summary>
-    /// Function: InitialiseVines
-    /// </summary>
     public unsafe virtual void InitialiseVines()
     {
         if (__fn_InitialiseVines?.IsValid != true) __fn_InitialiseVines = this.FindFunction("InitialiseVines", true);
@@ -120,9 +103,6 @@ public partial class RSeqAct_CreeperVineRoofController : BmSDK.Engine.SequenceAc
     }
 
     private static BmSDK.Function __fn_RetractVines;
-    /// <summary>
-    /// Function: RetractVines
-    /// </summary>
     public unsafe virtual void RetractVines()
     {
         if (__fn_RetractVines?.IsValid != true) __fn_RetractVines = this.FindFunction("RetractVines", true);
@@ -133,9 +113,6 @@ public partial class RSeqAct_CreeperVineRoofController : BmSDK.Engine.SequenceAc
     }
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -145,63 +122,42 @@ public partial class RSeqAct_CreeperVineRoofController : BmSDK.Engine.SequenceAc
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// ArrayProperty: VineArray
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmScript.RCreeperVine> VineArray
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmScript.RCreeperVine>>(Ptr + 204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Ivy
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMPawnAI Ivy
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMPawnAI>(Ptr + 216); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 216); }
     }
 
-    /// <summary>
-    /// ObjectProperty: RoofArea
-    /// </summary>
     public unsafe BmSDK.Engine.Volume RoofArea
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Volume>(Ptr + 220); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 220); }
     }
 
-    /// <summary>
-    /// ObjectProperty: AttackPoint
-    /// </summary>
     public unsafe BmSDK.Engine.Actor AttackPoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 224); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 224); }
     }
 
-    /// <summary>
-    /// FloatProperty: RadiusGapBetweenVines
-    /// </summary>
     public unsafe float RadiusGapBetweenVines
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 228); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 228); }
     }
 
-    /// <summary>
-    /// FloatProperty: CircumferenceGapBetweenVines
-    /// </summary>
     public unsafe float CircumferenceGapBetweenVines
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 232); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 232); }
     }
 
-    /// <summary>
-    /// FloatProperty: RadiusGrowthRate
-    /// </summary>
     public unsafe float RadiusGrowthRate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 236); }

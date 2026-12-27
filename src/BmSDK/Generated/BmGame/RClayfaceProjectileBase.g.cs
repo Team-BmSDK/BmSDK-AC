@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RClayfaceProjectileBase<br/>
-/// (size = 484)
-/// (flags = 142606483)
-/// </summary>
 public partial class RClayfaceProjectileBase : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RClayfaceProjectileBase : BmSDK.Engine.DynamicSMActor, BmSD
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_HitLevel;
-    /// <summary>
-    /// Function: HitLevel
-    /// </summary>
     public unsafe virtual void HitLevel(System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
         if (__name_HitLevel.Index == 0) __name_HitLevel = new("HitLevel");

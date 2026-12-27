@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCombatMove_BatmanTitanCounter<br/>
-/// (size = 876)
-/// (flags = 142606482)
-/// </summary>
 public partial class RCombatMove_BatmanTitanCounter : BmSDK.BmGame.RCombatMove_BatmanCounter, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_BatmanTitanCounter : BmSDK.BmGame.RCombatMove_B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetOverrideTarget;
-    /// <summary>
-    /// Function: GetOverrideTarget
-    /// </summary>
     public unsafe override BmSDK.BmGame.RPawnCombat GetOverrideTarget()
     {
         if (__name_GetOverrideTarget.Index == 0) __name_GetOverrideTarget = new("GetOverrideTarget");
@@ -92,9 +81,6 @@ public partial class RCombatMove_BatmanTitanCounter : BmSDK.BmGame.RCombatMove_B
     }
 
     private static BmSDK.FName __name_CanBeTargettedByPlayer;
-    /// <summary>
-    /// Function: CanBeTargettedByPlayer
-    /// </summary>
     public unsafe override bool CanBeTargettedByPlayer(BmSDK.BmGame.RPawnCombat TestPawn, BmSDK.Class DamageType)
     {
         if (__name_CanBeTargettedByPlayer.Index == 0) __name_CanBeTargettedByPlayer = new("CanBeTargettedByPlayer");
@@ -107,9 +93,6 @@ public partial class RCombatMove_BatmanTitanCounter : BmSDK.BmGame.RCombatMove_B
     }
 
     private static BmSDK.FName __name_ExitMove;
-    /// <summary>
-    /// Function: ExitMove
-    /// </summary>
     public unsafe override void ExitMove()
     {
         if (__name_ExitMove.Index == 0) __name_ExitMove = new("ExitMove");
@@ -120,9 +103,6 @@ public partial class RCombatMove_BatmanTitanCounter : BmSDK.BmGame.RCombatMove_B
     }
 
     private static BmSDK.FName __name_ExitMoveForPawn;
-    /// <summary>
-    /// Function: ExitMoveForPawn
-    /// </summary>
     public unsafe override void ExitMoveForPawn(BmSDK.BmGame.RPawnCombat ExitPawn)
     {
         if (__name_ExitMoveForPawn.Index == 0) __name_ExitMoveForPawn = new("ExitMoveForPawn");
@@ -134,9 +114,6 @@ public partial class RCombatMove_BatmanTitanCounter : BmSDK.BmGame.RCombatMove_B
     }
 
     private static BmSDK.FName __name_CanReceiveAttackFromPawn;
-    /// <summary>
-    /// Function: CanReceiveAttackFromPawn
-    /// </summary>
     public unsafe override bool CanReceiveAttackFromPawn(BmSDK.BmGame.RPawnCombat TestPawn, BmSDK.BmGame.RPawnCombat NewAttacker)
     {
         if (__name_CanReceiveAttackFromPawn.Index == 0) __name_CanReceiveAttackFromPawn = new("CanReceiveAttackFromPawn");
@@ -149,9 +126,6 @@ public partial class RCombatMove_BatmanTitanCounter : BmSDK.BmGame.RCombatMove_B
     }
 
     private static BmSDK.FName __name_CanBeStruckBy;
-    /// <summary>
-    /// Function: CanBeStruckBy
-    /// </summary>
     public unsafe override bool CanBeStruckBy(BmSDK.BmGame.RPawnCombat Attacker, BmSDK.BmGame.RPawnCombat Defender)
     {
         if (__name_CanBeStruckBy.Index == 0) __name_CanBeStruckBy = new("CanBeStruckBy");
@@ -164,9 +138,6 @@ public partial class RCombatMove_BatmanTitanCounter : BmSDK.BmGame.RCombatMove_B
     }
 
     private static BmSDK.FName __name_UpdateSlowMo;
-    /// <summary>
-    /// Function: UpdateSlowMo
-    /// </summary>
     public unsafe override void UpdateSlowMo(float DeltaTime)
     {
         if (__name_UpdateSlowMo.Index == 0) __name_UpdateSlowMo = new("UpdateSlowMo");
@@ -178,9 +149,6 @@ public partial class RCombatMove_BatmanTitanCounter : BmSDK.BmGame.RCombatMove_B
     }
 
     private static BmSDK.FName __name_DamageTarget;
-    /// <summary>
-    /// Function: DamageTarget
-    /// </summary>
     public unsafe override void DamageTarget()
     {
         if (__name_DamageTarget.Index == 0) __name_DamageTarget = new("DamageTarget");
@@ -191,9 +159,6 @@ public partial class RCombatMove_BatmanTitanCounter : BmSDK.BmGame.RCombatMove_B
     }
 
     private static BmSDK.FName __name_GetDamageAmount;
-    /// <summary>
-    /// Function: GetDamageAmount
-    /// </summary>
     public unsafe override int GetDamageAmount()
     {
         if (__name_GetDamageAmount.Index == 0) __name_GetDamageAmount = new("GetDamageAmount");
@@ -204,9 +169,6 @@ public partial class RCombatMove_BatmanTitanCounter : BmSDK.BmGame.RCombatMove_B
     }
 
     private static BmSDK.FName __name_MoveOverridenForPawn;
-    /// <summary>
-    /// Function: MoveOverridenForPawn
-    /// </summary>
     public unsafe override void MoveOverridenForPawn(BmSDK.BmGame.RPawnCombat OverridenPawn, BmSDK.BmGame.RCombatMove NewMove)
     {
         if (__name_MoveOverridenForPawn.Index == 0) __name_MoveOverridenForPawn = new("MoveOverridenForPawn");
@@ -219,9 +181,6 @@ public partial class RCombatMove_BatmanTitanCounter : BmSDK.BmGame.RCombatMove_B
     }
 
     private static BmSDK.FName __name_GetCounterAnim;
-    /// <summary>
-    /// Function: GetCounterAnim
-    /// </summary>
     public unsafe override BmSDK.FName GetCounterAnim()
     {
         if (__name_GetCounterAnim.Index == 0) __name_GetCounterAnim = new("GetCounterAnim");
@@ -232,9 +191,6 @@ public partial class RCombatMove_BatmanTitanCounter : BmSDK.BmGame.RCombatMove_B
     }
 
     private static BmSDK.FName __name_ShouldStartFinalBlowCam;
-    /// <summary>
-    /// Function: ShouldStartFinalBlowCam
-    /// </summary>
     public unsafe override bool ShouldStartFinalBlowCam()
     {
         if (__name_ShouldStartFinalBlowCam.Index == 0) __name_ShouldStartFinalBlowCam = new("ShouldStartFinalBlowCam");
@@ -245,9 +201,6 @@ public partial class RCombatMove_BatmanTitanCounter : BmSDK.BmGame.RCombatMove_B
     }
 
     private static BmSDK.FName __name_CheckFinalBlowCam;
-    /// <summary>
-    /// Function: CheckFinalBlowCam
-    /// </summary>
     public unsafe override void CheckFinalBlowCam()
     {
         if (__name_CheckFinalBlowCam.Index == 0) __name_CheckFinalBlowCam = new("CheckFinalBlowCam");
@@ -258,9 +211,6 @@ public partial class RCombatMove_BatmanTitanCounter : BmSDK.BmGame.RCombatMove_B
     }
 
     private static BmSDK.FName __name_CanNewAttackBeStarted;
-    /// <summary>
-    /// Function: CanNewAttackBeStarted
-    /// </summary>
     public unsafe override bool CanNewAttackBeStarted()
     {
         if (__name_CanNewAttackBeStarted.Index == 0) __name_CanNewAttackBeStarted = new("CanNewAttackBeStarted");
@@ -271,9 +221,6 @@ public partial class RCombatMove_BatmanTitanCounter : BmSDK.BmGame.RCombatMove_B
     }
 
     private static BmSDK.FName __name_ShouldSlowMo;
-    /// <summary>
-    /// Function: ShouldSlowMo
-    /// </summary>
     public unsafe override bool ShouldSlowMo()
     {
         if (__name_ShouldSlowMo.Index == 0) __name_ShouldSlowMo = new("ShouldSlowMo");
@@ -284,9 +231,6 @@ public partial class RCombatMove_BatmanTitanCounter : BmSDK.BmGame.RCombatMove_B
     }
 
     private static BmSDK.FName __name_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe override void Initialise()
     {
         if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");
@@ -296,9 +240,6 @@ public partial class RCombatMove_BatmanTitanCounter : BmSDK.BmGame.RCombatMove_B
         return;
     }
 
-    /// <summary>
-    /// FloatProperty: LastSlowSpeed
-    /// </summary>
     public unsafe float LastSlowSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 872); }

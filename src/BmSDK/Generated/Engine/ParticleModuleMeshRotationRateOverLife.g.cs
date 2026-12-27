@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ParticleModuleMeshRotationRateOverLife<br/>
-/// (size = 88)
-/// (flags = 142610578)
-/// </summary>
 public partial class ParticleModuleMeshRotationRateOverLife : BmSDK.Engine.ParticleModuleRotationRateBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,13 +71,14 @@ public partial class ParticleModuleMeshRotationRateOverLife : BmSDK.Engine.Parti
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: RotRate
+    /// The rotation rate desired.
+    /// <br/>The value is retrieved using the RelativeTime of the particle.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector RotRate
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 56);
 
     /// <summary>
-    /// BoolProperty: bScaleRotRate
+    /// If TRUE, scale the current rotation rate by the value retrieved. Otherwise, set the rotation rate to the value retrieved.
     /// </summary>
     public unsafe bool bScaleRotRate
     {

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RGrundyDrumPadBase<br/>
-/// (size = 508)
-/// (flags = 142606482)
-/// </summary>
 public partial class RGrundyDrumPadBase : BmSDK.Engine.SkeletalMeshActor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RGrundyDrumPadBase : BmSDK.Engine.SkeletalMeshActor, BmSDK.
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_HitByExplosion;
-    /// <summary>
-    /// Function: HitByExplosion
-    /// </summary>
     public unsafe virtual void HitByExplosion()
     {
         if (__name_HitByExplosion.Index == 0) __name_HitByExplosion = new("HitByExplosion");
@@ -92,9 +81,6 @@ public partial class RGrundyDrumPadBase : BmSDK.Engine.SkeletalMeshActor, BmSDK.
     }
 
     private static BmSDK.Function __fn_GetVulnerabilityRadius;
-    /// <summary>
-    /// Function: GetVulnerabilityRadius
-    /// </summary>
     public unsafe virtual float GetVulnerabilityRadius()
     {
         if (__fn_GetVulnerabilityRadius?.IsValid != true) __fn_GetVulnerabilityRadius = this.FindFunction("GetVulnerabilityRadius", true);
@@ -104,9 +90,6 @@ public partial class RGrundyDrumPadBase : BmSDK.Engine.SkeletalMeshActor, BmSDK.
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// StructProperty: InvestigateOffset
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 InvestigateOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 496);
 }

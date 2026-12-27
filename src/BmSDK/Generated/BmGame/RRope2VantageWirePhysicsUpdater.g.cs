@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RRope2VantageWirePhysicsUpdater<br/>
-/// (size = 228)
-/// (flags = 142610578)
-/// </summary>
 public partial class RRope2VantageWirePhysicsUpdater : BmSDK.BmGame.RRope2SimplePhysicsUpdater, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

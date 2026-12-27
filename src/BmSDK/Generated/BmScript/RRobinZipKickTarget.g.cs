@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RRobinZipKickTarget<br/>
-/// (size = 476)
-/// (flags = 8389138)
-/// </summary>
 public partial class RRobinZipKickTarget : BmSDK.BmScript.RHarpoonTrigger, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RProjectile_GrenadeBase<br/>
-/// (size = 532)
-/// (flags = 8388626)
-/// </summary>
 public partial class RProjectile_GrenadeBase : BmSDK.Engine.Projectile, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RProjectile_GrenadeBase : BmSDK.Engine.Projectile, BmSDK.IG
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_SetInitialThrow;
-    /// <summary>
-    /// Function: SetInitialThrow
-    /// </summary>
     public unsafe virtual void SetInitialThrow(System.Numerics.Vector3 StartingVelocity, System.Numerics.Vector3 NewTargetCentre)
     {
         if (__fn_SetInitialThrow?.IsValid != true) __fn_SetInitialThrow = this.FindFunction("SetInitialThrow", true);
@@ -94,9 +83,6 @@ public partial class RProjectile_GrenadeBase : BmSDK.Engine.Projectile, BmSDK.IG
     }
 
     private static BmSDK.FName __name_ProcessTouch;
-    /// <summary>
-    /// Function: ProcessTouch
-    /// </summary>
     public unsafe override void ProcessTouch(BmSDK.Engine.Actor Other, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
         if (__name_ProcessTouch.Index == 0) __name_ProcessTouch = new("ProcessTouch");
@@ -109,60 +95,39 @@ public partial class RProjectile_GrenadeBase : BmSDK.Engine.Projectile, BmSDK.IG
         return;
     }
 
-    /// <summary>
-    /// FloatProperty: ExplodeTime
-    /// </summary>
     public unsafe float ExplodeTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 488); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 488); }
     }
 
-    /// <summary>
-    /// FloatProperty: BlastRadiusInner
-    /// </summary>
     public unsafe float BlastRadiusInner
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 492); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 492); }
     }
 
-    /// <summary>
-    /// FloatProperty: BlastRadiusOuter
-    /// </summary>
     public unsafe float BlastRadiusOuter
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 496); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 496); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaxExplosionImpulse
-    /// </summary>
     public unsafe float MaxExplosionImpulse
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 500); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 500); }
     }
 
-    /// <summary>
-    /// FloatProperty: MinExplosionImpulse
-    /// </summary>
     public unsafe float MinExplosionImpulse
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 504); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 504); }
     }
 
-    /// <summary>
-    /// StructProperty: TargetCentre
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 TargetCentre
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 508);
 
-    /// <summary>
-    /// StructProperty: GrenadeSpin
-    /// </summary>
     public unsafe ref BmSDK.Rotator GrenadeSpin
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 520);
 }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSpecialMoveInstance_Shimmy<br/>
-/// (size = 696)
-/// (flags = 8388626)
-/// </summary>
 public partial class RSpecialMoveInstance_Shimmy : BmSDK.BmGame.RSpecialMoveInstance_RelativeAnimMove, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSpecialMoveInstance_Shimmy : BmSDK.BmGame.RSpecialMoveInst
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_CancelSpecialMove;
-    /// <summary>
-    /// Function: CancelSpecialMove
-    /// </summary>
     public unsafe override void CancelSpecialMove(BmSDK.BmGame.RSpecialMoveConfig NextSpecialMove)
     {
         if (__name_CancelSpecialMove.Index == 0) __name_CancelSpecialMove = new("CancelSpecialMove");
@@ -93,9 +82,6 @@ public partial class RSpecialMoveInstance_Shimmy : BmSDK.BmGame.RSpecialMoveInst
     }
 
     private static BmSDK.FName __name_FinishSpecialMove;
-    /// <summary>
-    /// Function: FinishSpecialMove
-    /// </summary>
     public unsafe override void FinishSpecialMove()
     {
         if (__name_FinishSpecialMove.Index == 0) __name_FinishSpecialMove = new("FinishSpecialMove");
@@ -106,9 +92,6 @@ public partial class RSpecialMoveInstance_Shimmy : BmSDK.BmGame.RSpecialMoveInst
     }
 
     private static BmSDK.Function __fn_FinishOnLadder;
-    /// <summary>
-    /// Function: FinishOnLadder
-    /// </summary>
     public unsafe virtual void FinishOnLadder()
     {
         if (__fn_FinishOnLadder?.IsValid != true) __fn_FinishOnLadder = this.FindFunction("FinishOnLadder", true);
@@ -119,9 +102,6 @@ public partial class RSpecialMoveInstance_Shimmy : BmSDK.BmGame.RSpecialMoveInst
     }
 
     private static BmSDK.FName __name_UpdateSpecialMove;
-    /// <summary>
-    /// Function: UpdateSpecialMove
-    /// </summary>
     public unsafe override bool UpdateSpecialMove(float DeltaTime)
     {
         if (__name_UpdateSpecialMove.Index == 0) __name_UpdateSpecialMove = new("UpdateSpecialMove");
@@ -133,9 +113,6 @@ public partial class RSpecialMoveInstance_Shimmy : BmSDK.BmGame.RSpecialMoveInst
     }
 
     private static BmSDK.FName __name_MoveInDirection;
-    /// <summary>
-    /// Function: MoveInDirection
-    /// </summary>
     public unsafe override void MoveInDirection(float X, float Y)
     {
         if (__name_MoveInDirection.Index == 0) __name_MoveInDirection = new("MoveInDirection");
@@ -148,9 +125,6 @@ public partial class RSpecialMoveInstance_Shimmy : BmSDK.BmGame.RSpecialMoveInst
     }
 
     private static BmSDK.Function __fn_FirstShimmyAnimFinished;
-    /// <summary>
-    /// Function: FirstShimmyAnimFinished
-    /// </summary>
     public unsafe virtual void FirstShimmyAnimFinished(BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId Id)
     {
         if (__fn_FirstShimmyAnimFinished?.IsValid != true) __fn_FirstShimmyAnimFinished = this.FindFunction("FirstShimmyAnimFinished", true);
@@ -162,9 +136,6 @@ public partial class RSpecialMoveInstance_Shimmy : BmSDK.BmGame.RSpecialMoveInst
     }
 
     private static BmSDK.FName __name_TriggerSpecialMove;
-    /// <summary>
-    /// Function: TriggerSpecialMove
-    /// </summary>
     public unsafe override void TriggerSpecialMove(BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator MoveLocator)
     {
         if (__name_TriggerSpecialMove.Index == 0) __name_TriggerSpecialMove = new("TriggerSpecialMove");
@@ -175,36 +146,21 @@ public partial class RSpecialMoveInstance_Shimmy : BmSDK.BmGame.RSpecialMoveInst
         return;
     }
 
-    /// <summary>
-    /// StructProperty: QueuedTransition
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId QueuedTransition
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 652);
 
-    /// <summary>
-    /// ByteProperty: DesiredShimmy
-    /// </summary>
     public unsafe BmSDK.BmGame.RSpecialMoveConfig_Shimmy.EShimmyDir DesiredShimmy
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSpecialMoveConfig_Shimmy.EShimmyDir>(Ptr + 656); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 656); }
     }
 
-    /// <summary>
-    /// StructProperty: LastReferencePosition
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 LastReferencePosition
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 660);
 
-    /// <summary>
-    /// StructProperty: LastReferenceRotation
-    /// </summary>
     public unsafe ref BmSDK.Rotator LastReferenceRotation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 672);
 
-    /// <summary>
-    /// DelegateProperty: __FirstShimmyAnimFinished__Delegate
-    /// </summary>
     public unsafe System.IntPtr __FirstShimmyAnimFinished__Delegate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 684); }

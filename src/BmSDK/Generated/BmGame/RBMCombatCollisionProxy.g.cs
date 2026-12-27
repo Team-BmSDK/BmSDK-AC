@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMCombatCollisionProxy<br/>
-/// (size = 444)
-/// (flags = 142606482)
-/// </summary>
 public partial class RBMCombatCollisionProxy : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMCombatCollisionProxy : BmSDK.Engine.Actor, BmSDK.IGameOb
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_ResetRadius;
-    /// <summary>
-    /// Function: ResetRadius
-    /// </summary>
     public unsafe virtual void ResetRadius()
     {
         if (__fn_ResetRadius?.IsValid != true) __fn_ResetRadius = this.FindFunction("ResetRadius", true);
@@ -92,9 +81,6 @@ public partial class RBMCombatCollisionProxy : BmSDK.Engine.Actor, BmSDK.IGameOb
     }
 
     private static BmSDK.Function __fn_SetRadius;
-    /// <summary>
-    /// Function: SetRadius
-    /// </summary>
     public unsafe virtual void SetRadius(float NewRadius)
     {
         if (__fn_SetRadius?.IsValid != true) __fn_SetRadius = this.FindFunction("SetRadius", true);
@@ -106,9 +92,6 @@ public partial class RBMCombatCollisionProxy : BmSDK.Engine.Actor, BmSDK.IGameOb
     }
 
     private static BmSDK.Function __fn_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe virtual void Initialise(float Radius, float Height)
     {
         if (__fn_Initialise?.IsValid != true) __fn_Initialise = this.FindFunction("Initialise", true);
@@ -121,9 +104,6 @@ public partial class RBMCombatCollisionProxy : BmSDK.Engine.Actor, BmSDK.IGameOb
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -133,36 +113,24 @@ public partial class RBMCombatCollisionProxy : BmSDK.Engine.Actor, BmSDK.IGameOb
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: ParentCombatPawn
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnCombat ParentCombatPawn
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnCombat>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// ComponentProperty: CollisionCylinder
-    /// </summary>
     public unsafe BmSDK.Engine.CylinderComponent CollisionCylinder
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.CylinderComponent>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// FloatProperty: InitialRadius
-    /// </summary>
     public unsafe float InitialRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 436); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 436); }
     }
 
-    /// <summary>
-    /// FloatProperty: InitialHeight
-    /// </summary>
     public unsafe float InitialHeight
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 440); }

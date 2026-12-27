@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SpeedTreeActor<br/>
-/// (size = 432)
-/// (flags = 142606994)
-/// </summary>
 public partial class SpeedTreeActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class SpeedTreeActor : BmSDK.Engine.Actor, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<SpeedTreeActor>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ComponentProperty: SpeedTreeComponent
-    /// </summary>
     public unsafe BmSDK.Engine.SpeedTreeComponent SpeedTreeComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SpeedTreeComponent>(Ptr + 428); }

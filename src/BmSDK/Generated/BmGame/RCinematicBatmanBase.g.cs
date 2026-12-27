@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCinematicBatmanBase<br/>
-/// (size = 620)
-/// (flags = 142606994)
-/// </summary>
 public partial class RCinematicBatmanBase : BmSDK.BmGame.RCinematicPlayerCharacter, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCinematicBatmanBase : BmSDK.BmGame.RCinematicPlayerCharact
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Teleport;
-    /// <summary>
-    /// Function: Teleport
-    /// </summary>
     public unsafe override void Teleport()
     {
         if (__name_Teleport.Index == 0) __name_Teleport = new("Teleport");
@@ -99,9 +88,6 @@ public partial class RCinematicBatmanBase : BmSDK.BmGame.RCinematicPlayerCharact
     }
 
     private static BmSDK.FName __name_GetThoughts;
-    /// <summary>
-    /// Function: GetThoughts
-    /// </summary>
     public unsafe override void GetThoughts(out BmSDK.TArray<BmSDK.Engine.Actor.FThought> ThoughtList, out System.Numerics.Vector3 ThoughtLocation)
     {
         if (__name_GetThoughts.Index == 0) __name_GetThoughts = new("GetThoughts");
@@ -114,9 +100,6 @@ public partial class RCinematicBatmanBase : BmSDK.BmGame.RCinematicPlayerCharact
     }
 
     private static BmSDK.FName __name_FinishAnimControl;
-    /// <summary>
-    /// Function: FinishAnimControl
-    /// </summary>
     public unsafe override void FinishAnimControl(BmSDK.Engine.InterpGroup InInterpGroup)
     {
         if (__name_FinishAnimControl.Index == 0) __name_FinishAnimControl = new("FinishAnimControl");
@@ -128,9 +111,6 @@ public partial class RCinematicBatmanBase : BmSDK.BmGame.RCinematicPlayerCharact
     }
 
     private static BmSDK.FName __name_BeginAnimControl;
-    /// <summary>
-    /// Function: BeginAnimControl
-    /// </summary>
     public unsafe override void BeginAnimControl(BmSDK.Engine.InterpGroup InInterpGroup)
     {
         if (__name_BeginAnimControl.Index == 0) __name_BeginAnimControl = new("BeginAnimControl");
@@ -142,9 +122,6 @@ public partial class RCinematicBatmanBase : BmSDK.BmGame.RCinematicPlayerCharact
     }
 
     private static BmSDK.FName __name_Destroyed;
-    /// <summary>
-    /// Function: Destroyed
-    /// </summary>
     public unsafe override void Destroyed()
     {
         if (__name_Destroyed.Index == 0) __name_Destroyed = new("Destroyed");
@@ -154,45 +131,30 @@ public partial class RCinematicBatmanBase : BmSDK.BmGame.RCinematicPlayerCharact
         return;
     }
 
-    /// <summary>
-    /// ComponentProperty: CapeSkeletalMesh
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMeshComponent CapeSkeletalMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMeshComponent>(Ptr + 604); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 604); }
     }
 
-    /// <summary>
-    /// ComponentProperty: CapeComponent
-    /// </summary>
     public unsafe BmSDK.BmGame.RCapeComponent CapeComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RCapeComponent>(Ptr + 608); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 608); }
     }
 
-    /// <summary>
-    /// ComponentProperty: CapeRenderingComponent
-    /// </summary>
     public unsafe BmSDK.BmGame.RCapeRenderingComponent CapeRenderingComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RCapeRenderingComponent>(Ptr + 612); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 612); }
     }
 
-    /// <summary>
-    /// BoolProperty: EnableCape
-    /// </summary>
     public unsafe bool EnableCape
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 616) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 616); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 616); }
     }
 
-    /// <summary>
-    /// BoolProperty: UseAutomaticDamageModel
-    /// </summary>
     public unsafe bool UseAutomaticDamageModel
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 616) & 2) != 0; }

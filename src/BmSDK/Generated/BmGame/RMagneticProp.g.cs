@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RMagneticProp<br/>
-/// (size = 696)
-/// (flags = 8389138)
-/// </summary>
 public partial class RMagneticProp : BmSDK.Engine.KActor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

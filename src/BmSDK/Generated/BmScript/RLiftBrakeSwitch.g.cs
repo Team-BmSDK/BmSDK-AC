@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RLiftBrakeSwitch<br/>
-/// (size = 588)
-/// (flags = 8389138)
-/// </summary>
 public partial class RLiftBrakeSwitch : BmSDK.BmGame.RInteractableItem, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RLiftBrakeSwitch : BmSDK.BmGame.RInteractableItem, BmSDK.IG
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_UsedBy;
-    /// <summary>
-    /// Function: UsedBy
-    /// </summary>
     public unsafe override bool UsedBy(BmSDK.Engine.Pawn User)
     {
         if (__name_UsedBy.Index == 0) __name_UsedBy = new("UsedBy");
@@ -93,9 +82,6 @@ public partial class RLiftBrakeSwitch : BmSDK.BmGame.RInteractableItem, BmSDK.IG
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -106,9 +92,6 @@ public partial class RLiftBrakeSwitch : BmSDK.BmGame.RInteractableItem, BmSDK.IG
     }
 
     private static BmSDK.FName __name_IsActive;
-    /// <summary>
-    /// Function: IsActive
-    /// </summary>
     public unsafe override bool IsActive(BmSDK.BmGame.RPlayerController PC)
     {
         if (__name_IsActive.Index == 0) __name_IsActive = new("IsActive");
@@ -120,9 +103,6 @@ public partial class RLiftBrakeSwitch : BmSDK.BmGame.RInteractableItem, BmSDK.IG
     }
 
     private static BmSDK.FName __name_Interact;
-    /// <summary>
-    /// Function: Interact
-    /// </summary>
     public unsafe override void Interact(BmSDK.BmGame.RPlayerController PC)
     {
         if (__name_Interact.Index == 0) __name_Interact = new("Interact");
@@ -134,9 +114,6 @@ public partial class RLiftBrakeSwitch : BmSDK.BmGame.RInteractableItem, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_OnToggle;
-    /// <summary>
-    /// Function: OnToggle
-    /// </summary>
     public unsafe virtual void OnToggle(BmSDK.Engine.SeqAct_Toggle Action)
     {
         if (__fn_OnToggle?.IsValid != true) __fn_OnToggle = this.FindFunction("OnToggle", true);
@@ -148,9 +125,6 @@ public partial class RLiftBrakeSwitch : BmSDK.BmGame.RInteractableItem, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_ChangeLight;
-    /// <summary>
-    /// Function: ChangeLight
-    /// </summary>
     public unsafe virtual void ChangeLight(bool bNewState)
     {
         if (__fn_ChangeLight?.IsValid != true) __fn_ChangeLight = this.FindFunction("ChangeLight", true);
@@ -162,9 +136,6 @@ public partial class RLiftBrakeSwitch : BmSDK.BmGame.RInteractableItem, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_TurnOn;
-    /// <summary>
-    /// Function: TurnOn
-    /// </summary>
     public unsafe virtual void TurnOn()
     {
         if (__fn_TurnOn?.IsValid != true) __fn_TurnOn = this.FindFunction("TurnOn", true);
@@ -175,9 +146,6 @@ public partial class RLiftBrakeSwitch : BmSDK.BmGame.RInteractableItem, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_TurnOff;
-    /// <summary>
-    /// Function: TurnOff
-    /// </summary>
     public unsafe virtual void TurnOff()
     {
         if (__fn_TurnOff?.IsValid != true) __fn_TurnOff = this.FindFunction("TurnOff", true);
@@ -187,63 +155,42 @@ public partial class RLiftBrakeSwitch : BmSDK.BmGame.RInteractableItem, BmSDK.IG
         return;
     }
 
-    /// <summary>
-    /// FloatProperty: TimeTillReset
-    /// </summary>
     public unsafe float TimeTillReset
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 568); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 568); }
     }
 
-    /// <summary>
-    /// BoolProperty: bLightOn
-    /// </summary>
     public unsafe bool bLightOn
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 572) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 572); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 572); }
     }
 
-    /// <summary>
-    /// BoolProperty: bBatarangTurnsOff
-    /// </summary>
     public unsafe bool bBatarangTurnsOff
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 572) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 572); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 572); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAllowUseWhenDeactive
-    /// </summary>
     public unsafe bool bAllowUseWhenDeactive
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 572) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 572); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 572); }
     }
 
-    /// <summary>
-    /// ObjectProperty: LightMat
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInstanceConstant LightMat
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInstanceConstant>(Ptr + 576); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 576); }
     }
 
-    /// <summary>
-    /// ComponentProperty: UsedStateMesh
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent UsedStateMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMeshComponent>(Ptr + 580); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 580); }
     }
 
-    /// <summary>
-    /// ComponentProperty: LightEnvironment
-    /// </summary>
     public unsafe BmSDK.Engine.DynamicLightEnvironmentComponent LightEnvironment
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.DynamicLightEnvironmentComponent>(Ptr + 584); }

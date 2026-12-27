@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionSphereMask<br/>
-/// (size = 156)
-/// (flags = 134217874)
-/// </summary>
 public partial class MaterialExpressionSphereMask : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,19 +71,19 @@ public partial class MaterialExpressionSphereMask : BmSDK.Engine.MaterialExpress
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: A
+    /// 1 to 4 dimensional vector, should be the same type as B
     /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput A
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 92);
 
     /// <summary>
-    /// StructProperty: B
+    /// 1 to 4 dimensional vector, should be the same type as A
     /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput B
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 120);
 
     /// <summary>
-    /// FloatProperty: AttenuationRadius
+    /// in the units that A and B are measured
     /// </summary>
     public unsafe float AttenuationRadius
     {
@@ -100,7 +92,7 @@ public partial class MaterialExpressionSphereMask : BmSDK.Engine.MaterialExpress
     }
 
     /// <summary>
-    /// FloatProperty: HardnessPercent
+    /// in percent 0%..100%
     /// </summary>
     public unsafe float HardnessPercent
     {

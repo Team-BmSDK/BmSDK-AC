@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMCameraEmitterBloodSplat<br/>
-/// (size = 456)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMCameraEmitterBloodSplat : BmSDK.BmGame.RBMCameraEmitter, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMBehaviour_FenceJump<br/>
-/// (size = 440)
-/// (flags = 8210)
-/// </summary>
 public partial class RBMBehaviour_FenceJump : BmSDK.BmGame.RBMBehaviour, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMBehaviour_FenceJump : BmSDK.BmGame.RBMBehaviour, BmSDK.I
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetThoughts;
-    /// <summary>
-    /// Function: GetThoughts
-    /// </summary>
     public unsafe override void GetThoughts(out BmSDK.TArray<BmSDK.Engine.Actor.FThought> ThoughtList)
     {
         if (__name_GetThoughts.Index == 0) __name_GetThoughts = new("GetThoughts");
@@ -93,9 +82,6 @@ public partial class RBMBehaviour_FenceJump : BmSDK.BmGame.RBMBehaviour, BmSDK.I
     }
 
     private static BmSDK.FName __name_CanCheckFalling;
-    /// <summary>
-    /// Function: CanCheckFalling
-    /// </summary>
     public unsafe override bool CanCheckFalling()
     {
         if (__name_CanCheckFalling.Index == 0) __name_CanCheckFalling = new("CanCheckFalling");
@@ -106,9 +92,6 @@ public partial class RBMBehaviour_FenceJump : BmSDK.BmGame.RBMBehaviour, BmSDK.I
     }
 
     private static BmSDK.FName __name_OnDeactivate;
-    /// <summary>
-    /// Function: OnDeactivate
-    /// </summary>
     public unsafe override void OnDeactivate()
     {
         if (__name_OnDeactivate.Index == 0) __name_OnDeactivate = new("OnDeactivate");
@@ -119,9 +102,6 @@ public partial class RBMBehaviour_FenceJump : BmSDK.BmGame.RBMBehaviour, BmSDK.I
     }
 
     private static BmSDK.Function __fn_CheckPawnsBelow;
-    /// <summary>
-    /// Function: CheckPawnsBelow
-    /// </summary>
     public unsafe virtual void CheckPawnsBelow()
     {
         if (__fn_CheckPawnsBelow?.IsValid != true) __fn_CheckPawnsBelow = this.FindFunction("CheckPawnsBelow", true);
@@ -132,9 +112,6 @@ public partial class RBMBehaviour_FenceJump : BmSDK.BmGame.RBMBehaviour, BmSDK.I
     }
 
     private static BmSDK.Function __fn_KnockBackPawn;
-    /// <summary>
-    /// Function: KnockBackPawn
-    /// </summary>
     public unsafe virtual void KnockBackPawn(BmSDK.BmGame.RPawnCombat TestPawn)
     {
         if (__fn_KnockBackPawn?.IsValid != true) __fn_KnockBackPawn = this.FindFunction("KnockBackPawn", true);
@@ -146,9 +123,6 @@ public partial class RBMBehaviour_FenceJump : BmSDK.BmGame.RBMBehaviour, BmSDK.I
     }
 
     private static BmSDK.Function __fn_WillLandOnPawn;
-    /// <summary>
-    /// Function: WillLandOnPawn
-    /// </summary>
     public unsafe virtual bool WillLandOnPawn(BmSDK.BmGame.RPawn TestPawn)
     {
         if (__fn_WillLandOnPawn?.IsValid != true) __fn_WillLandOnPawn = this.FindFunction("WillLandOnPawn", true);
@@ -160,9 +134,6 @@ public partial class RBMBehaviour_FenceJump : BmSDK.BmGame.RBMBehaviour, BmSDK.I
     }
 
     private static BmSDK.Function __fn_StartTraversal;
-    /// <summary>
-    /// Function: StartTraversal
-    /// </summary>
     public unsafe virtual void StartTraversal(int NewJumpType, System.Numerics.Vector3 NewJumpDirection, System.Numerics.Vector3 NewJumpLocation)
     {
         if (__fn_StartTraversal?.IsValid != true) __fn_StartTraversal = this.FindFunction("StartTraversal", true);
@@ -176,9 +147,6 @@ public partial class RBMBehaviour_FenceJump : BmSDK.BmGame.RBMBehaviour, BmSDK.I
     }
 
     private static BmSDK.Function __fn_GetJumpType;
-    /// <summary>
-    /// Function: GetJumpType
-    /// </summary>
     public unsafe virtual BmSDK.FName GetJumpType()
     {
         if (__fn_GetJumpType?.IsValid != true) __fn_GetJumpType = this.FindFunction("GetJumpType", true);
@@ -188,54 +156,33 @@ public partial class RBMBehaviour_FenceJump : BmSDK.BmGame.RBMBehaviour, BmSDK.I
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// IntProperty: JumpType
-    /// </summary>
     public unsafe int JumpType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 396); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 396); }
     }
 
-    /// <summary>
-    /// StructProperty: JumpDirection
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 JumpDirection
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 400);
 
-    /// <summary>
-    /// StructProperty: JumpLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 JumpLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 412);
 
-    /// <summary>
-    /// StructProperty: JumpAnim
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId JumpAnim
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 424);
 
-    /// <summary>
-    /// BoolProperty: bCheckPawnsBelow
-    /// </summary>
     public unsafe bool bCheckPawnsBelow
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 428); }
     }
 
-    /// <summary>
-    /// ObjectProperty: InstigaterHandle
-    /// </summary>
     public unsafe BmSDK.BmGame.RNavigationHandle InstigaterHandle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RNavigationHandle>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// ObjectProperty: InstigaterNode
-    /// </summary>
     public unsafe BmSDK.Engine.PathNode InstigaterNode
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PathNode>(Ptr + 436); }

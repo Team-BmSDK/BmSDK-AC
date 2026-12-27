@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: ApexComponentBase<br/>
-/// (size = 436)
-/// (flags = 2290094226)
+/// PhysX APEX integration. Component Base
 /// </summary>
 public partial class ApexComponentBase : BmSDK.Engine.MeshComponent, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class ApexComponentBase : BmSDK.Engine.MeshComponent, BmSDK.IGame
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: ComponentBaseResources
+    /// This component's index buffer.
     /// </summary>
     public unsafe System.IntPtr ComponentBaseResources
     {
@@ -88,29 +83,20 @@ public partial class ApexComponentBase : BmSDK.Engine.MeshComponent, BmSDK.IGame
     }
 
     /// <summary>
-    /// StructProperty: ReleaseResourcesFence
+    /// A fence used to track when the rendering thread has released the component's resources.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FRenderCommandFence_Mirror ReleaseResourcesFence
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FRenderCommandFence_Mirror>(Ptr + 420);
 
-    /// <summary>
-    /// ObjectProperty: Asset
-    /// </summary>
     public unsafe BmSDK.Engine.ApexAsset Asset
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ApexAsset>(Ptr + 424); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 424); }
     }
 
-    /// <summary>
-    /// StructProperty: WireframeColor
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FColor WireframeColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 428);
 
-    /// <summary>
-    /// BoolProperty: bAssetChanged
-    /// </summary>
     public unsafe bool bAssetChanged
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 432) & 1) != 0; }

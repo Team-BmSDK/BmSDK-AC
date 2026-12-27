@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqAct_SetSkelControlTarget<br/>
-/// (size = 224)
-/// (flags = 8210)
-/// </summary>
 public partial class SeqAct_SetSkelControlTarget : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class SeqAct_SetSkelControlTarget : BmSDK.Engine.SequenceAction, 
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// NameProperty: SkelControlName
+    /// Name of SkelControl to set target of
     /// </summary>
     public unsafe BmSDK.FName SkelControlName
     {
@@ -88,7 +80,7 @@ public partial class SeqAct_SetSkelControlTarget : BmSDK.Engine.SequenceAction, 
     }
 
     /// <summary>
-    /// ArrayProperty: TargetActors
+    /// List of objects to call the handler function on
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.GameObject> TargetActors
     {

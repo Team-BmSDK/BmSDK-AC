@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMBehaviour_HarleyWalkAroundBats<br/>
-/// (size = 444)
-/// (flags = 8210)
-/// </summary>
 public partial class RBMBehaviour_HarleyWalkAroundBats : BmSDK.BmGame.RBMBehaviour, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMBehaviour_HarleyWalkAroundBats : BmSDK.BmGame.RBMBehavio
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RBMBehaviour_HarleyWalkAroundBats : BmSDK.BmGame.RBMBehavio
     }
 
     private static BmSDK.FName __name_CanLookAtPlayer;
-    /// <summary>
-    /// Function: CanLookAtPlayer
-    /// </summary>
     public unsafe override bool CanLookAtPlayer()
     {
         if (__name_CanLookAtPlayer.Index == 0) __name_CanLookAtPlayer = new("CanLookAtPlayer");
@@ -105,9 +91,6 @@ public partial class RBMBehaviour_HarleyWalkAroundBats : BmSDK.BmGame.RBMBehavio
     }
 
     private static BmSDK.FName __name_Update;
-    /// <summary>
-    /// Function: Update
-    /// </summary>
     public unsafe override bool Update(float DeltaTime)
     {
         if (__name_Update.Index == 0) __name_Update = new("Update");
@@ -119,9 +102,6 @@ public partial class RBMBehaviour_HarleyWalkAroundBats : BmSDK.BmGame.RBMBehavio
     }
 
     private static BmSDK.Function __fn_Repath;
-    /// <summary>
-    /// Function: Repath
-    /// </summary>
     public unsafe virtual void Repath()
     {
         if (__fn_Repath?.IsValid != true) __fn_Repath = this.FindFunction("Repath", true);
@@ -132,9 +112,6 @@ public partial class RBMBehaviour_HarleyWalkAroundBats : BmSDK.BmGame.RBMBehavio
     }
 
     private static BmSDK.Function __fn_GetTargetLocation;
-    /// <summary>
-    /// Function: GetTargetLocation
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetTargetLocation()
     {
         if (__fn_GetTargetLocation?.IsValid != true) __fn_GetTargetLocation = this.FindFunction("GetTargetLocation", true);
@@ -145,9 +122,6 @@ public partial class RBMBehaviour_HarleyWalkAroundBats : BmSDK.BmGame.RBMBehavio
     }
 
     private static BmSDK.Function __fn_CloseToTargetOrBatmanMoved;
-    /// <summary>
-    /// Function: CloseToTargetOrBatmanMoved
-    /// </summary>
     public unsafe virtual void CloseToTargetOrBatmanMoved()
     {
         if (__fn_CloseToTargetOrBatmanMoved?.IsValid != true) __fn_CloseToTargetOrBatmanMoved = this.FindFunction("CloseToTargetOrBatmanMoved", true);
@@ -158,9 +132,6 @@ public partial class RBMBehaviour_HarleyWalkAroundBats : BmSDK.BmGame.RBMBehavio
     }
 
     private static BmSDK.FName __name_OnDeactivate;
-    /// <summary>
-    /// Function: OnDeactivate
-    /// </summary>
     public unsafe override void OnDeactivate()
     {
         if (__name_OnDeactivate.Index == 0) __name_OnDeactivate = new("OnDeactivate");
@@ -171,9 +142,6 @@ public partial class RBMBehaviour_HarleyWalkAroundBats : BmSDK.BmGame.RBMBehavio
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -183,96 +151,63 @@ public partial class RBMBehaviour_HarleyWalkAroundBats : BmSDK.BmGame.RBMBehavio
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: RPC
-    /// </summary>
     public unsafe BmSDK.BmGame.RPlayerController RPC
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPlayerController>(Ptr + 396); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 396); }
     }
 
-    /// <summary>
-    /// StructProperty: TargetLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 TargetLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 400);
 
-    /// <summary>
-    /// BoolProperty: bWalkingClockwise
-    /// </summary>
     public unsafe bool bWalkingClockwise
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 412) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 412); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 412); }
     }
 
-    /// <summary>
-    /// BoolProperty: bFirstPathSet
-    /// </summary>
     public unsafe bool bFirstPathSet
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 412) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 412); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 412); }
     }
 
-    /// <summary>
-    /// BoolProperty: bFirstAimSet
-    /// </summary>
     public unsafe bool bFirstAimSet
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 412) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 412); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 412); }
     }
 
-    /// <summary>
-    /// FloatProperty: DistanceToWalkAt
-    /// </summary>
     public unsafe float DistanceToWalkAt
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 416); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 416); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeTillFirstWalk
-    /// </summary>
     public unsafe float TimeTillFirstWalk
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 420); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 420); }
     }
 
-    /// <summary>
-    /// FloatProperty: CurrentTimeTillFirstWalk
-    /// </summary>
     public unsafe float CurrentTimeTillFirstWalk
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 424); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 424); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeForFaceAt
-    /// </summary>
     public unsafe float TimeForFaceAt
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// FloatProperty: CurrentTimeForFaceAt
-    /// </summary>
     public unsafe float CurrentTimeForFaceAt
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// NameProperty: TurnSlowTransition
-    /// </summary>
     public unsafe BmSDK.FName TurnSlowTransition
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 436); }

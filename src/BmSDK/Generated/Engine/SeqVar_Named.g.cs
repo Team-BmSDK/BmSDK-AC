@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqVar_Named<br/>
-/// (size = 144)
-/// (flags = 134217874)
-/// </summary>
 public partial class SeqVar_Named : BmSDK.Engine.SequenceVariable, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class SeqVar_Named : BmSDK.Engine.SequenceVariable, BmSDK.IGameOb
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ClassProperty: ExpectedType
+    /// Class that this variable will act as. Set automatically when connected to a SequenceOp variable connector.
     /// </summary>
     public unsafe BmSDK.Class ExpectedType
     {
@@ -88,7 +80,7 @@ public partial class SeqVar_Named : BmSDK.Engine.SequenceVariable, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// NameProperty: FindVarName
+    /// Will search entire level's sequences (ie all subsequences) to find a variable whose VarName matches FindVarName.
     /// </summary>
     public unsafe BmSDK.FName FindVarName
     {
@@ -97,7 +89,7 @@ public partial class SeqVar_Named : BmSDK.Engine.SequenceVariable, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: bStatusIsOk
+    /// For use in Kismet, to indicate if this variable is ok. Updated in UpdateStatus.
     /// </summary>
     public unsafe bool bStatusIsOk
     {

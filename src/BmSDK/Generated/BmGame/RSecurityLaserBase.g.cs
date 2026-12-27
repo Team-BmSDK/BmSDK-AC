@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSecurityLaserBase<br/>
-/// (size = 476)
-/// (flags = 142606482)
-/// </summary>
 public partial class RSecurityLaserBase : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSecurityLaserBase : BmSDK.Engine.Actor, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_SuccessfullyDisrupted;
-    /// <summary>
-    /// Function: SuccessfullyDisrupted
-    /// </summary>
     public unsafe virtual void SuccessfullyDisrupted()
     {
         if (__name_SuccessfullyDisrupted.Index == 0) __name_SuccessfullyDisrupted = new("SuccessfullyDisrupted");
@@ -91,87 +80,57 @@ public partial class RSecurityLaserBase : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// ComponentProperty: EndMesh1
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent EndMesh1
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMeshComponent>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// ComponentProperty: EndMesh2
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent EndMesh2
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMeshComponent>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// ComponentProperty: Lasers
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystemComponent Lasers
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystemComponent>(Ptr + 436); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 436); }
     }
 
-    /// <summary>
-    /// FloatProperty: EndMeshTranslation
-    /// </summary>
     public unsafe float EndMeshTranslation
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 440); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 440); }
     }
 
-    /// <summary>
-    /// StructProperty: InvestigateOffset
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 InvestigateOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 444);
 
-    /// <summary>
-    /// ComponentProperty: Glow1
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystemComponent Glow1
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystemComponent>(Ptr + 456); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 456); }
     }
 
-    /// <summary>
-    /// ComponentProperty: Glow2
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystemComponent Glow2
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystemComponent>(Ptr + 460); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 460); }
     }
 
-    /// <summary>
-    /// ComponentProperty: PlayerDetector
-    /// </summary>
     public unsafe BmSDK.BmGame.RAggGeomCollisionComponent PlayerDetector
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAggGeomCollisionComponent>(Ptr + 464); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 464); }
     }
 
-    /// <summary>
-    /// FloatProperty: CollisionDepth
-    /// </summary>
     public unsafe float CollisionDepth
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 468); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 468); }
     }
 
-    /// <summary>
-    /// FloatProperty: CollisionHeight
-    /// </summary>
     public unsafe float CollisionHeight
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 472); }

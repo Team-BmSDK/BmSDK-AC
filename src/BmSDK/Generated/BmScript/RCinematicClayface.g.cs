@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RCinematicClayface<br/>
-/// (size = 588)
-/// (flags = 8389138)
-/// </summary>
 public partial class RCinematicClayface : BmSDK.BmGame.RCinematicActor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,18 +70,12 @@ public partial class RCinematicClayface : BmSDK.BmGame.RCinematicActor, BmSDK.IG
         where TComponent : class, Framework.IScriptComponent<RCinematicClayface>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ComponentProperty: LeftArmMesh
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMeshComponent LeftArmMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMeshComponent>(Ptr + 580); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 580); }
     }
 
-    /// <summary>
-    /// ComponentProperty: RightArmMesh
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMeshComponent RightArmMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMeshComponent>(Ptr + 584); }

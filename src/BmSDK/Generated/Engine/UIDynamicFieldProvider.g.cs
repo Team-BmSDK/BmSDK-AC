@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: UIDynamicFieldProvider<br/>
-/// (size = 76)
-/// (flags = 134218898)
-/// </summary>
 public partial class UIDynamicFieldProvider : BmSDK.Engine.UIDataProvider, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

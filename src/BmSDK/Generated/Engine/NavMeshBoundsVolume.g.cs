@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: NavMeshBoundsVolume<br/>
-/// (size = 472)
-/// (flags = 8389138)
+/// this volume only blocks the path builder - it has no gameplay collision
 /// </summary>
 public partial class NavMeshBoundsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
 {

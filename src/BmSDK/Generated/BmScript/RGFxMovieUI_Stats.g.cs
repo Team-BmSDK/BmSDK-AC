@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RGFxMovieUI_Stats<br/>
-/// (size = 680)
-/// (flags = 18)
-/// </summary>
 public partial class RGFxMovieUI_Stats : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RGFxMovieUI_Stats : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGameOb
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetGameplayStat;
-    /// <summary>
-    /// Function: GetGameplayStat
-    /// </summary>
     public unsafe virtual float GetGameplayStat(BmSDK.BmGame.RPersistentShared.EGameplayStats Id)
     {
         if (__fn_GetGameplayStat?.IsValid != true) __fn_GetGameplayStat = this.FindFunction("GetGameplayStat", true);
@@ -93,9 +82,6 @@ public partial class RGFxMovieUI_Stats : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGameOb
     }
 
     private static BmSDK.Function __fn_FetchCurrentProfileData;
-    /// <summary>
-    /// Function: FetchCurrentProfileData
-    /// </summary>
     public unsafe virtual int FetchCurrentProfileData(BmSDK.FString TargetPathFull)
     {
         if (__fn_FetchCurrentProfileData?.IsValid != true) __fn_FetchCurrentProfileData = this.FindFunction("FetchCurrentProfileData", true);
@@ -107,9 +93,6 @@ public partial class RGFxMovieUI_Stats : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGameOb
     }
 
     private static BmSDK.Function __fn_GetCurrentPercentage;
-    /// <summary>
-    /// Function: GetCurrentPercentage
-    /// </summary>
     public unsafe virtual int GetCurrentPercentage()
     {
         if (__fn_GetCurrentPercentage?.IsValid != true) __fn_GetCurrentPercentage = this.FindFunction("GetCurrentPercentage", true);
@@ -120,9 +103,6 @@ public partial class RGFxMovieUI_Stats : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGameOb
     }
 
     private static BmSDK.Function __fn_FetchNickname;
-    /// <summary>
-    /// Function: FetchNickname
-    /// </summary>
     public unsafe virtual BmSDK.FString FetchNickname()
     {
         if (__fn_FetchNickname?.IsValid != true) __fn_FetchNickname = this.FindFunction("FetchNickname", true);
@@ -133,9 +113,6 @@ public partial class RGFxMovieUI_Stats : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGameOb
     }
 
     private static BmSDK.Function __fn_GetCatwomanTitle;
-    /// <summary>
-    /// Function: GetCatwomanTitle
-    /// </summary>
     public unsafe virtual BmSDK.FString GetCatwomanTitle()
     {
         if (__fn_GetCatwomanTitle?.IsValid != true) __fn_GetCatwomanTitle = this.FindFunction("GetCatwomanTitle", true);
@@ -146,9 +123,6 @@ public partial class RGFxMovieUI_Stats : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGameOb
     }
 
     private static BmSDK.Function __fn_FetchStat;
-    /// <summary>
-    /// Function: FetchStat
-    /// </summary>
     public unsafe virtual BmSDK.FString FetchStat(bool bPlus, BmSDK.BmGame.RPersistentShared.EPercentData StatId)
     {
         if (__fn_FetchStat?.IsValid != true) __fn_FetchStat = this.FindFunction("FetchStat", true);
@@ -161,9 +135,6 @@ public partial class RGFxMovieUI_Stats : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGameOb
     }
 
     private static BmSDK.Function __fn_FetchStat_Label;
-    /// <summary>
-    /// Function: FetchStat_Label
-    /// </summary>
     public unsafe virtual BmSDK.FString FetchStat_Label(int StatId)
     {
         if (__fn_FetchStat_Label?.IsValid != true) __fn_FetchStat_Label = this.FindFunction("FetchStat_Label", true);
@@ -175,9 +146,6 @@ public partial class RGFxMovieUI_Stats : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGameOb
     }
 
     private static BmSDK.Function __fn_IsCharacterPresent;
-    /// <summary>
-    /// Function: IsCharacterPresent
-    /// </summary>
     public unsafe virtual bool IsCharacterPresent(BmSDK.FString CharName)
     {
         if (__fn_IsCharacterPresent?.IsValid != true) __fn_IsCharacterPresent = this.FindFunction("IsCharacterPresent", true);
@@ -189,9 +157,6 @@ public partial class RGFxMovieUI_Stats : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGameOb
     }
 
     private static BmSDK.Function __fn_IsStoryPresent;
-    /// <summary>
-    /// Function: IsStoryPresent
-    /// </summary>
     public unsafe virtual bool IsStoryPresent(int Id)
     {
         if (__fn_IsStoryPresent?.IsValid != true) __fn_IsStoryPresent = this.FindFunction("IsStoryPresent", true);
@@ -203,9 +168,6 @@ public partial class RGFxMovieUI_Stats : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGameOb
     }
 
     private static BmSDK.Function __fn_GetStoryCount;
-    /// <summary>
-    /// Function: GetStoryCount
-    /// </summary>
     public unsafe virtual int GetStoryCount()
     {
         if (__fn_GetStoryCount?.IsValid != true) __fn_GetStoryCount = this.FindFunction("GetStoryCount", true);
@@ -216,9 +178,6 @@ public partial class RGFxMovieUI_Stats : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGameOb
     }
 
     private static BmSDK.FName __name_SetupScreenPrompts;
-    /// <summary>
-    /// Function: SetupScreenPrompts
-    /// </summary>
     public unsafe override void SetupScreenPrompts()
     {
         if (__name_SetupScreenPrompts.Index == 0) __name_SetupScreenPrompts = new("SetupScreenPrompts");
@@ -229,9 +188,6 @@ public partial class RGFxMovieUI_Stats : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGameOb
     }
 
     private static BmSDK.FName __name_Init;
-    /// <summary>
-    /// Function: Init
-    /// </summary>
     public unsafe override void Init(BmSDK.Engine.LocalPlayer LocPlay = default)
     {
         if (__name_Init.Index == 0) __name_Init = new("Init");
@@ -243,9 +199,6 @@ public partial class RGFxMovieUI_Stats : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGameOb
     }
 
     private static BmSDK.Function __fn_SetTrophyCount;
-    /// <summary>
-    /// Function: SetTrophyCount
-    /// </summary>
     public unsafe virtual void SetTrophyCount()
     {
         if (__fn_SetTrophyCount?.IsValid != true) __fn_SetTrophyCount = this.FindFunction("SetTrophyCount", true);
@@ -255,45 +208,30 @@ public partial class RGFxMovieUI_Stats : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGameOb
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bPlusUnlocked
-    /// </summary>
     public unsafe bool bPlusUnlocked
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 660) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 660); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 660); }
     }
 
-    /// <summary>
-    /// IntProperty: TotalTrophies
-    /// </summary>
     public unsafe int TotalTrophies
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 664); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 664); }
     }
 
-    /// <summary>
-    /// IntProperty: UpgradePointsTotal
-    /// </summary>
     public unsafe int UpgradePointsTotal
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 668); }
     }
 
-    /// <summary>
-    /// IntProperty: UpgradePointsTotalBatman
-    /// </summary>
     public unsafe int UpgradePointsTotalBatman
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 672); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 672); }
     }
 
-    /// <summary>
-    /// IntProperty: UpgradePointsTotalCatwoman
-    /// </summary>
     public unsafe int UpgradePointsTotalCatwoman
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 676); }

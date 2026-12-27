@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ParticleModuleLifetime<br/>
-/// (size = 84)
-/// (flags = 142610578)
-/// </summary>
 public partial class ParticleModuleLifetime : BmSDK.Engine.ParticleModuleLifetimeBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class ParticleModuleLifetime : BmSDK.Engine.ParticleModuleLifetim
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: Lifetime
+    /// The lifetime of the particle, in seconds. Retrieved using the EmitterTime at the spawn of the particle.
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat Lifetime
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 56);

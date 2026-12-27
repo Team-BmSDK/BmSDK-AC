@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAudioPoint<br/>
-/// (size = 516)
-/// (flags = 142606994)
-/// </summary>
 public partial class RAudioPoint : BmSDK.Engine.StaticMeshActor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RAudioPoint : BmSDK.Engine.StaticMeshActor, BmSDK.IGameObje
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_TakeDamage;
-    /// <summary>
-    /// Function: TakeDamage
-    /// </summary>
     public unsafe override void TakeDamage(int Damage, BmSDK.Engine.Controller InstigatedBy, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 Momentum, BmSDK.Class DamageType, BmSDK.Engine.Actor.FTraceHitInfo HitInfo = default, BmSDK.Engine.Actor DamageCauser = default)
     {
         if (__name_TakeDamage.Index == 0) __name_TakeDamage = new("TakeDamage");
@@ -99,9 +88,6 @@ public partial class RAudioPoint : BmSDK.Engine.StaticMeshActor, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_ResetPosition;
-    /// <summary>
-    /// Function: ResetPosition
-    /// </summary>
     public unsafe virtual void ResetPosition()
     {
         if (__fn_ResetPosition?.IsValid != true) __fn_ResetPosition = this.FindFunction("ResetPosition", true);
@@ -112,9 +98,6 @@ public partial class RAudioPoint : BmSDK.Engine.StaticMeshActor, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float dt)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -126,9 +109,6 @@ public partial class RAudioPoint : BmSDK.Engine.StaticMeshActor, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_DoSpeech;
-    /// <summary>
-    /// Function: DoSpeech
-    /// </summary>
     public unsafe virtual void DoSpeech()
     {
         if (__fn_DoSpeech?.IsValid != true) __fn_DoSpeech = this.FindFunction("DoSpeech", true);
@@ -139,9 +119,6 @@ public partial class RAudioPoint : BmSDK.Engine.StaticMeshActor, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_AkOnVocalFinished;
-    /// <summary>
-    /// Function: AkOnVocalFinished
-    /// </summary>
     public unsafe virtual void AkOnVocalFinished(int CallbackFlags, BmSDK.Engine.AkWwise.FAkSoundHandle SoundHandle, int MarkerID)
     {
         if (__fn_AkOnVocalFinished?.IsValid != true) __fn_AkOnVocalFinished = this.FindFunction("AkOnVocalFinished", true);
@@ -155,9 +132,6 @@ public partial class RAudioPoint : BmSDK.Engine.StaticMeshActor, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_StartSpeech;
-    /// <summary>
-    /// Function: StartSpeech
-    /// </summary>
     public unsafe virtual void StartSpeech()
     {
         if (__fn_StartSpeech?.IsValid != true) __fn_StartSpeech = this.FindFunction("StartSpeech", true);
@@ -168,9 +142,6 @@ public partial class RAudioPoint : BmSDK.Engine.StaticMeshActor, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_StartBong;
-    /// <summary>
-    /// Function: StartBong
-    /// </summary>
     public unsafe virtual void StartBong()
     {
         if (__fn_StartBong?.IsValid != true) __fn_StartBong = this.FindFunction("StartBong", true);
@@ -181,9 +152,6 @@ public partial class RAudioPoint : BmSDK.Engine.StaticMeshActor, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_PlayBingBong;
-    /// <summary>
-    /// Function: PlayBingBong
-    /// </summary>
     public unsafe virtual void PlayBingBong(float delayTime, BmSDK.Engine.AkEvent BingEvent)
     {
         if (__fn_PlayBingBong?.IsValid != true) __fn_PlayBingBong = this.FindFunction("PlayBingBong", true);
@@ -196,9 +164,6 @@ public partial class RAudioPoint : BmSDK.Engine.StaticMeshActor, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_StopSpeech;
-    /// <summary>
-    /// Function: StopSpeech
-    /// </summary>
     public unsafe virtual void StopSpeech()
     {
         if (__fn_StopSpeech?.IsValid != true) __fn_StopSpeech = this.FindFunction("StopSpeech", true);
@@ -209,9 +174,6 @@ public partial class RAudioPoint : BmSDK.Engine.StaticMeshActor, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_PlaySpeakerSpeech;
-    /// <summary>
-    /// Function: PlaySpeakerSpeech
-    /// </summary>
     public unsafe virtual void PlaySpeakerSpeech(BmSDK.Engine.RDialogueEvent DialogueEvent, float delayTime)
     {
         if (__fn_PlaySpeakerSpeech?.IsValid != true) __fn_PlaySpeakerSpeech = this.FindFunction("PlaySpeakerSpeech", true);
@@ -224,9 +186,6 @@ public partial class RAudioPoint : BmSDK.Engine.StaticMeshActor, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_StartBackgroundMusic;
-    /// <summary>
-    /// Function: StartBackgroundMusic
-    /// </summary>
     public unsafe virtual void StartBackgroundMusic()
     {
         if (__name_StartBackgroundMusic.Index == 0) __name_StartBackgroundMusic = new("StartBackgroundMusic");
@@ -237,9 +196,6 @@ public partial class RAudioPoint : BmSDK.Engine.StaticMeshActor, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_Occlude;
-    /// <summary>
-    /// Function: Occlude
-    /// </summary>
     public unsafe virtual void Occlude(bool bOcclude)
     {
         if (__name_Occlude.Index == 0) __name_Occlude = new("Occlude");
@@ -251,9 +207,6 @@ public partial class RAudioPoint : BmSDK.Engine.StaticMeshActor, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_StopBackgroundMusic;
-    /// <summary>
-    /// Function: StopBackgroundMusic
-    /// </summary>
     public unsafe virtual void StopBackgroundMusic()
     {
         if (__name_StopBackgroundMusic.Index == 0) __name_StopBackgroundMusic = new("StopBackgroundMusic");
@@ -264,9 +217,6 @@ public partial class RAudioPoint : BmSDK.Engine.StaticMeshActor, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_SetBackgroundMusic;
-    /// <summary>
-    /// Function: SetBackgroundMusic
-    /// </summary>
     public unsafe virtual void SetBackgroundMusic(BmSDK.Engine.AkEvent BackgroundMusicEvent, bool StartMusic)
     {
         if (__fn_SetBackgroundMusic?.IsValid != true) __fn_SetBackgroundMusic = this.FindFunction("SetBackgroundMusic", true);
@@ -279,9 +229,6 @@ public partial class RAudioPoint : BmSDK.Engine.StaticMeshActor, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -292,9 +239,6 @@ public partial class RAudioPoint : BmSDK.Engine.StaticMeshActor, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_OverrideAkComponentDefaults;
-    /// <summary>
-    /// Function: OverrideAkComponentDefaults
-    /// </summary>
     public unsafe override void OverrideAkComponentDefaults(BmSDK.Engine.AkComponent akComp)
     {
         if (__name_OverrideAkComponentDefaults.Index == 0) __name_OverrideAkComponentDefaults = new("OverrideAkComponentDefaults");
@@ -312,156 +256,102 @@ public partial class RAudioPoint : BmSDK.Engine.StaticMeshActor, BmSDK.IGameObje
         return;
     }
 
-    /// <summary>
-    /// StructProperty: SpeechHandle
-    /// </summary>
     public unsafe ref BmSDK.Engine.AkWwise.FAkSoundHandle SpeechHandle
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.AkWwise.FAkSoundHandle>(Ptr + 440);
 
-    /// <summary>
-    /// ObjectProperty: StoredDialogueEvent
-    /// </summary>
     public unsafe BmSDK.Engine.RDialogueEvent StoredDialogueEvent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RDialogueEvent>(Ptr + 452); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
 
-    /// <summary>
-    /// FloatProperty: BackgroundMusicDelayTime_ms
-    /// </summary>
     public unsafe float BackgroundMusicDelayTime_ms
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 456); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 456); }
     }
 
-    /// <summary>
-    /// FloatProperty: StoredDelay
-    /// </summary>
     public unsafe float StoredDelay
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 460); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 460); }
     }
 
-    /// <summary>
-    /// FloatProperty: StoredBongDelay
-    /// </summary>
     public unsafe float StoredBongDelay
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 464); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 464); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDontMoveCloser
-    /// </summary>
     public unsafe bool bDontMoveCloser
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 468) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 468); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 468); }
     }
 
-    /// <summary>
-    /// BoolProperty: nextFrame
-    /// </summary>
     public unsafe bool nextFrame
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 468) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 468); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 468); }
     }
 
-    /// <summary>
-    /// BoolProperty: bTalking
-    /// </summary>
     public unsafe bool bTalking
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 468) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 468); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 468); }
     }
 
-    /// <summary>
-    /// BoolProperty: bBroken
-    /// </summary>
     public unsafe bool bBroken
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 468) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 468); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 468); }
     }
 
-    /// <summary>
-    /// FloatProperty: cachedDistance
-    /// </summary>
     public unsafe float cachedDistance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 472); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 472); }
     }
 
-    /// <summary>
-    /// StructProperty: storedLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 storedLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 476);
 
-    /// <summary>
-    /// FloatProperty: setV
-    /// </summary>
     public unsafe float setV
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 488); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 488); }
     }
 
-    /// <summary>
-    /// FloatProperty: oldSetV
-    /// </summary>
     public unsafe float oldSetV
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 492); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 492); }
     }
 
-    /// <summary>
-    /// ObjectProperty: BrokenStaticMesh
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMesh BrokenStaticMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMesh>(Ptr + 496); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 496); }
     }
 
-    /// <summary>
-    /// ObjectProperty: BrokenSoundEffect
-    /// </summary>
     public unsafe BmSDK.Engine.AkEvent BrokenSoundEffect
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 500); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 500); }
     }
 
-    /// <summary>
-    /// ObjectProperty: BrokenParticleEffect
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystem BrokenParticleEffect
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystem>(Ptr + 504); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 504); }
     }
 
-    /// <summary>
-    /// ComponentProperty: PointSourceSprite
-    /// </summary>
     public unsafe BmSDK.Engine.SpriteComponent PointSourceSprite
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SpriteComponent>(Ptr + 508); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 508); }
     }
 
-    /// <summary>
-    /// ObjectProperty: StoredBing
-    /// </summary>
     public unsafe BmSDK.Engine.AkEvent StoredBing
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 512); }

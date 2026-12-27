@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: ReachSpec<br/>
-/// (size = 104)
-/// (flags = 134217874)
+/// A Reachspec describes the reachability requirements between two NavigationPoints
 /// </summary>
 public partial class ReachSpec : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class ReachSpec : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: NavOctreeObject
+    /// pointer to object in navigation octree
     /// </summary>
     public unsafe System.IntPtr NavOctreeObject
     {
@@ -87,9 +82,6 @@ public partial class ReachSpec : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// IntProperty: Distance
-    /// </summary>
     public unsafe int Distance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48); }
@@ -97,13 +89,13 @@ public partial class ReachSpec : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: Direction
+    /// only valid when both start/end are static
     /// </summary>
     public unsafe ref System.Numerics.Vector3 Direction
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 52);
 
     /// <summary>
-    /// ObjectProperty: Start
+    /// navigationpoint at start of this path
     /// </summary>
     public unsafe BmSDK.Engine.NavigationPoint Start
     {
@@ -111,24 +103,15 @@ public partial class ReachSpec : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 64); }
     }
 
-    /// <summary>
-    /// StructProperty: End
-    /// </summary>
     public unsafe ref BmSDK.Engine.Actor.FActorReference End
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.Actor.FActorReference>(Ptr + 68);
 
-    /// <summary>
-    /// IntProperty: CollisionRadius
-    /// </summary>
     public unsafe int CollisionRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 76); }
     }
 
-    /// <summary>
-    /// IntProperty: CollisionHeight
-    /// </summary>
     public unsafe int CollisionHeight
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 80); }
@@ -136,7 +119,7 @@ public partial class ReachSpec : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: reachFlags
+    /// see EReachSpecFlags definition in UnPath.h
     /// </summary>
     public unsafe int reachFlags
     {
@@ -144,18 +127,12 @@ public partial class ReachSpec : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 84); }
     }
 
-    /// <summary>
-    /// IntProperty: MaxLandingVelocity
-    /// </summary>
     public unsafe int MaxLandingVelocity
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 88); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 88); }
     }
 
-    /// <summary>
-    /// ByteProperty: bPruned
-    /// </summary>
     public unsafe byte bPruned
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 92); }
@@ -163,7 +140,7 @@ public partial class ReachSpec : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ByteProperty: PathColorIndex
+    /// used to look up pathcolor, set when reachspec is created
     /// </summary>
     public unsafe byte PathColorIndex
     {
@@ -172,7 +149,7 @@ public partial class ReachSpec : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bAddToNavigationOctree
+    /// whether or not this ReachSpec should be added to the navigation octree
     /// </summary>
     public unsafe bool bAddToNavigationOctree
     {
@@ -181,7 +158,7 @@ public partial class ReachSpec : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bCanCutCorners
+    /// If true, pawns moving along this path can cut corners transitioning between this reachspec and adjacent reachspecs
     /// </summary>
     public unsafe bool bCanCutCorners
     {
@@ -190,7 +167,7 @@ public partial class ReachSpec : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bCheckForObstructions
+    /// whether AI should check for dynamic obstructions (Actors with bBlocksNavigation=true) when traversing this ReachSpec
     /// </summary>
     public unsafe bool bCheckForObstructions
     {
@@ -199,7 +176,7 @@ public partial class ReachSpec : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bSkipPrune
+    /// Prune paths should skip trying to prune along these
     /// </summary>
     public unsafe bool bSkipPrune
     {
@@ -208,7 +185,7 @@ public partial class ReachSpec : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bDisabled
+    /// Reachspec has been disabled/blocked by kismet
     /// </summary>
     public unsafe bool bDisabled
     {
@@ -217,7 +194,7 @@ public partial class ReachSpec : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: BlockedBy
+    /// Actor that is blocking this ReachSpec, making it temporarily unusable
     /// </summary>
     public unsafe BmSDK.Engine.Actor BlockedBy
     {

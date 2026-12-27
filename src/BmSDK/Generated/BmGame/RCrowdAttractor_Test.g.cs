@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCrowdAttractor_Test<br/>
-/// (size = 492)
-/// (flags = 8389138)
-/// </summary>
 public partial class RCrowdAttractor_Test : BmSDK.BmGame.RCrowdAttractor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCrowdAttractor_Test : BmSDK.BmGame.RCrowdAttractor, BmSDK.
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -93,9 +82,6 @@ public partial class RCrowdAttractor_Test : BmSDK.BmGame.RCrowdAttractor, BmSDK.
     }
 
     private static BmSDK.FName __name_SetNewPos;
-    /// <summary>
-    /// Function: SetNewPos
-    /// </summary>
     public unsafe virtual void SetNewPos()
     {
         if (__name_SetNewPos.Index == 0) __name_SetNewPos = new("SetNewPos");
@@ -106,9 +92,6 @@ public partial class RCrowdAttractor_Test : BmSDK.BmGame.RCrowdAttractor, BmSDK.
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -118,51 +101,33 @@ public partial class RCrowdAttractor_Test : BmSDK.BmGame.RCrowdAttractor, BmSDK.
         return;
     }
 
-    /// <summary>
-    /// StructProperty: CenterPos
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 CenterPos
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 460);
 
-    /// <summary>
-    /// FloatProperty: Radius
-    /// </summary>
     public unsafe float Radius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 472); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 472); }
     }
 
-    /// <summary>
-    /// FloatProperty: Speed
-    /// </summary>
     public unsafe float Speed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 476); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 476); }
     }
 
-    /// <summary>
-    /// FloatProperty: Time
-    /// </summary>
     public unsafe float Time
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 480); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 480); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeLimit
-    /// </summary>
     public unsafe float TimeLimit
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 484); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 484); }
     }
 
-    /// <summary>
-    /// FloatProperty: CurrAngle
-    /// </summary>
     public unsafe float CurrAngle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 488); }

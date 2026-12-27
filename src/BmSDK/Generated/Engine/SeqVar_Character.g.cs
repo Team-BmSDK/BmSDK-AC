@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: SeqVar_Character<br/>
-/// (size = 160)
-/// (flags = 134217875)
-/// </summary>
 public partial class SeqVar_Character : BmSDK.Engine.SeqVar_Object, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,7 +66,7 @@ public partial class SeqVar_Character : BmSDK.Engine.SeqVar_Object, BmSDK.IGameO
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ClassProperty: PawnClass
+    /// Pawn class for the character we're looking for
     /// </summary>
     public unsafe BmSDK.Class PawnClass
     {

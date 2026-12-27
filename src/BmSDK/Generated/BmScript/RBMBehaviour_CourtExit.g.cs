@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMBehaviour_CourtExit<br/>
-/// (size = 536)
-/// (flags = 8210)
-/// </summary>
 public partial class RBMBehaviour_CourtExit : BmSDK.BmGame.RBMBehaviour_MoveTo, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMBehaviour_CourtExit : BmSDK.BmGame.RBMBehaviour_MoveTo, 
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RBMBehaviour_CourtExit : BmSDK.BmGame.RBMBehaviour_MoveTo, 
     }
 
     private static BmSDK.FName __name_GetThoughts;
-    /// <summary>
-    /// Function: GetThoughts
-    /// </summary>
     public unsafe override void GetThoughts(out BmSDK.TArray<BmSDK.Engine.Actor.FThought> ThoughtList)
     {
         if (__name_GetThoughts.Index == 0) __name_GetThoughts = new("GetThoughts");
@@ -106,9 +92,6 @@ public partial class RBMBehaviour_CourtExit : BmSDK.BmGame.RBMBehaviour_MoveTo, 
     }
 
     private static BmSDK.FName __name_CanLookAtPlayer;
-    /// <summary>
-    /// Function: CanLookAtPlayer
-    /// </summary>
     public unsafe override bool CanLookAtPlayer()
     {
         if (__name_CanLookAtPlayer.Index == 0) __name_CanLookAtPlayer = new("CanLookAtPlayer");
@@ -119,9 +102,6 @@ public partial class RBMBehaviour_CourtExit : BmSDK.BmGame.RBMBehaviour_MoveTo, 
     }
 
     private static BmSDK.Function __fn_FollowNavHandle;
-    /// <summary>
-    /// Function: FollowNavHandle
-    /// </summary>
     public unsafe virtual void FollowNavHandle()
     {
         if (__fn_FollowNavHandle?.IsValid != true) __fn_FollowNavHandle = this.FindFunction("FollowNavHandle", true);
@@ -132,9 +112,6 @@ public partial class RBMBehaviour_CourtExit : BmSDK.BmGame.RBMBehaviour_MoveTo, 
     }
 
     private static BmSDK.Function __fn_PathFoundFirstTime;
-    /// <summary>
-    /// Function: PathFoundFirstTime
-    /// </summary>
     public unsafe virtual void PathFoundFirstTime()
     {
         if (__fn_PathFoundFirstTime?.IsValid != true) __fn_PathFoundFirstTime = this.FindFunction("PathFoundFirstTime", true);
@@ -145,9 +122,6 @@ public partial class RBMBehaviour_CourtExit : BmSDK.BmGame.RBMBehaviour_MoveTo, 
     }
 
     private static BmSDK.Function __fn_CreateScaredWeaponConfig;
-    /// <summary>
-    /// Function: CreateScaredWeaponConfig
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RWeaponConfig CreateScaredWeaponConfig(BmSDK.GameObject NewOwner, int RunID)
     {
         if (__fn_CreateScaredWeaponConfig?.IsValid != true) __fn_CreateScaredWeaponConfig = this.FindFunction("CreateScaredWeaponConfig", true);
@@ -160,9 +134,6 @@ public partial class RBMBehaviour_CourtExit : BmSDK.BmGame.RBMBehaviour_MoveTo, 
     }
 
     private static BmSDK.FName __name_StartNavMeshSearch;
-    /// <summary>
-    /// Function: StartNavMeshSearch
-    /// </summary>
     public unsafe override void StartNavMeshSearch()
     {
         if (__name_StartNavMeshSearch.Index == 0) __name_StartNavMeshSearch = new("StartNavMeshSearch");
@@ -173,9 +144,6 @@ public partial class RBMBehaviour_CourtExit : BmSDK.BmGame.RBMBehaviour_MoveTo, 
     }
 
     private static BmSDK.FName __name_SetInitialState;
-    /// <summary>
-    /// Function: SetInitialState
-    /// </summary>
     public unsafe override void SetInitialState()
     {
         if (__name_SetInitialState.Index == 0) __name_SetInitialState = new("SetInitialState");
@@ -186,9 +154,6 @@ public partial class RBMBehaviour_CourtExit : BmSDK.BmGame.RBMBehaviour_MoveTo, 
     }
 
     private static BmSDK.FName __name_AtGoalFinalise;
-    /// <summary>
-    /// Function: AtGoalFinalise
-    /// </summary>
     public unsafe override void AtGoalFinalise()
     {
         if (__name_AtGoalFinalise.Index == 0) __name_AtGoalFinalise = new("AtGoalFinalise");
@@ -199,9 +164,6 @@ public partial class RBMBehaviour_CourtExit : BmSDK.BmGame.RBMBehaviour_MoveTo, 
     }
 
     private static BmSDK.FName __name_OnEndInterrupt;
-    /// <summary>
-    /// Function: OnEndInterrupt
-    /// </summary>
     public unsafe override void OnEndInterrupt()
     {
         if (__name_OnEndInterrupt.Index == 0) __name_OnEndInterrupt = new("OnEndInterrupt");
@@ -212,9 +174,6 @@ public partial class RBMBehaviour_CourtExit : BmSDK.BmGame.RBMBehaviour_MoveTo, 
     }
 
     private static BmSDK.FName __name_OnDeactivate;
-    /// <summary>
-    /// Function: OnDeactivate
-    /// </summary>
     public unsafe override void OnDeactivate()
     {
         if (__name_OnDeactivate.Index == 0) __name_OnDeactivate = new("OnDeactivate");
@@ -225,9 +184,6 @@ public partial class RBMBehaviour_CourtExit : BmSDK.BmGame.RBMBehaviour_MoveTo, 
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -238,9 +194,6 @@ public partial class RBMBehaviour_CourtExit : BmSDK.BmGame.RBMBehaviour_MoveTo, 
     }
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -250,126 +203,84 @@ public partial class RBMBehaviour_CourtExit : BmSDK.BmGame.RBMBehaviour_MoveTo, 
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: ExitOne
-    /// </summary>
     public unsafe BmSDK.BmGame.RPatrolPoint ExitOne
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPatrolPoint>(Ptr + 488); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 488); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ExitTwo
-    /// </summary>
     public unsafe BmSDK.BmGame.RPatrolPoint ExitTwo
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPatrolPoint>(Ptr + 492); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 492); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ExitThree
-    /// </summary>
     public unsafe BmSDK.BmGame.RPatrolPoint ExitThree
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPatrolPoint>(Ptr + 496); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 496); }
     }
 
-    /// <summary>
-    /// FloatProperty: DistForStartle
-    /// </summary>
     public unsafe float DistForStartle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 500); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 500); }
     }
 
-    /// <summary>
-    /// BoolProperty: BRandom
-    /// </summary>
     public unsafe bool BRandom
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 504) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 504); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 504); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCanUseFallOverStartleAnim
-    /// </summary>
     public unsafe bool bCanUseFallOverStartleAnim
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 504) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 504); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 504); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUseExpensiveRouting
-    /// </summary>
     public unsafe bool bUseExpensiveRouting
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 504) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 504); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 504); }
     }
 
-    /// <summary>
-    /// BoolProperty: bMoveToHasBeenActive
-    /// </summary>
     public unsafe bool bMoveToHasBeenActive
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 504) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 504); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 504); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCloseToPlayer
-    /// </summary>
     public unsafe bool bCloseToPlayer
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 504) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 504); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 504); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPathFound
-    /// </summary>
     public unsafe bool bPathFound
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 504) & 32) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 504); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 504); }
     }
 
-    /// <summary>
-    /// IntProperty: PickedExit
-    /// </summary>
     public unsafe int PickedExit
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 508); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 508); }
     }
 
-    /// <summary>
-    /// NameProperty: ScaredIdleAnimName
-    /// </summary>
     public unsafe BmSDK.FName ScaredIdleAnimName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 512); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 512); }
     }
 
-    /// <summary>
-    /// ByteProperty: WeaponConfigType
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMCombatManager.EWeaponConfigType WeaponConfigType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMCombatManager.EWeaponConfigType>(Ptr + 520); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 520); }
     }
 
-    /// <summary>
-    /// ArrayProperty: HavePathEvents
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.SequenceObject> HavePathEvents
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.SequenceObject>>(Ptr + 524); }

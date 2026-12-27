@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqAct_DropPlayerFromForensicsModes<br/>
-/// (size = 208)
-/// (flags = 134226066)
-/// </summary>
 public partial class RSeqAct_DropPlayerFromForensicsModes : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_DropPlayerFromForensicsModes : BmSDK.Engine.Sequenc
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RSeqAct_DropPlayerFromForensicsModes : BmSDK.Engine.Sequenc
     }
 
     private static BmSDK.Function __fn_Drop;
-    /// <summary>
-    /// Function: Drop
-    /// </summary>
     public unsafe virtual void Drop()
     {
         if (__fn_Drop?.IsValid != true) __fn_Drop = this.FindFunction("Drop", true);
@@ -104,9 +90,6 @@ public partial class RSeqAct_DropPlayerFromForensicsModes : BmSDK.Engine.Sequenc
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bResetAndAwardXp
-    /// </summary>
     public unsafe bool bResetAndAwardXp
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204) & 1) != 0; }

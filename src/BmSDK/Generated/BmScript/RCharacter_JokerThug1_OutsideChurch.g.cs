@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RCharacter_JokerThug1_OutsideChurch<br/>
-/// (size = 584)
-/// (flags = 18)
-/// </summary>
 public partial class RCharacter_JokerThug1_OutsideChurch : BmSDK.BmScript.RCharacter_JokerThug1, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

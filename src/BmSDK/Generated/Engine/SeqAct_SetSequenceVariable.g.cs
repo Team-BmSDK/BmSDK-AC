@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: SeqAct_SetSequenceVariable<br/>
-/// (size = 204)
-/// (flags = 134226067)
+/// Base class for all sequence actions that are capable of changing the value of a SequenceVariable
 /// </summary>
 public partial class SeqAct_SetSequenceVariable : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {

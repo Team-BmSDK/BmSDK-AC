@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBlockingVolume<br/>
-/// (size = 484)
-/// (flags = 142606994)
-/// </summary>
 public partial class RBlockingVolume : BmSDK.Engine.BlockingVolume, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class RBlockingVolume : BmSDK.Engine.BlockingVolume, BmSDK.IGameO
         where TComponent : class, Framework.IScriptComponent<RBlockingVolume>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: BlockedTypes
-    /// </summary>
     public unsafe ref BmSDK.Engine.Actor.FBlockingVolumeTypesContainer BlockedTypes
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.Actor.FBlockingVolumeTypesContainer>(Ptr + 480);
 }

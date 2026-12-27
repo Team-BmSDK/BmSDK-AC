@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionTerrainLayerCoords<br/>
-/// (size = 112)
-/// (flags = 134226066)
-/// </summary>
 public partial class MaterialExpressionTerrainLayerCoords : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class MaterialExpressionTerrainLayerCoords : BmSDK.Engine.Materia
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ByteProperty: MappingType
+    /// Determines the mapping place to use on the terrain.
     /// </summary>
     public unsafe BmSDK.Engine.MaterialExpressionTerrainLayerCoords.ETerrainCoordMappingType MappingType
     {
@@ -88,7 +80,7 @@ public partial class MaterialExpressionTerrainLayerCoords : BmSDK.Engine.Materia
     }
 
     /// <summary>
-    /// FloatProperty: MappingScale
+    /// Uniform scale to apply to the mapping.
     /// </summary>
     public unsafe float MappingScale
     {
@@ -97,7 +89,7 @@ public partial class MaterialExpressionTerrainLayerCoords : BmSDK.Engine.Materia
     }
 
     /// <summary>
-    /// FloatProperty: MappingRotation
+    /// Rotation to apply to the mapping.
     /// </summary>
     public unsafe float MappingRotation
     {
@@ -106,7 +98,7 @@ public partial class MaterialExpressionTerrainLayerCoords : BmSDK.Engine.Materia
     }
 
     /// <summary>
-    /// FloatProperty: MappingPanU
+    /// Offset to apply to the mapping along U.
     /// </summary>
     public unsafe float MappingPanU
     {
@@ -115,7 +107,7 @@ public partial class MaterialExpressionTerrainLayerCoords : BmSDK.Engine.Materia
     }
 
     /// <summary>
-    /// FloatProperty: MappingPanV
+    /// Offset to apply to the mapping along V.
     /// </summary>
     public unsafe float MappingPanV
     {
@@ -123,9 +115,6 @@ public partial class MaterialExpressionTerrainLayerCoords : BmSDK.Engine.Materia
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 108); }
     }
 
-    /// <summary>
-    /// Enum: ETerrainCoordMappingType
-    /// </summary>
     public enum ETerrainCoordMappingType : byte
     {
         TCMT_Auto = 0,

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: AnimNotify_PawnMaterialParam<br/>
-/// (size = 56)
-/// (flags = 134230162)
+/// Control MaterialInstanceConstant Scalar parameters through AnimNotifies
 /// </summary>
 public partial class AnimNotify_PawnMaterialParam : BmSDK.Engine.AnimNotify_Scripted, BmSDK.IGameObject
 {
@@ -79,9 +74,6 @@ public partial class AnimNotify_PawnMaterialParam : BmSDK.Engine.AnimNotify_Scri
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Notify;
-    /// <summary>
-    /// Function: Notify
-    /// </summary>
     public unsafe override void Notify(BmSDK.Engine.Actor Owner, BmSDK.Engine.SkeletalMeshComponent AnimSeqInstigator)
     {
         if (__name_Notify.Index == 0) __name_Notify = new("Notify");
@@ -93,9 +85,6 @@ public partial class AnimNotify_PawnMaterialParam : BmSDK.Engine.AnimNotify_Scri
         return;
     }
 
-    /// <summary>
-    /// ArrayProperty: ScalarParameterInterpArray
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Pawn.FScalarParameterInterpStruct> ScalarParameterInterpArray
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.Pawn.FScalarParameterInterpStruct>>(Ptr + 44); }

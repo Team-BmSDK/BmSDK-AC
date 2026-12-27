@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMBehaviour_PredatorSniper<br/>
-/// (size = 404)
-/// (flags = 8210)
-/// </summary>
 public partial class RBMBehaviour_PredatorSniper : BmSDK.BmGame.RBMBehaviour_ActionQueue, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMBehaviour_PredatorSniper : BmSDK.BmGame.RBMBehaviour_Act
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RBMBehaviour_PredatorSniper : BmSDK.BmGame.RBMBehaviour_Act
     }
 
     private static BmSDK.Function __fn_StartUseSniperPoint;
-    /// <summary>
-    /// Function: StartUseSniperPoint
-    /// </summary>
     public unsafe virtual void StartUseSniperPoint()
     {
         if (__fn_StartUseSniperPoint?.IsValid != true) __fn_StartUseSniperPoint = this.FindFunction("StartUseSniperPoint", true);
@@ -105,9 +91,6 @@ public partial class RBMBehaviour_PredatorSniper : BmSDK.BmGame.RBMBehaviour_Act
     }
 
     private static BmSDK.FName __name_OnEndInterrupt;
-    /// <summary>
-    /// Function: OnEndInterrupt
-    /// </summary>
     public unsafe override void OnEndInterrupt()
     {
         if (__name_OnEndInterrupt.Index == 0) __name_OnEndInterrupt = new("OnEndInterrupt");
@@ -118,9 +101,6 @@ public partial class RBMBehaviour_PredatorSniper : BmSDK.BmGame.RBMBehaviour_Act
     }
 
     private static BmSDK.FName __name_SetInitialState;
-    /// <summary>
-    /// Function: SetInitialState
-    /// </summary>
     public unsafe override void SetInitialState()
     {
         if (__name_SetInitialState.Index == 0) __name_SetInitialState = new("SetInitialState");
@@ -131,9 +111,6 @@ public partial class RBMBehaviour_PredatorSniper : BmSDK.BmGame.RBMBehaviour_Act
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -143,18 +120,12 @@ public partial class RBMBehaviour_PredatorSniper : BmSDK.BmGame.RBMBehaviour_Act
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: SniperPoint
-    /// </summary>
     public unsafe BmSDK.BmGame.RSniperPoint SniperPoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSniperPoint>(Ptr + 396); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 396); }
     }
 
-    /// <summary>
-    /// ObjectProperty: CurrSniperPoint
-    /// </summary>
     public unsafe BmSDK.BmGame.RSniperPoint CurrSniperPoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSniperPoint>(Ptr + 400); }

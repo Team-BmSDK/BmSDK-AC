@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSpecialMoveInstance_PlaceActor<br/>
-/// (size = 680)
-/// (flags = 142606482)
-/// </summary>
 public partial class RSpecialMoveInstance_PlaceActor : BmSDK.BmGame.RSpecialMoveInstance_RelativeAnimWithAlignment, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSpecialMoveInstance_PlaceActor : BmSDK.BmGame.RSpecialMove
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PlaceActor;
-    /// <summary>
-    /// Function: PlaceActor
-    /// </summary>
     public unsafe virtual void PlaceActor()
     {
         if (__name_PlaceActor.Index == 0) __name_PlaceActor = new("PlaceActor");
@@ -92,9 +81,6 @@ public partial class RSpecialMoveInstance_PlaceActor : BmSDK.BmGame.RSpecialMove
     }
 
     private static BmSDK.Function __fn_GetSpawnedOwner;
-    /// <summary>
-    /// Function: GetSpawnedOwner
-    /// </summary>
     public unsafe virtual BmSDK.Engine.Actor GetSpawnedOwner()
     {
         if (__fn_GetSpawnedOwner?.IsValid != true) __fn_GetSpawnedOwner = this.FindFunction("GetSpawnedOwner", true);

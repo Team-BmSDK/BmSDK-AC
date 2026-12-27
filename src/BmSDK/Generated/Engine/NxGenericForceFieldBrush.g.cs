@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: NxGenericForceFieldBrush<br/>
-/// (size = 676)
-/// (flags = 142606994)
-/// </summary>
 public partial class NxGenericForceFieldBrush : BmSDK.Engine.Volume, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class NxGenericForceFieldBrush : BmSDK.Engine.Volume, BmSDK.IGame
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_StopsProjectile;
-    /// <summary>
-    /// Function: StopsProjectile
-    /// </summary>
     public unsafe override bool StopsProjectile(BmSDK.Engine.Projectile P)
     {
         if (__name_StopsProjectile.Index == 0) __name_StopsProjectile = new("StopsProjectile");
@@ -93,9 +82,6 @@ public partial class NxGenericForceFieldBrush : BmSDK.Engine.Volume, BmSDK.IGame
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -106,7 +92,7 @@ public partial class NxGenericForceFieldBrush : BmSDK.Engine.Volume, BmSDK.IGame
     }
 
     /// <summary>
-    /// IntProperty: ExcludeChannel
+    /// Channel id, used to identify which force field exclude volumes apply to this force field
     /// </summary>
     public unsafe int ExcludeChannel
     {
@@ -115,13 +101,13 @@ public partial class NxGenericForceFieldBrush : BmSDK.Engine.Volume, BmSDK.IGame
     }
 
     /// <summary>
-    /// StructProperty: CollideWithChannels
+    /// Which types of object to apply this force field to
     /// </summary>
     public unsafe ref BmSDK.Engine.PrimitiveComponent.FRBCollisionChannelContainer CollideWithChannels
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.PrimitiveComponent.FRBCollisionChannelContainer>(Ptr + 476);
 
     /// <summary>
-    /// ByteProperty: RBChannel
+    /// enum indicating what collision filtering channel this force field should be in
     /// </summary>
     public unsafe BmSDK.Engine.PrimitiveComponent.ERBCollisionChannel RBChannel
     {
@@ -129,9 +115,6 @@ public partial class NxGenericForceFieldBrush : BmSDK.Engine.Volume, BmSDK.IGame
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 480); }
     }
 
-    /// <summary>
-    /// ByteProperty: Coordinates
-    /// </summary>
     public unsafe BmSDK.Engine.NxGenericForceFieldBrush.FFB_ForceFieldCoordinates Coordinates
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.NxGenericForceFieldBrush.FFB_ForceFieldCoordinates>(Ptr + 481); }
@@ -139,79 +122,67 @@ public partial class NxGenericForceFieldBrush : BmSDK.Engine.Volume, BmSDK.IGame
     }
 
     /// <summary>
-    /// StructProperty: Constant
+    /// Constant force vector that is applied inside force volume
     /// </summary>
     public unsafe ref System.Numerics.Vector3 Constant
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 484);
 
     /// <summary>
-    /// StructProperty: PositionMultiplierX
+    /// Rows of matrix that defines force depending on position
     /// </summary>
     public unsafe ref System.Numerics.Vector3 PositionMultiplierX
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 496);
 
-    /// <summary>
-    /// StructProperty: PositionMultiplierY
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 PositionMultiplierY
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 508);
 
-    /// <summary>
-    /// StructProperty: PositionMultiplierZ
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 PositionMultiplierZ
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 520);
 
     /// <summary>
-    /// StructProperty: PositionTarget
+    /// Vector that defines force depending on position
     /// </summary>
     public unsafe ref System.Numerics.Vector3 PositionTarget
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 532);
 
     /// <summary>
-    /// StructProperty: VelocityMultiplierX
+    /// Rows of matrix that defines force depending on velocity
     /// </summary>
     public unsafe ref System.Numerics.Vector3 VelocityMultiplierX
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 544);
 
-    /// <summary>
-    /// StructProperty: VelocityMultiplierY
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 VelocityMultiplierY
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 556);
 
-    /// <summary>
-    /// StructProperty: VelocityMultiplierZ
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 VelocityMultiplierZ
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 568);
 
     /// <summary>
-    /// StructProperty: VelocityTarget
+    /// Vector that defines force depending on velocity
     /// </summary>
     public unsafe ref System.Numerics.Vector3 VelocityTarget
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 580);
 
     /// <summary>
-    /// StructProperty: Noise
+    /// Vector that scales random noise added to the force
     /// </summary>
     public unsafe ref System.Numerics.Vector3 Noise
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 592);
 
     /// <summary>
-    /// StructProperty: FalloffLinear
+    /// Linear falloff for vector in chosen coordinate system
     /// </summary>
     public unsafe ref System.Numerics.Vector3 FalloffLinear
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 604);
 
     /// <summary>
-    /// StructProperty: FalloffQuadratic
+    /// Quadratic falloff for vector in chosen coordinate system
     /// </summary>
     public unsafe ref System.Numerics.Vector3 FalloffQuadratic
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 616);
 
     /// <summary>
-    /// FloatProperty: TorusRadius
+    /// Radius of torus in case toroidal coordinate system is used
     /// </summary>
     public unsafe float TorusRadius
     {
@@ -220,7 +191,7 @@ public partial class NxGenericForceFieldBrush : BmSDK.Engine.Volume, BmSDK.IGame
     }
 
     /// <summary>
-    /// StructProperty: ForceField
+    /// Pointer that stores force field
     /// </summary>
     public unsafe System.IntPtr ForceField
     {
@@ -229,7 +200,7 @@ public partial class NxGenericForceFieldBrush : BmSDK.Engine.Volume, BmSDK.IGame
     }
 
     /// <summary>
-    /// ArrayProperty: ConvexMeshes
+    /// Array storing pointers to convex meshes
     /// </summary>
     public unsafe BmSDK.TArray<System.IntPtr> ConvexMeshes
     {
@@ -238,7 +209,7 @@ public partial class NxGenericForceFieldBrush : BmSDK.Engine.Volume, BmSDK.IGame
     }
 
     /// <summary>
-    /// ArrayProperty: ExclusionShapes
+    /// Array storing pointers to exclusion shapes (used to make them static)
     /// </summary>
     public unsafe BmSDK.TArray<System.IntPtr> ExclusionShapes
     {
@@ -247,7 +218,7 @@ public partial class NxGenericForceFieldBrush : BmSDK.Engine.Volume, BmSDK.IGame
     }
 
     /// <summary>
-    /// ArrayProperty: ExclusionShapePoses
+    /// Array storing pointers to global shape poses (used to make them static)
     /// </summary>
     public unsafe BmSDK.TArray<System.IntPtr> ExclusionShapePoses
     {
@@ -256,7 +227,7 @@ public partial class NxGenericForceFieldBrush : BmSDK.Engine.Volume, BmSDK.IGame
     }
 
     /// <summary>
-    /// StructProperty: LinearKernel
+    /// linear force field kernel
     /// </summary>
     public unsafe System.IntPtr LinearKernel
     {
@@ -265,7 +236,7 @@ public partial class NxGenericForceFieldBrush : BmSDK.Engine.Volume, BmSDK.IGame
     }
 
     /// <summary>
-    /// Enum: FFB_ForceFieldCoordinates
+    /// Type of Coordinates to define the force field
     /// </summary>
     public enum FFB_ForceFieldCoordinates : byte
     {

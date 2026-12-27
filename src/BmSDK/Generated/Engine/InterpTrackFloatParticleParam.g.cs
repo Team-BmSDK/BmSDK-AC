@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: InterpTrackFloatParticleParam<br/>
-/// (size = 192)
-/// (flags = 134226066)
-/// </summary>
 public partial class InterpTrackFloatParticleParam : BmSDK.Engine.InterpTrackFloatBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class InterpTrackFloatParticleParam : BmSDK.Engine.InterpTrackFlo
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// NameProperty: ParamName
+    /// Name of property in the Emitter which this track mill modify over time.
     /// </summary>
     public unsafe BmSDK.FName ParamName
     {

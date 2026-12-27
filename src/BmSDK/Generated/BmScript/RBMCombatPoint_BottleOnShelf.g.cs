@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMCombatPoint_BottleOnShelf<br/>
-/// (size = 516)
-/// (flags = 8389138)
-/// </summary>
 public partial class RBMCombatPoint_BottleOnShelf : BmSDK.BmGame.RBMCombatPoint_EnvironmentWeapon, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMCombatPoint_BottleOnShelf : BmSDK.BmGame.RBMCombatPoint_
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_MoveInterrupted;
-    /// <summary>
-    /// Function: MoveInterrupted
-    /// </summary>
     public unsafe override void MoveInterrupted(BmSDK.BmGame.RBMWeapon SpawnedWeapon)
     {
         if (__name_MoveInterrupted.Index == 0) __name_MoveInterrupted = new("MoveInterrupted");
@@ -93,9 +82,6 @@ public partial class RBMCombatPoint_BottleOnShelf : BmSDK.BmGame.RBMCombatPoint_
     }
 
     private static BmSDK.FName __name_WeaponRemoved;
-    /// <summary>
-    /// Function: WeaponRemoved
-    /// </summary>
     public unsafe override void WeaponRemoved(BmSDK.BmGame.RBMWeapon SpawnedWeapon)
     {
         if (__name_WeaponRemoved.Index == 0) __name_WeaponRemoved = new("WeaponRemoved");
@@ -107,9 +93,6 @@ public partial class RBMCombatPoint_BottleOnShelf : BmSDK.BmGame.RBMCombatPoint_
     }
 
     private static BmSDK.FName __name_WeaponRemovalFX;
-    /// <summary>
-    /// Function: WeaponRemovalFX
-    /// </summary>
     public unsafe override void WeaponRemovalFX(BmSDK.BmGame.RBMWeapon SpawnedWeapon)
     {
         if (__name_WeaponRemovalFX.Index == 0) __name_WeaponRemovalFX = new("WeaponRemovalFX");
@@ -121,9 +104,6 @@ public partial class RBMCombatPoint_BottleOnShelf : BmSDK.BmGame.RBMCombatPoint_
     }
 
     private static BmSDK.FName __name_GetAnimInfo_Yaw;
-    /// <summary>
-    /// Function: GetAnimInfo_Yaw
-    /// </summary>
     public unsafe override float GetAnimInfo_Yaw()
     {
         if (__name_GetAnimInfo_Yaw.Index == 0) __name_GetAnimInfo_Yaw = new("GetAnimInfo_Yaw");
@@ -134,9 +114,6 @@ public partial class RBMCombatPoint_BottleOnShelf : BmSDK.BmGame.RBMCombatPoint_
     }
 
     private static BmSDK.FName __name_GetAnimInfo_AimAtLocation;
-    /// <summary>
-    /// Function: GetAnimInfo_AimAtLocation
-    /// </summary>
     public unsafe override System.Numerics.Vector3 GetAnimInfo_AimAtLocation()
     {
         if (__name_GetAnimInfo_AimAtLocation.Index == 0) __name_GetAnimInfo_AimAtLocation = new("GetAnimInfo_AimAtLocation");
@@ -147,9 +124,6 @@ public partial class RBMCombatPoint_BottleOnShelf : BmSDK.BmGame.RBMCombatPoint_
     }
 
     private static BmSDK.FName __name_GetAnimInfo_Location;
-    /// <summary>
-    /// Function: GetAnimInfo_Location
-    /// </summary>
     public unsafe override System.Numerics.Vector3 GetAnimInfo_Location()
     {
         if (__name_GetAnimInfo_Location.Index == 0) __name_GetAnimInfo_Location = new("GetAnimInfo_Location");
@@ -160,9 +134,6 @@ public partial class RBMCombatPoint_BottleOnShelf : BmSDK.BmGame.RBMCombatPoint_
     }
 
     private static BmSDK.FName __name_GetAnimInfo_Name;
-    /// <summary>
-    /// Function: GetAnimInfo_Name
-    /// </summary>
     public unsafe override BmSDK.FName GetAnimInfo_Name()
     {
         if (__name_GetAnimInfo_Name.Index == 0) __name_GetAnimInfo_Name = new("GetAnimInfo_Name");

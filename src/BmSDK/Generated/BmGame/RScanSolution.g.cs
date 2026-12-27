@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RScanSolution<br/>
-/// (size = 480)
-/// (flags = 8389138)
-/// </summary>
 public partial class RScanSolution : BmSDK.BmGame.RRiddleSolutionBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RScanSolution : BmSDK.BmGame.RRiddleSolutionBase, BmSDK.IGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -92,9 +81,6 @@ public partial class RScanSolution : BmSDK.BmGame.RRiddleSolutionBase, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_OnToggle;
-    /// <summary>
-    /// Function: OnToggle
-    /// </summary>
     public unsafe virtual void OnToggle(BmSDK.Engine.SeqAct_Toggle Action)
     {
         if (__fn_OnToggle?.IsValid != true) __fn_OnToggle = this.FindFunction("OnToggle", true);
@@ -106,9 +92,6 @@ public partial class RScanSolution : BmSDK.BmGame.RRiddleSolutionBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_RiddleReScanned;
-    /// <summary>
-    /// Function: RiddleReScanned
-    /// </summary>
     public unsafe override void RiddleReScanned(BmSDK.BmGame.RPlayerController PC)
     {
         if (__name_RiddleReScanned.Index == 0) __name_RiddleReScanned = new("RiddleReScanned");
@@ -120,9 +103,6 @@ public partial class RScanSolution : BmSDK.BmGame.RRiddleSolutionBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_RiddleFound;
-    /// <summary>
-    /// Function: RiddleFound
-    /// </summary>
     public unsafe override void RiddleFound(BmSDK.BmGame.RPlayerController PC)
     {
         if (__name_RiddleFound.Index == 0) __name_RiddleFound = new("RiddleFound");
@@ -134,9 +114,6 @@ public partial class RScanSolution : BmSDK.BmGame.RRiddleSolutionBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_GetObjectName;
-    /// <summary>
-    /// Function: GetObjectName
-    /// </summary>
     public unsafe override BmSDK.FString GetObjectName()
     {
         if (__name_GetObjectName.Index == 0) __name_GetObjectName = new("GetObjectName");
@@ -147,9 +124,6 @@ public partial class RScanSolution : BmSDK.BmGame.RRiddleSolutionBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_CheckVisibility;
-    /// <summary>
-    /// Function: CheckVisibility
-    /// </summary>
     public unsafe override bool CheckVisibility(BmSDK.GameObject.FTPOV CameraPOV, out BmSDK.BmGame.RRiddleBase.FVisibilityResult ReasonItFailed)
     {
         if (__name_CheckVisibility.Index == 0) __name_CheckVisibility = new("CheckVisibility");
@@ -161,18 +135,12 @@ public partial class RScanSolution : BmSDK.BmGame.RRiddleSolutionBase, BmSDK.IGa
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 32);
     }
 
-    /// <summary>
-    /// BoolProperty: bScannable
-    /// </summary>
     public unsafe bool bScannable
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 464) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 464); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 464); }
     }
 
-    /// <summary>
-    /// StrProperty: ItemName
-    /// </summary>
     public unsafe BmSDK.FString ItemName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 468); }

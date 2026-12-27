@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: REvadeOverrideVolume<br/>
-/// (size = 484)
-/// (flags = 8389138)
-/// </summary>
 public partial class REvadeOverrideVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class REvadeOverrideVolume : BmSDK.Engine.Volume, BmSDK.IGameObje
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_OverrideEvade;
-    /// <summary>
-    /// Function: OverrideEvade
-    /// </summary>
     public unsafe virtual bool OverrideEvade(BmSDK.BmGame.RPlayerController CheckingPC, System.Numerics.Vector3 Direction)
     {
         if (__fn_OverrideEvade?.IsValid != true) __fn_OverrideEvade = this.FindFunction("OverrideEvade", true);
@@ -93,27 +82,18 @@ public partial class REvadeOverrideVolume : BmSDK.Engine.Volume, BmSDK.IGameObje
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 16);
     }
 
-    /// <summary>
-    /// ObjectProperty: OverrideMove
-    /// </summary>
     public unsafe BmSDK.BmGame.RSpecialMoveConfig OverrideMove
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSpecialMoveConfig>(Ptr + 472); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 472); }
     }
 
-    /// <summary>
-    /// ObjectProperty: OverrideLocator
-    /// </summary>
     public unsafe BmSDK.Engine.Actor OverrideLocator
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 476); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 476); }
     }
 
-    /// <summary>
-    /// BoolProperty: bActivateUsedEvent
-    /// </summary>
     public unsafe bool bActivateUsedEvent
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 480) & 1) != 0; }

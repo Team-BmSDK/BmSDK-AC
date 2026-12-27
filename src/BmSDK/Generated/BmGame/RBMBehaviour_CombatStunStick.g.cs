@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMBehaviour_CombatStunStick<br/>
-/// (size = 772)
-/// (flags = 134226066)
-/// </summary>
 public partial class RBMBehaviour_CombatStunStick : BmSDK.BmGame.RBMBehaviour_CombatAI, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMBehaviour_CombatStunStick : BmSDK.BmGame.RBMBehaviour_Co
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_CanPlayIdleOverlay;
-    /// <summary>
-    /// Function: CanPlayIdleOverlay
-    /// </summary>
     public unsafe override bool CanPlayIdleOverlay()
     {
         if (__name_CanPlayIdleOverlay.Index == 0) __name_CanPlayIdleOverlay = new("CanPlayIdleOverlay");
@@ -92,9 +81,6 @@ public partial class RBMBehaviour_CombatStunStick : BmSDK.BmGame.RBMBehaviour_Co
     }
 
     private static BmSDK.FName __name_GetCurrentWeaponStance;
-    /// <summary>
-    /// Function: GetCurrentWeaponStance
-    /// </summary>
     public unsafe override BmSDK.FName GetCurrentWeaponStance()
     {
         if (__name_GetCurrentWeaponStance.Index == 0) __name_GetCurrentWeaponStance = new("GetCurrentWeaponStance");
@@ -105,9 +91,6 @@ public partial class RBMBehaviour_CombatStunStick : BmSDK.BmGame.RBMBehaviour_Co
     }
 
     private static BmSDK.FName __name_GetAttackPriority;
-    /// <summary>
-    /// Function: GetAttackPriority
-    /// </summary>
     public unsafe override int GetAttackPriority(bool bForceAttack)
     {
         if (__name_GetAttackPriority.Index == 0) __name_GetAttackPriority = new("GetAttackPriority");
@@ -119,9 +102,6 @@ public partial class RBMBehaviour_CombatStunStick : BmSDK.BmGame.RBMBehaviour_Co
     }
 
     private static BmSDK.FName __name_CanStartAttacking;
-    /// <summary>
-    /// Function: CanStartAttacking
-    /// </summary>
     public unsafe override bool CanStartAttacking()
     {
         if (__name_CanStartAttacking.Index == 0) __name_CanStartAttacking = new("CanStartAttacking");
@@ -132,9 +112,6 @@ public partial class RBMBehaviour_CombatStunStick : BmSDK.BmGame.RBMBehaviour_Co
     }
 
     private static BmSDK.FName __name_Redirected;
-    /// <summary>
-    /// Function: Redirected
-    /// </summary>
     public unsafe override void Redirected()
     {
         if (__name_Redirected.Index == 0) __name_Redirected = new("Redirected");
@@ -145,9 +122,6 @@ public partial class RBMBehaviour_CombatStunStick : BmSDK.BmGame.RBMBehaviour_Co
     }
 
     private static BmSDK.FName __name_RepelledAttacker;
-    /// <summary>
-    /// Function: RepelledAttacker
-    /// </summary>
     public unsafe override void RepelledAttacker(BmSDK.BmGame.RPawnCombat Attacker)
     {
         if (__name_RepelledAttacker.Index == 0) __name_RepelledAttacker = new("RepelledAttacker");
@@ -159,9 +133,6 @@ public partial class RBMBehaviour_CombatStunStick : BmSDK.BmGame.RBMBehaviour_Co
     }
 
     private static BmSDK.FName __name_CanRepel;
-    /// <summary>
-    /// Function: CanRepel
-    /// </summary>
     public unsafe override bool CanRepel()
     {
         if (__name_CanRepel.Index == 0) __name_CanRepel = new("CanRepel");
@@ -172,9 +143,6 @@ public partial class RBMBehaviour_CombatStunStick : BmSDK.BmGame.RBMBehaviour_Co
     }
 
     private static BmSDK.FName __name_ShouldUseEnvironment;
-    /// <summary>
-    /// Function: ShouldUseEnvironment
-    /// </summary>
     public unsafe override bool ShouldUseEnvironment(float DeltaTime, bool bForceCheck)
     {
         if (__name_ShouldUseEnvironment.Index == 0) __name_ShouldUseEnvironment = new("ShouldUseEnvironment");
@@ -187,9 +155,6 @@ public partial class RBMBehaviour_CombatStunStick : BmSDK.BmGame.RBMBehaviour_Co
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -199,18 +164,12 @@ public partial class RBMBehaviour_CombatStunStick : BmSDK.BmGame.RBMBehaviour_Co
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: StunStick
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMWeaponStunStickBase StunStick
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMWeaponStunStickBase>(Ptr + 764); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 764); }
     }
 
-    /// <summary>
-    /// StructProperty: StickTransitionID
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId StickTransitionID
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 768);
 }

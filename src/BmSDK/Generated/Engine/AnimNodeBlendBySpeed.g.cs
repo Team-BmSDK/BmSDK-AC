@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: AnimNodeBlendBySpeed<br/>
-/// (size = 308)
-/// (flags = 144703634)
+/// Blends between child nodes based on the owners speed and the defined constraints.
 /// </summary>
 public partial class AnimNodeBlendBySpeed : BmSDK.Engine.AnimNodeBlendList, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class AnimNodeBlendBySpeed : BmSDK.Engine.AnimNodeBlendList, BmSD
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// FloatProperty: Speed
+    /// How fast they are moving this frame.
     /// </summary>
     public unsafe float Speed
     {
@@ -88,7 +83,7 @@ public partial class AnimNodeBlendBySpeed : BmSDK.Engine.AnimNodeBlendList, BmSD
     }
 
     /// <summary>
-    /// IntProperty: LastChannel
+    /// Last Channel being used
     /// </summary>
     public unsafe int LastChannel
     {
@@ -97,7 +92,7 @@ public partial class AnimNodeBlendBySpeed : BmSDK.Engine.AnimNodeBlendList, BmSD
     }
 
     /// <summary>
-    /// FloatProperty: BlendUpTime
+    /// How fast to blend when going up
     /// </summary>
     public unsafe float BlendUpTime
     {
@@ -106,7 +101,7 @@ public partial class AnimNodeBlendBySpeed : BmSDK.Engine.AnimNodeBlendList, BmSD
     }
 
     /// <summary>
-    /// FloatProperty: BlendDownTime
+    /// How fast to blend when going down
     /// </summary>
     public unsafe float BlendDownTime
     {
@@ -115,7 +110,7 @@ public partial class AnimNodeBlendBySpeed : BmSDK.Engine.AnimNodeBlendList, BmSD
     }
 
     /// <summary>
-    /// FloatProperty: BlendDownPerc
+    /// When should we start blending back down
     /// </summary>
     public unsafe float BlendDownPerc
     {
@@ -124,7 +119,7 @@ public partial class AnimNodeBlendBySpeed : BmSDK.Engine.AnimNodeBlendList, BmSD
     }
 
     /// <summary>
-    /// ArrayProperty: Constraints
+    /// Weights/ constraints used for transition between child nodes
     /// </summary>
     public unsafe BmSDK.TArray<float> Constraints
     {
@@ -133,7 +128,7 @@ public partial class AnimNodeBlendBySpeed : BmSDK.Engine.AnimNodeBlendList, BmSD
     }
 
     /// <summary>
-    /// BoolProperty: bUseAcceleration
+    /// Use acceleration instead of Velocity to determine speed
     /// </summary>
     public unsafe bool bUseAcceleration
     {
@@ -142,7 +137,7 @@ public partial class AnimNodeBlendBySpeed : BmSDK.Engine.AnimNodeBlendList, BmSD
     }
 
     /// <summary>
-    /// FloatProperty: BlendUpDelay
+    /// Optional delay before blending to the next channel
     /// </summary>
     public unsafe float BlendUpDelay
     {
@@ -151,7 +146,7 @@ public partial class AnimNodeBlendBySpeed : BmSDK.Engine.AnimNodeBlendList, BmSD
     }
 
     /// <summary>
-    /// FloatProperty: BlendDownDelay
+    /// Optional delay before blending to the next channel
     /// </summary>
     public unsafe float BlendDownDelay
     {
@@ -159,9 +154,6 @@ public partial class AnimNodeBlendBySpeed : BmSDK.Engine.AnimNodeBlendList, BmSD
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 300); }
     }
 
-    /// <summary>
-    /// FloatProperty: BlendDelayRemaining
-    /// </summary>
     public unsafe float BlendDelayRemaining
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 304); }

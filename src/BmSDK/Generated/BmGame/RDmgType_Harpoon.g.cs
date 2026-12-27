@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RDmgType_Harpoon<br/>
-/// (size = 120)
-/// (flags = 18)
-/// </summary>
 public partial class RDmgType_Harpoon : BmSDK.BmGame.RDmgType_Batarang, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

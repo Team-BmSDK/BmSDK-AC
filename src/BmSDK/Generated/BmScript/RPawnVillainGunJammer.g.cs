@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RPawnVillainGunJammer<br/>
-/// (size = 3676)
-/// (flags = 10485814)
-/// </summary>
 public partial class RPawnVillainGunJammer : BmSDK.BmScript.RPawnVillainGunJammerBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPawnVillainGunJammer : BmSDK.BmScript.RPawnVillainGunJamme
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_UpdateAerialSnapAnim;
-    /// <summary>
-    /// Function: UpdateAerialSnapAnim
-    /// </summary>
     public unsafe static void UpdateAerialSnapAnim(BmSDK.BmScript.RPawnVillainGunJammer Pawn, BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId Transition, BmSDK.Engine.AnimSet OverrideAnimSet = default)
     {
         if (__fn_UpdateAerialSnapAnim?.IsValid != true) __fn_UpdateAerialSnapAnim = StaticClass().DefaultObject.FindFunction("UpdateAerialSnapAnim", true);
@@ -95,9 +84,6 @@ public partial class RPawnVillainGunJammer : BmSDK.BmScript.RPawnVillainGunJamme
     }
 
     private static BmSDK.Function __fn_SetAerialSnapAnimSet;
-    /// <summary>
-    /// Function: SetAerialSnapAnimSet
-    /// </summary>
     public unsafe static void SetAerialSnapAnimSet(BmSDK.BmScript.RPawnVillainGunJammer Pawn, BmSDK.Engine.AnimSet VictimAnimSet)
     {
         if (__fn_SetAerialSnapAnimSet?.IsValid != true) __fn_SetAerialSnapAnimSet = StaticClass().DefaultObject.FindFunction("SetAerialSnapAnimSet", true);
@@ -110,9 +96,6 @@ public partial class RPawnVillainGunJammer : BmSDK.BmScript.RPawnVillainGunJamme
     }
 
     private static BmSDK.FName __name_AddPawnProps;
-    /// <summary>
-    /// Function: AddPawnProps
-    /// </summary>
     public unsafe override void AddPawnProps()
     {
         if (__name_AddPawnProps.Index == 0) __name_AddPawnProps = new("AddPawnProps");

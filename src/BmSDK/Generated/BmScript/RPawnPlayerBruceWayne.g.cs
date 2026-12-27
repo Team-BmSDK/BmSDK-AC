@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RPawnPlayerBruceWayne<br/>
-/// (size = 5996)
-/// (flags = 10485814)
-/// </summary>
 public partial class RPawnPlayerBruceWayne : BmSDK.BmGame.RPawnPlayer, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPawnPlayerBruceWayne : BmSDK.BmGame.RPawnPlayer, BmSDK.IGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_AddDefaultInventory;
-    /// <summary>
-    /// Function: AddDefaultInventory
-    /// </summary>
     public unsafe override void AddDefaultInventory()
     {
         if (__name_AddDefaultInventory.Index == 0) __name_AddDefaultInventory = new("AddDefaultInventory");
@@ -92,9 +81,6 @@ public partial class RPawnPlayerBruceWayne : BmSDK.BmGame.RPawnPlayer, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_FakeUnarmedCombatThugRef;
-    /// <summary>
-    /// Function: FakeUnarmedCombatThugRef
-    /// </summary>
     public unsafe virtual BmSDK.Engine.AnimSet FakeUnarmedCombatThugRef()
     {
         if (__fn_FakeUnarmedCombatThugRef?.IsValid != true) __fn_FakeUnarmedCombatThugRef = this.FindFunction("FakeUnarmedCombatThugRef", true);
@@ -105,9 +91,6 @@ public partial class RPawnPlayerBruceWayne : BmSDK.BmGame.RPawnPlayer, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_FakeUnarmedCombatThugRefHolder;
-    /// <summary>
-    /// Function: FakeUnarmedCombatThugRefHolder
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RCharacterBioCue FakeUnarmedCombatThugRefHolder()
     {
         if (__fn_FakeUnarmedCombatThugRefHolder?.IsValid != true) __fn_FakeUnarmedCombatThugRefHolder = this.FindFunction("FakeUnarmedCombatThugRefHolder", true);
@@ -118,9 +101,6 @@ public partial class RPawnPlayerBruceWayne : BmSDK.BmGame.RPawnPlayer, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_FindContactName;
-    /// <summary>
-    /// Function: FindContactName
-    /// </summary>
     public unsafe override BmSDK.Engine.AkEvent FindContactName(BmSDK.BmGame.RAnimNotify_Footstep.EFoot Foot, BmSDK.BmGame.RAnimNotify_Footstep.EContactType Contact)
     {
         if (__name_FindContactName.Index == 0) __name_FindContactName = new("FindContactName");
@@ -133,9 +113,6 @@ public partial class RPawnPlayerBruceWayne : BmSDK.BmGame.RPawnPlayer, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_ModifyExistingPoses;
-    /// <summary>
-    /// Function: ModifyExistingPoses
-    /// </summary>
     public unsafe virtual void ModifyExistingPoses(BmSDK.BmGame.RWeaponConfig WeaponConfig)
     {
         if (__fn_ModifyExistingPoses?.IsValid != true) __fn_ModifyExistingPoses = this.FindFunction("ModifyExistingPoses", true);
@@ -147,9 +124,6 @@ public partial class RPawnPlayerBruceWayne : BmSDK.BmGame.RPawnPlayer, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_SetupWirePoses;
-    /// <summary>
-    /// Function: SetupWirePoses
-    /// </summary>
     public unsafe virtual void SetupWirePoses(BmSDK.BmGame.RPoseConfig PoseConfig)
     {
         if (__fn_SetupWirePoses?.IsValid != true) __fn_SetupWirePoses = this.FindFunction("SetupWirePoses", true);
@@ -161,9 +135,6 @@ public partial class RPawnPlayerBruceWayne : BmSDK.BmGame.RPawnPlayer, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_AddResonatorMovesToWeaponConfig;
-    /// <summary>
-    /// Function: AddResonatorMovesToWeaponConfig
-    /// </summary>
     public unsafe virtual void AddResonatorMovesToWeaponConfig(BmSDK.BmGame.RWeaponConfig WeaponConfig)
     {
         if (__fn_AddResonatorMovesToWeaponConfig?.IsValid != true) __fn_AddResonatorMovesToWeaponConfig = this.FindFunction("AddResonatorMovesToWeaponConfig", true);
@@ -175,9 +146,6 @@ public partial class RPawnPlayerBruceWayne : BmSDK.BmGame.RPawnPlayer, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_AddBatmanMovesToWeaponConfig;
-    /// <summary>
-    /// Function: AddBatmanMovesToWeaponConfig
-    /// </summary>
     public unsafe virtual void AddBatmanMovesToWeaponConfig(BmSDK.BmGame.RWeaponConfig WeaponConfig)
     {
         if (__fn_AddBatmanMovesToWeaponConfig?.IsValid != true) __fn_AddBatmanMovesToWeaponConfig = this.FindFunction("AddBatmanMovesToWeaponConfig", true);
@@ -189,9 +157,6 @@ public partial class RPawnPlayerBruceWayne : BmSDK.BmGame.RPawnPlayer, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_AddMovementMovesToWeaponConfig;
-    /// <summary>
-    /// Function: AddMovementMovesToWeaponConfig
-    /// </summary>
     public unsafe override void AddMovementMovesToWeaponConfig(BmSDK.BmGame.RWeaponConfig WeaponConfig)
     {
         if (__name_AddMovementMovesToWeaponConfig.Index == 0) __name_AddMovementMovesToWeaponConfig = new("AddMovementMovesToWeaponConfig");
@@ -203,9 +168,6 @@ public partial class RPawnPlayerBruceWayne : BmSDK.BmGame.RPawnPlayer, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_HideCuffs;
-    /// <summary>
-    /// Function: HideCuffs
-    /// </summary>
     public unsafe virtual void HideCuffs()
     {
         if (__fn_HideCuffs?.IsValid != true) __fn_HideCuffs = this.FindFunction("HideCuffs", true);
@@ -216,9 +178,6 @@ public partial class RPawnPlayerBruceWayne : BmSDK.BmGame.RPawnPlayer, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_BreakLegChains;
-    /// <summary>
-    /// Function: BreakLegChains
-    /// </summary>
     public unsafe virtual void BreakLegChains()
     {
         if (__fn_BreakLegChains?.IsValid != true) __fn_BreakLegChains = this.FindFunction("BreakLegChains", true);
@@ -229,9 +188,6 @@ public partial class RPawnPlayerBruceWayne : BmSDK.BmGame.RPawnPlayer, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_SetupCustomPhysics;
-    /// <summary>
-    /// Function: SetupCustomPhysics
-    /// </summary>
     public unsafe override void SetupCustomPhysics()
     {
         if (__name_SetupCustomPhysics.Index == 0) __name_SetupCustomPhysics = new("SetupCustomPhysics");
@@ -242,9 +198,6 @@ public partial class RPawnPlayerBruceWayne : BmSDK.BmGame.RPawnPlayer, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_FindAndPlayOverrideDeathAnim;
-    /// <summary>
-    /// Function: FindAndPlayOverrideDeathAnim
-    /// </summary>
     public unsafe override bool FindAndPlayOverrideDeathAnim(BmSDK.Class DamageType)
     {
         if (__name_FindAndPlayOverrideDeathAnim.Index == 0) __name_FindAndPlayOverrideDeathAnim = new("FindAndPlayOverrideDeathAnim");
@@ -256,9 +209,6 @@ public partial class RPawnPlayerBruceWayne : BmSDK.BmGame.RPawnPlayer, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_GetQuickStrikeType;
-    /// <summary>
-    /// Function: GetQuickStrikeType
-    /// </summary>
     public unsafe override BmSDK.Class GetQuickStrikeType()
     {
         if (__name_GetQuickStrikeType.Index == 0) __name_GetQuickStrikeType = new("GetQuickStrikeType");
@@ -269,9 +219,6 @@ public partial class RPawnPlayerBruceWayne : BmSDK.BmGame.RPawnPlayer, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_EndCounterCam;
-    /// <summary>
-    /// Function: EndCounterCam
-    /// </summary>
     public unsafe virtual void EndCounterCam()
     {
         if (__fn_EndCounterCam?.IsValid != true) __fn_EndCounterCam = this.FindFunction("EndCounterCam", true);
@@ -282,9 +229,6 @@ public partial class RPawnPlayerBruceWayne : BmSDK.BmGame.RPawnPlayer, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_SlowStart;
-    /// <summary>
-    /// Function: SlowStart
-    /// </summary>
     public unsafe virtual void SlowStart()
     {
         if (__fn_SlowStart?.IsValid != true) __fn_SlowStart = this.FindFunction("SlowStart", true);
@@ -295,9 +239,6 @@ public partial class RPawnPlayerBruceWayne : BmSDK.BmGame.RPawnPlayer, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_PlayHandbuffBreakCamera;
-    /// <summary>
-    /// Function: PlayHandbuffBreakCamera
-    /// </summary>
     public unsafe override void PlayHandbuffBreakCamera(System.Numerics.Vector3 Loc, BmSDK.Rotator Rot)
     {
         if (__name_PlayHandbuffBreakCamera.Index == 0) __name_PlayHandbuffBreakCamera = new("PlayHandbuffBreakCamera");
@@ -310,9 +251,6 @@ public partial class RPawnPlayerBruceWayne : BmSDK.BmGame.RPawnPlayer, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_SlowMoStopEvent;
-    /// <summary>
-    /// Function: SlowMoStopEvent
-    /// </summary>
     public unsafe virtual void SlowMoStopEvent()
     {
         if (__fn_SlowMoStopEvent?.IsValid != true) __fn_SlowMoStopEvent = this.FindFunction("SlowMoStopEvent", true);
@@ -323,9 +261,6 @@ public partial class RPawnPlayerBruceWayne : BmSDK.BmGame.RPawnPlayer, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_SlowMoStartEvent;
-    /// <summary>
-    /// Function: SlowMoStartEvent
-    /// </summary>
     public unsafe virtual void SlowMoStartEvent()
     {
         if (__fn_SlowMoStartEvent?.IsValid != true) __fn_SlowMoStartEvent = this.FindFunction("SlowMoStartEvent", true);
@@ -336,9 +271,6 @@ public partial class RPawnPlayerBruceWayne : BmSDK.BmGame.RPawnPlayer, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_GetAfterCombatAnimset;
-    /// <summary>
-    /// Function: GetAfterCombatAnimset
-    /// </summary>
     public unsafe override BmSDK.Engine.AnimSet GetAfterCombatAnimset()
     {
         if (__name_GetAfterCombatAnimset.Index == 0) __name_GetAfterCombatAnimset = new("GetAfterCombatAnimset");
@@ -349,9 +281,6 @@ public partial class RPawnPlayerBruceWayne : BmSDK.BmGame.RPawnPlayer, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_SleavesUp;
-    /// <summary>
-    /// Function: SleavesUp
-    /// </summary>
     public unsafe virtual void SleavesUp(bool bOnOrOff)
     {
         if (__fn_SleavesUp?.IsValid != true) __fn_SleavesUp = this.FindFunction("SleavesUp", true);
@@ -363,9 +292,6 @@ public partial class RPawnPlayerBruceWayne : BmSDK.BmGame.RPawnPlayer, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -377,9 +303,6 @@ public partial class RPawnPlayerBruceWayne : BmSDK.BmGame.RPawnPlayer, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -389,69 +312,45 @@ public partial class RPawnPlayerBruceWayne : BmSDK.BmGame.RPawnPlayer, BmSDK.IGa
         return;
     }
 
-    /// <summary>
-    /// ComponentProperty: ChainsMesh
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMeshComponent ChainsMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMeshComponent>(Ptr + 5956); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 5956); }
     }
 
-    /// <summary>
-    /// ComponentProperty: BrokenChainsMesh
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMeshComponent BrokenChainsMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMeshComponent>(Ptr + 5960); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 5960); }
     }
 
-    /// <summary>
-    /// ComponentProperty: HandCuffsMesh
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMeshComponent HandCuffsMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMeshComponent>(Ptr + 5964); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 5964); }
     }
 
-    /// <summary>
-    /// ComponentProperty: BrokenHandCuffsMesh
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMeshComponent BrokenHandCuffsMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMeshComponent>(Ptr + 5968); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 5968); }
     }
 
-    /// <summary>
-    /// IntProperty: NumCuffStrikesSinceKO
-    /// </summary>
     public unsafe int NumCuffStrikesSinceKO
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 5972); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 5972); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCanTakeDamage
-    /// </summary>
     public unsafe bool bCanTakeDamage
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 5976) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 5976); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 5976); }
     }
 
-    /// <summary>
-    /// StructProperty: OldLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 OldLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 5980);
 
-    /// <summary>
-    /// IntProperty: TeleportCount
-    /// </summary>
     public unsafe int TeleportCount
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 5992); }

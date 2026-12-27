@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RGFxMovieUI_PDLC1_Map<br/>
-/// (size = 676)
-/// (flags = 18)
-/// </summary>
 public partial class RGFxMovieUI_PDLC1_Map : BmSDK.BmGame.RGFxMovieUI_CustomBackScreen, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RGFxMovieUI_PDLC1_Map : BmSDK.BmGame.RGFxMovieUI_CustomBack
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetStickAngMag;
-    /// <summary>
-    /// Function: GetStickAngMag
-    /// </summary>
     public unsafe virtual void GetStickAngMag(BmSDK.FString TargetBasePath)
     {
         if (__name_GetStickAngMag.Index == 0) __name_GetStickAngMag = new("GetStickAngMag");
@@ -93,9 +82,6 @@ public partial class RGFxMovieUI_PDLC1_Map : BmSDK.BmGame.RGFxMovieUI_CustomBack
     }
 
     private static BmSDK.FName __name_GetCameraRotation;
-    /// <summary>
-    /// Function: GetCameraRotation
-    /// </summary>
     public unsafe virtual float GetCameraRotation(int Axis)
     {
         if (__name_GetCameraRotation.Index == 0) __name_GetCameraRotation = new("GetCameraRotation");
@@ -107,9 +93,6 @@ public partial class RGFxMovieUI_PDLC1_Map : BmSDK.BmGame.RGFxMovieUI_CustomBack
     }
 
     private static BmSDK.FName __name_GetPlayerRotation;
-    /// <summary>
-    /// Function: GetPlayerRotation
-    /// </summary>
     public unsafe virtual float GetPlayerRotation(int Axis)
     {
         if (__name_GetPlayerRotation.Index == 0) __name_GetPlayerRotation = new("GetPlayerRotation");
@@ -121,9 +104,6 @@ public partial class RGFxMovieUI_PDLC1_Map : BmSDK.BmGame.RGFxMovieUI_CustomBack
     }
 
     private static BmSDK.FName __name_GetPlayerRoomDescription;
-    /// <summary>
-    /// Function: GetPlayerRoomDescription
-    /// </summary>
     public unsafe virtual BmSDK.FString GetPlayerRoomDescription()
     {
         if (__name_GetPlayerRoomDescription.Index == 0) __name_GetPlayerRoomDescription = new("GetPlayerRoomDescription");
@@ -134,9 +114,6 @@ public partial class RGFxMovieUI_PDLC1_Map : BmSDK.BmGame.RGFxMovieUI_CustomBack
     }
 
     private static BmSDK.FName __name_SetCustomWaypoint;
-    /// <summary>
-    /// Function: SetCustomWaypoint
-    /// </summary>
     public unsafe virtual void SetCustomWaypoint(bool bEnabled, float atX, float atY, float atZ, BmSDK.FString WayPointName, BmSDK.FString WayPointTypeName, BmSDK.FString WayPointSubTypeName)
     {
         if (__name_SetCustomWaypoint.Index == 0) __name_SetCustomWaypoint = new("SetCustomWaypoint");
@@ -154,9 +131,6 @@ public partial class RGFxMovieUI_PDLC1_Map : BmSDK.BmGame.RGFxMovieUI_CustomBack
     }
 
     private static BmSDK.FName __name_RemoveMapObj;
-    /// <summary>
-    /// Function: RemoveMapObj
-    /// </summary>
     public unsafe virtual void RemoveMapObj(BmSDK.FString ItemName)
     {
         if (__name_RemoveMapObj.Index == 0) __name_RemoveMapObj = new("RemoveMapObj");
@@ -168,9 +142,6 @@ public partial class RGFxMovieUI_PDLC1_Map : BmSDK.BmGame.RGFxMovieUI_CustomBack
     }
 
     private static BmSDK.FName __name_RequestPMapIconData;
-    /// <summary>
-    /// Function: RequestPMapIconData
-    /// </summary>
     public unsafe virtual void RequestPMapIconData(BmSDK.FString MapName, BmSDK.FString TargetBasePath)
     {
         if (__name_RequestPMapIconData.Index == 0) __name_RequestPMapIconData = new("RequestPMapIconData");
@@ -183,9 +154,6 @@ public partial class RGFxMovieUI_PDLC1_Map : BmSDK.BmGame.RGFxMovieUI_CustomBack
     }
 
     private static BmSDK.FName __name_RequestMapFlagData;
-    /// <summary>
-    /// Function: RequestMapFlagData
-    /// </summary>
     public unsafe virtual void RequestMapFlagData(BmSDK.FString TargetBasePath)
     {
         if (__name_RequestMapFlagData.Index == 0) __name_RequestMapFlagData = new("RequestMapFlagData");
@@ -197,9 +165,6 @@ public partial class RGFxMovieUI_PDLC1_Map : BmSDK.BmGame.RGFxMovieUI_CustomBack
     }
 
     private static BmSDK.FName __name_RequestMapData;
-    /// <summary>
-    /// Function: RequestMapData
-    /// </summary>
     public unsafe virtual void RequestMapData(BmSDK.FString TargetBasePath)
     {
         if (__name_RequestMapData.Index == 0) __name_RequestMapData = new("RequestMapData");
@@ -211,9 +176,6 @@ public partial class RGFxMovieUI_PDLC1_Map : BmSDK.BmGame.RGFxMovieUI_CustomBack
     }
 
     private static BmSDK.FName __name_RequestObjectiveData;
-    /// <summary>
-    /// Function: RequestObjectiveData
-    /// </summary>
     public unsafe virtual void RequestObjectiveData(BmSDK.FString TargetObjectiveNames)
     {
         if (__name_RequestObjectiveData.Index == 0) __name_RequestObjectiveData = new("RequestObjectiveData");
@@ -225,9 +187,6 @@ public partial class RGFxMovieUI_PDLC1_Map : BmSDK.BmGame.RGFxMovieUI_CustomBack
     }
 
     private static BmSDK.FName __name_XI_FlashCallsCloseScreen;
-    /// <summary>
-    /// Function: XI_FlashCallsCloseScreen
-    /// </summary>
     public unsafe virtual void XI_FlashCallsCloseScreen()
     {
         if (__name_XI_FlashCallsCloseScreen.Index == 0) __name_XI_FlashCallsCloseScreen = new("XI_FlashCallsCloseScreen");
@@ -238,9 +197,6 @@ public partial class RGFxMovieUI_PDLC1_Map : BmSDK.BmGame.RGFxMovieUI_CustomBack
     }
 
     private static BmSDK.FName __name_Init;
-    /// <summary>
-    /// Function: Init
-    /// </summary>
     public unsafe override void Init(BmSDK.Engine.LocalPlayer LocPlay = default)
     {
         if (__name_Init.Index == 0) __name_Init = new("Init");
@@ -251,18 +207,12 @@ public partial class RGFxMovieUI_PDLC1_Map : BmSDK.BmGame.RGFxMovieUI_CustomBack
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bMovedUserMarker
-    /// </summary>
     public unsafe bool bMovedUserMarker
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 660) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 660); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 660); }
     }
 
-    /// <summary>
-    /// StrProperty: MapScript
-    /// </summary>
     public unsafe BmSDK.FString MapScript
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 664); }

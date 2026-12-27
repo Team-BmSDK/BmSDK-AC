@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: Texture<br/>
-/// (size = 212)
-/// (flags = 134217875)
-/// </summary>
 public partial class Texture : BmSDK.Engine.Surface, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -73,18 +65,12 @@ public partial class Texture : BmSDK.Engine.Surface, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<Texture>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// BoolProperty: SRGB
-    /// </summary>
     public unsafe bool SRGB
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 44) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 44); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 44); }
     }
 
-    /// <summary>
-    /// BoolProperty: RGBE
-    /// </summary>
     public unsafe bool RGBE
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 44) & 2) != 0; }
@@ -92,7 +78,7 @@ public partial class Texture : BmSDK.Engine.Surface, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bIsSourceArtUncompressed
+    /// Has uncompressed source art?
     /// </summary>
     public unsafe bool bIsSourceArtUncompressed
     {
@@ -100,72 +86,48 @@ public partial class Texture : BmSDK.Engine.Surface, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 44); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 44); }
     }
 
-    /// <summary>
-    /// BoolProperty: CompressionNoAlpha
-    /// </summary>
     public unsafe bool CompressionNoAlpha
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 44) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 44); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 44); }
     }
 
-    /// <summary>
-    /// BoolProperty: CompressionNone
-    /// </summary>
     public unsafe bool CompressionNone
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 44) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 44); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 44); }
     }
 
-    /// <summary>
-    /// BoolProperty: CompressionNoMipmaps
-    /// </summary>
     public unsafe bool CompressionNoMipmaps
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 44) & 32) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 44); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 44); }
     }
 
-    /// <summary>
-    /// BoolProperty: CompressionFullDynamicRange
-    /// </summary>
     public unsafe bool CompressionFullDynamicRange
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 44) & 64) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 44); var newMask = value ? (currentMask | 64) : (currentMask & ~64); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 44); }
     }
 
-    /// <summary>
-    /// BoolProperty: DeferCompression
-    /// </summary>
     public unsafe bool DeferCompression
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 44) & 128) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 44); var newMask = value ? (currentMask | 128) : (currentMask & ~128); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 44); }
     }
 
-    /// <summary>
-    /// BoolProperty: ForceOldCompression
-    /// </summary>
     public unsafe bool ForceOldCompression
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 44) & 256) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 44); var newMask = value ? (currentMask | 256) : (currentMask & ~256); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 44); }
     }
 
-    /// <summary>
-    /// BoolProperty: NeverStream
-    /// </summary>
     public unsafe bool NeverStream
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 44) & 512) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 44); var newMask = value ? (currentMask | 512) : (currentMask & ~512); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 44); }
     }
 
-    /// <summary>
-    /// BoolProperty: NeverStreamPCOnceCooked
-    /// </summary>
     public unsafe bool NeverStreamPCOnceCooked
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 44) & 1024) != 0; }
@@ -173,7 +135,7 @@ public partial class Texture : BmSDK.Engine.Surface, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bDitherMipMapAlpha
+    /// When TRUE, the alpha channel of mip-maps and the base image are dithered for smooth LOD transitions.
     /// </summary>
     public unsafe bool bDitherMipMapAlpha
     {
@@ -182,7 +144,7 @@ public partial class Texture : BmSDK.Engine.Surface, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bPreserveBorderR
+    /// If TRUE, the color border pixels are preserved by mipmap generation. One flag per color channel.
     /// </summary>
     public unsafe bool bPreserveBorderR
     {
@@ -190,27 +152,18 @@ public partial class Texture : BmSDK.Engine.Surface, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 44); var newMask = value ? (currentMask | 4096) : (currentMask & ~4096); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 44); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPreserveBorderG
-    /// </summary>
     public unsafe bool bPreserveBorderG
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 44) & 8192) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 44); var newMask = value ? (currentMask | 8192) : (currentMask & ~8192); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 44); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPreserveBorderB
-    /// </summary>
     public unsafe bool bPreserveBorderB
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 44) & 16384) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 44); var newMask = value ? (currentMask | 16384) : (currentMask & ~16384); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 44); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPreserveBorderA
-    /// </summary>
     public unsafe bool bPreserveBorderA
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 44) & 32768) != 0; }
@@ -218,7 +171,7 @@ public partial class Texture : BmSDK.Engine.Surface, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bNoTiling
+    /// If TRUE, the RHI texture will be created using TexCreate_NoTiling
     /// </summary>
     public unsafe bool bNoTiling
     {
@@ -227,7 +180,7 @@ public partial class Texture : BmSDK.Engine.Surface, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bForcePVRTC4
+    /// For DXT1 textures, setting this will cause the texture to be twice the size, but better looking, on iPhone
     /// </summary>
     public unsafe bool bForcePVRTC4
     {
@@ -236,7 +189,7 @@ public partial class Texture : BmSDK.Engine.Surface, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bAsyncResourceReleaseHasBeenStarted
+    /// Whether the async resource release process has already been kicked off or not
     /// </summary>
     public unsafe bool bAsyncResourceReleaseHasBeenStarted
     {
@@ -245,7 +198,7 @@ public partial class Texture : BmSDK.Engine.Surface, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bUseCinematicMipLevels
+    /// Whether to use the extra cinematic quality mip-levels, when we're forcing mip-levels to be resident.
     /// </summary>
     public unsafe bool bUseCinematicMipLevels
     {
@@ -253,91 +206,55 @@ public partial class Texture : BmSDK.Engine.Surface, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 44); var newMask = value ? (currentMask | 524288) : (currentMask & ~524288); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 44); }
     }
 
-    /// <summary>
-    /// InlineArray{FloatProperty}: UnpackMin
-    /// </summary>
     public InlineArray<float> UnpackMin => new(4, Ptr + 48, 4, this);
 
-    /// <summary>
-    /// FloatProperty: UnpackMin
-    /// </summary>
     public unsafe float UnpackMin_0
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 48); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 48); }
     }
-    /// <summary>
-    /// FloatProperty: UnpackMin
-    /// </summary>
     public unsafe float UnpackMin_1
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 52); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 52); }
     }
-    /// <summary>
-    /// FloatProperty: UnpackMin
-    /// </summary>
     public unsafe float UnpackMin_2
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 56); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 56); }
     }
-    /// <summary>
-    /// FloatProperty: UnpackMin
-    /// </summary>
     public unsafe float UnpackMin_3
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 60); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 60); }
     }
 
-    /// <summary>
-    /// InlineArray{FloatProperty}: UnpackMax
-    /// </summary>
     public InlineArray<float> UnpackMax => new(4, Ptr + 64, 4, this);
 
-    /// <summary>
-    /// FloatProperty: UnpackMax
-    /// </summary>
     public unsafe float UnpackMax_0
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 64); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 64); }
     }
-    /// <summary>
-    /// FloatProperty: UnpackMax
-    /// </summary>
     public unsafe float UnpackMax_1
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 68); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 68); }
     }
-    /// <summary>
-    /// FloatProperty: UnpackMax
-    /// </summary>
     public unsafe float UnpackMax_2
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 72); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 72); }
     }
-    /// <summary>
-    /// FloatProperty: UnpackMax
-    /// </summary>
     public unsafe float UnpackMax_3
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 76); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 76); }
     }
 
-    /// <summary>
-    /// StructProperty: SourceArt
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FUntypedBulkData_Mirror SourceArt
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FUntypedBulkData_Mirror>(Ptr + 80);
 
-    /// <summary>
-    /// ByteProperty: CompressionSettings
-    /// </summary>
     public unsafe BmSDK.Engine.Texture.TextureCompressionSettings CompressionSettings
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Texture.TextureCompressionSettings>(Ptr + 124); }
@@ -345,7 +262,7 @@ public partial class Texture : BmSDK.Engine.Surface, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ByteProperty: Filter
+    /// The texture filtering mode to use when sampling this texture.
     /// </summary>
     public unsafe BmSDK.Engine.Texture.TextureFilter Filter
     {
@@ -354,7 +271,7 @@ public partial class Texture : BmSDK.Engine.Surface, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ByteProperty: LODGroup
+    /// Texture group this texture belongs to for LOD bias
     /// </summary>
     public unsafe BmSDK.Engine.Texture.TextureGroup LODGroup
     {
@@ -363,7 +280,7 @@ public partial class Texture : BmSDK.Engine.Surface, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ByteProperty: MipGenSettings
+    /// Per asset specific setting to define the mip-map generation properties like sharpening and kernel size.
     /// </summary>
     public unsafe BmSDK.Engine.Texture.TextureMipGenSettings MipGenSettings
     {
@@ -372,7 +289,7 @@ public partial class Texture : BmSDK.Engine.Surface, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: LODBias
+    /// A bias to the index of the top mip level to use.
     /// </summary>
     public unsafe int LODBias
     {
@@ -381,7 +298,7 @@ public partial class Texture : BmSDK.Engine.Surface, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: CachedCombinedLODBias
+    /// Cached combined group and texture LOD bias to use.
     /// </summary>
     public unsafe int CachedCombinedLODBias
     {
@@ -390,7 +307,7 @@ public partial class Texture : BmSDK.Engine.Surface, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: NumCinematicMipLevels
+    /// Number of mip-levels to use for cinematic quality.
     /// </summary>
     public unsafe int NumCinematicMipLevels
     {
@@ -399,7 +316,7 @@ public partial class Texture : BmSDK.Engine.Surface, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StrProperty: SourceFilePath
+    /// Path to the resource used to construct this texture
     /// </summary>
     public unsafe BmSDK.FString SourceFilePath
     {
@@ -408,7 +325,7 @@ public partial class Texture : BmSDK.Engine.Surface, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StrProperty: SourceFileTimestamp
+    /// Date/Time-stamp of the file from the last import
     /// </summary>
     public unsafe BmSDK.FString SourceFileTimestamp
     {
@@ -416,9 +333,6 @@ public partial class Texture : BmSDK.Engine.Surface, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 152); }
     }
 
-    /// <summary>
-    /// StrProperty: SourceAuthor
-    /// </summary>
     public unsafe BmSDK.FString SourceAuthor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 164); }
@@ -426,7 +340,7 @@ public partial class Texture : BmSDK.Engine.Surface, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: Resource
+    /// The texture's resource.
     /// </summary>
     public unsafe System.IntPtr Resource
     {
@@ -435,13 +349,13 @@ public partial class Texture : BmSDK.Engine.Surface, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: LightingGuid
+    /// Unique ID for this material, used for caching during distributed lighting
     /// </summary>
     public unsafe ref BmSDK.GameObject.FGuid LightingGuid
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FGuid>(Ptr + 180);
 
     /// <summary>
-    /// FloatProperty: AdjustBrightness
+    /// Static texture brightness adjustment (scales HSV value.) (Non-destructive; Requires texture source art to be available.)
     /// </summary>
     public unsafe float AdjustBrightness
     {
@@ -450,7 +364,7 @@ public partial class Texture : BmSDK.Engine.Surface, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: AdjustBrightnessCurve
+    /// Static texture curve adjustment (raises HSV value to the specified power.) (Non-destructive; Requires texture source art to be available.)
     /// </summary>
     public unsafe float AdjustBrightnessCurve
     {
@@ -459,7 +373,7 @@ public partial class Texture : BmSDK.Engine.Surface, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: AdjustVibrance
+    /// Static texture "vibrance" adjustment (0 - 1) (HSV saturation algorithm adjustment.) (Non-destructive; Requires texture source art to be available.)
     /// </summary>
     public unsafe float AdjustVibrance
     {
@@ -468,7 +382,7 @@ public partial class Texture : BmSDK.Engine.Surface, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: AdjustSaturation
+    /// Static texture saturation adjustment (scales HSV saturation.) (Non-destructive; Requires texture source art to be available.)
     /// </summary>
     public unsafe float AdjustSaturation
     {
@@ -477,7 +391,7 @@ public partial class Texture : BmSDK.Engine.Surface, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: AdjustRGBCurve
+    /// Static texture RGB curve adjustment (raises linear-space RGB color to the specified power.) (Non-destructive; Requires texture source art to be available.)
     /// </summary>
     public unsafe float AdjustRGBCurve
     {
@@ -486,7 +400,7 @@ public partial class Texture : BmSDK.Engine.Surface, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: AdjustHue
+    /// Static texture hue adjustment (0 - 360) (offsets HSV hue by value in degrees.) (Non-destructive; Requires texture source art to be available.)
     /// </summary>
     public unsafe float AdjustHue
     {
@@ -495,7 +409,7 @@ public partial class Texture : BmSDK.Engine.Surface, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: InternalFormatLODBias
+    /// Internal LOD bias already applied by the texture format (eg TC_NormalMapUncompressed). Used to adjust MinLODMipCount and MaxLODMipCount in CalculateLODBias
     /// </summary>
     public unsafe int InternalFormatLODBias
     {
@@ -503,13 +417,19 @@ public partial class Texture : BmSDK.Engine.Surface, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 208); }
     }
 
-    /// <summary>
-    /// Enum: TextureMipGenSettings
-    /// </summary>
     public enum TextureMipGenSettings : byte
     {
+        /// <summary>
+        /// default for the "texture"
+        /// </summary>
         TMGS_FromTextureGroup = 0,
+        /// <summary>
+        /// 2x2 average, default for the "texture group"
+        /// </summary>
         TMGS_SimpleAverage = 1,
+        /// <summary>
+        /// 8x8 with sharpening: 0=no sharpening but better quality which is softer, 1..little, 5=medium, 10=extreme
+        /// </summary>
         TMGS_Sharpen0 = 2,
         TMGS_Sharpen1 = 3,
         TMGS_Sharpen2 = 4,
@@ -522,7 +442,13 @@ public partial class Texture : BmSDK.Engine.Surface, BmSDK.IGameObject
         TMGS_Sharpen9 = 11,
         TMGS_Sharpen10 = 12,
         TMGS_NoMipmaps = 13,
+        /// <summary>
+        /// Do not touch existing mip chain as it contains generated data
+        /// </summary>
         TMGS_LeaveExistingMips = 14,
+        /// <summary>
+        /// blur further (useful for image based reflections)
+        /// </summary>
         TMGS_Blur1 = 15,
         TMGS_Blur2 = 16,
         TMGS_Blur3 = 17,
@@ -532,293 +458,197 @@ public partial class Texture : BmSDK.Engine.Surface, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FTextureGroupContainer
+    /// Select texture group(s)
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 4)]
     public partial record struct FTextureGroupContainer
     {
-        /// <summary>
-        /// BoolProperty: TEXTUREGROUP_World
-        /// </summary>
         public unsafe bool TEXTUREGROUP_World
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 1) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: TEXTUREGROUP_WorldNormalMap
-        /// </summary>
         public unsafe bool TEXTUREGROUP_WorldNormalMap
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 2) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: TEXTUREGROUP_WorldSpecular
-        /// </summary>
         public unsafe bool TEXTUREGROUP_WorldSpecular
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 4) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: TEXTUREGROUP_Character
-        /// </summary>
         public unsafe bool TEXTUREGROUP_Character
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 8) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: TEXTUREGROUP_CharacterNormalMap
-        /// </summary>
         public unsafe bool TEXTUREGROUP_CharacterNormalMap
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 16) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: TEXTUREGROUP_CharacterSpecular
-        /// </summary>
         public unsafe bool TEXTUREGROUP_CharacterSpecular
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 32) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: TEXTUREGROUP_CharacterSpecPower
-        /// </summary>
         public unsafe bool TEXTUREGROUP_CharacterSpecPower
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 64) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 64) : (currentMask & ~64); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: TEXTUREGROUP_Weapon
-        /// </summary>
         public unsafe bool TEXTUREGROUP_Weapon
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 128) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 128) : (currentMask & ~128); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: TEXTUREGROUP_WeaponNormalMap
-        /// </summary>
         public unsafe bool TEXTUREGROUP_WeaponNormalMap
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 256) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 256) : (currentMask & ~256); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: TEXTUREGROUP_WeaponSpecular
-        /// </summary>
         public unsafe bool TEXTUREGROUP_WeaponSpecular
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 512) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 512) : (currentMask & ~512); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: TEXTUREGROUP_World_Low
-        /// </summary>
         public unsafe bool TEXTUREGROUP_World_Low
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 1024) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 1024) : (currentMask & ~1024); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: TEXTUREGROUP_Vehicle
-        /// </summary>
         public unsafe bool TEXTUREGROUP_Vehicle
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 2048) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 2048) : (currentMask & ~2048); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: TEXTUREGROUP_VehicleNormalMap
-        /// </summary>
         public unsafe bool TEXTUREGROUP_VehicleNormalMap
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 4096) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 4096) : (currentMask & ~4096); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: TEXTUREGROUP_VehicleSpecular
-        /// </summary>
         public unsafe bool TEXTUREGROUP_VehicleSpecular
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 8192) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 8192) : (currentMask & ~8192); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: TEXTUREGROUP_Cinematic
-        /// </summary>
         public unsafe bool TEXTUREGROUP_Cinematic
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 16384) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 16384) : (currentMask & ~16384); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: TEXTUREGROUP_Effects
-        /// </summary>
         public unsafe bool TEXTUREGROUP_Effects
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 32768) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 32768) : (currentMask & ~32768); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: TEXTUREGROUP_EffectsNotFiltered
-        /// </summary>
         public unsafe bool TEXTUREGROUP_EffectsNotFiltered
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 65536) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 65536) : (currentMask & ~65536); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: TEXTUREGROUP_Skybox
-        /// </summary>
         public unsafe bool TEXTUREGROUP_Skybox
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 131072) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 131072) : (currentMask & ~131072); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: TEXTUREGROUP_UI
-        /// </summary>
         public unsafe bool TEXTUREGROUP_UI
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 262144) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 262144) : (currentMask & ~262144); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: TEXTUREGROUP_Lightmap
-        /// </summary>
         public unsafe bool TEXTUREGROUP_Lightmap
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 524288) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 524288) : (currentMask & ~524288); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: TEXTUREGROUP_RenderTarget
-        /// </summary>
         public unsafe bool TEXTUREGROUP_RenderTarget
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 1048576) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 1048576) : (currentMask & ~1048576); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: TEXTUREGROUP_World_Hi
-        /// </summary>
         public unsafe bool TEXTUREGROUP_World_Hi
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 2097152) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 2097152) : (currentMask & ~2097152); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: TEXTUREGROUP_WorldNormalMap_Hi
-        /// </summary>
         public unsafe bool TEXTUREGROUP_WorldNormalMap_Hi
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 4194304) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 4194304) : (currentMask & ~4194304); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: TEXTUREGROUP_WorldSpecular_Hi
-        /// </summary>
         public unsafe bool TEXTUREGROUP_WorldSpecular_Hi
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 8388608) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 8388608) : (currentMask & ~8388608); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: TEXTUREGROUP_MobileFlattened
-        /// </summary>
         public unsafe bool TEXTUREGROUP_MobileFlattened
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 16777216) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 16777216) : (currentMask & ~16777216); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: TEXTUREGROUP_ProcBuilding_Face
-        /// </summary>
         public unsafe bool TEXTUREGROUP_ProcBuilding_Face
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 33554432) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 33554432) : (currentMask & ~33554432); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: TEXTUREGROUP_ProcBuilding_LightMap
-        /// </summary>
         public unsafe bool TEXTUREGROUP_ProcBuilding_LightMap
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 67108864) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 67108864) : (currentMask & ~67108864); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: TEXTUREGROUP_Shadowmap
-        /// </summary>
         public unsafe bool TEXTUREGROUP_Shadowmap
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 134217728) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 134217728) : (currentMask & ~134217728); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: TEXTUREGROUP_ColorLookupTable
-        /// </summary>
         public unsafe bool TEXTUREGROUP_ColorLookupTable
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 268435456) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 268435456) : (currentMask & ~268435456); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: TEXTUREGROUP_Terrain_Heightmap
-        /// </summary>
         public unsafe bool TEXTUREGROUP_Terrain_Heightmap
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 536870912) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 536870912) : (currentMask & ~536870912); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: TEXTUREGROUP_Terrain_Weightmap
-        /// </summary>
         public unsafe bool TEXTUREGROUP_Terrain_Weightmap
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 1073741824) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 1073741824) : (currentMask & ~1073741824); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: TEXTUREGROUP_ImageBasedReflection
-        /// </summary>
         public unsafe bool TEXTUREGROUP_ImageBasedReflection
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & -2147483648) != 0; }; }
@@ -827,7 +657,15 @@ public partial class Texture : BmSDK.Engine.Surface, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: TextureGroup
+    /// Warning: if this is changed
+    /// <br/>update BaseEngine.ini SystemSettings
+    /// <br/>update BaseCompat.ini AppCompatBucket 1 2 3
+    /// <br/>update Game's DefaultEngine.ini SystemSettings
+    /// <br/>update Game's BaseCompat.ini AppCompatBucket 1 2 3
+    /// <br/>update Texture.uc TextureGroupContainer
+    /// <br/>order and actual name can never change (order is important!)
+    /// <para/>
+    /// TEXTUREGROUP_Cinematic: should be used for Cinematics which will be baked out and want to have the highest settings
     /// </summary>
     public enum TextureGroup : byte
     {
@@ -866,9 +704,6 @@ public partial class Texture : BmSDK.Engine.Surface, BmSDK.IGameObject
         TEXTUREGROUP_MAX = 32,
     }
 
-    /// <summary>
-    /// Enum: TextureAddress
-    /// </summary>
     public enum TextureAddress : byte
     {
         TA_Wrap = 0,
@@ -877,9 +712,6 @@ public partial class Texture : BmSDK.Engine.Surface, BmSDK.IGameObject
         TA_MAX = 3,
     }
 
-    /// <summary>
-    /// Enum: TextureFilter
-    /// </summary>
     public enum TextureFilter : byte
     {
         TF_Nearest = 0,
@@ -887,9 +719,6 @@ public partial class Texture : BmSDK.Engine.Surface, BmSDK.IGameObject
         TF_MAX = 2,
     }
 
-    /// <summary>
-    /// Enum: EPixelFormat
-    /// </summary>
     public enum EPixelFormat : byte
     {
         PF_Unknown = 0,
@@ -924,7 +753,7 @@ public partial class Texture : BmSDK.Engine.Surface, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: TextureCompressionSettings
+    /// This needs to be mirrored in UnEdFact.cpp.
     /// </summary>
     public enum TextureCompressionSettings : byte
     {

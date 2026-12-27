@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCombatMove_RasSwordAttack<br/>
-/// (size = 516)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_RasSwordAttack : BmSDK.BmGame.RCombatMove_RasAttack, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

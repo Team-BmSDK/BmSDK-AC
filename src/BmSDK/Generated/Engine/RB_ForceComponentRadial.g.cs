@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: RB_ForceComponentRadial<br/>
-/// (size = 457)
-/// (flags = 2290102418)
-/// </summary>
 public partial class RB_ForceComponentRadial : BmSDK.Engine.RB_ForceComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RB_ForceComponentRadial : BmSDK.Engine.RB_ForceComponent, B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Clone;
-    /// <summary>
-    /// Function: Clone
-    /// </summary>
     public unsafe override BmSDK.Engine.RB_ForceComponent Clone()
     {
         if (__name_Clone.Index == 0) __name_Clone = new("Clone");
@@ -91,54 +80,36 @@ public partial class RB_ForceComponentRadial : BmSDK.Engine.RB_ForceComponent, B
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RB_ForceComponent>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// ComponentProperty: RenderComponentSphere
-    /// </summary>
     public unsafe BmSDK.Engine.DrawSphereComponent RenderComponentSphere
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.DrawSphereComponent>(Ptr + 436); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 436); }
     }
 
-    /// <summary>
-    /// FloatProperty: ForceStrength
-    /// </summary>
     public unsafe float ForceStrength
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 440); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 440); }
     }
 
-    /// <summary>
-    /// FloatProperty: ForceRadius
-    /// </summary>
     public unsafe float ForceRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 444); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 444); }
     }
 
-    /// <summary>
-    /// FloatProperty: SwirlStrength
-    /// </summary>
     public unsafe float SwirlStrength
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 448); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 448); }
     }
 
-    /// <summary>
-    /// FloatProperty: SpinTorque
-    /// </summary>
     public unsafe float SpinTorque
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 452); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
 
-    /// <summary>
-    /// ByteProperty: ForceFalloff
-    /// </summary>
     public unsafe BmSDK.Engine.PrimitiveComponent.ERadialImpulseFalloff ForceFalloff
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PrimitiveComponent.ERadialImpulseFalloff>(Ptr + 456); }

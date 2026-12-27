@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: InterpTrackColorScale<br/>
-/// (size = 232)
-/// (flags = 134226066)
-/// </summary>
 public partial class InterpTrackColorScale : BmSDK.Engine.InterpTrackVectorBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

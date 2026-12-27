@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionSine<br/>
-/// (size = 124)
-/// (flags = 134226066)
-/// </summary>
 public partial class MaterialExpressionSine : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,15 +70,9 @@ public partial class MaterialExpressionSine : BmSDK.Engine.MaterialExpression, B
         where TComponent : class, Framework.IScriptComponent<MaterialExpressionSine>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: Input
-    /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput Input
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 92);
 
-    /// <summary>
-    /// FloatProperty: Period
-    /// </summary>
     public unsafe float Period
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 120); }

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: AISwitchablePylon<br/>
-/// (size = 800)
-/// (flags = 142606994)
+/// represents a mesh which is turned on/off via an AI triggerable switch at runtime.. e.g. an electronic gate, or a laser fence
 /// </summary>
 public partial class AISwitchablePylon : BmSDK.Engine.Pylon, BmSDK.IGameObject
 {
@@ -79,9 +74,6 @@ public partial class AISwitchablePylon : BmSDK.Engine.Pylon, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_IsEnabled;
-    /// <summary>
-    /// Function: IsEnabled
-    /// </summary>
     public unsafe override bool IsEnabled()
     {
         if (__name_IsEnabled.Index == 0) __name_IsEnabled = new("IsEnabled");
@@ -92,9 +84,6 @@ public partial class AISwitchablePylon : BmSDK.Engine.Pylon, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_SetEnabled;
-    /// <summary>
-    /// Function: SetEnabled
-    /// </summary>
     public unsafe override void SetEnabled(bool bEnabled)
     {
         if (__name_SetEnabled.Index == 0) __name_SetEnabled = new("SetEnabled");
@@ -106,9 +95,6 @@ public partial class AISwitchablePylon : BmSDK.Engine.Pylon, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -118,9 +104,6 @@ public partial class AISwitchablePylon : BmSDK.Engine.Pylon, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bOpen
-    /// </summary>
     public unsafe bool bOpen
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 796) & 1) != 0; }

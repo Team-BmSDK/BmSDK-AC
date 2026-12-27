@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ActorFactoryFogVolumeSphericalDensityInfo<br/>
-/// (size = 100)
-/// (flags = 134230166)
-/// </summary>
 public partial class ActorFactoryFogVolumeSphericalDensityInfo : BmSDK.Engine.ActorFactoryFogVolumeConstantDensityInfo, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

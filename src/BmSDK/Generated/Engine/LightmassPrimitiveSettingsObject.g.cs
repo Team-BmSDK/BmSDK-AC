@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: LightmassPrimitiveSettingsObject<br/>
-/// (size = 72)
-/// (flags = 134221970)
+/// Primitive settings for Lightmass
 /// </summary>
 public partial class LightmassPrimitiveSettingsObject : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -78,9 +73,6 @@ public partial class LightmassPrimitiveSettingsObject : BmSDK.GameObject, BmSDK.
         where TComponent : class, Framework.IScriptComponent<LightmassPrimitiveSettingsObject>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: LightmassSettings
-    /// </summary>
     public unsafe ref BmSDK.Engine.EngineTypes.FLightmassPrimitiveSettings LightmassSettings
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.EngineTypes.FLightmassPrimitiveSettings>(Ptr + 44);
 }

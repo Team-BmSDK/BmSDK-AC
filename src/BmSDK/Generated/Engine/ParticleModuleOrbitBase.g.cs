@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: ParticleModuleOrbitBase<br/>
-/// (size = 60)
-/// (flags = 134221971)
-/// </summary>
 public partial class ParticleModuleOrbitBase : BmSDK.Engine.ParticleModule, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,7 +66,8 @@ public partial class ParticleModuleOrbitBase : BmSDK.Engine.ParticleModule, BmSD
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// BoolProperty: bUseEmitterTime
+    /// If TRUE, distribution values will be retrieved using the EmitterTime.
+    /// <br/>If FALSE (default), they will be retrieved using the Particle.RelativeTime.
     /// </summary>
     public unsafe bool bUseEmitterTime
     {

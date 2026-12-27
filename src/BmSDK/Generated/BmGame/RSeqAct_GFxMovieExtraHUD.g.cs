@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqAct_GFxMovieExtraHUD<br/>
-/// (size = 212)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_GFxMovieExtraHUD : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_GFxMovieExtraHUD : BmSDK.Engine.SequenceAction, BmS
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -91,27 +80,18 @@ public partial class RSeqAct_GFxMovieExtraHUD : BmSDK.Engine.SequenceAction, BmS
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: TheMovieInstance
-    /// </summary>
     public unsafe BmSDK.GFxUI.SwfMovie TheMovieInstance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GFxUI.SwfMovie>(Ptr + 204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// BoolProperty: bShowHudOnlyInDetectiveMode
-    /// </summary>
     public unsafe bool bShowHudOnlyInDetectiveMode
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 208) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 208); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 208); }
     }
 
-    /// <summary>
-    /// BoolProperty: ShowSpecialIntroOnInit
-    /// </summary>
     public unsafe bool ShowSpecialIntroOnInit
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 208) & 2) != 0; }

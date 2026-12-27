@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ParticleModuleRotationRate<br/>
-/// (size = 84)
-/// (flags = 142610578)
-/// </summary>
 public partial class ParticleModuleRotationRate : BmSDK.Engine.ParticleModuleRotationRateBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class ParticleModuleRotationRate : BmSDK.Engine.ParticleModuleRot
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: StartRotationRate
+    /// Initial rotation rate, in rotations per second. The value is retrieved using the EmitterTime.
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat StartRotationRate
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 56);

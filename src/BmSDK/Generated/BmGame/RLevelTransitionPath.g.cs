@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RLevelTransitionPath<br/>
-/// (size = 556)
-/// (flags = 142606994)
-/// </summary>
 public partial class RLevelTransitionPath : BmSDK.BmGame.RLevelTransition, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RLevelTransitionPath : BmSDK.BmGame.RLevelTransition, BmSDK
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ResetStreaming;
-    /// <summary>
-    /// Function: ResetStreaming
-    /// </summary>
     public unsafe override void ResetStreaming()
     {
         if (__name_ResetStreaming.Index == 0) __name_ResetStreaming = new("ResetStreaming");
@@ -92,9 +81,6 @@ public partial class RLevelTransitionPath : BmSDK.BmGame.RLevelTransition, BmSDK
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float TimeDelta)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -106,9 +92,6 @@ public partial class RLevelTransitionPath : BmSDK.BmGame.RLevelTransition, BmSDK
     }
 
     private static BmSDK.FName __name_HandleKismetAction;
-    /// <summary>
-    /// Function: HandleKismetAction
-    /// </summary>
     public unsafe override void HandleKismetAction(int Index, BmSDK.BmGame.RSeqAct_LockDown Action)
     {
         if (__name_HandleKismetAction.Index == 0) __name_HandleKismetAction = new("HandleKismetAction");
@@ -121,9 +104,6 @@ public partial class RLevelTransitionPath : BmSDK.BmGame.RLevelTransition, BmSDK
     }
 
     private static BmSDK.FName __name_MovePlayerHere;
-    /// <summary>
-    /// Function: MovePlayerHere
-    /// </summary>
     public unsafe override void MovePlayerHere()
     {
         if (__name_MovePlayerHere.Index == 0) __name_MovePlayerHere = new("MovePlayerHere");
@@ -134,9 +114,6 @@ public partial class RLevelTransitionPath : BmSDK.BmGame.RLevelTransition, BmSDK
     }
 
     private static BmSDK.FName __name_CheckPlayerStart;
-    /// <summary>
-    /// Function: CheckPlayerStart
-    /// </summary>
     public unsafe override void CheckPlayerStart(BmSDK.Engine.PlayerController PC)
     {
         if (__name_CheckPlayerStart.Index == 0) __name_CheckPlayerStart = new("CheckPlayerStart");
@@ -148,9 +125,6 @@ public partial class RLevelTransitionPath : BmSDK.BmGame.RLevelTransition, BmSDK
     }
 
     private static BmSDK.FName __name_FinishPreloadingLevelsForEntering;
-    /// <summary>
-    /// Function: FinishPreloadingLevelsForEntering
-    /// </summary>
     public unsafe override void FinishPreloadingLevelsForEntering()
     {
         if (__name_FinishPreloadingLevelsForEntering.Index == 0) __name_FinishPreloadingLevelsForEntering = new("FinishPreloadingLevelsForEntering");
@@ -161,9 +135,6 @@ public partial class RLevelTransitionPath : BmSDK.BmGame.RLevelTransition, BmSDK
     }
 
     private static BmSDK.FName __name_PreloadLevelsForEntering;
-    /// <summary>
-    /// Function: PreloadLevelsForEntering
-    /// </summary>
     public unsafe override void PreloadLevelsForEntering()
     {
         if (__name_PreloadLevelsForEntering.Index == 0) __name_PreloadLevelsForEntering = new("PreloadLevelsForEntering");
@@ -174,9 +145,6 @@ public partial class RLevelTransitionPath : BmSDK.BmGame.RLevelTransition, BmSDK
     }
 
     private static BmSDK.Function __fn_IsInActivationRange;
-    /// <summary>
-    /// Function: IsInActivationRange
-    /// </summary>
     public unsafe virtual bool IsInActivationRange(System.Numerics.Vector3 pos, float ExtraSize = default)
     {
         if (__fn_IsInActivationRange?.IsValid != true) __fn_IsInActivationRange = this.FindFunction("IsInActivationRange", true);
@@ -195,87 +163,57 @@ public partial class RLevelTransitionPath : BmSDK.BmGame.RLevelTransition, BmSDK
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 16);
     }
 
-    /// <summary>
-    /// FloatProperty: LevelActivationLength
-    /// </summary>
     public unsafe float LevelActivationLength
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 520); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 520); }
     }
 
-    /// <summary>
-    /// FloatProperty: LevelActivationWidth
-    /// </summary>
     public unsafe float LevelActivationWidth
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 524); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 524); }
     }
 
-    /// <summary>
-    /// FloatProperty: LevelActivationHeight
-    /// </summary>
     public unsafe float LevelActivationHeight
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 528); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 528); }
     }
 
-    /// <summary>
-    /// StructProperty: LevelActivationOffset
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 LevelActivationOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 532);
 
-    /// <summary>
-    /// ObjectProperty: SaveSide1AtPlayerStartInLevel
-    /// </summary>
     public unsafe BmSDK.BmGame.RPlayerStartInLevel SaveSide1AtPlayerStartInLevel
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPlayerStartInLevel>(Ptr + 544); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 544); }
     }
 
-    /// <summary>
-    /// ObjectProperty: SaveSide2AtPlayerStartInLevel
-    /// </summary>
     public unsafe BmSDK.BmGame.RPlayerStartInLevel SaveSide2AtPlayerStartInLevel
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPlayerStartInLevel>(Ptr + 548); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 548); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHideOtherLevelWhenExiting
-    /// </summary>
     public unsafe bool bHideOtherLevelWhenExiting
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 552) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 552); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 552); }
     }
 
-    /// <summary>
-    /// BoolProperty: StartedOtherLevel
-    /// </summary>
     public unsafe bool StartedOtherLevel
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 552) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 552); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 552); }
     }
 
-    /// <summary>
-    /// BoolProperty: StartedStreamingWait
-    /// </summary>
     public unsafe bool StartedStreamingWait
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 552) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 552); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 552); }
     }
 
-    /// <summary>
-    /// BoolProperty: ForceStart
-    /// </summary>
     public unsafe bool ForceStart
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 552) & 8) != 0; }

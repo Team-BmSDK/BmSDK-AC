@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RCombatMove_BatmanCounterDrone<br/>
-/// (size = 872)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_BatmanCounterDrone : BmSDK.BmGame.RCombatMove_BatmanCounter, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_BatmanCounterDrone : BmSDK.BmGame.RCombatMove_B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PlayBatmanAnimation;
-    /// <summary>
-    /// Function: PlayBatmanAnimation
-    /// </summary>
     public unsafe override void PlayBatmanAnimation(BmSDK.BmGame.RAnimUtil.EMirrorChoice MC, float WindingStartTime)
     {
         if (__name_PlayBatmanAnimation.Index == 0) __name_PlayBatmanAnimation = new("PlayBatmanAnimation");

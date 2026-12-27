@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCombatEvent_BatmanHit<br/>
-/// (size = 228)
-/// (flags = 18)
-/// </summary>
 public partial class RCombatEvent_BatmanHit : BmSDK.BmGame.RCombatEvent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

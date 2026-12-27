@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: K2Output<br/>
-/// (size = 76)
-/// (flags = 134217874)
-/// </summary>
 public partial class K2Output : BmSDK.Engine.K2Connector, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class K2Output : BmSDK.Engine.K2Connector, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<K2Output>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ArrayProperty: ToInputs
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.K2Input> ToInputs
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.K2Input>>(Ptr + 64); }

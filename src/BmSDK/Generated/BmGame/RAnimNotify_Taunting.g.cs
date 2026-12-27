@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAnimNotify_Taunting<br/>
-/// (size = 45)
-/// (flags = 134230162)
-/// </summary>
 public partial class RAnimNotify_Taunting : BmSDK.Engine.AnimNotify, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class RAnimNotify_Taunting : BmSDK.Engine.AnimNotify, BmSDK.IGame
         where TComponent : class, Framework.IScriptComponent<RAnimNotify_Taunting>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ByteProperty: Type
-    /// </summary>
     public unsafe BmSDK.BmGame.RGameRI.ETauntNotifyType Type
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RGameRI.ETauntNotifyType>(Ptr + 44); }

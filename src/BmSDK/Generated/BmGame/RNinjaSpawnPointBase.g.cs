@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RNinjaSpawnPointBase<br/>
-/// (size = 436)
-/// (flags = 142606483)
-/// </summary>
 public partial class RNinjaSpawnPointBase : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RNinjaSpawnPointBase : BmSDK.Engine.Actor, BmSDK.IGameObjec
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_SpawnNinja;
-    /// <summary>
-    /// Function: SpawnNinja
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RBMPawnAI SpawnNinja()
     {
         if (__fn_SpawnNinja?.IsValid != true) __fn_SpawnNinja = this.FindFunction("SpawnNinja", true);
@@ -93,18 +82,12 @@ public partial class RNinjaSpawnPointBase : BmSDK.Engine.Actor, BmSDK.IGameObjec
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMPawnAI>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// ClassProperty: CharacterType
-    /// </summary>
     public unsafe BmSDK.Class CharacterType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// ClassProperty: PawnType
-    /// </summary>
     public unsafe BmSDK.Class PawnType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(Ptr + 432); }

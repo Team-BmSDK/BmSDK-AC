@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RPresetAimingConfigs<br/>
-/// (size = 116)
-/// (flags = 134217874)
-/// </summary>
 public partial class RPresetAimingConfigs : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,153 +70,102 @@ public partial class RPresetAimingConfigs : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RPresetAimingConfigs>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ArrayProperty: Presets
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RAimingConfig> Presets
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RAimingConfig>>(Ptr + 44); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// ObjectProperty: NoAiming
-    /// </summary>
     public unsafe BmSDK.BmGame.RAimingConfig NoAiming
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAimingConfig>(Ptr + 56); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 56); }
     }
 
-    /// <summary>
-    /// ObjectProperty: RelaxedHead
-    /// </summary>
     public unsafe BmSDK.BmGame.RAimingConfig RelaxedHead
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAimingConfig>(Ptr + 60); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 60); }
     }
 
-    /// <summary>
-    /// ObjectProperty: RelaxedHeadNoSpine
-    /// </summary>
     public unsafe BmSDK.BmGame.RAimingConfig RelaxedHeadNoSpine
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAimingConfig>(Ptr + 64); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 64); }
     }
 
-    /// <summary>
-    /// ObjectProperty: RelaxedHeadFullReference
-    /// </summary>
     public unsafe BmSDK.BmGame.RAimingConfig RelaxedHeadFullReference
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAimingConfig>(Ptr + 68); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 68); }
     }
 
-    /// <summary>
-    /// ObjectProperty: AlertHead
-    /// </summary>
     public unsafe BmSDK.BmGame.RAimingConfig AlertHead
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAimingConfig>(Ptr + 72); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 72); }
     }
 
-    /// <summary>
-    /// ObjectProperty: FullHead
-    /// </summary>
     public unsafe BmSDK.BmGame.RAimingConfig FullHead
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAimingConfig>(Ptr + 76); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 76); }
     }
 
-    /// <summary>
-    /// ObjectProperty: GunTwoHanded
-    /// </summary>
     public unsafe BmSDK.BmGame.RAimingConfig GunTwoHanded
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAimingConfig>(Ptr + 80); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 80); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Combat
-    /// </summary>
     public unsafe BmSDK.BmGame.RAimingConfig Combat
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAimingConfig>(Ptr + 84); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 84); }
     }
 
-    /// <summary>
-    /// ObjectProperty: FullSpine
-    /// </summary>
     public unsafe BmSDK.BmGame.RAimingConfig FullSpine
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAimingConfig>(Ptr + 88); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 88); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Gadget
-    /// </summary>
     public unsafe BmSDK.BmGame.RAimingConfig Gadget
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAimingConfig>(Ptr + 92); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 92); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Crouching
-    /// </summary>
     public unsafe BmSDK.BmGame.RAimingConfig Crouching
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAimingConfig>(Ptr + 96); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 96); }
     }
 
-    /// <summary>
-    /// ObjectProperty: LeftHanded
-    /// </summary>
     public unsafe BmSDK.BmGame.RAimingConfig LeftHanded
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAimingConfig>(Ptr + 100); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 100); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PredPanicPose
-    /// </summary>
     public unsafe BmSDK.BmGame.RAimingConfig PredPanicPose
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAimingConfig>(Ptr + 104); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 104); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PredPanicGlancePose
-    /// </summary>
     public unsafe BmSDK.BmGame.RAimingConfig PredPanicGlancePose
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAimingConfig>(Ptr + 108); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 108); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PredPanicAimingPose
-    /// </summary>
     public unsafe BmSDK.BmGame.RAimingConfig PredPanicAimingPose
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAimingConfig>(Ptr + 112); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 112); }
     }
 
-    /// <summary>
-    /// Enum: EPresetAimingConfig
-    /// </summary>
     public enum EPresetAimingConfig : byte
     {
         PAC_None = 0,

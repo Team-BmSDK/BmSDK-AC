@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqAct_CastToFloat<br/>
-/// (size = 212)
-/// (flags = 134226066)
-/// </summary>
 public partial class SeqAct_CastToFloat : BmSDK.Engine.SeqAct_SetSequenceVariable, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,18 +70,12 @@ public partial class SeqAct_CastToFloat : BmSDK.Engine.SeqAct_SetSequenceVariabl
         where TComponent : class, Framework.IScriptComponent<SeqAct_CastToFloat>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// IntProperty: Value
-    /// </summary>
     public unsafe int Value
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// FloatProperty: FloatResult
-    /// </summary>
     public unsafe float FloatResult
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 208); }

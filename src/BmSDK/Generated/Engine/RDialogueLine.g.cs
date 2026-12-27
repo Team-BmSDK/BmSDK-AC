@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: RDialogueLine<br/>
-/// (size = 104)
-/// (flags = 134217874)
-/// </summary>
 public partial class RDialogueLine : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,117 +70,78 @@ public partial class RDialogueLine : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RDialogueLine>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ArrayProperty: DialogueEvents
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.RDialogueEvent> DialogueEvents
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.RDialogueEvent>>(Ptr + 44); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// BoolProperty: bEffect_IsRadio
-    /// </summary>
     public unsafe bool bEffect_IsRadio
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 56) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 56); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 56); }
     }
 
-    /// <summary>
-    /// BoolProperty: ValidLine
-    /// </summary>
     public unsafe bool ValidLine
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 56) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 56); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 56); }
     }
 
-    /// <summary>
-    /// BoolProperty: NotInDemo
-    /// </summary>
     public unsafe bool NotInDemo
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 56) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 56); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 56); }
     }
 
-    /// <summary>
-    /// BoolProperty: NoFaceFX
-    /// </summary>
     public unsafe bool NoFaceFX
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 56) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 56); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 56); }
     }
 
-    /// <summary>
-    /// StrProperty: LocDirect_StringID
-    /// </summary>
     public unsafe BmSDK.FString LocDirect_StringID
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 60); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 60); }
     }
 
-    /// <summary>
-    /// IntProperty: ImportRef
-    /// </summary>
     public unsafe int ImportRef
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 72); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 72); }
     }
 
-    /// <summary>
-    /// IntProperty: StringVersion
-    /// </summary>
     public unsafe int StringVersion
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 76); }
     }
 
-    /// <summary>
-    /// ByteProperty: DialogueLine_Type
-    /// </summary>
     public unsafe BmSDK.Engine.AkWwise.EDialogueHelperType DialogueLine_Type
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkWwise.EDialogueHelperType>(Ptr + 80); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 80); }
     }
 
-    /// <summary>
-    /// ByteProperty: Priority
-    /// </summary>
     public unsafe BmSDK.Engine.RDialogueEvent.EPriority Priority
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RDialogueEvent.EPriority>(Ptr + 81); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 81); }
     }
 
-    /// <summary>
-    /// ArrayProperty: HasBeenUsed
-    /// </summary>
     public unsafe BmSDK.TArray<bool> HasBeenUsed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<bool>>(Ptr + 84); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 84); }
     }
 
-    /// <summary>
-    /// IntProperty: NumRandomUsed
-    /// </summary>
     public unsafe int NumRandomUsed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 96); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 96); }
     }
 
-    /// <summary>
-    /// IntProperty: LastRandomUsed
-    /// </summary>
     public unsafe int LastRandomUsed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 100); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMWeaponBatmanBackarang<br/>
-/// (size = 960)
-/// (flags = 8388658)
-/// </summary>
 public partial class RBMWeaponBatmanBackarang : BmSDK.BmGame.RBMWeapon, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMWeaponBatmanBackarang : BmSDK.BmGame.RBMWeapon, BmSDK.IG
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_CreateCustomWeaponConfig;
-    /// <summary>
-    /// Function: CreateCustomWeaponConfig
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RWeaponConfig CreateCustomWeaponConfig(BmSDK.BmGame.RPawnPlayer PlayerOwner)
     {
         if (__fn_CreateCustomWeaponConfig?.IsValid != true) __fn_CreateCustomWeaponConfig = this.FindFunction("CreateCustomWeaponConfig", true);
@@ -93,9 +82,6 @@ public partial class RBMWeaponBatmanBackarang : BmSDK.BmGame.RBMWeapon, BmSDK.IG
     }
 
     private static BmSDK.FName __name_GivenTo;
-    /// <summary>
-    /// Function: GivenTo
-    /// </summary>
     public unsafe override void GivenTo(BmSDK.Engine.Pawn thisPawn, bool bDoNotActivate = default)
     {
         if (__name_GivenTo.Index == 0) __name_GivenTo = new("GivenTo");
@@ -108,9 +94,6 @@ public partial class RBMWeaponBatmanBackarang : BmSDK.BmGame.RBMWeapon, BmSDK.IG
     }
 
     private static BmSDK.FName __name_SetWeaponConfig;
-    /// <summary>
-    /// Function: SetWeaponConfig
-    /// </summary>
     public unsafe override void SetWeaponConfig()
     {
         if (__name_SetWeaponConfig.Index == 0) __name_SetWeaponConfig = new("SetWeaponConfig");

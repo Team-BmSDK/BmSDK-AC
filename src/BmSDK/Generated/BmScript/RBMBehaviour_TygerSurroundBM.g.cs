@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMBehaviour_TygerSurroundBM<br/>
-/// (size = 572)
-/// (flags = 8210)
-/// </summary>
 public partial class RBMBehaviour_TygerSurroundBM : BmSDK.BmGame.RBMBehaviour_MoveTo, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMBehaviour_TygerSurroundBM : BmSDK.BmGame.RBMBehaviour_Mo
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RBMBehaviour_TygerSurroundBM : BmSDK.BmGame.RBMBehaviour_Mo
     }
 
     private static BmSDK.FName __name_CanLookAtPlayer;
-    /// <summary>
-    /// Function: CanLookAtPlayer
-    /// </summary>
     public unsafe override bool CanLookAtPlayer()
     {
         if (__name_CanLookAtPlayer.Index == 0) __name_CanLookAtPlayer = new("CanLookAtPlayer");
@@ -105,9 +91,6 @@ public partial class RBMBehaviour_TygerSurroundBM : BmSDK.BmGame.RBMBehaviour_Mo
     }
 
     private static BmSDK.FName __name_Repath;
-    /// <summary>
-    /// Function: Repath
-    /// </summary>
     public unsafe override void Repath()
     {
         if (__name_Repath.Index == 0) __name_Repath = new("Repath");
@@ -118,9 +101,6 @@ public partial class RBMBehaviour_TygerSurroundBM : BmSDK.BmGame.RBMBehaviour_Mo
     }
 
     private static BmSDK.FName __name_StartNavMeshSearch;
-    /// <summary>
-    /// Function: StartNavMeshSearch
-    /// </summary>
     public unsafe override void StartNavMeshSearch()
     {
         if (__name_StartNavMeshSearch.Index == 0) __name_StartNavMeshSearch = new("StartNavMeshSearch");
@@ -131,9 +111,6 @@ public partial class RBMBehaviour_TygerSurroundBM : BmSDK.BmGame.RBMBehaviour_Mo
     }
 
     private static BmSDK.FName __name_CanBatmanGrab;
-    /// <summary>
-    /// Function: CanBatmanGrab
-    /// </summary>
     public unsafe override BmSDK.BmGame.RBMAIController.BatmanGrabType CanBatmanGrab()
     {
         if (__name_CanBatmanGrab.Index == 0) __name_CanBatmanGrab = new("CanBatmanGrab");
@@ -144,9 +121,6 @@ public partial class RBMBehaviour_TygerSurroundBM : BmSDK.BmGame.RBMBehaviour_Mo
     }
 
     private static BmSDK.FName __name_AwareOfPlayer;
-    /// <summary>
-    /// Function: AwareOfPlayer
-    /// </summary>
     public unsafe override bool AwareOfPlayer(BmSDK.Class dmgType = default)
     {
         if (__name_AwareOfPlayer.Index == 0) __name_AwareOfPlayer = new("AwareOfPlayer");
@@ -158,9 +132,6 @@ public partial class RBMBehaviour_TygerSurroundBM : BmSDK.BmGame.RBMBehaviour_Mo
     }
 
     private static BmSDK.FName __name_UnAwareOfPlayer;
-    /// <summary>
-    /// Function: UnAwareOfPlayer
-    /// </summary>
     public unsafe override bool UnAwareOfPlayer()
     {
         if (__name_UnAwareOfPlayer.Index == 0) __name_UnAwareOfPlayer = new("UnAwareOfPlayer");
@@ -171,9 +142,6 @@ public partial class RBMBehaviour_TygerSurroundBM : BmSDK.BmGame.RBMBehaviour_Mo
     }
 
     private static BmSDK.FName __name_Update;
-    /// <summary>
-    /// Function: Update
-    /// </summary>
     public unsafe override bool Update(float DeltaTime)
     {
         if (__name_Update.Index == 0) __name_Update = new("Update");
@@ -185,9 +153,6 @@ public partial class RBMBehaviour_TygerSurroundBM : BmSDK.BmGame.RBMBehaviour_Mo
     }
 
     private static BmSDK.FName __name_SetInitialState;
-    /// <summary>
-    /// Function: SetInitialState
-    /// </summary>
     public unsafe override void SetInitialState()
     {
         if (__name_SetInitialState.Index == 0) __name_SetInitialState = new("SetInitialState");
@@ -198,9 +163,6 @@ public partial class RBMBehaviour_TygerSurroundBM : BmSDK.BmGame.RBMBehaviour_Mo
     }
 
     private static BmSDK.Function __fn_NoOneElseWarning;
-    /// <summary>
-    /// Function: NoOneElseWarning
-    /// </summary>
     public unsafe virtual bool NoOneElseWarning()
     {
         if (__fn_NoOneElseWarning?.IsValid != true) __fn_NoOneElseWarning = this.FindFunction("NoOneElseWarning", true);
@@ -211,9 +173,6 @@ public partial class RBMBehaviour_TygerSurroundBM : BmSDK.BmGame.RBMBehaviour_Mo
     }
 
     private static BmSDK.FName __name_GetMoveLocation;
-    /// <summary>
-    /// Function: GetMoveLocation
-    /// </summary>
     public unsafe override System.Numerics.Vector3 GetMoveLocation()
     {
         if (__name_GetMoveLocation.Index == 0) __name_GetMoveLocation = new("GetMoveLocation");
@@ -224,9 +183,6 @@ public partial class RBMBehaviour_TygerSurroundBM : BmSDK.BmGame.RBMBehaviour_Mo
     }
 
     private static BmSDK.Function __fn_GetBatToLineBist;
-    /// <summary>
-    /// Function: GetBatToLineBist
-    /// </summary>
     public unsafe virtual float GetBatToLineBist(System.Numerics.Vector3 ThugPoint, System.Numerics.Vector3 ThugDest)
     {
         if (__fn_GetBatToLineBist?.IsValid != true) __fn_GetBatToLineBist = this.FindFunction("GetBatToLineBist", true);
@@ -239,9 +195,6 @@ public partial class RBMBehaviour_TygerSurroundBM : BmSDK.BmGame.RBMBehaviour_Mo
     }
 
     private static BmSDK.Function __fn_IsBatmanTooClose;
-    /// <summary>
-    /// Function: IsBatmanTooClose
-    /// </summary>
     public unsafe virtual bool IsBatmanTooClose(float CheckDist)
     {
         if (__fn_IsBatmanTooClose?.IsValid != true) __fn_IsBatmanTooClose = this.FindFunction("IsBatmanTooClose", true);
@@ -253,9 +206,6 @@ public partial class RBMBehaviour_TygerSurroundBM : BmSDK.BmGame.RBMBehaviour_Mo
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -265,204 +215,135 @@ public partial class RBMBehaviour_TygerSurroundBM : BmSDK.BmGame.RBMBehaviour_Mo
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: RPC
-    /// </summary>
     public unsafe BmSDK.BmGame.RPlayerController RPC
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPlayerController>(Ptr + 488); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 488); }
     }
 
-    /// <summary>
-    /// FloatProperty: IdealYawAngle
-    /// </summary>
     public unsafe float IdealYawAngle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 492); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 492); }
     }
 
-    /// <summary>
-    /// FloatProperty: DistToStandAt
-    /// </summary>
     public unsafe float DistToStandAt
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 496); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 496); }
     }
 
-    /// <summary>
-    /// FloatProperty: BatsToCloseDistForWarning
-    /// </summary>
     public unsafe float BatsToCloseDistForWarning
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 500); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 500); }
     }
 
-    /// <summary>
-    /// FloatProperty: BatsToCloseDistForDeath
-    /// </summary>
     public unsafe float BatsToCloseDistForDeath
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 504); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 504); }
     }
 
-    /// <summary>
-    /// ObjectProperty: AnimStartActor
-    /// </summary>
     public unsafe BmSDK.Engine.Actor AnimStartActor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 508); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 508); }
     }
 
-    /// <summary>
-    /// ObjectProperty: CentrePoint
-    /// </summary>
     public unsafe BmSDK.Engine.Actor CentrePoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 512); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 512); }
     }
 
-    /// <summary>
-    /// ObjectProperty: AllowedArea
-    /// </summary>
     public unsafe BmSDK.Engine.Volume AllowedArea
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Volume>(Ptr + 516); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 516); }
     }
 
-    /// <summary>
-    /// NameProperty: RollUnderAnim
-    /// </summary>
     public unsafe BmSDK.FName RollUnderAnim
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 520); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 520); }
     }
 
-    /// <summary>
-    /// ObjectProperty: RollUnderAnimSet
-    /// </summary>
     public unsafe BmSDK.Engine.AnimSet RollUnderAnimSet
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(Ptr + 528); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 528); }
     }
 
-    /// <summary>
-    /// BoolProperty: bReachedRoughPosition
-    /// </summary>
     public unsafe bool bReachedRoughPosition
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 532); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHasStunStick
-    /// </summary>
     public unsafe bool bHasStunStick
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 532); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPlayedRoll
-    /// </summary>
     public unsafe bool bPlayedRoll
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 532); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDrawDebug
-    /// </summary>
     public unsafe bool bDrawDebug
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 532); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAiming
-    /// </summary>
     public unsafe bool bAiming
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 532); }
     }
 
-    /// <summary>
-    /// NameProperty: PushBMAnim
-    /// </summary>
     public unsafe BmSDK.FName PushBMAnim
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 536); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 536); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PushAnimSet
-    /// </summary>
     public unsafe BmSDK.Engine.AnimSet PushAnimSet
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(Ptr + 544); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 544); }
     }
 
-    /// <summary>
-    /// FloatProperty: WarnTime
-    /// </summary>
     public unsafe float WarnTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 548); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 548); }
     }
 
-    /// <summary>
-    /// FloatProperty: WarnTimeLeft
-    /// </summary>
     public unsafe float WarnTimeLeft
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 552); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 552); }
     }
 
-    /// <summary>
-    /// ObjectProperty: BMPushMove
-    /// </summary>
     public unsafe BmSDK.BmGame.RSpecialMoveConfig BMPushMove
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSpecialMoveConfig>(Ptr + 556); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 556); }
     }
 
-    /// <summary>
-    /// StructProperty: PushTransId
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId PushTransId
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 560);
 
-    /// <summary>
-    /// ObjectProperty: PushRumble
-    /// </summary>
     public unsafe BmSDK.Engine.ForceFeedbackWaveform PushRumble
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ForceFeedbackWaveform>(Ptr + 564); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 564); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeDelayAfterPush
-    /// </summary>
     public unsafe float TimeDelayAfterPush
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 568); }

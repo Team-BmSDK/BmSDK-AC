@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqAct_SetTrackingObjectVars<br/>
-/// (size = 228)
-/// (flags = 134226066)
-/// </summary>
 public partial class RSeqAct_SetTrackingObjectVars : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_SetTrackingObjectVars : BmSDK.Engine.SequenceAction
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RSeqAct_SetTrackingObjectVars : BmSDK.Engine.SequenceAction
     }
 
     private static BmSDK.Function __fn_SetT;
-    /// <summary>
-    /// Function: SetT
-    /// </summary>
     public unsafe virtual void SetT()
     {
         if (__fn_SetT?.IsValid != true) __fn_SetT = this.FindFunction("SetT", true);
@@ -105,9 +91,6 @@ public partial class RSeqAct_SetTrackingObjectVars : BmSDK.Engine.SequenceAction
     }
 
     private static BmSDK.Function __fn_CheckDistance;
-    /// <summary>
-    /// Function: CheckDistance
-    /// </summary>
     public unsafe virtual bool CheckDistance(BmSDK.BmGame.RTrackingObjectBase CameraBase)
     {
         if (__fn_CheckDistance?.IsValid != true) __fn_CheckDistance = this.FindFunction("CheckDistance", true);
@@ -118,33 +101,21 @@ public partial class RSeqAct_SetTrackingObjectVars : BmSDK.Engine.SequenceAction
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
-    /// <summary>
-    /// StructProperty: Target
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 Target
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 204);
 
-    /// <summary>
-    /// ObjectProperty: Act
-    /// </summary>
     public unsafe BmSDK.Engine.Actor Act
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 216); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 216); }
     }
 
-    /// <summary>
-    /// ObjectProperty: camO
-    /// </summary>
     public unsafe BmSDK.Engine.Actor camO
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 220); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 220); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaxDistance
-    /// </summary>
     public unsafe float MaxDistance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 224); }

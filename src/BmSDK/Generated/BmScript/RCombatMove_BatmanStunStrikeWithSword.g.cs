@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RCombatMove_BatmanStunStrikeWithSword<br/>
-/// (size = 1076)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_BatmanStunStrikeWithSword : BmSDK.BmGame.RCombatMove_BatmanStunStrike, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_BatmanStunStrikeWithSword : BmSDK.BmGame.RComba
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PlayCapeAnim;
-    /// <summary>
-    /// Function: PlayCapeAnim
-    /// </summary>
     public unsafe override void PlayCapeAnim()
     {
         if (__name_PlayCapeAnim.Index == 0) __name_PlayCapeAnim = new("PlayCapeAnim");
@@ -92,9 +81,6 @@ public partial class RCombatMove_BatmanStunStrikeWithSword : BmSDK.BmGame.RComba
     }
 
     private static BmSDK.FName __name_GetStrikeAnimSet;
-    /// <summary>
-    /// Function: GetStrikeAnimSet
-    /// </summary>
     public unsafe override BmSDK.Engine.AnimSet GetStrikeAnimSet()
     {
         if (__name_GetStrikeAnimSet.Index == 0) __name_GetStrikeAnimSet = new("GetStrikeAnimSet");
@@ -105,9 +91,6 @@ public partial class RCombatMove_BatmanStunStrikeWithSword : BmSDK.BmGame.RComba
     }
 
     private static BmSDK.FName __name_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe override void Initialise()
     {
         if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");

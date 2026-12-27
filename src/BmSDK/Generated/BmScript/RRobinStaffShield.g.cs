@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RRobinStaffShield<br/>
-/// (size = 1056)
-/// (flags = 8388658)
-/// </summary>
 public partial class RRobinStaffShield : BmSDK.BmScript.RRobinStaff, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RRobinStaffShield : BmSDK.BmScript.RRobinStaff, BmSDK.IGame
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_AdditiveLegAvoidance;
-    /// <summary>
-    /// Function: AdditiveLegAvoidance
-    /// </summary>
     public unsafe virtual void AdditiveLegAvoidance()
     {
         if (__fn_AdditiveLegAvoidance?.IsValid != true) __fn_AdditiveLegAvoidance = this.FindFunction("AdditiveLegAvoidance", true);
@@ -92,9 +81,6 @@ public partial class RRobinStaffShield : BmSDK.BmScript.RRobinStaff, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_GetAutoTargetAngle;
-    /// <summary>
-    /// Function: GetAutoTargetAngle
-    /// </summary>
     public unsafe virtual float GetAutoTargetAngle()
     {
         if (__fn_GetAutoTargetAngle?.IsValid != true) __fn_GetAutoTargetAngle = this.FindFunction("GetAutoTargetAngle", true);
@@ -105,9 +91,6 @@ public partial class RRobinStaffShield : BmSDK.BmScript.RRobinStaff, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_GetEnemyTargetAngle;
-    /// <summary>
-    /// Function: GetEnemyTargetAngle
-    /// </summary>
     public unsafe virtual float GetEnemyTargetAngle()
     {
         if (__fn_GetEnemyTargetAngle?.IsValid != true) __fn_GetEnemyTargetAngle = this.FindFunction("GetEnemyTargetAngle", true);
@@ -118,9 +101,6 @@ public partial class RRobinStaffShield : BmSDK.BmScript.RRobinStaff, BmSDK.IGame
     }
 
     private static BmSDK.FName __name_CheckAutoTarget;
-    /// <summary>
-    /// Function: CheckAutoTarget
-    /// </summary>
     public unsafe override bool CheckAutoTarget(BmSDK.Engine.Actor Target, out System.Numerics.Vector3 TargetPosition, out float OverridePriority, out float OverrideMaxRange)
     {
         if (__name_CheckAutoTarget.Index == 0) __name_CheckAutoTarget = new("CheckAutoTarget");
@@ -135,9 +115,6 @@ public partial class RRobinStaffShield : BmSDK.BmScript.RRobinStaff, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_UpdateTarget;
-    /// <summary>
-    /// Function: UpdateTarget
-    /// </summary>
     public unsafe virtual void UpdateTarget()
     {
         if (__fn_UpdateTarget?.IsValid != true) __fn_UpdateTarget = this.FindFunction("UpdateTarget", true);
@@ -148,9 +125,6 @@ public partial class RRobinStaffShield : BmSDK.BmScript.RRobinStaff, BmSDK.IGame
     }
 
     private static BmSDK.FName __name_GetHelpPrompt;
-    /// <summary>
-    /// Function: GetHelpPrompt
-    /// </summary>
     public unsafe override void GetHelpPrompt(BmSDK.BmGame.RHUDPrompt HelpPrompt, bool bKismetHelpOn)
     {
         if (__name_GetHelpPrompt.Index == 0) __name_GetHelpPrompt = new("GetHelpPrompt");
@@ -163,9 +137,6 @@ public partial class RRobinStaffShield : BmSDK.BmScript.RRobinStaff, BmSDK.IGame
     }
 
     private static BmSDK.FName __name_GetPrimedPose;
-    /// <summary>
-    /// Function: GetPrimedPose
-    /// </summary>
     public unsafe override BmSDK.FName GetPrimedPose(out BmSDK.BmGame.RInventoryGadget.PlayerWantsToCrouch StanceIsCrouched, out BmSDK.BmGame.RAnimUtil.EMirrorChoice MirroredNess, bool InSoftCover, BmSDK.BmGame.RInventoryGadget.CoverCornerType CornerType, out BmSDK.FName OutCapeState)
     {
         if (__name_GetPrimedPose.Index == 0) __name_GetPrimedPose = new("GetPrimedPose");
@@ -181,9 +152,6 @@ public partial class RRobinStaffShield : BmSDK.BmScript.RRobinStaff, BmSDK.IGame
     }
 
     private static BmSDK.FName __name_ExittedPrimedMode;
-    /// <summary>
-    /// Function: ExittedPrimedMode
-    /// </summary>
     public unsafe override void ExittedPrimedMode()
     {
         if (__name_ExittedPrimedMode.Index == 0) __name_ExittedPrimedMode = new("ExittedPrimedMode");
@@ -194,9 +162,6 @@ public partial class RRobinStaffShield : BmSDK.BmScript.RRobinStaff, BmSDK.IGame
     }
 
     private static BmSDK.FName __name_FireGadgetCombat;
-    /// <summary>
-    /// Function: FireGadgetCombat
-    /// </summary>
     public unsafe override bool FireGadgetCombat()
     {
         if (__name_FireGadgetCombat.Index == 0) __name_FireGadgetCombat = new("FireGadgetCombat");
@@ -207,9 +172,6 @@ public partial class RRobinStaffShield : BmSDK.BmScript.RRobinStaff, BmSDK.IGame
     }
 
     private static BmSDK.FName __name_ShotBy;
-    /// <summary>
-    /// Function: ShotBy
-    /// </summary>
     public unsafe virtual void ShotBy(BmSDK.BmGame.RPawnCombat.FDamageInfo DmgInfo, bool animationOnly = default)
     {
         if (__name_ShotBy.Index == 0) __name_ShotBy = new("ShotBy");
@@ -222,9 +184,6 @@ public partial class RRobinStaffShield : BmSDK.BmScript.RRobinStaff, BmSDK.IGame
     }
 
     private static BmSDK.FName __name_CanThrowGadget;
-    /// <summary>
-    /// Function: CanThrowGadget
-    /// </summary>
     public unsafe override bool CanThrowGadget()
     {
         if (__name_CanThrowGadget.Index == 0) __name_CanThrowGadget = new("CanThrowGadget");
@@ -235,9 +194,6 @@ public partial class RRobinStaffShield : BmSDK.BmScript.RRobinStaff, BmSDK.IGame
     }
 
     private static BmSDK.FName __name_CanPlayerMove;
-    /// <summary>
-    /// Function: CanPlayerMove
-    /// </summary>
     public unsafe override bool CanPlayerMove()
     {
         if (__name_CanPlayerMove.Index == 0) __name_CanPlayerMove = new("CanPlayerMove");
@@ -247,108 +203,72 @@ public partial class RRobinStaffShield : BmSDK.BmScript.RRobinStaff, BmSDK.IGame
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// ArrayProperty: CurrentTargets
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Actor> CurrentTargets
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.Actor>>(Ptr + 992); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 992); }
     }
 
-    /// <summary>
-    /// ArrayProperty: CurrentTargetParts
-    /// </summary>
     public unsafe BmSDK.TArray<int> CurrentTargetParts
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 1004); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1004); }
     }
 
-    /// <summary>
-    /// ObjectProperty: TargetVillain
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnVillain TargetVillain
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnVillain>(Ptr + 1016); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1016); }
     }
 
-    /// <summary>
-    /// FloatProperty: CombatTargettingMaxRange
-    /// </summary>
     public unsafe float CombatTargettingMaxRange
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1020); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1020); }
     }
 
-    /// <summary>
-    /// FloatProperty: TargettingMaxRange
-    /// </summary>
     public unsafe float TargettingMaxRange
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1024); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1024); }
     }
 
-    /// <summary>
-    /// FloatProperty: TargettingMaxAngle
-    /// </summary>
     public unsafe float TargettingMaxAngle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1028); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1028); }
     }
 
-    /// <summary>
-    /// FloatProperty: DefenceConeAngle
-    /// </summary>
     public unsafe float DefenceConeAngle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1032); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1032); }
     }
 
-    /// <summary>
-    /// IntProperty: MaxBulletHits
-    /// </summary>
     public unsafe int MaxBulletHits
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1036); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1036); }
     }
 
-    /// <summary>
-    /// FloatProperty: CloseRangeChargeThreshold
-    /// </summary>
     public unsafe float CloseRangeChargeThreshold
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1040); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1040); }
     }
 
-    /// <summary>
-    /// IntProperty: CurBulletHits
-    /// </summary>
     public unsafe int CurBulletHits
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1044); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1044); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeSinceLastHit
-    /// </summary>
     public unsafe float TimeSinceLastHit
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1048); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1048); }
     }
 
-    /// <summary>
-    /// BoolProperty: NearWall
-    /// </summary>
     public unsafe bool NearWall
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1052) & 1) != 0; }

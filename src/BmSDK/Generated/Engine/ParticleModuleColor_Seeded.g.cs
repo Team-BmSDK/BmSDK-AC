@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ParticleModuleColor_Seeded<br/>
-/// (size = 140)
-/// (flags = 142610578)
-/// </summary>
 public partial class ParticleModuleColor_Seeded : BmSDK.Engine.ParticleModuleColor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class ParticleModuleColor_Seeded : BmSDK.Engine.ParticleModuleCol
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: RandomSeedInfo
+    /// The random seed(s) to use for looking up values in StartLocation
     /// </summary>
     public unsafe ref BmSDK.Engine.ParticleModule.FParticleRandomSeedInfo RandomSeedInfo
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.ParticleModule.FParticleRandomSeedInfo>(Ptr + 116);

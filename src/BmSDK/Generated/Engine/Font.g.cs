@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: Font<br/>
-/// (size = 316)
-/// (flags = 134217874)
+/// A font object, containing information about a set of glyphs. The glyph bitmaps are stored in the contained textures, while the font database only contains the coordinates of the individual glyph.
 /// </summary>
 public partial class Font : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -79,9 +74,6 @@ public partial class Font : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_StrWidth;
-    /// <summary>
-    /// Function: StrWidth
-    /// </summary>
     public unsafe virtual float StrWidth(BmSDK.FString Text)
     {
         if (__fn_StrWidth?.IsValid != true) __fn_StrWidth = this.FindFunction("StrWidth", true);
@@ -101,7 +93,7 @@ public partial class Font : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetMaxCharHeight;
     /// <summary>
-    /// Function: GetMaxCharHeight
+    /// Returns the maximum height for any character in this font
     /// </summary>
     public unsafe virtual float GetMaxCharHeight()
     {
@@ -120,7 +112,7 @@ public partial class Font : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: Characters
+    /// List of characters in the font. For a MultiFont, this will include all characters in all sub-fonts! Thus, the number of characters in this array isn't necessary the number of characters available in the font
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Font.FFontCharacter> Characters
     {
@@ -129,7 +121,7 @@ public partial class Font : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: Textures
+    /// Textures that store this font's glyph image data
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Texture2D> Textures
     {
@@ -138,7 +130,7 @@ public partial class Font : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// MapProperty: CharRemap
+    /// When IsRemapped is true, this array maps unicode values to entries in the Characters array
     /// </summary>
     public unsafe BmSDK.TMap<object, object> /* TODO */ CharRemap
     {
@@ -147,7 +139,7 @@ public partial class Font : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: IsRemapped
+    /// True if font is 'remapped'. That is, the character array is not a direct mapping to unicode values. Instead, all characters are indexed indirectly through the CharRemap array
     /// </summary>
     public unsafe int IsRemapped
     {
@@ -156,7 +148,7 @@ public partial class Font : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: EmScale
+    /// Font metrics.
     /// </summary>
     public unsafe float EmScale
     {
@@ -164,27 +156,18 @@ public partial class Font : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 132); }
     }
 
-    /// <summary>
-    /// FloatProperty: Ascent
-    /// </summary>
     public unsafe float Ascent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 136); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 136); }
     }
 
-    /// <summary>
-    /// FloatProperty: Descent
-    /// </summary>
     public unsafe float Descent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 140); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 140); }
     }
 
-    /// <summary>
-    /// FloatProperty: Leading
-    /// </summary>
     public unsafe float Leading
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 144); }
@@ -192,7 +175,7 @@ public partial class Font : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: Kerning
+    /// Default horizontal spacing between characters when rendering text with this font
     /// </summary>
     public unsafe int Kerning
     {
@@ -201,13 +184,13 @@ public partial class Font : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: ImportOptions
+    /// Options used when importing this font
     /// </summary>
     public unsafe ref BmSDK.Engine.FontImportOptions.FFontImportOptionsData ImportOptions
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.FontImportOptions.FFontImportOptionsData>(Ptr + 152);
 
     /// <summary>
-    /// IntProperty: NumCharacters
+    /// Number of characters in the font, not including multiple instances of the same character (for multi-fonts). This is cached at load-time or creation time, and is never serialized.
     /// </summary>
     public unsafe int NumCharacters
     {
@@ -216,7 +199,7 @@ public partial class Font : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: MaxCharHeight
+    /// The maximum height of a character in this font. For multi-fonts, this array will contain a maximum character height for each multi-font, otherwise the array will contain only a single element. This is cached at load-time or creation time, and is never serialized.
     /// </summary>
     public unsafe BmSDK.TArray<int> MaxCharHeight
     {
@@ -225,59 +208,41 @@ public partial class Font : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FFontCharacter
+    /// this struct is serialized using binary serialization so any changes to it require a package version bump
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FFontCharacter
     {
-        /// <summary>
-        /// IntProperty: StartU
-        /// </summary>
         public unsafe int StartU
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// IntProperty: StartV
-        /// </summary>
         public unsafe int StartV
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// IntProperty: USize
-        /// </summary>
         public unsafe int USize
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// IntProperty: VSize
-        /// </summary>
         public unsafe int VSize
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: TextureIndex
-        /// </summary>
         public unsafe byte TextureIndex
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 16); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
 
-        /// <summary>
-        /// IntProperty: VerticalOffset
-        /// </summary>
         public unsafe int VerticalOffset
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 20); }; }

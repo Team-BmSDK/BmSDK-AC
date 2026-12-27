@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.AkAudio;
 
-/// <summary>
-/// Class: SeqAct_AkAudioSwitch<br/>
-/// (size = 208)
-/// (flags = 134226066)
-/// </summary>
 public partial class SeqAct_AkAudioSwitch : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class SeqAct_AkAudioSwitch : BmSDK.Engine.SequenceAction, BmSDK.I
         where TComponent : class, Framework.IScriptComponent<SeqAct_AkAudioSwitch>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ObjectProperty: SwitchName
-    /// </summary>
     public unsafe BmSDK.Engine.AkSwitchName SwitchName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkSwitchName>(Ptr + 204); }

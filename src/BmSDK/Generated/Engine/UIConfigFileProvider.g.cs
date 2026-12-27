@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: UIConfigFileProvider<br/>
-/// (size = 100)
-/// (flags = 134217882)
-/// </summary>
 public partial class UIConfigFileProvider : BmSDK.Engine.UIConfigProvider, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,18 +70,12 @@ public partial class UIConfigFileProvider : BmSDK.Engine.UIConfigProvider, BmSDK
         where TComponent : class, Framework.IScriptComponent<UIConfigFileProvider>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ArrayProperty: Sections
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.UIConfigSectionProvider> Sections
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.UIConfigSectionProvider>>(Ptr + 76); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 76); }
     }
 
-    /// <summary>
-    /// StrProperty: ConfigFileName
-    /// </summary>
     public unsafe BmSDK.FString ConfigFileName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 88); }

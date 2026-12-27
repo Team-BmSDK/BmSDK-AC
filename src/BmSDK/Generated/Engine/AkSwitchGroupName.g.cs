@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: AkSwitchGroupName<br/>
-/// (size = 56)
-/// (flags = 134217874)
-/// </summary>
 public partial class AkSwitchGroupName : BmSDK.Engine.AkAsset, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

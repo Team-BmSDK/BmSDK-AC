@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: SequenceVariable<br/>
-/// (size = 128)
-/// (flags = 134217875)
+/// Base class for all variables used by SequenceOps.
 /// </summary>
 public partial class SequenceVariable : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
 {
@@ -74,7 +69,7 @@ public partial class SequenceVariable : BmSDK.Engine.SequenceObject, BmSDK.IGame
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// NameProperty: VarName
+    /// This is used by SeqVar_Named to find a variable anywhere in the levels sequence.
     /// </summary>
     public unsafe BmSDK.FName VarName
     {

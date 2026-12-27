@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMAIAction_RunToWithAvoid<br/>
-/// (size = 616)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMAIAction_RunToWithAvoid : BmSDK.BmGame.RBMAIAction_RunTo, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMAIAction_RunToWithAvoid : BmSDK.BmGame.RBMAIAction_RunTo
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_BuildHandle;
-    /// <summary>
-    /// Function: BuildHandle
-    /// </summary>
     public unsafe override BmSDK.BmGame.RNavigationHandle BuildHandle()
     {
         if (__name_BuildHandle.Index == 0) __name_BuildHandle = new("BuildHandle");
@@ -92,9 +81,6 @@ public partial class RBMAIAction_RunToWithAvoid : BmSDK.BmGame.RBMAIAction_RunTo
     }
 
     private static BmSDK.Function __fn_SetAvoidActor;
-    /// <summary>
-    /// Function: SetAvoidActor
-    /// </summary>
     public unsafe virtual void SetAvoidActor(BmSDK.Engine.Actor NewAvoidActor)
     {
         if (__fn_SetAvoidActor?.IsValid != true) __fn_SetAvoidActor = this.FindFunction("SetAvoidActor", true);
@@ -105,9 +91,6 @@ public partial class RBMAIAction_RunToWithAvoid : BmSDK.BmGame.RBMAIAction_RunTo
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: AvoidActor
-    /// </summary>
     public unsafe BmSDK.Engine.Actor AvoidActor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 612); }

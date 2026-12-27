@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAEC_ExplodedWall<br/>
-/// (size = 504)
-/// (flags = 8388626)
-/// </summary>
 public partial class RAEC_ExplodedWall : BmSDK.BmGame.RAlertEventCoordinatorBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RAEC_ExplodedWall : BmSDK.BmGame.RAlertEventCoordinatorBase
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_ClearInvestigateNavReqs;
-    /// <summary>
-    /// Function: ClearInvestigateNavReqs
-    /// </summary>
     public unsafe virtual void ClearInvestigateNavReqs()
     {
         if (__fn_ClearInvestigateNavReqs?.IsValid != true) __fn_ClearInvestigateNavReqs = this.FindFunction("ClearInvestigateNavReqs", true);
@@ -92,9 +81,6 @@ public partial class RAEC_ExplodedWall : BmSDK.BmGame.RAlertEventCoordinatorBase
     }
 
     private static BmSDK.Function __fn_StartInvestigateNavRequests;
-    /// <summary>
-    /// Function: StartInvestigateNavRequests
-    /// </summary>
     public unsafe virtual void StartInvestigateNavRequests()
     {
         if (__fn_StartInvestigateNavRequests?.IsValid != true) __fn_StartInvestigateNavRequests = this.FindFunction("StartInvestigateNavRequests", true);
@@ -105,9 +91,6 @@ public partial class RAEC_ExplodedWall : BmSDK.BmGame.RAlertEventCoordinatorBase
     }
 
     private static BmSDK.Function __fn_GetDiscoverBarkType;
-    /// <summary>
-    /// Function: GetDiscoverBarkType
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RBMAIController.BarkType GetDiscoverBarkType(BmSDK.BmGame.RPawn TestPawn)
     {
         if (__fn_GetDiscoverBarkType?.IsValid != true) __fn_GetDiscoverBarkType = this.FindFunction("GetDiscoverBarkType", true);
@@ -119,9 +102,6 @@ public partial class RAEC_ExplodedWall : BmSDK.BmGame.RAlertEventCoordinatorBase
     }
 
     private static BmSDK.Function __fn_WallSeen;
-    /// <summary>
-    /// Function: WallSeen
-    /// </summary>
     public unsafe virtual void WallSeen(BmSDK.BmGame.RBMAIController Spotter)
     {
         if (__fn_WallSeen?.IsValid != true) __fn_WallSeen = this.FindFunction("WallSeen", true);
@@ -133,9 +113,6 @@ public partial class RAEC_ExplodedWall : BmSDK.BmGame.RAlertEventCoordinatorBase
     }
 
     private static BmSDK.Function __fn_HandleExplodeNoise;
-    /// <summary>
-    /// Function: HandleExplodeNoise
-    /// </summary>
     public unsafe virtual void HandleExplodeNoise(System.Numerics.Vector3 NewExplosionCentre, System.Numerics.Vector3 NewWallNormal)
     {
         if (__fn_HandleExplodeNoise?.IsValid != true) __fn_HandleExplodeNoise = this.FindFunction("HandleExplodeNoise", true);
@@ -148,9 +125,6 @@ public partial class RAEC_ExplodedWall : BmSDK.BmGame.RAlertEventCoordinatorBase
     }
 
     private static BmSDK.Function __fn_WallDownCleanUp;
-    /// <summary>
-    /// Function: WallDownCleanUp
-    /// </summary>
     public unsafe virtual void WallDownCleanUp()
     {
         if (__fn_WallDownCleanUp?.IsValid != true) __fn_WallDownCleanUp = this.FindFunction("WallDownCleanUp", true);
@@ -161,9 +135,6 @@ public partial class RAEC_ExplodedWall : BmSDK.BmGame.RAlertEventCoordinatorBase
     }
 
     private static BmSDK.FName __name_RemoveChild;
-    /// <summary>
-    /// Function: RemoveChild
-    /// </summary>
     public unsafe override void RemoveChild(BmSDK.BmGame.RAlertEventCoordinatorBase RemAEC)
     {
         if (__name_RemoveChild.Index == 0) __name_RemoveChild = new("RemoveChild");
@@ -175,9 +146,6 @@ public partial class RAEC_ExplodedWall : BmSDK.BmGame.RAlertEventCoordinatorBase
     }
 
     private static BmSDK.FName __name_PreStreamOut;
-    /// <summary>
-    /// Function: PreStreamOut
-    /// </summary>
     public unsafe override void PreStreamOut()
     {
         if (__name_PreStreamOut.Index == 0) __name_PreStreamOut = new("PreStreamOut");
@@ -188,9 +156,6 @@ public partial class RAEC_ExplodedWall : BmSDK.BmGame.RAlertEventCoordinatorBase
     }
 
     private static BmSDK.Function __fn_SetWall;
-    /// <summary>
-    /// Function: SetWall
-    /// </summary>
     public unsafe virtual void SetWall(BmSDK.BmGame.RFractureWallBase NewWall)
     {
         if (__fn_SetWall?.IsValid != true) __fn_SetWall = this.FindFunction("SetWall", true);
@@ -202,9 +167,6 @@ public partial class RAEC_ExplodedWall : BmSDK.BmGame.RAlertEventCoordinatorBase
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -214,75 +176,48 @@ public partial class RAEC_ExplodedWall : BmSDK.BmGame.RAlertEventCoordinatorBase
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: FractureWall
-    /// </summary>
     public unsafe BmSDK.BmGame.RFractureWallBase FractureWall
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RFractureWallBase>(Ptr + 452); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
 
-    /// <summary>
-    /// StructProperty: ExplosionCentre
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 ExplosionCentre
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 456);
 
-    /// <summary>
-    /// StructProperty: WallNormal
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 WallNormal
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 468);
 
-    /// <summary>
-    /// BoolProperty: bPlayedCheckWall
-    /// </summary>
     public unsafe bool bPlayedCheckWall
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 480) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 480); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 480); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ChildGroupCheck
-    /// </summary>
     public unsafe BmSDK.BmGame.RAEC_ExplodedWall_GroupCheck ChildGroupCheck
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAEC_ExplodedWall_GroupCheck>(Ptr + 484); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 484); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ChildPauseGroup
-    /// </summary>
     public unsafe BmSDK.BmGame.RAEC_GroupPauseAndLook ChildPauseGroup
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAEC_GroupPauseAndLook>(Ptr + 488); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 488); }
     }
 
-    /// <summary>
-    /// ObjectProperty: OverlookSearch
-    /// </summary>
     public unsafe BmSDK.BmGame.RGroupOverlookNavHandleWrapper OverlookSearch
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RGroupOverlookNavHandleWrapper>(Ptr + 492); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 492); }
     }
 
-    /// <summary>
-    /// FloatProperty: ReleaseTimer
-    /// </summary>
     public unsafe float ReleaseTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 496); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 496); }
     }
 
-    /// <summary>
-    /// IntProperty: NumAssigned
-    /// </summary>
     public unsafe int NumAssigned
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 500); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RHidePointLineLauncher_RopeComponent<br/>
-/// (size = 512)
-/// (flags = 2157969426)
-/// </summary>
 public partial class RHidePointLineLauncher_RopeComponent : BmSDK.BmGame.RHidePointRope_RopeComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

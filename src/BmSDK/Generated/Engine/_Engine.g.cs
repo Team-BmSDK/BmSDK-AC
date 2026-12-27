@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: _Engine<br/>
-/// (size = 1552)
-/// (flags = 142606495)
+/// The base class of the global application object classes.
 /// </summary>
 public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
 {
@@ -74,9 +69,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetPhysXLevel;
-    /// <summary>
-    /// Function: GetPhysXLevel
-    /// </summary>
     public unsafe static int GetPhysXLevel()
     {
         if (__fn_GetPhysXLevel?.IsValid != true) __fn_GetPhysXLevel = StaticClass().DefaultObject.FindFunction("GetPhysXLevel", true);
@@ -95,7 +87,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetEngine;
     /// <summary>
-    /// Function: GetEngine
+    /// returns GEngine
     /// </summary>
     public unsafe static BmSDK.Engine._Engine GetEngine()
     {
@@ -114,9 +106,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetDebugData;
-    /// <summary>
-    /// Function: GetDebugData
-    /// </summary>
     public unsafe static BmSDK.Engine.PersistentDebugData GetDebugData()
     {
         if (__fn_GetDebugData?.IsValid != true) __fn_GetDebugData = StaticClass().DefaultObject.FindFunction("GetDebugData", true);
@@ -134,9 +123,9 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetAudioDevice;
-    /// <summary>
-    /// Function: GetAudioDevice
-    /// </summary>
+    /// <returns>
+    /// the audio device (will be None if sound is disabled)
+    /// </returns>
     public unsafe static BmSDK.Engine.AudioDevice GetAudioDevice()
     {
         if (__fn_GetAudioDevice?.IsValid != true) __fn_GetAudioDevice = StaticClass().DefaultObject.FindFunction("GetAudioDevice", true);
@@ -154,9 +143,9 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IsSplitScreen;
-    /// <summary>
-    /// Function: IsSplitScreen
-    /// </summary>
+    /// <returns>
+    /// whether we're currently running in splitscreen (more than one local player)
+    /// </returns>
     public unsafe static bool IsSplitScreen()
     {
         if (__fn_IsSplitScreen?.IsValid != true) __fn_IsSplitScreen = StaticClass().DefaultObject.FindFunction("IsSplitScreen", true);
@@ -175,8 +164,11 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetAdditionalFont;
     /// <summary>
-    /// Function: GetAdditionalFont
+    /// Returns the specified additional font.
     /// </summary>
+    /// <param name="AdditionalFontIndex">
+    /// Index into the AddtionalFonts array.
+    /// </param>
     public unsafe static BmSDK.Engine.Font GetAdditionalFont(int AdditionalFontIndex)
     {
         if (__fn_GetAdditionalFont?.IsValid != true) __fn_GetAdditionalFont = StaticClass().DefaultObject.FindFunction("GetAdditionalFont", true);
@@ -196,7 +188,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetLargeFont;
     /// <summary>
-    /// Function: GetLargeFont
+    /// Returns the engine's default large font
     /// </summary>
     public unsafe static BmSDK.Engine.Font GetLargeFont()
     {
@@ -216,7 +208,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetMediumFont;
     /// <summary>
-    /// Function: GetMediumFont
+    /// Returns the engine's default medium font
     /// </summary>
     public unsafe static BmSDK.Engine.Font GetMediumFont()
     {
@@ -236,7 +228,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetSmallFont;
     /// <summary>
-    /// Function: GetSmallFont
+    /// Returns the engine's default small font
     /// </summary>
     public unsafe static BmSDK.Engine.Font GetSmallFont()
     {
@@ -256,7 +248,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetTinyFont;
     /// <summary>
-    /// Function: GetTinyFont
+    /// Returns the engine's default tiny font
     /// </summary>
     public unsafe static BmSDK.Engine.Font GetTinyFont()
     {
@@ -276,7 +268,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetCurrentWorldInfo;
     /// <summary>
-    /// Function: GetCurrentWorldInfo
+    /// Returns a pointer to the current world.
     /// </summary>
     public unsafe static BmSDK.Engine.WorldInfo GetCurrentWorldInfo()
     {
@@ -295,9 +287,9 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IsGame;
-    /// <summary>
-    /// Function: IsGame
-    /// </summary>
+    /// <returns>
+    /// the GIsGame flag is setting
+    /// </returns>
     public unsafe static bool IsGame()
     {
         if (__fn_IsGame?.IsValid != true) __fn_IsGame = StaticClass().DefaultObject.FindFunction("IsGame", true);
@@ -315,9 +307,9 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IsEditor;
-    /// <summary>
-    /// Function: IsEditor
-    /// </summary>
+    /// <returns>
+    /// the GIsEditor flag setting
+    /// </returns>
     public unsafe static bool IsEditor()
     {
         if (__fn_IsEditor?.IsValid != true) __fn_IsEditor = StaticClass().DefaultObject.FindFunction("IsEditor", true);
@@ -335,13 +327,13 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FDropNoteInfo
+    /// Info about one note dropped in the map during PIE.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 36)]
     public partial record struct FDropNoteInfo
     {
         /// <summary>
-        /// StructProperty: Location
+        /// Location to create Note actor in edited level.
         /// </summary>
         public unsafe System.Numerics.Vector3 Location
         {
@@ -350,7 +342,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: Rotation
+        /// Rotation to create Note actor in edited level.
         /// </summary>
         public unsafe BmSDK.Rotator Rotation
         {
@@ -359,7 +351,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StrProperty: Comment
+        /// Text to assign to Note actor in edited level.
         /// </summary>
         public unsafe BmSDK.FString Comment
         {
@@ -369,7 +361,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: ETransitionType
+    /// A transition type.
     /// </summary>
     public enum ETransitionType : byte
     {
@@ -382,33 +374,21 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         TT_MAX = 6,
     }
 
-    /// <summary>
-    /// Struct: FStatColorMapping
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 28)]
     public partial record struct FStatColorMapping
     {
-        /// <summary>
-        /// StrProperty: StatName
-        /// </summary>
         public unsafe BmSDK.FString StatName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ArrayProperty: ColorMap
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine._Engine.FStatColorMapEntry> ColorMap
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine._Engine.FStatColorMapEntry>>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: DisableBlend
-        /// </summary>
         public unsafe bool DisableBlend
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 24) & 1) != 0; }; }
@@ -416,24 +396,15 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FStatColorMapEntry
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FStatColorMapEntry
     {
-        /// <summary>
-        /// FloatProperty: In
-        /// </summary>
         public unsafe float In
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: Out
-        /// </summary>
         public unsafe BmSDK.GameObject.FColor Out
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FColor>(Ptr + 4); }; }
@@ -441,90 +412,60 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// ObjectProperty: TinyFont
-    /// </summary>
     public unsafe BmSDK.Engine.Font TinyFont
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Font>(Ptr + 48); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 48); }
     }
 
-    /// <summary>
-    /// StrProperty: TinyFontName
-    /// </summary>
     public unsafe BmSDK.FString TinyFontName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 52); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 52); }
     }
 
-    /// <summary>
-    /// ObjectProperty: SmallFont
-    /// </summary>
     public unsafe BmSDK.Engine.Font SmallFont
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Font>(Ptr + 64); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 64); }
     }
 
-    /// <summary>
-    /// StrProperty: SmallFontName
-    /// </summary>
     public unsafe BmSDK.FString SmallFontName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 68); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 68); }
     }
 
-    /// <summary>
-    /// ObjectProperty: MediumFont
-    /// </summary>
     public unsafe BmSDK.Engine.Font MediumFont
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Font>(Ptr + 80); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 80); }
     }
 
-    /// <summary>
-    /// StrProperty: MediumFontName
-    /// </summary>
     public unsafe BmSDK.FString MediumFontName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 84); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 84); }
     }
 
-    /// <summary>
-    /// ObjectProperty: LargeFont
-    /// </summary>
     public unsafe BmSDK.Engine.Font LargeFont
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Font>(Ptr + 96); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 96); }
     }
 
-    /// <summary>
-    /// StrProperty: LargeFontName
-    /// </summary>
     public unsafe BmSDK.FString LargeFontName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 100); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 100); }
     }
 
-    /// <summary>
-    /// ObjectProperty: SubtitleFont
-    /// </summary>
     public unsafe BmSDK.Engine.Font SubtitleFont
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Font>(Ptr + 112); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 112); }
     }
 
-    /// <summary>
-    /// StrProperty: SubtitleFontName
-    /// </summary>
     public unsafe BmSDK.FString SubtitleFontName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 116); }
@@ -532,7 +473,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: AdditionalFonts
+    /// Any additional fonts that script may use without hard-referencing the font.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Font> AdditionalFonts
     {
@@ -540,9 +481,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 128); }
     }
 
-    /// <summary>
-    /// ArrayProperty: AdditionalFontNames
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> AdditionalFontNames
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 140); }
@@ -550,7 +488,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ClassProperty: ConsoleClass
+    /// The class to use for the game console.
     /// </summary>
     public unsafe BmSDK.Class ConsoleClass
     {
@@ -558,9 +496,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 152); }
     }
 
-    /// <summary>
-    /// StrProperty: ConsoleClassName
-    /// </summary>
     public unsafe BmSDK.FString ConsoleClassName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 156); }
@@ -568,7 +503,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ClassProperty: GameViewportClientClass
+    /// The class to use for the game viewport client.
     /// </summary>
     public unsafe BmSDK.Class GameViewportClientClass
     {
@@ -576,9 +511,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 168); }
     }
 
-    /// <summary>
-    /// StrProperty: GameViewportClientClassName
-    /// </summary>
     public unsafe BmSDK.FString GameViewportClientClassName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 172); }
@@ -586,7 +518,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ClassProperty: DataStoreClientClass
+    /// The class to use for managing the global data stores
     /// </summary>
     public unsafe BmSDK.Class DataStoreClientClass
     {
@@ -594,9 +526,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 184); }
     }
 
-    /// <summary>
-    /// StrProperty: DataStoreClientClassName
-    /// </summary>
     public unsafe BmSDK.FString DataStoreClientClassName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 188); }
@@ -604,7 +533,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ClassProperty: LocalPlayerClass
+    /// The class to use for local players.
     /// </summary>
     public unsafe BmSDK.Class LocalPlayerClass
     {
@@ -612,9 +541,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 200); }
     }
 
-    /// <summary>
-    /// StrProperty: LocalPlayerClassName
-    /// </summary>
     public unsafe BmSDK.FString LocalPlayerClassName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 204); }
@@ -622,7 +548,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: DefaultMaterial
+    /// The material used when no material is explicitly applied.
     /// </summary>
     public unsafe BmSDK.Engine.Material DefaultMaterial
     {
@@ -630,9 +556,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 216); }
     }
 
-    /// <summary>
-    /// StrProperty: DefaultMaterialName
-    /// </summary>
     public unsafe BmSDK.FString DefaultMaterialName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 220); }
@@ -640,7 +563,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: DefaultDecalMaterial
+    /// The decal material used for fallback case of decals
     /// </summary>
     public unsafe BmSDK.Engine.Material DefaultDecalMaterial
     {
@@ -648,9 +571,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 232); }
     }
 
-    /// <summary>
-    /// StrProperty: DefaultDecalMaterialName
-    /// </summary>
     public unsafe BmSDK.FString DefaultDecalMaterialName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 236); }
@@ -658,7 +578,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: DefaultTexture
+    /// A global default texture.
     /// </summary>
     public unsafe BmSDK.Engine.Texture DefaultTexture
     {
@@ -666,9 +586,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 248); }
     }
 
-    /// <summary>
-    /// StrProperty: DefaultTextureName
-    /// </summary>
     public unsafe BmSDK.FString DefaultTextureName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 252); }
@@ -676,7 +593,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: WireframeMaterial
+    /// The material used to render wireframe meshes.
     /// </summary>
     public unsafe BmSDK.Engine.Material WireframeMaterial
     {
@@ -684,9 +601,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 264); }
     }
 
-    /// <summary>
-    /// StrProperty: WireframeMaterialName
-    /// </summary>
     public unsafe BmSDK.FString WireframeMaterialName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 268); }
@@ -694,7 +608,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: EmissiveTexturedMaterial
+    /// A textured material with an instance parameter for the texture.
     /// </summary>
     public unsafe BmSDK.Engine.Material EmissiveTexturedMaterial
     {
@@ -702,9 +616,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 280); }
     }
 
-    /// <summary>
-    /// StrProperty: EmissiveTexturedMaterialName
-    /// </summary>
     public unsafe BmSDK.FString EmissiveTexturedMaterialName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 284); }
@@ -712,7 +623,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: GeomMaterial
+    /// A translucent material used to render things in geometry mode.
     /// </summary>
     public unsafe BmSDK.Engine.Material GeomMaterial
     {
@@ -720,9 +631,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 296); }
     }
 
-    /// <summary>
-    /// StrProperty: GeomMaterialName
-    /// </summary>
     public unsafe BmSDK.FString GeomMaterialName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 300); }
@@ -730,7 +638,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: DefaultFogVolumeMaterial
+    /// The default fog volume material
     /// </summary>
     public unsafe BmSDK.Engine.Material DefaultFogVolumeMaterial
     {
@@ -738,9 +646,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 312); }
     }
 
-    /// <summary>
-    /// StrProperty: DefaultFogVolumeMaterialName
-    /// </summary>
     public unsafe BmSDK.FString DefaultFogVolumeMaterialName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 316); }
@@ -748,7 +653,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: TickMaterial
+    /// Material used for drawing a tick mark.
     /// </summary>
     public unsafe BmSDK.Engine.Material TickMaterial
     {
@@ -756,9 +661,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 328); }
     }
 
-    /// <summary>
-    /// StrProperty: TickMaterialName
-    /// </summary>
     public unsafe BmSDK.FString TickMaterialName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 332); }
@@ -766,7 +668,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: CrossMaterial
+    /// Material used for drawing a cross mark.
     /// </summary>
     public unsafe BmSDK.Engine.Material CrossMaterial
     {
@@ -774,9 +676,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 344); }
     }
 
-    /// <summary>
-    /// StrProperty: CrossMaterialName
-    /// </summary>
     public unsafe BmSDK.FString CrossMaterialName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 348); }
@@ -784,7 +683,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: LevelColorationLitMaterial
+    /// Material used for visualizing level membership in lit viewport modes.
     /// </summary>
     public unsafe BmSDK.Engine.Material LevelColorationLitMaterial
     {
@@ -792,9 +691,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 360); }
     }
 
-    /// <summary>
-    /// StrProperty: LevelColorationLitMaterialName
-    /// </summary>
     public unsafe BmSDK.FString LevelColorationLitMaterialName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 364); }
@@ -802,7 +698,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: LevelColorationUnlitMaterial
+    /// Material used for visualizing level membership in unlit viewport modes.
     /// </summary>
     public unsafe BmSDK.Engine.Material LevelColorationUnlitMaterial
     {
@@ -810,9 +706,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 376); }
     }
 
-    /// <summary>
-    /// StrProperty: LevelColorationUnlitMaterialName
-    /// </summary>
     public unsafe BmSDK.FString LevelColorationUnlitMaterialName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 380); }
@@ -820,7 +713,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: LightingTexelDensityMaterial
+    /// Material used for visualizing lighting only w/ lightmap texel density.
     /// </summary>
     public unsafe BmSDK.Engine.Material LightingTexelDensityMaterial
     {
@@ -828,9 +721,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 392); }
     }
 
-    /// <summary>
-    /// StrProperty: LightingTexelDensityName
-    /// </summary>
     public unsafe BmSDK.FString LightingTexelDensityName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 396); }
@@ -838,7 +728,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: ShadedLevelColorationLitMaterial
+    /// Material used for visualizing level membership in lit viewport modes. Uses shading to show axis directions.
     /// </summary>
     public unsafe BmSDK.Engine.Material ShadedLevelColorationLitMaterial
     {
@@ -846,9 +736,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 408); }
     }
 
-    /// <summary>
-    /// StrProperty: ShadedLevelColorationLitMaterialName
-    /// </summary>
     public unsafe BmSDK.FString ShadedLevelColorationLitMaterialName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 412); }
@@ -856,7 +743,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: ShadedLevelColorationUnlitMaterial
+    /// Material used for visualizing level membership in unlit viewport modes. Uses shading to show axis directions.
     /// </summary>
     public unsafe BmSDK.Engine.Material ShadedLevelColorationUnlitMaterial
     {
@@ -864,9 +751,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 424); }
     }
 
-    /// <summary>
-    /// StrProperty: ShadedLevelColorationUnlitMaterialName
-    /// </summary>
     public unsafe BmSDK.FString ShadedLevelColorationUnlitMaterialName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 428); }
@@ -874,7 +758,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: RemoveSurfaceMaterial
+    /// Material used to indicate that the associated BSP surface should be removed.
     /// </summary>
     public unsafe BmSDK.Engine.Material RemoveSurfaceMaterial
     {
@@ -882,9 +766,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 440); }
     }
 
-    /// <summary>
-    /// StrProperty: RemoveSurfaceMaterialName
-    /// </summary>
     public unsafe BmSDK.FString RemoveSurfaceMaterialName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 444); }
@@ -892,7 +773,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: VertexColorMaterial
+    /// Material that renders vertex colour as emissive.
     /// </summary>
     public unsafe BmSDK.Engine.Material VertexColorMaterial
     {
@@ -900,9 +781,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 456); }
     }
 
-    /// <summary>
-    /// StrProperty: VertexColorMaterialName
-    /// </summary>
     public unsafe BmSDK.FString VertexColorMaterialName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 460); }
@@ -910,7 +788,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: VertexColorViewModeMaterial_ColorOnly
+    /// Material for visualizing vertex colors on meshes in the scene (color only, no alpha)
     /// </summary>
     public unsafe BmSDK.Engine.Material VertexColorViewModeMaterial_ColorOnly
     {
@@ -918,9 +796,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 472); }
     }
 
-    /// <summary>
-    /// StrProperty: VertexColorViewModeMaterialName_ColorOnly
-    /// </summary>
     public unsafe BmSDK.FString VertexColorViewModeMaterialName_ColorOnly
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 476); }
@@ -928,7 +803,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: VertexColorViewModeMaterial_AlphaAsColor
+    /// Material for visualizing vertex colors on meshes in the scene (alpha channel as color)
     /// </summary>
     public unsafe BmSDK.Engine.Material VertexColorViewModeMaterial_AlphaAsColor
     {
@@ -936,9 +811,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 488); }
     }
 
-    /// <summary>
-    /// StrProperty: VertexColorViewModeMaterialName_AlphaAsColor
-    /// </summary>
     public unsafe BmSDK.FString VertexColorViewModeMaterialName_AlphaAsColor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 492); }
@@ -946,7 +818,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: VertexColorViewModeMaterial_RedOnly
+    /// Material for visualizing vertex colors on meshes in the scene (red only)
     /// </summary>
     public unsafe BmSDK.Engine.Material VertexColorViewModeMaterial_RedOnly
     {
@@ -954,9 +826,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 504); }
     }
 
-    /// <summary>
-    /// StrProperty: VertexColorViewModeMaterialName_RedOnly
-    /// </summary>
     public unsafe BmSDK.FString VertexColorViewModeMaterialName_RedOnly
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 508); }
@@ -964,7 +833,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: VertexColorViewModeMaterial_GreenOnly
+    /// Material for visualizing vertex colors on meshes in the scene (green only)
     /// </summary>
     public unsafe BmSDK.Engine.Material VertexColorViewModeMaterial_GreenOnly
     {
@@ -972,9 +841,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 520); }
     }
 
-    /// <summary>
-    /// StrProperty: VertexColorViewModeMaterialName_GreenOnly
-    /// </summary>
     public unsafe BmSDK.FString VertexColorViewModeMaterialName_GreenOnly
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 524); }
@@ -982,7 +848,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: VertexColorViewModeMaterial_BlueOnly
+    /// Material for visualizing vertex colors on meshes in the scene (blue only)
     /// </summary>
     public unsafe BmSDK.Engine.Material VertexColorViewModeMaterial_BlueOnly
     {
@@ -990,9 +856,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 536); }
     }
 
-    /// <summary>
-    /// StrProperty: VertexColorViewModeMaterialName_BlueOnly
-    /// </summary>
     public unsafe BmSDK.FString VertexColorViewModeMaterialName_BlueOnly
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 540); }
@@ -1000,7 +863,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: HeatmapMaterial
+    /// Material used to render game stat heatmaps.
     /// </summary>
     public unsafe BmSDK.Engine.Material HeatmapMaterial
     {
@@ -1008,9 +871,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 552); }
     }
 
-    /// <summary>
-    /// StrProperty: HeatmapMaterialName
-    /// </summary>
     public unsafe BmSDK.FString HeatmapMaterialName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 556); }
@@ -1018,7 +878,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: BoneWeightMaterial
+    /// Material used to render bone weights on skel meshes
     /// </summary>
     public unsafe BmSDK.Engine.Material BoneWeightMaterial
     {
@@ -1026,9 +886,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 568); }
     }
 
-    /// <summary>
-    /// StrProperty: BoneWeightMaterialName
-    /// </summary>
     public unsafe BmSDK.FString BoneWeightMaterialName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 572); }
@@ -1036,7 +893,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: TangentColorMaterial
+    /// Material used to render tangents on skel meshes
     /// </summary>
     public unsafe BmSDK.Engine.Material TangentColorMaterial
     {
@@ -1044,9 +901,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 584); }
     }
 
-    /// <summary>
-    /// StrProperty: TangentColorMaterialName
-    /// </summary>
     public unsafe BmSDK.FString TangentColorMaterialName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 588); }
@@ -1054,7 +908,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: ProcBuildingSimpleMaterial
+    /// Material used to render the low detail version of procedural buildings
     /// </summary>
     public unsafe BmSDK.Engine.Material ProcBuildingSimpleMaterial
     {
@@ -1062,9 +916,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 600); }
     }
 
-    /// <summary>
-    /// StrProperty: ProcBuildingSimpleMaterialName
-    /// </summary>
     public unsafe BmSDK.FString ProcBuildingSimpleMaterialName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 604); }
@@ -1072,7 +923,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: BuildingQuadStaticMesh
+    /// Mesh used when we need a quad
     /// </summary>
     public unsafe BmSDK.Engine.StaticMesh BuildingQuadStaticMesh
     {
@@ -1080,9 +931,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 616); }
     }
 
-    /// <summary>
-    /// StrProperty: BuildingQuadStaticMeshName
-    /// </summary>
     public unsafe BmSDK.FString BuildingQuadStaticMeshName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 620); }
@@ -1090,7 +938,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: ProcBuildingLODColorTexelsPerWorldUnit
+    /// Roughly how many texels per world unit when generating a building LOD color texture
     /// </summary>
     public unsafe float ProcBuildingLODColorTexelsPerWorldUnit
     {
@@ -1099,7 +947,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: ProcBuildingLODLightingTexelsPerWorldUnit
+    /// Roughly how many texels per world unit when generating a building LOD lighting texture
     /// </summary>
     public unsafe float ProcBuildingLODLightingTexelsPerWorldUnit
     {
@@ -1108,7 +956,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: MaxProcBuildingLODColorTextureSize
+    /// Maximum size of a building LOD color texture
     /// </summary>
     public unsafe int MaxProcBuildingLODColorTextureSize
     {
@@ -1117,7 +965,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: MaxProcBuildingLODLightingTextureSize
+    /// Maximum size of a building LOD lighting texture
     /// </summary>
     public unsafe int MaxProcBuildingLODLightingTextureSize
     {
@@ -1126,7 +974,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: UseProcBuildingLODTextureCropping
+    /// Whether to crop building LOD textures to rectangular textures to reduce wasted memory
     /// </summary>
     public unsafe bool UseProcBuildingLODTextureCropping
     {
@@ -1135,7 +983,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: ForcePowerOfTwoProcBuildingLODTextures
+    /// Whether to force use of power-of-two LOD textures (uses more memory, but may have better performance)
     /// </summary>
     public unsafe bool ForcePowerOfTwoProcBuildingLODTextures
     {
@@ -1144,7 +992,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bCombineSimilarMappings
+    /// True if we should combine light/shadow maps together if they're very similar to one another
     /// </summary>
     public unsafe bool bCombineSimilarMappings
     {
@@ -1153,7 +1001,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bRenderLightMapDensityGrayscale
+    /// If TRUE, then render grayscale density.
     /// </summary>
     public unsafe bool bRenderLightMapDensityGrayscale
     {
@@ -1161,9 +1009,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 648); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 648); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUseSound
-    /// </summary>
     public unsafe bool bUseSound
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 648) & 16) != 0; }
@@ -1171,7 +1016,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bUseBackgroundLevelStreaming
+    /// Whether to allow background level streaming.
     /// </summary>
     public unsafe bool bUseBackgroundLevelStreaming
     {
@@ -1180,7 +1025,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bSubtitlesEnabled
+    /// Flag for completely disabling subtitles for localized sounds.
     /// </summary>
     public unsafe bool bSubtitlesEnabled
     {
@@ -1189,7 +1034,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bSubtitlesForcedOff
+    /// Flag for forcibly disabling subtitles even if you try to turn them back on they will be off
     /// </summary>
     public unsafe bool bSubtitlesForcedOff
     {
@@ -1198,7 +1043,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bSmoothFrameRate
+    /// Whether to enable framerate smoothing.
     /// </summary>
     public unsafe bool bSmoothFrameRate
     {
@@ -1206,27 +1051,18 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 648); var newMask = value ? (currentMask | 256) : (currentMask & ~256); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 648); }
     }
 
-    /// <summary>
-    /// BoolProperty: OASecondsToToggleDebugCamera
-    /// </summary>
     public unsafe bool OASecondsToToggleDebugCamera
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 648) & 512) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 648); var newMask = value ? (currentMask | 512) : (currentMask & ~512); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 648); }
     }
 
-    /// <summary>
-    /// BoolProperty: HACK_UseTickFrequency
-    /// </summary>
     public unsafe bool HACK_UseTickFrequency
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 648) & 1024) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 648); var newMask = value ? (currentMask | 1024) : (currentMask & ~1024); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 648); }
     }
 
-    /// <summary>
-    /// BoolProperty: HACK_EnableDMC
-    /// </summary>
     public unsafe bool HACK_EnableDMC
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 648) & 2048) != 0; }
@@ -1234,7 +1070,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bShouldGenerateSimpleLightmaps
+    /// Whether or not the simple lightmaps should be generated during lighting rebuilds.
     /// </summary>
     public unsafe bool bShouldGenerateSimpleLightmaps
     {
@@ -1243,7 +1079,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bForceStaticTerrain
+    /// Flag for forcing terrain to be 'static' (MinTessellationLevel = MaxTesselationLevel) Game time only...
     /// </summary>
     public unsafe bool bForceStaticTerrain
     {
@@ -1251,27 +1087,18 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 648); var newMask = value ? (currentMask | 8192) : (currentMask & ~8192); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 648); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUseInvertedLeftStick
-    /// </summary>
     public unsafe bool bUseInvertedLeftStick
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 648) & 16384) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 648); var newMask = value ? (currentMask | 16384) : (currentMask & ~16384); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 648); }
     }
 
-    /// <summary>
-    /// BoolProperty: HackJoystickIdsForMultiPlayer
-    /// </summary>
     public unsafe bool HackJoystickIdsForMultiPlayer
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 648) & 32768) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 648); var newMask = value ? (currentMask | 32768) : (currentMask & ~32768); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 648); }
     }
 
-    /// <summary>
-    /// BoolProperty: AllowControllerInputWithoutFocus
-    /// </summary>
     public unsafe bool AllowControllerInputWithoutFocus
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 648) & 65536) != 0; }
@@ -1279,7 +1106,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bForceCPUSkinning
+    /// Force to CPU skinning only for skeletal mesh rendering
     /// </summary>
     public unsafe bool bForceCPUSkinning
     {
@@ -1288,7 +1115,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bUsePostProcessEffects
+    /// Whether to use post processing effects or not
     /// </summary>
     public unsafe bool bUsePostProcessEffects
     {
@@ -1297,7 +1124,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bOnScreenKismetWarnings
+    /// whether to send Kismet warning messages to the screen (via PlayerController::ClientMessage())
     /// </summary>
     public unsafe bool bOnScreenKismetWarnings
     {
@@ -1306,7 +1133,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bEnableKismetLogging
+    /// whether kismet logging is enabled.
     /// </summary>
     public unsafe bool bEnableKismetLogging
     {
@@ -1315,7 +1142,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bAllowMatureLanguage
+    /// whether mature language is allowed
     /// </summary>
     public unsafe bool bAllowMatureLanguage
     {
@@ -1323,9 +1150,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 648); var newMask = value ? (currentMask | 2097152) : (currentMask & ~2097152); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 648); }
     }
 
-    /// <summary>
-    /// BoolProperty: bRenderTerrainCollisionAsOverlay
-    /// </summary>
     public unsafe bool bRenderTerrainCollisionAsOverlay
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 648) & 4194304) != 0; }
@@ -1333,7 +1157,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bPauseOnLossOfFocus
+    /// Whether to pause the game if focus is lost.
     /// </summary>
     public unsafe bool bPauseOnLossOfFocus
     {
@@ -1342,7 +1166,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bCheckParticleRenderSize
+    /// If TRUE, then perform particle size checks in non FINAL_RELEASE builds.
     /// </summary>
     public unsafe bool bCheckParticleRenderSize
     {
@@ -1350,45 +1174,30 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 648); var newMask = value ? (currentMask | 16777216) : (currentMask & ~16777216); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 648); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDisplayDebugAudio
-    /// </summary>
     public unsafe bool bDisplayDebugAudio
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 648) & 33554432) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 648); var newMask = value ? (currentMask | 33554432) : (currentMask & ~33554432); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 648); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDisplayDebugAI
-    /// </summary>
     public unsafe bool bDisplayDebugAI
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 648) & 67108864) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 648); var newMask = value ? (currentMask | 67108864) : (currentMask & ~67108864); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 648); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDisplayDebugPlayer
-    /// </summary>
     public unsafe bool bDisplayDebugPlayer
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 648) & 134217728) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 648); var newMask = value ? (currentMask | 134217728) : (currentMask & ~134217728); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 648); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDisplayDebugBoss
-    /// </summary>
     public unsafe bool bDisplayDebugBoss
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 648) & 268435456) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 648); var newMask = value ? (currentMask | 268435456) : (currentMask & ~268435456); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 648); }
     }
 
-    /// <summary>
-    /// BoolProperty: bEnablePerfMemDump
-    /// </summary>
     public unsafe bool bEnablePerfMemDump
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 648) & 536870912) != 0; }
@@ -1396,7 +1205,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bEnableColorClear
+    /// By default, each frame's initial scene color clear is disabled. This flag can be toggled at runtime to enable clearing for development.
     /// </summary>
     public unsafe bool bEnableColorClear
     {
@@ -1405,7 +1214,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bAreConstraintsDirty
+    /// Keeps track whether actors moved via PostEditMove and therefore constraint syncup should be performed.
     /// </summary>
     public unsafe bool bAreConstraintsDirty
     {
@@ -1414,7 +1223,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bHasPendingGlobalReattach
+    /// TRUE if the engine needs to perform a delayed global component reattach (really just for editor)
     /// </summary>
     public unsafe bool bHasPendingGlobalReattach
     {
@@ -1422,27 +1231,18 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 652); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 652); }
     }
 
-    /// <summary>
-    /// BoolProperty: bEmulateMobileRendering
-    /// </summary>
     public unsafe bool bEmulateMobileRendering
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 652) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 652); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 652); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUnboundActiveController
-    /// </summary>
     public unsafe bool bUnboundActiveController
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 652) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 652); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 652); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPausedCheck
-    /// </summary>
     public unsafe bool bPausedCheck
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 652) & 8) != 0; }
@@ -1450,7 +1250,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bEnableOnScreenDebugMessages
+    /// If TRUE, then disable OnScreenDebug messages. Can be toggled in real-time.
     /// </summary>
     public unsafe bool bEnableOnScreenDebugMessages
     {
@@ -1459,7 +1259,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bEnableOnScreenDebugMessagesDisplay
+    /// If TRUE, then disable the display of OnScreenDebug messages (used when running)
     /// </summary>
     public unsafe bool bEnableOnScreenDebugMessagesDisplay
     {
@@ -1468,7 +1268,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bSuppressMapWarnings
+    /// If TRUE, then skip drawing map warnings on screen even in non FINAL_RELEASE builds
     /// </summary>
     public unsafe bool bSuppressMapWarnings
     {
@@ -1477,7 +1277,8 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bCookSeparateSharedMPGameContent
+    /// if set, cook game classes into standalone packages (as defined in [Cooker.MPGameContentCookStandalone]) and load the appropriate one at game time depending on the gametype specified on the URL
+    /// <br/>(the game class should then not be referenced in the maps themselves)
     /// </summary>
     public unsafe bool bCookSeparateSharedMPGameContent
     {
@@ -1486,7 +1287,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bDisableAILogging
+    /// determines whether AI logging should be processed or not
     /// </summary>
     public unsafe bool bDisableAILogging
     {
@@ -1495,7 +1296,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: MaxRMSDForCombiningMappings
+    /// Maximum root mean square deviation of the image difference allowed for mappings to be combined. Requires bCombineSimilarLightAndShadowMappings to be enabled.
     /// </summary>
     public unsafe float MaxRMSDForCombiningMappings
     {
@@ -1504,7 +1305,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: ImageReflectionTextureSize
+    /// Size of the texture generated by ImageReflectionSceneCapture actors.
     /// </summary>
     public unsafe int ImageReflectionTextureSize
     {
@@ -1512,14 +1313,11 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 660); }
     }
 
-    /// <summary>
-    /// StructProperty: LightingOnlyBrightness
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FLinearColor LightingOnlyBrightness
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FLinearColor>(Ptr + 664);
 
     /// <summary>
-    /// ArrayProperty: LightComplexityColors
+    /// The colors used to render light complexity.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.GameObject.FColor> LightComplexityColors
     {
@@ -1528,7 +1326,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: ShaderComplexityColors
+    /// The colors used to render shader complexity.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.GameObject.FLinearColor> ShaderComplexityColors
     {
@@ -1537,7 +1335,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: MaxPixelShaderAdditiveComplexityCount
+    /// Complexity limits for the various complexity viewmode combinations. These limits are used to map instruction counts to ShaderComplexityColors.
     /// </summary>
     public unsafe float MaxPixelShaderAdditiveComplexityCount
     {
@@ -1546,7 +1344,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: MinTextureDensity
+    /// Range for the texture density viewmode.
     /// </summary>
     public unsafe float MinTextureDensity
     {
@@ -1554,18 +1352,12 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 708); }
     }
 
-    /// <summary>
-    /// FloatProperty: IdealTextureDensity
-    /// </summary>
     public unsafe float IdealTextureDensity
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 712); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 712); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaxTextureDensity
-    /// </summary>
     public unsafe float MaxTextureDensity
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 716); }
@@ -1573,7 +1365,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: MinLightMapDensity
+    /// Minimum lightmap density value for coloring.
     /// </summary>
     public unsafe float MinLightMapDensity
     {
@@ -1582,7 +1374,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: IdealLightMapDensity
+    /// Ideal lightmap density value for coloring.
     /// </summary>
     public unsafe float IdealLightMapDensity
     {
@@ -1591,7 +1383,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: MaxLightMapDensity
+    /// Maximum lightmap density value for coloring.
     /// </summary>
     public unsafe float MaxLightMapDensity
     {
@@ -1600,7 +1392,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: RenderLightMapDensityGrayscaleScale
+    /// The scale factor when rendering grayscale density.
     /// </summary>
     public unsafe float RenderLightMapDensityGrayscaleScale
     {
@@ -1609,7 +1401,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: RenderLightMapDensityColorScale
+    /// The scale factor when rendering color density.
     /// </summary>
     public unsafe float RenderLightMapDensityColorScale
     {
@@ -1618,20 +1410,17 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: LightMapDensityVertexMappedColor
+    /// The color to render vertex mapped objects in for LightMap Density view mode.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FLinearColor LightMapDensityVertexMappedColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FLinearColor>(Ptr + 740);
 
     /// <summary>
-    /// StructProperty: LightMapDensitySelectedColor
+    /// The color to render selected objects in for LightMap Density view mode.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FLinearColor LightMapDensitySelectedColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FLinearColor>(Ptr + 756);
 
-    /// <summary>
-    /// ArrayProperty: StatColorMappings
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine._Engine.FStatColorMapping> StatColorMappings
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine._Engine.FStatColorMapping>>(Ptr + 772); }
@@ -1639,7 +1428,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: EditorBrushMaterial
+    /// A material used to render the sides of the builder brush/volumes/etc.
     /// </summary>
     public unsafe BmSDK.Engine.Material EditorBrushMaterial
     {
@@ -1647,9 +1436,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 784); }
     }
 
-    /// <summary>
-    /// StrProperty: EditorBrushMaterialName
-    /// </summary>
     public unsafe BmSDK.FString EditorBrushMaterialName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 788); }
@@ -1657,7 +1443,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: DefaultPhysMaterial
+    /// PhysicalMaterial to use if none is defined for a particular object.
     /// </summary>
     public unsafe BmSDK.Engine.PhysicalMaterial DefaultPhysMaterial
     {
@@ -1665,9 +1451,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 800); }
     }
 
-    /// <summary>
-    /// StrProperty: DefaultPhysMaterialName
-    /// </summary>
     public unsafe BmSDK.FString DefaultPhysMaterialName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 804); }
@@ -1675,7 +1458,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: ApexDamageParams
+    /// Optional damage mapping for Apex destructbile actors
     /// </summary>
     public unsafe BmSDK.Engine.ApexDestructibleDamageParameters ApexDamageParams
     {
@@ -1683,18 +1466,12 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 816); }
     }
 
-    /// <summary>
-    /// StrProperty: ApexDamageParamsName
-    /// </summary>
     public unsafe BmSDK.FString ApexDamageParamsName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 820); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 820); }
     }
 
-    /// <summary>
-    /// IntProperty: ApexDestructibleCount
-    /// </summary>
     public unsafe int ApexDestructibleCount
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 832); }
@@ -1702,7 +1479,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: TerrainErrorMaterial
+    /// The material used when terrain compilation is too complex.
     /// </summary>
     public unsafe BmSDK.Engine.Material TerrainErrorMaterial
     {
@@ -1710,18 +1487,12 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 836); }
     }
 
-    /// <summary>
-    /// StrProperty: TerrainErrorMaterialName
-    /// </summary>
     public unsafe BmSDK.FString TerrainErrorMaterialName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 840); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 840); }
     }
 
-    /// <summary>
-    /// IntProperty: TerrainMaterialMaxTextureCount
-    /// </summary>
     public unsafe int TerrainMaterialMaxTextureCount
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 852); }
@@ -1729,7 +1500,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: TerrainTessellationCheckCount
+    /// This is the number of frames that are used between terrain tessellation re-calculations
     /// </summary>
     public unsafe int TerrainTessellationCheckCount
     {
@@ -1738,7 +1509,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: TerrainTessellationCheckDistance
+    /// The radius from the view origin that terrain tessellation checks should be performed. If 0.0, every component will be checked for tessellation changes each frame.
     /// </summary>
     public unsafe float TerrainTessellationCheckDistance
     {
@@ -1747,7 +1518,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ClassProperty: OnlineSubsystemClass
+    /// OnlineSubsystem class to use for netplay
     /// </summary>
     public unsafe BmSDK.Class OnlineSubsystemClass
     {
@@ -1755,9 +1526,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 864); }
     }
 
-    /// <summary>
-    /// StrProperty: DefaultOnlineSubsystemName
-    /// </summary>
     public unsafe BmSDK.FString DefaultOnlineSubsystemName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 868); }
@@ -1765,7 +1533,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: DefaultPostProcess
+    /// Default engine post process chain used for the game and main editor view if none is specified in the WorldInfo
     /// </summary>
     public unsafe BmSDK.Engine.PostProcessChain DefaultPostProcess
     {
@@ -1773,9 +1541,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 880); }
     }
 
-    /// <summary>
-    /// StrProperty: DefaultPostProcessName
-    /// </summary>
     public unsafe BmSDK.FString DefaultPostProcessName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 884); }
@@ -1783,7 +1548,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: ThumbnailSkeletalMeshPostProcess
+    /// post process chain used for skeletal mesh thumbnails
     /// </summary>
     public unsafe BmSDK.Engine.PostProcessChain ThumbnailSkeletalMeshPostProcess
     {
@@ -1791,9 +1556,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 896); }
     }
 
-    /// <summary>
-    /// StrProperty: ThumbnailSkeletalMeshPostProcessName
-    /// </summary>
     public unsafe BmSDK.FString ThumbnailSkeletalMeshPostProcessName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 900); }
@@ -1801,7 +1563,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: ThumbnailParticleSystemPostProcess
+    /// post process chain used for particle system thumbnails
     /// </summary>
     public unsafe BmSDK.Engine.PostProcessChain ThumbnailParticleSystemPostProcess
     {
@@ -1809,9 +1571,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 912); }
     }
 
-    /// <summary>
-    /// StrProperty: ThumbnailParticleSystemPostProcessName
-    /// </summary>
     public unsafe BmSDK.FString ThumbnailParticleSystemPostProcessName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 916); }
@@ -1819,7 +1578,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: ThumbnailMaterialPostProcess
+    /// post process chain used for material thumbnails
     /// </summary>
     public unsafe BmSDK.Engine.PostProcessChain ThumbnailMaterialPostProcess
     {
@@ -1827,9 +1586,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 928); }
     }
 
-    /// <summary>
-    /// StrProperty: ThumbnailMaterialPostProcessName
-    /// </summary>
     public unsafe BmSDK.FString ThumbnailMaterialPostProcessName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 932); }
@@ -1837,7 +1593,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: DefaultUIScenePostProcess
+    /// post process chain used for rendering the UI
     /// </summary>
     public unsafe BmSDK.Engine.PostProcessChain DefaultUIScenePostProcess
     {
@@ -1845,9 +1601,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 944); }
     }
 
-    /// <summary>
-    /// StrProperty: DefaultUIScenePostProcessName
-    /// </summary>
     public unsafe BmSDK.FString DefaultUIScenePostProcessName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 948); }
@@ -1855,7 +1608,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: DefaultUICaretMaterial
+    /// Material used for drawing meshes when their collision is missing.
     /// </summary>
     public unsafe BmSDK.Engine.Material DefaultUICaretMaterial
     {
@@ -1863,9 +1616,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 960); }
     }
 
-    /// <summary>
-    /// StrProperty: DefaultUICaretMaterialName
-    /// </summary>
     public unsafe BmSDK.FString DefaultUICaretMaterialName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 964); }
@@ -1873,7 +1623,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: SceneCaptureReflectActorMaterial
+    /// Material used for visualizing the reflection scene captures on a surface
     /// </summary>
     public unsafe BmSDK.Engine.Material SceneCaptureReflectActorMaterial
     {
@@ -1881,9 +1631,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 976); }
     }
 
-    /// <summary>
-    /// StrProperty: SceneCaptureReflectActorMaterialName
-    /// </summary>
     public unsafe BmSDK.FString SceneCaptureReflectActorMaterialName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 980); }
@@ -1891,7 +1638,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: SceneCaptureCubeActorMaterial
+    /// Material used for visualizing the cube map scene captures on a mesh
     /// </summary>
     public unsafe BmSDK.Engine.Material SceneCaptureCubeActorMaterial
     {
@@ -1899,9 +1646,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 992); }
     }
 
-    /// <summary>
-    /// StrProperty: SceneCaptureCubeActorMaterialName
-    /// </summary>
     public unsafe BmSDK.FString SceneCaptureCubeActorMaterialName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 996); }
@@ -1909,7 +1653,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: ScreenDoorNoiseTexture
+    /// Texture used to get random opacity values per-pixel for screen-door fading
     /// </summary>
     public unsafe BmSDK.Engine.Texture2D ScreenDoorNoiseTexture
     {
@@ -1917,9 +1661,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1008); }
     }
 
-    /// <summary>
-    /// StrProperty: ScreenDoorNoiseTextureName
-    /// </summary>
     public unsafe BmSDK.FString ScreenDoorNoiseTextureName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 1012); }
@@ -1927,7 +1668,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: RandomAngleTexture
+    /// Texture used to get random angles per-pixel by the Branching PCF implementation
     /// </summary>
     public unsafe BmSDK.Engine.Texture2D RandomAngleTexture
     {
@@ -1935,9 +1676,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1024); }
     }
 
-    /// <summary>
-    /// StrProperty: RandomAngleTextureName
-    /// </summary>
     public unsafe BmSDK.FString RandomAngleTextureName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 1028); }
@@ -1945,7 +1683,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: RandomNormalTexture
+    /// Texture used to get random normals per-pixel
     /// </summary>
     public unsafe BmSDK.Engine.Texture2D RandomNormalTexture
     {
@@ -1953,9 +1691,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1040); }
     }
 
-    /// <summary>
-    /// StrProperty: RandomNormalTextureName
-    /// </summary>
     public unsafe BmSDK.FString RandomNormalTextureName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 1044); }
@@ -1963,7 +1698,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: RandomMirrorDiscTexture
+    /// Texture used to get random rotation per-pixel
     /// </summary>
     public unsafe BmSDK.Engine.Texture2D RandomMirrorDiscTexture
     {
@@ -1971,9 +1706,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1056); }
     }
 
-    /// <summary>
-    /// StrProperty: RandomMirrorDiscTextureName
-    /// </summary>
     public unsafe BmSDK.FString RandomMirrorDiscTextureName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 1060); }
@@ -1981,7 +1713,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: WeightMapPlaceholderTexture
+    /// Texture used as a placeholder for terrain weight-maps to give the material the correct texture format.
     /// </summary>
     public unsafe BmSDK.Engine.Texture WeightMapPlaceholderTexture
     {
@@ -1989,54 +1721,36 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1072); }
     }
 
-    /// <summary>
-    /// StrProperty: WeightMapPlaceholderTextureName
-    /// </summary>
     public unsafe BmSDK.FString WeightMapPlaceholderTextureName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 1076); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1076); }
     }
 
-    /// <summary>
-    /// ObjectProperty: AtmosphericNoiseTexture
-    /// </summary>
     public unsafe BmSDK.Engine.Texture2D AtmosphericNoiseTexture
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Texture2D>(Ptr + 1088); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1088); }
     }
 
-    /// <summary>
-    /// StrProperty: AtmosphericNoiseTextureName
-    /// </summary>
     public unsafe BmSDK.FString AtmosphericNoiseTextureName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 1092); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1092); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PostProcessNoiseTexture
-    /// </summary>
     public unsafe BmSDK.Engine.Texture2D PostProcessNoiseTexture
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Texture2D>(Ptr + 1104); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1104); }
     }
 
-    /// <summary>
-    /// StrProperty: PostProcessNoiseTextureName
-    /// </summary>
     public unsafe BmSDK.FString PostProcessNoiseTextureName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 1108); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1108); }
     }
 
-    /// <summary>
-    /// ObjectProperty: LoadingIconTexture
-    /// </summary>
     public unsafe BmSDK.Engine.TextureFlipBook LoadingIconTexture
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.TextureFlipBook>(Ptr + 1120); }
@@ -2044,7 +1758,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: LightMapDensityTexture
+    /// Texture used to display LightMapDensity
     /// </summary>
     public unsafe BmSDK.Engine.Texture2D LightMapDensityTexture
     {
@@ -2052,9 +1766,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1124); }
     }
 
-    /// <summary>
-    /// StrProperty: LightMapDensityTextureName
-    /// </summary>
     public unsafe BmSDK.FString LightMapDensityTextureName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 1128); }
@@ -2062,7 +1773,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: LightMapDensityNormal
+    /// Texture used to display LightMapDensity
     /// </summary>
     public unsafe BmSDK.Engine.Texture2D LightMapDensityNormal
     {
@@ -2070,9 +1781,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1140); }
     }
 
-    /// <summary>
-    /// StrProperty: LightMapDensityNormalName
-    /// </summary>
     public unsafe BmSDK.FString LightMapDensityNormalName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 1144); }
@@ -2080,7 +1788,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: DefaultSound
+    /// White noise sound
     /// </summary>
     public unsafe BmSDK.Engine.SoundNodeWave DefaultSound
     {
@@ -2088,9 +1796,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1156); }
     }
 
-    /// <summary>
-    /// StrProperty: DefaultSoundName
-    /// </summary>
     public unsafe BmSDK.FString DefaultSoundName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 1160); }
@@ -2098,7 +1803,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: TimeBetweenPurgingPendingKillObjects
+    /// Time in seconds (game time) we should wait between purging object references to objects that are pending kill
     /// </summary>
     public unsafe float TimeBetweenPurgingPendingKillObjects
     {
@@ -2107,7 +1812,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: Client
+    /// Abstract interface to platform-specific subsystems
     /// </summary>
     public unsafe BmSDK.Engine.Client Client
     {
@@ -2116,7 +1821,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: GamePlayers
+    /// Viewports for all players in all game instances (all PIE windows, for example)
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.LocalPlayer> GamePlayers
     {
@@ -2125,7 +1830,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: GameViewport
+    /// the viewport representing the current game instance
     /// </summary>
     public unsafe BmSDK.Engine.GameViewportClient GameViewport
     {
@@ -2134,7 +1839,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: DeferredCommands
+    /// Array of deferred command strings/ execs that get executed at the end of the frame
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> DeferredCommands
     {
@@ -2142,27 +1847,18 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1196); }
     }
 
-    /// <summary>
-    /// IntProperty: TickCycles
-    /// </summary>
     public unsafe int TickCycles
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1208); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1208); }
     }
 
-    /// <summary>
-    /// IntProperty: GameCycles
-    /// </summary>
     public unsafe int GameCycles
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1212); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1212); }
     }
 
-    /// <summary>
-    /// IntProperty: ClientCycles
-    /// </summary>
     public unsafe int ClientCycles
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1216); }
@@ -2170,7 +1866,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: MaxSmoothedFrameRate
+    /// Maximum framerate to smooth. Code will try to not go over via waiting.
     /// </summary>
     public unsafe float MaxSmoothedFrameRate
     {
@@ -2179,7 +1875,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: MinSmoothedFrameRate
+    /// Minimum framerate smoothing will kick in.
     /// </summary>
     public unsafe float MinSmoothedFrameRate
     {
@@ -2188,7 +1884,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: RemoteControlExec
+    /// Entry point for RemoteControl, the in-game UI for the exec system.
     /// </summary>
     public unsafe System.IntPtr RemoteControlExec
     {
@@ -2197,7 +1893,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: MobileMaterialEmulator
+    /// Pointer to a support class to handle mobile material emulation (created on demand)
     /// </summary>
     public unsafe System.IntPtr MobileMaterialEmulator
     {
@@ -2206,85 +1902,85 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: C_WorldBox
+    /// Color preferences.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FColor C_WorldBox
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 1236);
 
     /// <summary>
-    /// StructProperty: C_BrushWire
+    /// Color preferences.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FColor C_BrushWire
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 1240);
 
     /// <summary>
-    /// StructProperty: C_AddWire
+    /// Color preferences.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FColor C_AddWire
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 1244);
 
     /// <summary>
-    /// StructProperty: C_SubtractWire
+    /// Color preferences.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FColor C_SubtractWire
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 1248);
 
     /// <summary>
-    /// StructProperty: C_SemiSolidWire
+    /// Color preferences.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FColor C_SemiSolidWire
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 1252);
 
     /// <summary>
-    /// StructProperty: C_NonSolidWire
+    /// Color preferences.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FColor C_NonSolidWire
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 1256);
 
     /// <summary>
-    /// StructProperty: C_WireBackground
+    /// Color preferences.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FColor C_WireBackground
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 1260);
 
     /// <summary>
-    /// StructProperty: C_ScaleBoxHi
+    /// Color preferences.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FColor C_ScaleBoxHi
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 1264);
 
     /// <summary>
-    /// StructProperty: C_VolumeCollision
+    /// Color preferences.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FColor C_VolumeCollision
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 1268);
 
     /// <summary>
-    /// StructProperty: C_BSPCollision
+    /// Color preferences.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FColor C_BSPCollision
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 1272);
 
     /// <summary>
-    /// StructProperty: C_OrthoBackground
+    /// Color preferences.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FColor C_OrthoBackground
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 1276);
 
     /// <summary>
-    /// StructProperty: C_Volume
+    /// Color preferences.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FColor C_Volume
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 1280);
 
     /// <summary>
-    /// StructProperty: C_BrushShape
+    /// Color preferences.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FColor C_BrushShape
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 1284);
 
     /// <summary>
-    /// FloatProperty: StreamingDistanceFactor
+    /// Fudge factor for tweaking the distance based miplevel determination
     /// </summary>
     public unsafe float StreamingDistanceFactor
     {
@@ -2293,7 +1989,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StrProperty: ScoutClassName
+    /// Class name of the scout to use for path building
     /// </summary>
     public unsafe BmSDK.FString ScoutClassName
     {
@@ -2302,7 +1998,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ByteProperty: TransitionType
+    /// The current transition type.
     /// </summary>
     public unsafe BmSDK.Engine._Engine.ETransitionType TransitionType
     {
@@ -2311,7 +2007,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StrProperty: TransitionDescription
+    /// The current transition description text.
     /// </summary>
     public unsafe BmSDK.FString TransitionDescription
     {
@@ -2320,7 +2016,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StrProperty: TransitionGameType
+    /// The gametype for the destination map
     /// </summary>
     public unsafe BmSDK.FString TransitionGameType
     {
@@ -2329,7 +2025,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: MeshLODRange
+    /// Level of detail range control for meshes
     /// </summary>
     public unsafe float MeshLODRange
     {
@@ -2338,7 +2034,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: CameraRotationThreshold
+    /// camera rotation (deg) beyond which occlusion queries are ignored from previous frame (because they are likely not valid)
     /// </summary>
     public unsafe float CameraRotationThreshold
     {
@@ -2347,7 +2043,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: CameraTranslationThreshold
+    /// camera movement beyond which occlusion queries are ignored from previous frame (because they are likely not valid)
     /// </summary>
     public unsafe float CameraTranslationThreshold
     {
@@ -2356,7 +2052,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: PrimitiveProbablyVisibleTime
+    /// The amount of time a primitive is considered to be probably visible after it was last actually visible.
     /// </summary>
     public unsafe float PrimitiveProbablyVisibleTime
     {
@@ -2365,7 +2061,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: PercentUnoccludedRequeries
+    /// The percent of previously unoccluded primitives which are requeried every frame.
     /// </summary>
     public unsafe float PercentUnoccludedRequeries
     {
@@ -2374,7 +2070,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: MaxOcclusionPixelsFraction
+    /// Max screen pixel fraction where retesting when unoccluded is worth the GPU time.
     /// </summary>
     public unsafe float MaxOcclusionPixelsFraction
     {
@@ -2382,18 +2078,12 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1352); }
     }
 
-    /// <summary>
-    /// IntProperty: PhysXLevel
-    /// </summary>
     public unsafe int PhysXLevel
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1356); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1356); }
     }
 
-    /// <summary>
-    /// FloatProperty: ClothingOffset
-    /// </summary>
     public unsafe float ClothingOffset
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1360); }
@@ -2401,7 +2091,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: MaxFluidNumVerts
+    /// The most vertices a fluid surface can have. The number of verts is clamped to avoid running out of memory and exposing driver bugs.
     /// </summary>
     public unsafe int MaxFluidNumVerts
     {
@@ -2410,7 +2100,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: FluidSimulationTimeLimit
+    /// Time limit (in milliseconds) for a fluid simulation update, to avoid spiraling into a bad feedback-loop with slower and slower framerate. This value is doubled in debug builds.
     /// </summary>
     public unsafe float FluidSimulationTimeLimit
     {
@@ -2419,7 +2109,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: MaxParticleResize
+    /// The maximum allowed size to a ParticleEmitterInstance::Resize call. If larger, the function will return without resizing.
     /// </summary>
     public unsafe int MaxParticleResize
     {
@@ -2428,7 +2118,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: MaxParticleResizeWarn
+    /// If the resize request is larger than this, spew out a warning to the log
     /// </summary>
     public unsafe int MaxParticleResizeWarn
     {
@@ -2437,7 +2127,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: MaxParticleVertexMemory
+    /// The maximum amount of memory any single emitter is allowed to take for its vertices
     /// </summary>
     public unsafe int MaxParticleVertexMemory
     {
@@ -2445,18 +2135,12 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1380); }
     }
 
-    /// <summary>
-    /// IntProperty: MaxParticleSpriteCount
-    /// </summary>
     public unsafe int MaxParticleSpriteCount
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1384); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1384); }
     }
 
-    /// <summary>
-    /// IntProperty: MaxParticleSubUVCount
-    /// </summary>
     public unsafe int MaxParticleSubUVCount
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1388); }
@@ -2464,7 +2148,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: BeginUPTryCount
+    /// The number of times to attempt the Begin*UP call before assuming the GPU is hosed
     /// </summary>
     public unsafe int BeginUPTryCount
     {
@@ -2472,9 +2156,6 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1392); }
     }
 
-    /// <summary>
-    /// ArrayProperty: PendingDroppedNotes
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine._Engine.FDropNoteInfo> PendingDroppedNotes
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine._Engine.FDropNoteInfo>>(Ptr + 1396); }
@@ -2482,7 +2163,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StrProperty: DynamicCoverMeshComponentName
+    /// Overridable class for cover mesh rendering in-game, used to get around the editoronly restrictions needed by the base CoverMeshComponent
     /// </summary>
     public unsafe BmSDK.FString DynamicCoverMeshComponentName
     {
@@ -2491,7 +2172,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: NetClientTicksPerSecond
+    /// Number of times to tick each client per second
     /// </summary>
     public unsafe float NetClientTicksPerSecond
     {
@@ -2500,7 +2181,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: MaxTrackedOcclusionIncrement
+    /// The largest step-size allowed for lens flare occlusion results before using the incremental step method.
     /// </summary>
     public unsafe float MaxTrackedOcclusionIncrement
     {
@@ -2509,7 +2190,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: TrackedOcclusionStepSize
+    /// The incremental step size for the above.
     /// </summary>
     public unsafe float TrackedOcclusionStepSize
     {
@@ -2517,54 +2198,36 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1428); }
     }
 
-    /// <summary>
-    /// ComponentProperty: TempCollisionLight
-    /// </summary>
     public unsafe BmSDK.Engine.DirectionalLightComponent TempCollisionLight
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.DirectionalLightComponent>(Ptr + 1432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1432); }
     }
 
-    /// <summary>
-    /// ComponentProperty: TempCollisionBackLight
-    /// </summary>
     public unsafe BmSDK.Engine.DirectionalLightComponent TempCollisionBackLight
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.DirectionalLightComponent>(Ptr + 1436); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1436); }
     }
 
-    /// <summary>
-    /// ClassProperty: PersistentDebugDataClass
-    /// </summary>
     public unsafe BmSDK.Class PersistentDebugDataClass
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(Ptr + 1440); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1440); }
     }
 
-    /// <summary>
-    /// StrProperty: PersistentDebugDataClassName
-    /// </summary>
     public unsafe BmSDK.FString PersistentDebugDataClassName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 1444); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1444); }
     }
 
-    /// <summary>
-    /// ObjectProperty: DebugData
-    /// </summary>
     public unsafe BmSDK.Engine.PersistentDebugData DebugData
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PersistentDebugData>(Ptr + 1456); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1456); }
     }
 
-    /// <summary>
-    /// IntProperty: FrameRateLimitingSetting
-    /// </summary>
     public unsafe int FrameRateLimitingSetting
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1460); }
@@ -2572,31 +2235,31 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: DefaultSelectedMaterialColor
+    /// Default color of selected objects in the level viewport (additive)
     /// </summary>
     public unsafe ref BmSDK.GameObject.FLinearColor DefaultSelectedMaterialColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FLinearColor>(Ptr + 1464);
 
     /// <summary>
-    /// StructProperty: DefaultHoveredMaterialColor
+    /// Default color of hovered objects in the level viewport (additive)
     /// </summary>
     public unsafe ref BmSDK.GameObject.FLinearColor DefaultHoveredMaterialColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FLinearColor>(Ptr + 1480);
 
     /// <summary>
-    /// StructProperty: SelectedMaterialColor
+    /// Color of selected objects in the level viewport (additive)
     /// </summary>
     public unsafe ref BmSDK.GameObject.FLinearColor SelectedMaterialColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FLinearColor>(Ptr + 1496);
 
     /// <summary>
-    /// StructProperty: UnselectedMaterialColor
+    /// Color of unselected objects in the level viewport (additive)
     /// </summary>
     public unsafe ref BmSDK.GameObject.FLinearColor UnselectedMaterialColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FLinearColor>(Ptr + 1512);
 
     /// <summary>
-    /// ArrayProperty: IgnoreSimulatedFuncWarnings
+    /// If DevAbsorbFuncs logging is unsuppressed and _DEBUG is defined in native, functions listed in this array will not throw a warning when they are absorbed for not being simulated on clients. Useful for functions like Tick, where this behaviour is intentional
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> IgnoreSimulatedFuncWarnings
     {
@@ -2605,7 +2268,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: ScreenSaverInhibitorSemaphore
+    /// Semaphore to control screen saver inhibitor thread access.
     /// </summary>
     public unsafe int ScreenSaverInhibitorSemaphore
     {
@@ -2614,7 +2277,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: ScreenSaverInhibitor
+    /// Thread preventing screen saver from kicking. Suspend most of the time.
     /// </summary>
     public unsafe System.IntPtr ScreenSaverInhibitor
     {
@@ -2623,7 +2286,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: GlobalTranslationContext
+    /// A global translation context handles simple translation scenarios. e.g. &lt;Strings:A.B.C&gt;
     /// </summary>
     public unsafe BmSDK.Engine.TranslationContext GlobalTranslationContext
     {

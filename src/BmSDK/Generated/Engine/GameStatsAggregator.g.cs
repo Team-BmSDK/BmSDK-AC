@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: GameStatsAggregator<br/>
-/// (size = 532)
-/// (flags = 134217878)
+/// Aggregates data from a game session stored on disk
 /// </summary>
 public partial class GameStatsAggregator : BmSDK.Engine.GameplayEventsHandler, BmSDK.IGameObject
 {
@@ -80,7 +75,7 @@ public partial class GameStatsAggregator : BmSDK.Engine.GameplayEventsHandler, B
 
     private static BmSDK.FName __name_PostProcessStream;
     /// <summary>
-    /// Function: PostProcessStream
+    /// A chance to do something after the stream ends
     /// </summary>
     public unsafe override void PostProcessStream()
     {
@@ -100,7 +95,7 @@ public partial class GameStatsAggregator : BmSDK.Engine.GameplayEventsHandler, B
 
     private static BmSDK.FName __name_PreProcessStream;
     /// <summary>
-    /// Function: PreProcessStream
+    /// A chance to do something before the stream starts
     /// </summary>
     public unsafe override void PreProcessStream()
     {
@@ -118,14 +113,11 @@ public partial class GameStatsAggregator : BmSDK.Engine.GameplayEventsHandler, B
         return;
     }
 
-    /// <summary>
-    /// Struct: FAggregateEventMapping
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FAggregateEventMapping
     {
         /// <summary>
-        /// IntProperty: EventID
+        /// Recorded event ID
         /// </summary>
         public unsafe int EventID
         {
@@ -134,7 +126,7 @@ public partial class GameStatsAggregator : BmSDK.Engine.GameplayEventsHandler, B
         }
 
         /// <summary>
-        /// IntProperty: AggregateID
+        /// Mapping to the main aggregate event
         /// </summary>
         public unsafe int AggregateID
         {
@@ -143,7 +135,7 @@ public partial class GameStatsAggregator : BmSDK.Engine.GameplayEventsHandler, B
         }
 
         /// <summary>
-        /// IntProperty: TargetAggregateID
+        /// Mapping to the aggregate event for the target if applicable
         /// </summary>
         public unsafe int TargetAggregateID
         {
@@ -153,59 +145,42 @@ public partial class GameStatsAggregator : BmSDK.Engine.GameplayEventsHandler, B
     }
 
     /// <summary>
-    /// Struct: FPlayerEvents
+    /// Container for all player events
+    /// <br/>Stores totals across a single player plus all sub container types
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 420)]
     public partial record struct FPlayerEvents
     {
-        /// <summary>
-        /// StructProperty: TotalEvents
-        /// </summary>
         public unsafe BmSDK.Engine.GameStatsAggregator.FGameEvents TotalEvents
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.GameStatsAggregator.FGameEvents>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: WeaponEvents
-        /// </summary>
         public unsafe BmSDK.Engine.GameStatsAggregator.FWeaponEvents WeaponEvents
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.GameStatsAggregator.FWeaponEvents>(Ptr + 60); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 60); }; }
         }
 
-        /// <summary>
-        /// StructProperty: DamageAsPlayerEvents
-        /// </summary>
         public unsafe BmSDK.Engine.GameStatsAggregator.FDamageEvents DamageAsPlayerEvents
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.GameStatsAggregator.FDamageEvents>(Ptr + 132); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 132); }; }
         }
 
-        /// <summary>
-        /// StructProperty: DamageAsTargetEvents
-        /// </summary>
         public unsafe BmSDK.Engine.GameStatsAggregator.FDamageEvents DamageAsTargetEvents
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.GameStatsAggregator.FDamageEvents>(Ptr + 204); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }; }
         }
 
-        /// <summary>
-        /// StructProperty: ProjectileEvents
-        /// </summary>
         public unsafe BmSDK.Engine.GameStatsAggregator.FProjectileEvents ProjectileEvents
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.GameStatsAggregator.FProjectileEvents>(Ptr + 276); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 276); }; }
         }
 
-        /// <summary>
-        /// StructProperty: PawnEvents
-        /// </summary>
         public unsafe BmSDK.Engine.GameStatsAggregator.FPawnEvents PawnEvents
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.GameStatsAggregator.FPawnEvents>(Ptr + 348); }; }
@@ -214,59 +189,42 @@ public partial class GameStatsAggregator : BmSDK.Engine.GameplayEventsHandler, B
     }
 
     /// <summary>
-    /// Struct: FTeamEvents
+    /// Container for all team events
+    /// <br/>Stores totals across a single team plus all sub container types
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 420)]
     public partial record struct FTeamEvents
     {
-        /// <summary>
-        /// StructProperty: TotalEvents
-        /// </summary>
         public unsafe BmSDK.Engine.GameStatsAggregator.FGameEvents TotalEvents
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.GameStatsAggregator.FGameEvents>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: WeaponEvents
-        /// </summary>
         public unsafe BmSDK.Engine.GameStatsAggregator.FWeaponEvents WeaponEvents
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.GameStatsAggregator.FWeaponEvents>(Ptr + 60); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 60); }; }
         }
 
-        /// <summary>
-        /// StructProperty: DamageAsPlayerEvents
-        /// </summary>
         public unsafe BmSDK.Engine.GameStatsAggregator.FDamageEvents DamageAsPlayerEvents
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.GameStatsAggregator.FDamageEvents>(Ptr + 132); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 132); }; }
         }
 
-        /// <summary>
-        /// StructProperty: DamageAsTargetEvents
-        /// </summary>
         public unsafe BmSDK.Engine.GameStatsAggregator.FDamageEvents DamageAsTargetEvents
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.GameStatsAggregator.FDamageEvents>(Ptr + 204); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }; }
         }
 
-        /// <summary>
-        /// StructProperty: ProjectileEvents
-        /// </summary>
         public unsafe BmSDK.Engine.GameStatsAggregator.FProjectileEvents ProjectileEvents
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.GameStatsAggregator.FProjectileEvents>(Ptr + 276); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 276); }; }
         }
 
-        /// <summary>
-        /// StructProperty: PawnEvents
-        /// </summary>
         public unsafe BmSDK.Engine.GameStatsAggregator.FPawnEvents PawnEvents
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.GameStatsAggregator.FPawnEvents>(Ptr + 348); }; }
@@ -275,23 +233,18 @@ public partial class GameStatsAggregator : BmSDK.Engine.GameplayEventsHandler, B
     }
 
     /// <summary>
-    /// Struct: FPawnEvents
+    /// Container for all pawn events
+    /// <br/>Stores totals across all pawn plus individually by recorded pawn class metadata
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 72)]
     public partial record struct FPawnEvents
     {
-        /// <summary>
-        /// StructProperty: TotalEvents
-        /// </summary>
         public unsafe BmSDK.Engine.GameStatsAggregator.FGameEvents TotalEvents
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.GameStatsAggregator.FGameEvents>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ArrayProperty: EventsByPawnClass
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.GameStatsAggregator.FGameEvents> EventsByPawnClass
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.GameStatsAggregator.FGameEvents>>(Ptr + 60); }; }
@@ -300,23 +253,18 @@ public partial class GameStatsAggregator : BmSDK.Engine.GameplayEventsHandler, B
     }
 
     /// <summary>
-    /// Struct: FDamageEvents
+    /// Container for all damage events
+    /// <br/>Stores totals across all damage plus individually by recorded damage class metadata
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 72)]
     public partial record struct FDamageEvents
     {
-        /// <summary>
-        /// StructProperty: TotalEvents
-        /// </summary>
         public unsafe BmSDK.Engine.GameStatsAggregator.FGameEvents TotalEvents
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.GameStatsAggregator.FGameEvents>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ArrayProperty: EventsByDamageClass
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.GameStatsAggregator.FGameEvents> EventsByDamageClass
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.GameStatsAggregator.FGameEvents>>(Ptr + 60); }; }
@@ -325,23 +273,18 @@ public partial class GameStatsAggregator : BmSDK.Engine.GameplayEventsHandler, B
     }
 
     /// <summary>
-    /// Struct: FProjectileEvents
+    /// Container for all projectile events
+    /// <br/>Stores totals across all projectiles plus individually by recorded projectile class metadata
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 72)]
     public partial record struct FProjectileEvents
     {
-        /// <summary>
-        /// StructProperty: TotalEvents
-        /// </summary>
         public unsafe BmSDK.Engine.GameStatsAggregator.FGameEvents TotalEvents
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.GameStatsAggregator.FGameEvents>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ArrayProperty: EventsByProjectileClass
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.GameStatsAggregator.FGameEvents> EventsByProjectileClass
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.GameStatsAggregator.FGameEvents>>(Ptr + 60); }; }
@@ -350,23 +293,18 @@ public partial class GameStatsAggregator : BmSDK.Engine.GameplayEventsHandler, B
     }
 
     /// <summary>
-    /// Struct: FWeaponEvents
+    /// Container for all weapon events
+    /// <br/>Stores totals across all weapons plus individually by recorded weapon class metadata
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 72)]
     public partial record struct FWeaponEvents
     {
-        /// <summary>
-        /// StructProperty: TotalEvents
-        /// </summary>
         public unsafe BmSDK.Engine.GameStatsAggregator.FGameEvents TotalEvents
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.GameStatsAggregator.FGameEvents>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ArrayProperty: EventsByWeaponClass
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.GameStatsAggregator.FGameEvents> EventsByWeaponClass
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.GameStatsAggregator.FGameEvents>>(Ptr + 60); }; }
@@ -375,14 +313,11 @@ public partial class GameStatsAggregator : BmSDK.Engine.GameplayEventsHandler, B
     }
 
     /// <summary>
-    /// Struct: FGameEvents
+    /// Container for game event stats stored by event ID
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 60)]
     public partial record struct FGameEvents
     {
-        /// <summary>
-        /// StructProperty: Events
-        /// </summary>
         public unsafe BmSDK.GameObject.FMap_Mirror Events
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FMap_Mirror>(Ptr + 0); }; }
@@ -391,14 +326,11 @@ public partial class GameStatsAggregator : BmSDK.Engine.GameplayEventsHandler, B
     }
 
     /// <summary>
-    /// Struct: FGameEvent
+    /// Base container for a single stat aggregated over multiple time periods
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FGameEvent
     {
-        /// <summary>
-        /// ArrayProperty: EventCountByTimePeriod
-        /// </summary>
         public unsafe BmSDK.TArray<float> EventCountByTimePeriod
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<float>>(Ptr + 0); }; }
@@ -407,7 +339,7 @@ public partial class GameStatsAggregator : BmSDK.Engine.GameplayEventsHandler, B
     }
 
     /// <summary>
-    /// ObjectProperty: GameState
+    /// Current game state as the game stream is parsed
     /// </summary>
     public unsafe BmSDK.Engine.GameStateObject GameState
     {
@@ -416,7 +348,7 @@ public partial class GameStatsAggregator : BmSDK.Engine.GameplayEventsHandler, B
     }
 
     /// <summary>
-    /// ArrayProperty: AggregatesList
+    /// Array of all aggregates that require mappings when making an aggregate run
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.GameStatsAggregator.FAggregateEventMapping> AggregatesList
     {
@@ -425,13 +357,13 @@ public partial class GameStatsAggregator : BmSDK.Engine.GameplayEventsHandler, B
     }
 
     /// <summary>
-    /// StructProperty: AggregateEventsMapping
+    /// Mapping of event ID to its aggregate equivalents (created at runtime)
     /// </summary>
     public unsafe ref BmSDK.GameObject.FMap_Mirror AggregateEventsMapping
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FMap_Mirror>(Ptr + 88);
 
     /// <summary>
-    /// ArrayProperty: AggregateEvents
+    /// The set of aggregate events that the aggregation supports
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.GameplayEvents.FGameplayEventMetaData> AggregateEvents
     {
@@ -440,13 +372,13 @@ public partial class GameStatsAggregator : BmSDK.Engine.GameplayEventsHandler, B
     }
 
     /// <summary>
-    /// StructProperty: AllGameEvents
+    /// Aggregates of all recorded events
     /// </summary>
     public unsafe ref BmSDK.Engine.GameStatsAggregator.FGameEvents AllGameEvents
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.GameStatsAggregator.FGameEvents>(Ptr + 160);
 
     /// <summary>
-    /// ArrayProperty: AllTeamEvents
+    /// Aggregates of all recorded team events
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.GameStatsAggregator.FTeamEvents> AllTeamEvents
     {
@@ -455,7 +387,7 @@ public partial class GameStatsAggregator : BmSDK.Engine.GameplayEventsHandler, B
     }
 
     /// <summary>
-    /// ArrayProperty: AllPlayerEvents
+    /// Aggregates of all recorded player events
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.GameStatsAggregator.FPlayerEvents> AllPlayerEvents
     {
@@ -464,25 +396,25 @@ public partial class GameStatsAggregator : BmSDK.Engine.GameplayEventsHandler, B
     }
 
     /// <summary>
-    /// StructProperty: AllWeaponEvents
+    /// Aggregates of all recorded weapon events
     /// </summary>
     public unsafe ref BmSDK.Engine.GameStatsAggregator.FWeaponEvents AllWeaponEvents
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.GameStatsAggregator.FWeaponEvents>(Ptr + 244);
 
     /// <summary>
-    /// StructProperty: AllProjectileEvents
+    /// Aggregates of all recorded projectile events
     /// </summary>
     public unsafe ref BmSDK.Engine.GameStatsAggregator.FProjectileEvents AllProjectileEvents
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.GameStatsAggregator.FProjectileEvents>(Ptr + 316);
 
     /// <summary>
-    /// StructProperty: AllPawnEvents
+    /// Aggregates of all recorded pawn events
     /// </summary>
     public unsafe ref BmSDK.Engine.GameStatsAggregator.FPawnEvents AllPawnEvents
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.GameStatsAggregator.FPawnEvents>(Ptr + 388);
 
     /// <summary>
-    /// StructProperty: AllDamageEvents
+    /// Aggregates of all recorded damage events
     /// </summary>
     public unsafe ref BmSDK.Engine.GameStatsAggregator.FDamageEvents AllDamageEvents
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.GameStatsAggregator.FDamageEvents>(Ptr + 460);

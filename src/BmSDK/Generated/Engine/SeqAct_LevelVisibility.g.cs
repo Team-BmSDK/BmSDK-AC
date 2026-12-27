@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SeqAct_LevelVisibility<br/>
-/// (size = 236)
-/// (flags = 134226066)
+/// Kismet action exposing associating/ dissociating of levels.
 /// </summary>
 public partial class SeqAct_LevelVisibility : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class SeqAct_LevelVisibility : BmSDK.Engine.SeqAct_Latent, BmSDK.
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ObjectProperty: Level
+    /// LevelStreaming object that is going to be associated/ dissociated on request
     /// </summary>
     public unsafe BmSDK.Engine.LevelStreaming Level
     {
@@ -88,7 +83,7 @@ public partial class SeqAct_LevelVisibility : BmSDK.Engine.SeqAct_Latent, BmSDK.
     }
 
     /// <summary>
-    /// NameProperty: LevelName
+    /// LevelStreaming object name
     /// </summary>
     public unsafe BmSDK.FName LevelName
     {
@@ -96,9 +91,6 @@ public partial class SeqAct_LevelVisibility : BmSDK.Engine.SeqAct_Latent, BmSDK.
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 224); }
     }
 
-    /// <summary>
-    /// BoolProperty: bStatusIsOk
-    /// </summary>
     public unsafe bool bStatusIsOk
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 232) & 1) != 0; }

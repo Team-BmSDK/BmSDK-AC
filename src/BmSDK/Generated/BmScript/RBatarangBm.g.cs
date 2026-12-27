@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBatarangBm<br/>
-/// (size = 1292)
-/// (flags = 8388658)
-/// </summary>
 public partial class RBatarangBm : BmSDK.BmGame.RBatarang, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBatarangBm : BmSDK.BmGame.RBatarang, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_DoAffectCombo;
-    /// <summary>
-    /// Function: DoAffectCombo
-    /// </summary>
     public unsafe override void DoAffectCombo(BmSDK.BmGame.RPlayerControllerCombat PC, BmSDK.BmGame.RBatarangProjectile Projectile, BmSDK.Engine.Actor ThisTarget, bool bDodged)
     {
         if (__name_DoAffectCombo.Index == 0) __name_DoAffectCombo = new("DoAffectCombo");
@@ -96,9 +85,6 @@ public partial class RBatarangBm : BmSDK.BmGame.RBatarang, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_QuickFire;
-    /// <summary>
-    /// Function: QuickFire
-    /// </summary>
     public unsafe override void QuickFire(bool OverridesCombatMove = default)
     {
         if (__name_QuickFire.Index == 0) __name_QuickFire = new("QuickFire");
@@ -110,9 +96,6 @@ public partial class RBatarangBm : BmSDK.BmGame.RBatarang, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetPromptName;
-    /// <summary>
-    /// Function: GetPromptName
-    /// </summary>
     public unsafe static BmSDK.FName GetPromptName()
     {
         if (__fn_GetPromptName?.IsValid != true) __fn_GetPromptName = StaticClass().DefaultObject.FindFunction("GetPromptName", true);

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: UIRoot<br/>
-/// (size = 48)
-/// (flags = 134217875)
+/// Base class for all classes that handle interacting with the user.
 /// </summary>
 public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
 {
@@ -74,9 +69,6 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetDataStoreStringValue;
-    /// <summary>
-    /// Function: GetDataStoreStringValue
-    /// </summary>
     public unsafe static bool GetDataStoreStringValue(BmSDK.FString InDataStoreMarkup, out BmSDK.FString OutStringValue, BmSDK.Engine.LocalPlayer OwnerPlayer = default)
     {
         if (__fn_GetDataStoreStringValue?.IsValid != true) __fn_GetDataStoreStringValue = StaticClass().DefaultObject.FindFunction("GetDataStoreStringValue", true);
@@ -90,9 +82,6 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetDataStoreFieldValue;
-    /// <summary>
-    /// Function: GetDataStoreFieldValue
-    /// </summary>
     public unsafe static bool GetDataStoreFieldValue(BmSDK.FString InDataStoreMarkup, out BmSDK.Engine.UIRoot.FUIProviderFieldValue OutFieldValue, BmSDK.Engine.LocalPlayer OwnerPlayer = default)
     {
         if (__fn_GetDataStoreFieldValue?.IsValid != true) __fn_GetDataStoreFieldValue = StaticClass().DefaultObject.FindFunction("GetDataStoreFieldValue", true);
@@ -113,9 +102,6 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetDataStoreStringValue;
-    /// <summary>
-    /// Function: SetDataStoreStringValue
-    /// </summary>
     public unsafe static bool SetDataStoreStringValue(BmSDK.FString InDataStoreMarkup, BmSDK.FString InStringValue, BmSDK.Engine.LocalPlayer OwnerPlayer = default)
     {
         if (__fn_SetDataStoreStringValue?.IsValid != true) __fn_SetDataStoreStringValue = StaticClass().DefaultObject.FindFunction("SetDataStoreStringValue", true);
@@ -129,9 +115,6 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetDataStoreFieldValue;
-    /// <summary>
-    /// Function: SetDataStoreFieldValue
-    /// </summary>
     public unsafe static bool SetDataStoreFieldValue(BmSDK.FString InDataStoreMarkup, out BmSDK.Engine.UIRoot.FUIProviderFieldValue InFieldValue, BmSDK.Engine.LocalPlayer OwnerPlayer = default)
     {
         if (__fn_SetDataStoreFieldValue?.IsValid != true) __fn_SetDataStoreFieldValue = StaticClass().DefaultObject.FindFunction("SetDataStoreFieldValue", true);
@@ -151,14 +134,11 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 104);
     }
 
-    /// <summary>
-    /// Struct: FRawInputKeyEventData
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FRawInputKeyEventData
     {
         /// <summary>
-        /// NameProperty: InputKeyName
+        /// the name of the key (i.e. 'Left' [KEY_Left], 'LeftMouseButton' [KEY_LeftMouseButton], etc.)
         /// </summary>
         public unsafe BmSDK.FName InputKeyName
         {
@@ -167,7 +147,21 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ByteProperty: ModifierKeyFlags
+        /// a bitmask of values indicating which modifier keys are associated with this input key event, or which modifier keys are excluded. Bit values are:
+        /// <list type="bullet">
+        /// <item>0: Alt active (or required)</item>
+        /// <item>1: Ctrl active (or required)</item>
+        /// <item>2: Shift active (or required)</item>
+        /// <item>3: Alt excluded</item>
+        /// <item>4: Ctrl excluded</item>
+        /// <item>5: Shift excluded</item>
+        /// </list>
+        /// <para/>
+        /// (key states)
+        /// <list type="bullet">
+        /// <item>6: Pressed</item>
+        /// <item>7: Released</item>
+        /// </list>
         /// </summary>
         public unsafe byte ModifierKeyFlags
         {
@@ -177,13 +171,13 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FUIAxisEmulationDefinition
+    /// Contains information for simulating a button press input event in response to axis input.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 36)]
     public partial record struct FUIAxisEmulationDefinition
     {
         /// <summary>
-        /// NameProperty: AxisInputKey
+        /// The axis input key name that this definition represents.
         /// </summary>
         public unsafe BmSDK.FName AxisInputKey
         {
@@ -192,7 +186,7 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// NameProperty: AdjacentAxisInputKey
+        /// The axis input key name that represents the other axis of the joystick associated with this axis input. e.g. if AxisInputKey is MouseX, AdjacentAxisInputKey would be MouseY.
         /// </summary>
         public unsafe BmSDK.FName AdjacentAxisInputKey
         {
@@ -201,7 +195,7 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bEmulateButtonPress
+        /// Indicates whether button press/release events should be generated for this axis key
         /// </summary>
         public unsafe bool bEmulateButtonPress
         {
@@ -210,7 +204,7 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// NameProperty: InputKeyToEmulate
+        /// The button input key that this axis input should emulate. The first element corresponds to the input key that should be emulated when the axis value is positive; the second element corresponds to the input key that should be emulated when the axis value is negative.
         /// </summary>
         public unsafe BmSDK.FName InputKeyToEmulate_0
         {
@@ -218,7 +212,7 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 20); }; }
         }
         /// <summary>
-        /// NameProperty: InputKeyToEmulate
+        /// The button input key that this axis input should emulate. The first element corresponds to the input key that should be emulated when the axis value is positive; the second element corresponds to the input key that should be emulated when the axis value is negative.
         /// </summary>
         public unsafe BmSDK.FName InputKeyToEmulate_1
         {
@@ -228,13 +222,13 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FSubscribedInputEventParameters
+    /// Contains additional data for an input event which a widget has registered for (via UUIComp_Event::RegisterInputEvents).is in the correct state capable of processing is registered to handle.the data for a Stores the UIInputAlias name translated from a combination of input key, input event type, and modifier keys.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 40)]
     public partial record struct FSubscribedInputEventParameters
     {
         /// <summary>
-        /// IntProperty: PlayerIndex
+        /// Index [into the Engine.GamePlayers array] for the player that generated this input event. If PlayerIndex is not a valid index for the GamePlayers array, it indicates that this input event was generated by a gamepad that is not currently associated with an active player
         /// </summary>
         public unsafe int PlayerIndex
         {
@@ -243,7 +237,7 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: ControllerId
+        /// The ControllerId that generated this event. Not guaranteed to be a ControllerId associated with a valid player.
         /// </summary>
         public unsafe int ControllerId
         {
@@ -252,7 +246,7 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// NameProperty: InputKeyName
+        /// Name of the input key that was generated, such as KEY_Left, KEY_Enter, etc.
         /// </summary>
         public unsafe BmSDK.FName InputKeyName
         {
@@ -261,7 +255,7 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ByteProperty: EventType
+        /// The type of input event generated (i.e. IE_Released, IE_Pressed, IE_Axis, etc.)
         /// </summary>
         public unsafe BmSDK.GameObject.EInputEvent EventType
         {
@@ -270,7 +264,8 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: InputDelta
+        /// For input key events generated by analog buttons, represents the amount the button was depressed.
+        /// <br/>For input axis events (i.e. joystick, mouse), represents the distance the axis has traveled since the last update.
         /// </summary>
         public unsafe float InputDelta
         {
@@ -279,7 +274,7 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: DeltaTime
+        /// For input axis events, represents the amount of time that has passed since the last update.
         /// </summary>
         public unsafe float DeltaTime
         {
@@ -288,7 +283,7 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bAltPressed
+        /// For PC input events, tracks whether the corresponding modifier keys are pressed.
         /// </summary>
         public unsafe bool bAltPressed
         {
@@ -297,7 +292,7 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bCtrlPressed
+        /// For PC input events, tracks whether the corresponding modifier keys are pressed.
         /// </summary>
         public unsafe bool bCtrlPressed
         {
@@ -306,7 +301,7 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bShiftPressed
+        /// For PC input events, tracks whether the corresponding modifier keys are pressed.
         /// </summary>
         public unsafe bool bShiftPressed
         {
@@ -315,7 +310,7 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// NameProperty: InputAliasName
+        /// Name of the UI input alias determined from the current input key, event type, and active modifiers.
         /// </summary>
         public unsafe BmSDK.FName InputAliasName
         {
@@ -325,13 +320,13 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FInputEventParameters
+    /// This struct contains all data used by the various UI input processing methods.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 32)]
     public partial record struct FInputEventParameters
     {
         /// <summary>
-        /// IntProperty: PlayerIndex
+        /// Index [into the Engine.GamePlayers array] for the player that generated this input event. If PlayerIndex is not a valid index for the GamePlayers array, it indicates that this input event was generated by a gamepad that is not currently associated with an active player
         /// </summary>
         public unsafe int PlayerIndex
         {
@@ -340,7 +335,7 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: ControllerId
+        /// The ControllerId that generated this event. Not guaranteed to be a ControllerId associated with a valid player.
         /// </summary>
         public unsafe int ControllerId
         {
@@ -349,7 +344,7 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// NameProperty: InputKeyName
+        /// Name of the input key that was generated, such as KEY_Left, KEY_Enter, etc.
         /// </summary>
         public unsafe BmSDK.FName InputKeyName
         {
@@ -358,7 +353,7 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ByteProperty: EventType
+        /// The type of input event generated (i.e. IE_Released, IE_Pressed, IE_Axis, etc.)
         /// </summary>
         public unsafe BmSDK.GameObject.EInputEvent EventType
         {
@@ -367,7 +362,8 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: InputDelta
+        /// For input key events generated by analog buttons, represents the amount the button was depressed.
+        /// <br/>For input axis events (i.e. joystick, mouse), represents the distance the axis has traveled since the last update.
         /// </summary>
         public unsafe float InputDelta
         {
@@ -376,7 +372,7 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: DeltaTime
+        /// For input axis events, represents the amount of time that has passed since the last update.
         /// </summary>
         public unsafe float DeltaTime
         {
@@ -385,7 +381,7 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bAltPressed
+        /// For PC input events, tracks whether the corresponding modifier keys are pressed.
         /// </summary>
         public unsafe bool bAltPressed
         {
@@ -394,7 +390,7 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bCtrlPressed
+        /// For PC input events, tracks whether the corresponding modifier keys are pressed.
         /// </summary>
         public unsafe bool bCtrlPressed
         {
@@ -403,7 +399,7 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bShiftPressed
+        /// For PC input events, tracks whether the corresponding modifier keys are pressed.
         /// </summary>
         public unsafe bool bShiftPressed
         {
@@ -412,69 +408,45 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FUIDataStoreBinding
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 48)]
     public partial record struct FUIDataStoreBinding
     {
-        /// <summary>
-        /// InterfaceProperty: Subscriber
-        /// </summary>
         public unsafe BmSDK.Engine.UIDataStoreSubscriber Subscriber
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.UIDataStoreSubscriber>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: RequiredFieldType
-        /// </summary>
         public unsafe BmSDK.Engine.UIRoot.EUIDataProviderFieldType RequiredFieldType
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.UIRoot.EUIDataProviderFieldType>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// StrProperty: MarkupString
-        /// </summary>
         public unsafe BmSDK.FString MarkupString
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// IntProperty: BindingIndex
-        /// </summary>
         public unsafe int BindingIndex
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 24); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 24); }; }
         }
 
-        /// <summary>
-        /// NameProperty: DataStoreName
-        /// </summary>
         public unsafe BmSDK.FName DataStoreName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 28); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 28); }; }
         }
 
-        /// <summary>
-        /// NameProperty: DataStoreField
-        /// </summary>
         public unsafe BmSDK.FName DataStoreField
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 36); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 36); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: ResolvedDataStore
-        /// </summary>
         public unsafe BmSDK.Engine.UIDataStore ResolvedDataStore
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.UIDataStore>(Ptr + 44); }; }
@@ -483,13 +455,13 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FInputKeyAction
+    /// Associates a UIAction with input key name.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 36)]
     public partial record struct FInputKeyAction
     {
         /// <summary>
-        /// NameProperty: InputKeyName
+        /// the input key name that will activate the action
         /// </summary>
         public unsafe BmSDK.FName InputKeyName
         {
@@ -498,7 +470,7 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ByteProperty: InputKeyState
+        /// the state (pressed, released, etc.) that will activate the action
         /// </summary>
         public unsafe BmSDK.GameObject.EInputEvent InputKeyState
         {
@@ -507,7 +479,7 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ArrayProperty: TriggeredOps
+        /// The sequence operations to activate when the input key is received
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.SequenceOp.FSeqOpOutputInputLink> TriggeredOps
         {
@@ -515,9 +487,6 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// ArrayProperty: ActionsToExecute
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.SequenceOp> ActionsToExecute
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.SequenceOp>>(Ptr + 24); }; }
@@ -525,87 +494,57 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FUIProviderFieldValue
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 88)]
     public partial record struct FUIProviderFieldValue
     {
-        /// <summary>
-        /// NameProperty: PropertyTag
-        /// </summary>
         public unsafe BmSDK.FName PropertyTag
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: PropertyType
-        /// </summary>
         public unsafe BmSDK.Engine.UIRoot.EUIDataProviderFieldType PropertyType
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.UIRoot.EUIDataProviderFieldType>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// StrProperty: StringValue
-        /// </summary>
         public unsafe BmSDK.FString StringValue
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: ImageValue
-        /// </summary>
         public unsafe BmSDK.Engine.Surface ImageValue
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Surface>(Ptr + 24); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 24); }; }
         }
 
-        /// <summary>
-        /// ArrayProperty: ArrayValue
-        /// </summary>
         public unsafe BmSDK.TArray<int> ArrayValue
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 28); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 28); }; }
         }
 
-        /// <summary>
-        /// StructProperty: RangeValue
-        /// </summary>
         public unsafe BmSDK.Engine.UIRoot.FUIRangeData RangeValue
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.UIRoot.FUIRangeData>(Ptr + 40); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 40); }; }
         }
 
-        /// <summary>
-        /// StructProperty: NetIdValue
-        /// </summary>
         public unsafe BmSDK.Engine.OnlineSubsystem.FUniqueNetId NetIdValue
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.OnlineSubsystem.FUniqueNetId>(Ptr + 60); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 60); }; }
         }
 
-        /// <summary>
-        /// StructProperty: AtlasCoordinates
-        /// </summary>
         public unsafe BmSDK.Engine.UIRoot.FTextureCoordinates AtlasCoordinates
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.UIRoot.FTextureCoordinates>(Ptr + 68); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 68); }; }
         }
 
-        /// <summary>
-        /// StructProperty: CustomStringNode
-        /// </summary>
         public unsafe System.IntPtr CustomStringNode
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 84); }; }
@@ -613,78 +552,51 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FUIProviderScriptFieldValue
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 84)]
     public partial record struct FUIProviderScriptFieldValue
     {
-        /// <summary>
-        /// NameProperty: PropertyTag
-        /// </summary>
         public unsafe BmSDK.FName PropertyTag
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: PropertyType
-        /// </summary>
         public unsafe BmSDK.Engine.UIRoot.EUIDataProviderFieldType PropertyType
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.UIRoot.EUIDataProviderFieldType>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// StrProperty: StringValue
-        /// </summary>
         public unsafe BmSDK.FString StringValue
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: ImageValue
-        /// </summary>
         public unsafe BmSDK.Engine.Surface ImageValue
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Surface>(Ptr + 24); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 24); }; }
         }
 
-        /// <summary>
-        /// ArrayProperty: ArrayValue
-        /// </summary>
         public unsafe BmSDK.TArray<int> ArrayValue
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 28); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 28); }; }
         }
 
-        /// <summary>
-        /// StructProperty: RangeValue
-        /// </summary>
         public unsafe BmSDK.Engine.UIRoot.FUIRangeData RangeValue
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.UIRoot.FUIRangeData>(Ptr + 40); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 40); }; }
         }
 
-        /// <summary>
-        /// StructProperty: NetIdValue
-        /// </summary>
         public unsafe BmSDK.Engine.OnlineSubsystem.FUniqueNetId NetIdValue
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.OnlineSubsystem.FUniqueNetId>(Ptr + 60); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 60); }; }
         }
 
-        /// <summary>
-        /// StructProperty: AtlasCoordinates
-        /// </summary>
         public unsafe BmSDK.Engine.UIRoot.FTextureCoordinates AtlasCoordinates
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.UIRoot.FTextureCoordinates>(Ptr + 68); }; }
@@ -693,41 +605,29 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FTextureCoordinates
+    /// Coordinates for mapping an individual texture of a texture atlas
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FTextureCoordinates
     {
-        /// <summary>
-        /// FloatProperty: U
-        /// </summary>
         public unsafe float U
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: V
-        /// </summary>
         public unsafe float V
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: UL
-        /// </summary>
         public unsafe float UL
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: VL
-        /// </summary>
         public unsafe float VL
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 12); }; }
@@ -736,13 +636,13 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FUIRangeData
+    /// Contains information about a data value that must be within a specific range.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 20)]
     public partial record struct FUIRangeData
     {
         /// <summary>
-        /// FloatProperty: CurrentValue
+        /// the current value of this UIRange
         /// </summary>
         public unsafe float CurrentValue
         {
@@ -751,7 +651,7 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: MinValue
+        /// The minimum value for this UIRange. The value of this UIRange must be greater than or equal to this value.
         /// </summary>
         public unsafe float MinValue
         {
@@ -760,7 +660,7 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: MaxValue
+        /// The maximum value for this UIRange. The value of this UIRange must be less than or equal to this value.
         /// </summary>
         public unsafe float MaxValue
         {
@@ -769,7 +669,7 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: NudgeValue
+        /// Controls the amount to increment or decrement this UIRange's value when used by widgets that support "nudging". If NudgeValue is zero, reported NudgeValue will be 1% of MaxValue - MinValue.
         /// </summary>
         public unsafe float NudgeValue
         {
@@ -778,7 +678,7 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bIntRange
+        /// Indicates whether the values in this UIRange should be treated as ints.
         /// </summary>
         public unsafe bool bIntRange
         {
@@ -788,19 +688,25 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: EInputPlatformType
+    /// The list of platforms which can provide input to the engine. Not necessarily the platform the game is being played on - for example, if the game is running on a PC, but the player is using an Xbox controller, the current InputPlatformType would be IPT_360.
     /// </summary>
     public enum EInputPlatformType : byte
     {
+        /// <summary>
+        /// Generally for PCs only, but could also be used for consoles which support keyboard/mouse.
+        /// </summary>
         IPT_PC = 0,
+        /// <summary>
+        /// Microsoft Xbox 360 TypeS-style Gamepad
+        /// </summary>
         IPT_360 = 1,
+        /// <summary>
+        /// Sony Playstation 3 SIXAxis Gamepad
+        /// </summary>
         IPT_PS3 = 2,
         IPT_MAX = 3,
     }
 
-    /// <summary>
-    /// Enum: EUIDataProviderFieldType
-    /// </summary>
     public enum EUIDataProviderFieldType : byte
     {
         DATATYPE_Property = 0,

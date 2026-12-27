@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMBehaviour_ClayfaceDrone<br/>
-/// (size = 540)
-/// (flags = 8210)
-/// </summary>
 public partial class RBMBehaviour_ClayfaceDrone : BmSDK.BmGame.RBMBehaviour_Combat, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMBehaviour_ClayfaceDrone : BmSDK.BmGame.RBMBehaviour_Comb
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -93,9 +82,6 @@ public partial class RBMBehaviour_ClayfaceDrone : BmSDK.BmGame.RBMBehaviour_Comb
     }
 
     private static BmSDK.Function __fn_CanCounterEnd;
-    /// <summary>
-    /// Function: CanCounterEnd
-    /// </summary>
     public unsafe virtual void CanCounterEnd()
     {
         if (__fn_CanCounterEnd?.IsValid != true) __fn_CanCounterEnd = this.FindFunction("CanCounterEnd", true);
@@ -106,9 +92,6 @@ public partial class RBMBehaviour_ClayfaceDrone : BmSDK.BmGame.RBMBehaviour_Comb
     }
 
     private static BmSDK.Function __fn_CanCounterStart;
-    /// <summary>
-    /// Function: CanCounterStart
-    /// </summary>
     public unsafe virtual void CanCounterStart()
     {
         if (__fn_CanCounterStart?.IsValid != true) __fn_CanCounterStart = this.FindFunction("CanCounterStart", true);
@@ -119,9 +102,6 @@ public partial class RBMBehaviour_ClayfaceDrone : BmSDK.BmGame.RBMBehaviour_Comb
     }
 
     private static BmSDK.Function __fn_StopMovement;
-    /// <summary>
-    /// Function: StopMovement
-    /// </summary>
     public unsafe virtual void StopMovement()
     {
         if (__fn_StopMovement?.IsValid != true) __fn_StopMovement = this.FindFunction("StopMovement", true);
@@ -132,9 +112,6 @@ public partial class RBMBehaviour_ClayfaceDrone : BmSDK.BmGame.RBMBehaviour_Comb
     }
 
     private static BmSDK.Function __fn_MoveToBats;
-    /// <summary>
-    /// Function: MoveToBats
-    /// </summary>
     public unsafe virtual void MoveToBats()
     {
         if (__fn_MoveToBats?.IsValid != true) __fn_MoveToBats = this.FindFunction("MoveToBats", true);
@@ -145,9 +122,6 @@ public partial class RBMBehaviour_ClayfaceDrone : BmSDK.BmGame.RBMBehaviour_Comb
     }
 
     private static BmSDK.Function __fn_Attack;
-    /// <summary>
-    /// Function: Attack
-    /// </summary>
     public unsafe virtual void Attack()
     {
         if (__fn_Attack?.IsValid != true) __fn_Attack = this.FindFunction("Attack", true);
@@ -158,9 +132,6 @@ public partial class RBMBehaviour_ClayfaceDrone : BmSDK.BmGame.RBMBehaviour_Comb
     }
 
     private static BmSDK.FName __name_OnEndInterrupt;
-    /// <summary>
-    /// Function: OnEndInterrupt
-    /// </summary>
     public unsafe override void OnEndInterrupt()
     {
         if (__name_OnEndInterrupt.Index == 0) __name_OnEndInterrupt = new("OnEndInterrupt");
@@ -171,9 +142,6 @@ public partial class RBMBehaviour_ClayfaceDrone : BmSDK.BmGame.RBMBehaviour_Comb
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -183,57 +151,36 @@ public partial class RBMBehaviour_ClayfaceDrone : BmSDK.BmGame.RBMBehaviour_Comb
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: Batman
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnPlayer Batman
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnPlayer>(Ptr + 496); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 496); }
     }
 
-    /// <summary>
-    /// FloatProperty: AttackRange
-    /// </summary>
     public unsafe float AttackRange
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 500); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 500); }
     }
 
-    /// <summary>
-    /// FloatProperty: DelayAttackTime
-    /// </summary>
     public unsafe float DelayAttackTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 504); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 504); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Clayface
-    /// </summary>
     public unsafe BmSDK.BmScript.RPawnBossClayfaceCoup Clayface
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RPawnBossClayfaceCoup>(Ptr + 508); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 508); }
     }
 
-    /// <summary>
-    /// StructProperty: CurrentTargetLoc
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 CurrentTargetLoc
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 512);
 
-    /// <summary>
-    /// StructProperty: SavedStartLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 SavedStartLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 524);
 
-    /// <summary>
-    /// BoolProperty: bMoving
-    /// </summary>
     public unsafe bool bMoving
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 536) & 1) != 0; }

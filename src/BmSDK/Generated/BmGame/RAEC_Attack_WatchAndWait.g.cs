@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAEC_Attack_WatchAndWait<br/>
-/// (size = 484)
-/// (flags = 8388626)
-/// </summary>
 public partial class RAEC_Attack_WatchAndWait : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RAEC_Attack_WatchAndWait : BmSDK.BmGame.RAEC_SubGroup, BmSD
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetRandomThugToSpeak;
-    /// <summary>
-    /// Function: GetRandomThugToSpeak
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RBMAIController GetRandomThugToSpeak()
     {
         if (__fn_GetRandomThugToSpeak?.IsValid != true) __fn_GetRandomThugToSpeak = this.FindFunction("GetRandomThugToSpeak", true);
@@ -92,9 +81,6 @@ public partial class RAEC_Attack_WatchAndWait : BmSDK.BmGame.RAEC_SubGroup, BmSD
     }
 
     private static BmSDK.Function __fn_TryGrenadeThrow;
-    /// <summary>
-    /// Function: TryGrenadeThrow
-    /// </summary>
     public unsafe virtual bool TryGrenadeThrow()
     {
         if (__fn_TryGrenadeThrow?.IsValid != true) __fn_TryGrenadeThrow = this.FindFunction("TryGrenadeThrow", true);
@@ -105,9 +91,6 @@ public partial class RAEC_Attack_WatchAndWait : BmSDK.BmGame.RAEC_SubGroup, BmSD
     }
 
     private static BmSDK.Function __fn_SecondGrenade;
-    /// <summary>
-    /// Function: SecondGrenade
-    /// </summary>
     public unsafe virtual void SecondGrenade()
     {
         if (__fn_SecondGrenade?.IsValid != true) __fn_SecondGrenade = this.FindFunction("SecondGrenade", true);
@@ -118,9 +101,6 @@ public partial class RAEC_Attack_WatchAndWait : BmSDK.BmGame.RAEC_SubGroup, BmSD
     }
 
     private static BmSDK.Function __fn_DropPriorityDueToVantageEscape;
-    /// <summary>
-    /// Function: DropPriorityDueToVantageEscape
-    /// </summary>
     public unsafe virtual void DropPriorityDueToVantageEscape()
     {
         if (__fn_DropPriorityDueToVantageEscape?.IsValid != true) __fn_DropPriorityDueToVantageEscape = this.FindFunction("DropPriorityDueToVantageEscape", true);
@@ -131,9 +111,6 @@ public partial class RAEC_Attack_WatchAndWait : BmSDK.BmGame.RAEC_SubGroup, BmSD
     }
 
     private static BmSDK.Function __fn_WatchersAreInPosition;
-    /// <summary>
-    /// Function: WatchersAreInPosition
-    /// </summary>
     public unsafe virtual bool WatchersAreInPosition()
     {
         if (__fn_WatchersAreInPosition?.IsValid != true) __fn_WatchersAreInPosition = this.FindFunction("WatchersAreInPosition", true);
@@ -144,9 +121,6 @@ public partial class RAEC_Attack_WatchAndWait : BmSDK.BmGame.RAEC_SubGroup, BmSD
     }
 
     private static BmSDK.Function __fn_FirstGrenadeFinished;
-    /// <summary>
-    /// Function: FirstGrenadeFinished
-    /// </summary>
     public unsafe virtual void FirstGrenadeFinished()
     {
         if (__fn_FirstGrenadeFinished?.IsValid != true) __fn_FirstGrenadeFinished = this.FindFunction("FirstGrenadeFinished", true);
@@ -157,9 +131,6 @@ public partial class RAEC_Attack_WatchAndWait : BmSDK.BmGame.RAEC_SubGroup, BmSD
     }
 
     private static BmSDK.Function __fn_AddVentGrenadier;
-    /// <summary>
-    /// Function: AddVentGrenadier
-    /// </summary>
     public unsafe virtual void AddVentGrenadier(BmSDK.BmGame.RBMAIController VentThrowCon, System.Numerics.Vector3 StandPos, BmSDK.BmGame.RTunnelFunnel VentGrenadeTarget)
     {
         if (__fn_AddVentGrenadier?.IsValid != true) __fn_AddVentGrenadier = this.FindFunction("AddVentGrenadier", true);
@@ -173,9 +144,6 @@ public partial class RAEC_Attack_WatchAndWait : BmSDK.BmGame.RAEC_SubGroup, BmSD
     }
 
     private static BmSDK.Function __fn_AddWatcherOnFence;
-    /// <summary>
-    /// Function: AddWatcherOnFence
-    /// </summary>
     public unsafe virtual void AddWatcherOnFence(BmSDK.BmGame.RBMAIController C, BmSDK.BmGame.RBMPathNode_FenceJumpProxy NewFence)
     {
         if (__fn_AddWatcherOnFence?.IsValid != true) __fn_AddWatcherOnFence = this.FindFunction("AddWatcherOnFence", true);
@@ -188,9 +156,6 @@ public partial class RAEC_Attack_WatchAndWait : BmSDK.BmGame.RAEC_SubGroup, BmSD
     }
 
     private static BmSDK.Function __fn_AddWatcherWithPosition;
-    /// <summary>
-    /// Function: AddWatcherWithPosition
-    /// </summary>
     public unsafe virtual void AddWatcherWithPosition(BmSDK.BmGame.RBMAIController C, System.Numerics.Vector3 NewPos)
     {
         if (__fn_AddWatcherWithPosition?.IsValid != true) __fn_AddWatcherWithPosition = this.FindFunction("AddWatcherWithPosition", true);
@@ -203,9 +168,6 @@ public partial class RAEC_Attack_WatchAndWait : BmSDK.BmGame.RAEC_SubGroup, BmSD
     }
 
     private static BmSDK.Function __fn_AddWatcher;
-    /// <summary>
-    /// Function: AddWatcher
-    /// </summary>
     public unsafe virtual void AddWatcher(BmSDK.BmGame.RBMAIController C)
     {
         if (__fn_AddWatcher?.IsValid != true) __fn_AddWatcher = this.FindFunction("AddWatcher", true);
@@ -217,9 +179,6 @@ public partial class RAEC_Attack_WatchAndWait : BmSDK.BmGame.RAEC_SubGroup, BmSD
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -231,9 +190,6 @@ public partial class RAEC_Attack_WatchAndWait : BmSDK.BmGame.RAEC_SubGroup, BmSD
     }
 
     private static BmSDK.Function __fn_SetWatchTarget;
-    /// <summary>
-    /// Function: SetWatchTarget
-    /// </summary>
     public unsafe virtual void SetWatchTarget(System.Numerics.Vector3 NewWatchTarget)
     {
         if (__fn_SetWatchTarget?.IsValid != true) __fn_SetWatchTarget = this.FindFunction("SetWatchTarget", true);
@@ -245,9 +201,6 @@ public partial class RAEC_Attack_WatchAndWait : BmSDK.BmGame.RAEC_SubGroup, BmSD
     }
 
     private static BmSDK.FName __name_NotifyFinished;
-    /// <summary>
-    /// Function: NotifyFinished
-    /// </summary>
     public unsafe override void NotifyFinished(BmSDK.BmGame.RBMAIController FinishedCon, BmSDK.BmGame.RBMAIAction FinishedAction)
     {
         if (__name_NotifyFinished.Index == 0) __name_NotifyFinished = new("NotifyFinished");
@@ -260,9 +213,6 @@ public partial class RAEC_Attack_WatchAndWait : BmSDK.BmGame.RAEC_SubGroup, BmSD
     }
 
     private static BmSDK.FName __name_VillainStolen;
-    /// <summary>
-    /// Function: VillainStolen
-    /// </summary>
     public unsafe override void VillainStolen(BmSDK.BmGame.RBMAIController Stolen)
     {
         if (__name_VillainStolen.Index == 0) __name_VillainStolen = new("VillainStolen");
@@ -274,9 +224,6 @@ public partial class RAEC_Attack_WatchAndWait : BmSDK.BmGame.RAEC_SubGroup, BmSD
     }
 
     private static BmSDK.FName __name_RemoveChild;
-    /// <summary>
-    /// Function: RemoveChild
-    /// </summary>
     public unsafe override void RemoveChild(BmSDK.BmGame.RAlertEventCoordinatorBase RemAEC)
     {
         if (__name_RemoveChild.Index == 0) __name_RemoveChild = new("RemoveChild");
@@ -287,60 +234,39 @@ public partial class RAEC_Attack_WatchAndWait : BmSDK.BmGame.RAEC_SubGroup, BmSD
         return;
     }
 
-    /// <summary>
-    /// StructProperty: WatchTarget
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 WatchTarget
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 452);
 
-    /// <summary>
-    /// FloatProperty: WatchTime
-    /// </summary>
     public unsafe float WatchTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 464); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 464); }
     }
 
-    /// <summary>
-    /// FloatProperty: ReleaseTimer
-    /// </summary>
     public unsafe float ReleaseTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 468); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 468); }
     }
 
-    /// <summary>
-    /// ObjectProperty: AEC_GrenInVent
-    /// </summary>
     public unsafe BmSDK.BmGame.RAEC_Attack_Sub_ThrowGrenadeInVent AEC_GrenInVent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAEC_Attack_Sub_ThrowGrenadeInVent>(Ptr + 472); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 472); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCanThrowGrenade
-    /// </summary>
     public unsafe bool bCanThrowGrenade
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 476) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 476); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 476); }
     }
 
-    /// <summary>
-    /// BoolProperty: bBarkOnDisperse
-    /// </summary>
     public unsafe bool bBarkOnDisperse
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 476) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 476); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 476); }
     }
 
-    /// <summary>
-    /// ObjectProperty: GrenadeCon
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMAIController GrenadeCon
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMAIController>(Ptr + 480); }

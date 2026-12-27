@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMAIAction_Cower<br/>
-/// (size = 576)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMAIAction_Cower : BmSDK.BmGame.RBMAIAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMAIAction_Cower : BmSDK.BmGame.RBMAIAction, BmSDK.IGameOb
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ActionTick;
-    /// <summary>
-    /// Function: ActionTick
-    /// </summary>
     public unsafe override BmSDK.BmGame.RBMAIAction.ActionTickResult ActionTick(float DeltaTime)
     {
         if (__name_ActionTick.Index == 0) __name_ActionTick = new("ActionTick");
@@ -93,9 +82,6 @@ public partial class RBMAIAction_Cower : BmSDK.BmGame.RBMAIAction, BmSDK.IGameOb
     }
 
     private static BmSDK.Function __fn_StartCowerAnim;
-    /// <summary>
-    /// Function: StartCowerAnim
-    /// </summary>
     public unsafe virtual void StartCowerAnim(float Facing)
     {
         if (__fn_StartCowerAnim?.IsValid != true) __fn_StartCowerAnim = this.FindFunction("StartCowerAnim", true);
@@ -107,9 +93,6 @@ public partial class RBMAIAction_Cower : BmSDK.BmGame.RBMAIAction, BmSDK.IGameOb
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -120,9 +103,6 @@ public partial class RBMAIAction_Cower : BmSDK.BmGame.RBMAIAction, BmSDK.IGameOb
     }
 
     private static BmSDK.Function __fn_SetFleePoint;
-    /// <summary>
-    /// Function: SetFleePoint
-    /// </summary>
     public unsafe virtual void SetFleePoint(BmSDK.BmGame.RPredHostageFleePoint NewFleePoint)
     {
         if (__fn_SetFleePoint?.IsValid != true) __fn_SetFleePoint = this.FindFunction("SetFleePoint", true);
@@ -133,9 +113,6 @@ public partial class RBMAIAction_Cower : BmSDK.BmGame.RBMAIAction, BmSDK.IGameOb
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: FleePoint
-    /// </summary>
     public unsafe BmSDK.BmGame.RPredHostageFleePoint FleePoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPredHostageFleePoint>(Ptr + 572); }

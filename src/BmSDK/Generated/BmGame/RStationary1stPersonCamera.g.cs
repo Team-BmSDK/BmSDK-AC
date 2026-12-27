@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RStationary1stPersonCamera<br/>
-/// (size = 900)
-/// (flags = 10486290)
-/// </summary>
 public partial class RStationary1stPersonCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RStationary1stPersonCamera : BmSDK.BmGame.RCameraActor, BmS
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetCameraView;
-    /// <summary>
-    /// Function: GetCameraView
-    /// </summary>
     public unsafe override void GetCameraView(float DeltaTime, out BmSDK.GameObject.FTPOV OutPOV)
     {
         if (__name_GetCameraView.Index == 0) __name_GetCameraView = new("GetCameraView");
@@ -94,9 +83,6 @@ public partial class RStationary1stPersonCamera : BmSDK.BmGame.RCameraActor, BmS
     }
 
     private static BmSDK.FName __name_UnHidePlayer;
-    /// <summary>
-    /// Function: UnHidePlayer
-    /// </summary>
     public unsafe virtual void UnHidePlayer()
     {
         if (__name_UnHidePlayer.Index == 0) __name_UnHidePlayer = new("UnHidePlayer");
@@ -107,9 +93,6 @@ public partial class RStationary1stPersonCamera : BmSDK.BmGame.RCameraActor, BmS
     }
 
     private static BmSDK.FName __name_HidePlayer;
-    /// <summary>
-    /// Function: HidePlayer
-    /// </summary>
     public unsafe virtual void HidePlayer()
     {
         if (__name_HidePlayer.Index == 0) __name_HidePlayer = new("HidePlayer");
@@ -120,9 +103,6 @@ public partial class RStationary1stPersonCamera : BmSDK.BmGame.RCameraActor, BmS
     }
 
     private static BmSDK.Function __fn_DeactivateCamera;
-    /// <summary>
-    /// Function: DeactivateCamera
-    /// </summary>
     public unsafe virtual void DeactivateCamera()
     {
         if (__fn_DeactivateCamera?.IsValid != true) __fn_DeactivateCamera = this.FindFunction("DeactivateCamera", true);
@@ -133,9 +113,6 @@ public partial class RStationary1stPersonCamera : BmSDK.BmGame.RCameraActor, BmS
     }
 
     private static BmSDK.Function __fn_ActivateCamera;
-    /// <summary>
-    /// Function: ActivateCamera
-    /// </summary>
     public unsafe virtual void ActivateCamera(BmSDK.BmGame.RPlayerController Player, BmSDK.FName SState = default, BmSDK.FName EState = default)
     {
         if (__fn_ActivateCamera?.IsValid != true) __fn_ActivateCamera = this.FindFunction("ActivateCamera", true);
@@ -148,72 +125,48 @@ public partial class RStationary1stPersonCamera : BmSDK.BmGame.RCameraActor, BmS
         return;
     }
 
-    /// <summary>
-    /// FloatProperty: MaximumCameraYaw
-    /// </summary>
     public unsafe float MaximumCameraYaw
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 864); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 864); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaximumCameraPitch
-    /// </summary>
     public unsafe float MaximumCameraPitch
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 868); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 868); }
     }
 
-    /// <summary>
-    /// FloatProperty: BlendInTime
-    /// </summary>
     public unsafe float BlendInTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 872); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 872); }
     }
 
-    /// <summary>
-    /// FloatProperty: BlendOutTime
-    /// </summary>
     public unsafe float BlendOutTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 876); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 876); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSquareLimit
-    /// </summary>
     public unsafe bool bSquareLimit
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 880) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 880); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 880); }
     }
 
-    /// <summary>
-    /// NameProperty: EndState
-    /// </summary>
     public unsafe BmSDK.FName EndState
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 884); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 884); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PC
-    /// </summary>
     public unsafe BmSDK.BmGame.RPlayerController PC
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPlayerController>(Ptr + 892); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 892); }
     }
 
-    /// <summary>
-    /// ObjectProperty: CameraController
-    /// </summary>
     public unsafe BmSDK.BmGame.RSeqAct_SetStationary1stPersonCamera CameraController
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSeqAct_SetStationary1stPersonCamera>(Ptr + 896); }

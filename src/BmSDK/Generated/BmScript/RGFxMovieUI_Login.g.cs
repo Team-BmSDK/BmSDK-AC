@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RGFxMovieUI_Login<br/>
-/// (size = 680)
-/// (flags = 18)
-/// </summary>
 public partial class RGFxMovieUI_Login : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RGFxMovieUI_Login : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGameOb
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PopupRequester_Callback;
-    /// <summary>
-    /// Function: PopupRequester_Callback
-    /// </summary>
     public unsafe override void PopupRequester_Callback(BmSDK.BmGame.RGFxMoviePopupRequester ThePopUpMsg, int ButtonId)
     {
         if (__name_PopupRequester_Callback.Index == 0) __name_PopupRequester_Callback = new("PopupRequester_Callback");
@@ -94,9 +83,6 @@ public partial class RGFxMovieUI_Login : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGameOb
     }
 
     private static BmSDK.Function __fn_NotifyLoginStatusChanged;
-    /// <summary>
-    /// Function: NotifyLoginStatusChanged
-    /// </summary>
     public unsafe virtual void NotifyLoginStatusChanged(byte LocalUserNum)
     {
         if (__fn_NotifyLoginStatusChanged?.IsValid != true) __fn_NotifyLoginStatusChanged = this.FindFunction("NotifyLoginStatusChanged", true);
@@ -108,9 +94,6 @@ public partial class RGFxMovieUI_Login : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGameOb
     }
 
     private static BmSDK.FName __name_OnTick;
-    /// <summary>
-    /// Function: OnTick
-    /// </summary>
     public unsafe override void OnTick()
     {
         if (__name_OnTick.Index == 0) __name_OnTick = new("OnTick");
@@ -121,9 +104,6 @@ public partial class RGFxMovieUI_Login : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGameOb
     }
 
     private static BmSDK.FName __name_OnBack;
-    /// <summary>
-    /// Function: OnBack
-    /// </summary>
     public unsafe override void OnBack()
     {
         if (__name_OnBack.Index == 0) __name_OnBack = new("OnBack");
@@ -134,9 +114,6 @@ public partial class RGFxMovieUI_Login : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGameOb
     }
 
     private static BmSDK.FName __name_Init;
-    /// <summary>
-    /// Function: Init
-    /// </summary>
     public unsafe override void Init(BmSDK.Engine.LocalPlayer LocPlay = default)
     {
         if (__name_Init.Index == 0) __name_Init = new("Init");
@@ -148,9 +125,6 @@ public partial class RGFxMovieUI_Login : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGameOb
     }
 
     private static BmSDK.Function __fn_AllDoneButNoLogin;
-    /// <summary>
-    /// Function: AllDoneButNoLogin
-    /// </summary>
     public unsafe virtual void AllDoneButNoLogin()
     {
         if (__fn_AllDoneButNoLogin?.IsValid != true) __fn_AllDoneButNoLogin = this.FindFunction("AllDoneButNoLogin", true);
@@ -161,9 +135,6 @@ public partial class RGFxMovieUI_Login : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGameOb
     }
 
     private static BmSDK.Function __fn_AllDone;
-    /// <summary>
-    /// Function: AllDone
-    /// </summary>
     public unsafe virtual void AllDone()
     {
         if (__fn_AllDone?.IsValid != true) __fn_AllDone = this.FindFunction("AllDone", true);
@@ -174,9 +145,6 @@ public partial class RGFxMovieUI_Login : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGameOb
     }
 
     private static BmSDK.Function __fn_CheckDLCScan;
-    /// <summary>
-    /// Function: CheckDLCScan
-    /// </summary>
     public unsafe virtual void CheckDLCScan()
     {
         if (__fn_CheckDLCScan?.IsValid != true) __fn_CheckDLCScan = this.FindFunction("CheckDLCScan", true);
@@ -187,9 +155,6 @@ public partial class RGFxMovieUI_Login : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGameOb
     }
 
     private static BmSDK.FName __name_SetupScreenPrompts;
-    /// <summary>
-    /// Function: SetupScreenPrompts
-    /// </summary>
     public unsafe override void SetupScreenPrompts()
     {
         if (__name_SetupScreenPrompts.Index == 0) __name_SetupScreenPrompts = new("SetupScreenPrompts");
@@ -199,27 +164,18 @@ public partial class RGFxMovieUI_Login : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGameOb
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: SignInPopup
-    /// </summary>
     public unsafe BmSDK.BmGame.RGFxMoviePopupRequester SignInPopup
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RGFxMoviePopupRequester>(Ptr + 660); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 660); }
     }
 
-    /// <summary>
-    /// IntProperty: TickState
-    /// </summary>
     public unsafe int TickState
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 664); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 664); }
     }
 
-    /// <summary>
-    /// StrProperty: NextScreen
-    /// </summary>
     public unsafe BmSDK.FString NextScreen
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 668); }

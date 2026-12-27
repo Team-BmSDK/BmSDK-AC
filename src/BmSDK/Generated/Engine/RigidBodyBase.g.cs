@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: RigidBodyBase<br/>
-/// (size = 428)
-/// (flags = 142606483)
+/// The base class of all rigid bodies.
 /// </summary>
 public partial class RigidBodyBase : BmSDK.Engine.Actor, BmSDK.IGameObject
 {

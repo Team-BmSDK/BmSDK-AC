@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RWanderPoint<br/>
-/// (size = 440)
-/// (flags = 142606994)
-/// </summary>
 public partial class RWanderPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RWanderPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_StopBeingUsedBy;
-    /// <summary>
-    /// Function: StopBeingUsedBy
-    /// </summary>
     public unsafe virtual void StopBeingUsedBy(BmSDK.BmGame.RBMPawnAI OldPawn)
     {
         if (__fn_StopBeingUsedBy?.IsValid != true) __fn_StopBeingUsedBy = this.FindFunction("StopBeingUsedBy", true);
@@ -93,9 +82,6 @@ public partial class RWanderPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_UsedByPawn;
-    /// <summary>
-    /// Function: UsedByPawn
-    /// </summary>
     public unsafe virtual bool UsedByPawn(BmSDK.BmGame.RBMPawnAI NewUser)
     {
         if (__fn_UsedByPawn?.IsValid != true) __fn_UsedByPawn = this.FindFunction("UsedByPawn", true);
@@ -107,9 +93,6 @@ public partial class RWanderPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Lock;
-    /// <summary>
-    /// Function: Lock
-    /// </summary>
     public unsafe virtual void Lock(BmSDK.BmGame.RBMPawnAI NewUser)
     {
         if (__fn_Lock?.IsValid != true) __fn_Lock = this.FindFunction("Lock", true);
@@ -121,9 +104,6 @@ public partial class RWanderPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_CanBeUsedByPawn;
-    /// <summary>
-    /// Function: CanBeUsedByPawn
-    /// </summary>
     public unsafe virtual bool CanBeUsedByPawn(BmSDK.BmGame.RBMPawnAI NewUser)
     {
         if (__fn_CanBeUsedByPawn?.IsValid != true) __fn_CanBeUsedByPawn = this.FindFunction("CanBeUsedByPawn", true);
@@ -135,9 +115,6 @@ public partial class RWanderPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IsLockedBy;
-    /// <summary>
-    /// Function: IsLockedBy
-    /// </summary>
     public unsafe virtual bool IsLockedBy(BmSDK.BmGame.RBMPawnAI NewUser)
     {
         if (__fn_IsLockedBy?.IsValid != true) __fn_IsLockedBy = this.FindFunction("IsLockedBy", true);
@@ -149,9 +126,6 @@ public partial class RWanderPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IsLocked;
-    /// <summary>
-    /// Function: IsLocked
-    /// </summary>
     public unsafe virtual bool IsLocked()
     {
         if (__fn_IsLocked?.IsValid != true) __fn_IsLocked = this.FindFunction("IsLocked", true);
@@ -162,9 +136,6 @@ public partial class RWanderPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_OnToggle;
-    /// <summary>
-    /// Function: OnToggle
-    /// </summary>
     public unsafe virtual void OnToggle(BmSDK.Engine.SeqAct_Toggle Action)
     {
         if (__fn_OnToggle?.IsValid != true) __fn_OnToggle = this.FindFunction("OnToggle", true);
@@ -176,9 +147,6 @@ public partial class RWanderPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PreStreamOut;
-    /// <summary>
-    /// Function: PreStreamOut
-    /// </summary>
     public unsafe override void PreStreamOut()
     {
         if (__name_PreStreamOut.Index == 0) __name_PreStreamOut = new("PreStreamOut");
@@ -189,9 +157,6 @@ public partial class RWanderPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_Destroyed;
-    /// <summary>
-    /// Function: Destroyed
-    /// </summary>
     public unsafe override void Destroyed()
     {
         if (__name_Destroyed.Index == 0) __name_Destroyed = new("Destroyed");
@@ -202,9 +167,6 @@ public partial class RWanderPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -215,9 +177,6 @@ public partial class RWanderPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetPylon;
-    /// <summary>
-    /// Function: SetPylon
-    /// </summary>
     public unsafe virtual void SetPylon()
     {
         if (__fn_SetPylon?.IsValid != true) __fn_SetPylon = this.FindFunction("SetPylon", true);
@@ -228,9 +187,6 @@ public partial class RWanderPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetCurrentPylon;
-    /// <summary>
-    /// Function: SetCurrentPylon
-    /// </summary>
     public unsafe virtual void SetCurrentPylon()
     {
         if (__fn_SetCurrentPylon?.IsValid != true) __fn_SetCurrentPylon = this.FindFunction("SetCurrentPylon", true);
@@ -247,27 +203,18 @@ public partial class RWanderPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: User
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMPawnAI User
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMPawnAI>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// ObjectProperty: CurrentPylon
-    /// </summary>
     public unsafe BmSDK.Engine.Pylon CurrentPylon
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Pylon>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// BoolProperty: bActive
-    /// </summary>
     public unsafe bool bActive
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 436) & 1) != 0; }

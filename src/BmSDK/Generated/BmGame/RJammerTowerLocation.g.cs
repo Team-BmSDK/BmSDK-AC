@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RJammerTowerLocation<br/>
-/// (size = 500)
-/// (flags = 142606994)
-/// </summary>
 public partial class RJammerTowerLocation : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RJammerTowerLocation : BmSDK.Engine.Actor, BmSDK.IGameObjec
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_SetTowerEnabled;
-    /// <summary>
-    /// Function: SetTowerEnabled
-    /// </summary>
     public unsafe virtual void SetTowerEnabled(bool _bIsBroadcasting)
     {
         if (__fn_SetTowerEnabled?.IsValid != true) __fn_SetTowerEnabled = this.FindFunction("SetTowerEnabled", true);
@@ -93,9 +82,6 @@ public partial class RJammerTowerLocation : BmSDK.Engine.Actor, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_UpdateCurrentWaypointVolume;
-    /// <summary>
-    /// Function: UpdateCurrentWaypointVolume
-    /// </summary>
     public unsafe virtual void UpdateCurrentWaypointVolume()
     {
         if (__fn_UpdateCurrentWaypointVolume?.IsValid != true) __fn_UpdateCurrentWaypointVolume = this.FindFunction("UpdateCurrentWaypointVolume", true);
@@ -106,9 +92,6 @@ public partial class RJammerTowerLocation : BmSDK.Engine.Actor, BmSDK.IGameObjec
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -118,114 +101,75 @@ public partial class RJammerTowerLocation : BmSDK.Engine.Actor, BmSDK.IGameObjec
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bIsBroadcasting
-    /// </summary>
     public unsafe bool bIsBroadcasting
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 428); }
     }
 
-    /// <summary>
-    /// BoolProperty: bJammerHasBeenRegistered
-    /// </summary>
     public unsafe bool bJammerHasBeenRegistered
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 428); }
     }
 
-    /// <summary>
-    /// BoolProperty: ShowDebugSpheres
-    /// </summary>
     public unsafe bool ShowDebugSpheres
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 428); }
     }
 
-    /// <summary>
-    /// BoolProperty: bFakeTowerForLeadingPlayerOutside
-    /// </summary>
     public unsafe bool bFakeTowerForLeadingPlayerOutside
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 428); }
     }
 
-    /// <summary>
-    /// StrProperty: DisruptedCommsMiniGameMovieToLoadString
-    /// </summary>
     public unsafe BmSDK.FString DisruptedCommsMiniGameMovieToLoadString
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// ObjectProperty: DisruptedCommsMiniGameMovieToLoadPackageRef
-    /// </summary>
     public unsafe BmSDK.GFxUI.SwfMovie DisruptedCommsMiniGameMovieToLoadPackageRef
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GFxUI.SwfMovie>(Ptr + 444); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 444); }
     }
 
-    /// <summary>
-    /// StrProperty: DisruptedCommsMiniGameMovieWhenDisruptionBeginsString
-    /// </summary>
     public unsafe BmSDK.FString DisruptedCommsMiniGameMovieWhenDisruptionBeginsString
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 448); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 448); }
     }
 
-    /// <summary>
-    /// ObjectProperty: DisruptedCommsMiniGameMovieWhenDisruptionBeginsPackageRef
-    /// </summary>
     public unsafe BmSDK.GFxUI.SwfMovie DisruptedCommsMiniGameMovieWhenDisruptionBeginsPackageRef
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GFxUI.SwfMovie>(Ptr + 460); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 460); }
     }
 
-    /// <summary>
-    /// ArrayProperty: WaypointVolumes
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RJammerTowerWaypointVolume> WaypointVolumes
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RJammerTowerWaypointVolume>>(Ptr + 464); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 464); }
     }
 
-    /// <summary>
-    /// ObjectProperty: WaypointActorWhenNotInVolume
-    /// </summary>
     public unsafe BmSDK.Engine.Actor WaypointActorWhenNotInVolume
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 476); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 476); }
     }
 
-    /// <summary>
-    /// FloatProperty: DistanceToNotInVolumeWaypoint
-    /// </summary>
     public unsafe float DistanceToNotInVolumeWaypoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 480); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 480); }
     }
 
-    /// <summary>
-    /// StructProperty: CurrentWaypointLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 CurrentWaypointLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 484);
 
-    /// <summary>
-    /// FloatProperty: DistanceToCurrentWaypoint
-    /// </summary>
     public unsafe float DistanceToCurrentWaypoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 496); }

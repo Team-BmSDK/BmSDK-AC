@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqAct_ActorFactoryEx<br/>
-/// (size = 300)
-/// (flags = 136323218)
-/// </summary>
 public partial class SeqAct_ActorFactoryEx : BmSDK.Engine.SeqAct_ActorFactory, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

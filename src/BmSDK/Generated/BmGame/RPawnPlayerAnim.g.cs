@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RPawnPlayerAnim<br/>
-/// (size = 2004)
-/// (flags = 142606518)
-/// </summary>
 public partial class RPawnPlayerAnim : BmSDK.BmGame.RPawnCombat, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPawnPlayerAnim : BmSDK.BmGame.RPawnCombat, BmSDK.IGameObje
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_PostFallingPhysicsCallback;
-    /// <summary>
-    /// Function: PostFallingPhysicsCallback
-    /// </summary>
     public unsafe virtual void PostFallingPhysicsCallback()
     {
         if (__fn_PostFallingPhysicsCallback?.IsValid != true) __fn_PostFallingPhysicsCallback = this.FindFunction("PostFallingPhysicsCallback", true);
@@ -92,9 +81,6 @@ public partial class RPawnPlayerAnim : BmSDK.BmGame.RPawnCombat, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_SetPlayerMeshTranslationZ;
-    /// <summary>
-    /// Function: SetPlayerMeshTranslationZ
-    /// </summary>
     public unsafe virtual void SetPlayerMeshTranslationZ(float Value)
     {
         if (__fn_SetPlayerMeshTranslationZ?.IsValid != true) __fn_SetPlayerMeshTranslationZ = this.FindFunction("SetPlayerMeshTranslationZ", true);
@@ -106,9 +92,6 @@ public partial class RPawnPlayerAnim : BmSDK.BmGame.RPawnCombat, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_OnTeleport;
-    /// <summary>
-    /// Function: OnTeleport
-    /// </summary>
     public unsafe override void OnTeleport(BmSDK.Engine.SeqAct_Teleport Action)
     {
         if (__name_OnTeleport.Index == 0) __name_OnTeleport = new("OnTeleport");
@@ -120,9 +103,6 @@ public partial class RPawnPlayerAnim : BmSDK.BmGame.RPawnCombat, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -133,9 +113,6 @@ public partial class RPawnPlayerAnim : BmSDK.BmGame.RPawnCombat, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_CreateUnarmedWeaponConfig;
-    /// <summary>
-    /// Function: CreateUnarmedWeaponConfig
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RWeaponConfig CreateUnarmedWeaponConfig()
     {
         if (__name_CreateUnarmedWeaponConfig.Index == 0) __name_CreateUnarmedWeaponConfig = new("CreateUnarmedWeaponConfig");
@@ -146,9 +123,6 @@ public partial class RPawnPlayerAnim : BmSDK.BmGame.RPawnCombat, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_AddMovementMovesToWeaponConfig;
-    /// <summary>
-    /// Function: AddMovementMovesToWeaponConfig
-    /// </summary>
     public unsafe virtual void AddMovementMovesToWeaponConfig(BmSDK.BmGame.RWeaponConfig WeaponConfig)
     {
         if (__name_AddMovementMovesToWeaponConfig.Index == 0) __name_AddMovementMovesToWeaponConfig = new("AddMovementMovesToWeaponConfig");
@@ -160,9 +134,6 @@ public partial class RPawnPlayerAnim : BmSDK.BmGame.RPawnCombat, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_SetupRailingPose;
-    /// <summary>
-    /// Function: SetupRailingPose
-    /// </summary>
     public unsafe virtual void SetupRailingPose(out BmSDK.BmGame.RPoseConfig.FPose RailingPredator)
     {
         if (__fn_SetupRailingPose?.IsValid != true) __fn_SetupRailingPose = this.FindFunction("SetupRailingPose", true);
@@ -174,9 +145,6 @@ public partial class RPawnPlayerAnim : BmSDK.BmGame.RPawnCombat, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_SetupSilentPredatorPose;
-    /// <summary>
-    /// Function: SetupSilentPredatorPose
-    /// </summary>
     public unsafe virtual void SetupSilentPredatorPose(out BmSDK.BmGame.RPoseConfig.FPose SilentPredator)
     {
         if (__fn_SetupSilentPredatorPose?.IsValid != true) __fn_SetupSilentPredatorPose = this.FindFunction("SetupSilentPredatorPose", true);
@@ -188,9 +156,6 @@ public partial class RPawnPlayerAnim : BmSDK.BmGame.RPawnCombat, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_SetupCoverCornerRightPose;
-    /// <summary>
-    /// Function: SetupCoverCornerRightPose
-    /// </summary>
     public unsafe virtual void SetupCoverCornerRightPose(out BmSDK.BmGame.RPoseConfig.FPose CoverCornerRight, bool bUseRandomOverlays = default)
     {
         if (__fn_SetupCoverCornerRightPose?.IsValid != true) __fn_SetupCoverCornerRightPose = this.FindFunction("SetupCoverCornerRightPose", true);
@@ -203,9 +168,6 @@ public partial class RPawnPlayerAnim : BmSDK.BmGame.RPawnCombat, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_SetupCoverMovementRightPose;
-    /// <summary>
-    /// Function: SetupCoverMovementRightPose
-    /// </summary>
     public unsafe virtual void SetupCoverMovementRightPose(out BmSDK.BmGame.RPoseConfig.FPose CoverMovementRight, bool bUseRandomOverlays = default)
     {
         if (__fn_SetupCoverMovementRightPose?.IsValid != true) __fn_SetupCoverMovementRightPose = this.FindFunction("SetupCoverMovementRightPose", true);
@@ -218,9 +180,6 @@ public partial class RPawnPlayerAnim : BmSDK.BmGame.RPawnCombat, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_SetupCrouchingPose;
-    /// <summary>
-    /// Function: SetupCrouchingPose
-    /// </summary>
     public unsafe virtual void SetupCrouchingPose(out BmSDK.BmGame.RPoseConfig.FPose CrouchingPose)
     {
         if (__fn_SetupCrouchingPose?.IsValid != true) __fn_SetupCrouchingPose = this.FindFunction("SetupCrouchingPose", true);
@@ -232,9 +191,6 @@ public partial class RPawnPlayerAnim : BmSDK.BmGame.RPawnCombat, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_SetupRunningPose;
-    /// <summary>
-    /// Function: SetupRunningPose
-    /// </summary>
     public unsafe virtual void SetupRunningPose(out BmSDK.BmGame.RPoseConfig.FPose RunningPose)
     {
         if (__fn_SetupRunningPose?.IsValid != true) __fn_SetupRunningPose = this.FindFunction("SetupRunningPose", true);
@@ -246,9 +202,6 @@ public partial class RPawnPlayerAnim : BmSDK.BmGame.RPawnCombat, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_SetupStandingPose;
-    /// <summary>
-    /// Function: SetupStandingPose
-    /// </summary>
     public unsafe virtual void SetupStandingPose(out BmSDK.BmGame.RPoseConfig.FPose StandingPose, BmSDK.Engine.AnimSet IdleOverlayAnimSet = default, BmSDK.Engine.AnimSet MovementAnimSet = default, BmSDK.BmGame.RPawnPlayerAnim.FAllowedMovementTypes MovementTypes = default)
     {
         if (__fn_SetupStandingPose?.IsValid != true) __fn_SetupStandingPose = this.FindFunction("SetupStandingPose", true);
@@ -263,9 +216,6 @@ public partial class RPawnPlayerAnim : BmSDK.BmGame.RPawnCombat, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_SetDontConsumeAdditiveWeightOnMovement;
-    /// <summary>
-    /// Function: SetDontConsumeAdditiveWeightOnMovement
-    /// </summary>
     public unsafe virtual void SetDontConsumeAdditiveWeightOnMovement(out BmSDK.BmGame.RPoseConfig.FPose InOut_Pose)
     {
         if (__fn_SetDontConsumeAdditiveWeightOnMovement?.IsValid != true) __fn_SetDontConsumeAdditiveWeightOnMovement = this.FindFunction("SetDontConsumeAdditiveWeightOnMovement", true);
@@ -276,60 +226,39 @@ public partial class RPawnPlayerAnim : BmSDK.BmGame.RPawnCombat, BmSDK.IGameObje
         return;
     }
 
-    /// <summary>
-    /// Struct: FAllowedMovementTypes
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 4)]
     public partial record struct FAllowedMovementTypes
     {
-        /// <summary>
-        /// BoolProperty: bRun
-        /// </summary>
         public unsafe bool bRun
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 1) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bRunBack
-        /// </summary>
         public unsafe bool bRunBack
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 2) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bWalk
-        /// </summary>
         public unsafe bool bWalk
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 4) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bWalkSlow
-        /// </summary>
         public unsafe bool bWalkSlow
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 8) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bWalkBack
-        /// </summary>
         public unsafe bool bWalkBack
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 16) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bSprintBoost
-        /// </summary>
         public unsafe bool bSprintBoost
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 32) != 0; }; }
@@ -337,9 +266,6 @@ public partial class RPawnPlayerAnim : BmSDK.BmGame.RPawnCombat, BmSDK.IGameObje
         }
     }
 
-    /// <summary>
-    /// Enum: AimingConfigDesc
-    /// </summary>
     public enum AimingConfigDesc : byte
     {
         ACD_StandardAimingConfig = 0,
@@ -365,51 +291,33 @@ public partial class RPawnPlayerAnim : BmSDK.BmGame.RPawnCombat, BmSDK.IGameObje
         ACD_MAX = 20,
     }
 
-    /// <summary>
-    /// ArrayProperty: UsefulAimingConfigs
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RAimingConfig> UsefulAimingConfigs
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RAimingConfig>>(Ptr + 1964); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1964); }
     }
 
-    /// <summary>
-    /// ObjectProperty: OverrideNormalStandAnimSet
-    /// </summary>
     public unsafe BmSDK.Engine.AnimSet OverrideNormalStandAnimSet
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(Ptr + 1976); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1976); }
     }
 
-    /// <summary>
-    /// ObjectProperty: OverrideNormalCrouchAnimset
-    /// </summary>
     public unsafe BmSDK.Engine.AnimSet OverrideNormalCrouchAnimset
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(Ptr + 1980); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1980); }
     }
 
-    /// <summary>
-    /// StructProperty: BaseAimAtTiming
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RPoseConfig.FAimingTransitionTiming BaseAimAtTiming
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RPoseConfig.FAimingTransitionTiming>(Ptr + 1984);
 
-    /// <summary>
-    /// ObjectProperty: AnimationConfig
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnPlayerConfig AnimationConfig
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnPlayerConfig>(Ptr + 1996); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1996); }
     }
 
-    /// <summary>
-    /// FloatProperty: CoverWallDistanceOffset
-    /// </summary>
     public unsafe float CoverWallDistanceOffset
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 2000); }

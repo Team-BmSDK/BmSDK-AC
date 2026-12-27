@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAEC_Casualty_Sub_KickCas<br/>
-/// (size = 460)
-/// (flags = 8388626)
-/// </summary>
 public partial class RAEC_Casualty_Sub_KickCas : BmSDK.BmGame.RAEC_Casualty_Sub_Solo, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RAEC_Casualty_Sub_KickCas : BmSDK.BmGame.RAEC_Casualty_Sub_
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PlayDiscoverBark;
-    /// <summary>
-    /// Function: PlayDiscoverBark
-    /// </summary>
     public unsafe override void PlayDiscoverBark()
     {
         if (__name_PlayDiscoverBark.Index == 0) __name_PlayDiscoverBark = new("PlayDiscoverBark");
@@ -92,9 +81,6 @@ public partial class RAEC_Casualty_Sub_KickCas : BmSDK.BmGame.RAEC_Casualty_Sub_
     }
 
     private static BmSDK.Function __fn_AssignCasualtyKick;
-    /// <summary>
-    /// Function: AssignCasualtyKick
-    /// </summary>
     public unsafe virtual void AssignCasualtyKick(BmSDK.BmGame.RPawnVillain NewCas, System.Numerics.Vector3 KickLoc, BmSDK.FName KickBone)
     {
         if (__fn_AssignCasualtyKick?.IsValid != true) __fn_AssignCasualtyKick = this.FindFunction("AssignCasualtyKick", true);
@@ -108,9 +94,6 @@ public partial class RAEC_Casualty_Sub_KickCas : BmSDK.BmGame.RAEC_Casualty_Sub_
     }
 
     private static BmSDK.FName __name_NotifyFailed;
-    /// <summary>
-    /// Function: NotifyFailed
-    /// </summary>
     public unsafe override void NotifyFailed(BmSDK.BmGame.RBMAIController FinishedCon, BmSDK.BmGame.RBMAIAction FinishedAction)
     {
         if (__name_NotifyFailed.Index == 0) __name_NotifyFailed = new("NotifyFailed");

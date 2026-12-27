@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionScreenPosition<br/>
-/// (size = 96)
-/// (flags = 134226066)
-/// </summary>
 public partial class MaterialExpressionScreenPosition : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class MaterialExpressionScreenPosition : BmSDK.Engine.MaterialExp
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// BoolProperty: ScreenAlign
+    /// applies the divide by w as well as [-1,1]-&gt;[1,1] mapping for screen alignment
     /// </summary>
     public unsafe bool ScreenAlign
     {

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RCombatMove_NightwingGroupElectrify<br/>
-/// (size = 620)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_NightwingGroupElectrify : BmSDK.BmGame.RCombatMove_PlayerSpecial, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_NightwingGroupElectrify : BmSDK.BmGame.RCombatM
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetBeamStartLocation;
-    /// <summary>
-    /// Function: GetBeamStartLocation
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetBeamStartLocation()
     {
         if (__fn_GetBeamStartLocation?.IsValid != true) __fn_GetBeamStartLocation = this.FindFunction("GetBeamStartLocation", true);
@@ -92,9 +81,6 @@ public partial class RCombatMove_NightwingGroupElectrify : BmSDK.BmGame.RCombatM
     }
 
     private static BmSDK.FName __name_ExitMove;
-    /// <summary>
-    /// Function: ExitMove
-    /// </summary>
     public unsafe override void ExitMove()
     {
         if (__name_ExitMove.Index == 0) __name_ExitMove = new("ExitMove");
@@ -105,9 +91,6 @@ public partial class RCombatMove_NightwingGroupElectrify : BmSDK.BmGame.RCombatM
     }
 
     private static BmSDK.Function __fn_StunEnemy;
-    /// <summary>
-    /// Function: StunEnemy
-    /// </summary>
     public unsafe virtual void StunEnemy(BmSDK.BmGame.RPawnVillain Victim)
     {
         if (__fn_StunEnemy?.IsValid != true) __fn_StunEnemy = this.FindFunction("StunEnemy", true);
@@ -119,9 +102,6 @@ public partial class RCombatMove_NightwingGroupElectrify : BmSDK.BmGame.RCombatM
     }
 
     private static BmSDK.Function __fn_StopSlowMo;
-    /// <summary>
-    /// Function: StopSlowMo
-    /// </summary>
     public unsafe virtual void StopSlowMo()
     {
         if (__fn_StopSlowMo?.IsValid != true) __fn_StopSlowMo = this.FindFunction("StopSlowMo", true);
@@ -132,9 +112,6 @@ public partial class RCombatMove_NightwingGroupElectrify : BmSDK.BmGame.RCombatM
     }
 
     private static BmSDK.Function __fn_StartSlowMo;
-    /// <summary>
-    /// Function: StartSlowMo
-    /// </summary>
     public unsafe virtual void StartSlowMo()
     {
         if (__fn_StartSlowMo?.IsValid != true) __fn_StartSlowMo = this.FindFunction("StartSlowMo", true);
@@ -145,9 +122,6 @@ public partial class RCombatMove_NightwingGroupElectrify : BmSDK.BmGame.RCombatM
     }
 
     private static BmSDK.FName __name_GetFOVModifier;
-    /// <summary>
-    /// Function: GetFOVModifier
-    /// </summary>
     public unsafe override float GetFOVModifier()
     {
         if (__name_GetFOVModifier.Index == 0) __name_GetFOVModifier = new("GetFOVModifier");
@@ -158,9 +132,6 @@ public partial class RCombatMove_NightwingGroupElectrify : BmSDK.BmGame.RCombatM
     }
 
     private static BmSDK.FName __name_MoveOverridenForPawn;
-    /// <summary>
-    /// Function: MoveOverridenForPawn
-    /// </summary>
     public unsafe override void MoveOverridenForPawn(BmSDK.BmGame.RPawnCombat OverridenPawn, BmSDK.BmGame.RCombatMove NewMove)
     {
         if (__name_MoveOverridenForPawn.Index == 0) __name_MoveOverridenForPawn = new("MoveOverridenForPawn");
@@ -173,9 +144,6 @@ public partial class RCombatMove_NightwingGroupElectrify : BmSDK.BmGame.RCombatM
     }
 
     private static BmSDK.Function __fn_EndStun;
-    /// <summary>
-    /// Function: EndStun
-    /// </summary>
     public unsafe virtual void EndStun()
     {
         if (__fn_EndStun?.IsValid != true) __fn_EndStun = this.FindFunction("EndStun", true);
@@ -186,9 +154,6 @@ public partial class RCombatMove_NightwingGroupElectrify : BmSDK.BmGame.RCombatM
     }
 
     private static BmSDK.Function __fn_StartStun;
-    /// <summary>
-    /// Function: StartStun
-    /// </summary>
     public unsafe virtual void StartStun()
     {
         if (__fn_StartStun?.IsValid != true) __fn_StartStun = this.FindFunction("StartStun", true);
@@ -199,9 +164,6 @@ public partial class RCombatMove_NightwingGroupElectrify : BmSDK.BmGame.RCombatM
     }
 
     private static BmSDK.FName __name_CanBeTargettedByPlayer;
-    /// <summary>
-    /// Function: CanBeTargettedByPlayer
-    /// </summary>
     public unsafe override bool CanBeTargettedByPlayer(BmSDK.BmGame.RPawnCombat TestPawn, BmSDK.Class DamageType)
     {
         if (__name_CanBeTargettedByPlayer.Index == 0) __name_CanBeTargettedByPlayer = new("CanBeTargettedByPlayer");
@@ -214,9 +176,6 @@ public partial class RCombatMove_NightwingGroupElectrify : BmSDK.BmGame.RCombatM
     }
 
     private static BmSDK.FName __name_CanReceiveAttackFromPawn;
-    /// <summary>
-    /// Function: CanReceiveAttackFromPawn
-    /// </summary>
     public unsafe override bool CanReceiveAttackFromPawn(BmSDK.BmGame.RPawnCombat TestPawn, BmSDK.BmGame.RPawnCombat NewAttacker)
     {
         if (__name_CanReceiveAttackFromPawn.Index == 0) __name_CanReceiveAttackFromPawn = new("CanReceiveAttackFromPawn");
@@ -229,9 +188,6 @@ public partial class RCombatMove_NightwingGroupElectrify : BmSDK.BmGame.RCombatM
     }
 
     private static BmSDK.FName __name_CanNewAttackBeStarted;
-    /// <summary>
-    /// Function: CanNewAttackBeStarted
-    /// </summary>
     public unsafe override bool CanNewAttackBeStarted()
     {
         if (__name_CanNewAttackBeStarted.Index == 0) __name_CanNewAttackBeStarted = new("CanNewAttackBeStarted");
@@ -242,9 +198,6 @@ public partial class RCombatMove_NightwingGroupElectrify : BmSDK.BmGame.RCombatM
     }
 
     private static BmSDK.Function __fn_ProcessTargets;
-    /// <summary>
-    /// Function: ProcessTargets
-    /// </summary>
     public unsafe virtual void ProcessTargets()
     {
         if (__fn_ProcessTargets?.IsValid != true) __fn_ProcessTargets = this.FindFunction("ProcessTargets", true);
@@ -255,9 +208,6 @@ public partial class RCombatMove_NightwingGroupElectrify : BmSDK.BmGame.RCombatM
     }
 
     private static BmSDK.Function __fn_IsValidTarget;
-    /// <summary>
-    /// Function: IsValidTarget
-    /// </summary>
     public unsafe virtual bool IsValidTarget(BmSDK.BmGame.RPawnVillain Enemy)
     {
         if (__fn_IsValidTarget?.IsValid != true) __fn_IsValidTarget = this.FindFunction("IsValidTarget", true);
@@ -269,9 +219,6 @@ public partial class RCombatMove_NightwingGroupElectrify : BmSDK.BmGame.RCombatM
     }
 
     private static BmSDK.Function __fn_AcquireTargets;
-    /// <summary>
-    /// Function: AcquireTargets
-    /// </summary>
     public unsafe virtual void AcquireTargets()
     {
         if (__fn_AcquireTargets?.IsValid != true) __fn_AcquireTargets = this.FindFunction("AcquireTargets", true);
@@ -282,9 +229,6 @@ public partial class RCombatMove_NightwingGroupElectrify : BmSDK.BmGame.RCombatM
     }
 
     private static BmSDK.FName __name_InitialiseSimulated;
-    /// <summary>
-    /// Function: InitialiseSimulated
-    /// </summary>
     public unsafe override void InitialiseSimulated()
     {
         if (__name_InitialiseSimulated.Index == 0) __name_InitialiseSimulated = new("InitialiseSimulated");
@@ -295,9 +239,6 @@ public partial class RCombatMove_NightwingGroupElectrify : BmSDK.BmGame.RCombatM
     }
 
     private static BmSDK.FName __name_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe override void Initialise()
     {
         if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");
@@ -307,60 +248,39 @@ public partial class RCombatMove_NightwingGroupElectrify : BmSDK.BmGame.RCombatM
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: BeamTemplate
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystem BeamTemplate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystem>(Ptr + 560); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 560); }
     }
 
-    /// <summary>
-    /// ObjectProperty: BeamEndPointTemplate
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystem BeamEndPointTemplate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystem>(Ptr + 564); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 564); }
     }
 
-    /// <summary>
-    /// StructProperty: BatmanTakedownID
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId BatmanTakedownID
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 568);
 
-    /// <summary>
-    /// ArrayProperty: TargetList
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RPawnVillain> TargetList
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RPawnVillain>>(Ptr + 572); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 572); }
     }
 
-    /// <summary>
-    /// ArrayProperty: StunDelayList
-    /// </summary>
     public unsafe BmSDK.TArray<float> StunDelayList
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<float>>(Ptr + 584); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 584); }
     }
 
-    /// <summary>
-    /// ArrayProperty: BeamEmitterList
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Emitter> BeamEmitterList
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.Emitter>>(Ptr + 596); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 596); }
     }
 
-    /// <summary>
-    /// ArrayProperty: BeamEndPointList
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Emitter> BeamEndPointList
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.Emitter>>(Ptr + 608); }

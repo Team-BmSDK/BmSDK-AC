@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RHUDBase<br/>
-/// (size = 1084)
-/// (flags = 142606494)
-/// </summary>
 public partial class RHUDBase : BmSDK.Engine.HUD, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RHUDBase : BmSDK.Engine.HUD, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PreBeginPlay;
-    /// <summary>
-    /// Function: PreBeginPlay
-    /// </summary>
     public unsafe override void PreBeginPlay()
     {
         if (__name_PreBeginPlay.Index == 0) __name_PreBeginPlay = new("PreBeginPlay");
@@ -92,9 +81,6 @@ public partial class RHUDBase : BmSDK.Engine.HUD, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_DrawHUD;
-    /// <summary>
-    /// Function: DrawHUD
-    /// </summary>
     public unsafe override void DrawHUD()
     {
         if (__name_DrawHUD.Index == 0) __name_DrawHUD = new("DrawHUD");
@@ -105,9 +91,6 @@ public partial class RHUDBase : BmSDK.Engine.HUD, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_ShouldDrawHUD;
-    /// <summary>
-    /// Function: ShouldDrawHUD
-    /// </summary>
     public unsafe virtual bool ShouldDrawHUD()
     {
         if (__name_ShouldDrawHUD.Index == 0) __name_ShouldDrawHUD = new("ShouldDrawHUD");
@@ -118,9 +101,6 @@ public partial class RHUDBase : BmSDK.Engine.HUD, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PostRender;
-    /// <summary>
-    /// Function: PostRender
-    /// </summary>
     public unsafe override void PostRender()
     {
         if (__name_PostRender.Index == 0) __name_PostRender = new("PostRender");
@@ -131,9 +111,6 @@ public partial class RHUDBase : BmSDK.Engine.HUD, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetRenderGFX;
-    /// <summary>
-    /// Function: SetRenderGFX
-    /// </summary>
     public unsafe virtual void SetRenderGFX(bool bRender)
     {
         if (__fn_SetRenderGFX?.IsValid != true) __fn_SetRenderGFX = this.FindFunction("SetRenderGFX", true);
@@ -152,9 +129,6 @@ public partial class RHUDBase : BmSDK.Engine.HUD, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DumpAssets;
-    /// <summary>
-    /// Function: DumpAssets
-    /// </summary>
     public unsafe virtual void DumpAssets(bool bViewIt = default)
     {
         if (__fn_DumpAssets?.IsValid != true) __fn_DumpAssets = this.FindFunction("DumpAssets", true);
@@ -173,9 +147,6 @@ public partial class RHUDBase : BmSDK.Engine.HUD, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DisplayWarningsAndErrors;
-    /// <summary>
-    /// Function: DisplayWarningsAndErrors
-    /// </summary>
     public unsafe virtual void DisplayWarningsAndErrors(bool ShowDuplicates, bool Outline, int Max)
     {
         if (__fn_DisplayWarningsAndErrors?.IsValid != true) __fn_DisplayWarningsAndErrors = this.FindFunction("DisplayWarningsAndErrors", true);
@@ -196,9 +167,6 @@ public partial class RHUDBase : BmSDK.Engine.HUD, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ClearWarningsAndErrors;
-    /// <summary>
-    /// Function: ClearWarningsAndErrors
-    /// </summary>
     public unsafe virtual void ClearWarningsAndErrors()
     {
         if (__fn_ClearWarningsAndErrors?.IsValid != true) __fn_ClearWarningsAndErrors = this.FindFunction("ClearWarningsAndErrors", true);
@@ -215,36 +183,24 @@ public partial class RHUDBase : BmSDK.Engine.HUD, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// IntProperty: MaxWarningsAndErrors
-    /// </summary>
     public unsafe int MaxWarningsAndErrors
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1076); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1076); }
     }
 
-    /// <summary>
-    /// BoolProperty: ShowDuplicateWarningsAndErrors
-    /// </summary>
     public unsafe bool ShowDuplicateWarningsAndErrors
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1080) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1080); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1080); }
     }
 
-    /// <summary>
-    /// BoolProperty: OutlineWarningsAndErrors
-    /// </summary>
     public unsafe bool OutlineWarningsAndErrors
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1080) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1080); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1080); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDebugMenuActive
-    /// </summary>
     public unsafe bool bDebugMenuActive
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1080) & 4) != 0; }

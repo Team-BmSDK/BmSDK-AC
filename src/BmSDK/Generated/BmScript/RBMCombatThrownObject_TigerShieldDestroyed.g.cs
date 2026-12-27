@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMCombatThrownObject_TigerShieldDestroyed<br/>
-/// (size = 720)
-/// (flags = 8389138)
-/// </summary>
 public partial class RBMCombatThrownObject_TigerShieldDestroyed : BmSDK.BmGame.RBMCombatThrownObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMCombatThrownObject_TigerShieldDestroyed : BmSDK.BmGame.R
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_DoEvent;
-    /// <summary>
-    /// Function: DoEvent
-    /// </summary>
     public unsafe override void DoEvent()
     {
         if (__name_DoEvent.Index == 0) __name_DoEvent = new("DoEvent");

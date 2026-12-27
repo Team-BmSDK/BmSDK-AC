@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ParticleModuleKillHeight<br/>
-/// (size = 88)
-/// (flags = 142610578)
-/// </summary>
 public partial class ParticleModuleKillHeight : BmSDK.Engine.ParticleModuleKillBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,13 +71,13 @@ public partial class ParticleModuleKillHeight : BmSDK.Engine.ParticleModuleKillB
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: Height
+    /// The height at which to kill the particle.
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat Height
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 56);
 
     /// <summary>
-    /// BoolProperty: bAbsolute
+    /// If TRUE, the height should be treated as a world-space position.
     /// </summary>
     public unsafe bool bAbsolute
     {
@@ -94,7 +86,8 @@ public partial class ParticleModuleKillHeight : BmSDK.Engine.ParticleModuleKillB
     }
 
     /// <summary>
-    /// BoolProperty: bFloor
+    /// If TRUE, the plane should be considered a floor - ie kill anything BELOW it.
+    /// <br/>If FALSE, if is a ceiling - ie kill anything ABOVE it.
     /// </summary>
     public unsafe bool bFloor
     {
@@ -103,7 +96,7 @@ public partial class ParticleModuleKillHeight : BmSDK.Engine.ParticleModuleKillB
     }
 
     /// <summary>
-    /// BoolProperty: bApplyPSysScale
+    /// If TRUE, take the particle systems scale into account
     /// </summary>
     public unsafe bool bApplyPSysScale
     {

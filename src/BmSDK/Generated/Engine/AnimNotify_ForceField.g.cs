@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: AnimNotify_ForceField<br/>
-/// (size = 68)
-/// (flags = 142618770)
-/// </summary>
 public partial class AnimNotify_ForceField : BmSDK.Engine.AnimNotify, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class AnimNotify_ForceField : BmSDK.Engine.AnimNotify, BmSDK.IGam
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ComponentProperty: ForceFieldComponent
+    /// Type of Forcefield
     /// </summary>
     public unsafe BmSDK.Engine.NxForceFieldComponent ForceFieldComponent
     {
@@ -88,7 +80,7 @@ public partial class AnimNotify_ForceField : BmSDK.Engine.AnimNotify, BmSDK.IGam
     }
 
     /// <summary>
-    /// BoolProperty: bAttach
+    /// If this ForceField system should be attached to the location.
     /// </summary>
     public unsafe bool bAttach
     {
@@ -97,7 +89,7 @@ public partial class AnimNotify_ForceField : BmSDK.Engine.AnimNotify, BmSDK.IGam
     }
 
     /// <summary>
-    /// NameProperty: SocketName
+    /// The socketname in which to attach the ForceField. Looks for a socket name first then bone name
     /// </summary>
     public unsafe BmSDK.FName SocketName
     {
@@ -106,7 +98,7 @@ public partial class AnimNotify_ForceField : BmSDK.Engine.AnimNotify, BmSDK.IGam
     }
 
     /// <summary>
-    /// NameProperty: BoneName
+    /// The bone name in which to attach the ForceField. Looks for a socket name first then bone name
     /// </summary>
     public unsafe BmSDK.FName BoneName
     {

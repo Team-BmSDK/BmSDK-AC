@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSwingingDirectorCamera<br/>
-/// (size = 940)
-/// (flags = 10486290)
-/// </summary>
 public partial class RSwingingDirectorCamera : BmSDK.BmGame.RLineLauncherDirectorCamera, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

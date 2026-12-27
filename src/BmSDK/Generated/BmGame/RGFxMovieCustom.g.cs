@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RGFxMovieCustom<br/>
-/// (size = 496)
-/// (flags = 18)
-/// </summary>
 public partial class RGFxMovieCustom : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RGFxMovieCustom : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_OnClosed;
-    /// <summary>
-    /// Function: OnClosed
-    /// </summary>
     public unsafe virtual void OnClosed()
     {
         if (__fn_OnClosed?.IsValid != true) __fn_OnClosed = this.FindFunction("OnClosed", true);
@@ -92,9 +81,6 @@ public partial class RGFxMovieCustom : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_OnTick;
-    /// <summary>
-    /// Function: OnTick
-    /// </summary>
     public unsafe virtual void OnTick()
     {
         if (__name_OnTick.Index == 0) __name_OnTick = new("OnTick");
@@ -105,9 +91,6 @@ public partial class RGFxMovieCustom : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_OnOutroClose;
-    /// <summary>
-    /// Function: OnOutroClose
-    /// </summary>
     public unsafe override void OnOutroClose()
     {
         if (__name_OnOutroClose.Index == 0) __name_OnOutroClose = new("OnOutroClose");

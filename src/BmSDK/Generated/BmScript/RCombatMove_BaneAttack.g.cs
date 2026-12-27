@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// ABSTRACT Class: RCombatMove_BaneAttack<br/>
-/// (size = 484)
-/// (flags = 8388627)
-/// </summary>
 public partial class RCombatMove_BaneAttack : BmSDK.BmGame.RCombatMove, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RCombatMove_BaneAttack : BmSDK.BmGame.RCombatMove, BmSDK.IG
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ExitMove;
-    /// <summary>
-    /// Function: ExitMove
-    /// </summary>
     public unsafe override void ExitMove()
     {
         if (__name_ExitMove.Index == 0) __name_ExitMove = new("ExitMove");
@@ -87,9 +76,6 @@ public partial class RCombatMove_BaneAttack : BmSDK.BmGame.RCombatMove, BmSDK.IG
     }
 
     private static BmSDK.FName __name_DamageCollisionBetween;
-    /// <summary>
-    /// Function: DamageCollisionBetween
-    /// </summary>
     public unsafe override void DamageCollisionBetween(BmSDK.BmGame.RPawnCombat Pawn1, BmSDK.BmGame.RPawnCombat Pawn2, System.Numerics.Vector3 DamageDir)
     {
         if (__name_DamageCollisionBetween.Index == 0) __name_DamageCollisionBetween = new("DamageCollisionBetween");
@@ -103,9 +89,6 @@ public partial class RCombatMove_BaneAttack : BmSDK.BmGame.RCombatMove, BmSDK.IG
     }
 
     private static BmSDK.FName __name_DamagePawn;
-    /// <summary>
-    /// Function: DamagePawn
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RPawnCombat.DamageResult DamagePawn(BmSDK.BmGame.RPawnCombat DamageReceiver)
     {
         if (__name_DamagePawn.Index == 0) __name_DamagePawn = new("DamagePawn");
@@ -117,9 +100,6 @@ public partial class RCombatMove_BaneAttack : BmSDK.BmGame.RCombatMove, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_DeactivateCollision;
-    /// <summary>
-    /// Function: DeactivateCollision
-    /// </summary>
     public unsafe virtual void DeactivateCollision()
     {
         if (__fn_DeactivateCollision?.IsValid != true) __fn_DeactivateCollision = this.FindFunction("DeactivateCollision", true);
@@ -130,9 +110,6 @@ public partial class RCombatMove_BaneAttack : BmSDK.BmGame.RCombatMove, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_ActivateCollisionChest;
-    /// <summary>
-    /// Function: ActivateCollisionChest
-    /// </summary>
     public unsafe virtual void ActivateCollisionChest()
     {
         if (__fn_ActivateCollisionChest?.IsValid != true) __fn_ActivateCollisionChest = this.FindFunction("ActivateCollisionChest", true);
@@ -143,9 +120,6 @@ public partial class RCombatMove_BaneAttack : BmSDK.BmGame.RCombatMove, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_ActivateCollisionLeft;
-    /// <summary>
-    /// Function: ActivateCollisionLeft
-    /// </summary>
     public unsafe virtual void ActivateCollisionLeft()
     {
         if (__fn_ActivateCollisionLeft?.IsValid != true) __fn_ActivateCollisionLeft = this.FindFunction("ActivateCollisionLeft", true);
@@ -156,9 +130,6 @@ public partial class RCombatMove_BaneAttack : BmSDK.BmGame.RCombatMove, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_ActivateCollisionRight;
-    /// <summary>
-    /// Function: ActivateCollisionRight
-    /// </summary>
     public unsafe virtual void ActivateCollisionRight()
     {
         if (__fn_ActivateCollisionRight?.IsValid != true) __fn_ActivateCollisionRight = this.FindFunction("ActivateCollisionRight", true);
@@ -168,27 +139,18 @@ public partial class RCombatMove_BaneAttack : BmSDK.BmGame.RCombatMove, BmSDK.IG
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: Bane
-    /// </summary>
     public unsafe BmSDK.BmScript.RPawnVillainBane Bane
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RPawnVillainBane>(Ptr + 464); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 464); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Target
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnVillain Target
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnVillain>(Ptr + 468); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 468); }
     }
 
-    /// <summary>
-    /// ArrayProperty: HitTargets
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RPawnCombat> HitTargets
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RPawnCombat>>(Ptr + 472); }

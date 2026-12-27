@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RDebugCameraHUD<br/>
-/// (size = 1076)
-/// (flags = 8388638)
-/// </summary>
 public partial class RDebugCameraHUD : BmSDK.Engine.HUD, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RDebugCameraHUD : BmSDK.Engine.HUD, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_DrawHUD;
-    /// <summary>
-    /// Function: DrawHUD
-    /// </summary>
     public unsafe override void DrawHUD()
     {
         if (__name_DrawHUD.Index == 0) __name_DrawHUD = new("DrawHUD");
@@ -92,9 +81,6 @@ public partial class RDebugCameraHUD : BmSDK.Engine.HUD, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PostRender;
-    /// <summary>
-    /// Function: PostRender
-    /// </summary>
     public unsafe override void PostRender()
     {
         if (__name_PostRender.Index == 0) __name_PostRender = new("PostRender");

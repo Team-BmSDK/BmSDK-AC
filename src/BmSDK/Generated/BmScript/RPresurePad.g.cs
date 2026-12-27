@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RPresurePad<br/>
-/// (size = 448)
-/// (flags = 8389138)
-/// </summary>
 public partial class RPresurePad : BmSDK.BmGame.RPresurePadBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPresurePad : BmSDK.BmGame.RPresurePadBase, BmSDK.IGameObje
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_OnTogglePressurePad;
-    /// <summary>
-    /// Function: OnTogglePressurePad
-    /// </summary>
     public unsafe virtual void OnTogglePressurePad(BmSDK.BmScript.RSeqAct_TogglePressurePad ToggleAction)
     {
         if (__fn_OnTogglePressurePad?.IsValid != true) __fn_OnTogglePressurePad = this.FindFunction("OnTogglePressurePad", true);
@@ -93,9 +82,6 @@ public partial class RPresurePad : BmSDK.BmGame.RPresurePadBase, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -107,9 +93,6 @@ public partial class RPresurePad : BmSDK.BmGame.RPresurePadBase, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_OnToggle;
-    /// <summary>
-    /// Function: OnToggle
-    /// </summary>
     public unsafe virtual void OnToggle(BmSDK.Engine.SeqAct_Toggle Action)
     {
         if (__fn_OnToggle?.IsValid != true) __fn_OnToggle = this.FindFunction("OnToggle", true);
@@ -121,9 +104,6 @@ public partial class RPresurePad : BmSDK.BmGame.RPresurePadBase, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_Detach;
-    /// <summary>
-    /// Function: Detach
-    /// </summary>
     public unsafe override void Detach(BmSDK.Engine.Actor Other)
     {
         if (__name_Detach.Index == 0) __name_Detach = new("Detach");
@@ -135,9 +115,6 @@ public partial class RPresurePad : BmSDK.BmGame.RPresurePadBase, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_Attach;
-    /// <summary>
-    /// Function: Attach
-    /// </summary>
     public unsafe override void Attach(BmSDK.Engine.Actor Other)
     {
         if (__name_Attach.Index == 0) __name_Attach = new("Attach");
@@ -149,9 +126,6 @@ public partial class RPresurePad : BmSDK.BmGame.RPresurePadBase, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_KismetDeactivate;
-    /// <summary>
-    /// Function: KismetDeactivate
-    /// </summary>
     public unsafe virtual void KismetDeactivate()
     {
         if (__fn_KismetDeactivate?.IsValid != true) __fn_KismetDeactivate = this.FindFunction("KismetDeactivate", true);
@@ -162,9 +136,6 @@ public partial class RPresurePad : BmSDK.BmGame.RPresurePadBase, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_DeactivatePressurePad;
-    /// <summary>
-    /// Function: DeactivatePressurePad
-    /// </summary>
     public unsafe virtual void DeactivatePressurePad(bool bSilent = default)
     {
         if (__name_DeactivatePressurePad.Index == 0) __name_DeactivatePressurePad = new("DeactivatePressurePad");
@@ -176,9 +147,6 @@ public partial class RPresurePad : BmSDK.BmGame.RPresurePadBase, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_ActivatePressurePad;
-    /// <summary>
-    /// Function: ActivatePressurePad
-    /// </summary>
     public unsafe virtual void ActivatePressurePad()
     {
         if (__fn_ActivatePressurePad?.IsValid != true) __fn_ActivatePressurePad = this.FindFunction("ActivatePressurePad", true);
@@ -189,9 +157,6 @@ public partial class RPresurePad : BmSDK.BmGame.RPresurePadBase, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -201,72 +166,48 @@ public partial class RPresurePad : BmSDK.BmGame.RPresurePadBase, BmSDK.IGameObje
         return;
     }
 
-    /// <summary>
-    /// ComponentProperty: BaseMesh
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent BaseMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMeshComponent>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// ComponentProperty: PadMesh
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent PadMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMeshComponent>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// BoolProperty: BadPressurePad
-    /// </summary>
     public unsafe bool BadPressurePad
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 436) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 436); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 436); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDeactivateWhenPlayerTouchesGround
-    /// </summary>
     public unsafe bool bDeactivateWhenPlayerTouchesGround
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 436) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 436); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 436); }
     }
 
-    /// <summary>
-    /// BoolProperty: bActive
-    /// </summary>
     public unsafe bool bActive
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 436) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 436); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 436); }
     }
 
-    /// <summary>
-    /// BoolProperty: bTurnedOff
-    /// </summary>
     public unsafe bool bTurnedOff
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 436) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 436); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 436); }
     }
 
-    /// <summary>
-    /// ComponentProperty: InteractionComponent
-    /// </summary>
     public unsafe BmSDK.Engine.RInteractionComponent InteractionComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RInteractionComponent>(Ptr + 440); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 440); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ActivePads
-    /// </summary>
     public unsafe BmSDK.Engine.RInteractionClass ActivePads
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RInteractionClass>(Ptr + 444); }

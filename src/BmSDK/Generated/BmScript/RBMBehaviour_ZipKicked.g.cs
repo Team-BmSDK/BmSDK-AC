@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMBehaviour_ZipKicked<br/>
-/// (size = 716)
-/// (flags = 8396818)
-/// </summary>
 public partial class RBMBehaviour_ZipKicked : BmSDK.BmGame.RBMBehaviour_BatClawed, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMBehaviour_ZipKicked : BmSDK.BmGame.RBMBehaviour_BatClawe
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_BumpedIntoPlayer;
-    /// <summary>
-    /// Function: BumpedIntoPlayer
-    /// </summary>
     public unsafe override void BumpedIntoPlayer()
     {
         if (__name_BumpedIntoPlayer.Index == 0) __name_BumpedIntoPlayer = new("BumpedIntoPlayer");

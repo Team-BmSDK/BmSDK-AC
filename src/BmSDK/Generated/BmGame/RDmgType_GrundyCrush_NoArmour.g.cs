@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RDmgType_GrundyCrush_NoArmour<br/>
-/// (size = 120)
-/// (flags = 18)
-/// </summary>
 public partial class RDmgType_GrundyCrush_NoArmour : BmSDK.BmGame.RDmgType_GrundyCrush, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: ROnlineStatsWrite<br/>
-/// (size = 120)
-/// (flags = 50)
-/// </summary>
 public partial class ROnlineStatsWrite : BmSDK.Engine.OnlineStatsWrite, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class ROnlineStatsWrite : BmSDK.Engine.OnlineStatsWrite, BmSDK.IG
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_CopyAndWriteAllStats;
-    /// <summary>
-    /// Function: CopyAndWriteAllStats
-    /// </summary>
     public unsafe virtual void CopyAndWriteAllStats(BmSDK.BmGame.RPlayerController PC, BmSDK.Engine.OnlineSubsystem.FUniqueNetId UniqId, BmSDK.Engine.PlayerReplicationInfo PRI, BmSDK.Engine.OnlineStatsInterface StatsInterface)
     {
         if (__fn_CopyAndWriteAllStats?.IsValid != true) __fn_CopyAndWriteAllStats = this.FindFunction("CopyAndWriteAllStats", true);
@@ -96,9 +85,6 @@ public partial class ROnlineStatsWrite : BmSDK.Engine.OnlineStatsWrite, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_CopyAllStats;
-    /// <summary>
-    /// Function: CopyAllStats
-    /// </summary>
     public unsafe virtual bool CopyAllStats(BmSDK.BmGame.RPlayerController PC, BmSDK.Engine.PlayerReplicationInfo PRI)
     {
         if (__fn_CopyAllStats?.IsValid != true) __fn_CopyAllStats = this.FindFunction("CopyAllStats", true);

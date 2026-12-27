@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionDecodeMask<br/>
-/// (size = 193)
-/// (flags = 134226066)
-/// </summary>
 public partial class MaterialExpressionDecodeMask : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class MaterialExpressionDecodeMask : BmSDK.Engine.MaterialExpress
         where TComponent : class, Framework.IScriptComponent<MaterialExpressionDecodeMask>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// Enum: EDecodeBlendType
-    /// </summary>
     public enum EDecodeBlendType : byte
     {
         DECODE_Replace = 0,
@@ -88,24 +77,15 @@ public partial class MaterialExpressionDecodeMask : BmSDK.Engine.MaterialExpress
         DECODE_MAX = 2,
     }
 
-    /// <summary>
-    /// Struct: FWeightInput
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 40)]
     public partial record struct FWeightInput
     {
-        /// <summary>
-        /// StrProperty: WeightName
-        /// </summary>
         public unsafe BmSDK.FString WeightName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: Input
-        /// </summary>
         public unsafe BmSDK.Engine.MaterialExpression.FExpressionInput Input
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 12); }; }
@@ -113,45 +93,27 @@ public partial class MaterialExpressionDecodeMask : BmSDK.Engine.MaterialExpress
         }
     }
 
-    /// <summary>
-    /// IntProperty: StepSize
-    /// </summary>
     public unsafe int StepSize
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 92); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 92); }
     }
 
-    /// <summary>
-    /// ArrayProperty: Weight
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.MaterialExpressionDecodeMask.FWeightInput> Weight
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.MaterialExpressionDecodeMask.FWeightInput>>(Ptr + 96); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 96); }
     }
 
-    /// <summary>
-    /// StructProperty: Mask
-    /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput Mask
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 108);
 
-    /// <summary>
-    /// StructProperty: BlendFrom
-    /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput BlendFrom
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 136);
 
-    /// <summary>
-    /// StructProperty: BlendTo
-    /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput BlendTo
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 164);
 
-    /// <summary>
-    /// ByteProperty: DecodeBlendType
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialExpressionDecodeMask.EDecodeBlendType DecodeBlendType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialExpressionDecodeMask.EDecodeBlendType>(Ptr + 192); }

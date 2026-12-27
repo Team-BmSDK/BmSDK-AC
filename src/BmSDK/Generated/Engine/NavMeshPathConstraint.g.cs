@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: NavMeshPathConstraint<br/>
-/// (size = 64)
-/// (flags = 134217874)
-/// </summary>
 public partial class NavMeshPathConstraint : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class NavMeshPathConstraint : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_RestartPathFind;
-    /// <summary>
-    /// Function: RestartPathFind
-    /// </summary>
     public unsafe virtual void RestartPathFind()
     {
         if (__name_RestartPathFind.Index == 0) __name_RestartPathFind = new("RestartPathFind");
@@ -93,7 +82,7 @@ public partial class NavMeshPathConstraint : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_Recycle;
     /// <summary>
-    /// Function: Recycle
+    /// called when this object is about to be re-used from the cache
     /// </summary>
     public unsafe virtual void Recycle()
     {
@@ -105,7 +94,7 @@ public partial class NavMeshPathConstraint : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: NextConstraint
+    /// Next constraint in the list
     /// </summary>
     public unsafe BmSDK.Engine.NavMeshPathConstraint NextConstraint
     {
@@ -114,7 +103,7 @@ public partial class NavMeshPathConstraint : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: NumNodesProcessed
+    /// number of nodes this constraint has processed
     /// </summary>
     public unsafe int NumNodesProcessed
     {
@@ -123,7 +112,7 @@ public partial class NavMeshPathConstraint : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: NumThrownOutNodes
+    /// number of nodes this constraint has returned FALSE for
     /// </summary>
     public unsafe int NumThrownOutNodes
     {
@@ -132,7 +121,7 @@ public partial class NavMeshPathConstraint : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: AddedDirectCost
+    /// total cost added by this constraint to the saved *real* cost of nodes
     /// </summary>
     public unsafe float AddedDirectCost
     {
@@ -141,7 +130,7 @@ public partial class NavMeshPathConstraint : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: AddedHeuristicCost
+    /// total cost added by this constraint to the heuristic cost of nodes
     /// </summary>
     public unsafe float AddedHeuristicCost
     {

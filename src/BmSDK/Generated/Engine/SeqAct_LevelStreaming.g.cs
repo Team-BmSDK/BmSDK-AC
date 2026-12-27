@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SeqAct_LevelStreaming<br/>
-/// (size = 252)
-/// (flags = 134226066)
+/// Kismet action exposing loading and unloading of levels.
 /// </summary>
 public partial class SeqAct_LevelStreaming : BmSDK.Engine.SeqAct_LevelStreamingBase, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class SeqAct_LevelStreaming : BmSDK.Engine.SeqAct_LevelStreamingB
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ObjectProperty: Level
+    /// LevelStreaming object that is going to be loaded/ unloaded on request
     /// </summary>
     public unsafe BmSDK.Engine.LevelStreaming Level
     {
@@ -88,7 +83,7 @@ public partial class SeqAct_LevelStreaming : BmSDK.Engine.SeqAct_LevelStreamingB
     }
 
     /// <summary>
-    /// NameProperty: LevelName
+    /// LevelStreaming object name
     /// </summary>
     public unsafe BmSDK.FName LevelName
     {
@@ -96,18 +91,12 @@ public partial class SeqAct_LevelStreaming : BmSDK.Engine.SeqAct_LevelStreamingB
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 228); }
     }
 
-    /// <summary>
-    /// StrProperty: LevelNameAsString
-    /// </summary>
     public unsafe BmSDK.FString LevelNameAsString
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 236); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 236); }
     }
 
-    /// <summary>
-    /// BoolProperty: bStatusIsOk
-    /// </summary>
     public unsafe bool bStatusIsOk
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 248) & 1) != 0; }

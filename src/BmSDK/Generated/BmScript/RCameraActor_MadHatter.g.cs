@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RCameraActor_MadHatter<br/>
-/// (size = 864)
-/// (flags = 10486290)
-/// </summary>
 public partial class RCameraActor_MadHatter : BmSDK.BmGame.RCameraActor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

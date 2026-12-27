@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RLevelTransitionDoorMedical<br/>
-/// (size = 748)
-/// (flags = 8389138)
-/// </summary>
 public partial class RLevelTransitionDoorMedical : BmSDK.BmGame.RLevelTransitionDoorBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RLevelTransitionDoorMedical : BmSDK.BmGame.RLevelTransition
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_DetachVisibleComponents;
-    /// <summary>
-    /// Function: DetachVisibleComponents
-    /// </summary>
     public unsafe override void DetachVisibleComponents()
     {
         if (__name_DetachVisibleComponents.Index == 0) __name_DetachVisibleComponents = new("DetachVisibleComponents");
@@ -92,9 +81,6 @@ public partial class RLevelTransitionDoorMedical : BmSDK.BmGame.RLevelTransition
     }
 
     private static BmSDK.FName __name_AttachVisibleComponents;
-    /// <summary>
-    /// Function: AttachVisibleComponents
-    /// </summary>
     public unsafe override void AttachVisibleComponents()
     {
         if (__name_AttachVisibleComponents.Index == 0) __name_AttachVisibleComponents = new("AttachVisibleComponents");
@@ -104,9 +90,6 @@ public partial class RLevelTransitionDoorMedical : BmSDK.BmGame.RLevelTransition
         return;
     }
 
-    /// <summary>
-    /// ComponentProperty: FrameMesh
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent FrameMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMeshComponent>(Ptr + 744); }

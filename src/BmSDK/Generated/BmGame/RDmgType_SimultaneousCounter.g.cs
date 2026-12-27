@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RDmgType_SimultaneousCounter<br/>
-/// (size = 145)
-/// (flags = 134217874)
-/// </summary>
 public partial class RDmgType_SimultaneousCounter : BmSDK.BmGame.RDmgType_Strike, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,18 +70,12 @@ public partial class RDmgType_SimultaneousCounter : BmSDK.BmGame.RDmgType_Strike
         where TComponent : class, Framework.IScriptComponent<RDmgType_SimultaneousCounter>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// IntProperty: AlignmentPad
-    /// </summary>
     public unsafe int AlignmentPad
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 140); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 140); }
     }
 
-    /// <summary>
-    /// ByteProperty: CounterStrength
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnPlayerCombat.CounterStrength CounterStrength
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnPlayerCombat.CounterStrength>(Ptr + 144); }

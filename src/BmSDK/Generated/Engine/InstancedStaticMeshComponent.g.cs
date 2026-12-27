@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: InstancedStaticMeshComponent<br/>
-/// (size = 524)
-/// (flags = 2290094226)
-/// </summary>
 public partial class InstancedStaticMeshComponent : BmSDK.Engine.StaticMeshComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class InstancedStaticMeshComponent : BmSDK.Engine.StaticMeshCompo
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ArrayProperty: PerInstanceData
+    /// Deprecated array of instances, script serialized
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.InstancedStaticMeshComponent.FInstancedStaticMeshInstanceData> PerInstanceData
     {
@@ -88,7 +80,7 @@ public partial class InstancedStaticMeshComponent : BmSDK.Engine.StaticMeshCompo
     }
 
     /// <summary>
-    /// ArrayProperty: PerInstanceSMData
+    /// Array of instances, bulk serialized
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.InstancedStaticMeshComponent.FInstancedStaticMeshInstanceData> PerInstanceSMData
     {
@@ -97,7 +89,7 @@ public partial class InstancedStaticMeshComponent : BmSDK.Engine.StaticMeshCompo
     }
 
     /// <summary>
-    /// IntProperty: NumPendingLightmaps
+    /// Number of pending lightmaps still to be calculated (Apply()'d)
     /// </summary>
     public unsafe int NumPendingLightmaps
     {
@@ -106,7 +98,7 @@ public partial class InstancedStaticMeshComponent : BmSDK.Engine.StaticMeshCompo
     }
 
     /// <summary>
-    /// IntProperty: ComponentJoinKey
+    /// A key for deciding which components are compatible when joining components together after a lighting build. Will default to the staticmesh pointer when SetStaticMesh is called, so this must be set after calling SetStaticMesh on the component
     /// </summary>
     public unsafe int ComponentJoinKey
     {
@@ -115,7 +107,7 @@ public partial class InstancedStaticMeshComponent : BmSDK.Engine.StaticMeshCompo
     }
 
     /// <summary>
-    /// ArrayProperty: CachedMappings
+    /// The mappings for all the instances of this component
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.InstancedStaticMeshComponent.FInstancedStaticMeshMappingInfo> CachedMappings
     {
@@ -124,7 +116,7 @@ public partial class InstancedStaticMeshComponent : BmSDK.Engine.StaticMeshCompo
     }
 
     /// <summary>
-    /// IntProperty: InstancingRandomSeed
+    /// Value used to seed the random number stream that generates random numbers for each of this mesh's instances. The random number is stored in a buffer accessible to materials through the PerInstanceRandom expression. If this is set to zero (default), it will be populated automatically by the editor
     /// </summary>
     public unsafe int InstancingRandomSeed
     {
@@ -132,42 +124,27 @@ public partial class InstancedStaticMeshComponent : BmSDK.Engine.StaticMeshCompo
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 520); }
     }
 
-    /// <summary>
-    /// Struct: FInstancedStaticMeshMappingInfo
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FInstancedStaticMeshMappingInfo
     {
-        /// <summary>
-        /// StructProperty: Mapping
-        /// </summary>
         public unsafe System.IntPtr Mapping
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: LightMap
-        /// </summary>
         public unsafe System.IntPtr LightMap
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: LightmapTexture
-        /// </summary>
         public unsafe BmSDK.Engine.Texture2D LightmapTexture
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Texture2D>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: ShadowmapTexture
-        /// </summary>
         public unsafe BmSDK.Engine.ShadowMap2D ShadowmapTexture
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ShadowMap2D>(Ptr + 12); }; }
@@ -175,33 +152,21 @@ public partial class InstancedStaticMeshComponent : BmSDK.Engine.StaticMeshCompo
         }
     }
 
-    /// <summary>
-    /// Struct: FInstancedStaticMeshInstanceData
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 80)]
     public partial record struct FInstancedStaticMeshInstanceData
     {
-        /// <summary>
-        /// StructProperty: Transform
-        /// </summary>
         public unsafe BmSDK.GameObject.FMatrix Transform
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FMatrix>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: LightmapUVBias
-        /// </summary>
         public unsafe System.Numerics.Vector2 LightmapUVBias
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector2>(Ptr + 64); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 64); }; }
         }
 
-        /// <summary>
-        /// StructProperty: ShadowmapUVBias
-        /// </summary>
         public unsafe System.Numerics.Vector2 ShadowmapUVBias
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector2>(Ptr + 72); }; }

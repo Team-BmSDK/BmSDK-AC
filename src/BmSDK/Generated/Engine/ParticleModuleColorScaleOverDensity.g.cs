@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: ParticleModuleColorScaleOverDensity<br/>
-/// (size = 112)
-/// (flags = 142610578)
+/// Particle Module to scale color and alpha over density
 /// </summary>
 public partial class ParticleModuleColorScaleOverDensity : BmSDK.Engine.ParticleModuleColorBase, BmSDK.IGameObject
 {
@@ -79,13 +74,13 @@ public partial class ParticleModuleColorScaleOverDensity : BmSDK.Engine.Particle
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: ColorScaleOverDensity
+    /// The color to apply to the particle, as a function of the particle Density.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector ColorScaleOverDensity
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 56);
 
     /// <summary>
-    /// StructProperty: AlphaScaleOverDensity
+    /// The alpha to apply to the particle, as a function of the particle Density.
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat AlphaScaleOverDensity
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 84);

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MorphTargetSet<br/>
-/// (size = 72)
-/// (flags = 134217874)
-/// </summary>
 public partial class MorphTargetSet : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class MorphTargetSet : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ArrayProperty: Targets
+    /// Array of pointers to MorphTarget objects, containing vertex deformation information.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.MorphTarget> Targets
     {
@@ -88,7 +80,7 @@ public partial class MorphTargetSet : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: BaseSkelMesh
+    /// SkeletalMesh that this MorphTargetSet works on.
     /// </summary>
     public unsafe BmSDK.Engine.SkeletalMesh BaseSkelMesh
     {
@@ -97,7 +89,7 @@ public partial class MorphTargetSet : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: RawWedgePointIndices
+    /// morph mesh original wedge point indices for each LOD - used to remap
     /// </summary>
     public unsafe ref BmSDK.GameObject.FArray_Mirror RawWedgePointIndices
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FArray_Mirror>(Ptr + 60);

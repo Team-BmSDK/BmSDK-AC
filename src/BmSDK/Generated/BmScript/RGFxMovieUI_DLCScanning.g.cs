@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RGFxMovieUI_DLCScanning<br/>
-/// (size = 676)
-/// (flags = 18)
-/// </summary>
 public partial class RGFxMovieUI_DLCScanning : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RGFxMovieUI_DLCScanning : BmSDK.BmGame.RGFxMovieUI, BmSDK.I
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_OnBack;
-    /// <summary>
-    /// Function: OnBack
-    /// </summary>
     public unsafe override void OnBack()
     {
         if (__name_OnBack.Index == 0) __name_OnBack = new("OnBack");
@@ -92,9 +81,6 @@ public partial class RGFxMovieUI_DLCScanning : BmSDK.BmGame.RGFxMovieUI, BmSDK.I
     }
 
     private static BmSDK.FName __name_SetupScreenPrompts;
-    /// <summary>
-    /// Function: SetupScreenPrompts
-    /// </summary>
     public unsafe override void SetupScreenPrompts()
     {
         if (__name_SetupScreenPrompts.Index == 0) __name_SetupScreenPrompts = new("SetupScreenPrompts");
@@ -105,9 +91,6 @@ public partial class RGFxMovieUI_DLCScanning : BmSDK.BmGame.RGFxMovieUI, BmSDK.I
     }
 
     private static BmSDK.FName __name_PopupRequester_Callback;
-    /// <summary>
-    /// Function: PopupRequester_Callback
-    /// </summary>
     public unsafe override void PopupRequester_Callback(BmSDK.BmGame.RGFxMoviePopupRequester ThePopUpMsg, int ButtonId)
     {
         if (__name_PopupRequester_Callback.Index == 0) __name_PopupRequester_Callback = new("PopupRequester_Callback");
@@ -120,9 +103,6 @@ public partial class RGFxMovieUI_DLCScanning : BmSDK.BmGame.RGFxMovieUI, BmSDK.I
     }
 
     private static BmSDK.Function __fn_CheckForCorrupt;
-    /// <summary>
-    /// Function: CheckForCorrupt
-    /// </summary>
     public unsafe virtual bool CheckForCorrupt(BmSDK.FString inFlashCallback)
     {
         if (__fn_CheckForCorrupt?.IsValid != true) __fn_CheckForCorrupt = this.FindFunction("CheckForCorrupt", true);
@@ -134,9 +114,6 @@ public partial class RGFxMovieUI_DLCScanning : BmSDK.BmGame.RGFxMovieUI, BmSDK.I
     }
 
     private static BmSDK.FName __name_OnClosed;
-    /// <summary>
-    /// Function: OnClosed
-    /// </summary>
     public unsafe override void OnClosed()
     {
         if (__name_OnClosed.Index == 0) __name_OnClosed = new("OnClosed");
@@ -147,9 +124,6 @@ public partial class RGFxMovieUI_DLCScanning : BmSDK.BmGame.RGFxMovieUI, BmSDK.I
     }
 
     private static BmSDK.FName __name_RefreshDLCEnumComplete;
-    /// <summary>
-    /// Function: RefreshDLCEnumComplete
-    /// </summary>
     public unsafe override void RefreshDLCEnumComplete()
     {
         if (__name_RefreshDLCEnumComplete.Index == 0) __name_RefreshDLCEnumComplete = new("RefreshDLCEnumComplete");
@@ -160,9 +134,6 @@ public partial class RGFxMovieUI_DLCScanning : BmSDK.BmGame.RGFxMovieUI, BmSDK.I
     }
 
     private static BmSDK.FName __name_Init;
-    /// <summary>
-    /// Function: Init
-    /// </summary>
     public unsafe override void Init(BmSDK.Engine.LocalPlayer LocPlay = default)
     {
         if (__name_Init.Index == 0) __name_Init = new("Init");
@@ -173,18 +144,12 @@ public partial class RGFxMovieUI_DLCScanning : BmSDK.BmGame.RGFxMovieUI, BmSDK.I
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: ActivePopup
-    /// </summary>
     public unsafe BmSDK.BmGame.RGFxMoviePopupRequester ActivePopup
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RGFxMoviePopupRequester>(Ptr + 660); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 660); }
     }
 
-    /// <summary>
-    /// StrProperty: FlashCallback
-    /// </summary>
     public unsafe BmSDK.FString FlashCallback
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 664); }

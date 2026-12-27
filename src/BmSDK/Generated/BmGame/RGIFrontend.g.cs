@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RGIFrontend<br/>
-/// (size = 1468)
-/// (flags = 142606518)
-/// </summary>
 public partial class RGIFrontend : BmSDK.BmGame.RGameInfo, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,51 +70,33 @@ public partial class RGIFrontend : BmSDK.BmGame.RGameInfo, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RGIFrontend>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ArrayProperty: TheCharacterList
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RGIFrontend.FCharacterItem> TheCharacterList
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RGIFrontend.FCharacterItem>>(Ptr + 1456); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1456); }
     }
 
-    /// <summary>
-    /// Struct: FCharacterItem
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 32)]
     public partial record struct FCharacterItem
     {
-        /// <summary>
-        /// ByteProperty: Character
-        /// </summary>
         public unsafe BmSDK.BmGame.RPersistentData.ECharacterViewer Character
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPersistentData.ECharacterViewer>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StrProperty: Start
-        /// </summary>
         public unsafe BmSDK.FString Start
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// StrProperty: NameRef
-        /// </summary>
         public unsafe BmSDK.FString NameRef
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 16); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bLoadPackage
-        /// </summary>
         public unsafe bool bLoadPackage
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 28) & 1) != 0; }; }

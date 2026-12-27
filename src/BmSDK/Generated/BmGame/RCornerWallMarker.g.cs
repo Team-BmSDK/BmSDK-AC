@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCornerWallMarker<br/>
-/// (size = 500)
-/// (flags = 142606994)
-/// </summary>
 public partial class RCornerWallMarker : BmSDK.BmGame.RCornerWallMarkerBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCornerWallMarker : BmSDK.BmGame.RCornerWallMarkerBase, BmS
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetAmbushDir;
-    /// <summary>
-    /// Function: GetAmbushDir
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RCornerPointBase.AmbushDir GetAmbushDir(BmSDK.BmGame.RCornerWallMarker AmbushEnd)
     {
         if (__fn_GetAmbushDir?.IsValid != true) __fn_GetAmbushDir = this.FindFunction("GetAmbushDir", true);
@@ -93,9 +82,6 @@ public partial class RCornerWallMarker : BmSDK.BmGame.RCornerWallMarkerBase, BmS
     }
 
     private static BmSDK.Function __fn_Unlock;
-    /// <summary>
-    /// Function: Unlock
-    /// </summary>
     public unsafe virtual void Unlock(BmSDK.BmGame.RBMAIController Unlocker)
     {
         if (__fn_Unlock?.IsValid != true) __fn_Unlock = this.FindFunction("Unlock", true);
@@ -107,9 +93,6 @@ public partial class RCornerWallMarker : BmSDK.BmGame.RCornerWallMarkerBase, BmS
     }
 
     private static BmSDK.Function __fn_Lock;
-    /// <summary>
-    /// Function: Lock
-    /// </summary>
     public unsafe virtual void Lock(BmSDK.BmGame.RBMAIController NewLockee)
     {
         if (__fn_Lock?.IsValid != true) __fn_Lock = this.FindFunction("Lock", true);
@@ -121,9 +104,6 @@ public partial class RCornerWallMarker : BmSDK.BmGame.RCornerWallMarkerBase, BmS
     }
 
     private static BmSDK.Function __fn_CanLock;
-    /// <summary>
-    /// Function: CanLock
-    /// </summary>
     public unsafe virtual bool CanLock(BmSDK.BmGame.RBMAIController TestLockedBy, out System.Numerics.Vector3 PredictedLockPoint)
     {
         if (__fn_CanLock?.IsValid != true) __fn_CanLock = this.FindFunction("CanLock", true);
@@ -135,45 +115,30 @@ public partial class RCornerWallMarker : BmSDK.BmGame.RCornerWallMarkerBase, BmS
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 16);
     }
 
-    /// <summary>
-    /// ComponentProperty: SpriteComponentTwoWay
-    /// </summary>
     public unsafe BmSDK.Engine.SpriteComponent SpriteComponentTwoWay
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SpriteComponent>(Ptr + 480); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 480); }
     }
 
-    /// <summary>
-    /// ComponentProperty: SpriteComponentOneWay
-    /// </summary>
     public unsafe BmSDK.Engine.SpriteComponent SpriteComponentOneWay
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SpriteComponent>(Ptr + 484); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 484); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Next
-    /// </summary>
     public unsafe BmSDK.BmGame.RCornerWallMarker Next
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RCornerWallMarker>(Ptr + 488); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 488); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Prev
-    /// </summary>
     public unsafe BmSDK.BmGame.RCornerWallMarker Prev
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RCornerWallMarker>(Ptr + 492); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 492); }
     }
 
-    /// <summary>
-    /// BoolProperty: bLinked
-    /// </summary>
     public unsafe bool bLinked
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 496) & 1) != 0; }

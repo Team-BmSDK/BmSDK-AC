@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSpecialMoveConfig_RobinPlaceStickyBomb<br/>
-/// (size = 396)
-/// (flags = 4114)
-/// </summary>
 public partial class RSpecialMoveConfig_RobinPlaceStickyBomb : BmSDK.BmGame.RSpecialMoveConfig_RelativeAnimMove, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,63 +70,42 @@ public partial class RSpecialMoveConfig_RobinPlaceStickyBomb : BmSDK.BmGame.RSpe
         where TComponent : class, Framework.IScriptComponent<RSpecialMoveConfig_RobinPlaceStickyBomb>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// NameProperty: CrouchedAnim
-    /// </summary>
     public unsafe BmSDK.FName CrouchedAnim
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 348); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 348); }
     }
 
-    /// <summary>
-    /// NameProperty: StandingAnim
-    /// </summary>
     public unsafe BmSDK.FName StandingAnim
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 356); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 356); }
     }
 
-    /// <summary>
-    /// ObjectProperty: VictimAnimSet
-    /// </summary>
     public unsafe BmSDK.Engine.AnimSet VictimAnimSet
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(Ptr + 364); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 364); }
     }
 
-    /// <summary>
-    /// NameProperty: VictimAnim
-    /// </summary>
     public unsafe BmSDK.FName VictimAnim
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 368); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 368); }
     }
 
-    /// <summary>
-    /// ObjectProperty: VictimAnimSetLieutenant
-    /// </summary>
     public unsafe BmSDK.Engine.AnimSet VictimAnimSetLieutenant
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(Ptr + 376); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 376); }
     }
 
-    /// <summary>
-    /// ObjectProperty: VictimAnimSetVenom
-    /// </summary>
     public unsafe BmSDK.Engine.AnimSet VictimAnimSetVenom
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(Ptr + 380); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 380); }
     }
 
-    /// <summary>
-    /// StructProperty: RotationOffset
-    /// </summary>
     public unsafe ref BmSDK.Rotator RotationOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 384);
 }

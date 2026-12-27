@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAEC_Search_Sub_CornerLead<br/>
-/// (size = 524)
-/// (flags = 8388626)
-/// </summary>
 public partial class RAEC_Search_Sub_CornerLead : BmSDK.BmGame.RAEC_Sub_Formation, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RAEC_Search_Sub_CornerLead : BmSDK.BmGame.RAEC_Sub_Formatio
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_IsPlayerBehind;
-    /// <summary>
-    /// Function: IsPlayerBehind
-    /// </summary>
     public unsafe virtual bool IsPlayerBehind()
     {
         if (__fn_IsPlayerBehind?.IsValid != true) __fn_IsPlayerBehind = this.FindFunction("IsPlayerBehind", true);
@@ -92,9 +81,6 @@ public partial class RAEC_Search_Sub_CornerLead : BmSDK.BmGame.RAEC_Sub_Formatio
     }
 
     private static BmSDK.Function __fn_IsThugVisibleFromCornerEndNavCheck;
-    /// <summary>
-    /// Function: IsThugVisibleFromCornerEndNavCheck
-    /// </summary>
     public unsafe virtual bool IsThugVisibleFromCornerEndNavCheck()
     {
         if (__fn_IsThugVisibleFromCornerEndNavCheck?.IsValid != true) __fn_IsThugVisibleFromCornerEndNavCheck = this.FindFunction("IsThugVisibleFromCornerEndNavCheck", true);
@@ -105,9 +91,6 @@ public partial class RAEC_Search_Sub_CornerLead : BmSDK.BmGame.RAEC_Sub_Formatio
     }
 
     private static BmSDK.Function __fn_StartFromSearch;
-    /// <summary>
-    /// Function: StartFromSearch
-    /// </summary>
     public unsafe virtual void StartFromSearch(BmSDK.BmGame.RBMAIController NewCon, BmSDK.BmGame.RAEC_Search_Sub.FRestoreSearchState OldSearchState, BmSDK.BmGame.RCornerWallMarker NewStartCorner, BmSDK.BmGame.RCornerWallMarker NewEndCorner)
     {
         if (__fn_StartFromSearch?.IsValid != true) __fn_StartFromSearch = this.FindFunction("StartFromSearch", true);
@@ -122,9 +105,6 @@ public partial class RAEC_Search_Sub_CornerLead : BmSDK.BmGame.RAEC_Sub_Formatio
     }
 
     private static BmSDK.FName __name_NotifyEvent;
-    /// <summary>
-    /// Function: NotifyEvent
-    /// </summary>
     public unsafe override void NotifyEvent(BmSDK.BmGame.RBMAIController EventCon, BmSDK.BmGame.RBMAIAction NotifyAction, BmSDK.FString EventType)
     {
         if (__name_NotifyEvent.Index == 0) __name_NotifyEvent = new("NotifyEvent");
@@ -138,9 +118,6 @@ public partial class RAEC_Search_Sub_CornerLead : BmSDK.BmGame.RAEC_Sub_Formatio
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -152,9 +129,6 @@ public partial class RAEC_Search_Sub_CornerLead : BmSDK.BmGame.RAEC_Sub_Formatio
     }
 
     private static BmSDK.FName __name_VillainStolen;
-    /// <summary>
-    /// Function: VillainStolen
-    /// </summary>
     public unsafe override void VillainStolen(BmSDK.BmGame.RBMAIController Stolen)
     {
         if (__name_VillainStolen.Index == 0) __name_VillainStolen = new("VillainStolen");
@@ -165,69 +139,45 @@ public partial class RAEC_Search_Sub_CornerLead : BmSDK.BmGame.RAEC_Sub_Formatio
         return;
     }
 
-    /// <summary>
-    /// StructProperty: SearchState
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAEC_Search_Sub.FRestoreSearchState SearchState
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAEC_Search_Sub.FRestoreSearchState>(Ptr + 472);
 
-    /// <summary>
-    /// ObjectProperty: StartCorner
-    /// </summary>
     public unsafe BmSDK.BmGame.RCornerWallMarker StartCorner
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RCornerWallMarker>(Ptr + 500); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 500); }
     }
 
-    /// <summary>
-    /// ObjectProperty: EndCorner
-    /// </summary>
     public unsafe BmSDK.BmGame.RCornerWallMarker EndCorner
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RCornerWallMarker>(Ptr + 504); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 504); }
     }
 
-    /// <summary>
-    /// ObjectProperty: OutAction
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMAIAction_NervousCorner_Out OutAction
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMAIAction_NervousCorner_Out>(Ptr + 508); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 508); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAtCorner
-    /// </summary>
     public unsafe bool bAtCorner
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 512) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 512); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 512); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCancelledAggressive
-    /// </summary>
     public unsafe bool bCancelledAggressive
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 512) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 512); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 512); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PawnPlayer
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnPlayer PawnPlayer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnPlayer>(Ptr + 516); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 516); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ReplyController
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMAIController ReplyController
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMAIController>(Ptr + 520); }

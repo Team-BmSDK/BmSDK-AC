@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: Admin<br/>
-/// (size = 1424)
-/// (flags = 8388630)
-/// </summary>
 public partial class Admin : BmSDK.Engine.PlayerController, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class Admin : BmSDK.Engine.PlayerController, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_ServerSwitch;
-    /// <summary>
-    /// Function: ServerSwitch
-    /// </summary>
     public unsafe virtual void ServerSwitch(BmSDK.FString URL)
     {
         if (__fn_ServerSwitch?.IsValid != true) __fn_ServerSwitch = this.FindFunction("ServerSwitch", true);
@@ -93,9 +82,6 @@ public partial class Admin : BmSDK.Engine.PlayerController, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Switch;
-    /// <summary>
-    /// Function: Switch
-    /// </summary>
     public unsafe virtual void Switch(BmSDK.FString URL)
     {
         if (__fn_Switch?.IsValid != true) __fn_Switch = this.FindFunction("Switch", true);
@@ -107,9 +93,6 @@ public partial class Admin : BmSDK.Engine.PlayerController, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ServerRestartMap;
-    /// <summary>
-    /// Function: ServerRestartMap
-    /// </summary>
     public unsafe virtual void ServerRestartMap()
     {
         if (__fn_ServerRestartMap?.IsValid != true) __fn_ServerRestartMap = this.FindFunction("ServerRestartMap", true);
@@ -120,9 +103,6 @@ public partial class Admin : BmSDK.Engine.PlayerController, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_RestartMap;
-    /// <summary>
-    /// Function: RestartMap
-    /// </summary>
     public unsafe virtual void RestartMap()
     {
         if (__fn_RestartMap?.IsValid != true) __fn_RestartMap = this.FindFunction("RestartMap", true);
@@ -133,9 +113,6 @@ public partial class Admin : BmSDK.Engine.PlayerController, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_PlayerList;
-    /// <summary>
-    /// Function: PlayerList
-    /// </summary>
     public unsafe virtual void PlayerList()
     {
         if (__fn_PlayerList?.IsValid != true) __fn_PlayerList = this.FindFunction("PlayerList", true);
@@ -146,9 +123,6 @@ public partial class Admin : BmSDK.Engine.PlayerController, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ServerKick;
-    /// <summary>
-    /// Function: ServerKick
-    /// </summary>
     public unsafe virtual void ServerKick(BmSDK.FString S)
     {
         if (__fn_ServerKick?.IsValid != true) __fn_ServerKick = this.FindFunction("ServerKick", true);
@@ -160,9 +134,6 @@ public partial class Admin : BmSDK.Engine.PlayerController, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Kick;
-    /// <summary>
-    /// Function: Kick
-    /// </summary>
     public unsafe virtual void Kick(BmSDK.FString S)
     {
         if (__fn_Kick?.IsValid != true) __fn_Kick = this.FindFunction("Kick", true);
@@ -174,9 +145,6 @@ public partial class Admin : BmSDK.Engine.PlayerController, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ServerKickBan;
-    /// <summary>
-    /// Function: ServerKickBan
-    /// </summary>
     public unsafe virtual void ServerKickBan(BmSDK.FString S)
     {
         if (__fn_ServerKickBan?.IsValid != true) __fn_ServerKickBan = this.FindFunction("ServerKickBan", true);
@@ -188,9 +156,6 @@ public partial class Admin : BmSDK.Engine.PlayerController, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_KickBan;
-    /// <summary>
-    /// Function: KickBan
-    /// </summary>
     public unsafe virtual void KickBan(BmSDK.FString S)
     {
         if (__fn_KickBan?.IsValid != true) __fn_KickBan = this.FindFunction("KickBan", true);
@@ -202,9 +167,6 @@ public partial class Admin : BmSDK.Engine.PlayerController, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ServerAdmin;
-    /// <summary>
-    /// Function: ServerAdmin
-    /// </summary>
     public unsafe virtual void ServerAdmin(BmSDK.FString CommandLine)
     {
         if (__fn_ServerAdmin?.IsValid != true) __fn_ServerAdmin = this.FindFunction("ServerAdmin", true);
@@ -217,7 +179,7 @@ public partial class Admin : BmSDK.Engine.PlayerController, BmSDK.IGameObject
 
     private static BmSDK.Function __fn__Admin;
     /// <summary>
-    /// Function: Admin
+    /// Execute an administrative console command on the server.
     /// </summary>
     public unsafe virtual void _Admin(BmSDK.FString CommandLine)
     {
@@ -230,9 +192,6 @@ public partial class Admin : BmSDK.Engine.PlayerController, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");

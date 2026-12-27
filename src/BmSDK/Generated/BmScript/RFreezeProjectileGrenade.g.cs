@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RFreezeProjectileGrenade<br/>
-/// (size = 584)
-/// (flags = 8388626)
-/// </summary>
 public partial class RFreezeProjectileGrenade : BmSDK.BmScript.RFreezeProjectileExploding, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RFreezeProjectileGrenade : BmSDK.BmScript.RFreezeProjectile
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -92,9 +81,6 @@ public partial class RFreezeProjectileGrenade : BmSDK.BmScript.RFreezeProjectile
     }
 
     private static BmSDK.FName __name_Touch;
-    /// <summary>
-    /// Function: Touch
-    /// </summary>
     public unsafe override void Touch(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
         if (__name_Touch.Index == 0) __name_Touch = new("Touch");
@@ -109,9 +95,6 @@ public partial class RFreezeProjectileGrenade : BmSDK.BmScript.RFreezeProjectile
     }
 
     private static BmSDK.Function __fn_SetTarget;
-    /// <summary>
-    /// Function: SetTarget
-    /// </summary>
     public unsafe virtual void SetTarget(System.Numerics.Vector3 TargetPosition)
     {
         if (__fn_SetTarget?.IsValid != true) __fn_SetTarget = this.FindFunction("SetTarget", true);
@@ -123,9 +106,6 @@ public partial class RFreezeProjectileGrenade : BmSDK.BmScript.RFreezeProjectile
     }
 
     private static BmSDK.Function __fn_GetGrenadeVelocity;
-    /// <summary>
-    /// Function: GetGrenadeVelocity
-    /// </summary>
     public unsafe static System.Numerics.Vector3 GetGrenadeVelocity(System.Numerics.Vector3 Origin, System.Numerics.Vector3 Target, out float EstimatedTimeToTarget)
     {
         if (__fn_GetGrenadeVelocity?.IsValid != true) __fn_GetGrenadeVelocity = StaticClass().DefaultObject.FindFunction("GetGrenadeVelocity", true);
@@ -139,9 +119,6 @@ public partial class RFreezeProjectileGrenade : BmSDK.BmScript.RFreezeProjectile
     }
 
     private static BmSDK.FName __name_Explode;
-    /// <summary>
-    /// Function: Explode
-    /// </summary>
     public unsafe override void Explode(System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
         if (__name_Explode.Index == 0) __name_Explode = new("Explode");
@@ -154,9 +131,6 @@ public partial class RFreezeProjectileGrenade : BmSDK.BmScript.RFreezeProjectile
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -167,45 +141,27 @@ public partial class RFreezeProjectileGrenade : BmSDK.BmScript.RFreezeProjectile
         return;
     }
 
-    /// <summary>
-    /// StructProperty: vInitialPosition
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 vInitialPosition
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 536);
 
-    /// <summary>
-    /// FloatProperty: fTimeUsed
-    /// </summary>
     public unsafe float fTimeUsed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 548); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 548); }
     }
 
-    /// <summary>
-    /// StructProperty: vInitialVelocity
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 vInitialVelocity
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 552);
 
-    /// <summary>
-    /// StructProperty: vPreviousLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 vPreviousLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 564);
 
-    /// <summary>
-    /// ComponentProperty: FreezeGrenadeTrail
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystemComponent FreezeGrenadeTrail
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystemComponent>(Ptr + 576); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 576); }
     }
 
-    /// <summary>
-    /// FloatProperty: fEstimatedTime
-    /// </summary>
     public unsafe float fEstimatedTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 580); }

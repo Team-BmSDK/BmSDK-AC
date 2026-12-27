@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCombatMove_BatmanHeavyStrikeVenom<br/>
-/// (size = 1036)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_BatmanHeavyStrikeVenom : BmSDK.BmGame.RCombatMove_BatmanStrike, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_BatmanHeavyStrikeVenom : BmSDK.BmGame.RCombatMo
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_SetStrikeInfo;
-    /// <summary>
-    /// Function: SetStrikeInfo
-    /// </summary>
     public unsafe override int SetStrikeInfo()
     {
         if (__name_SetStrikeInfo.Index == 0) __name_SetStrikeInfo = new("SetStrikeInfo");
@@ -92,9 +81,6 @@ public partial class RCombatMove_BatmanHeavyStrikeVenom : BmSDK.BmGame.RCombatMo
     }
 
     private static BmSDK.FName __name_ShouldSlowMo;
-    /// <summary>
-    /// Function: ShouldSlowMo
-    /// </summary>
     public unsafe override bool ShouldSlowMo()
     {
         if (__name_ShouldSlowMo.Index == 0) __name_ShouldSlowMo = new("ShouldSlowMo");
@@ -105,9 +91,6 @@ public partial class RCombatMove_BatmanHeavyStrikeVenom : BmSDK.BmGame.RCombatMo
     }
 
     private static BmSDK.FName __name_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe override void Initialise()
     {
         if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMBehaviour_LastPredToInterrogate<br/>
-/// (size = 408)
-/// (flags = 8210)
-/// </summary>
 public partial class RBMBehaviour_LastPredToInterrogate : BmSDK.BmGame.RBMBehaviour, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMBehaviour_LastPredToInterrogate : BmSDK.BmGame.RBMBehavi
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RBMBehaviour_LastPredToInterrogate : BmSDK.BmGame.RBMBehavi
     }
 
     private static BmSDK.FName __name_CanLookAtPlayer;
-    /// <summary>
-    /// Function: CanLookAtPlayer
-    /// </summary>
     public unsafe override bool CanLookAtPlayer()
     {
         if (__name_CanLookAtPlayer.Index == 0) __name_CanLookAtPlayer = new("CanLookAtPlayer");
@@ -105,9 +91,6 @@ public partial class RBMBehaviour_LastPredToInterrogate : BmSDK.BmGame.RBMBehavi
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -119,9 +102,6 @@ public partial class RBMBehaviour_LastPredToInterrogate : BmSDK.BmGame.RBMBehavi
     }
 
     private static BmSDK.FName __name_SpawnReplacementAndDie;
-    /// <summary>
-    /// Function: SpawnReplacementAndDie
-    /// </summary>
     public unsafe virtual void SpawnReplacementAndDie()
     {
         if (__name_SpawnReplacementAndDie.Index == 0) __name_SpawnReplacementAndDie = new("SpawnReplacementAndDie");
@@ -132,9 +112,6 @@ public partial class RBMBehaviour_LastPredToInterrogate : BmSDK.BmGame.RBMBehavi
     }
 
     private static BmSDK.Function __fn_IsOnGround;
-    /// <summary>
-    /// Function: IsOnGround
-    /// </summary>
     public unsafe virtual bool IsOnGround()
     {
         if (__fn_IsOnGround?.IsValid != true) __fn_IsOnGround = this.FindFunction("IsOnGround", true);
@@ -145,9 +122,6 @@ public partial class RBMBehaviour_LastPredToInterrogate : BmSDK.BmGame.RBMBehavi
     }
 
     private static BmSDK.Function __fn_HasGun;
-    /// <summary>
-    /// Function: HasGun
-    /// </summary>
     public unsafe virtual bool HasGun()
     {
         if (__fn_HasGun?.IsValid != true) __fn_HasGun = this.FindFunction("HasGun", true);
@@ -158,9 +132,6 @@ public partial class RBMBehaviour_LastPredToInterrogate : BmSDK.BmGame.RBMBehavi
     }
 
     private static BmSDK.Function __fn_ChangeStance;
-    /// <summary>
-    /// Function: ChangeStance
-    /// </summary>
     public unsafe virtual void ChangeStance()
     {
         if (__fn_ChangeStance?.IsValid != true) __fn_ChangeStance = this.FindFunction("ChangeStance", true);
@@ -171,9 +142,6 @@ public partial class RBMBehaviour_LastPredToInterrogate : BmSDK.BmGame.RBMBehavi
     }
 
     private static BmSDK.Function __fn_SurrenderGun;
-    /// <summary>
-    /// Function: SurrenderGun
-    /// </summary>
     public unsafe virtual void SurrenderGun()
     {
         if (__fn_SurrenderGun?.IsValid != true) __fn_SurrenderGun = this.FindFunction("SurrenderGun", true);
@@ -184,9 +152,6 @@ public partial class RBMBehaviour_LastPredToInterrogate : BmSDK.BmGame.RBMBehavi
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -196,27 +161,18 @@ public partial class RBMBehaviour_LastPredToInterrogate : BmSDK.BmGame.RBMBehavi
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bQueueSurrender
-    /// </summary>
     public unsafe bool bQueueSurrender
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 396) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 396); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 396); }
     }
 
-    /// <summary>
-    /// ObjectProperty: SurrenderWeaponConfig
-    /// </summary>
     public unsafe BmSDK.BmGame.RAlternateAnimationAndWeaponConfig SurrenderWeaponConfig
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAlternateAnimationAndWeaponConfig>(Ptr + 400); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 400); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeTillStanceChange
-    /// </summary>
     public unsafe float TimeTillStanceChange
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 404); }

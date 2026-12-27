@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RPredatorSpecialMovePointBase<br/>
-/// (size = 432)
-/// (flags = 142606483)
-/// </summary>
 public partial class RPredatorSpecialMovePointBase : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RPredatorSpecialMovePointBase : BmSDK.Engine.Actor, BmSDK.I
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_OnToggle;
-    /// <summary>
-    /// Function: OnToggle
-    /// </summary>
     public unsafe virtual void OnToggle(BmSDK.Engine.SeqAct_Toggle Action)
     {
         if (__fn_OnToggle?.IsValid != true) __fn_OnToggle = this.FindFunction("OnToggle", true);
@@ -88,9 +77,6 @@ public partial class RPredatorSpecialMovePointBase : BmSDK.Engine.Actor, BmSDK.I
     }
 
     private static BmSDK.FName __name_PreStreamOut;
-    /// <summary>
-    /// Function: PreStreamOut
-    /// </summary>
     public unsafe override void PreStreamOut()
     {
         if (__name_PreStreamOut.Index == 0) __name_PreStreamOut = new("PreStreamOut");
@@ -101,9 +87,6 @@ public partial class RPredatorSpecialMovePointBase : BmSDK.Engine.Actor, BmSDK.I
     }
 
     private static BmSDK.FName __name_Destroyed;
-    /// <summary>
-    /// Function: Destroyed
-    /// </summary>
     public unsafe override void Destroyed()
     {
         if (__name_Destroyed.Index == 0) __name_Destroyed = new("Destroyed");
@@ -114,9 +97,6 @@ public partial class RPredatorSpecialMovePointBase : BmSDK.Engine.Actor, BmSDK.I
     }
 
     private static BmSDK.Function __fn_UnInitialise;
-    /// <summary>
-    /// Function: UnInitialise
-    /// </summary>
     public unsafe virtual void UnInitialise()
     {
         if (__fn_UnInitialise?.IsValid != true) __fn_UnInitialise = this.FindFunction("UnInitialise", true);
@@ -127,9 +107,6 @@ public partial class RPredatorSpecialMovePointBase : BmSDK.Engine.Actor, BmSDK.I
     }
 
     private static BmSDK.Function __fn_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe virtual void Initialise()
     {
         if (__fn_Initialise?.IsValid != true) __fn_Initialise = this.FindFunction("Initialise", true);
@@ -140,9 +117,6 @@ public partial class RPredatorSpecialMovePointBase : BmSDK.Engine.Actor, BmSDK.I
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -153,9 +127,6 @@ public partial class RPredatorSpecialMovePointBase : BmSDK.Engine.Actor, BmSDK.I
     }
 
     private static BmSDK.Function __fn_DeRegisterWithNavMesh;
-    /// <summary>
-    /// Function: DeRegisterWithNavMesh
-    /// </summary>
     public unsafe virtual void DeRegisterWithNavMesh()
     {
         if (__fn_DeRegisterWithNavMesh?.IsValid != true) __fn_DeRegisterWithNavMesh = this.FindFunction("DeRegisterWithNavMesh", true);
@@ -173,9 +144,6 @@ public partial class RPredatorSpecialMovePointBase : BmSDK.Engine.Actor, BmSDK.I
     }
 
     private static BmSDK.Function __fn_RegisterWithNavMesh;
-    /// <summary>
-    /// Function: RegisterWithNavMesh
-    /// </summary>
     public unsafe virtual void RegisterWithNavMesh()
     {
         if (__fn_RegisterWithNavMesh?.IsValid != true) __fn_RegisterWithNavMesh = this.FindFunction("RegisterWithNavMesh", true);
@@ -193,9 +161,6 @@ public partial class RPredatorSpecialMovePointBase : BmSDK.Engine.Actor, BmSDK.I
     }
 
     private static BmSDK.FName __name_AddActionsToQueue;
-    /// <summary>
-    /// Function: AddActionsToQueue
-    /// </summary>
     public unsafe virtual void AddActionsToQueue(BmSDK.BmGame.RAEC_Search_Sub_PredatorPoint UserAEC, BmSDK.FString ActionID)
     {
         if (__name_AddActionsToQueue.Index == 0) __name_AddActionsToQueue = new("AddActionsToQueue");
@@ -208,9 +173,6 @@ public partial class RPredatorSpecialMovePointBase : BmSDK.Engine.Actor, BmSDK.I
     }
 
     private static BmSDK.FName __name_UnLockPredatorPoint;
-    /// <summary>
-    /// Function: UnLockPredatorPoint
-    /// </summary>
     public unsafe virtual void UnLockPredatorPoint(BmSDK.BmGame.RPawnVillain User)
     {
         if (__name_UnLockPredatorPoint.Index == 0) __name_UnLockPredatorPoint = new("UnLockPredatorPoint");
@@ -222,9 +184,6 @@ public partial class RPredatorSpecialMovePointBase : BmSDK.Engine.Actor, BmSDK.I
     }
 
     private static BmSDK.FName __name_LockPredatorPoint;
-    /// <summary>
-    /// Function: LockPredatorPoint
-    /// </summary>
     public unsafe virtual void LockPredatorPoint(BmSDK.BmGame.RPawnVillain User)
     {
         if (__name_LockPredatorPoint.Index == 0) __name_LockPredatorPoint = new("LockPredatorPoint");
@@ -236,9 +195,6 @@ public partial class RPredatorSpecialMovePointBase : BmSDK.Engine.Actor, BmSDK.I
     }
 
     private static BmSDK.FName __name_CanBeUsedBy;
-    /// <summary>
-    /// Function: CanBeUsedBy
-    /// </summary>
     public unsafe virtual bool CanBeUsedBy(BmSDK.BmGame.RPawnVillain User)
     {
         if (__name_CanBeUsedBy.Index == 0) __name_CanBeUsedBy = new("CanBeUsedBy");
@@ -249,9 +205,6 @@ public partial class RPredatorSpecialMovePointBase : BmSDK.Engine.Actor, BmSDK.I
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
-    /// <summary>
-    /// BoolProperty: bEnabled
-    /// </summary>
     public unsafe bool bEnabled
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428) & 1) != 0; }

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.GFxUI;
 
 /// <summary>
-/// Class: GFxFSCmdHandler_Kismet<br/>
-/// (size = 44)
-/// (flags = 134217874)
+/// Used by GFxEvent_FSCommand to pass fscommands to kismet events.
 /// </summary>
 public partial class GFxFSCmdHandler_Kismet : BmSDK.GFxUI.GFxFSCmdHandler, BmSDK.IGameObject
 {
@@ -79,9 +74,6 @@ public partial class GFxFSCmdHandler_Kismet : BmSDK.GFxUI.GFxFSCmdHandler, BmSDK
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_FSCommand;
-    /// <summary>
-    /// Function: FSCommand
-    /// </summary>
     public unsafe override bool FSCommand(BmSDK.GFxUI.GFxMoviePlayer Movie, BmSDK.GFxUI.GFxEvent_FSCommand Event, BmSDK.FString Cmd, BmSDK.FString Arg)
     {
         if (__name_FSCommand.Index == 0) __name_FSCommand = new("FSCommand");

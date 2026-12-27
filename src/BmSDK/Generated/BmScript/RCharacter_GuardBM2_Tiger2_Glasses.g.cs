@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RCharacter_GuardBM2_Tiger2_Glasses<br/>
-/// (size = 428)
-/// (flags = 18)
-/// </summary>
 public partial class RCharacter_GuardBM2_Tiger2_Glasses : BmSDK.BmScript.RCharacter_GuardBM2_Tiger2, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

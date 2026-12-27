@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RDmgType_CombatTakedown<br/>
-/// (size = 120)
-/// (flags = 134217874)
-/// </summary>
 public partial class RDmgType_CombatTakedown : BmSDK.BmGame.RDamageType, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

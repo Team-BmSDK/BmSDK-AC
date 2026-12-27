@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCombatMove_RasChargeAttack<br/>
-/// (size = 544)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_RasChargeAttack : BmSDK.BmGame.RCombatMove_RasAttack, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_RasChargeAttack : BmSDK.BmGame.RCombatMove_RasA
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_DeactivateTrail;
-    /// <summary>
-    /// Function: DeactivateTrail
-    /// </summary>
     public unsafe virtual void DeactivateTrail()
     {
         if (__fn_DeactivateTrail?.IsValid != true) __fn_DeactivateTrail = this.FindFunction("DeactivateTrail", true);
@@ -92,9 +81,6 @@ public partial class RCombatMove_RasChargeAttack : BmSDK.BmGame.RCombatMove_RasA
     }
 
     private static BmSDK.FName __name_UnleashAttack;
-    /// <summary>
-    /// Function: UnleashAttack
-    /// </summary>
     public unsafe override bool UnleashAttack()
     {
         if (__name_UnleashAttack.Index == 0) __name_UnleashAttack = new("UnleashAttack");
@@ -105,9 +91,6 @@ public partial class RCombatMove_RasChargeAttack : BmSDK.BmGame.RCombatMove_RasA
     }
 
     private static BmSDK.Function __fn_GotoChargeOut;
-    /// <summary>
-    /// Function: GotoChargeOut
-    /// </summary>
     public unsafe virtual void GotoChargeOut()
     {
         if (__fn_GotoChargeOut?.IsValid != true) __fn_GotoChargeOut = this.FindFunction("GotoChargeOut", true);
@@ -118,9 +101,6 @@ public partial class RCombatMove_RasChargeAttack : BmSDK.BmGame.RCombatMove_RasA
     }
 
     private static BmSDK.Function __fn_GotoCharge;
-    /// <summary>
-    /// Function: GotoCharge
-    /// </summary>
     public unsafe virtual void GotoCharge()
     {
         if (__fn_GotoCharge?.IsValid != true) __fn_GotoCharge = this.FindFunction("GotoCharge", true);
@@ -131,9 +111,6 @@ public partial class RCombatMove_RasChargeAttack : BmSDK.BmGame.RCombatMove_RasA
     }
 
     private static BmSDK.FName __name_ExitMove;
-    /// <summary>
-    /// Function: ExitMove
-    /// </summary>
     public unsafe override void ExitMove()
     {
         if (__name_ExitMove.Index == 0) __name_ExitMove = new("ExitMove");
@@ -144,9 +121,6 @@ public partial class RCombatMove_RasChargeAttack : BmSDK.BmGame.RCombatMove_RasA
     }
 
     private static BmSDK.FName __name_IsAttacking;
-    /// <summary>
-    /// Function: IsAttacking
-    /// </summary>
     public unsafe override bool IsAttacking()
     {
         if (__name_IsAttacking.Index == 0) __name_IsAttacking = new("IsAttacking");
@@ -157,9 +131,6 @@ public partial class RCombatMove_RasChargeAttack : BmSDK.BmGame.RCombatMove_RasA
     }
 
     private static BmSDK.FName __name_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe override void Initialise()
     {
         if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");
@@ -169,57 +140,36 @@ public partial class RCombatMove_RasChargeAttack : BmSDK.BmGame.RCombatMove_RasA
         return;
     }
 
-    /// <summary>
-    /// StructProperty: TransitionId
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId TransitionId
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 516);
 
-    /// <summary>
-    /// StructProperty: TrackHeading
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 TrackHeading
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 520);
 
-    /// <summary>
-    /// BoolProperty: bAttackPrimed
-    /// </summary>
     public unsafe bool bAttackPrimed
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 532); }
     }
 
-    /// <summary>
-    /// BoolProperty: bLongLook
-    /// </summary>
     public unsafe bool bLongLook
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 532); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPlayerCanEvade
-    /// </summary>
     public unsafe bool bPlayerCanEvade
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 532); }
     }
 
-    /// <summary>
-    /// FloatProperty: StartLen
-    /// </summary>
     public unsafe float StartLen
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 536); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 536); }
     }
 
-    /// <summary>
-    /// FloatProperty: EndLen
-    /// </summary>
     public unsafe float EndLen
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 540); }

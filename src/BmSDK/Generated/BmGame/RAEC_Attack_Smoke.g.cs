@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAEC_Attack_Smoke<br/>
-/// (size = 468)
-/// (flags = 8388626)
-/// </summary>
 public partial class RAEC_Attack_Smoke : BmSDK.BmGame.RAlertEventCoordinatorBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RAEC_Attack_Smoke : BmSDK.BmGame.RAlertEventCoordinatorBase
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_DropPriorityAsSmokeCleared;
-    /// <summary>
-    /// Function: DropPriorityAsSmokeCleared
-    /// </summary>
     public unsafe virtual void DropPriorityAsSmokeCleared()
     {
         if (__fn_DropPriorityAsSmokeCleared?.IsValid != true) __fn_DropPriorityAsSmokeCleared = this.FindFunction("DropPriorityAsSmokeCleared", true);
@@ -92,9 +81,6 @@ public partial class RAEC_Attack_Smoke : BmSDK.BmGame.RAlertEventCoordinatorBase
     }
 
     private static BmSDK.Function __fn_SmokeCleared;
-    /// <summary>
-    /// Function: SmokeCleared
-    /// </summary>
     public unsafe virtual void SmokeCleared()
     {
         if (__fn_SmokeCleared?.IsValid != true) __fn_SmokeCleared = this.FindFunction("SmokeCleared", true);
@@ -105,9 +91,6 @@ public partial class RAEC_Attack_Smoke : BmSDK.BmGame.RAlertEventCoordinatorBase
     }
 
     private static BmSDK.Function __fn_NeedToWaitForSmokedThugs;
-    /// <summary>
-    /// Function: NeedToWaitForSmokedThugs
-    /// </summary>
     public unsafe virtual bool NeedToWaitForSmokedThugs()
     {
         if (__fn_NeedToWaitForSmokedThugs?.IsValid != true) __fn_NeedToWaitForSmokedThugs = this.FindFunction("NeedToWaitForSmokedThugs", true);
@@ -118,9 +101,6 @@ public partial class RAEC_Attack_Smoke : BmSDK.BmGame.RAlertEventCoordinatorBase
     }
 
     private static BmSDK.Function __fn_AddThug_PathCutBySmoke;
-    /// <summary>
-    /// Function: AddThug_PathCutBySmoke
-    /// </summary>
     public unsafe virtual bool AddThug_PathCutBySmoke(BmSDK.BmGame.RBMAIController C)
     {
         if (__fn_AddThug_PathCutBySmoke?.IsValid != true) __fn_AddThug_PathCutBySmoke = this.FindFunction("AddThug_PathCutBySmoke", true);
@@ -132,9 +112,6 @@ public partial class RAEC_Attack_Smoke : BmSDK.BmGame.RAlertEventCoordinatorBase
     }
 
     private static BmSDK.Function __fn_AddSmokeSpotter;
-    /// <summary>
-    /// Function: AddSmokeSpotter
-    /// </summary>
     public unsafe virtual bool AddSmokeSpotter(BmSDK.BmGame.RBMAIController C)
     {
         if (__fn_AddSmokeSpotter?.IsValid != true) __fn_AddSmokeSpotter = this.FindFunction("AddSmokeSpotter", true);
@@ -146,9 +123,6 @@ public partial class RAEC_Attack_Smoke : BmSDK.BmGame.RAlertEventCoordinatorBase
     }
 
     private static BmSDK.Function __fn_InitOutsideThugs;
-    /// <summary>
-    /// Function: InitOutsideThugs
-    /// </summary>
     public unsafe virtual void InitOutsideThugs(bool bIsExtinguisher)
     {
         if (__fn_InitOutsideThugs?.IsValid != true) __fn_InitOutsideThugs = this.FindFunction("InitOutsideThugs", true);
@@ -160,9 +134,6 @@ public partial class RAEC_Attack_Smoke : BmSDK.BmGame.RAlertEventCoordinatorBase
     }
 
     private static BmSDK.Function __fn_DisarmedDuringSmoke;
-    /// <summary>
-    /// Function: DisarmedDuringSmoke
-    /// </summary>
     public unsafe virtual void DisarmedDuringSmoke(BmSDK.BmGame.RBMAIController CaughtCon)
     {
         if (__fn_DisarmedDuringSmoke?.IsValid != true) __fn_DisarmedDuringSmoke = this.FindFunction("DisarmedDuringSmoke", true);
@@ -174,9 +145,6 @@ public partial class RAEC_Attack_Smoke : BmSDK.BmGame.RAlertEventCoordinatorBase
     }
 
     private static BmSDK.Function __fn_AddThugCaughtInSmoke;
-    /// <summary>
-    /// Function: AddThugCaughtInSmoke
-    /// </summary>
     public unsafe virtual void AddThugCaughtInSmoke(BmSDK.BmGame.RBMAIController CaughtCon)
     {
         if (__fn_AddThugCaughtInSmoke?.IsValid != true) __fn_AddThugCaughtInSmoke = this.FindFunction("AddThugCaughtInSmoke", true);
@@ -188,9 +156,6 @@ public partial class RAEC_Attack_Smoke : BmSDK.BmGame.RAlertEventCoordinatorBase
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -202,9 +167,6 @@ public partial class RAEC_Attack_Smoke : BmSDK.BmGame.RAlertEventCoordinatorBase
     }
 
     private static BmSDK.FName __name_RemoveChild;
-    /// <summary>
-    /// Function: RemoveChild
-    /// </summary>
     public unsafe override void RemoveChild(BmSDK.BmGame.RAlertEventCoordinatorBase RemAEC)
     {
         if (__name_RemoveChild.Index == 0) __name_RemoveChild = new("RemoveChild");
@@ -215,54 +177,36 @@ public partial class RAEC_Attack_Smoke : BmSDK.BmGame.RAlertEventCoordinatorBase
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: smokeScreen
-    /// </summary>
     public unsafe BmSDK.BmGame.RSmokeScreen smokeScreen
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSmokeScreen>(Ptr + 452); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
 
-    /// <summary>
-    /// ObjectProperty: AEC_Outsider
-    /// </summary>
     public unsafe BmSDK.BmGame.RAEC_Attack_Outsider AEC_Outsider
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAEC_Attack_Outsider>(Ptr + 456); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 456); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPlayedInSmokeBark
-    /// </summary>
     public unsafe bool bPlayedInSmokeBark
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 460) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 460); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 460); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSmokeCleared
-    /// </summary>
     public unsafe bool bSmokeCleared
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 460) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 460); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 460); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHasHadThugsCaught
-    /// </summary>
     public unsafe bool bHasHadThugsCaught
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 460) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 460); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 460); }
     }
 
-    /// <summary>
-    /// FloatProperty: ReleaseTimer
-    /// </summary>
     public unsafe float ReleaseTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 464); }

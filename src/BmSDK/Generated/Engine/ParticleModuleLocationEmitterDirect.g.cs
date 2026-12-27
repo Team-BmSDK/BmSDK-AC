@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: ParticleModuleLocationEmitterDirect<br/>
-/// (size = 64)
-/// (flags = 134221970)
+/// A location module that uses particles from another emitters particles as position for its particles.
 /// </summary>
 public partial class ParticleModuleLocationEmitterDirect : BmSDK.Engine.ParticleModuleLocationBase, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class ParticleModuleLocationEmitterDirect : BmSDK.Engine.Particle
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// NameProperty: EmitterName
+    /// The name of the emitter to use as a source for the location of the particles.
     /// </summary>
     public unsafe BmSDK.FName EmitterName
     {

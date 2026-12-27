@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAEC_SearchLite_Sub_Perim<br/>
-/// (size = 592)
-/// (flags = 8388626)
-/// </summary>
 public partial class RAEC_SearchLite_Sub_Perim : BmSDK.BmGame.RAEC_Search_Sub, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RAEC_SearchLite_Sub_Perim : BmSDK.BmGame.RAEC_Search_Sub, B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_ForceWaitForPingPong;
-    /// <summary>
-    /// Function: ForceWaitForPingPong
-    /// </summary>
     public unsafe virtual bool ForceWaitForPingPong()
     {
         if (__fn_ForceWaitForPingPong?.IsValid != true) __fn_ForceWaitForPingPong = this.FindFunction("ForceWaitForPingPong", true);
@@ -92,9 +81,6 @@ public partial class RAEC_SearchLite_Sub_Perim : BmSDK.BmGame.RAEC_Search_Sub, B
     }
 
     private static BmSDK.Function __fn_GetNextPoint;
-    /// <summary>
-    /// Function: GetNextPoint
-    /// </summary>
     public unsafe virtual void GetNextPoint()
     {
         if (__fn_GetNextPoint?.IsValid != true) __fn_GetNextPoint = this.FindFunction("GetNextPoint", true);
@@ -105,9 +91,6 @@ public partial class RAEC_SearchLite_Sub_Perim : BmSDK.BmGame.RAEC_Search_Sub, B
     }
 
     private static BmSDK.Function __fn_StartPatrol;
-    /// <summary>
-    /// Function: StartPatrol
-    /// </summary>
     public unsafe virtual void StartPatrol()
     {
         if (__fn_StartPatrol?.IsValid != true) __fn_StartPatrol = this.FindFunction("StartPatrol", true);
@@ -118,9 +101,6 @@ public partial class RAEC_SearchLite_Sub_Perim : BmSDK.BmGame.RAEC_Search_Sub, B
     }
 
     private static BmSDK.FName __name_AtUltimateDest;
-    /// <summary>
-    /// Function: AtUltimateDest
-    /// </summary>
     public unsafe override void AtUltimateDest()
     {
         if (__name_AtUltimateDest.Index == 0) __name_AtUltimateDest = new("AtUltimateDest");
@@ -130,45 +110,30 @@ public partial class RAEC_SearchLite_Sub_Perim : BmSDK.BmGame.RAEC_Search_Sub, B
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: StartPatrolPoint
-    /// </summary>
     public unsafe BmSDK.BmGame.RPatrolPoint_LitePred StartPatrolPoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPatrolPoint_LitePred>(Ptr + 572); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 572); }
     }
 
-    /// <summary>
-    /// ObjectProperty: CurrentPatrolPoint
-    /// </summary>
     public unsafe BmSDK.BmGame.RPatrolPoint_LitePred CurrentPatrolPoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPatrolPoint_LitePred>(Ptr + 576); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 576); }
     }
 
-    /// <summary>
-    /// BoolProperty: bWalkBackwards
-    /// </summary>
     public unsafe bool bWalkBackwards
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 580); }
     }
 
-    /// <summary>
-    /// IntProperty: NumCycles
-    /// </summary>
     public unsafe int NumCycles
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 584); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 584); }
     }
 
-    /// <summary>
-    /// FloatProperty: PauseTime
-    /// </summary>
     public unsafe float PauseTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 588); }

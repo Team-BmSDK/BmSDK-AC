@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: RB_RadialImpulseComponent<br/>
-/// (size = 424)
-/// (flags = 2290090130)
-/// </summary>
 public partial class RB_RadialImpulseComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RB_RadialImpulseComponent : BmSDK.Engine.PrimitiveComponent
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_FireImpulse;
-    /// <summary>
-    /// Function: FireImpulse
-    /// </summary>
     public unsafe virtual void FireImpulse(System.Numerics.Vector3 Origin)
     {
         if (__fn_FireImpulse?.IsValid != true) __fn_FireImpulse = this.FindFunction("FireImpulse", true);
@@ -99,45 +88,30 @@ public partial class RB_RadialImpulseComponent : BmSDK.Engine.PrimitiveComponent
         return;
     }
 
-    /// <summary>
-    /// ByteProperty: ImpulseFalloff
-    /// </summary>
     public unsafe BmSDK.Engine.PrimitiveComponent.ERadialImpulseFalloff ImpulseFalloff
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PrimitiveComponent.ERadialImpulseFalloff>(Ptr + 404); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 404); }
     }
 
-    /// <summary>
-    /// FloatProperty: ImpulseStrength
-    /// </summary>
     public unsafe float ImpulseStrength
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 408); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 408); }
     }
 
-    /// <summary>
-    /// FloatProperty: ImpulseRadius
-    /// </summary>
     public unsafe float ImpulseRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 412); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 412); }
     }
 
-    /// <summary>
-    /// BoolProperty: bVelChange
-    /// </summary>
     public unsafe bool bVelChange
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 416) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 416); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 416); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAffectsRagdolls
-    /// </summary>
     public unsafe bool bAffectsRagdolls
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 416) & 2) != 0; }
@@ -145,7 +119,7 @@ public partial class RB_RadialImpulseComponent : BmSDK.Engine.PrimitiveComponent
     }
 
     /// <summary>
-    /// BoolProperty: bCauseFracture
+    /// If true, will cause any FracturedStaticMeshActor pieces within expolsion to break.
     /// </summary>
     public unsafe bool bCauseFracture
     {
@@ -153,9 +127,6 @@ public partial class RB_RadialImpulseComponent : BmSDK.Engine.PrimitiveComponent
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 416); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 416); }
     }
 
-    /// <summary>
-    /// ComponentProperty: PreviewSphere
-    /// </summary>
     public unsafe BmSDK.Engine.DrawSphereComponent PreviewSphere
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.DrawSphereComponent>(Ptr + 420); }

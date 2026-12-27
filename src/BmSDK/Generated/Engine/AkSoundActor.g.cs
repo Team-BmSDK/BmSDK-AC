@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: AkSoundActor<br/>
-/// (size = 432)
-/// (flags = 142606483)
-/// </summary>
 public partial class AkSoundActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class AkSoundActor : BmSDK.Engine.Actor, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetAkComponent;
-    /// <summary>
-    /// Function: GetAkComponent
-    /// </summary>
     public unsafe override BmSDK.Engine.AkComponent GetAkComponent(bool AllowCreate = default)
     {
         if (__name_GetAkComponent.Index == 0) __name_GetAkComponent = new("GetAkComponent");
@@ -94,9 +83,6 @@ public partial class AkSoundActor : BmSDK.Engine.Actor, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkComponent>(paramsPtr + 4);
     }
 
-    /// <summary>
-    /// ComponentProperty: ActorAudioComponent
-    /// </summary>
     public unsafe BmSDK.Engine.AkComponent ActorAudioComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkComponent>(Ptr + 428); }

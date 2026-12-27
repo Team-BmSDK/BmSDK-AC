@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: GFxMovieHudMenu<br/>
-/// (size = 444)
-/// (flags = 18)
-/// </summary>
 public partial class GFxMovieHudMenu : BmSDK.GFxUI.GFxMoviePlayer, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class GFxMovieHudMenu : BmSDK.GFxUI.GFxMoviePlayer, BmSDK.IGameOb
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_Quit;
-    /// <summary>
-    /// Function: Quit
-    /// </summary>
     public unsafe virtual void Quit()
     {
         if (__fn_Quit?.IsValid != true) __fn_Quit = this.FindFunction("Quit", true);
@@ -92,9 +81,6 @@ public partial class GFxMovieHudMenu : BmSDK.GFxUI.GFxMoviePlayer, BmSDK.IGameOb
     }
 
     private static BmSDK.Function __fn_MenuClose;
-    /// <summary>
-    /// Function: MenuClose
-    /// </summary>
     public unsafe virtual void MenuClose()
     {
         if (__fn_MenuClose?.IsValid != true) __fn_MenuClose = this.FindFunction("MenuClose", true);
@@ -105,9 +91,6 @@ public partial class GFxMovieHudMenu : BmSDK.GFxUI.GFxMoviePlayer, BmSDK.IGameOb
     }
 
     private static BmSDK.Function __fn_MenuOpen;
-    /// <summary>
-    /// Function: MenuOpen
-    /// </summary>
     public unsafe virtual void MenuOpen()
     {
         if (__fn_MenuOpen?.IsValid != true) __fn_MenuOpen = this.FindFunction("MenuOpen", true);
@@ -118,9 +101,6 @@ public partial class GFxMovieHudMenu : BmSDK.GFxUI.GFxMoviePlayer, BmSDK.IGameOb
     }
 
     private static BmSDK.Function __fn_SetupResolution;
-    /// <summary>
-    /// Function: SetupResolution
-    /// </summary>
     public unsafe virtual void SetupResolution(int X, int Y)
     {
         if (__fn_SetupResolution?.IsValid != true) __fn_SetupResolution = this.FindFunction("SetupResolution", true);
@@ -133,9 +113,6 @@ public partial class GFxMovieHudMenu : BmSDK.GFxUI.GFxMoviePlayer, BmSDK.IGameOb
     }
 
     private static BmSDK.FName __name_Start;
-    /// <summary>
-    /// Function: Start
-    /// </summary>
     public unsafe override bool Start(bool StartPaused = default)
     {
         if (__name_Start.Index == 0) __name_Start = new("Start");

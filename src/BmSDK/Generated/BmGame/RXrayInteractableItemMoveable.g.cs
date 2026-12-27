@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RXrayInteractableItemMoveable<br/>
-/// (size = 568)
-/// (flags = 8389138)
-/// </summary>
 public partial class RXrayInteractableItemMoveable : BmSDK.BmGame.RXrayInteractableItem, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

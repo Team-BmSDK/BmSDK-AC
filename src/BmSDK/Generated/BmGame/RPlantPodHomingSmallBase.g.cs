@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RPlantPodHomingSmallBase<br/>
-/// (size = 496)
-/// (flags = 209715347)
-/// </summary>
 public partial class RPlantPodHomingSmallBase : BmSDK.Engine.SkeletalMeshActor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RPlantPodHomingSmallBase : BmSDK.Engine.SkeletalMeshActor, 
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Kill;
-    /// <summary>
-    /// Function: Kill
-    /// </summary>
     public unsafe virtual void Kill()
     {
         if (__name_Kill.Index == 0) __name_Kill = new("Kill");

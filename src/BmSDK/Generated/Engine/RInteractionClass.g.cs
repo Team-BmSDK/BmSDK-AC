@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: RInteractionClass<br/>
-/// (size = 56)
-/// (flags = 142606482)
-/// </summary>
 public partial class RInteractionClass : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RInteractionClass : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_ContainsActor;
-    /// <summary>
-    /// Function: ContainsActor
-    /// </summary>
     public unsafe virtual bool ContainsActor(BmSDK.Engine.Actor TestActor)
     {
         if (__fn_ContainsActor?.IsValid != true) __fn_ContainsActor = this.FindFunction("ContainsActor", true);
@@ -99,9 +88,6 @@ public partial class RInteractionClass : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
-    /// <summary>
-    /// ArrayProperty: ActorList
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.RInteractionComponent> ActorList
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.RInteractionComponent>>(Ptr + 44); }

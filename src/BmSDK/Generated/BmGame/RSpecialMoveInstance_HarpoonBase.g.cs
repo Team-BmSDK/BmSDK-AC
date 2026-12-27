@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RSpecialMoveInstance_HarpoonBase<br/>
-/// (size = 601)
-/// (flags = 142606483)
-/// </summary>
 public partial class RSpecialMoveInstance_HarpoonBase : BmSDK.BmGame.RSpecialMoveInstance, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RSpecialMoveInstance_HarpoonBase : BmSDK.BmGame.RSpecialMov
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetRopeRetractTime;
-    /// <summary>
-    /// Function: GetRopeRetractTime
-    /// </summary>
     public unsafe virtual float GetRopeRetractTime()
     {
         if (__name_GetRopeRetractTime.Index == 0) __name_GetRopeRetractTime = new("GetRopeRetractTime");
@@ -87,9 +76,6 @@ public partial class RSpecialMoveInstance_HarpoonBase : BmSDK.BmGame.RSpecialMov
     }
 
     private static BmSDK.FName __name_ProjectileHit;
-    /// <summary>
-    /// Function: ProjectileHit
-    /// </summary>
     public unsafe virtual void ProjectileHit()
     {
         if (__name_ProjectileHit.Index == 0) __name_ProjectileHit = new("ProjectileHit");
@@ -100,9 +86,6 @@ public partial class RSpecialMoveInstance_HarpoonBase : BmSDK.BmGame.RSpecialMov
     }
 
     private static BmSDK.FName __name_YankMe;
-    /// <summary>
-    /// Function: YankMe
-    /// </summary>
     public unsafe virtual void YankMe()
     {
         if (__name_YankMe.Index == 0) __name_YankMe = new("YankMe");
@@ -113,9 +96,6 @@ public partial class RSpecialMoveInstance_HarpoonBase : BmSDK.BmGame.RSpecialMov
     }
 
     private static BmSDK.FName __name_FinishSpecialMove;
-    /// <summary>
-    /// Function: FinishSpecialMove
-    /// </summary>
     public unsafe override void FinishSpecialMove()
     {
         if (__name_FinishSpecialMove.Index == 0) __name_FinishSpecialMove = new("FinishSpecialMove");
@@ -126,9 +106,6 @@ public partial class RSpecialMoveInstance_HarpoonBase : BmSDK.BmGame.RSpecialMov
     }
 
     private static BmSDK.FName __name_CancelSpecialMove;
-    /// <summary>
-    /// Function: CancelSpecialMove
-    /// </summary>
     public unsafe override void CancelSpecialMove(BmSDK.BmGame.RSpecialMoveConfig NextSpecialMove)
     {
         if (__name_CancelSpecialMove.Index == 0) __name_CancelSpecialMove = new("CancelSpecialMove");
@@ -140,9 +117,6 @@ public partial class RSpecialMoveInstance_HarpoonBase : BmSDK.BmGame.RSpecialMov
     }
 
     private static BmSDK.Function __fn_StopAimAt;
-    /// <summary>
-    /// Function: StopAimAt
-    /// </summary>
     public unsafe virtual void StopAimAt()
     {
         if (__fn_StopAimAt?.IsValid != true) __fn_StopAimAt = this.FindFunction("StopAimAt", true);
@@ -153,9 +127,6 @@ public partial class RSpecialMoveInstance_HarpoonBase : BmSDK.BmGame.RSpecialMov
     }
 
     private static BmSDK.Function __fn_FullRetract;
-    /// <summary>
-    /// Function: FullRetract
-    /// </summary>
     public unsafe virtual void FullRetract()
     {
         if (__fn_FullRetract?.IsValid != true) __fn_FullRetract = this.FindFunction("FullRetract", true);
@@ -166,9 +137,6 @@ public partial class RSpecialMoveInstance_HarpoonBase : BmSDK.BmGame.RSpecialMov
     }
 
     private static BmSDK.FName __name_PlayReleaseSound;
-    /// <summary>
-    /// Function: PlayReleaseSound
-    /// </summary>
     public unsafe virtual void PlayReleaseSound()
     {
         if (__name_PlayReleaseSound.Index == 0) __name_PlayReleaseSound = new("PlayReleaseSound");
@@ -179,9 +147,6 @@ public partial class RSpecialMoveInstance_HarpoonBase : BmSDK.BmGame.RSpecialMov
     }
 
     private static BmSDK.FName __name_ReleaseClaws;
-    /// <summary>
-    /// Function: ReleaseClaws
-    /// </summary>
     public unsafe virtual void ReleaseClaws()
     {
         if (__name_ReleaseClaws.Index == 0) __name_ReleaseClaws = new("ReleaseClaws");
@@ -192,9 +157,6 @@ public partial class RSpecialMoveInstance_HarpoonBase : BmSDK.BmGame.RSpecialMov
     }
 
     private static BmSDK.Function __fn_SetupRopeFor2Hands;
-    /// <summary>
-    /// Function: SetupRopeFor2Hands
-    /// </summary>
     public unsafe virtual void SetupRopeFor2Hands(bool bNoBeltRope = default)
     {
         if (__fn_SetupRopeFor2Hands?.IsValid != true) __fn_SetupRopeFor2Hands = this.FindFunction("SetupRopeFor2Hands", true);
@@ -206,9 +168,6 @@ public partial class RSpecialMoveInstance_HarpoonBase : BmSDK.BmGame.RSpecialMov
     }
 
     private static BmSDK.Function __fn_LeftHandOff;
-    /// <summary>
-    /// Function: LeftHandOff
-    /// </summary>
     public unsafe virtual void LeftHandOff()
     {
         if (__fn_LeftHandOff?.IsValid != true) __fn_LeftHandOff = this.FindFunction("LeftHandOff", true);
@@ -219,9 +178,6 @@ public partial class RSpecialMoveInstance_HarpoonBase : BmSDK.BmGame.RSpecialMov
     }
 
     private static BmSDK.FName __name_LeftHandOn;
-    /// <summary>
-    /// Function: LeftHandOn
-    /// </summary>
     public unsafe virtual void LeftHandOn()
     {
         if (__name_LeftHandOn.Index == 0) __name_LeftHandOn = new("LeftHandOn");
@@ -232,9 +188,6 @@ public partial class RSpecialMoveInstance_HarpoonBase : BmSDK.BmGame.RSpecialMov
     }
 
     private static BmSDK.Function __fn_RightHandOff;
-    /// <summary>
-    /// Function: RightHandOff
-    /// </summary>
     public unsafe virtual void RightHandOff()
     {
         if (__fn_RightHandOff?.IsValid != true) __fn_RightHandOff = this.FindFunction("RightHandOff", true);
@@ -245,9 +198,6 @@ public partial class RSpecialMoveInstance_HarpoonBase : BmSDK.BmGame.RSpecialMov
     }
 
     private static BmSDK.FName __name_RightHandOn;
-    /// <summary>
-    /// Function: RightHandOn
-    /// </summary>
     public unsafe virtual void RightHandOn()
     {
         if (__name_RightHandOn.Index == 0) __name_RightHandOn = new("RightHandOn");
@@ -258,9 +208,6 @@ public partial class RSpecialMoveInstance_HarpoonBase : BmSDK.BmGame.RSpecialMov
     }
 
     private static BmSDK.Function __fn_AttachRopeToBelt;
-    /// <summary>
-    /// Function: AttachRopeToBelt
-    /// </summary>
     public unsafe virtual void AttachRopeToBelt()
     {
         if (__fn_AttachRopeToBelt?.IsValid != true) __fn_AttachRopeToBelt = this.FindFunction("AttachRopeToBelt", true);
@@ -271,9 +218,6 @@ public partial class RSpecialMoveInstance_HarpoonBase : BmSDK.BmGame.RSpecialMov
     }
 
     private static BmSDK.FName __name_TriggerSpecialMove;
-    /// <summary>
-    /// Function: TriggerSpecialMove
-    /// </summary>
     public unsafe override void TriggerSpecialMove(BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator MoveLocation)
     {
         if (__name_TriggerSpecialMove.Index == 0) __name_TriggerSpecialMove = new("TriggerSpecialMove");
@@ -284,9 +228,6 @@ public partial class RSpecialMoveInstance_HarpoonBase : BmSDK.BmGame.RSpecialMov
         return;
     }
 
-    /// <summary>
-    /// Enum: BatclawRopeHandOn
-    /// </summary>
     public enum BatclawRopeHandOn : byte
     {
         BRHO_NoHand = 0,
@@ -295,54 +236,36 @@ public partial class RSpecialMoveInstance_HarpoonBase : BmSDK.BmGame.RSpecialMov
         BRHO_MAX = 3,
     }
 
-    /// <summary>
-    /// ArrayProperty: MyRope
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RSimpleRopeComponent> MyRope
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RSimpleRopeComponent>>(Ptr + 576); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 576); }
     }
 
-    /// <summary>
-    /// ComponentProperty: HandJoinRope
-    /// </summary>
     public unsafe BmSDK.BmGame.RSimpleRopeComponent HandJoinRope
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSimpleRopeComponent>(Ptr + 588); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 588); }
     }
 
-    /// <summary>
-    /// ComponentProperty: BatClawRope
-    /// </summary>
     public unsafe BmSDK.BmGame.RSimpleRopeComponent BatClawRope
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSimpleRopeComponent>(Ptr + 592); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 592); }
     }
 
-    /// <summary>
-    /// BoolProperty: RopesReleased
-    /// </summary>
     public unsafe bool RopesReleased
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 596) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 596); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 596); }
     }
 
-    /// <summary>
-    /// BoolProperty: TwoStageRetract
-    /// </summary>
     public unsafe bool TwoStageRetract
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 596) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 596); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 596); }
     }
 
-    /// <summary>
-    /// ByteProperty: HandOnRope
-    /// </summary>
     public unsafe BmSDK.BmGame.RSpecialMoveInstance_HarpoonBase.BatclawRopeHandOn HandOnRope
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSpecialMoveInstance_HarpoonBase.BatclawRopeHandOn>(Ptr + 600); }

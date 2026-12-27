@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RPawnBossDeadshotBase<br/>
-/// (size = 3564)
-/// (flags = 10485815)
-/// </summary>
 public partial class RPawnBossDeadshotBase : BmSDK.BmGame.RPawnVillainThug, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RPawnBossDeadshotBase : BmSDK.BmGame.RPawnVillainThug, BmSD
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_JammerGadgetUsed;
-    /// <summary>
-    /// Function: JammerGadgetUsed
-    /// </summary>
     public unsafe virtual void JammerGadgetUsed()
     {
         if (__name_JammerGadgetUsed.Index == 0) __name_JammerGadgetUsed = new("JammerGadgetUsed");

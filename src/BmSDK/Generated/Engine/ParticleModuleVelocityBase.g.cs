@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: ParticleModuleVelocityBase<br/>
-/// (size = 60)
-/// (flags = 134221971)
-/// </summary>
 public partial class ParticleModuleVelocityBase : BmSDK.Engine.ParticleModule, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,7 +66,8 @@ public partial class ParticleModuleVelocityBase : BmSDK.Engine.ParticleModule, B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// BoolProperty: bInWorldSpace
+    /// If true, then treat the velocity as world-space defined.
+    /// <br/>NOTE: LocalSpace emitters that are moving will see strange results...
     /// </summary>
     public unsafe bool bInWorldSpace
     {
@@ -83,7 +76,7 @@ public partial class ParticleModuleVelocityBase : BmSDK.Engine.ParticleModule, B
     }
 
     /// <summary>
-    /// BoolProperty: bApplyOwnerScale
+    /// If true, then apply the particle system components scale to the velocity value.
     /// </summary>
     public unsafe bool bApplyOwnerScale
     {

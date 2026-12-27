@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSeqVar_Joker<br/>
-/// (size = 176)
-/// (flags = 18)
-/// </summary>
 public partial class RSeqVar_Joker : BmSDK.BmGame.RSeqVar_NamedPawn, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

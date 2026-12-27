@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RStealthTakeDownStage_GrabFromCrouchSuccess<br/>
-/// (size = 1184)
-/// (flags = 8388626)
-/// </summary>
 public partial class RStealthTakeDownStage_GrabFromCrouchSuccess : BmSDK.BmGame.RStealthTakeDownStage, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RStealthTakeDownStage_GrabFromCrouchSuccess : BmSDK.BmGame.
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_CanAimGrapple;
-    /// <summary>
-    /// Function: CanAimGrapple
-    /// </summary>
     public unsafe override bool CanAimGrapple()
     {
         if (__name_CanAimGrapple.Index == 0) __name_CanAimGrapple = new("CanAimGrapple");
@@ -92,9 +81,6 @@ public partial class RStealthTakeDownStage_GrabFromCrouchSuccess : BmSDK.BmGame.
     }
 
     private static BmSDK.FName __name_GetReferencePosition;
-    /// <summary>
-    /// Function: GetReferencePosition
-    /// </summary>
     public unsafe override void GetReferencePosition(out System.Numerics.Vector3 ReferencePosition, out BmSDK.Rotator ReferenceRotation)
     {
         if (__name_GetReferencePosition.Index == 0) __name_GetReferencePosition = new("GetReferencePosition");
@@ -107,9 +93,6 @@ public partial class RStealthTakeDownStage_GrabFromCrouchSuccess : BmSDK.BmGame.
     }
 
     private static BmSDK.Function __fn_StopOverlay;
-    /// <summary>
-    /// Function: StopOverlay
-    /// </summary>
     public unsafe virtual void StopOverlay()
     {
         if (__fn_StopOverlay?.IsValid != true) __fn_StopOverlay = this.FindFunction("StopOverlay", true);
@@ -120,9 +103,6 @@ public partial class RStealthTakeDownStage_GrabFromCrouchSuccess : BmSDK.BmGame.
     }
 
     private static BmSDK.FName __name_ResetCamera;
-    /// <summary>
-    /// Function: ResetCamera
-    /// </summary>
     public unsafe virtual void ResetCamera()
     {
         if (__name_ResetCamera.Index == 0) __name_ResetCamera = new("ResetCamera");
@@ -133,9 +113,6 @@ public partial class RStealthTakeDownStage_GrabFromCrouchSuccess : BmSDK.BmGame.
     }
 
     private static BmSDK.FName __name_ScreenShake;
-    /// <summary>
-    /// Function: ScreenShake
-    /// </summary>
     public unsafe virtual void ScreenShake()
     {
         if (__name_ScreenShake.Index == 0) __name_ScreenShake = new("ScreenShake");
@@ -146,9 +123,6 @@ public partial class RStealthTakeDownStage_GrabFromCrouchSuccess : BmSDK.BmGame.
     }
 
     private static BmSDK.FName __name_End;
-    /// <summary>
-    /// Function: End
-    /// </summary>
     public unsafe override void End(bool bLastStage = default)
     {
         if (__name_End.Index == 0) __name_End = new("End");
@@ -160,9 +134,6 @@ public partial class RStealthTakeDownStage_GrabFromCrouchSuccess : BmSDK.BmGame.
     }
 
     private static BmSDK.FName __name_Begin;
-    /// <summary>
-    /// Function: Begin
-    /// </summary>
     public unsafe override void Begin()
     {
         if (__name_Begin.Index == 0) __name_Begin = new("Begin");
@@ -172,15 +143,9 @@ public partial class RStealthTakeDownStage_GrabFromCrouchSuccess : BmSDK.BmGame.
         return;
     }
 
-    /// <summary>
-    /// StructProperty: TwistScreenShake
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RBMScreenShakeModifier.FBMScreenShakeStruct TwistScreenShake
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RBMScreenShakeModifier.FBMScreenShakeStruct>(Ptr + 1032);
 
-    /// <summary>
-    /// NameProperty: OldCamState
-    /// </summary>
     public unsafe BmSDK.FName OldCamState
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 1176); }

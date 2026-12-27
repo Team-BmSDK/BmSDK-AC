@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: ApexStaticComponent<br/>
-/// (size = 436)
-/// (flags = 2290094226)
+/// This class defines the base component object for apex objects
 /// </summary>
 public partial class ApexStaticComponent : BmSDK.Engine.ApexComponentBase, BmSDK.IGameObject
 {

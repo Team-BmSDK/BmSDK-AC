@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RInfinitePredatorSpawner<br/>
-/// (size = 292)
-/// (flags = 142614674)
-/// </summary>
 public partial class RInfinitePredatorSpawner : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RInfinitePredatorSpawner : BmSDK.Engine.SeqAct_Latent, BmSD
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RInfinitePredatorSpawner : BmSDK.Engine.SeqAct_Latent, BmSD
     }
 
     private static BmSDK.FName __name_Update;
-    /// <summary>
-    /// Function: Update
-    /// </summary>
     public unsafe override bool Update(float DeltaTime)
     {
         if (__name_Update.Index == 0) __name_Update = new("Update");
@@ -106,9 +92,6 @@ public partial class RInfinitePredatorSpawner : BmSDK.Engine.SeqAct_Latent, BmSD
     }
 
     private static BmSDK.Function __fn_SpawnNextPawn;
-    /// <summary>
-    /// Function: SpawnNextPawn
-    /// </summary>
     public unsafe virtual void SpawnNextPawn()
     {
         if (__fn_SpawnNextPawn?.IsValid != true) __fn_SpawnNextPawn = this.FindFunction("SpawnNextPawn", true);
@@ -119,9 +102,6 @@ public partial class RInfinitePredatorSpawner : BmSDK.Engine.SeqAct_Latent, BmSD
     }
 
     private static BmSDK.Function __fn_PlayTwoFaceDialogue;
-    /// <summary>
-    /// Function: PlayTwoFaceDialogue
-    /// </summary>
     public unsafe virtual void PlayTwoFaceDialogue()
     {
         if (__fn_PlayTwoFaceDialogue?.IsValid != true) __fn_PlayTwoFaceDialogue = this.FindFunction("PlayTwoFaceDialogue", true);
@@ -132,9 +112,6 @@ public partial class RInfinitePredatorSpawner : BmSDK.Engine.SeqAct_Latent, BmSD
     }
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -145,9 +122,6 @@ public partial class RInfinitePredatorSpawner : BmSDK.Engine.SeqAct_Latent, BmSD
     }
 
     private static BmSDK.Function __fn_SpawnPawn;
-    /// <summary>
-    /// Function: SpawnPawn
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RPawn SpawnPawn(BmSDK.Class NewPawnClass, BmSDK.Class NewCharacterClass, BmSDK.Class NewWeaponClass, BmSDK.Engine.Actor NewSpawnPoint)
     {
         if (__fn_SpawnPawn?.IsValid != true) __fn_SpawnPawn = this.FindFunction("SpawnPawn", true);
@@ -168,90 +142,60 @@ public partial class RInfinitePredatorSpawner : BmSDK.Engine.SeqAct_Latent, BmSD
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawn>(paramsPtr + 16);
     }
 
-    /// <summary>
-    /// IntProperty: MaintainPawnLevel
-    /// </summary>
     public unsafe int MaintainPawnLevel
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 220); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeUntilNextSpawn
-    /// </summary>
     public unsafe float TimeUntilNextSpawn
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 224); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 224); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeBetweenSpawns
-    /// </summary>
     public unsafe float TimeBetweenSpawns
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 228); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 228); }
     }
 
-    /// <summary>
-    /// ComponentProperty: RoomState
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMRoomAIState RoomState
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMRoomAIState>(Ptr + 232); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 232); }
     }
 
-    /// <summary>
-    /// ClassProperty: PawnClass
-    /// </summary>
     public unsafe BmSDK.Class PawnClass
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(Ptr + 236); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 236); }
     }
 
-    /// <summary>
-    /// ArrayProperty: PossibleCharacterTypes
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Class> PossibleCharacterTypes
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Class>>(Ptr + 240); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 240); }
     }
 
-    /// <summary>
-    /// ArrayProperty: SpawnPoints
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Actor> SpawnPoints
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.Actor>>(Ptr + 252); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 252); }
     }
 
-    /// <summary>
-    /// ArrayProperty: WeaponTypes
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Class> WeaponTypes
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Class>>(Ptr + 264); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 264); }
     }
 
-    /// <summary>
-    /// ObjectProperty: LastSpawnPoint
-    /// </summary>
     public unsafe BmSDK.Engine.Actor LastSpawnPoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 276); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 276); }
     }
 
-    /// <summary>
-    /// ArrayProperty: SpawnedPawns
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RPawn> SpawnedPawns
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RPawn>>(Ptr + 280); }

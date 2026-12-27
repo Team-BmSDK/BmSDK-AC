@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAnimNotify_Camera<br/>
-/// (size = 56)
-/// (flags = 134230162)
-/// </summary>
 public partial class RAnimNotify_Camera : BmSDK.Engine.AnimNotify, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,36 +70,24 @@ public partial class RAnimNotify_Camera : BmSDK.Engine.AnimNotify, BmSDK.IGameOb
         where TComponent : class, Framework.IScriptComponent<RAnimNotify_Camera>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ByteProperty: NotifyType
-    /// </summary>
     public unsafe BmSDK.BmGame.RAnimNotify_Camera.CamNotifyType NotifyType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAnimNotify_Camera.CamNotifyType>(Ptr + 44); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// FloatProperty: DesiredValue
-    /// </summary>
     public unsafe float DesiredValue
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 48); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 48); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeToChange
-    /// </summary>
     public unsafe float TimeToChange
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 52); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 52); }
     }
 
-    /// <summary>
-    /// Enum: CamNotifyType
-    /// </summary>
     public enum CamNotifyType : byte
     {
         CNT_None = 0,

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RRope2DirectConnectPhysicsUpdater<br/>
-/// (size = 184)
-/// (flags = 8392722)
-/// </summary>
 public partial class RRope2DirectConnectPhysicsUpdater : BmSDK.BmGame.RRope2BasePhysicsUpdater, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

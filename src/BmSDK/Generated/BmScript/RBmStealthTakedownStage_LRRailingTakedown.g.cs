@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBmStealthTakedownStage_LRRailingTakedown<br/>
-/// (size = 1136)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBmStealthTakedownStage_LRRailingTakedown : BmSDK.BmGame.RStealthTakeDownStage_RailingAttack, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBmStealthTakedownStage_LRRailingTakedown : BmSDK.BmGame.RS
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Cancel;
-    /// <summary>
-    /// Function: Cancel
-    /// </summary>
     public unsafe override void Cancel(bool SetState = default)
     {
         if (__name_Cancel.Index == 0) __name_Cancel = new("Cancel");
@@ -93,9 +82,6 @@ public partial class RBmStealthTakedownStage_LRRailingTakedown : BmSDK.BmGame.RS
     }
 
     private static BmSDK.Function __fn_UnEquipBatclawForTakedown;
-    /// <summary>
-    /// Function: UnEquipBatclawForTakedown
-    /// </summary>
     public unsafe virtual void UnEquipBatclawForTakedown()
     {
         if (__fn_UnEquipBatclawForTakedown?.IsValid != true) __fn_UnEquipBatclawForTakedown = this.FindFunction("UnEquipBatclawForTakedown", true);
@@ -106,9 +92,6 @@ public partial class RBmStealthTakedownStage_LRRailingTakedown : BmSDK.BmGame.RS
     }
 
     private static BmSDK.Function __fn_EquipBatclawForTakedown;
-    /// <summary>
-    /// Function: EquipBatclawForTakedown
-    /// </summary>
     public unsafe virtual void EquipBatclawForTakedown()
     {
         if (__fn_EquipBatclawForTakedown?.IsValid != true) __fn_EquipBatclawForTakedown = this.FindFunction("EquipBatclawForTakedown", true);
@@ -119,9 +102,6 @@ public partial class RBmStealthTakedownStage_LRRailingTakedown : BmSDK.BmGame.RS
     }
 
     private static BmSDK.Function __fn_ReleaseClaws;
-    /// <summary>
-    /// Function: ReleaseClaws
-    /// </summary>
     public unsafe virtual void ReleaseClaws()
     {
         if (__fn_ReleaseClaws?.IsValid != true) __fn_ReleaseClaws = this.FindFunction("ReleaseClaws", true);
@@ -132,9 +112,6 @@ public partial class RBmStealthTakedownStage_LRRailingTakedown : BmSDK.BmGame.RS
     }
 
     private static BmSDK.Function __fn_AttachBatclaw;
-    /// <summary>
-    /// Function: AttachBatclaw
-    /// </summary>
     public unsafe virtual void AttachBatclaw()
     {
         if (__fn_AttachBatclaw?.IsValid != true) __fn_AttachBatclaw = this.FindFunction("AttachBatclaw", true);
@@ -144,18 +121,12 @@ public partial class RBmStealthTakedownStage_LRRailingTakedown : BmSDK.BmGame.RS
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: RopesReleased
-    /// </summary>
     public unsafe bool RopesReleased
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1128) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1128); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1128); }
     }
 
-    /// <summary>
-    /// ComponentProperty: MyRope
-    /// </summary>
     public unsafe BmSDK.BmGame.RSimpleRopeComponent MyRope
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSimpleRopeComponent>(Ptr + 1132); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSeqAct_ChangeDoorCombatLock<br/>
-/// (size = 217)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_ChangeDoorCombatLock : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_ChangeDoorCombatLock : BmSDK.Engine.SequenceAction,
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -91,18 +80,12 @@ public partial class RSeqAct_ChangeDoorCombatLock : BmSDK.Engine.SequenceAction,
         return;
     }
 
-    /// <summary>
-    /// ArrayProperty: Door
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RLevelTransition> Door
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RLevelTransition>>(Ptr + 204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// ByteProperty: DoorCombatLockSides
-    /// </summary>
     public unsafe BmSDK.BmGame.RLevelTransitionDoorBase.ECombatLockSides DoorCombatLockSides
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RLevelTransitionDoorBase.ECombatLockSides>(Ptr + 216); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCwCaltropsTrapBase<br/>
-/// (size = 484)
-/// (flags = 142606482)
-/// </summary>
 public partial class RCwCaltropsTrapBase : BmSDK.BmGame.RThugTrap, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCwCaltropsTrapBase : BmSDK.BmGame.RThugTrap, BmSDK.IGameOb
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_RemoveCollisionCylinders;
-    /// <summary>
-    /// Function: RemoveCollisionCylinders
-    /// </summary>
     public unsafe virtual void RemoveCollisionCylinders()
     {
         if (__fn_RemoveCollisionCylinders?.IsValid != true) __fn_RemoveCollisionCylinders = this.FindFunction("RemoveCollisionCylinders", true);
@@ -92,9 +81,6 @@ public partial class RCwCaltropsTrapBase : BmSDK.BmGame.RThugTrap, BmSDK.IGameOb
     }
 
     private static BmSDK.FName __name_ThugStartsSwiping;
-    /// <summary>
-    /// Function: ThugStartsSwiping
-    /// </summary>
     public unsafe virtual void ThugStartsSwiping(BmSDK.BmGame.RPawnVillain Villain)
     {
         if (__name_ThugStartsSwiping.Index == 0) __name_ThugStartsSwiping = new("ThugStartsSwiping");
@@ -106,9 +92,6 @@ public partial class RCwCaltropsTrapBase : BmSDK.BmGame.RThugTrap, BmSDK.IGameOb
     }
 
     private static BmSDK.Function __fn_AddCollisionCylinder;
-    /// <summary>
-    /// Function: AddCollisionCylinder
-    /// </summary>
     public unsafe virtual void AddCollisionCylinder(System.Numerics.Vector3 CylinderPos, float CylinderRadius)
     {
         if (__fn_AddCollisionCylinder?.IsValid != true) __fn_AddCollisionCylinder = this.FindFunction("AddCollisionCylinder", true);
@@ -121,9 +104,6 @@ public partial class RCwCaltropsTrapBase : BmSDK.BmGame.RThugTrap, BmSDK.IGameOb
     }
 
     private static BmSDK.Function __fn_ClearCylinderUpdateTimer;
-    /// <summary>
-    /// Function: ClearCylinderUpdateTimer
-    /// </summary>
     public unsafe virtual void ClearCylinderUpdateTimer()
     {
         if (__fn_ClearCylinderUpdateTimer?.IsValid != true) __fn_ClearCylinderUpdateTimer = this.FindFunction("ClearCylinderUpdateTimer", true);
@@ -134,9 +114,6 @@ public partial class RCwCaltropsTrapBase : BmSDK.BmGame.RThugTrap, BmSDK.IGameOb
     }
 
     private static BmSDK.FName __name_FinishedCylinderUpdates;
-    /// <summary>
-    /// Function: FinishedCylinderUpdates
-    /// </summary>
     public unsafe virtual void FinishedCylinderUpdates()
     {
         if (__name_FinishedCylinderUpdates.Index == 0) __name_FinishedCylinderUpdates = new("FinishedCylinderUpdates");
@@ -147,9 +124,6 @@ public partial class RCwCaltropsTrapBase : BmSDK.BmGame.RThugTrap, BmSDK.IGameOb
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -160,9 +134,6 @@ public partial class RCwCaltropsTrapBase : BmSDK.BmGame.RThugTrap, BmSDK.IGameOb
     }
 
     private static BmSDK.Function __fn_InformEnemiesOfCaltrops;
-    /// <summary>
-    /// Function: InformEnemiesOfCaltrops
-    /// </summary>
     public unsafe virtual void InformEnemiesOfCaltrops(bool bCheckCylinders = default, bool bDebugDraw = default)
     {
         if (__fn_InformEnemiesOfCaltrops?.IsValid != true) __fn_InformEnemiesOfCaltrops = this.FindFunction("InformEnemiesOfCaltrops", true);
@@ -182,9 +153,6 @@ public partial class RCwCaltropsTrapBase : BmSDK.BmGame.RThugTrap, BmSDK.IGameOb
     }
 
     private static BmSDK.Function __fn_UpdateCollisionCylinderComponents;
-    /// <summary>
-    /// Function: UpdateCollisionCylinderComponents
-    /// </summary>
     public unsafe virtual void UpdateCollisionCylinderComponents()
     {
         if (__fn_UpdateCollisionCylinderComponents?.IsValid != true) __fn_UpdateCollisionCylinderComponents = this.FindFunction("UpdateCollisionCylinderComponents", true);
@@ -201,63 +169,42 @@ public partial class RCwCaltropsTrapBase : BmSDK.BmGame.RThugTrap, BmSDK.IGameOb
         return;
     }
 
-    /// <summary>
-    /// ComponentProperty: CaltropsParticleSystem
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystemComponent CaltropsParticleSystem
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystemComponent>(Ptr + 440); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 440); }
     }
 
-    /// <summary>
-    /// ArrayProperty: CurrCollisionCylinders
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.CylinderComponent> CurrCollisionCylinders
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.CylinderComponent>>(Ptr + 444); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 444); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaxClusterDistance
-    /// </summary>
     public unsafe float MaxClusterDistance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 456); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 456); }
     }
 
-    /// <summary>
-    /// IntProperty: MinClusterNumElements
-    /// </summary>
     public unsafe int MinClusterNumElements
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 460); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 460); }
     }
 
-    /// <summary>
-    /// FloatProperty: ClusterCylinderRadiusMultiplier
-    /// </summary>
     public unsafe float ClusterCylinderRadiusMultiplier
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 464); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 464); }
     }
 
-    /// <summary>
-    /// ArrayProperty: SpottedBy
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RPawnVillain> SpottedBy
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RPawnVillain>>(Ptr + 468); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 468); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDebugVisibilityChecks
-    /// </summary>
     public unsafe bool bDebugVisibilityChecks
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 480) & 1) != 0; }

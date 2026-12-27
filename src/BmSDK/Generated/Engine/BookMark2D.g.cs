@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: BookMark2D<br/>
-/// (size = 56)
-/// (flags = 134217874)
+/// Simple class to store 2D camera information.
 /// </summary>
 public partial class BookMark2D : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class BookMark2D : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// FloatProperty: Zoom2D
+    /// Zoom of the camera
     /// </summary>
     public unsafe float Zoom2D
     {
@@ -88,7 +83,7 @@ public partial class BookMark2D : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: Location
+    /// Location of the camera
     /// </summary>
     public unsafe ref BmSDK.GameObject.FIntPoint Location
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FIntPoint>(Ptr + 48);

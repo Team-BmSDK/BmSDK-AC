@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RTunnelGrate<br/>
-/// (size = 584)
-/// (flags = 8389138)
-/// </summary>
 public partial class RTunnelGrate : BmSDK.BmScript.RTunnelGrateShared, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RTunnelGrate : BmSDK.BmScript.RTunnelGrateShared, BmSDK.IGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_SetInThermalMode;
-    /// <summary>
-    /// Function: SetInThermalMode
-    /// </summary>
     public unsafe override void SetInThermalMode(bool On, bool bForceOff)
     {
         if (__name_SetInThermalMode.Index == 0) __name_SetInThermalMode = new("SetInThermalMode");
@@ -94,9 +83,6 @@ public partial class RTunnelGrate : BmSDK.BmScript.RTunnelGrateShared, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_SetInvestigateHighlighted;
-    /// <summary>
-    /// Function: SetInvestigateHighlighted
-    /// </summary>
     public unsafe override void SetInvestigateHighlighted(BmSDK.Engine.MaterialInstanceConstant highMat, bool On)
     {
         if (__name_SetInvestigateHighlighted.Index == 0) __name_SetInvestigateHighlighted = new("SetInvestigateHighlighted");

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SkelControl_Multiply<br/>
-/// (size = 176)
-/// (flags = 142606482)
+/// Simple controller for multiplication node.
 /// </summary>
 public partial class SkelControl_Multiply : BmSDK.Engine.SkelControlBase, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class SkelControl_Multiply : BmSDK.Engine.SkelControlBase, BmSDK.
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// FloatProperty: Multiplier
+    /// How much to scale the angle
     /// </summary>
     public unsafe float Multiplier
     {

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: TextureRenderTarget<br/>
-/// (size = 220)
-/// (flags = 134217875)
+/// Base for all render target texture resources
 /// </summary>
 public partial class TextureRenderTarget : BmSDK.Engine.Texture, BmSDK.IGameObject
 {
@@ -74,7 +69,7 @@ public partial class TextureRenderTarget : BmSDK.Engine.Texture, BmSDK.IGameObje
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// BoolProperty: bUpdateImmediate
+    /// If true, initialise immediately instead of allowing deferred update.
     /// </summary>
     public unsafe bool bUpdateImmediate
     {
@@ -83,7 +78,7 @@ public partial class TextureRenderTarget : BmSDK.Engine.Texture, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bNeedsTwoCopies
+    /// If true, there will be two copies in memory - one for the texture and one for the render target. If false, they will share memory if possible. This is useful for scene capture textures that are used in the scene.
     /// </summary>
     public unsafe bool bNeedsTwoCopies
     {
@@ -92,7 +87,7 @@ public partial class TextureRenderTarget : BmSDK.Engine.Texture, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bRenderOnce
+    /// If true, the render target will only be written to one time
     /// </summary>
     public unsafe bool bRenderOnce
     {
@@ -101,7 +96,7 @@ public partial class TextureRenderTarget : BmSDK.Engine.Texture, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: TargetGamma
+    /// Will override FTextureRenderTarget2DResource::GetDisplayGamma if &gt; 0.
     /// </summary>
     public unsafe float TargetGamma
     {

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ActorFactoryArchetype<br/>
-/// (size = 96)
-/// (flags = 134230166)
-/// </summary>
 public partial class ActorFactoryArchetype : BmSDK.Engine.ActorFactory, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class ActorFactoryArchetype : BmSDK.Engine.ActorFactory, BmSDK.IG
         where TComponent : class, Framework.IScriptComponent<ActorFactoryArchetype>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ObjectProperty: ArchetypeActor
-    /// </summary>
     public unsafe BmSDK.Engine.Actor ArchetypeActor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 92); }

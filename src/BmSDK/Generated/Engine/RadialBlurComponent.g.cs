@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: RadialBlurComponent<br/>
-/// (size = 176)
-/// (flags = 134230162)
-/// </summary>
 public partial class RadialBlurComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,7 +72,7 @@ public partial class RadialBlurComponent : BmSDK.Engine.ActorComponent, BmSDK.IG
 
     private static BmSDK.Function __fn_OnUpdatePropertyBlurOpacity;
     /// <summary>
-    /// Function: OnUpdatePropertyBlurOpacity
+    /// Called from matinee code when BlurOpacity property changes.
     /// </summary>
     public unsafe virtual void OnUpdatePropertyBlurOpacity()
     {
@@ -93,7 +85,7 @@ public partial class RadialBlurComponent : BmSDK.Engine.ActorComponent, BmSDK.IG
 
     private static BmSDK.Function __fn_OnUpdatePropertyBlurFalloffExponent;
     /// <summary>
-    /// Function: OnUpdatePropertyBlurFalloffExponent
+    /// Called from matinee code when BlurFalloffExponent property changes.
     /// </summary>
     public unsafe virtual void OnUpdatePropertyBlurFalloffExponent()
     {
@@ -106,7 +98,7 @@ public partial class RadialBlurComponent : BmSDK.Engine.ActorComponent, BmSDK.IG
 
     private static BmSDK.Function __fn_OnUpdatePropertyBlurScale;
     /// <summary>
-    /// Function: OnUpdatePropertyBlurScale
+    /// Called from matinee code when BlurScale property changes.
     /// </summary>
     public unsafe virtual void OnUpdatePropertyBlurScale()
     {
@@ -119,8 +111,11 @@ public partial class RadialBlurComponent : BmSDK.Engine.ActorComponent, BmSDK.IG
 
     private static BmSDK.Function __fn_SetBlurOpacity;
     /// <summary>
-    /// Function: SetBlurOpacity
+    /// Set new blur opacity. And reattach component.
     /// </summary>
+    /// <param name="InBlurOpacity">
+    /// Amount to alpha blend the blur effect with the existing scene
+    /// </param>
     public unsafe virtual void SetBlurOpacity(float InBlurOpacity)
     {
         if (__fn_SetBlurOpacity?.IsValid != true) __fn_SetBlurOpacity = this.FindFunction("SetBlurOpacity", true);
@@ -140,8 +135,11 @@ public partial class RadialBlurComponent : BmSDK.Engine.ActorComponent, BmSDK.IG
 
     private static BmSDK.Function __fn_SetBlurFalloffExponent;
     /// <summary>
-    /// Function: SetBlurFalloffExponent
+    /// Set new blur falloff exponent. And reattach component.
     /// </summary>
+    /// <param name="InBlurFalloffExponent">
+    /// Exponent for falloff rate of blur vectors
+    /// </param>
     public unsafe virtual void SetBlurFalloffExponent(float InBlurFalloffExponent)
     {
         if (__fn_SetBlurFalloffExponent?.IsValid != true) __fn_SetBlurFalloffExponent = this.FindFunction("SetBlurFalloffExponent", true);
@@ -161,8 +159,11 @@ public partial class RadialBlurComponent : BmSDK.Engine.ActorComponent, BmSDK.IG
 
     private static BmSDK.Function __fn_SetBlurScale;
     /// <summary>
-    /// Function: SetBlurScale
+    /// Set new blur scale. And reattach component.
     /// </summary>
+    /// <param name="InBlurScale">
+    /// Scale for the overall blur vectors
+    /// </param>
     public unsafe virtual void SetBlurScale(float InBlurScale)
     {
         if (__fn_SetBlurScale?.IsValid != true) __fn_SetBlurScale = this.FindFunction("SetBlurScale", true);
@@ -181,7 +182,7 @@ public partial class RadialBlurComponent : BmSDK.Engine.ActorComponent, BmSDK.IG
     }
 
     /// <summary>
-    /// ObjectProperty: Material
+    /// Material to affect radial blur opacity/color
     /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface Material
     {
@@ -190,7 +191,7 @@ public partial class RadialBlurComponent : BmSDK.Engine.ActorComponent, BmSDK.IG
     }
 
     /// <summary>
-    /// ByteProperty: DepthPriorityGroup
+    /// Scene DPG determines order in which effect is drawn
     /// </summary>
     public unsafe BmSDK.Engine.Scene.ESceneDepthPriorityGroup DepthPriorityGroup
     {
@@ -199,7 +200,7 @@ public partial class RadialBlurComponent : BmSDK.Engine.ActorComponent, BmSDK.IG
     }
 
     /// <summary>
-    /// FloatProperty: BlurScale
+    /// Scale for the overall blur vectors
     /// </summary>
     public unsafe float BlurScale
     {
@@ -208,7 +209,7 @@ public partial class RadialBlurComponent : BmSDK.Engine.ActorComponent, BmSDK.IG
     }
 
     /// <summary>
-    /// FloatProperty: BlurFalloffExponent
+    /// Exponent for falloff rate of blur vectors
     /// </summary>
     public unsafe float BlurFalloffExponent
     {
@@ -217,7 +218,7 @@ public partial class RadialBlurComponent : BmSDK.Engine.ActorComponent, BmSDK.IG
     }
 
     /// <summary>
-    /// FloatProperty: BlurOpacity
+    /// Amount to alpha blend the blur effect with the existing scene
     /// </summary>
     public unsafe float BlurOpacity
     {
@@ -226,7 +227,7 @@ public partial class RadialBlurComponent : BmSDK.Engine.ActorComponent, BmSDK.IG
     }
 
     /// <summary>
-    /// FloatProperty: MaxCullDistance
+    /// Max distance where effect is rendered. If further than this then culled
     /// </summary>
     public unsafe float MaxCullDistance
     {
@@ -235,7 +236,7 @@ public partial class RadialBlurComponent : BmSDK.Engine.ActorComponent, BmSDK.IG
     }
 
     /// <summary>
-    /// FloatProperty: DistanceFalloffExponent
+    /// Rate of falloff based on distance from view origin
     /// </summary>
     public unsafe float DistanceFalloffExponent
     {
@@ -244,7 +245,7 @@ public partial class RadialBlurComponent : BmSDK.Engine.ActorComponent, BmSDK.IG
     }
 
     /// <summary>
-    /// BoolProperty: bRenderAsVelocity
+    /// if TRUE then radial blur vectors are rendered to the velocity buffer instead of being used to manually sampling scene color values
     /// </summary>
     public unsafe bool bRenderAsVelocity
     {
@@ -253,7 +254,7 @@ public partial class RadialBlurComponent : BmSDK.Engine.ActorComponent, BmSDK.IG
     }
 
     /// <summary>
-    /// BoolProperty: bEnabled
+    /// if TRUE the effect is enabled and rendered in the scene
     /// </summary>
     public unsafe bool bEnabled
     {
@@ -262,7 +263,7 @@ public partial class RadialBlurComponent : BmSDK.Engine.ActorComponent, BmSDK.IG
     }
 
     /// <summary>
-    /// StructProperty: LocalToWorld
+    /// The current parent to world transform of the component
     /// </summary>
     public unsafe ref BmSDK.GameObject.FMatrix LocalToWorld
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FMatrix>(Ptr + 112);

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: ParticleModuleBeamTarget<br/>
-/// (size = 160)
-/// (flags = 142610578)
+/// This module implements a single target for a beam emitter.
 /// </summary>
 public partial class ParticleModuleBeamTarget : BmSDK.Engine.ParticleModuleBeamBase, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class ParticleModuleBeamTarget : BmSDK.Engine.ParticleModuleBeamB
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ByteProperty: TargetMethod
+    /// The method flag.
     /// </summary>
     public unsafe BmSDK.Engine.ParticleModuleBeamBase.Beam2SourceTargetMethod TargetMethod
     {
@@ -88,7 +83,7 @@ public partial class ParticleModuleBeamTarget : BmSDK.Engine.ParticleModuleBeamB
     }
 
     /// <summary>
-    /// ByteProperty: TargetTangentMethod
+    /// The method to use for the Target tangent.
     /// </summary>
     public unsafe BmSDK.Engine.ParticleModuleBeamBase.Beam2SourceTargetTangentMethod TargetTangentMethod
     {
@@ -97,7 +92,7 @@ public partial class ParticleModuleBeamTarget : BmSDK.Engine.ParticleModuleBeamB
     }
 
     /// <summary>
-    /// NameProperty: TargetName
+    /// The target point sources of each beam, when using the end point method.
     /// </summary>
     public unsafe BmSDK.FName TargetName
     {
@@ -106,13 +101,13 @@ public partial class ParticleModuleBeamTarget : BmSDK.Engine.ParticleModuleBeamB
     }
 
     /// <summary>
-    /// StructProperty: Target
+    /// Default target-point information to use if the beam method is endpoint.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector Target
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 68);
 
     /// <summary>
-    /// BoolProperty: bTargetAbsolute
+    /// Whether to treat the as an absolute position in world space.
     /// </summary>
     public unsafe bool bTargetAbsolute
     {
@@ -121,7 +116,7 @@ public partial class ParticleModuleBeamTarget : BmSDK.Engine.ParticleModuleBeamB
     }
 
     /// <summary>
-    /// BoolProperty: bLockTarget
+    /// Whether to lock the Target to the life of the particle.
     /// </summary>
     public unsafe bool bLockTarget
     {
@@ -130,7 +125,7 @@ public partial class ParticleModuleBeamTarget : BmSDK.Engine.ParticleModuleBeamB
     }
 
     /// <summary>
-    /// BoolProperty: bLockTargetTangent
+    /// Whether to lock the Target to the life of the particle.
     /// </summary>
     public unsafe bool bLockTargetTangent
     {
@@ -139,7 +134,7 @@ public partial class ParticleModuleBeamTarget : BmSDK.Engine.ParticleModuleBeamB
     }
 
     /// <summary>
-    /// BoolProperty: bLockTargetStength
+    /// Whether to lock the Target to the life of the particle.
     /// </summary>
     public unsafe bool bLockTargetStength
     {
@@ -148,19 +143,19 @@ public partial class ParticleModuleBeamTarget : BmSDK.Engine.ParticleModuleBeamB
     }
 
     /// <summary>
-    /// StructProperty: TargetTangent
+    /// The tangent for the Target point for each beam.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector TargetTangent
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 100);
 
     /// <summary>
-    /// StructProperty: TargetStrength
+    /// The strength of the tangent from the Target point for each beam.
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat TargetStrength
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 128);
 
     /// <summary>
-    /// FloatProperty: LockRadius
+    /// Default target-point information to use if the beam method is endpoint.
     /// </summary>
     public unsafe float LockRadius
     {

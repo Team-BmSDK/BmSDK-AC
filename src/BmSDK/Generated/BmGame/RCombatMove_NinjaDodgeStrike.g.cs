@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCombatMove_NinjaDodgeStrike<br/>
-/// (size = 489)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_NinjaDodgeStrike : BmSDK.BmGame.RCombatMove, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_NinjaDodgeStrike : BmSDK.BmGame.RCombatMove, Bm
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ExitMove;
-    /// <summary>
-    /// Function: ExitMove
-    /// </summary>
     public unsafe override void ExitMove()
     {
         if (__name_ExitMove.Index == 0) __name_ExitMove = new("ExitMove");
@@ -92,9 +81,6 @@ public partial class RCombatMove_NinjaDodgeStrike : BmSDK.BmGame.RCombatMove, Bm
     }
 
     private static BmSDK.Function __fn_SpawnCounterStrike;
-    /// <summary>
-    /// Function: SpawnCounterStrike
-    /// </summary>
     public unsafe virtual bool SpawnCounterStrike()
     {
         if (__fn_SpawnCounterStrike?.IsValid != true) __fn_SpawnCounterStrike = this.FindFunction("SpawnCounterStrike", true);
@@ -105,9 +91,6 @@ public partial class RCombatMove_NinjaDodgeStrike : BmSDK.BmGame.RCombatMove, Bm
     }
 
     private static BmSDK.FName __name_PawnCanDodgeStrike;
-    /// <summary>
-    /// Function: PawnCanDodgeStrike
-    /// </summary>
     public unsafe override bool PawnCanDodgeStrike(BmSDK.BmGame.RPawnCombat TestDodger, BmSDK.BmGame.RPawnCombat TestAttacker, BmSDK.Class TestDmgType)
     {
         if (__name_PawnCanDodgeStrike.Index == 0) __name_PawnCanDodgeStrike = new("PawnCanDodgeStrike");
@@ -121,9 +104,6 @@ public partial class RCombatMove_NinjaDodgeStrike : BmSDK.BmGame.RCombatMove, Bm
     }
 
     private static BmSDK.FName __name_IsAttacking;
-    /// <summary>
-    /// Function: IsAttacking
-    /// </summary>
     public unsafe override bool IsAttacking()
     {
         if (__name_IsAttacking.Index == 0) __name_IsAttacking = new("IsAttacking");
@@ -134,9 +114,6 @@ public partial class RCombatMove_NinjaDodgeStrike : BmSDK.BmGame.RCombatMove, Bm
     }
 
     private static BmSDK.FName __name_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe override void Initialise()
     {
         if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");
@@ -146,9 +123,6 @@ public partial class RCombatMove_NinjaDodgeStrike : BmSDK.BmGame.RCombatMove, Bm
         return;
     }
 
-    /// <summary>
-    /// Enum: NinjaDodgeReason
-    /// </summary>
     public enum NinjaDodgeReason : byte
     {
         DODGE_FarStrike = 0,
@@ -158,87 +132,57 @@ public partial class RCombatMove_NinjaDodgeStrike : BmSDK.BmGame.RCombatMove, Bm
         DODGE_MAX = 4,
     }
 
-    /// <summary>
-    /// ObjectProperty: Dodger
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnCombat Dodger
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnCombat>(Ptr + 464); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 464); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Ninja
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnVillainNinjaBase Ninja
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnVillainNinjaBase>(Ptr + 468); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 468); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Attacker
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnCombat Attacker
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnCombat>(Ptr + 472); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 472); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDodgeLeft
-    /// </summary>
     public unsafe bool bDodgeLeft
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 476) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 476); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 476); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDodgeBack
-    /// </summary>
     public unsafe bool bDodgeBack
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 476) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 476); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 476); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCanCounterStrike
-    /// </summary>
     public unsafe bool bCanCounterStrike
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 476) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 476); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 476); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAttemptCounterStrike
-    /// </summary>
     public unsafe bool bAttemptCounterStrike
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 476) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 476); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 476); }
     }
 
-    /// <summary>
-    /// StructProperty: DodgeAnim
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId DodgeAnim
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 480);
 
-    /// <summary>
-    /// FloatProperty: ReactTime
-    /// </summary>
     public unsafe float ReactTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 484); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 484); }
     }
 
-    /// <summary>
-    /// ByteProperty: DodgeReason
-    /// </summary>
     public unsafe BmSDK.BmGame.RCombatMove_NinjaDodgeStrike.NinjaDodgeReason DodgeReason
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RCombatMove_NinjaDodgeStrike.NinjaDodgeReason>(Ptr + 488); }

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: PlayerStart<br/>
-/// (size = 636)
-/// (flags = 142606994)
+/// Player start location.
 /// </summary>
 public partial class PlayerStart : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
 {
@@ -80,7 +75,13 @@ public partial class PlayerStart : BmSDK.Engine.NavigationPoint, BmSDK.IGameObje
 
     private static BmSDK.FName __name_OnToggle;
     /// <summary>
-    /// Function: OnToggle
+    /// Scripted support for toggling a playerstart, checks which operation to perform by looking at the action input.
+    /// <para/>
+    /// <list type="bullet">
+    /// <item>Input 1: turn on</item>
+    /// <item>Input 2: turn off</item>
+    /// <item>Input 3: toggle</item>
+    /// </list>
     /// </summary>
     public unsafe override void OnToggle(BmSDK.Engine.SeqAct_Toggle Action)
     {
@@ -92,9 +93,6 @@ public partial class PlayerStart : BmSDK.Engine.NavigationPoint, BmSDK.IGameObje
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bEnabled
-    /// </summary>
     public unsafe bool bEnabled
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 628) & 1) != 0; }
@@ -102,7 +100,7 @@ public partial class PlayerStart : BmSDK.Engine.NavigationPoint, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bPrimaryStart
+    /// None primary starts used only if no primary start available
     /// </summary>
     public unsafe bool bPrimaryStart
     {
@@ -111,7 +109,7 @@ public partial class PlayerStart : BmSDK.Engine.NavigationPoint, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// IntProperty: TeamIndex
+    /// Team specific player start, 255 for any team
     /// </summary>
     public unsafe int TeamIndex
     {

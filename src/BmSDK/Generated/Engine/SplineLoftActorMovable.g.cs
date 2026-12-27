@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SplineLoftActorMovable<br/>
-/// (size = 580)
-/// (flags = 142606994)
-/// </summary>
 public partial class SplineLoftActorMovable : BmSDK.Engine.SplineLoftActor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: ForcedReachSpec<br/>
-/// (size = 104)
-/// (flags = 134217874)
+/// A ForcedReachspec is forced by the level designer
 /// </summary>
 public partial class ForcedReachSpec : BmSDK.Engine.ReachSpec, BmSDK.IGameObject
 {

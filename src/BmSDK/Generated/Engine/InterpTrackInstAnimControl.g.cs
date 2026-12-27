@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: InterpTrackInstAnimControl<br/>
-/// (size = 48)
-/// (flags = 134217874)
-/// </summary>
 public partial class InterpTrackInstAnimControl : BmSDK.Engine.InterpTrackInst, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class InterpTrackInstAnimControl : BmSDK.Engine.InterpTrackInst, 
         where TComponent : class, Framework.IScriptComponent<InterpTrackInstAnimControl>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// FloatProperty: LastUpdatePosition
-    /// </summary>
     public unsafe float LastUpdatePosition
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 44); }

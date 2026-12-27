@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSeqAct_BullyManager<br/>
-/// (size = 224)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_BullyManager : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_BullyManager : BmSDK.Engine.SeqAct_Latent, BmSDK.IG
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RSeqAct_BullyManager : BmSDK.Engine.SeqAct_Latent, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_FireOutputsForAllActiveEncounters;
-    /// <summary>
-    /// Function: FireOutputsForAllActiveEncounters
-    /// </summary>
     public unsafe virtual void FireOutputsForAllActiveEncounters()
     {
         if (__fn_FireOutputsForAllActiveEncounters?.IsValid != true) __fn_FireOutputsForAllActiveEncounters = this.FindFunction("FireOutputsForAllActiveEncounters", true);
@@ -105,9 +91,6 @@ public partial class RSeqAct_BullyManager : BmSDK.Engine.SeqAct_Latent, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_CheckInputs;
-    /// <summary>
-    /// Function: CheckInputs
-    /// </summary>
     public unsafe virtual void CheckInputs()
     {
         if (__fn_CheckInputs?.IsValid != true) __fn_CheckInputs = this.FindFunction("CheckInputs", true);
@@ -118,9 +101,6 @@ public partial class RSeqAct_BullyManager : BmSDK.Engine.SeqAct_Latent, BmSDK.IG
     }
 
     private static BmSDK.FName __name_FixJackRyderBugInPData;
-    /// <summary>
-    /// Function: FixJackRyderBugInPData
-    /// </summary>
     public unsafe virtual void FixJackRyderBugInPData()
     {
         if (__name_FixJackRyderBugInPData.Index == 0) __name_FixJackRyderBugInPData = new("FixJackRyderBugInPData");
@@ -131,9 +111,6 @@ public partial class RSeqAct_BullyManager : BmSDK.Engine.SeqAct_Latent, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_PrintStatus;
-    /// <summary>
-    /// Function: PrintStatus
-    /// </summary>
     public unsafe virtual void PrintStatus()
     {
         if (__fn_PrintStatus?.IsValid != true) __fn_PrintStatus = this.FindFunction("PrintStatus", true);
@@ -144,9 +121,6 @@ public partial class RSeqAct_BullyManager : BmSDK.Engine.SeqAct_Latent, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_StartEncounter;
-    /// <summary>
-    /// Function: StartEncounter
-    /// </summary>
     public unsafe virtual void StartEncounter(int Index)
     {
         if (__fn_StartEncounter?.IsValid != true) __fn_StartEncounter = this.FindFunction("StartEncounter", true);
@@ -158,9 +132,6 @@ public partial class RSeqAct_BullyManager : BmSDK.Engine.SeqAct_Latent, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_StartRandomEncounterAnywhere;
-    /// <summary>
-    /// Function: StartRandomEncounterAnywhere
-    /// </summary>
     public unsafe virtual void StartRandomEncounterAnywhere()
     {
         if (__fn_StartRandomEncounterAnywhere?.IsValid != true) __fn_StartRandomEncounterAnywhere = this.FindFunction("StartRandomEncounterAnywhere", true);
@@ -171,9 +142,6 @@ public partial class RSeqAct_BullyManager : BmSDK.Engine.SeqAct_Latent, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_StartRandomEncounterInRegion;
-    /// <summary>
-    /// Function: StartRandomEncounterInRegion
-    /// </summary>
     public unsafe virtual void StartRandomEncounterInRegion(int Region)
     {
         if (__fn_StartRandomEncounterInRegion?.IsValid != true) __fn_StartRandomEncounterInRegion = this.FindFunction("StartRandomEncounterInRegion", true);
@@ -185,9 +153,6 @@ public partial class RSeqAct_BullyManager : BmSDK.Engine.SeqAct_Latent, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_StartJackRyderEncounter;
-    /// <summary>
-    /// Function: StartJackRyderEncounter
-    /// </summary>
     public unsafe virtual void StartJackRyderEncounter()
     {
         if (__fn_StartJackRyderEncounter?.IsValid != true) __fn_StartJackRyderEncounter = this.FindFunction("StartJackRyderEncounter", true);
@@ -198,9 +163,6 @@ public partial class RSeqAct_BullyManager : BmSDK.Engine.SeqAct_Latent, BmSDK.IG
     }
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -211,9 +173,6 @@ public partial class RSeqAct_BullyManager : BmSDK.Engine.SeqAct_Latent, BmSDK.IG
     }
 
     private static BmSDK.FName __name_Update;
-    /// <summary>
-    /// Function: Update
-    /// </summary>
     public unsafe override bool Update(float DeltaTime)
     {
         if (__name_Update.Index == 0) __name_Update = new("Update");
@@ -224,9 +183,6 @@ public partial class RSeqAct_BullyManager : BmSDK.Engine.SeqAct_Latent, BmSDK.IG
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
-    /// <summary>
-    /// ObjectProperty: PData
-    /// </summary>
     public unsafe BmSDK.BmGame.RPersistentData PData
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPersistentData>(Ptr + 220); }

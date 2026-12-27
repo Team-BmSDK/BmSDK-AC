@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: AnimMetaData_SkelControlKeyFrame<br/>
-/// (size = 80)
-/// (flags = 134230162)
-/// </summary>
 public partial class AnimMetaData_SkelControlKeyFrame : BmSDK.Engine.AnimMetaData_SkelControl, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class AnimMetaData_SkelControlKeyFrame : BmSDK.Engine.AnimMetaDat
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ArrayProperty: KeyFrames
+    /// Modifiers for what time and what strength for this skelcontrol
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.AnimSequence.FTimeModifier> KeyFrames
     {

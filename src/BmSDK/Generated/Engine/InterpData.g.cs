@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: InterpData<br/>
-/// (size = 204)
-/// (flags = 134217874)
+/// Actual interpolation data, containing keyframe tracks, event tracks etc. This does not contain any Actor references or state, so can safely be stored in packages, shared between multiple Actors/SeqAct_Interps etc.
 /// </summary>
 public partial class InterpData : BmSDK.Engine.SequenceVariable, BmSDK.IGameObject
 {
@@ -78,14 +73,11 @@ public partial class InterpData : BmSDK.Engine.SequenceVariable, BmSDK.IGameObje
         where TComponent : class, Framework.IScriptComponent<InterpData>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// Struct: FAnimSetBakeAndPruneStatus
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FAnimSetBakeAndPruneStatus
     {
         /// <summary>
-        /// StrProperty: AnimSetName
+        /// Name of the anim set referenced in Matinee
         /// </summary>
         public unsafe BmSDK.FString AnimSetName
         {
@@ -94,7 +86,7 @@ public partial class InterpData : BmSDK.Engine.SequenceVariable, BmSDK.IGameObje
         }
 
         /// <summary>
-        /// BoolProperty: bReferencedButUnused
+        /// If TRUE, the animation is in a GroupAnimSets array, but is unused
         /// </summary>
         public unsafe bool bReferencedButUnused
         {
@@ -103,7 +95,7 @@ public partial class InterpData : BmSDK.Engine.SequenceVariable, BmSDK.IGameObje
         }
 
         /// <summary>
-        /// BoolProperty: bSkipBakeAndPrune
+        /// If TRUE, skip BakeAndPrune on this anim set during cooking
         /// </summary>
         public unsafe bool bSkipBakeAndPrune
         {
@@ -113,7 +105,7 @@ public partial class InterpData : BmSDK.Engine.SequenceVariable, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: InterpLength
+    /// Duration of interpolation sequence - in seconds.
     /// </summary>
     public unsafe float InterpLength
     {
@@ -122,7 +114,7 @@ public partial class InterpData : BmSDK.Engine.SequenceVariable, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: PathBuildTime
+    /// Position in Interp to move things to for path-building in editor.
     /// </summary>
     public unsafe float PathBuildTime
     {
@@ -131,7 +123,7 @@ public partial class InterpData : BmSDK.Engine.SequenceVariable, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ArrayProperty: InterpGroups
+    /// Actual interpolation data. Groups of InterpTracks.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.InterpGroup> InterpGroups
     {
@@ -140,7 +132,7 @@ public partial class InterpData : BmSDK.Engine.SequenceVariable, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ObjectProperty: CurveEdSetup
+    /// Used for curve editor to remember curve-editing setup. Only loaded in editor.
     /// </summary>
     public unsafe BmSDK.Engine.InterpCurveEdSetup CurveEdSetup
     {
@@ -149,7 +141,7 @@ public partial class InterpData : BmSDK.Engine.SequenceVariable, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ArrayProperty: InterpFilters
+    /// Used for filtering which tracks are currently visible.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.InterpFilter> InterpFilters
     {
@@ -158,7 +150,7 @@ public partial class InterpData : BmSDK.Engine.SequenceVariable, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ObjectProperty: SelectedFilter
+    /// The currently selected filter.
     /// </summary>
     public unsafe BmSDK.Engine.InterpFilter SelectedFilter
     {
@@ -167,7 +159,7 @@ public partial class InterpData : BmSDK.Engine.SequenceVariable, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ArrayProperty: DefaultFilters
+    /// Array of default filters.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.InterpFilter> DefaultFilters
     {
@@ -176,7 +168,7 @@ public partial class InterpData : BmSDK.Engine.SequenceVariable, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: EdSectionStart
+    /// Used in editor for defining sections to loop, stretch etc.
     /// </summary>
     public unsafe float EdSectionStart
     {
@@ -185,7 +177,7 @@ public partial class InterpData : BmSDK.Engine.SequenceVariable, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: EdSectionEnd
+    /// Used in editor for defining sections to loop, stretch etc.
     /// </summary>
     public unsafe float EdSectionEnd
     {
@@ -194,7 +186,7 @@ public partial class InterpData : BmSDK.Engine.SequenceVariable, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bShouldBakeAndPrune
+    /// If TRUE, then the matinee should be baked and pruned at cook time.
     /// </summary>
     public unsafe bool bShouldBakeAndPrune
     {
@@ -203,7 +195,7 @@ public partial class InterpData : BmSDK.Engine.SequenceVariable, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ArrayProperty: BakeAndPruneStatus
+    /// AnimSets referenced by this matinee, and whether to allow bake and prune on them during cooking.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.InterpData.FAnimSetBakeAndPruneStatus> BakeAndPruneStatus
     {

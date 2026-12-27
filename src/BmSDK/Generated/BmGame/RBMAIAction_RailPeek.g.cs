@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMAIAction_RailPeek<br/>
-/// (size = 656)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMAIAction_RailPeek : BmSDK.BmGame.RBMAIAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMAIAction_RailPeek : BmSDK.BmGame.RBMAIAction, BmSDK.IGam
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_HandlesGlance;
-    /// <summary>
-    /// Function: HandlesGlance
-    /// </summary>
     public unsafe override bool HandlesGlance()
     {
         if (__name_HandlesGlance.Index == 0) __name_HandlesGlance = new("HandlesGlance");
@@ -92,9 +81,6 @@ public partial class RBMAIAction_RailPeek : BmSDK.BmGame.RBMAIAction, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_GetCustomEyeLocation;
-    /// <summary>
-    /// Function: GetCustomEyeLocation
-    /// </summary>
     public unsafe override System.Numerics.Vector3 GetCustomEyeLocation()
     {
         if (__name_GetCustomEyeLocation.Index == 0) __name_GetCustomEyeLocation = new("GetCustomEyeLocation");
@@ -105,9 +91,6 @@ public partial class RBMAIAction_RailPeek : BmSDK.BmGame.RBMAIAction, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_OnExitRequested;
-    /// <summary>
-    /// Function: OnExitRequested
-    /// </summary>
     public unsafe override void OnExitRequested()
     {
         if (__name_OnExitRequested.Index == 0) __name_OnExitRequested = new("OnExitRequested");
@@ -118,9 +101,6 @@ public partial class RBMAIAction_RailPeek : BmSDK.BmGame.RBMAIAction, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_UnsetDangerous;
-    /// <summary>
-    /// Function: UnsetDangerous
-    /// </summary>
     public unsafe virtual void UnsetDangerous()
     {
         if (__fn_UnsetDangerous?.IsValid != true) __fn_UnsetDangerous = this.FindFunction("UnsetDangerous", true);
@@ -131,9 +111,6 @@ public partial class RBMAIAction_RailPeek : BmSDK.BmGame.RBMAIAction, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_SetDangerous;
-    /// <summary>
-    /// Function: SetDangerous
-    /// </summary>
     public unsafe virtual void SetDangerous()
     {
         if (__fn_SetDangerous?.IsValid != true) __fn_SetDangerous = this.FindFunction("SetDangerous", true);
@@ -144,9 +121,6 @@ public partial class RBMAIAction_RailPeek : BmSDK.BmGame.RBMAIAction, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -158,9 +132,6 @@ public partial class RBMAIAction_RailPeek : BmSDK.BmGame.RBMAIAction, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_ActionTick;
-    /// <summary>
-    /// Function: ActionTick
-    /// </summary>
     public unsafe override BmSDK.BmGame.RBMAIAction.ActionTickResult ActionTick(float DeltaTime)
     {
         if (__name_ActionTick.Index == 0) __name_ActionTick = new("ActionTick");
@@ -172,9 +143,6 @@ public partial class RBMAIAction_RailPeek : BmSDK.BmGame.RBMAIAction, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_SpecialCaseExitWithNoAnim;
-    /// <summary>
-    /// Function: SpecialCaseExitWithNoAnim
-    /// </summary>
     public unsafe virtual void SpecialCaseExitWithNoAnim()
     {
         if (__fn_SpecialCaseExitWithNoAnim?.IsValid != true) __fn_SpecialCaseExitWithNoAnim = this.FindFunction("SpecialCaseExitWithNoAnim", true);
@@ -185,9 +153,6 @@ public partial class RBMAIAction_RailPeek : BmSDK.BmGame.RBMAIAction, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_StartStandardExit;
-    /// <summary>
-    /// Function: StartStandardExit
-    /// </summary>
     public unsafe virtual void StartStandardExit()
     {
         if (__fn_StartStandardExit?.IsValid != true) __fn_StartStandardExit = this.FindFunction("StartStandardExit", true);
@@ -198,9 +163,6 @@ public partial class RBMAIAction_RailPeek : BmSDK.BmGame.RBMAIAction, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_StartPeekAnim;
-    /// <summary>
-    /// Function: StartPeekAnim
-    /// </summary>
     public unsafe virtual void StartPeekAnim(BmSDK.BmGame.RBMPathNode_FenceJumpProxy RepFence, System.Numerics.Vector3 RepFencePoint)
     {
         if (__fn_StartPeekAnim?.IsValid != true) __fn_StartPeekAnim = this.FindFunction("StartPeekAnim", true);
@@ -213,9 +175,6 @@ public partial class RBMAIAction_RailPeek : BmSDK.BmGame.RBMAIAction, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_GetMostForwardAimTarget;
-    /// <summary>
-    /// Function: GetMostForwardAimTarget
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetMostForwardAimTarget()
     {
         if (__fn_GetMostForwardAimTarget?.IsValid != true) __fn_GetMostForwardAimTarget = this.FindFunction("GetMostForwardAimTarget", true);
@@ -226,9 +185,6 @@ public partial class RBMAIAction_RailPeek : BmSDK.BmGame.RBMAIAction, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_ProcessAimTargets;
-    /// <summary>
-    /// Function: ProcessAimTargets
-    /// </summary>
     public unsafe virtual void ProcessAimTargets()
     {
         if (__fn_ProcessAimTargets?.IsValid != true) __fn_ProcessAimTargets = this.FindFunction("ProcessAimTargets", true);
@@ -239,9 +195,6 @@ public partial class RBMAIAction_RailPeek : BmSDK.BmGame.RBMAIAction, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_SetFenceProxy;
-    /// <summary>
-    /// Function: SetFenceProxy
-    /// </summary>
     public unsafe virtual void SetFenceProxy(BmSDK.BmGame.RBMPathNode_FenceJumpProxy NewFence)
     {
         if (__fn_SetFenceProxy?.IsValid != true) __fn_SetFenceProxy = this.FindFunction("SetFenceProxy", true);
@@ -253,9 +206,6 @@ public partial class RBMAIAction_RailPeek : BmSDK.BmGame.RBMAIAction, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_Cleanup;
-    /// <summary>
-    /// Function: Cleanup
-    /// </summary>
     public unsafe override void Cleanup()
     {
         if (__name_Cleanup.Index == 0) __name_Cleanup = new("Cleanup");
@@ -266,9 +216,6 @@ public partial class RBMAIAction_RailPeek : BmSDK.BmGame.RBMAIAction, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_OnDeactivate;
-    /// <summary>
-    /// Function: OnDeactivate
-    /// </summary>
     public unsafe override void OnDeactivate()
     {
         if (__name_OnDeactivate.Index == 0) __name_OnDeactivate = new("OnDeactivate");
@@ -279,9 +226,6 @@ public partial class RBMAIAction_RailPeek : BmSDK.BmGame.RBMAIAction, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -291,93 +235,57 @@ public partial class RBMAIAction_RailPeek : BmSDK.BmGame.RBMAIAction, BmSDK.IGam
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: Fence
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMPathNode_FenceJumpProxy Fence
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMPathNode_FenceJumpProxy>(Ptr + 572); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 572); }
     }
 
-    /// <summary>
-    /// StructProperty: FencePoint
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 FencePoint
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 576);
 
-    /// <summary>
-    /// StructProperty: PeekAngle
-    /// </summary>
     public unsafe ref BmSDK.Rotator PeekAngle
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 588);
 
-    /// <summary>
-    /// StructProperty: PeekAnimID
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId PeekAnimID
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 600);
 
-    /// <summary>
-    /// BoolProperty: bDoingExit
-    /// </summary>
     public unsafe bool bDoingExit
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 604) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 604); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 604); }
     }
 
-    /// <summary>
-    /// BoolProperty: bTimedExit
-    /// </summary>
     public unsafe bool bTimedExit
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 604) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 604); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 604); }
     }
 
-    /// <summary>
-    /// FloatProperty: PeekTimer
-    /// </summary>
     public unsafe float PeekTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 608); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 608); }
     }
 
-    /// <summary>
-    /// ObjectProperty: APS
-    /// </summary>
     public unsafe BmSDK.BmGame.RAttackPointSearch APS
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAttackPointSearch>(Ptr + 612); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 612); }
     }
 
-    /// <summary>
-    /// StructProperty: AwayFromFence
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 AwayFromFence
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 616);
 
-    /// <summary>
-    /// StructProperty: AimFromPoint
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 AimFromPoint
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 628);
 
-    /// <summary>
-    /// ArrayProperty: AimTargetList
-    /// </summary>
     public unsafe BmSDK.TArray<System.Numerics.Vector3> AimTargetList
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<System.Numerics.Vector3>>(Ptr + 640); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 640); }
     }
 
-    /// <summary>
-    /// FloatProperty: AimUpdateTimer
-    /// </summary>
     public unsafe float AimUpdateTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 652); }

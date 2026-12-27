@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RTunnelGrateShared<br/>
-/// (size = 584)
-/// (flags = 8389138)
-/// </summary>
 public partial class RTunnelGrateShared : BmSDK.BmGame.RTunnelGrateBase, BmSDK.BmGame.RThermalInterface, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RTunnelGrateShared : BmSDK.BmGame.RTunnelGrateBase, BmSDK.B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -93,9 +82,6 @@ public partial class RTunnelGrateShared : BmSDK.BmGame.RTunnelGrateBase, BmSDK.B
     }
 
     private static BmSDK.FName __name_OverridesRun;
-    /// <summary>
-    /// Function: OverridesRun
-    /// </summary>
     public unsafe override float OverridesRun(BmSDK.BmGame.RPlayerController PC)
     {
         if (__name_OverridesRun.Index == 0) __name_OverridesRun = new("OverridesRun");
@@ -107,9 +93,6 @@ public partial class RTunnelGrateShared : BmSDK.BmGame.RTunnelGrateBase, BmSDK.B
     }
 
     private static BmSDK.FName __name_CanReachItem;
-    /// <summary>
-    /// Function: CanReachItem
-    /// </summary>
     public unsafe override bool CanReachItem(BmSDK.Engine.Pawn CheckingPawn)
     {
         if (__name_CanReachItem.Index == 0) __name_CanReachItem = new("CanReachItem");
@@ -121,9 +104,6 @@ public partial class RTunnelGrateShared : BmSDK.BmGame.RTunnelGrateBase, BmSDK.B
     }
 
     private static BmSDK.FName __name_GetPrompt;
-    /// <summary>
-    /// Function: GetPrompt
-    /// </summary>
     public unsafe override BmSDK.FString GetPrompt(BmSDK.Engine.PlayerController PC)
     {
         if (__name_GetPrompt.Index == 0) __name_GetPrompt = new("GetPrompt");
@@ -135,9 +115,6 @@ public partial class RTunnelGrateShared : BmSDK.BmGame.RTunnelGrateBase, BmSDK.B
     }
 
     private static BmSDK.FName __name_MustBeCrouched;
-    /// <summary>
-    /// Function: MustBeCrouched
-    /// </summary>
     public unsafe override bool MustBeCrouched()
     {
         if (__name_MustBeCrouched.Index == 0) __name_MustBeCrouched = new("MustBeCrouched");
@@ -148,9 +125,6 @@ public partial class RTunnelGrateShared : BmSDK.BmGame.RTunnelGrateBase, BmSDK.B
     }
 
     private static BmSDK.FName __name_IsActive;
-    /// <summary>
-    /// Function: IsActive
-    /// </summary>
     public unsafe override bool IsActive(BmSDK.BmGame.RPlayerController PC)
     {
         if (__name_IsActive.Index == 0) __name_IsActive = new("IsActive");
@@ -162,9 +136,6 @@ public partial class RTunnelGrateShared : BmSDK.BmGame.RTunnelGrateBase, BmSDK.B
     }
 
     private static BmSDK.FName __name_Interact;
-    /// <summary>
-    /// Function: Interact
-    /// </summary>
     public unsafe override void Interact(BmSDK.BmGame.RPlayerController PC)
     {
         if (__name_Interact.Index == 0) __name_Interact = new("Interact");
@@ -176,9 +147,6 @@ public partial class RTunnelGrateShared : BmSDK.BmGame.RTunnelGrateBase, BmSDK.B
     }
 
     private static BmSDK.FName __name_TriggerSpecialMove;
-    /// <summary>
-    /// Function: TriggerSpecialMove
-    /// </summary>
     public unsafe override void TriggerSpecialMove(BmSDK.Engine.PlayerController PC)
     {
         if (__name_TriggerSpecialMove.Index == 0) __name_TriggerSpecialMove = new("TriggerSpecialMove");
@@ -190,9 +158,6 @@ public partial class RTunnelGrateShared : BmSDK.BmGame.RTunnelGrateBase, BmSDK.B
     }
 
     private static BmSDK.FName __name_GetFOVDegrees;
-    /// <summary>
-    /// Function: GetFOVDegrees
-    /// </summary>
     public unsafe override float GetFOVDegrees()
     {
         if (__name_GetFOVDegrees.Index == 0) __name_GetFOVDegrees = new("GetFOVDegrees");
@@ -203,9 +168,6 @@ public partial class RTunnelGrateShared : BmSDK.BmGame.RTunnelGrateBase, BmSDK.B
     }
 
     private static BmSDK.FName __name_GetHeightRange;
-    /// <summary>
-    /// Function: GetHeightRange
-    /// </summary>
     public unsafe override float GetHeightRange()
     {
         if (__name_GetHeightRange.Index == 0) __name_GetHeightRange = new("GetHeightRange");
@@ -216,9 +178,6 @@ public partial class RTunnelGrateShared : BmSDK.BmGame.RTunnelGrateBase, BmSDK.B
     }
 
     private static BmSDK.FName __name_SetInThermalMode;
-    /// <summary>
-    /// Function: SetInThermalMode
-    /// </summary>
     public unsafe virtual void SetInThermalMode(bool On, bool bForceOff)
     {
         if (__name_SetInThermalMode.Index == 0) __name_SetInThermalMode = new("SetInThermalMode");
@@ -231,9 +190,6 @@ public partial class RTunnelGrateShared : BmSDK.BmGame.RTunnelGrateBase, BmSDK.B
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -243,9 +199,6 @@ public partial class RTunnelGrateShared : BmSDK.BmGame.RTunnelGrateBase, BmSDK.B
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bDontBlockDuringCombat
-    /// </summary>
     public unsafe bool bDontBlockDuringCombat
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580) & 1) != 0; }

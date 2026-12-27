@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RMultipleBatarangCamera<br/>
-/// (size = 1372)
-/// (flags = 10486290)
-/// </summary>
 public partial class RMultipleBatarangCamera : BmSDK.BmGame.RBatarangCamera, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

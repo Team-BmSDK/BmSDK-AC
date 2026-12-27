@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMBehaviour_DroneRagdoll<br/>
-/// (size = 688)
-/// (flags = 8396818)
-/// </summary>
 public partial class RBMBehaviour_DroneRagdoll : BmSDK.BmGame.RBMBehaviour_Ragdoll, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMBehaviour_DroneRagdoll : BmSDK.BmGame.RBMBehaviour_Ragdo
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: LandscapeHeightfieldCollisionComponent<br/>
-/// (size = 520)
-/// (flags = 2290090130)
-/// </summary>
 public partial class LandscapeHeightfieldCollisionComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,13 +71,13 @@ public partial class LandscapeHeightfieldCollisionComponent : BmSDK.Engine.Primi
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: CollisionHeightData
+    /// The collision height values.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FUntypedBulkData_Mirror CollisionHeightData
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FUntypedBulkData_Mirror>(Ptr + 404);
 
     /// <summary>
-    /// IntProperty: SectionBaseX
+    /// Offset of component in landscape quads
     /// </summary>
     public unsafe int SectionBaseX
     {
@@ -93,9 +85,6 @@ public partial class LandscapeHeightfieldCollisionComponent : BmSDK.Engine.Primi
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 448); }
     }
 
-    /// <summary>
-    /// IntProperty: SectionBaseY
-    /// </summary>
     public unsafe int SectionBaseY
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 452); }
@@ -103,7 +92,7 @@ public partial class LandscapeHeightfieldCollisionComponent : BmSDK.Engine.Primi
     }
 
     /// <summary>
-    /// IntProperty: CollisionSizeQuads
+    /// Size of component in collision quads
     /// </summary>
     public unsafe int CollisionSizeQuads
     {
@@ -112,7 +101,7 @@ public partial class LandscapeHeightfieldCollisionComponent : BmSDK.Engine.Primi
     }
 
     /// <summary>
-    /// FloatProperty: CollisionScale
+    /// Collision scale: (ComponentSizeQuads+1) / (CollisionSizeQuads+1)
     /// </summary>
     public unsafe float CollisionScale
     {
@@ -121,7 +110,7 @@ public partial class LandscapeHeightfieldCollisionComponent : BmSDK.Engine.Primi
     }
 
     /// <summary>
-    /// ArrayProperty: CollisionQuadFlags
+    /// The flags for each collision quad. See ECollisionQuadFlags.
     /// </summary>
     public unsafe BmSDK.TArray<byte> CollisionQuadFlags
     {
@@ -129,9 +118,6 @@ public partial class LandscapeHeightfieldCollisionComponent : BmSDK.Engine.Primi
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 464); }
     }
 
-    /// <summary>
-    /// ArrayProperty: PhysicalMaterials
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.PhysicalMaterial> PhysicalMaterials
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.PhysicalMaterial>>(Ptr + 476); }
@@ -139,7 +125,7 @@ public partial class LandscapeHeightfieldCollisionComponent : BmSDK.Engine.Primi
     }
 
     /// <summary>
-    /// StructProperty: RBHeightfield
+    /// Physics engine version of heightfield data.
     /// </summary>
     public unsafe System.IntPtr RBHeightfield
     {
@@ -148,7 +134,7 @@ public partial class LandscapeHeightfieldCollisionComponent : BmSDK.Engine.Primi
     }
 
     /// <summary>
-    /// StructProperty: CachedBoxSphereBounds
+    /// Cached bounds, created at heightmap update time
     /// </summary>
     public unsafe ref BmSDK.GameObject.FBoxSphereBounds CachedBoxSphereBounds
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FBoxSphereBounds>(Ptr + 492);

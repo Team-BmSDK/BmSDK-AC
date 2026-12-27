@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMWeaponCombatRifle_Harleyfied<br/>
-/// (size = 1104)
-/// (flags = 8388658)
-/// </summary>
 public partial class RBMWeaponCombatRifle_Harleyfied : BmSDK.BmScript.RBMWeaponCombatRifle, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: PathBlockingVolume<br/>
-/// (size = 472)
-/// (flags = 142606994)
+/// this volume only blocks the path builder - it has no gameplay collision
 /// </summary>
 public partial class PathBlockingVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
 {

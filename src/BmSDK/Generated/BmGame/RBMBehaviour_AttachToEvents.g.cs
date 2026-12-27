@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMBehaviour_AttachToEvents<br/>
-/// (size = 396)
-/// (flags = 134226066)
-/// </summary>
 public partial class RBMBehaviour_AttachToEvents : BmSDK.BmGame.RBMBehaviour, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMBehaviour_AttachToEvents : BmSDK.BmGame.RBMBehaviour, Bm
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -92,9 +81,6 @@ public partial class RBMBehaviour_AttachToEvents : BmSDK.BmGame.RBMBehaviour, Bm
     }
 
     private static BmSDK.Function __fn_AttachToEvents;
-    /// <summary>
-    /// Function: AttachToEvents
-    /// </summary>
     public unsafe virtual void AttachToEvents()
     {
         if (__fn_AttachToEvents?.IsValid != true) __fn_AttachToEvents = this.FindFunction("AttachToEvents", true);

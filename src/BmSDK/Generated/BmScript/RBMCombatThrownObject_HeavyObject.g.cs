@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// ABSTRACT Class: RBMCombatThrownObject_HeavyObject<br/>
-/// (size = 728)
-/// (flags = 8389139)
-/// </summary>
 public partial class RBMCombatThrownObject_HeavyObject : BmSDK.BmGame.RBMCombatThrownObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RBMCombatThrownObject_HeavyObject : BmSDK.BmGame.RBMCombatT
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_CaughtByPlayer;
-    /// <summary>
-    /// Function: CaughtByPlayer
-    /// </summary>
     public unsafe override void CaughtByPlayer()
     {
         if (__name_CaughtByPlayer.Index == 0) __name_CaughtByPlayer = new("CaughtByPlayer");
@@ -87,9 +76,6 @@ public partial class RBMCombatThrownObject_HeavyObject : BmSDK.BmGame.RBMCombatT
     }
 
     private static BmSDK.FName __name_HitSomething;
-    /// <summary>
-    /// Function: HitSomething
-    /// </summary>
     public unsafe override void HitSomething(BmSDK.BmGame.RPawnCombat HitPawn, float Speed)
     {
         if (__name_HitSomething.Index == 0) __name_HitSomething = new("HitSomething");
@@ -102,9 +88,6 @@ public partial class RBMCombatThrownObject_HeavyObject : BmSDK.BmGame.RBMCombatT
     }
 
     private static BmSDK.FName __name_HitPawnValueChanged;
-    /// <summary>
-    /// Function: HitPawnValueChanged
-    /// </summary>
     public unsafe override void HitPawnValueChanged()
     {
         if (__name_HitPawnValueChanged.Index == 0) __name_HitPawnValueChanged = new("HitPawnValueChanged");
@@ -115,9 +98,6 @@ public partial class RBMCombatThrownObject_HeavyObject : BmSDK.BmGame.RBMCombatT
     }
 
     private static BmSDK.Function __fn_StopAttackingFX;
-    /// <summary>
-    /// Function: StopAttackingFX
-    /// </summary>
     public unsafe virtual void StopAttackingFX(bool bSuccessfulCounter = default)
     {
         if (__fn_StopAttackingFX?.IsValid != true) __fn_StopAttackingFX = this.FindFunction("StopAttackingFX", true);
@@ -129,9 +109,6 @@ public partial class RBMCombatThrownObject_HeavyObject : BmSDK.BmGame.RBMCombatT
     }
 
     private static BmSDK.Function __fn_StartAttackingFX;
-    /// <summary>
-    /// Function: StartAttackingFX
-    /// </summary>
     public unsafe virtual void StartAttackingFX()
     {
         if (__fn_StartAttackingFX?.IsValid != true) __fn_StartAttackingFX = this.FindFunction("StartAttackingFX", true);
@@ -141,27 +118,18 @@ public partial class RBMCombatThrownObject_HeavyObject : BmSDK.BmGame.RBMCombatT
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bPlayedSound
-    /// </summary>
     public unsafe bool bPlayedSound
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 720) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 720); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 720); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAttackingPSActive
-    /// </summary>
     public unsafe bool bAttackingPSActive
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 720) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 720); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 720); }
     }
 
-    /// <summary>
-    /// ComponentProperty: HeadPSC
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystemComponent HeadPSC
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystemComponent>(Ptr + 724); }

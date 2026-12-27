@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMAIAction_PatrolWait<br/>
-/// (size = 600)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMAIAction_PatrolWait : BmSDK.BmGame.RBMAIAction_PatrolWaitBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMAIAction_PatrolWait : BmSDK.BmGame.RBMAIAction_PatrolWai
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_ChangeIdle;
-    /// <summary>
-    /// Function: ChangeIdle
-    /// </summary>
     public unsafe virtual void ChangeIdle(BmSDK.FName NewIdle)
     {
         if (__fn_ChangeIdle?.IsValid != true) __fn_ChangeIdle = this.FindFunction("ChangeIdle", true);
@@ -93,9 +82,6 @@ public partial class RBMAIAction_PatrolWait : BmSDK.BmGame.RBMAIAction_PatrolWai
     }
 
     private static BmSDK.FName __name_PlayShortOverlayAnim;
-    /// <summary>
-    /// Function: PlayShortOverlayAnim
-    /// </summary>
     public unsafe override void PlayShortOverlayAnim()
     {
         if (__name_PlayShortOverlayAnim.Index == 0) __name_PlayShortOverlayAnim = new("PlayShortOverlayAnim");
@@ -106,9 +92,6 @@ public partial class RBMAIAction_PatrolWait : BmSDK.BmGame.RBMAIAction_PatrolWai
     }
 
     private static BmSDK.Function __fn_PlayIdleOverlay;
-    /// <summary>
-    /// Function: PlayIdleOverlay
-    /// </summary>
     public unsafe virtual void PlayIdleOverlay(BmSDK.FName NewOverlay)
     {
         if (__fn_PlayIdleOverlay?.IsValid != true) __fn_PlayIdleOverlay = this.FindFunction("PlayIdleOverlay", true);
@@ -120,9 +103,6 @@ public partial class RBMAIAction_PatrolWait : BmSDK.BmGame.RBMAIAction_PatrolWai
     }
 
     private static BmSDK.FName __name_PlayLongOverlayAnim;
-    /// <summary>
-    /// Function: PlayLongOverlayAnim
-    /// </summary>
     public unsafe override void PlayLongOverlayAnim()
     {
         if (__name_PlayLongOverlayAnim.Index == 0) __name_PlayLongOverlayAnim = new("PlayLongOverlayAnim");
@@ -133,9 +113,6 @@ public partial class RBMAIAction_PatrolWait : BmSDK.BmGame.RBMAIAction_PatrolWai
     }
 
     private static BmSDK.Function __fn_StartPause;
-    /// <summary>
-    /// Function: StartPause
-    /// </summary>
     public unsafe virtual void StartPause(BmSDK.FName IdleName)
     {
         if (__fn_StartPause?.IsValid != true) __fn_StartPause = this.FindFunction("StartPause", true);
@@ -147,9 +124,6 @@ public partial class RBMAIAction_PatrolWait : BmSDK.BmGame.RBMAIAction_PatrolWai
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");

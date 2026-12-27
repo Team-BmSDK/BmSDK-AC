@@ -16,7 +16,6 @@ struct PropertyInfo : MemberInfo
     string Name;
     string ManagedName;
     string TypeName;
-    string ClassName;
     int32_t ArrayDim = 0;
     int32_t Offset = 0;
     int32_t ElementSize = 0;
@@ -37,6 +36,7 @@ struct StructInfo : MemberInfo
     StructInfo(class UStruct* _struct);
     StructInfo(class UScriptStruct* _struct);
 
+    string Name;
     string ManagedName;
     int32_t PropertiesSize = 0;
     int32_t Stride = 0; // PropertiesSize rounded up to MinAlignment, the spacing of array elements
@@ -80,7 +80,6 @@ struct ClassInfo : StructInfo
     ClassInfo(class UClass* _class);
     void ResolveSuper(vector<ClassInfo>& classes);
 
-    string Name;
     string PathName;
     string PackageName;
     string PackageNameManaged;

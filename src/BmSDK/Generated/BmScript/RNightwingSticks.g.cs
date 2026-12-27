@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RNightwingSticks<br/>
-/// (size = 1020)
-/// (flags = 8388658)
-/// </summary>
 public partial class RNightwingSticks : BmSDK.BmGame.RSticksGadgetBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RNightwingSticks : BmSDK.BmGame.RSticksGadgetBase, BmSDK.IG
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetJumpAnimNameForThrowType;
-    /// <summary>
-    /// Function: GetJumpAnimNameForThrowType
-    /// </summary>
     public unsafe virtual BmSDK.FName GetJumpAnimNameForThrowType()
     {
         if (__fn_GetJumpAnimNameForThrowType?.IsValid != true) __fn_GetJumpAnimNameForThrowType = this.FindFunction("GetJumpAnimNameForThrowType", true);
@@ -92,9 +81,6 @@ public partial class RNightwingSticks : BmSDK.BmGame.RSticksGadgetBase, BmSDK.IG
     }
 
     private static BmSDK.FName __name_GetPrimedPose;
-    /// <summary>
-    /// Function: GetPrimedPose
-    /// </summary>
     public unsafe override BmSDK.FName GetPrimedPose(out BmSDK.BmGame.RInventoryGadget.PlayerWantsToCrouch StanceIsCrouched, out BmSDK.BmGame.RAnimUtil.EMirrorChoice MirroredNess, bool InSoftCover, BmSDK.BmGame.RInventoryGadget.CoverCornerType CornerType, out BmSDK.FName OutCapeState)
     {
         if (__name_GetPrimedPose.Index == 0) __name_GetPrimedPose = new("GetPrimedPose");
@@ -110,9 +96,6 @@ public partial class RNightwingSticks : BmSDK.BmGame.RSticksGadgetBase, BmSDK.IG
     }
 
     private static BmSDK.FName __name_GetHelpPrompt;
-    /// <summary>
-    /// Function: GetHelpPrompt
-    /// </summary>
     public unsafe override void GetHelpPrompt(BmSDK.BmGame.RHUDPrompt HelpPrompt, bool bKismetHelpOn)
     {
         if (__name_GetHelpPrompt.Index == 0) __name_GetHelpPrompt = new("GetHelpPrompt");
@@ -125,9 +108,6 @@ public partial class RNightwingSticks : BmSDK.BmGame.RSticksGadgetBase, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_UpdateLaunchSpeculative;
-    /// <summary>
-    /// Function: UpdateLaunchSpeculative
-    /// </summary>
     public unsafe virtual void UpdateLaunchSpeculative()
     {
         if (__fn_UpdateLaunchSpeculative?.IsValid != true) __fn_UpdateLaunchSpeculative = this.FindFunction("UpdateLaunchSpeculative", true);
@@ -138,9 +118,6 @@ public partial class RNightwingSticks : BmSDK.BmGame.RSticksGadgetBase, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_UpdateLaunch;
-    /// <summary>
-    /// Function: UpdateLaunch
-    /// </summary>
     public unsafe virtual void UpdateLaunch()
     {
         if (__fn_UpdateLaunch?.IsValid != true) __fn_UpdateLaunch = this.FindFunction("UpdateLaunch", true);
@@ -151,9 +128,6 @@ public partial class RNightwingSticks : BmSDK.BmGame.RSticksGadgetBase, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_DrawAimingHUD;
-    /// <summary>
-    /// Function: DrawAimingHUD
-    /// </summary>
     public unsafe virtual void DrawAimingHUD(BmSDK.Engine.HUD H)
     {
         if (__fn_DrawAimingHUD?.IsValid != true) __fn_DrawAimingHUD = this.FindFunction("DrawAimingHUD", true);
@@ -165,9 +139,6 @@ public partial class RNightwingSticks : BmSDK.BmGame.RSticksGadgetBase, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_FireElectromagneticBlast;
-    /// <summary>
-    /// Function: FireElectromagneticBlast
-    /// </summary>
     public unsafe virtual void FireElectromagneticBlast()
     {
         if (__fn_FireElectromagneticBlast?.IsValid != true) __fn_FireElectromagneticBlast = this.FindFunction("FireElectromagneticBlast", true);
@@ -178,9 +149,6 @@ public partial class RNightwingSticks : BmSDK.BmGame.RSticksGadgetBase, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_UpdateTargetParticle;
-    /// <summary>
-    /// Function: UpdateTargetParticle
-    /// </summary>
     public unsafe virtual void UpdateTargetParticle(bool Visible)
     {
         if (__fn_UpdateTargetParticle?.IsValid != true) __fn_UpdateTargetParticle = this.FindFunction("UpdateTargetParticle", true);
@@ -192,9 +160,6 @@ public partial class RNightwingSticks : BmSDK.BmGame.RSticksGadgetBase, BmSDK.IG
     }
 
     private static BmSDK.FName __name_FireGadgetCombat;
-    /// <summary>
-    /// Function: FireGadgetCombat
-    /// </summary>
     public unsafe override bool FireGadgetCombat()
     {
         if (__name_FireGadgetCombat.Index == 0) __name_FireGadgetCombat = new("FireGadgetCombat");
@@ -205,9 +170,6 @@ public partial class RNightwingSticks : BmSDK.BmGame.RSticksGadgetBase, BmSDK.IG
     }
 
     private static BmSDK.FName __name_CanQuickFire;
-    /// <summary>
-    /// Function: CanQuickFire
-    /// </summary>
     public unsafe override bool CanQuickFire()
     {
         if (__name_CanQuickFire.Index == 0) __name_CanQuickFire = new("CanQuickFire");
@@ -218,9 +180,6 @@ public partial class RNightwingSticks : BmSDK.BmGame.RSticksGadgetBase, BmSDK.IG
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -231,9 +190,6 @@ public partial class RNightwingSticks : BmSDK.BmGame.RSticksGadgetBase, BmSDK.IG
     }
 
     private static BmSDK.FName __name_CanPlayerMove;
-    /// <summary>
-    /// Function: CanPlayerMove
-    /// </summary>
     public unsafe override bool CanPlayerMove()
     {
         if (__name_CanPlayerMove.Index == 0) __name_CanPlayerMove = new("CanPlayerMove");
@@ -243,72 +199,45 @@ public partial class RNightwingSticks : BmSDK.BmGame.RSticksGadgetBase, BmSDK.IG
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// BoolProperty: CanLaunch
-    /// </summary>
     public unsafe bool CanLaunch
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 968) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 968); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 968); }
     }
 
-    /// <summary>
-    /// BoolProperty: CanTarget
-    /// </summary>
     public unsafe bool CanTarget
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 968) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 968); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 968); }
     }
 
-    /// <summary>
-    /// BoolProperty: TargetHasHostage
-    /// </summary>
     public unsafe bool TargetHasHostage
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 968) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 968); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 968); }
     }
 
-    /// <summary>
-    /// StructProperty: LaunchVel
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 LaunchVel
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 972);
 
-    /// <summary>
-    /// FloatProperty: LaunchGravity
-    /// </summary>
     public unsafe float LaunchGravity
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 984); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 984); }
     }
 
-    /// <summary>
-    /// FloatProperty: LaunchSpeed
-    /// </summary>
     public unsafe float LaunchSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 988); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 988); }
     }
 
-    /// <summary>
-    /// StructProperty: LaunchDestPos
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 LaunchDestPos
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 992);
 
-    /// <summary>
-    /// StructProperty: LaunchDestNormal
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 LaunchDestNormal
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 1004);
 
-    /// <summary>
-    /// ObjectProperty: LaunchDestEmitter
-    /// </summary>
     public unsafe BmSDK.Engine.Emitter LaunchDestEmitter
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Emitter>(Ptr + 1016); }

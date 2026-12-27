@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqAct_MakeBatmanLookAtItems<br/>
-/// (size = 220)
-/// (flags = 134226066)
-/// </summary>
 public partial class RSeqAct_MakeBatmanLookAtItems : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_MakeBatmanLookAtItems : BmSDK.Engine.SequenceAction
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RSeqAct_MakeBatmanLookAtItems : BmSDK.Engine.SequenceAction
     }
 
     private static BmSDK.Function __fn_Clear;
-    /// <summary>
-    /// Function: Clear
-    /// </summary>
     public unsafe virtual void Clear()
     {
         if (__fn_Clear?.IsValid != true) __fn_Clear = this.FindFunction("Clear", true);
@@ -105,9 +91,6 @@ public partial class RSeqAct_MakeBatmanLookAtItems : BmSDK.Engine.SequenceAction
     }
 
     private static BmSDK.Function __fn_Set;
-    /// <summary>
-    /// Function: Set
-    /// </summary>
     public unsafe virtual void Set()
     {
         if (__fn_Set?.IsValid != true) __fn_Set = this.FindFunction("Set", true);
@@ -117,18 +100,12 @@ public partial class RSeqAct_MakeBatmanLookAtItems : BmSDK.Engine.SequenceAction
         return;
     }
 
-    /// <summary>
-    /// ArrayProperty: LookAtActors
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Actor> LookAtActors
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.Actor>>(Ptr + 204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaxDistance
-    /// </summary>
     public unsafe float MaxDistance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 216); }

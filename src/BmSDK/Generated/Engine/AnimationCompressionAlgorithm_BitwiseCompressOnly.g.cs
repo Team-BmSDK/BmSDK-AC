@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: AnimationCompressionAlgorithm_BitwiseCompressOnly<br/>
-/// (size = 64)
-/// (flags = 134217874)
+/// Bitwise animation compression only; performs no key reduction.
 /// </summary>
 public partial class AnimationCompressionAlgorithm_BitwiseCompressOnly : BmSDK.Engine.AnimationCompressionAlgorithm, BmSDK.IGameObject
 {

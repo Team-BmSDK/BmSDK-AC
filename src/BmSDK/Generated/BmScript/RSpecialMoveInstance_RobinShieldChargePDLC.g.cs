@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSpecialMoveInstance_RobinShieldChargePDLC<br/>
-/// (size = 664)
-/// (flags = 8388626)
-/// </summary>
 public partial class RSpecialMoveInstance_RobinShieldChargePDLC : BmSDK.BmScript.RSpecialMoveInstance_RobinShieldCharge, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSpecialMoveInstance_RobinShieldChargePDLC : BmSDK.BmScript
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_CancelSpecialMove;
-    /// <summary>
-    /// Function: CancelSpecialMove
-    /// </summary>
     public unsafe override void CancelSpecialMove(BmSDK.BmGame.RSpecialMoveConfig NextSpecialMove)
     {
         if (__name_CancelSpecialMove.Index == 0) __name_CancelSpecialMove = new("CancelSpecialMove");
@@ -93,9 +82,6 @@ public partial class RSpecialMoveInstance_RobinShieldChargePDLC : BmSDK.BmScript
     }
 
     private static BmSDK.FName __name_KnockDownVillain;
-    /// <summary>
-    /// Function: KnockDownVillain
-    /// </summary>
     public unsafe override void KnockDownVillain()
     {
         if (__name_KnockDownVillain.Index == 0) __name_KnockDownVillain = new("KnockDownVillain");
@@ -106,9 +92,6 @@ public partial class RSpecialMoveInstance_RobinShieldChargePDLC : BmSDK.BmScript
     }
 
     private static BmSDK.FName __name_RetryKnockDownVillain;
-    /// <summary>
-    /// Function: RetryKnockDownVillain
-    /// </summary>
     public unsafe virtual void RetryKnockDownVillain()
     {
         if (__name_RetryKnockDownVillain.Index == 0) __name_RetryKnockDownVillain = new("RetryKnockDownVillain");

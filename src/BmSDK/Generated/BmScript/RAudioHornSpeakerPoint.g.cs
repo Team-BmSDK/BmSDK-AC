@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RAudioHornSpeakerPoint<br/>
-/// (size = 516)
-/// (flags = 8389138)
-/// </summary>
 public partial class RAudioHornSpeakerPoint : BmSDK.BmGame.RAudioPoint, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

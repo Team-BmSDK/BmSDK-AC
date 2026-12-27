@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: FracturedStaticMeshPart<br/>
-/// (size = 652)
-/// (flags = 142606482)
-/// </summary>
 public partial class FracturedStaticMeshPart : BmSDK.Engine.FracturedStaticMeshActor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class FracturedStaticMeshPart : BmSDK.Engine.FracturedStaticMeshA
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Explode;
-    /// <summary>
-    /// Function: Explode
-    /// </summary>
     public unsafe override void Explode(BmSDK.Engine.Actor BreakInstigator)
     {
         if (__name_Explode.Index == 0) __name_Explode = new("Explode");
@@ -93,9 +82,6 @@ public partial class FracturedStaticMeshPart : BmSDK.Engine.FracturedStaticMeshA
     }
 
     private static BmSDK.FName __name_FellOutOfWorld;
-    /// <summary>
-    /// Function: FellOutOfWorld
-    /// </summary>
     public unsafe override void FellOutOfWorld(BmSDK.Class dmgType)
     {
         if (__name_FellOutOfWorld.Index == 0) __name_FellOutOfWorld = new("FellOutOfWorld");
@@ -108,7 +94,7 @@ public partial class FracturedStaticMeshPart : BmSDK.Engine.FracturedStaticMeshA
 
     private static BmSDK.Function __fn_TryToCleanUp;
     /// <summary>
-    /// Function: TryToCleanUp
+    /// Try to clean up this part if its not seen or it's parent has been removed. If it is seen, keep trying until it isn't.
     /// </summary>
     public unsafe virtual void TryToCleanUp()
     {
@@ -121,7 +107,7 @@ public partial class FracturedStaticMeshPart : BmSDK.Engine.FracturedStaticMeshA
 
     private static BmSDK.FName __name_TakeDamage;
     /// <summary>
-    /// Function: TakeDamage
+    /// Used so weapons etc move parts.
     /// </summary>
     public unsafe override void TakeDamage(int Damage, BmSDK.Engine.Controller EventInstigator, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 Momentum, BmSDK.Class DamageType, BmSDK.Engine.Actor.FTraceHitInfo HitInfo = default, BmSDK.Engine.Actor DamageCauser = default)
     {
@@ -140,9 +126,6 @@ public partial class FracturedStaticMeshPart : BmSDK.Engine.FracturedStaticMeshA
     }
 
     private static BmSDK.FName __name_LocalBreakOffParts;
-    /// <summary>
-    /// Function: LocalBreakOffParts
-    /// </summary>
     public unsafe override void LocalBreakOffParts(BmSDK.Engine.FracturedStaticMeshActor.FBreakOffPartsData BreakData, BmSDK.Engine.Actor BreakInstigator)
     {
         if (__name_LocalBreakOffParts.Index == 0) __name_LocalBreakOffParts = new("LocalBreakOffParts");
@@ -156,7 +139,7 @@ public partial class FracturedStaticMeshPart : BmSDK.Engine.FracturedStaticMeshA
 
     private static BmSDK.Function __fn_RecyclePart;
     /// <summary>
-    /// Function: RecyclePart
+    /// Reset state of this part - clear mesh reference, put in PHYS_None, disable collision etc
     /// </summary>
     public unsafe virtual void RecyclePart(bool bAddToFreePool)
     {
@@ -177,7 +160,7 @@ public partial class FracturedStaticMeshPart : BmSDK.Engine.FracturedStaticMeshA
 
     private static BmSDK.Function __fn_Initialize;
     /// <summary>
-    /// Function: Initialize
+    /// Revive part, set physics to PHYS_RigidBody, enabled collision etc
     /// </summary>
     public unsafe virtual void Initialize()
     {
@@ -196,7 +179,7 @@ public partial class FracturedStaticMeshPart : BmSDK.Engine.FracturedStaticMeshA
     }
 
     /// <summary>
-    /// FloatProperty: DestroyPartRadiusFactor
+    /// This part will be destroyed if it gets further than BaseFracturedMeshActor's radius * DestroyPartRadiusFactor from BaseFracturedMeshActor.
     /// </summary>
     public unsafe float DestroyPartRadiusFactor
     {
@@ -205,7 +188,7 @@ public partial class FracturedStaticMeshPart : BmSDK.Engine.FracturedStaticMeshA
     }
 
     /// <summary>
-    /// ObjectProperty: BaseFracturedMeshActor
+    /// Base FracturedStaticMeshActor that this part was spawned off of.
     /// </summary>
     public unsafe BmSDK.Engine.FracturedStaticMeshActor BaseFracturedMeshActor
     {
@@ -214,7 +197,7 @@ public partial class FracturedStaticMeshPart : BmSDK.Engine.FracturedStaticMeshA
     }
 
     /// <summary>
-    /// BoolProperty: bHasBeenRecycled
+    /// Indicates whether this part has already been recycled and just needs to be initialized to be used again.
     /// </summary>
     public unsafe bool bHasBeenRecycled
     {
@@ -223,7 +206,7 @@ public partial class FracturedStaticMeshPart : BmSDK.Engine.FracturedStaticMeshA
     }
 
     /// <summary>
-    /// BoolProperty: bChangeRBChannelWhenAsleep
+    /// If TRUE, check when piece goes to sleep, and then change its RBChannel.
     /// </summary>
     public unsafe bool bChangeRBChannelWhenAsleep
     {
@@ -232,7 +215,7 @@ public partial class FracturedStaticMeshPart : BmSDK.Engine.FracturedStaticMeshA
     }
 
     /// <summary>
-    /// BoolProperty: bCompositeThatExplodesOnImpact
+    /// Indicates that this part consists of more than 1 chunk - and should explode upon impact.
     /// </summary>
     public unsafe bool bCompositeThatExplodesOnImpact
     {
@@ -241,7 +224,7 @@ public partial class FracturedStaticMeshPart : BmSDK.Engine.FracturedStaticMeshA
     }
 
     /// <summary>
-    /// FloatProperty: LastSpawnTime
+    /// Last time that this pieces was spawned.
     /// </summary>
     public unsafe float LastSpawnTime
     {
@@ -250,7 +233,7 @@ public partial class FracturedStaticMeshPart : BmSDK.Engine.FracturedStaticMeshA
     }
 
     /// <summary>
-    /// IntProperty: PartPoolIndex
+    /// Used to know index within pool in FractureManager, so we replace it in the free pool.
     /// </summary>
     public unsafe int PartPoolIndex
     {
@@ -259,7 +242,7 @@ public partial class FracturedStaticMeshPart : BmSDK.Engine.FracturedStaticMeshA
     }
 
     /// <summary>
-    /// FloatProperty: FracPartGravScale
+    /// Additional gravity scaling for fracture pieces
     /// </summary>
     public unsafe float FracPartGravScale
     {
@@ -268,7 +251,7 @@ public partial class FracturedStaticMeshPart : BmSDK.Engine.FracturedStaticMeshA
     }
 
     /// <summary>
-    /// ByteProperty: AsleepRBChannel
+    /// If bChangeRBChannelWhenAsleep is TRUE, RBChannel to switch to when asleep.
     /// </summary>
     public unsafe BmSDK.Engine.PrimitiveComponent.ERBCollisionChannel AsleepRBChannel
     {
@@ -277,13 +260,13 @@ public partial class FracturedStaticMeshPart : BmSDK.Engine.FracturedStaticMeshA
     }
 
     /// <summary>
-    /// StructProperty: OldVelocity
+    /// Used to store preview frames velocity, to look for sudden velocity changes.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 OldVelocity
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 608);
 
     /// <summary>
-    /// FloatProperty: CurrentVibrationLevel
+    /// If oldvel dot newvel &lt; -DestroyVelChangeThresh, destroy piece.
     /// </summary>
     public unsafe float CurrentVibrationLevel
     {
@@ -292,7 +275,7 @@ public partial class FracturedStaticMeshPart : BmSDK.Engine.FracturedStaticMeshA
     }
 
     /// <summary>
-    /// FloatProperty: LastImpactSoundTime
+    /// Time since last physics impact sound
     /// </summary>
     public unsafe float LastImpactSoundTime
     {
@@ -300,33 +283,21 @@ public partial class FracturedStaticMeshPart : BmSDK.Engine.FracturedStaticMeshA
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 624); }
     }
 
-    /// <summary>
-    /// StructProperty: OldLinearVelocity
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 OldLinearVelocity
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 628);
 
-    /// <summary>
-    /// FloatProperty: CurrentLinearVibrationLevel
-    /// </summary>
     public unsafe float CurrentLinearVibrationLevel
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 640); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 640); }
     }
 
-    /// <summary>
-    /// FloatProperty: BornAtTime
-    /// </summary>
     public unsafe float BornAtTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 644); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 644); }
     }
 
-    /// <summary>
-    /// ObjectProperty: DestructableParent
-    /// </summary>
     public unsafe BmSDK.GameObject DestructableParent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject>(Ptr + 648); }

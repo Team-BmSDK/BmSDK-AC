@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAnimNotify_ChangeCape<br/>
-/// (size = 112)
-/// (flags = 134230162)
-/// </summary>
 public partial class RAnimNotify_ChangeCape : BmSDK.Engine.AnimNotify, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,15 +70,9 @@ public partial class RAnimNotify_ChangeCape : BmSDK.Engine.AnimNotify, BmSDK.IGa
         where TComponent : class, Framework.IScriptComponent<RAnimNotify_ChangeCape>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: StateChangeData
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RPhysUtil.FCapeStateChangeData StateChangeData
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RPhysUtil.FCapeStateChangeData>(Ptr + 44);
 
-    /// <summary>
-    /// StructProperty: ChangeData
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RPhysUtil.FCapeChangeData ChangeData
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RPhysUtil.FCapeChangeData>(Ptr + 104);
 }

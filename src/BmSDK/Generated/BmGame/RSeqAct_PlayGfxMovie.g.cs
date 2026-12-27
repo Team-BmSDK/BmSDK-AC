@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqAct_PlayGfxMovie<br/>
-/// (size = 257)
-/// (flags = 134226066)
-/// </summary>
 public partial class RSeqAct_PlayGfxMovie : BmSDK.GFxUI.GFxAction_OpenMovie, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_PlayGfxMovie : BmSDK.GFxUI.GFxAction_OpenMovie, BmS
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_PauseGame;
-    /// <summary>
-    /// Function: PauseGame
-    /// </summary>
     public unsafe virtual void PauseGame(bool Pause)
     {
         if (__fn_PauseGame?.IsValid != true) __fn_PauseGame = this.FindFunction("PauseGame", true);
@@ -93,9 +82,6 @@ public partial class RSeqAct_PlayGfxMovie : BmSDK.GFxUI.GFxAction_OpenMovie, BmS
     }
 
     private static BmSDK.Function __fn_MovieFinished;
-    /// <summary>
-    /// Function: MovieFinished
-    /// </summary>
     public unsafe virtual void MovieFinished()
     {
         if (__fn_MovieFinished?.IsValid != true) __fn_MovieFinished = this.FindFunction("MovieFinished", true);
@@ -105,18 +91,12 @@ public partial class RSeqAct_PlayGfxMovie : BmSDK.GFxUI.GFxAction_OpenMovie, BmS
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bPauseGame
-    /// </summary>
     public unsafe bool bPauseGame
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 252) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 252); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 252); }
     }
 
-    /// <summary>
-    /// ByteProperty: TimingMode
-    /// </summary>
     public unsafe BmSDK.GFxUI.GFxMoviePlayer.GFxTimingMode TimingMode
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GFxUI.GFxMoviePlayer.GFxTimingMode>(Ptr + 256); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: DrawConeComponent<br/>
-/// (size = 420)
-/// (flags = 2290102418)
-/// </summary>
 public partial class DrawConeComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,33 +70,21 @@ public partial class DrawConeComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.
         where TComponent : class, Framework.IScriptComponent<DrawConeComponent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: ConeColor
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FColor ConeColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 404);
 
-    /// <summary>
-    /// FloatProperty: ConeRadius
-    /// </summary>
     public unsafe float ConeRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 408); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 408); }
     }
 
-    /// <summary>
-    /// FloatProperty: ConeAngle
-    /// </summary>
     public unsafe float ConeAngle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 412); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 412); }
     }
 
-    /// <summary>
-    /// IntProperty: ConeSides
-    /// </summary>
     public unsafe int ConeSides
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 416); }

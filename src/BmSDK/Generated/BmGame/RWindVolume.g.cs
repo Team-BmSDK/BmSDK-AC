@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RWindVolume<br/>
-/// (size = 612)
-/// (flags = 142606994)
-/// </summary>
 public partial class RWindVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RWindVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_OnToggle;
-    /// <summary>
-    /// Function: OnToggle
-    /// </summary>
     public unsafe override void OnToggle(BmSDK.Engine.SeqAct_Toggle Action)
     {
         if (__name_OnToggle.Index == 0) __name_OnToggle = new("OnToggle");
@@ -93,9 +82,6 @@ public partial class RWindVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_UpdateEditorComponents;
-    /// <summary>
-    /// Function: UpdateEditorComponents
-    /// </summary>
     public unsafe virtual void UpdateEditorComponents()
     {
         if (__fn_UpdateEditorComponents?.IsValid != true) __fn_UpdateEditorComponents = this.FindFunction("UpdateEditorComponents", true);
@@ -112,54 +98,33 @@ public partial class RWindVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// StructProperty: WindConfig
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RGameInfo.FRBasicWindConfig WindConfig
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RGameInfo.FRBasicWindConfig>(Ptr + 472);
 
-    /// <summary>
-    /// ObjectProperty: WindRotationParentActor
-    /// </summary>
     public unsafe BmSDK.Engine.Actor WindRotationParentActor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 492); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 492); }
     }
 
-    /// <summary>
-    /// StructProperty: GeneratedWindConfig
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RGameInfo.FRWindConfig GeneratedWindConfig
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RGameInfo.FRWindConfig>(Ptr + 496);
 
-    /// <summary>
-    /// StructProperty: WindState
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RGameInfo.FRWindState WindState
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RGameInfo.FRWindState>(Ptr + 532);
 
-    /// <summary>
-    /// ComponentProperty: DirectionArrow
-    /// </summary>
     public unsafe BmSDK.Engine.ArrowComponent DirectionArrow
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ArrowComponent>(Ptr + 600); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 600); }
     }
 
-    /// <summary>
-    /// ComponentProperty: BlusterynessSphere
-    /// </summary>
     public unsafe BmSDK.Engine.DrawSphereComponent BlusterynessSphere
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.DrawSphereComponent>(Ptr + 604); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 604); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAddedToGlobalList
-    /// </summary>
     public unsafe bool bAddedToGlobalList
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 608) & 1) != 0; }

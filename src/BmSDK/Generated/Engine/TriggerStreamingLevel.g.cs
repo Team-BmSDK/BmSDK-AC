@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: TriggerStreamingLevel<br/>
-/// (size = 452)
-/// (flags = 8389138)
+/// This volume is used to control which levels are loaded/unloaded during gameplay.
 /// </summary>
 public partial class TriggerStreamingLevel : BmSDK.Engine.Trigger, BmSDK.IGameObject
 {
@@ -80,8 +75,17 @@ public partial class TriggerStreamingLevel : BmSDK.Engine.Trigger, BmSDK.IGameOb
 
     private static BmSDK.FName __name_Touch;
     /// <summary>
-    /// Function: Touch
+    /// Loads &amp; unloads the specified streaming levels when triggered
     /// </summary>
+    /// <param name="Other">
+    /// the actor generating the event
+    /// </param>
+    /// <param name="HitLocation">
+    /// the location of the touch
+    /// </param>
+    /// <param name="HitNormal">
+    /// the normal generated at the touch
+    /// </param>
     public unsafe override void Touch(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
         if (__name_Touch.Index == 0) __name_Touch = new("Touch");
@@ -96,7 +100,7 @@ public partial class TriggerStreamingLevel : BmSDK.Engine.Trigger, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// ArrayProperty: Levels
+    /// Holds the list of levels to load/unload when triggered
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.TriggerStreamingLevel.FLevelStreamingData> Levels
     {
@@ -105,13 +109,13 @@ public partial class TriggerStreamingLevel : BmSDK.Engine.Trigger, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// Struct: FLevelStreamingData
+    /// Holds the various settings needed to un/load a streaming level
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FLevelStreamingData
     {
         /// <summary>
-        /// BoolProperty: bShouldBeLoaded
+        /// Whether the level should be loaded
         /// </summary>
         public unsafe bool bShouldBeLoaded
         {
@@ -120,7 +124,7 @@ public partial class TriggerStreamingLevel : BmSDK.Engine.Trigger, BmSDK.IGameOb
         }
 
         /// <summary>
-        /// BoolProperty: bShouldBeVisible
+        /// Whether the level should be visible if it is loaded
         /// </summary>
         public unsafe bool bShouldBeVisible
         {
@@ -129,7 +133,7 @@ public partial class TriggerStreamingLevel : BmSDK.Engine.Trigger, BmSDK.IGameOb
         }
 
         /// <summary>
-        /// BoolProperty: bShouldBlockOnLoad
+        /// Whether we want to force a blocking load
         /// </summary>
         public unsafe bool bShouldBlockOnLoad
         {
@@ -138,7 +142,7 @@ public partial class TriggerStreamingLevel : BmSDK.Engine.Trigger, BmSDK.IGameOb
         }
 
         /// <summary>
-        /// ObjectProperty: Level
+        /// The level that will be streamed in
         /// </summary>
         public unsafe BmSDK.Engine.LevelStreaming Level
         {

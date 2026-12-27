@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK;
 
 /// <summary>
-/// Class: StructProperty<br/>
-/// (size = 92)
-/// (flags = 268435584)
+/// Describes a structure variable embedded in (as opposed to referenced by) an object.
 /// </summary>
 public partial class StructProperty : BmSDK.Property, BmSDK.IGameObject
 {

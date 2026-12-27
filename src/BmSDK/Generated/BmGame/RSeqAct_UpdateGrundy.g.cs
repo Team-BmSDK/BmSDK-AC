@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqAct_UpdateGrundy<br/>
-/// (size = 220)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_UpdateGrundy : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_UpdateGrundy : BmSDK.Engine.SequenceAction, BmSDK.I
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RSeqAct_UpdateGrundy : BmSDK.Engine.SequenceAction, BmSDK.I
     }
 
     private static BmSDK.FName __name_PreparePenguinForRocketReveal;
-    /// <summary>
-    /// Function: PreparePenguinForRocketReveal
-    /// </summary>
     public unsafe virtual void PreparePenguinForRocketReveal()
     {
         if (__name_PreparePenguinForRocketReveal.Index == 0) __name_PreparePenguinForRocketReveal = new("PreparePenguinForRocketReveal");
@@ -105,9 +91,6 @@ public partial class RSeqAct_UpdateGrundy : BmSDK.Engine.SequenceAction, BmSDK.I
     }
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -117,36 +100,24 @@ public partial class RSeqAct_UpdateGrundy : BmSDK.Engine.SequenceAction, BmSDK.I
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: Grundy
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnBossGrundyBase Grundy
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnBossGrundyBase>(Ptr + 204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Penguin
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnBossPenguinBase Penguin
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnBossPenguinBase>(Ptr + 208); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 208); }
     }
 
-    /// <summary>
-    /// ObjectProperty: WaterPoint
-    /// </summary>
     public unsafe BmSDK.Engine.Actor WaterPoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 212); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 212); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PenguinStart
-    /// </summary>
     public unsafe BmSDK.Engine.Actor PenguinStart
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 216); }

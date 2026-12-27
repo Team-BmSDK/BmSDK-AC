@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: K2Input_Int<br/>
-/// (size = 72)
-/// (flags = 134217874)
-/// </summary>
 public partial class K2Input_Int : BmSDK.Engine.K2Input, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class K2Input_Int : BmSDK.Engine.K2Input, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<K2Input_Int>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// IntProperty: DefaultInt
-    /// </summary>
     public unsafe int DefaultInt
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 68); }

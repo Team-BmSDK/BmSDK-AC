@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMWeaponDeadshotPistol<br/>
-/// (size = 1104)
-/// (flags = 75497522)
-/// </summary>
 public partial class RBMWeaponDeadshotPistol : BmSDK.BmScript.RBMWeaponCombatRifle, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMWeaponDeadshotPistol : BmSDK.BmScript.RBMWeaponCombatRif
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_CreateCombatWeaponConfig;
-    /// <summary>
-    /// Function: CreateCombatWeaponConfig
-    /// </summary>
     public unsafe static BmSDK.BmGame.RWeaponConfig CreateCombatWeaponConfig(BmSDK.GameObject NewOwner, BmSDK.Engine.AnimSet AnimSet1, BmSDK.Engine.AnimSet AnimSet2, BmSDK.Engine.AnimSet AnimSet3, BmSDK.Engine.AnimSet AnimSet4)
     {
         if (__fn_CreateCombatWeaponConfig?.IsValid != true) __fn_CreateCombatWeaponConfig = StaticClass().DefaultObject.FindFunction("CreateCombatWeaponConfig", true);
@@ -97,9 +86,6 @@ public partial class RBMWeaponDeadshotPistol : BmSDK.BmScript.RBMWeaponCombatRif
     }
 
     private static BmSDK.Function __fn_DoFakedShotFX;
-    /// <summary>
-    /// Function: DoFakedShotFX
-    /// </summary>
     public unsafe virtual void DoFakedShotFX(System.Numerics.Vector3 Start, System.Numerics.Vector3 End, BmSDK.Engine.Actor HitTarget = default, bool bShouldHit = default)
     {
         if (__fn_DoFakedShotFX?.IsValid != true) __fn_DoFakedShotFX = this.FindFunction("DoFakedShotFX", true);

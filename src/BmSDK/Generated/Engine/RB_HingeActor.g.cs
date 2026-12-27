@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: RB_HingeActor<br/>
-/// (size = 456)
-/// (flags = 10486290)
+/// The Hinge joint class.
 /// </summary>
 public partial class RB_HingeActor : BmSDK.Engine.RB_ConstraintActor, BmSDK.IGameObject
 {

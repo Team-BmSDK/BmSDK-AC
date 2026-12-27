@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RJammerGadgetBm<br/>
-/// (size = 1160)
-/// (flags = 8388658)
-/// </summary>
 public partial class RJammerGadgetBm : BmSDK.BmGame.RJammerGadget, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSpecialMoveConfig_Shimmy<br/>
-/// (size = 388)
-/// (flags = 4114)
-/// </summary>
 public partial class RSpecialMoveConfig_Shimmy : BmSDK.BmGame.RSpecialMoveConfig_RelativeAnimMove, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,63 +70,42 @@ public partial class RSpecialMoveConfig_Shimmy : BmSDK.BmGame.RSpecialMoveConfig
         where TComponent : class, Framework.IScriptComponent<RSpecialMoveConfig_Shimmy>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ArrayProperty: ShimmyStartAnimName
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> ShimmyStartAnimName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FName>>(Ptr + 348); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 348); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ShimmyStopAnimName
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> ShimmyStopAnimName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FName>>(Ptr + 360); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 360); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaxAnimOverrideTime
-    /// </summary>
     public unsafe float MaxAnimOverrideTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 372); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 372); }
     }
 
-    /// <summary>
-    /// FloatProperty: FasterMoveAnimTimeOffset
-    /// </summary>
     public unsafe float FasterMoveAnimTimeOffset
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 376); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 376); }
     }
 
-    /// <summary>
-    /// ByteProperty: ShimmyDir
-    /// </summary>
     public unsafe BmSDK.BmGame.RSpecialMoveConfig_Shimmy.EShimmyDir ShimmyDir
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSpecialMoveConfig_Shimmy.EShimmyDir>(Ptr + 380); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 380); }
     }
 
-    /// <summary>
-    /// BoolProperty: bValidShimmyOverride
-    /// </summary>
     public unsafe bool bValidShimmyOverride
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 384) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 384); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 384); }
     }
 
-    /// <summary>
-    /// Enum: EShimmyDir
-    /// </summary>
     public enum EShimmyDir : byte
     {
         SD_NoShimmy = 0,

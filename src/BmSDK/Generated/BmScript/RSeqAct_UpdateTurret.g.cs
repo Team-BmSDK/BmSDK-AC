@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSeqAct_UpdateTurret<br/>
-/// (size = 216)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_UpdateTurret : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_UpdateTurret : BmSDK.Engine.SequenceAction, BmSDK.I
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RSeqAct_UpdateTurret : BmSDK.Engine.SequenceAction, BmSDK.I
     }
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -104,27 +90,18 @@ public partial class RSeqAct_UpdateTurret : BmSDK.Engine.SequenceAction, BmSDK.I
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: Turret
-    /// </summary>
     public unsafe BmSDK.BmScript.RTurret Turret
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RTurret>(Ptr + 204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Volume
-    /// </summary>
     public unsafe BmSDK.Engine.TriggerVolume Volume
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.TriggerVolume>(Ptr + 208); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 208); }
     }
 
-    /// <summary>
-    /// ObjectProperty: VolumeToucher
-    /// </summary>
     public unsafe BmSDK.Engine.Actor VolumeToucher
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 212); }

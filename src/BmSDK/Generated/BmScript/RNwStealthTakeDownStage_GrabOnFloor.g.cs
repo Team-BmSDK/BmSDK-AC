@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RNwStealthTakeDownStage_GrabOnFloor<br/>
-/// (size = 1060)
-/// (flags = 8388626)
-/// </summary>
 public partial class RNwStealthTakeDownStage_GrabOnFloor : BmSDK.BmGame.RStealthTakeDownStage_GrabOnFloor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

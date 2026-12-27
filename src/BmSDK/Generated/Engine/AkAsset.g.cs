@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: AkAsset<br/>
-/// (size = 56)
-/// (flags = 134217875)
-/// </summary>
 public partial class AkAsset : BmSDK.Engine.AkAssetBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -73,9 +65,6 @@ public partial class AkAsset : BmSDK.Engine.AkAssetBase, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<AkAsset>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ObjectProperty: RequiredAssetPack
-    /// </summary>
     public unsafe BmSDK.Engine.AkAssetPack RequiredAssetPack
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkAssetPack>(Ptr + 52); }

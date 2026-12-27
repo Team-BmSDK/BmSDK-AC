@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: AnimNodeBlendByPosture<br/>
-/// (size = 260)
-/// (flags = 144703634)
+/// Looks at the posture of the Pawn that owns this node and blends accordingly.
 /// </summary>
 public partial class AnimNodeBlendByPosture : BmSDK.Engine.AnimNodeBlendList, BmSDK.IGameObject
 {

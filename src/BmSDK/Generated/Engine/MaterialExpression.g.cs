@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: MaterialExpression<br/>
-/// (size = 92)
-/// (flags = 134217875)
-/// </summary>
 public partial class MaterialExpression : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,7 +66,7 @@ public partial class MaterialExpression : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// IntProperty: EditorX
+    /// This variable is conlficting with Materia var, making new ones (MaterialExpressionEditor), and then deprecating this
     /// </summary>
     public unsafe int EditorX
     {
@@ -83,7 +75,7 @@ public partial class MaterialExpression : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: EditorY
+    /// This variable is conlficting with Materia var, making new ones (MaterialExpressionEditor), and then deprecating this
     /// </summary>
     public unsafe int EditorY
     {
@@ -91,18 +83,12 @@ public partial class MaterialExpression : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 48); }
     }
 
-    /// <summary>
-    /// IntProperty: MaterialExpressionEditorX
-    /// </summary>
     public unsafe int MaterialExpressionEditorX
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 52); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 52); }
     }
 
-    /// <summary>
-    /// IntProperty: MaterialExpressionEditorY
-    /// </summary>
     public unsafe int MaterialExpressionEditorY
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 56); }
@@ -110,7 +96,7 @@ public partial class MaterialExpression : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bRealtimePreview
+    /// Set to TRUE by RecursiveUpdateRealtimePreview() if the expression's preview needs to be updated in realtime in the material editor.
     /// </summary>
     public unsafe bool bRealtimePreview
     {
@@ -119,7 +105,7 @@ public partial class MaterialExpression : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bNeedToUpdatePreview
+    /// If TRUE, we should update the preview next render. This is set when changing bRealtimePreview.
     /// </summary>
     public unsafe bool bNeedToUpdatePreview
     {
@@ -128,7 +114,7 @@ public partial class MaterialExpression : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bIsParameterExpression
+    /// Indicates that this is a 'parameter' type of expression and should always be loaded (ie not cooked away) because we might want the default parameter.
     /// </summary>
     public unsafe bool bIsParameterExpression
     {
@@ -136,9 +122,6 @@ public partial class MaterialExpression : BmSDK.GameObject, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 60); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 60); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCollapsedInEditor
-    /// </summary>
     public unsafe bool bCollapsedInEditor
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 60) & 8) != 0; }
@@ -146,7 +129,7 @@ public partial class MaterialExpression : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bShowOutputNameOnPin
+    /// If TRUE, use the output name as the label for the pin
     /// </summary>
     public unsafe bool bShowOutputNameOnPin
     {
@@ -155,7 +138,7 @@ public partial class MaterialExpression : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bHidePreviewWindow
+    /// If TRUE, do not render the preview window for the expression
     /// </summary>
     public unsafe bool bHidePreviewWindow
     {
@@ -164,7 +147,8 @@ public partial class MaterialExpression : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bUsedByStaticParameterSet
+    /// If TRUE, this expression is used when generating the StaticParameterSet. It is important to set this correctly if the cooker is using the CleanupMaterials functionality. If it is not set correctly, the cleanup code will remove the expression and the StaticParameterSet will mismatch when verifying the shader map.
+    /// <br/>The ClearInputExpression function should also be implement on expressions that set this as it will be called by the CleanupMaterials function to remove unrequired expressions.
     /// </summary>
     public unsafe bool bUsedByStaticParameterSet
     {
@@ -172,9 +156,6 @@ public partial class MaterialExpression : BmSDK.GameObject, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 60); var newMask = value ? (currentMask | 64) : (currentMask & ~64); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 60); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Compound
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialExpressionCompound Compound
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialExpressionCompound>(Ptr + 64); }
@@ -182,7 +163,7 @@ public partial class MaterialExpression : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StrProperty: Desc
+    /// A description that level designers can add (shows in the material editor UI).
     /// </summary>
     public unsafe BmSDK.FString Desc
     {
@@ -191,7 +172,7 @@ public partial class MaterialExpression : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: MenuCategories
+    /// Categories to sort this expression into...
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> MenuCategories
     {
@@ -200,13 +181,13 @@ public partial class MaterialExpression : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FExpressionInput
+    /// Warning: FExpressionInput is mirrored in MaterialShared.h and manually "subclassed" in Material.uc (FMaterialInput)
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 28)]
     public partial record struct FExpressionInput
     {
         /// <summary>
-        /// ObjectProperty: Expression
+        /// Material expression that this input is connected to, or NULL if not connected.
         /// </summary>
         public unsafe BmSDK.Engine.MaterialExpression Expression
         {
@@ -214,54 +195,36 @@ public partial class MaterialExpression : BmSDK.GameObject, BmSDK.IGameObject
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// IntProperty: Mask
-        /// </summary>
         public unsafe int Mask
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// IntProperty: MaskR
-        /// </summary>
         public unsafe int MaskR
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// IntProperty: MaskG
-        /// </summary>
         public unsafe int MaskG
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// IntProperty: MaskB
-        /// </summary>
         public unsafe int MaskB
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 16); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
 
-        /// <summary>
-        /// IntProperty: MaskA
-        /// </summary>
         public unsafe int MaskA
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 20); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 20); }; }
         }
 
-        /// <summary>
-        /// IntProperty: GCC64_Padding
-        /// </summary>
         public unsafe int GCC64_Padding
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 24); }; }

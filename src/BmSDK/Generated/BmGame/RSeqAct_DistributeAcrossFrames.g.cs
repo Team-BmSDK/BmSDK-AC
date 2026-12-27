@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqAct_DistributeAcrossFrames<br/>
-/// (size = 228)
-/// (flags = 134226066)
-/// </summary>
 public partial class RSeqAct_DistributeAcrossFrames : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,18 +70,12 @@ public partial class RSeqAct_DistributeAcrossFrames : BmSDK.Engine.SeqAct_Latent
         where TComponent : class, Framework.IScriptComponent<RSeqAct_DistributeAcrossFrames>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// IntProperty: NextOutputToTrigger
-    /// </summary>
     public unsafe int NextOutputToTrigger
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 220); }
     }
 
-    /// <summary>
-    /// IntProperty: LinkCount
-    /// </summary>
     public unsafe int LinkCount
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 224); }

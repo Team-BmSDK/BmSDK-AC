@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSpecialMoveInstance_MadHatterDrink<br/>
-/// (size = 584)
-/// (flags = 8388626)
-/// </summary>
 public partial class RSpecialMoveInstance_MadHatterDrink : BmSDK.BmGame.RSpecialMoveInstance, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSpecialMoveInstance_MadHatterDrink : BmSDK.BmGame.RSpecial
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_HidePotion;
-    /// <summary>
-    /// Function: HidePotion
-    /// </summary>
     public unsafe virtual void HidePotion()
     {
         if (__fn_HidePotion?.IsValid != true) __fn_HidePotion = this.FindFunction("HidePotion", true);
@@ -92,9 +81,6 @@ public partial class RSpecialMoveInstance_MadHatterDrink : BmSDK.BmGame.RSpecial
     }
 
     private static BmSDK.Function __fn_PickUpPotion;
-    /// <summary>
-    /// Function: PickUpPotion
-    /// </summary>
     public unsafe virtual void PickUpPotion()
     {
         if (__fn_PickUpPotion?.IsValid != true) __fn_PickUpPotion = this.FindFunction("PickUpPotion", true);
@@ -105,9 +91,6 @@ public partial class RSpecialMoveInstance_MadHatterDrink : BmSDK.BmGame.RSpecial
     }
 
     private static BmSDK.FName __name_UpdateSpecialMove;
-    /// <summary>
-    /// Function: UpdateSpecialMove
-    /// </summary>
     public unsafe override bool UpdateSpecialMove(float DeltaTime)
     {
         if (__name_UpdateSpecialMove.Index == 0) __name_UpdateSpecialMove = new("UpdateSpecialMove");
@@ -119,9 +102,6 @@ public partial class RSpecialMoveInstance_MadHatterDrink : BmSDK.BmGame.RSpecial
     }
 
     private static BmSDK.FName __name_TriggerSpecialMove;
-    /// <summary>
-    /// Function: TriggerSpecialMove
-    /// </summary>
     public unsafe override void TriggerSpecialMove(BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator MoveLocation)
     {
         if (__name_TriggerSpecialMove.Index == 0) __name_TriggerSpecialMove = new("TriggerSpecialMove");
@@ -132,18 +112,12 @@ public partial class RSpecialMoveInstance_MadHatterDrink : BmSDK.BmGame.RSpecial
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: MyConfig
-    /// </summary>
     public unsafe BmSDK.BmScript.RSpecialMoveConfig_MadHatterDrink MyConfig
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RSpecialMoveConfig_MadHatterDrink>(Ptr + 576); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 576); }
     }
 
-    /// <summary>
-    /// ObjectProperty: interactable
-    /// </summary>
     public unsafe BmSDK.BmGame.RInteractableItem interactable
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RInteractableItem>(Ptr + 580); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: ROnlineStatsRead<br/>
-/// (size = 120)
-/// (flags = 50)
-/// </summary>
 public partial class ROnlineStatsRead : BmSDK.Engine.OnlineStatsRead, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

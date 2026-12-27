@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: RB_ConstraintDrawComponent<br/>
-/// (size = 408)
-/// (flags = 2290090130)
-/// </summary>
 public partial class RB_ConstraintDrawComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class RB_ConstraintDrawComponent : BmSDK.Engine.PrimitiveComponen
         where TComponent : class, Framework.IScriptComponent<RB_ConstraintDrawComponent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ObjectProperty: LimitMaterial
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface LimitMaterial
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 404); }

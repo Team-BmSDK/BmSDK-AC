@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: UIGameInfoSummary<br/>
-/// (size = 76)
-/// (flags = 1050)
+/// Provides information about the static resources available for a particular gametype.
 /// </summary>
 public partial class UIGameInfoSummary : BmSDK.Engine.UIResourceDataProvider, BmSDK.IGameObject
 {

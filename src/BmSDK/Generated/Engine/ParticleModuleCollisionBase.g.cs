@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: ParticleModuleCollisionBase<br/>
-/// (size = 56)
-/// (flags = 134221971)
-/// </summary>
 public partial class ParticleModuleCollisionBase : BmSDK.Engine.ParticleModule, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,15 +66,33 @@ public partial class ParticleModuleCollisionBase : BmSDK.Engine.ParticleModule, 
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// Enum: EParticleCollisionComplete
+    /// Flags indicating what to do with the particle when MaxCollisions is reached
     /// </summary>
     public enum EParticleCollisionComplete : byte
     {
+        /// <summary>
+        /// Kill the particle when MaxCollisions is reached
+        /// </summary>
         EPCC_Kill = 0,
+        /// <summary>
+        /// Freeze the particle in place
+        /// </summary>
         EPCC_Freeze = 1,
+        /// <summary>
+        /// Stop collision checks, but keep updating
+        /// </summary>
         EPCC_HaltCollisions = 2,
+        /// <summary>
+        /// Stop translations of the particle
+        /// </summary>
         EPCC_FreezeTranslation = 3,
+        /// <summary>
+        /// Stop rotations of the particle
+        /// </summary>
         EPCC_FreezeRotation = 4,
+        /// <summary>
+        /// Stop all movement of the particle
+        /// </summary>
         EPCC_FreezeMovement = 5,
         EPCC_MAX = 6,
     }

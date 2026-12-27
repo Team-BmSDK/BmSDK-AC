@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqAct_SetChapter<br/>
-/// (size = 212)
-/// (flags = 134226066)
-/// </summary>
 public partial class RSeqAct_SetChapter : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,36 +70,24 @@ public partial class RSeqAct_SetChapter : BmSDK.Engine.SequenceAction, BmSDK.IGa
         where TComponent : class, Framework.IScriptComponent<RSeqAct_SetChapter>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ByteProperty: SideStory
-    /// </summary>
     public unsafe BmSDK.BmGame.RSeqAct_SetChapter.ESideStory SideStory
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSeqAct_SetChapter.ESideStory>(Ptr + 204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// ByteProperty: SubChapter
-    /// </summary>
     public unsafe BmSDK.BmGame.RSeqAct_SetChapter.ESubChapter SubChapter
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSeqAct_SetChapter.ESubChapter>(Ptr + 205); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 205); }
     }
 
-    /// <summary>
-    /// IntProperty: Chapter
-    /// </summary>
     public unsafe int Chapter
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 208); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 208); }
     }
 
-    /// <summary>
-    /// Enum: ESubChapter
-    /// </summary>
     public enum ESubChapter : byte
     {
         ESubChapter_None = 0,
@@ -140,9 +120,6 @@ public partial class RSeqAct_SetChapter : BmSDK.Engine.SequenceAction, BmSDK.IGa
         ESubChapter_MAX = 27,
     }
 
-    /// <summary>
-    /// Enum: ESideStory
-    /// </summary>
     public enum ESideStory : byte
     {
         ESideStory_None = 0,

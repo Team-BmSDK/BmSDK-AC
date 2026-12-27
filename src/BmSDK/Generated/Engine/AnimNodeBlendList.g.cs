@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: AnimNodeBlendList<br/>
-/// (size = 260)
-/// (flags = 144703634)
+/// This class of blend node will ramp the 'active' child up to 1.0
 /// </summary>
 public partial class AnimNodeBlendList : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class AnimNodeBlendList : BmSDK.Engine.AnimNodeBlendBase, BmSDK.I
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ArrayProperty: TargetWeight
+    /// Array of target weights for each child. Size must be the same as the Children array.
     /// </summary>
     public unsafe BmSDK.TArray<float> TargetWeight
     {
@@ -88,7 +83,7 @@ public partial class AnimNodeBlendList : BmSDK.Engine.AnimNodeBlendBase, BmSDK.I
     }
 
     /// <summary>
-    /// FloatProperty: BlendTimeToGo
+    /// How long before current blend is complete (ie. active child reaches 100%)
     /// </summary>
     public unsafe float BlendTimeToGo
     {
@@ -97,7 +92,7 @@ public partial class AnimNodeBlendList : BmSDK.Engine.AnimNodeBlendBase, BmSDK.I
     }
 
     /// <summary>
-    /// IntProperty: ActiveChildIndex
+    /// Child currently active - that is, at or ramping up to 100%.
     /// </summary>
     public unsafe int ActiveChildIndex
     {
@@ -106,7 +101,7 @@ public partial class AnimNodeBlendList : BmSDK.Engine.AnimNodeBlendBase, BmSDK.I
     }
 
     /// <summary>
-    /// BoolProperty: bPlayActiveChild
+    /// Call play anim when active child is changed
     /// </summary>
     public unsafe bool bPlayActiveChild
     {
@@ -115,7 +110,7 @@ public partial class AnimNodeBlendList : BmSDK.Engine.AnimNodeBlendBase, BmSDK.I
     }
 
     /// <summary>
-    /// BoolProperty: bForceChildFullWeightWhenBecomingRelevant
+    /// If TRUE (Default), then when the node becomes relevant, the Active Child will be forced to full weight. This is a general optimization, as multiple nodes tend to change state at the same time, this will reduce the maximum number of blends and animation decompression done at the same time. Setting it to FALSE, will let the node interpolate animation normally.
     /// </summary>
     public unsafe bool bForceChildFullWeightWhenBecomingRelevant
     {
@@ -124,7 +119,7 @@ public partial class AnimNodeBlendList : BmSDK.Engine.AnimNodeBlendBase, BmSDK.I
     }
 
     /// <summary>
-    /// BoolProperty: bSkipBlendWhenNotRendered
+    /// if TRUE, do not blend when the Skeletal Mesh is not visible. Optimization to save on blending time when meshes are not rendered. Instant switch instead.
     /// </summary>
     public unsafe bool bSkipBlendWhenNotRendered
     {
@@ -133,7 +128,7 @@ public partial class AnimNodeBlendList : BmSDK.Engine.AnimNodeBlendBase, BmSDK.I
     }
 
     /// <summary>
-    /// FloatProperty: SliderPosition
+    /// slider position, for animtree editor
     /// </summary>
     public unsafe float SliderPosition
     {
@@ -142,7 +137,7 @@ public partial class AnimNodeBlendList : BmSDK.Engine.AnimNodeBlendBase, BmSDK.I
     }
 
     /// <summary>
-    /// IntProperty: EditorActiveChildIndex
+    /// ActiveChildIndex for use in editor only, to debug transitions
     /// </summary>
     public unsafe int EditorActiveChildIndex
     {

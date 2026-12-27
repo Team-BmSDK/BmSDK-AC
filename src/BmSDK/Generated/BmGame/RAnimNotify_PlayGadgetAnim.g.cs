@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAnimNotify_PlayGadgetAnim<br/>
-/// (size = 52)
-/// (flags = 134230162)
-/// </summary>
 public partial class RAnimNotify_PlayGadgetAnim : BmSDK.Engine.AnimNotify, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RAnimNotify_PlayGadgetAnim : BmSDK.Engine.AnimNotify, BmSDK
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_TriggerGadgetAnim;
-    /// <summary>
-    /// Function: TriggerGadgetAnim
-    /// </summary>
     public unsafe virtual void TriggerGadgetAnim(BmSDK.BmGame.RPawnPlayer Player)
     {
         if (__fn_TriggerGadgetAnim?.IsValid != true) __fn_TriggerGadgetAnim = this.FindFunction("TriggerGadgetAnim", true);
@@ -92,9 +81,6 @@ public partial class RAnimNotify_PlayGadgetAnim : BmSDK.Engine.AnimNotify, BmSDK
         return;
     }
 
-    /// <summary>
-    /// NameProperty: AnimName
-    /// </summary>
     public unsafe BmSDK.FName AnimName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 44); }

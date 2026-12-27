@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK;
 
 /// <summary>
-/// Class: ScriptStruct<br/>
-/// (size = 136)
-/// (flags = 268435584)
+/// An UnrealScript structure definition.
 /// </summary>
 public partial class ScriptStruct : BmSDK.Struct, BmSDK.IGameObject
 {

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: Surface<br/>
-/// (size = 44)
-/// (flags = 134217875)
-/// </summary>
 public partial class Surface : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class Surface : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetSurfaceHeight;
-    /// <summary>
-    /// Function: GetSurfaceHeight
-    /// </summary>
     public unsafe virtual float GetSurfaceHeight()
     {
         if (__fn_GetSurfaceHeight?.IsValid != true) __fn_GetSurfaceHeight = this.FindFunction("GetSurfaceHeight", true);
@@ -94,9 +83,6 @@ public partial class Surface : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetSurfaceWidth;
-    /// <summary>
-    /// Function: GetSurfaceWidth
-    /// </summary>
     public unsafe virtual float GetSurfaceWidth()
     {
         if (__fn_GetSurfaceWidth?.IsValid != true) __fn_GetSurfaceWidth = this.FindFunction("GetSurfaceWidth", true);

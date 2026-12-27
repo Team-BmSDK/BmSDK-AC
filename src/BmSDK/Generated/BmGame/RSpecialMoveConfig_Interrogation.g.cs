@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSpecialMoveConfig_Interrogation<br/>
-/// (size = 392)
-/// (flags = 4114)
-/// </summary>
 public partial class RSpecialMoveConfig_Interrogation : BmSDK.BmGame.RSpecialMoveConfig, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class RSpecialMoveConfig_Interrogation : BmSDK.BmGame.RSpecialMov
         where TComponent : class, Framework.IScriptComponent<RSpecialMoveConfig_Interrogation>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// Enum: CameraCollisionOption
-    /// </summary>
     public enum CameraCollisionOption : byte
     {
         CCO_None = 0,
@@ -91,96 +80,63 @@ public partial class RSpecialMoveConfig_Interrogation : BmSDK.BmGame.RSpecialMov
         CCO_MAX = 5,
     }
 
-    /// <summary>
-    /// ObjectProperty: VictimAnimSet
-    /// </summary>
     public unsafe BmSDK.Engine.AnimSet VictimAnimSet
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(Ptr + 296); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 296); }
     }
 
-    /// <summary>
-    /// NameProperty: inAnim
-    /// </summary>
     public unsafe BmSDK.FName inAnim
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 300); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 300); }
     }
 
-    /// <summary>
-    /// NameProperty: FloorInAnim
-    /// </summary>
     public unsafe BmSDK.FName FloorInAnim
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 308); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 308); }
     }
 
-    /// <summary>
-    /// NameProperty: LoopAnim
-    /// </summary>
     public unsafe BmSDK.FName LoopAnim
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 316); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 316); }
     }
 
-    /// <summary>
-    /// ArrayProperty: IntimidateAnims
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> IntimidateAnims
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FName>>(Ptr + 324); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 324); }
     }
 
-    /// <summary>
-    /// NameProperty: ThugReactionYes
-    /// </summary>
     public unsafe BmSDK.FName ThugReactionYes
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 336); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 336); }
     }
 
-    /// <summary>
-    /// NameProperty: ThugReactionNo
-    /// </summary>
     public unsafe BmSDK.FName ThugReactionNo
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 344); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 344); }
     }
 
-    /// <summary>
-    /// ArrayProperty: OutAnims
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> OutAnims
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FName>>(Ptr + 352); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 352); }
     }
 
-    /// <summary>
-    /// ByteProperty: AnimatedCameraCollisionOption
-    /// </summary>
     public unsafe BmSDK.BmGame.RSpecialMoveConfig_Interrogation.CameraCollisionOption AnimatedCameraCollisionOption
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSpecialMoveConfig_Interrogation.CameraCollisionOption>(Ptr + 364); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 364); }
     }
 
-    /// <summary>
-    /// StructProperty: VictimHeadLocatorOffset
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 VictimHeadLocatorOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 368);
 
-    /// <summary>
-    /// StructProperty: VictimHeadOffset
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 VictimHeadOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 380);
 }

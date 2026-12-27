@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAEC_MuseumBooth<br/>
-/// (size = 468)
-/// (flags = 8388626)
-/// </summary>
 public partial class RAEC_MuseumBooth : BmSDK.BmGame.RAlertEventCoordinatorBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RAEC_MuseumBooth : BmSDK.BmGame.RAlertEventCoordinatorBase,
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_DismissBoothEvent;
-    /// <summary>
-    /// Function: DismissBoothEvent
-    /// </summary>
     public unsafe virtual void DismissBoothEvent(BmSDK.BmGame.RPred_MuseumBoothReactionPointBase BoothPoint)
     {
         if (__fn_DismissBoothEvent?.IsValid != true) __fn_DismissBoothEvent = this.FindFunction("DismissBoothEvent", true);
@@ -93,9 +82,6 @@ public partial class RAEC_MuseumBooth : BmSDK.BmGame.RAlertEventCoordinatorBase,
     }
 
     private static BmSDK.Function __fn_PointActivated;
-    /// <summary>
-    /// Function: PointActivated
-    /// </summary>
     public unsafe virtual void PointActivated(BmSDK.BmGame.RPred_MuseumBoothReactionPointBase TriggeredPoint)
     {
         if (__fn_PointActivated?.IsValid != true) __fn_PointActivated = this.FindFunction("PointActivated", true);
@@ -107,9 +93,6 @@ public partial class RAEC_MuseumBooth : BmSDK.BmGame.RAlertEventCoordinatorBase,
     }
 
     private static BmSDK.FName __name_RemoveChild;
-    /// <summary>
-    /// Function: RemoveChild
-    /// </summary>
     public unsafe override void RemoveChild(BmSDK.BmGame.RAlertEventCoordinatorBase RemAEC)
     {
         if (__name_RemoveChild.Index == 0) __name_RemoveChild = new("RemoveChild");
@@ -120,36 +103,24 @@ public partial class RAEC_MuseumBooth : BmSDK.BmGame.RAlertEventCoordinatorBase,
         return;
     }
 
-    /// <summary>
-    /// IntProperty: TimesTriggered
-    /// </summary>
     public unsafe int TimesTriggered
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 452); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
 
-    /// <summary>
-    /// IntProperty: MaxTriggerCount
-    /// </summary>
     public unsafe int MaxTriggerCount
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 456); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 456); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ChildPauseGroup
-    /// </summary>
     public unsafe BmSDK.BmGame.RAEC_GroupPauseAndLook ChildPauseGroup
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAEC_GroupPauseAndLook>(Ptr + 460); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 460); }
     }
 
-    /// <summary>
-    /// FloatProperty: GlanceTimer
-    /// </summary>
     public unsafe float GlanceTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 464); }

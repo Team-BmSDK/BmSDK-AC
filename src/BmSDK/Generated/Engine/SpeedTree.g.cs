@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SpeedTree<br/>
-/// (size = 100)
-/// (flags = 134217874)
-/// </summary>
 public partial class SpeedTree : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class SpeedTree : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// BoolProperty: bLegacySpeedTree
+    /// If TRUE, this tree was imported with the Speedtree 4 integration.
     /// </summary>
     public unsafe bool bLegacySpeedTree
     {
@@ -88,7 +80,7 @@ public partial class SpeedTree : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: SRH
+    /// Helper object to allow SpeedTree to be script exposed.
     /// </summary>
     public unsafe System.IntPtr SRH
     {
@@ -97,7 +89,7 @@ public partial class SpeedTree : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: LeafStaticShadowOpacity
+    /// The probability of a shadow ray being blocked by the leaf material.
     /// </summary>
     public unsafe float LeafStaticShadowOpacity
     {
@@ -106,7 +98,7 @@ public partial class SpeedTree : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: Branch1Material
+    /// Branch 1 material.
     /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface Branch1Material
     {
@@ -115,7 +107,7 @@ public partial class SpeedTree : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: Branch2Material
+    /// Branch 2 material.
     /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface Branch2Material
     {
@@ -124,7 +116,7 @@ public partial class SpeedTree : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: FrondMaterial
+    /// Frond material.
     /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface FrondMaterial
     {
@@ -133,7 +125,7 @@ public partial class SpeedTree : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: LeafCardMaterial
+    /// Leaf card material.
     /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface LeafCardMaterial
     {
@@ -142,7 +134,7 @@ public partial class SpeedTree : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: LeafMeshMaterial
+    /// Leaf mesh material.
     /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface LeafMeshMaterial
     {
@@ -151,7 +143,7 @@ public partial class SpeedTree : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: BillboardMaterial
+    /// Billboard material.
     /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface BillboardMaterial
     {
@@ -159,23 +151,17 @@ public partial class SpeedTree : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 76); }
     }
 
-    /// <summary>
-    /// FloatProperty: WindStrength
-    /// </summary>
     public unsafe float WindStrength
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 80); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 80); }
     }
 
-    /// <summary>
-    /// StructProperty: WindDirection
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 WindDirection
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 84);
 
     /// <summary>
-    /// StructProperty: LightingGuid
+    /// Unique ID for this speed tree, used for caching during distributed lighting
     /// </summary>
     public unsafe ref BmSDK.GameObject.FGuid LightingGuid
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FGuid>(Ptr + 96);

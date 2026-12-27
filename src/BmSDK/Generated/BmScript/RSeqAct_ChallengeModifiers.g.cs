@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSeqAct_ChallengeModifiers<br/>
-/// (size = 260)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_ChallengeModifiers : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_ChallengeModifiers : BmSDK.Engine.SeqAct_Latent, Bm
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RSeqAct_ChallengeModifiers : BmSDK.Engine.SeqAct_Latent, Bm
     }
 
     private static BmSDK.Function __fn_ActivateOutputs;
-    /// <summary>
-    /// Function: ActivateOutputs
-    /// </summary>
     public unsafe virtual void ActivateOutputs()
     {
         if (__fn_ActivateOutputs?.IsValid != true) __fn_ActivateOutputs = this.FindFunction("ActivateOutputs", true);
@@ -105,9 +91,6 @@ public partial class RSeqAct_ChallengeModifiers : BmSDK.Engine.SeqAct_Latent, Bm
     }
 
     private static BmSDK.FName __name_Update;
-    /// <summary>
-    /// Function: Update
-    /// </summary>
     public unsafe override bool Update(float DeltaTime)
     {
         if (__name_Update.Index == 0) __name_Update = new("Update");
@@ -119,9 +102,6 @@ public partial class RSeqAct_ChallengeModifiers : BmSDK.Engine.SeqAct_Latent, Bm
     }
 
     private static BmSDK.Function __fn_SetUpPlayerController;
-    /// <summary>
-    /// Function: SetUpPlayerController
-    /// </summary>
     public unsafe virtual void SetUpPlayerController()
     {
         if (__fn_SetUpPlayerController?.IsValid != true) __fn_SetUpPlayerController = this.FindFunction("SetUpPlayerController", true);
@@ -132,9 +112,6 @@ public partial class RSeqAct_ChallengeModifiers : BmSDK.Engine.SeqAct_Latent, Bm
     }
 
     private static BmSDK.Function __fn_IsModifierAllowedForCustom;
-    /// <summary>
-    /// Function: IsModifierAllowedForCustom
-    /// </summary>
     public unsafe virtual bool IsModifierAllowedForCustom(int ModifierEnum)
     {
         if (__fn_IsModifierAllowedForCustom?.IsValid != true) __fn_IsModifierAllowedForCustom = this.FindFunction("IsModifierAllowedForCustom", true);
@@ -146,9 +123,6 @@ public partial class RSeqAct_ChallengeModifiers : BmSDK.Engine.SeqAct_Latent, Bm
     }
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -158,63 +132,42 @@ public partial class RSeqAct_ChallengeModifiers : BmSDK.Engine.SeqAct_Latent, Bm
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bSequenceFinished
-    /// </summary>
     public unsafe bool bSequenceFinished
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 220); }
     }
 
-    /// <summary>
-    /// BoolProperty: WaitForOtherPlayer
-    /// </summary>
     public unsafe bool WaitForOtherPlayer
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 220); }
     }
 
-    /// <summary>
-    /// IntProperty: NumberOfModifiersAvailable
-    /// </summary>
     public unsafe int NumberOfModifiersAvailable
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 224); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 224); }
     }
 
-    /// <summary>
-    /// ObjectProperty: TheMovieInstance
-    /// </summary>
     public unsafe BmSDK.GFxUI.SwfMovie TheMovieInstance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GFxUI.SwfMovie>(Ptr + 228); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 228); }
     }
 
-    /// <summary>
-    /// ObjectProperty: RPC
-    /// </summary>
     public unsafe BmSDK.BmGame.RPlayerController RPC
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPlayerController>(Ptr + 232); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 232); }
     }
 
-    /// <summary>
-    /// ArrayProperty: RankedInstructionsText
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> RankedInstructionsText
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 236); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 236); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ProhibitedModifiersForCustom
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RGameInfo.EChallengeModifiers> ProhibitedModifiersForCustom
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RGameInfo.EChallengeModifiers>>(Ptr + 248); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RActorFactoryBreakableProp<br/>
-/// (size = 204)
-/// (flags = 8401430)
-/// </summary>
 public partial class RActorFactoryBreakableProp : BmSDK.BmGame.RActorFactoryBreakablePropStatic, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

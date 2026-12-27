@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSpecialMoveConfig_ActivePoseTransitionWithOffset<br/>
-/// (size = 348)
-/// (flags = 4114)
-/// </summary>
 public partial class RSpecialMoveConfig_ActivePoseTransitionWithOffset : BmSDK.BmGame.RSpecialMoveConfig_ActivePoseTransition, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSpecialMoveConfig_ActivePoseTransitionWithOffset : BmSDK.B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetEndPositionAndYaw;
-    /// <summary>
-    /// Function: GetEndPositionAndYaw
-    /// </summary>
     public unsafe override void GetEndPositionAndYaw(BmSDK.Engine.Pawn Player, BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator MoveLocation, out System.Numerics.Vector3 EndPosition, out int EndYaw)
     {
         if (__name_GetEndPositionAndYaw.Index == 0) __name_GetEndPositionAndYaw = new("GetEndPositionAndYaw");
@@ -95,15 +84,9 @@ public partial class RSpecialMoveConfig_ActivePoseTransitionWithOffset : BmSDK.B
         return;
     }
 
-    /// <summary>
-    /// StructProperty: MoveOffset
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 MoveOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 332);
 
-    /// <summary>
-    /// IntProperty: YawOffset
-    /// </summary>
     public unsafe int YawOffset
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 344); }

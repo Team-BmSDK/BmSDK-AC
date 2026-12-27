@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: DynamicTriggerVolume<br/>
-/// (size = 476)
-/// (flags = 8389138)
+/// This is a movable trigger volume. It can be moved by matinee, being based on dynamic objects, etc.
 /// </summary>
 public partial class DynamicTriggerVolume : BmSDK.Engine.TriggerVolume, BmSDK.IGameObject
 {
@@ -80,7 +75,7 @@ public partial class DynamicTriggerVolume : BmSDK.Engine.TriggerVolume, BmSDK.IG
 
     private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
-    /// Function: PostBeginPlay
+    /// Overriden to set the default collision state.
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
@@ -92,7 +87,7 @@ public partial class DynamicTriggerVolume : BmSDK.Engine.TriggerVolume, BmSDK.IG
     }
 
     /// <summary>
-    /// BoolProperty: bEnabled
+    /// Is the volume enabled by default?
     /// </summary>
     public unsafe bool bEnabled
     {

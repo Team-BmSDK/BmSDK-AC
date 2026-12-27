@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: ParticleModuleTypeDataTrail2<br/>
-/// (size = 100)
-/// (flags = 134221970)
+/// Provides the base data for trail emitters.
 /// </summary>
 public partial class ParticleModuleTypeDataTrail2 : BmSDK.Engine.ParticleModuleTypeDataBase, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class ParticleModuleTypeDataTrail2 : BmSDK.Engine.ParticleModuleT
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// IntProperty: TessellationFactor
+    /// The tessellation amount to use for each trail
     /// </summary>
     public unsafe int TessellationFactor
     {
@@ -88,7 +83,7 @@ public partial class ParticleModuleTypeDataTrail2 : BmSDK.Engine.ParticleModuleT
     }
 
     /// <summary>
-    /// FloatProperty: TessellationFactorDistance
+    /// The distance between particles for full TessellationFactor
     /// </summary>
     public unsafe float TessellationFactorDistance
     {
@@ -97,7 +92,7 @@ public partial class ParticleModuleTypeDataTrail2 : BmSDK.Engine.ParticleModuleT
     }
 
     /// <summary>
-    /// FloatProperty: TessellationStrength
+    /// The strength to apply to the tangents
     /// </summary>
     public unsafe float TessellationStrength
     {
@@ -106,7 +101,7 @@ public partial class ParticleModuleTypeDataTrail2 : BmSDK.Engine.ParticleModuleT
     }
 
     /// <summary>
-    /// IntProperty: TextureTile
+    /// The number of times to tile the texture along each trail
     /// </summary>
     public unsafe int TextureTile
     {
@@ -115,7 +110,7 @@ public partial class ParticleModuleTypeDataTrail2 : BmSDK.Engine.ParticleModuleT
     }
 
     /// <summary>
-    /// IntProperty: Sheets
+    /// The number of sheets to render
     /// </summary>
     public unsafe int Sheets
     {
@@ -124,7 +119,7 @@ public partial class ParticleModuleTypeDataTrail2 : BmSDK.Engine.ParticleModuleT
     }
 
     /// <summary>
-    /// IntProperty: MaxTrailCount
+    /// The number of live trails
     /// </summary>
     public unsafe int MaxTrailCount
     {
@@ -133,7 +128,7 @@ public partial class ParticleModuleTypeDataTrail2 : BmSDK.Engine.ParticleModuleT
     }
 
     /// <summary>
-    /// IntProperty: MaxParticleInTrailCount
+    /// Max particles per trail
     /// </summary>
     public unsafe int MaxParticleInTrailCount
     {
@@ -142,7 +137,7 @@ public partial class ParticleModuleTypeDataTrail2 : BmSDK.Engine.ParticleModuleT
     }
 
     /// <summary>
-    /// BoolProperty: bClipSourceSegement
+    /// If true, do not join the trail to the source position
     /// </summary>
     public unsafe bool bClipSourceSegement
     {
@@ -150,9 +145,6 @@ public partial class ParticleModuleTypeDataTrail2 : BmSDK.Engine.ParticleModuleT
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 84); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 84); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUseFixedAxis
-    /// </summary>
     public unsafe bool bUseFixedAxis
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 84) & 2) != 0; }
@@ -160,7 +152,7 @@ public partial class ParticleModuleTypeDataTrail2 : BmSDK.Engine.ParticleModuleT
     }
 
     /// <summary>
-    /// BoolProperty: bClearTangents
+    /// If true, clear the tangents (old bug behavior) This is present to preserve existing content...
     /// </summary>
     public unsafe bool bClearTangents
     {
@@ -168,45 +160,30 @@ public partial class ParticleModuleTypeDataTrail2 : BmSDK.Engine.ParticleModuleT
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 84); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 84); }
     }
 
-    /// <summary>
-    /// BoolProperty: RenderGeometry
-    /// </summary>
     public unsafe bool RenderGeometry
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 84) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 84); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 84); }
     }
 
-    /// <summary>
-    /// BoolProperty: RenderDirectLine
-    /// </summary>
     public unsafe bool RenderDirectLine
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 84) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 84); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 84); }
     }
 
-    /// <summary>
-    /// BoolProperty: RenderLines
-    /// </summary>
     public unsafe bool RenderLines
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 84) & 32) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 84); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 84); }
     }
 
-    /// <summary>
-    /// BoolProperty: RenderTessellation
-    /// </summary>
     public unsafe bool RenderTessellation
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 84) & 64) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 84); var newMask = value ? (currentMask | 64) : (currentMask & ~64); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 84); }
     }
 
-    /// <summary>
-    /// StructProperty: FixedAxis
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 FixedAxis
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 88);
 }

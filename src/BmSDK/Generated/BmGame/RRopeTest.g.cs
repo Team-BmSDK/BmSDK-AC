@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RRopeTest<br/>
-/// (size = 556)
-/// (flags = 142606994)
-/// </summary>
 public partial class RRopeTest : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,210 +70,135 @@ public partial class RRopeTest : BmSDK.Engine.Actor, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RRopeTest>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ObjectProperty: ConnectActor1
-    /// </summary>
     public unsafe BmSDK.Engine.Actor ConnectActor1
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ConnectActor2
-    /// </summary>
     public unsafe BmSDK.Engine.Actor ConnectActor2
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ConnectActor3
-    /// </summary>
     public unsafe BmSDK.Engine.Actor ConnectActor3
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 436); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 436); }
     }
 
-    /// <summary>
-    /// StructProperty: AttachPos1
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 AttachPos1
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 440);
 
-    /// <summary>
-    /// StructProperty: AttachPos2
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 AttachPos2
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 452);
 
-    /// <summary>
-    /// StructProperty: AttachPos3
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 AttachPos3
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 464);
 
-    /// <summary>
-    /// FloatProperty: MaxLength1
-    /// </summary>
     public unsafe float MaxLength1
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 476); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 476); }
     }
 
-    /// <summary>
-    /// FloatProperty: Length1
-    /// </summary>
     public unsafe float Length1
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 480); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 480); }
     }
 
-    /// <summary>
-    /// FloatProperty: ChangeToInstantlyLength
-    /// </summary>
     public unsafe float ChangeToInstantlyLength
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 484); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 484); }
     }
 
-    /// <summary>
-    /// FloatProperty: GradualChangeLength
-    /// </summary>
     public unsafe float GradualChangeLength
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 488); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 488); }
     }
 
-    /// <summary>
-    /// FloatProperty: GradualChangeDuration
-    /// </summary>
     public unsafe float GradualChangeDuration
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 492); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 492); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Rope
-    /// </summary>
     public unsafe BmSDK.BmGame.RRopeBase Rope
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RRopeBase>(Ptr + 496); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 496); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Rope2
-    /// </summary>
     public unsafe BmSDK.BmGame.RRopeBase Rope2
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RRopeBase>(Ptr + 500); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 500); }
     }
 
-    /// <summary>
-    /// ObjectProperty: StretchTestActor
-    /// </summary>
     public unsafe BmSDK.Engine.Actor StretchTestActor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 504); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 504); }
     }
 
-    /// <summary>
-    /// StructProperty: StretchActorWorldAttachPos
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 StretchActorWorldAttachPos
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 508);
 
-    /// <summary>
-    /// StructProperty: StretchActorActorAttachPos
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 StretchActorActorAttachPos
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 520);
 
-    /// <summary>
-    /// FloatProperty: StretchBreakRatio
-    /// </summary>
     public unsafe float StretchBreakRatio
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 532); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 532); }
     }
 
-    /// <summary>
-    /// ObjectProperty: StretchBreakRope
-    /// </summary>
     public unsafe BmSDK.BmGame.RRopeBase StretchBreakRope
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RRopeBase>(Ptr + 536); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 536); }
     }
 
-    /// <summary>
-    /// FloatProperty: StretchRopeLength
-    /// </summary>
     public unsafe float StretchRopeLength
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 540); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 540); }
     }
 
-    /// <summary>
-    /// ByteProperty: StretchRopeEnd
-    /// </summary>
     public unsafe BmSDK.BmGame.RRopeComponentBase.ERopeEndType StretchRopeEnd
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RRopeComponentBase.ERopeEndType>(Ptr + 544); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 544); }
     }
 
-    /// <summary>
-    /// ByteProperty: CurrentTestState
-    /// </summary>
     public unsafe BmSDK.BmGame.RRopeTest.ERopeTestState CurrentTestState
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RRopeTest.ERopeTestState>(Ptr + 545); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 545); }
     }
 
-    /// <summary>
-    /// ByteProperty: WaitForwardState
-    /// </summary>
     public unsafe BmSDK.BmGame.RRopeTest.ERopeTestState WaitForwardState
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RRopeTest.ERopeTestState>(Ptr + 546); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 546); }
     }
 
-    /// <summary>
-    /// FloatProperty: waitDuration
-    /// </summary>
     public unsafe float waitDuration
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 548); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 548); }
     }
 
-    /// <summary>
-    /// FloatProperty: StateWaitDuration
-    /// </summary>
     public unsafe float StateWaitDuration
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 552); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 552); }
     }
 
-    /// <summary>
-    /// Enum: ERopeTestState
-    /// </summary>
     public enum ERopeTestState : byte
     {
         ROPETEST_Wait = 0,

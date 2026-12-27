@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RHudExtensionDownloadingCodes<br/>
-/// (size = 152)
-/// (flags = 18)
-/// </summary>
 public partial class RHudExtensionDownloadingCodes : BmSDK.BmGame.RHudExtension, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RHudExtensionDownloadingCodes : BmSDK.BmGame.RHudExtension,
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_SetFlashParameters;
-    /// <summary>
-    /// Function: SetFlashParameters
-    /// </summary>
     public unsafe virtual void SetFlashParameters(BmSDK.FString _TextDbReference, float _StayOnScreenDuration)
     {
         if (__fn_SetFlashParameters?.IsValid != true) __fn_SetFlashParameters = this.FindFunction("SetFlashParameters", true);
@@ -94,9 +83,6 @@ public partial class RHudExtensionDownloadingCodes : BmSDK.BmGame.RHudExtension,
     }
 
     private static BmSDK.FName __name_Close;
-    /// <summary>
-    /// Function: Close
-    /// </summary>
     public unsafe override void Close()
     {
         if (__name_Close.Index == 0) __name_Close = new("Close");
@@ -107,9 +93,6 @@ public partial class RHudExtensionDownloadingCodes : BmSDK.BmGame.RHudExtension,
     }
 
     private static BmSDK.FName __name_Init;
-    /// <summary>
-    /// Function: Init
-    /// </summary>
     public unsafe override bool Init(BmSDK.BmGame.RPlayerController _RPC, BmSDK.FString _ExtensionName, BmSDK.FString _ExtensionPath)
     {
         if (__name_Init.Index == 0) __name_Init = new("Init");
@@ -122,27 +105,18 @@ public partial class RHudExtensionDownloadingCodes : BmSDK.BmGame.RHudExtension,
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 28);
     }
 
-    /// <summary>
-    /// StrProperty: TextDbReference
-    /// </summary>
     public unsafe BmSDK.FString TextDbReference
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 132); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 132); }
     }
 
-    /// <summary>
-    /// FloatProperty: StayOnScreenDuration
-    /// </summary>
     public unsafe float StayOnScreenDuration
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 144); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 144); }
     }
 
-    /// <summary>
-    /// ObjectProperty: WiseAssetPack
-    /// </summary>
     public unsafe BmSDK.Engine.AkAssetPack WiseAssetPack
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkAssetPack>(Ptr + 148); }

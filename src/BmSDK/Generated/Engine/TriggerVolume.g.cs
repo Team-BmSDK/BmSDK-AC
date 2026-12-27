@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: TriggerVolume<br/>
-/// (size = 472)
-/// (flags = 142606994)
-/// </summary>
 public partial class TriggerVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class TriggerVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_StopsProjectile;
-    /// <summary>
-    /// Function: StopsProjectile
-    /// </summary>
     public unsafe override bool StopsProjectile(BmSDK.Engine.Projectile P)
     {
         if (__name_StopsProjectile.Index == 0) __name_StopsProjectile = new("StopsProjectile");
@@ -93,9 +82,6 @@ public partial class TriggerVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");

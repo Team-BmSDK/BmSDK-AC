@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK;
 
 /// <summary>
-/// Class: InterfaceProperty<br/>
-/// (size = 92)
-/// (flags = 268435584)
+/// This variable type provides safe access to a native interface pointer. The data class for this variable is FScriptInterface, and is exported to auto-generated script header files as a TScriptInterface.
 /// </summary>
 public partial class InterfaceProperty : BmSDK.Property, BmSDK.IGameObject
 {

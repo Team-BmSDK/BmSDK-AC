@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: ShadowMapTexture2D<br/>
-/// (size = 332)
-/// (flags = 402)
+/// A 2D texture used to store shadow-map data.
 /// </summary>
 public partial class ShadowMapTexture2D : BmSDK.Engine.Texture2D, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class ShadowMapTexture2D : BmSDK.Engine.Texture2D, BmSDK.IGameObj
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// IntProperty: ShadowmapFlags
+    /// Bit-field of EShadowmapFlags.
     /// </summary>
     public unsafe int ShadowmapFlags
     {

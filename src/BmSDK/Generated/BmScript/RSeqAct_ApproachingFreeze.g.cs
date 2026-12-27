@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSeqAct_ApproachingFreeze<br/>
-/// (size = 284)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_ApproachingFreeze : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_ApproachingFreeze : BmSDK.Engine.SeqAct_Latent, BmS
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_FindFogVolumes;
-    /// <summary>
-    /// Function: FindFogVolumes
-    /// </summary>
     public unsafe virtual void FindFogVolumes()
     {
         if (__fn_FindFogVolumes?.IsValid != true) __fn_FindFogVolumes = this.FindFunction("FindFogVolumes", true);
@@ -92,9 +81,6 @@ public partial class RSeqAct_ApproachingFreeze : BmSDK.Engine.SeqAct_Latent, BmS
     }
 
     private static BmSDK.Function __fn_SetProportion;
-    /// <summary>
-    /// Function: SetProportion
-    /// </summary>
     public unsafe virtual void SetProportion(float proportion_to_set)
     {
         if (__fn_SetProportion?.IsValid != true) __fn_SetProportion = this.FindFunction("SetProportion", true);
@@ -106,9 +92,6 @@ public partial class RSeqAct_ApproachingFreeze : BmSDK.Engine.SeqAct_Latent, BmS
     }
 
     private static BmSDK.Function __fn_SetProportionByCurrentLocation;
-    /// <summary>
-    /// Function: SetProportionByCurrentLocation
-    /// </summary>
     public unsafe virtual void SetProportionByCurrentLocation()
     {
         if (__fn_SetProportionByCurrentLocation?.IsValid != true) __fn_SetProportionByCurrentLocation = this.FindFunction("SetProportionByCurrentLocation", true);
@@ -119,9 +102,6 @@ public partial class RSeqAct_ApproachingFreeze : BmSDK.Engine.SeqAct_Latent, BmS
     }
 
     private static BmSDK.FName __name_Update;
-    /// <summary>
-    /// Function: Update
-    /// </summary>
     public unsafe override bool Update(float DeltaTime)
     {
         if (__name_Update.Index == 0) __name_Update = new("Update");
@@ -132,132 +112,87 @@ public partial class RSeqAct_ApproachingFreeze : BmSDK.Engine.SeqAct_Latent, BmS
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
-    /// <summary>
-    /// BoolProperty: bInitialised
-    /// </summary>
     public unsafe bool bInitialised
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 220); }
     }
 
-    /// <summary>
-    /// BoolProperty: bOnlyIncreaseEffect
-    /// </summary>
     public unsafe bool bOnlyIncreaseEffect
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 220); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAutoShutdownWhenComplete
-    /// </summary>
     public unsafe bool bAutoShutdownWhenComplete
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 220); }
     }
 
-    /// <summary>
-    /// BoolProperty: bShutdownNow
-    /// </summary>
     public unsafe bool bShutdownNow
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 220); }
     }
 
-    /// <summary>
-    /// ObjectProperty: EffectBeginPosition
-    /// </summary>
     public unsafe BmSDK.BmGame.RDummyTarget EffectBeginPosition
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RDummyTarget>(Ptr + 224); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 224); }
     }
 
-    /// <summary>
-    /// ObjectProperty: EffectEndPosition
-    /// </summary>
     public unsafe BmSDK.BmGame.RDummyTarget EffectEndPosition
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RDummyTarget>(Ptr + 228); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 228); }
     }
 
-    /// <summary>
-    /// StructProperty: PathVector
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 PathVector
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 232);
 
-    /// <summary>
-    /// FloatProperty: fTotalPathLength
-    /// </summary>
     public unsafe float fTotalPathLength
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 244); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 244); }
     }
 
-    /// <summary>
-    /// FloatProperty: FogBeginProportion
-    /// </summary>
     public unsafe float FogBeginProportion
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 248); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 248); }
     }
 
-    /// <summary>
-    /// FloatProperty: FogEndProportion
-    /// </summary>
     public unsafe float FogEndProportion
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 252); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 252); }
     }
 
-    /// <summary>
-    /// ArrayProperty: VariableFogVolumes
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmScript.RVariableFogVolume> VariableFogVolumes
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmScript.RVariableFogVolume>>(Ptr + 256); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 256); }
     }
 
-    /// <summary>
-    /// FloatProperty: fCurrentProportionAlongPath
-    /// </summary>
     public unsafe float fCurrentProportionAlongPath
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 268); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 268); }
     }
 
-    /// <summary>
-    /// FloatProperty: fHighestProportionAlongPath
-    /// </summary>
     public unsafe float fHighestProportionAlongPath
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 272); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 272); }
     }
 
-    /// <summary>
-    /// FloatProperty: fMinProportionForVisualChange
-    /// </summary>
     public unsafe float fMinProportionForVisualChange
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 276); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 276); }
     }
 
-    /// <summary>
-    /// ObjectProperty: RPC
-    /// </summary>
     public unsafe BmSDK.BmGame.RPlayerController RPC
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPlayerController>(Ptr + 280); }

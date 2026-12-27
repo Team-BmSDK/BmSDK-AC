@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMBehaviour_Bane<br/>
-/// (size = 524)
-/// (flags = 8210)
-/// </summary>
 public partial class RBMBehaviour_Bane : BmSDK.BmGame.RBMBehaviour_Combat, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMBehaviour_Bane : BmSDK.BmGame.RBMBehaviour_Combat, BmSDK
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_OnBeginInterrupt;
-    /// <summary>
-    /// Function: OnBeginInterrupt
-    /// </summary>
     public unsafe override void OnBeginInterrupt()
     {
         if (__name_OnBeginInterrupt.Index == 0) __name_OnBeginInterrupt = new("OnBeginInterrupt");
@@ -92,9 +81,6 @@ public partial class RBMBehaviour_Bane : BmSDK.BmGame.RBMBehaviour_Combat, BmSDK
     }
 
     private static BmSDK.FName __name_GetAttackPriority;
-    /// <summary>
-    /// Function: GetAttackPriority
-    /// </summary>
     public unsafe override int GetAttackPriority(bool bForceAttack)
     {
         if (__name_GetAttackPriority.Index == 0) __name_GetAttackPriority = new("GetAttackPriority");
@@ -106,9 +92,6 @@ public partial class RBMBehaviour_Bane : BmSDK.BmGame.RBMBehaviour_Combat, BmSDK
     }
 
     private static BmSDK.Function __fn_GetAttackForTarget;
-    /// <summary>
-    /// Function: GetAttackForTarget
-    /// </summary>
     public unsafe virtual BmSDK.Class GetAttackForTarget(BmSDK.BmGame.RPawnCombat NextTarget)
     {
         if (__fn_GetAttackForTarget?.IsValid != true) __fn_GetAttackForTarget = this.FindFunction("GetAttackForTarget", true);
@@ -120,9 +103,6 @@ public partial class RBMBehaviour_Bane : BmSDK.BmGame.RBMBehaviour_Combat, BmSDK
     }
 
     private static BmSDK.Function __fn_FindNextTarget;
-    /// <summary>
-    /// Function: FindNextTarget
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RPawnVillain FindNextTarget()
     {
         if (__fn_FindNextTarget?.IsValid != true) __fn_FindNextTarget = this.FindFunction("FindNextTarget", true);
@@ -133,9 +113,6 @@ public partial class RBMBehaviour_Bane : BmSDK.BmGame.RBMBehaviour_Combat, BmSDK
     }
 
     private static BmSDK.Function __fn_UpdateVillainTargets;
-    /// <summary>
-    /// Function: UpdateVillainTargets
-    /// </summary>
     public unsafe virtual void UpdateVillainTargets()
     {
         if (__fn_UpdateVillainTargets?.IsValid != true) __fn_UpdateVillainTargets = this.FindFunction("UpdateVillainTargets", true);
@@ -146,9 +123,6 @@ public partial class RBMBehaviour_Bane : BmSDK.BmGame.RBMBehaviour_Combat, BmSDK
     }
 
     private static BmSDK.FName __name_IsCurrentCombatant;
-    /// <summary>
-    /// Function: IsCurrentCombatant
-    /// </summary>
     public unsafe override bool IsCurrentCombatant()
     {
         if (__name_IsCurrentCombatant.Index == 0) __name_IsCurrentCombatant = new("IsCurrentCombatant");
@@ -159,9 +133,6 @@ public partial class RBMBehaviour_Bane : BmSDK.BmGame.RBMBehaviour_Combat, BmSDK
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -173,9 +144,6 @@ public partial class RBMBehaviour_Bane : BmSDK.BmGame.RBMBehaviour_Combat, BmSDK
     }
 
     private static BmSDK.FName __name_OnDeactivate;
-    /// <summary>
-    /// Function: OnDeactivate
-    /// </summary>
     public unsafe override void OnDeactivate()
     {
         if (__name_OnDeactivate.Index == 0) __name_OnDeactivate = new("OnDeactivate");
@@ -186,9 +154,6 @@ public partial class RBMBehaviour_Bane : BmSDK.BmGame.RBMBehaviour_Combat, BmSDK
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -198,72 +163,48 @@ public partial class RBMBehaviour_Bane : BmSDK.BmGame.RBMBehaviour_Combat, BmSDK
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: Bane
-    /// </summary>
     public unsafe BmSDK.BmScript.RPawnVillainBane Bane
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RPawnVillainBane>(Ptr + 496); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 496); }
     }
 
-    /// <summary>
-    /// ObjectProperty: GRI
-    /// </summary>
     public unsafe BmSDK.BmGame.RGameRI GRI
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RGameRI>(Ptr + 500); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 500); }
     }
 
-    /// <summary>
-    /// ObjectProperty: TargetVillain
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnVillain TargetVillain
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnVillain>(Ptr + 504); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 504); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCanDoShockwave
-    /// </summary>
     public unsafe bool bCanDoShockwave
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 508) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 508); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 508); }
     }
 
-    /// <summary>
-    /// BoolProperty: bFirstAttack
-    /// </summary>
     public unsafe bool bFirstAttack
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 508) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 508); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 508); }
     }
 
-    /// <summary>
-    /// FloatProperty: LastChargeTime
-    /// </summary>
     public unsafe float LastChargeTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 512); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 512); }
     }
 
-    /// <summary>
-    /// FloatProperty: LastShockwaveTime
-    /// </summary>
     public unsafe float LastShockwaveTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 516); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 516); }
     }
 
-    /// <summary>
-    /// FloatProperty: UpdateTargetTimer
-    /// </summary>
     public unsafe float UpdateTargetTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 520); }

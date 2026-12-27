@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSeqEvent_FreezeOpenBackScreen<br/>
-/// (size = 228)
-/// (flags = 18)
-/// </summary>
 public partial class RSeqEvent_FreezeOpenBackScreen : BmSDK.BmGame.RSeqEvent_CustomBackscreenRequested, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqEvent_FreezeOpenBackScreen : BmSDK.BmGame.RSeqEvent_Cus
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetAvailability;
-    /// <summary>
-    /// Function: GetAvailability
-    /// </summary>
     public unsafe override BmSDK.BmGame.RSeqEvent_CustomBackscreenRequested.BackscreenAvailability GetAvailability()
     {
         if (__name_GetAvailability.Index == 0) __name_GetAvailability = new("GetAvailability");
@@ -92,9 +81,6 @@ public partial class RSeqEvent_FreezeOpenBackScreen : BmSDK.BmGame.RSeqEvent_Cus
     }
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);

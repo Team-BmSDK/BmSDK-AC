@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: ParticleModuleLocationPrimitiveSphere<br/>
-/// (size = 144)
-/// (flags = 142610578)
+/// Location primitive spawning within a Sphere.
 /// </summary>
 public partial class ParticleModuleLocationPrimitiveSphere : BmSDK.Engine.ParticleModuleLocationPrimitiveBase, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class ParticleModuleLocationPrimitiveSphere : BmSDK.Engine.Partic
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: StartRadius
+    /// The radius of the sphere. Retrieved using EmitterTime.
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat StartRadius
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 116);

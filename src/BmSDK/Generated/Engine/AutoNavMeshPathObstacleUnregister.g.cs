@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: AutoNavMeshPathObstacleUnregister<br/>
-/// (size = 52)
-/// (flags = 134217874)
+/// this object's sole purpose is to bind the lifetime of itself with that of a pathobstacle.. such that when this object is garbage collected the path obstacle is unregistered. Only the object implementing Interface_navMeshpathObstacle should reference this, so that the lifetime of this object is direclty coupled with that object
 /// </summary>
 public partial class AutoNavMeshPathObstacleUnregister : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -78,9 +73,6 @@ public partial class AutoNavMeshPathObstacleUnregister : BmSDK.GameObject, BmSDK
         where TComponent : class, Framework.IScriptComponent<AutoNavMeshPathObstacleUnregister>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// InterfaceProperty: PathObstacleRef
-    /// </summary>
     public unsafe BmSDK.Engine.Interface_NavMeshPathObstacle PathObstacleRef
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Interface_NavMeshPathObstacle>(Ptr + 44); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAddContentCharacter<br/>
-/// (size = 52)
-/// (flags = 18)
-/// </summary>
 public partial class RAddContentCharacter : BmSDK.BmGame.RAdditionalContent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class RAddContentCharacter : BmSDK.BmGame.RAdditionalContent, BmS
         where TComponent : class, Framework.IScriptComponent<RAddContentCharacter>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// BoolProperty: BoolTest
-    /// </summary>
     public unsafe bool BoolTest
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48) & 1) != 0; }

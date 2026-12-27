@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: AkEvent<br/>
-/// (size = 60)
-/// (flags = 134217874)
-/// </summary>
 public partial class AkEvent : BmSDK.Engine.AkAssetPrep, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: AnimMetaData<br/>
-/// (size = 44)
-/// (flags = 134230163)
+/// Definition of AnimMetaData class
+/// <br/>Warning: those are not instanced per AnimNodeSequence, they are solely attached to an AnimSequence. Therefore they can be affecting multiple nodes at the same time!
 /// </summary>
 public partial class AnimMetaData : BmSDK.GameObject, BmSDK.IGameObject
 {

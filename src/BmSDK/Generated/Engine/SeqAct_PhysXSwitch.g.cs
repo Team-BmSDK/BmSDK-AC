@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqAct_PhysXSwitch<br/>
-/// (size = 204)
-/// (flags = 134226066)
-/// </summary>
 public partial class SeqAct_PhysXSwitch : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

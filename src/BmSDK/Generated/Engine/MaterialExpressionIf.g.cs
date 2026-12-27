@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionIf<br/>
-/// (size = 232)
-/// (flags = 134226066)
-/// </summary>
 public partial class MaterialExpressionIf : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,33 +70,18 @@ public partial class MaterialExpressionIf : BmSDK.Engine.MaterialExpression, BmS
         where TComponent : class, Framework.IScriptComponent<MaterialExpressionIf>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: A
-    /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput A
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 92);
 
-    /// <summary>
-    /// StructProperty: B
-    /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput B
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 120);
 
-    /// <summary>
-    /// StructProperty: AGreaterThanB
-    /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput AGreaterThanB
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 148);
 
-    /// <summary>
-    /// StructProperty: AEqualsB
-    /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput AEqualsB
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 176);
 
-    /// <summary>
-    /// StructProperty: ALessThanB
-    /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput ALessThanB
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 204);
 }

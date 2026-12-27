@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RJokerBombTeeth<br/>
-/// (size = 436)
-/// (flags = 142606482)
-/// </summary>
 public partial class RJokerBombTeeth : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RJokerBombTeeth : BmSDK.Engine.Actor, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_EarlyDeath;
-    /// <summary>
-    /// Function: EarlyDeath
-    /// </summary>
     public unsafe virtual void EarlyDeath()
     {
         if (__name_EarlyDeath.Index == 0) __name_EarlyDeath = new("EarlyDeath");
@@ -92,9 +81,6 @@ public partial class RJokerBombTeeth : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_WillCollideWithMovement;
-    /// <summary>
-    /// Function: WillCollideWithMovement
-    /// </summary>
     public unsafe virtual bool WillCollideWithMovement(System.Numerics.Vector3 Mov)
     {
         if (__fn_WillCollideWithMovement?.IsValid != true) __fn_WillCollideWithMovement = this.FindFunction("WillCollideWithMovement", true);
@@ -113,9 +99,6 @@ public partial class RJokerBombTeeth : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetFloorZ;
-    /// <summary>
-    /// Function: GetFloorZ
-    /// </summary>
     public unsafe virtual float GetFloorZ(System.Numerics.Vector3 MovPos)
     {
         if (__fn_GetFloorZ?.IsValid != true) __fn_GetFloorZ = this.FindFunction("GetFloorZ", true);
@@ -133,18 +116,12 @@ public partial class RJokerBombTeeth : BmSDK.Engine.Actor, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 12);
     }
 
-    /// <summary>
-    /// BoolProperty: bExploded
-    /// </summary>
     public unsafe bool bExploded
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 428); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Thrower
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMPawnAI Thrower
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMPawnAI>(Ptr + 432); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RFreezeTakeDownStage_TunnelGrateGrab<br/>
-/// (size = 1100)
-/// (flags = 8388626)
-/// </summary>
 public partial class RFreezeTakeDownStage_TunnelGrateGrab : BmSDK.BmScript.RFreezeTakeDownStage, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RFreezeTakeDownStage_TunnelGrateGrab : BmSDK.BmScript.RFree
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_FinishAttackVictim;
-    /// <summary>
-    /// Function: FinishAttackVictim
-    /// </summary>
     public unsafe override bool FinishAttackVictim()
     {
         if (__name_FinishAttackVictim.Index == 0) __name_FinishAttackVictim = new("FinishAttackVictim");
@@ -92,9 +81,6 @@ public partial class RFreezeTakeDownStage_TunnelGrateGrab : BmSDK.BmScript.RFree
     }
 
     private static BmSDK.FName __name_GetStageAnim;
-    /// <summary>
-    /// Function: GetStageAnim
-    /// </summary>
     public unsafe override int GetStageAnim()
     {
         if (__name_GetStageAnim.Index == 0) __name_GetStageAnim = new("GetStageAnim");
@@ -105,9 +91,6 @@ public partial class RFreezeTakeDownStage_TunnelGrateGrab : BmSDK.BmScript.RFree
     }
 
     private static BmSDK.Function __fn_AttackingFromFront;
-    /// <summary>
-    /// Function: AttackingFromFront
-    /// </summary>
     public unsafe virtual bool AttackingFromFront()
     {
         if (__fn_AttackingFromFront?.IsValid != true) __fn_AttackingFromFront = this.FindFunction("AttackingFromFront", true);
@@ -118,9 +101,6 @@ public partial class RFreezeTakeDownStage_TunnelGrateGrab : BmSDK.BmScript.RFree
     }
 
     private static BmSDK.FName __name_Begin;
-    /// <summary>
-    /// Function: Begin
-    /// </summary>
     public unsafe override void Begin()
     {
         if (__name_Begin.Index == 0) __name_Begin = new("Begin");
@@ -131,9 +111,6 @@ public partial class RFreezeTakeDownStage_TunnelGrateGrab : BmSDK.BmScript.RFree
     }
 
     private static BmSDK.FName __name_GetReferencePosition;
-    /// <summary>
-    /// Function: GetReferencePosition
-    /// </summary>
     public unsafe override void GetReferencePosition(out System.Numerics.Vector3 ReferencePosition, out BmSDK.Rotator ReferenceRotation)
     {
         if (__name_GetReferencePosition.Index == 0) __name_GetReferencePosition = new("GetReferencePosition");
@@ -145,18 +122,12 @@ public partial class RFreezeTakeDownStage_TunnelGrateGrab : BmSDK.BmScript.RFree
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bHasCheckedDirection
-    /// </summary>
     public unsafe bool bHasCheckedDirection
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1096) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1096); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1096); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDirectionIsFront
-    /// </summary>
     public unsafe bool bDirectionIsFront
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1096) & 2) != 0; }

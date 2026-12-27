@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMBehaviour_PDLCHarley<br/>
-/// (size = 500)
-/// (flags = 8210)
-/// </summary>
 public partial class RBMBehaviour_PDLCHarley : BmSDK.BmGame.RBMBehaviour_Combat, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMBehaviour_PDLCHarley : BmSDK.BmGame.RBMBehaviour_Combat,
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RBMBehaviour_PDLCHarley : BmSDK.BmGame.RBMBehaviour_Combat,
     }
 
     private static BmSDK.FName __name_DoVisionChecks;
-    /// <summary>
-    /// Function: DoVisionChecks
-    /// </summary>
     public unsafe virtual bool DoVisionChecks()
     {
         if (__name_DoVisionChecks.Index == 0) __name_DoVisionChecks = new("DoVisionChecks");
@@ -105,9 +91,6 @@ public partial class RBMBehaviour_PDLCHarley : BmSDK.BmGame.RBMBehaviour_Combat,
     }
 
     private static BmSDK.FName __name_IsCurrentCombatant;
-    /// <summary>
-    /// Function: IsCurrentCombatant
-    /// </summary>
     public unsafe override bool IsCurrentCombatant()
     {
         if (__name_IsCurrentCombatant.Index == 0) __name_IsCurrentCombatant = new("IsCurrentCombatant");
@@ -118,9 +101,6 @@ public partial class RBMBehaviour_PDLCHarley : BmSDK.BmGame.RBMBehaviour_Combat,
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -132,9 +112,6 @@ public partial class RBMBehaviour_PDLCHarley : BmSDK.BmGame.RBMBehaviour_Combat,
     }
 
     private static BmSDK.FName __name_Attack;
-    /// <summary>
-    /// Function: Attack
-    /// </summary>
     public unsafe virtual void Attack()
     {
         if (__name_Attack.Index == 0) __name_Attack = new("Attack");
@@ -144,9 +121,6 @@ public partial class RBMBehaviour_PDLCHarley : BmSDK.BmGame.RBMBehaviour_Combat,
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bDoneAttack
-    /// </summary>
     public unsafe bool bDoneAttack
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 496) & 1) != 0; }

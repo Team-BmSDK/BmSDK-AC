@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.OnlineSubsystemPC;
 
-/// <summary>
-/// Class: _OnlineSubsystemPC<br/>
-/// (size = 744)
-/// (flags = 132)
-/// </summary>
 public partial class _OnlineSubsystemPC : BmSDK.IpDrv.OnlineSubsystemCommonImpl, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

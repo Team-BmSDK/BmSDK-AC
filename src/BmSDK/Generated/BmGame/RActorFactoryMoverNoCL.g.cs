@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RActorFactoryMoverNoCL<br/>
-/// (size = 116)
-/// (flags = 134230166)
-/// </summary>
 public partial class RActorFactoryMoverNoCL : BmSDK.Engine.ActorFactoryMover, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

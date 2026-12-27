@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBatclawPipeCover<br/>
-/// (size = 460)
-/// (flags = 8389138)
-/// </summary>
 public partial class RBatclawPipeCover : BmSDK.BmGame.RBatclawPipeCoverBase, BmSDK.BmGame.RRemovableInterface, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBatclawPipeCover : BmSDK.BmGame.RBatclawPipeCoverBase, BmS
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_SuperEasy;
-    /// <summary>
-    /// Function: SuperEasy
-    /// </summary>
     public unsafe virtual bool SuperEasy()
     {
         if (__name_SuperEasy.Index == 0) __name_SuperEasy = new("SuperEasy");
@@ -92,9 +81,6 @@ public partial class RBatclawPipeCover : BmSDK.BmGame.RBatclawPipeCoverBase, BmS
     }
 
     private static BmSDK.FName __name_UnlinkToActor;
-    /// <summary>
-    /// Function: UnlinkToActor
-    /// </summary>
     public unsafe override bool UnlinkToActor(BmSDK.Engine.Actor LinkTarget)
     {
         if (__name_UnlinkToActor.Index == 0) __name_UnlinkToActor = new("UnlinkToActor");
@@ -106,9 +92,6 @@ public partial class RBatclawPipeCover : BmSDK.BmGame.RBatclawPipeCoverBase, BmS
     }
 
     private static BmSDK.FName __name_LinkToActor;
-    /// <summary>
-    /// Function: LinkToActor
-    /// </summary>
     public unsafe override bool LinkToActor(BmSDK.Engine.Actor LinkTarget)
     {
         if (__name_LinkToActor.Index == 0) __name_LinkToActor = new("LinkToActor");
@@ -120,9 +103,6 @@ public partial class RBatclawPipeCover : BmSDK.BmGame.RBatclawPipeCoverBase, BmS
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -134,9 +114,6 @@ public partial class RBatclawPipeCover : BmSDK.BmGame.RBatclawPipeCoverBase, BmS
     }
 
     private static BmSDK.Function __fn_GetHarpoonTargetLocation;
-    /// <summary>
-    /// Function: GetHarpoonTargetLocation
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetHarpoonTargetLocation()
     {
         if (__fn_GetHarpoonTargetLocation?.IsValid != true) __fn_GetHarpoonTargetLocation = this.FindFunction("GetHarpoonTargetLocation", true);
@@ -147,9 +124,6 @@ public partial class RBatclawPipeCover : BmSDK.BmGame.RBatclawPipeCoverBase, BmS
     }
 
     private static BmSDK.Function __fn_IsHarpoonable;
-    /// <summary>
-    /// Function: IsHarpoonable
-    /// </summary>
     public unsafe virtual bool IsHarpoonable(BmSDK.BmGame.RHarpoonGun HarpoonGun)
     {
         if (__fn_IsHarpoonable?.IsValid != true) __fn_IsHarpoonable = this.FindFunction("IsHarpoonable", true);
@@ -161,9 +135,6 @@ public partial class RBatclawPipeCover : BmSDK.BmGame.RBatclawPipeCoverBase, BmS
     }
 
     private static BmSDK.Function __fn_GetBatClawImpactSound;
-    /// <summary>
-    /// Function: GetBatClawImpactSound
-    /// </summary>
     public unsafe virtual BmSDK.Engine.AkEvent GetBatClawImpactSound()
     {
         if (__fn_GetBatClawImpactSound?.IsValid != true) __fn_GetBatClawImpactSound = this.FindFunction("GetBatClawImpactSound", true);
@@ -174,9 +145,6 @@ public partial class RBatclawPipeCover : BmSDK.BmGame.RBatclawPipeCoverBase, BmS
     }
 
     private static BmSDK.Function __fn_StartRemoveAttempt;
-    /// <summary>
-    /// Function: StartRemoveAttempt
-    /// </summary>
     public unsafe virtual void StartRemoveAttempt(BmSDK.Engine.Pawn AttemptingPawn, System.Numerics.Vector3 HitLocation)
     {
         if (__fn_StartRemoveAttempt?.IsValid != true) __fn_StartRemoveAttempt = this.FindFunction("StartRemoveAttempt", true);
@@ -189,9 +157,6 @@ public partial class RBatclawPipeCover : BmSDK.BmGame.RBatclawPipeCoverBase, BmS
     }
 
     private static BmSDK.FName __name_FailedToRemove;
-    /// <summary>
-    /// Function: FailedToRemove
-    /// </summary>
     public unsafe virtual void FailedToRemove(BmSDK.Engine.Pawn AttemptingPawn)
     {
         if (__name_FailedToRemove.Index == 0) __name_FailedToRemove = new("FailedToRemove");
@@ -203,9 +168,6 @@ public partial class RBatclawPipeCover : BmSDK.BmGame.RBatclawPipeCoverBase, BmS
     }
 
     private static BmSDK.Function __fn_AnimTimeout;
-    /// <summary>
-    /// Function: AnimTimeout
-    /// </summary>
     public unsafe virtual void AnimTimeout()
     {
         if (__fn_AnimTimeout?.IsValid != true) __fn_AnimTimeout = this.FindFunction("AnimTimeout", true);
@@ -216,9 +178,6 @@ public partial class RBatclawPipeCover : BmSDK.BmGame.RBatclawPipeCoverBase, BmS
     }
 
     private static BmSDK.Function __fn_LightOn;
-    /// <summary>
-    /// Function: LightOn
-    /// </summary>
     public unsafe virtual void LightOn()
     {
         if (__fn_LightOn?.IsValid != true) __fn_LightOn = this.FindFunction("LightOn", true);
@@ -229,9 +188,6 @@ public partial class RBatclawPipeCover : BmSDK.BmGame.RBatclawPipeCoverBase, BmS
     }
 
     private static BmSDK.FName __name_Remove;
-    /// <summary>
-    /// Function: Remove
-    /// </summary>
     public unsafe virtual void Remove(BmSDK.Engine.Pawn AttemptingPawn)
     {
         if (__name_Remove.Index == 0) __name_Remove = new("Remove");
@@ -243,9 +199,6 @@ public partial class RBatclawPipeCover : BmSDK.BmGame.RBatclawPipeCoverBase, BmS
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -255,45 +208,30 @@ public partial class RBatclawPipeCover : BmSDK.BmGame.RBatclawPipeCoverBase, BmS
         return;
     }
 
-    /// <summary>
-    /// ComponentProperty: Interactions
-    /// </summary>
     public unsafe BmSDK.Engine.RInteractionComponent Interactions
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RInteractionComponent>(Ptr + 444); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 444); }
     }
 
-    /// <summary>
-    /// ComponentProperty: LightEnvironment
-    /// </summary>
     public unsafe BmSDK.Engine.DynamicLightEnvironmentComponent LightEnvironment
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.DynamicLightEnvironmentComponent>(Ptr + 448); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 448); }
     }
 
-    /// <summary>
-    /// BoolProperty: bOpen90
-    /// </summary>
     public unsafe bool bOpen90
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 452) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 452); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 452); }
     }
 
-    /// <summary>
-    /// BoolProperty: bOpen
-    /// </summary>
     public unsafe bool bOpen
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 452) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 452); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 452); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ConnectedTrophy
-    /// </summary>
     public unsafe BmSDK.BmGame.RPickup_Riddler ConnectedTrophy
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPickup_Riddler>(Ptr + 456); }

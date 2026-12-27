@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RNwStealthTakeDownStage_VentAttack<br/>
-/// (size = 1052)
-/// (flags = 8388626)
-/// </summary>
 public partial class RNwStealthTakeDownStage_VentAttack : BmSDK.BmGame.RStealthTakeDownStage_VentAttack, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

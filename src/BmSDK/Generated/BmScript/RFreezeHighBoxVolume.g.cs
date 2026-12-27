@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RFreezeHighBoxVolume<br/>
-/// (size = 480)
-/// (flags = 8389138)
-/// </summary>
 public partial class RFreezeHighBoxVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RFreezeHighBoxVolume : BmSDK.Engine.Volume, BmSDK.IGameObje
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_UnTouch;
-    /// <summary>
-    /// Function: UnTouch
-    /// </summary>
     public unsafe override void UnTouch(BmSDK.Engine.Actor Other)
     {
         if (__name_UnTouch.Index == 0) __name_UnTouch = new("UnTouch");
@@ -93,9 +82,6 @@ public partial class RFreezeHighBoxVolume : BmSDK.Engine.Volume, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_Touch;
-    /// <summary>
-    /// Function: Touch
-    /// </summary>
     public unsafe override void Touch(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
         if (__name_Touch.Index == 0) __name_Touch = new("Touch");
@@ -110,9 +96,6 @@ public partial class RFreezeHighBoxVolume : BmSDK.Engine.Volume, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_GetFreezePawn;
-    /// <summary>
-    /// Function: GetFreezePawn
-    /// </summary>
     public unsafe virtual BmSDK.BmScript.RPawnVillainFreeze GetFreezePawn()
     {
         if (__fn_GetFreezePawn?.IsValid != true) __fn_GetFreezePawn = this.FindFunction("GetFreezePawn", true);
@@ -122,18 +105,12 @@ public partial class RFreezeHighBoxVolume : BmSDK.Engine.Volume, BmSDK.IGameObje
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RPawnVillainFreeze>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// ObjectProperty: CachedFreezePawn
-    /// </summary>
     public unsafe BmSDK.BmScript.RPawnVillainFreeze CachedFreezePawn
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RPawnVillainFreeze>(Ptr + 472); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 472); }
     }
 
-    /// <summary>
-    /// BoolProperty: BatmanIsInVolume
-    /// </summary>
     public unsafe bool BatmanIsInVolume
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 476) & 1) != 0; }

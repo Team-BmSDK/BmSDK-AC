@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSeqAct_CrackIce<br/>
-/// (size = 212)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_CrackIce : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_CrackIce : BmSDK.Engine.SequenceAction, BmSDK.IGame
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RSeqAct_CrackIce : BmSDK.Engine.SequenceAction, BmSDK.IGame
     }
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -105,9 +91,6 @@ public partial class RSeqAct_CrackIce : BmSDK.Engine.SequenceAction, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_BreakTile;
-    /// <summary>
-    /// Function: BreakTile
-    /// </summary>
     public unsafe virtual void BreakTile()
     {
         if (__fn_BreakTile?.IsValid != true) __fn_BreakTile = this.FindFunction("BreakTile", true);
@@ -118,9 +101,6 @@ public partial class RSeqAct_CrackIce : BmSDK.Engine.SequenceAction, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_CrackTile;
-    /// <summary>
-    /// Function: CrackTile
-    /// </summary>
     public unsafe virtual void CrackTile()
     {
         if (__fn_CrackTile?.IsValid != true) __fn_CrackTile = this.FindFunction("CrackTile", true);
@@ -130,18 +110,12 @@ public partial class RSeqAct_CrackIce : BmSDK.Engine.SequenceAction, BmSDK.IGame
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: Ice
-    /// </summary>
     public unsafe BmSDK.BmScript.RWeakIce Ice
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RWeakIce>(Ptr + 204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// ObjectProperty: CrackPoint
-    /// </summary>
     public unsafe BmSDK.Engine.Actor CrackPoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 208); }

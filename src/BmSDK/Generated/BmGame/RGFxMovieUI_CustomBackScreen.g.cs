@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RGFxMovieUI_CustomBackScreen<br/>
-/// (size = 660)
-/// (flags = 18)
-/// </summary>
 public partial class RGFxMovieUI_CustomBackScreen : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RGFxMovieUI_CustomBackScreen : BmSDK.BmGame.RGFxMovieUI, Bm
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_ForceFocus;
-    /// <summary>
-    /// Function: ForceFocus
-    /// </summary>
     public unsafe virtual void ForceFocus(bool GiveFocus)
     {
         if (__fn_ForceFocus?.IsValid != true) __fn_ForceFocus = this.FindFunction("ForceFocus", true);
@@ -93,9 +82,6 @@ public partial class RGFxMovieUI_CustomBackScreen : BmSDK.BmGame.RGFxMovieUI, Bm
     }
 
     private static BmSDK.FName __name_Init;
-    /// <summary>
-    /// Function: Init
-    /// </summary>
     public unsafe override void Init(BmSDK.Engine.LocalPlayer LocPlay = default)
     {
         if (__name_Init.Index == 0) __name_Init = new("Init");
@@ -107,9 +93,6 @@ public partial class RGFxMovieUI_CustomBackScreen : BmSDK.BmGame.RGFxMovieUI, Bm
     }
 
     private static BmSDK.FName __name_OnStart;
-    /// <summary>
-    /// Function: OnStart
-    /// </summary>
     public unsafe virtual void OnStart()
     {
         if (__name_OnStart.Index == 0) __name_OnStart = new("OnStart");
@@ -120,9 +103,6 @@ public partial class RGFxMovieUI_CustomBackScreen : BmSDK.BmGame.RGFxMovieUI, Bm
     }
 
     private static BmSDK.FName __name_OnBack;
-    /// <summary>
-    /// Function: OnBack
-    /// </summary>
     public unsafe override void OnBack()
     {
         if (__name_OnBack.Index == 0) __name_OnBack = new("OnBack");
@@ -133,9 +113,6 @@ public partial class RGFxMovieUI_CustomBackScreen : BmSDK.BmGame.RGFxMovieUI, Bm
     }
 
     private static BmSDK.Function __fn_FlashCallsCloseScreen;
-    /// <summary>
-    /// Function: FlashCallsCloseScreen
-    /// </summary>
     public unsafe virtual void FlashCallsCloseScreen()
     {
         if (__fn_FlashCallsCloseScreen?.IsValid != true) __fn_FlashCallsCloseScreen = this.FindFunction("FlashCallsCloseScreen", true);

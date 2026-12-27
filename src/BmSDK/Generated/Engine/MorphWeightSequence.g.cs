@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MorphWeightSequence<br/>
-/// (size = 44)
-/// (flags = 134217874)
-/// </summary>
 public partial class MorphWeightSequence : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

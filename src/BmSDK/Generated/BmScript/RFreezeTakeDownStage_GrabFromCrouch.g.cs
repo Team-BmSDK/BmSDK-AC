@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RFreezeTakeDownStage_GrabFromCrouch<br/>
-/// (size = 1096)
-/// (flags = 8388626)
-/// </summary>
 public partial class RFreezeTakeDownStage_GrabFromCrouch : BmSDK.BmScript.RFreezeTakeDownStage, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RFreezeTakeDownStage_GrabFromCrouch : BmSDK.BmScript.RFreez
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_FinishAttackVictim;
-    /// <summary>
-    /// Function: FinishAttackVictim
-    /// </summary>
     public unsafe override bool FinishAttackVictim()
     {
         if (__name_FinishAttackVictim.Index == 0) __name_FinishAttackVictim = new("FinishAttackVictim");
@@ -92,9 +81,6 @@ public partial class RFreezeTakeDownStage_GrabFromCrouch : BmSDK.BmScript.RFreez
     }
 
     private static BmSDK.FName __name_CanAimGrapple;
-    /// <summary>
-    /// Function: CanAimGrapple
-    /// </summary>
     public unsafe override bool CanAimGrapple()
     {
         if (__name_CanAimGrapple.Index == 0) __name_CanAimGrapple = new("CanAimGrapple");
@@ -105,9 +91,6 @@ public partial class RFreezeTakeDownStage_GrabFromCrouch : BmSDK.BmScript.RFreez
     }
 
     private static BmSDK.FName __name_OverrideChosenAnim;
-    /// <summary>
-    /// Function: OverrideChosenAnim
-    /// </summary>
     public unsafe override void OverrideChosenAnim(out int Anim)
     {
         if (__name_OverrideChosenAnim.Index == 0) __name_OverrideChosenAnim = new("OverrideChosenAnim");
@@ -119,9 +102,6 @@ public partial class RFreezeTakeDownStage_GrabFromCrouch : BmSDK.BmScript.RFreez
     }
 
     private static BmSDK.FName __name_ShouldForceSafeCamera;
-    /// <summary>
-    /// Function: ShouldForceSafeCamera
-    /// </summary>
     public unsafe override bool ShouldForceSafeCamera()
     {
         if (__name_ShouldForceSafeCamera.Index == 0) __name_ShouldForceSafeCamera = new("ShouldForceSafeCamera");
@@ -132,9 +112,6 @@ public partial class RFreezeTakeDownStage_GrabFromCrouch : BmSDK.BmScript.RFreez
     }
 
     private static BmSDK.FName __name_End;
-    /// <summary>
-    /// Function: End
-    /// </summary>
     public unsafe override void End(bool bLastStage = default)
     {
         if (__name_End.Index == 0) __name_End = new("End");
@@ -146,9 +123,6 @@ public partial class RFreezeTakeDownStage_GrabFromCrouch : BmSDK.BmScript.RFreez
     }
 
     private static BmSDK.FName __name_Begin;
-    /// <summary>
-    /// Function: Begin
-    /// </summary>
     public unsafe override void Begin()
     {
         if (__name_Begin.Index == 0) __name_Begin = new("Begin");
@@ -159,9 +133,6 @@ public partial class RFreezeTakeDownStage_GrabFromCrouch : BmSDK.BmScript.RFreez
     }
 
     private static BmSDK.FName __name_GetReferencePosition;
-    /// <summary>
-    /// Function: GetReferencePosition
-    /// </summary>
     public unsafe override void GetReferencePosition(out System.Numerics.Vector3 ReferencePosition, out BmSDK.Rotator ReferenceRotation)
     {
         if (__name_GetReferencePosition.Index == 0) __name_GetReferencePosition = new("GetReferencePosition");
@@ -174,9 +145,6 @@ public partial class RFreezeTakeDownStage_GrabFromCrouch : BmSDK.BmScript.RFreez
     }
 
     private static BmSDK.FName __name_GetStageAnim;
-    /// <summary>
-    /// Function: GetStageAnim
-    /// </summary>
     public unsafe override int GetStageAnim()
     {
         if (__name_GetStageAnim.Index == 0) __name_GetStageAnim = new("GetStageAnim");

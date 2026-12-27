@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBatDistract<br/>
-/// (size = 1304)
-/// (flags = 8388658)
-/// </summary>
 public partial class RBatDistract : BmSDK.BmScript.RBatarangBm, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBatDistract : BmSDK.BmScript.RBatarangBm, BmSDK.IGameObjec
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_AttachToHand;
-    /// <summary>
-    /// Function: AttachToHand
-    /// </summary>
     public unsafe override void AttachToHand(BmSDK.FName CustomBone = default)
     {
         if (__name_AttachToHand.Index == 0) __name_AttachToHand = new("AttachToHand");
@@ -93,9 +82,6 @@ public partial class RBatDistract : BmSDK.BmScript.RBatarangBm, BmSDK.IGameObjec
     }
 
     private static BmSDK.FName __name_FireGadgetCombat;
-    /// <summary>
-    /// Function: FireGadgetCombat
-    /// </summary>
     public unsafe override bool FireGadgetCombat()
     {
         if (__name_FireGadgetCombat.Index == 0) __name_FireGadgetCombat = new("FireGadgetCombat");
@@ -106,9 +92,6 @@ public partial class RBatDistract : BmSDK.BmScript.RBatarangBm, BmSDK.IGameObjec
     }
 
     private static BmSDK.FName __name_DisplayTutorial;
-    /// <summary>
-    /// Function: DisplayTutorial
-    /// </summary>
     public unsafe override bool DisplayTutorial()
     {
         if (__name_DisplayTutorial.Index == 0) __name_DisplayTutorial = new("DisplayTutorial");
@@ -119,9 +102,6 @@ public partial class RBatDistract : BmSDK.BmScript.RBatarangBm, BmSDK.IGameObjec
     }
 
     private static BmSDK.FName __name_GetTutorialText;
-    /// <summary>
-    /// Function: GetTutorialText
-    /// </summary>
     public unsafe override BmSDK.FString GetTutorialText()
     {
         if (__name_GetTutorialText.Index == 0) __name_GetTutorialText = new("GetTutorialText");
@@ -132,9 +112,6 @@ public partial class RBatDistract : BmSDK.BmScript.RBatarangBm, BmSDK.IGameObjec
     }
 
     private static BmSDK.FName __name_OnRoomChange;
-    /// <summary>
-    /// Function: OnRoomChange
-    /// </summary>
     public unsafe override void OnRoomChange()
     {
         if (__name_OnRoomChange.Index == 0) __name_OnRoomChange = new("OnRoomChange");
@@ -145,9 +122,6 @@ public partial class RBatDistract : BmSDK.BmScript.RBatarangBm, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_DrawTargets;
-    /// <summary>
-    /// Function: DrawTargets
-    /// </summary>
     public unsafe virtual void DrawTargets(BmSDK.Engine.HUD H)
     {
         if (__fn_DrawTargets?.IsValid != true) __fn_DrawTargets = this.FindFunction("DrawTargets", true);
@@ -159,9 +133,6 @@ public partial class RBatDistract : BmSDK.BmScript.RBatarangBm, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_GetPromptName;
-    /// <summary>
-    /// Function: GetPromptName
-    /// </summary>
     public unsafe static BmSDK.FName GetPromptName()
     {
         if (__fn_GetPromptName?.IsValid != true) __fn_GetPromptName = StaticClass().DefaultObject.FindFunction("GetPromptName", true);
@@ -172,9 +143,6 @@ public partial class RBatDistract : BmSDK.BmScript.RBatarangBm, BmSDK.IGameObjec
     }
 
     private static BmSDK.FName __name_ThrowBatarangHand;
-    /// <summary>
-    /// Function: ThrowBatarangHand
-    /// </summary>
     public unsafe override void ThrowBatarangHand(BmSDK.FName LaunchBone)
     {
         if (__name_ThrowBatarangHand.Index == 0) __name_ThrowBatarangHand = new("ThrowBatarangHand");
@@ -186,9 +154,6 @@ public partial class RBatDistract : BmSDK.BmScript.RBatarangBm, BmSDK.IGameObjec
     }
 
     private static BmSDK.FName __name_UpgradeGadget;
-    /// <summary>
-    /// Function: UpgradeGadget
-    /// </summary>
     public unsafe override void UpgradeGadget(int NewUpgradeLevel)
     {
         if (__name_UpgradeGadget.Index == 0) __name_UpgradeGadget = new("UpgradeGadget");
@@ -200,9 +165,6 @@ public partial class RBatDistract : BmSDK.BmScript.RBatarangBm, BmSDK.IGameObjec
     }
 
     private static BmSDK.FName __name_CanThrowGadget;
-    /// <summary>
-    /// Function: CanThrowGadget
-    /// </summary>
     public unsafe override bool CanThrowGadget()
     {
         if (__name_CanThrowGadget.Index == 0) __name_CanThrowGadget = new("CanThrowGadget");
@@ -213,9 +175,6 @@ public partial class RBatDistract : BmSDK.BmScript.RBatarangBm, BmSDK.IGameObjec
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -225,27 +184,18 @@ public partial class RBatDistract : BmSDK.BmScript.RBatarangBm, BmSDK.IGameObjec
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bDetonatable
-    /// </summary>
     public unsafe bool bDetonatable
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1292) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1292); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1292); }
     }
 
-    /// <summary>
-    /// ObjectProperty: DetonateTargets
-    /// </summary>
     public unsafe BmSDK.Engine.RInteractionClass DetonateTargets
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RInteractionClass>(Ptr + 1296); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1296); }
     }
 
-    /// <summary>
-    /// ObjectProperty: SonicBatarangClass
-    /// </summary>
     public unsafe BmSDK.Engine.RInteractionClass SonicBatarangClass
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RInteractionClass>(Ptr + 1300); }

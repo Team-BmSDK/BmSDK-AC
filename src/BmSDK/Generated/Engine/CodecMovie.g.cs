@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: CodecMovie<br/>
-/// (size = 48)
-/// (flags = 134217883)
-/// </summary>
 public partial class CodecMovie : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,7 +66,7 @@ public partial class CodecMovie : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// FloatProperty: PlaybackDuration
+    /// Cached script accessible playback duration of movie.
     /// </summary>
     public unsafe float PlaybackDuration
     {

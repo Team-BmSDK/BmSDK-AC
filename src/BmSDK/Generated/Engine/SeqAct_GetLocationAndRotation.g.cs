@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqAct_GetLocationAndRotation<br/>
-/// (size = 248)
-/// (flags = 134226066)
-/// </summary>
 public partial class SeqAct_GetLocationAndRotation : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,8 +72,11 @@ public partial class SeqAct_GetLocationAndRotation : BmSDK.Engine.SequenceAction
 
     private static BmSDK.Function __fn_GetObjClassVersion;
     /// <summary>
-    /// Function: GetObjClassVersion
+    /// Return the version number for this class. Child classes should increment this method by calling Super then adding a individual class version to the result. When a class is first created, the number should be 0; each time one of the link arrays is modified (VariableLinks, OutputLinks, InputLinks, etc.), the number that is added to the result of Super.GetObjClassVersion() should be incremented by 1.
     /// </summary>
+    /// <returns>
+    /// the version number for this specific class.
+    /// </returns>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,25 +87,25 @@ public partial class SeqAct_GetLocationAndRotation : BmSDK.Engine.SequenceAction
     }
 
     /// <summary>
-    /// StructProperty: Location
+    /// The location of the actor
     /// </summary>
     public unsafe ref System.Numerics.Vector3 Location
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 204);
 
     /// <summary>
-    /// StructProperty: RotationVector
+    /// A normalized vector in the direction of the actor's rotation
     /// </summary>
     public unsafe ref System.Numerics.Vector3 RotationVector
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 216);
 
     /// <summary>
-    /// StructProperty: Rotation
+    /// A vector that holds floating point versions of the FRotator rotation
     /// </summary>
     public unsafe ref System.Numerics.Vector3 Rotation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 228);
 
     /// <summary>
-    /// NameProperty: SocketOrBoneName
+    /// OPTIONAL: Name of a socket or bone to get the world-space location and rotation of (if this actor contains a skeletal mesh) If left empty or there is no skeletal mesh, this action will still get the actor location and rotation
     /// </summary>
     public unsafe BmSDK.FName SocketOrBoneName
     {

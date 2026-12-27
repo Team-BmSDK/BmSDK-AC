@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RJammerGadgetNw<br/>
-/// (size = 1160)
-/// (flags = 8388658)
-/// </summary>
 public partial class RJammerGadgetNw : BmSDK.BmScript.RJammerGadgetBm, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RJammerGadgetNw : BmSDK.BmScript.RJammerGadgetBm, BmSDK.IGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetGadgetClassNameForHUD;
-    /// <summary>
-    /// Function: GetGadgetClassNameForHUD
-    /// </summary>
     public unsafe override BmSDK.FName GetGadgetClassNameForHUD()
     {
         if (__name_GetGadgetClassNameForHUD.Index == 0) __name_GetGadgetClassNameForHUD = new("GetGadgetClassNameForHUD");
@@ -92,9 +81,6 @@ public partial class RJammerGadgetNw : BmSDK.BmScript.RJammerGadgetBm, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_CheckUpgrades;
-    /// <summary>
-    /// Function: CheckUpgrades
-    /// </summary>
     public unsafe override void CheckUpgrades()
     {
         if (__name_CheckUpgrades.Index == 0) __name_CheckUpgrades = new("CheckUpgrades");

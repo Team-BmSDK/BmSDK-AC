@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RGameSettingsCoop<br/>
-/// (size = 156)
-/// (flags = 50)
-/// </summary>
 public partial class RGameSettingsCoop : BmSDK.Engine.OnlineGameSettings, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

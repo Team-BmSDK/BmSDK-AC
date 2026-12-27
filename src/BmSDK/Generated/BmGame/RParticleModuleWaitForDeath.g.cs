@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RParticleModuleWaitForDeath<br/>
-/// (size = 60)
-/// (flags = 134230162)
-/// </summary>
 public partial class RParticleModuleWaitForDeath : BmSDK.BmGame.RParticleModuleOnDeathBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class RParticleModuleWaitForDeath : BmSDK.BmGame.RParticleModuleO
         where TComponent : class, Framework.IScriptComponent<RParticleModuleWaitForDeath>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// FloatProperty: PauseTime
-    /// </summary>
     public unsafe float PauseTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 56); }

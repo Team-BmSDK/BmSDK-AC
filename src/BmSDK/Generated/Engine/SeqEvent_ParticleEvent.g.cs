@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqEvent_ParticleEvent<br/>
-/// (size = 280)
-/// (flags = 134217874)
-/// </summary>
 public partial class SeqEvent_ParticleEvent : BmSDK.Engine.SequenceEvent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,8 +72,11 @@ public partial class SeqEvent_ParticleEvent : BmSDK.Engine.SequenceEvent, BmSDK.
 
     private static BmSDK.Function __fn_GetObjClassVersion;
     /// <summary>
-    /// Function: GetObjClassVersion
+    /// Return the version number for this class. Child classes should increment this method by calling Super then adding a individual class version to the result. When a class is first created, the number should be 0; each time one of the link arrays is modified (VariableLinks, OutputLinks, InputLinks, etc.), the number that is added to the result of Super.GetObjClassVersion() should be incremented by 1.
     /// </summary>
+    /// <returns>
+    /// the version number for this specific class.
+    /// </returns>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,7 +87,7 @@ public partial class SeqEvent_ParticleEvent : BmSDK.Engine.SequenceEvent, BmSDK.
     }
 
     /// <summary>
-    /// ByteProperty: EventType
+    /// The type of event.
     /// </summary>
     public unsafe BmSDK.Engine.SeqEvent_ParticleEvent.EParticleEventOutputType EventType
     {
@@ -101,13 +96,13 @@ public partial class SeqEvent_ParticleEvent : BmSDK.Engine.SequenceEvent, BmSDK.
     }
 
     /// <summary>
-    /// StructProperty: EventPosition
+    /// The particle position of the event.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 EventPosition
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 232);
 
     /// <summary>
-    /// FloatProperty: EventEmitterTime
+    /// The emitter time of the event.
     /// </summary>
     public unsafe float EventEmitterTime
     {
@@ -116,13 +111,13 @@ public partial class SeqEvent_ParticleEvent : BmSDK.Engine.SequenceEvent, BmSDK.
     }
 
     /// <summary>
-    /// StructProperty: EventVelocity
+    /// The particle velocity of the event.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 EventVelocity
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 248);
 
     /// <summary>
-    /// FloatProperty: EventParticleTime
+    /// The particle time of the event.
     /// </summary>
     public unsafe float EventParticleTime
     {
@@ -131,13 +126,13 @@ public partial class SeqEvent_ParticleEvent : BmSDK.Engine.SequenceEvent, BmSDK.
     }
 
     /// <summary>
-    /// StructProperty: EventNormal
+    /// The collision normal of the event.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 EventNormal
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 264);
 
     /// <summary>
-    /// BoolProperty: UseRelfectedImpactVector
+    /// If TRUE, use the impact direction reflected about the hit normal as the normal.
     /// </summary>
     public unsafe bool UseRelfectedImpactVector
     {
@@ -145,9 +140,6 @@ public partial class SeqEvent_ParticleEvent : BmSDK.Engine.SequenceEvent, BmSDK.
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 276); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 276); }
     }
 
-    /// <summary>
-    /// Enum: EParticleEventOutputType
-    /// </summary>
     public enum EParticleEventOutputType : byte
     {
         ePARTICLEOUT_Spawn = 0,

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCombatMove_VenomBeatUpRetaliationStunable<br/>
-/// (size = 484)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_VenomBeatUpRetaliationStunable : BmSDK.BmGame.RCombatMove_VenomBeatUpRetaliation, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

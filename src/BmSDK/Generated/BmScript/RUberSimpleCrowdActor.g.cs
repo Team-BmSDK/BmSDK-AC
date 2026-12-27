@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RUberSimpleCrowdActor<br/>
-/// (size = 444)
-/// (flags = 8389138)
-/// </summary>
 public partial class RUberSimpleCrowdActor : BmSDK.BmGame.RUberSimpleCrowdActorBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RUberSimpleCrowdActor : BmSDK.BmGame.RUberSimpleCrowdActorB
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -91,9 +80,6 @@ public partial class RUberSimpleCrowdActor : BmSDK.BmGame.RUberSimpleCrowdActorB
         return;
     }
 
-    /// <summary>
-    /// NameProperty: AnimToPlay
-    /// </summary>
     public unsafe BmSDK.FName AnimToPlay
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 436); }

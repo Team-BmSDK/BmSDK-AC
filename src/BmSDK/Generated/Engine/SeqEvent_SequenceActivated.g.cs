@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SeqEvent_SequenceActivated<br/>
-/// (size = 240)
-/// (flags = 134217874)
+/// Activated once a sequence is activated by another operation.
 /// </summary>
 public partial class SeqEvent_SequenceActivated : BmSDK.Engine.SequenceEvent, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class SeqEvent_SequenceActivated : BmSDK.Engine.SequenceEvent, Bm
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StrProperty: InputLabel
+    /// Text label to use on the sequence input link
     /// </summary>
     public unsafe BmSDK.FString InputLabel
     {

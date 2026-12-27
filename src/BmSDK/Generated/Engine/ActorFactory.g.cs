@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: ActorFactory<br/>
-/// (size = 92)
-/// (flags = 134230167)
-/// </summary>
 public partial class ActorFactory : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -75,7 +67,7 @@ public partial class ActorFactory : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_PostCreateActor;
     /// <summary>
-    /// Function: PostCreateActor
+    /// Allows script to modify new actor
     /// </summary>
     public unsafe virtual void PostCreateActor(BmSDK.Engine.Actor NewActor)
     {
@@ -88,7 +80,7 @@ public partial class ActorFactory : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ClassProperty: GameplayActorClass
+    /// class to spawn during gameplay; only used if NewActorClass is left at the default
     /// </summary>
     public unsafe BmSDK.Class GameplayActorClass
     {
@@ -96,9 +88,6 @@ public partial class ActorFactory : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// NameProperty: GameplayActorClassName
-    /// </summary>
     public unsafe BmSDK.FName GameplayActorClassName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 48); }
@@ -106,7 +95,7 @@ public partial class ActorFactory : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StrProperty: MenuName
+    /// Name used as basis for 'New Actor' menu.
     /// </summary>
     public unsafe BmSDK.FString MenuName
     {
@@ -115,7 +104,7 @@ public partial class ActorFactory : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: MenuPriority
+    /// Indicates how far up the menu item should be. The higher the number, the higher up the list.
     /// </summary>
     public unsafe int MenuPriority
     {
@@ -124,7 +113,7 @@ public partial class ActorFactory : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: AlternateMenuPriority
+    /// DEPRECATED - Alternate value for menu priority; Used to allow things like modifier keys to access items in a different order.
     /// </summary>
     public unsafe int AlternateMenuPriority
     {
@@ -133,7 +122,7 @@ public partial class ActorFactory : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ClassProperty: NewActorClass
+    /// Actor subclass this ActorFactory creates.
     /// </summary>
     public unsafe BmSDK.Class NewActorClass
     {
@@ -142,7 +131,7 @@ public partial class ActorFactory : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// NameProperty: NewActorClassName
+    /// name of actor subclass this actorfactory creates - dynamically loaded. Overrides NewActorClass.
     /// </summary>
     public unsafe BmSDK.FName NewActorClassName
     {
@@ -151,7 +140,7 @@ public partial class ActorFactory : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bPlaceable
+    /// Whether to appear on menu (or this Factory only used through scripts etc.)
     /// </summary>
     public unsafe bool bPlaceable
     {
@@ -159,9 +148,6 @@ public partial class ActorFactory : BmSDK.GameObject, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 88); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 88); }
     }
 
-    /// <summary>
-    /// BoolProperty: UseActorSelection
-    /// </summary>
     public unsafe bool UseActorSelection
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 88) & 2) != 0; }
@@ -169,7 +155,7 @@ public partial class ActorFactory : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bShowInEditorQuickMenu
+    /// Whether to appear in the editor add actor quick menu
     /// </summary>
     public unsafe bool bShowInEditorQuickMenu
     {

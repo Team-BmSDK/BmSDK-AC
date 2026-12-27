@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: ControlChannel<br/>
-/// (size = 104)
-/// (flags = 268435592)
+/// A channel for exchanging connection control messages
 /// </summary>
 public partial class ControlChannel : BmSDK.Engine.Channel, BmSDK.IGameObject
 {

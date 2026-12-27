@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RJokerBalloons<br/>
-/// (size = 800)
-/// (flags = 8389138)
-/// </summary>
 public partial class RJokerBalloons : BmSDK.BmGame.RJokerBalloonsBase, BmSDK.BmGame.RBatarangableInterface, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RJokerBalloons : BmSDK.BmGame.RJokerBalloonsBase, BmSDK.BmG
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_SetToDamageStageMesh;
-    /// <summary>
-    /// Function: SetToDamageStageMesh
-    /// </summary>
     public unsafe override void SetToDamageStageMesh(int stage)
     {
         if (__name_SetToDamageStageMesh.Index == 0) __name_SetToDamageStageMesh = new("SetToDamageStageMesh");
@@ -93,9 +82,6 @@ public partial class RJokerBalloons : BmSDK.BmGame.RJokerBalloonsBase, BmSDK.BmG
     }
 
     private static BmSDK.FName __name_Touch;
-    /// <summary>
-    /// Function: Touch
-    /// </summary>
     public unsafe override void Touch(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
         if (__name_Touch.Index == 0) __name_Touch = new("Touch");
@@ -110,9 +96,6 @@ public partial class RJokerBalloons : BmSDK.BmGame.RJokerBalloonsBase, BmSDK.BmG
     }
 
     private static BmSDK.Function __fn_GetBatarangSpeedBoost;
-    /// <summary>
-    /// Function: GetBatarangSpeedBoost
-    /// </summary>
     public unsafe virtual float GetBatarangSpeedBoost()
     {
         if (__fn_GetBatarangSpeedBoost?.IsValid != true) __fn_GetBatarangSpeedBoost = this.FindFunction("GetBatarangSpeedBoost", true);
@@ -123,9 +106,6 @@ public partial class RJokerBalloons : BmSDK.BmGame.RJokerBalloonsBase, BmSDK.BmG
     }
 
     private static BmSDK.Function __fn_ForceHitAtEndOfFlight;
-    /// <summary>
-    /// Function: ForceHitAtEndOfFlight
-    /// </summary>
     public unsafe virtual bool ForceHitAtEndOfFlight()
     {
         if (__fn_ForceHitAtEndOfFlight?.IsValid != true) __fn_ForceHitAtEndOfFlight = this.FindFunction("ForceHitAtEndOfFlight", true);
@@ -136,9 +116,6 @@ public partial class RJokerBalloons : BmSDK.BmGame.RJokerBalloonsBase, BmSDK.BmG
     }
 
     private static BmSDK.Function __fn_GetBatarangPriority;
-    /// <summary>
-    /// Function: GetBatarangPriority
-    /// </summary>
     public unsafe virtual float GetBatarangPriority()
     {
         if (__fn_GetBatarangPriority?.IsValid != true) __fn_GetBatarangPriority = this.FindFunction("GetBatarangPriority", true);
@@ -149,9 +126,6 @@ public partial class RJokerBalloons : BmSDK.BmGame.RJokerBalloonsBase, BmSDK.BmG
     }
 
     private static BmSDK.Function __fn_IsBatarangable;
-    /// <summary>
-    /// Function: IsBatarangable
-    /// </summary>
     public unsafe virtual bool IsBatarangable()
     {
         if (__fn_IsBatarangable?.IsValid != true) __fn_IsBatarangable = this.FindFunction("IsBatarangable", true);
@@ -162,9 +136,6 @@ public partial class RJokerBalloons : BmSDK.BmGame.RJokerBalloonsBase, BmSDK.BmG
     }
 
     private static BmSDK.Function __fn_GetBatarangTargetPosition;
-    /// <summary>
-    /// Function: GetBatarangTargetPosition
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetBatarangTargetPosition(System.Numerics.Vector3 AimLocation, System.Numerics.Vector3 AimDirection, bool bDuringTargetPhase = default)
     {
         if (__fn_GetBatarangTargetPosition?.IsValid != true) __fn_GetBatarangTargetPosition = this.FindFunction("GetBatarangTargetPosition", true);
@@ -178,9 +149,6 @@ public partial class RJokerBalloons : BmSDK.BmGame.RJokerBalloonsBase, BmSDK.BmG
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -191,9 +159,6 @@ public partial class RJokerBalloons : BmSDK.BmGame.RJokerBalloonsBase, BmSDK.BmG
     }
 
     private static BmSDK.FName __name_GetSecretSubType;
-    /// <summary>
-    /// Function: GetSecretSubType
-    /// </summary>
     public unsafe override BmSDK.FString GetSecretSubType()
     {
         if (__name_GetSecretSubType.Index == 0) __name_GetSecretSubType = new("GetSecretSubType");
@@ -204,9 +169,6 @@ public partial class RJokerBalloons : BmSDK.BmGame.RJokerBalloonsBase, BmSDK.BmG
     }
 
     private static BmSDK.FName __name_GetSecretName;
-    /// <summary>
-    /// Function: GetSecretName
-    /// </summary>
     public unsafe override BmSDK.FString GetSecretName()
     {
         if (__name_GetSecretName.Index == 0) __name_GetSecretName = new("GetSecretName");

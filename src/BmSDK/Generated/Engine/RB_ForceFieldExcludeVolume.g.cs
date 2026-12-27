@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: RB_ForceFieldExcludeVolume<br/>
-/// (size = 476)
-/// (flags = 142606994)
+/// a bounding volume which removes the effect of a physical force field.
 /// </summary>
 public partial class RB_ForceFieldExcludeVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class RB_ForceFieldExcludeVolume : BmSDK.Engine.Volume, BmSDK.IGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// IntProperty: ForceFieldChannel
+    /// Used to identify which force fields this excluder applies to, ie if the channel ID matches then the excluder excludes this force field
     /// </summary>
     public unsafe int ForceFieldChannel
     {

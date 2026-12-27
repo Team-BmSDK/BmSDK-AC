@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RPawnVillainGunThermal<br/>
-/// (size = 3672)
-/// (flags = 10485814)
-/// </summary>
 public partial class RPawnVillainGunThermal : BmSDK.BmScript.RPawnVillainGun, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPawnVillainGunThermal : BmSDK.BmScript.RPawnVillainGun, Bm
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetGargoyleScanFX;
-    /// <summary>
-    /// Function: GetGargoyleScanFX
-    /// </summary>
     public unsafe override BmSDK.Engine.ParticleSystem GetGargoyleScanFX()
     {
         if (__name_GetGargoyleScanFX.Index == 0) __name_GetGargoyleScanFX = new("GetGargoyleScanFX");
@@ -92,9 +81,6 @@ public partial class RPawnVillainGunThermal : BmSDK.BmScript.RPawnVillainGun, Bm
     }
 
     private static BmSDK.FName __name_GetThermalAnimset;
-    /// <summary>
-    /// Function: GetThermalAnimset
-    /// </summary>
     public unsafe override BmSDK.Engine.AnimSet GetThermalAnimset()
     {
         if (__name_GetThermalAnimset.Index == 0) __name_GetThermalAnimset = new("GetThermalAnimset");
@@ -105,9 +91,6 @@ public partial class RPawnVillainGunThermal : BmSDK.BmScript.RPawnVillainGun, Bm
     }
 
     private static BmSDK.FName __name_PlayGoggleOffSFX;
-    /// <summary>
-    /// Function: PlayGoggleOffSFX
-    /// </summary>
     public unsafe override void PlayGoggleOffSFX()
     {
         if (__name_PlayGoggleOffSFX.Index == 0) __name_PlayGoggleOffSFX = new("PlayGoggleOffSFX");
@@ -118,9 +101,6 @@ public partial class RPawnVillainGunThermal : BmSDK.BmScript.RPawnVillainGun, Bm
     }
 
     private static BmSDK.Function __fn_FakeThermalSwitchOff;
-    /// <summary>
-    /// Function: FakeThermalSwitchOff
-    /// </summary>
     public unsafe virtual void FakeThermalSwitchOff()
     {
         if (__fn_FakeThermalSwitchOff?.IsValid != true) __fn_FakeThermalSwitchOff = this.FindFunction("FakeThermalSwitchOff", true);
@@ -131,9 +111,6 @@ public partial class RPawnVillainGunThermal : BmSDK.BmScript.RPawnVillainGun, Bm
     }
 
     private static BmSDK.Function __fn_FakeThermalSwitchOn;
-    /// <summary>
-    /// Function: FakeThermalSwitchOn
-    /// </summary>
     public unsafe virtual void FakeThermalSwitchOn()
     {
         if (__fn_FakeThermalSwitchOn?.IsValid != true) __fn_FakeThermalSwitchOn = this.FindFunction("FakeThermalSwitchOn", true);
@@ -144,9 +121,6 @@ public partial class RPawnVillainGunThermal : BmSDK.BmScript.RPawnVillainGun, Bm
     }
 
     private static BmSDK.FName __name_PlayGoggleOnSFX;
-    /// <summary>
-    /// Function: PlayGoggleOnSFX
-    /// </summary>
     public unsafe override void PlayGoggleOnSFX()
     {
         if (__name_PlayGoggleOnSFX.Index == 0) __name_PlayGoggleOnSFX = new("PlayGoggleOnSFX");
@@ -157,9 +131,6 @@ public partial class RPawnVillainGunThermal : BmSDK.BmScript.RPawnVillainGun, Bm
     }
 
     private static BmSDK.FName __name_AddPawnProps;
-    /// <summary>
-    /// Function: AddPawnProps
-    /// </summary>
     public unsafe override void AddPawnProps()
     {
         if (__name_AddPawnProps.Index == 0) __name_AddPawnProps = new("AddPawnProps");
@@ -170,9 +141,6 @@ public partial class RPawnVillainGunThermal : BmSDK.BmScript.RPawnVillainGun, Bm
     }
 
     private static BmSDK.FName __name_PostInitCharacter;
-    /// <summary>
-    /// Function: PostInitCharacter
-    /// </summary>
     public unsafe override void PostInitCharacter()
     {
         if (__name_PostInitCharacter.Index == 0) __name_PostInitCharacter = new("PostInitCharacter");
@@ -182,36 +150,24 @@ public partial class RPawnVillainGunThermal : BmSDK.BmScript.RPawnVillainGun, Bm
         return;
     }
 
-    /// <summary>
-    /// NameProperty: ThermalSocket
-    /// </summary>
     public unsafe BmSDK.FName ThermalSocket
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 3652); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3652); }
     }
 
-    /// <summary>
-    /// ObjectProperty: VisionOnSFX
-    /// </summary>
     public unsafe BmSDK.Engine.AkEvent VisionOnSFX
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 3660); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3660); }
     }
 
-    /// <summary>
-    /// ObjectProperty: VisionOffSFX
-    /// </summary>
     public unsafe BmSDK.Engine.AkEvent VisionOffSFX
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 3664); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3664); }
     }
 
-    /// <summary>
-    /// ObjectProperty: GargoyleScanSystem
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystem GargoyleScanSystem
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystem>(Ptr + 3668); }

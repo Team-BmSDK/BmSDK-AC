@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSeqAct_TogglePressurePad<br/>
-/// (size = 204)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_TogglePressurePad : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

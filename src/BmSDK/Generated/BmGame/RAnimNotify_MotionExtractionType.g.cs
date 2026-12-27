@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAnimNotify_MotionExtractionType<br/>
-/// (size = 45)
-/// (flags = 134230162)
-/// </summary>
 public partial class RAnimNotify_MotionExtractionType : BmSDK.Engine.AnimNotify, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,18 +70,12 @@ public partial class RAnimNotify_MotionExtractionType : BmSDK.Engine.AnimNotify,
         where TComponent : class, Framework.IScriptComponent<RAnimNotify_MotionExtractionType>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ByteProperty: Type
-    /// </summary>
     public unsafe BmSDK.BmGame.RAnimNotify_MotionExtractionType.EMotionExtractionType Type
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAnimNotify_MotionExtractionType.EMotionExtractionType>(Ptr + 44); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// Enum: EMotionExtractionType
-    /// </summary>
     public enum EMotionExtractionType : byte
     {
         MET_CentreOfMass = 0,

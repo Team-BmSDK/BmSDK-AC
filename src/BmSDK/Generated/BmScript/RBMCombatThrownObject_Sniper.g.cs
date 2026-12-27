@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMCombatThrownObject_Sniper<br/>
-/// (size = 720)
-/// (flags = 8389138)
-/// </summary>
 public partial class RBMCombatThrownObject_Sniper : BmSDK.BmGame.RBMCombatThrownObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMCombatThrownObject_Sniper : BmSDK.BmGame.RBMCombatThrown
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_CanBePickedUpBy;
-    /// <summary>
-    /// Function: CanBePickedUpBy
-    /// </summary>
     public unsafe override bool CanBePickedUpBy(BmSDK.BmGame.RBMPawnAI NewUser, bool bInCombat, bool bTaunting)
     {
         if (__name_CanBePickedUpBy.Index == 0) __name_CanBePickedUpBy = new("CanBePickedUpBy");

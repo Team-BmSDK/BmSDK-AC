@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RPawnBossClayfaceBase<br/>
-/// (size = 3596)
-/// (flags = 211812535)
-/// </summary>
 public partial class RPawnBossClayfaceBase : BmSDK.BmGame.RPawnVillain, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RPawnBossClayfaceBase : BmSDK.BmGame.RPawnVillain, BmSDK.IG
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ShouldStopControllableBatarang;
-    /// <summary>
-    /// Function: ShouldStopControllableBatarang
-    /// </summary>
     public unsafe override bool ShouldStopControllableBatarang()
     {
         if (__name_ShouldStopControllableBatarang.Index == 0) __name_ShouldStopControllableBatarang = new("ShouldStopControllableBatarang");
@@ -87,9 +76,6 @@ public partial class RPawnBossClayfaceBase : BmSDK.BmGame.RPawnVillain, BmSDK.IG
     }
 
     private static BmSDK.FName __name_HitByFreezeClusterGrenade;
-    /// <summary>
-    /// Function: HitByFreezeClusterGrenade
-    /// </summary>
     public unsafe virtual bool HitByFreezeClusterGrenade()
     {
         if (__name_HitByFreezeClusterGrenade.Index == 0) __name_HitByFreezeClusterGrenade = new("HitByFreezeClusterGrenade");
@@ -100,9 +86,6 @@ public partial class RPawnBossClayfaceBase : BmSDK.BmGame.RPawnVillain, BmSDK.IG
     }
 
     private static BmSDK.FName __name_HitByFreezeGrenade;
-    /// <summary>
-    /// Function: HitByFreezeGrenade
-    /// </summary>
     public unsafe virtual bool HitByFreezeGrenade(out int bPlayEffect)
     {
         if (__name_HitByFreezeGrenade.Index == 0) __name_HitByFreezeGrenade = new("HitByFreezeGrenade");
@@ -114,9 +97,6 @@ public partial class RPawnBossClayfaceBase : BmSDK.BmGame.RPawnVillain, BmSDK.IG
     }
 
     private static BmSDK.FName __name_StopFreezeBlastLegEffect;
-    /// <summary>
-    /// Function: StopFreezeBlastLegEffect
-    /// </summary>
     public unsafe override void StopFreezeBlastLegEffect(bool bPlayBreakEffect = default, bool bDeactivatedBehaviour = default)
     {
         if (__name_StopFreezeBlastLegEffect.Index == 0) __name_StopFreezeBlastLegEffect = new("StopFreezeBlastLegEffect");
@@ -129,9 +109,6 @@ public partial class RPawnBossClayfaceBase : BmSDK.BmGame.RPawnVillain, BmSDK.IG
     }
 
     private static BmSDK.FName __name_StopFreezeBlastTorsoEffect;
-    /// <summary>
-    /// Function: StopFreezeBlastTorsoEffect
-    /// </summary>
     public unsafe override void StopFreezeBlastTorsoEffect(bool bPlayBreakEffect = default, float Delay = default)
     {
         if (__name_StopFreezeBlastTorsoEffect.Index == 0) __name_StopFreezeBlastTorsoEffect = new("StopFreezeBlastTorsoEffect");
@@ -144,9 +121,6 @@ public partial class RPawnBossClayfaceBase : BmSDK.BmGame.RPawnVillain, BmSDK.IG
     }
 
     private static BmSDK.FName __name_StartFreezeBlastLegEffect;
-    /// <summary>
-    /// Function: StartFreezeBlastLegEffect
-    /// </summary>
     public unsafe override void StartFreezeBlastLegEffect()
     {
         if (__name_StartFreezeBlastLegEffect.Index == 0) __name_StartFreezeBlastLegEffect = new("StartFreezeBlastLegEffect");
@@ -157,9 +131,6 @@ public partial class RPawnBossClayfaceBase : BmSDK.BmGame.RPawnVillain, BmSDK.IG
     }
 
     private static BmSDK.FName __name_StartFreezeBlastTorsoEffect;
-    /// <summary>
-    /// Function: StartFreezeBlastTorsoEffect
-    /// </summary>
     public unsafe override void StartFreezeBlastTorsoEffect()
     {
         if (__name_StartFreezeBlastTorsoEffect.Index == 0) __name_StartFreezeBlastTorsoEffect = new("StartFreezeBlastTorsoEffect");
@@ -170,9 +141,6 @@ public partial class RPawnBossClayfaceBase : BmSDK.BmGame.RPawnVillain, BmSDK.IG
     }
 
     private static BmSDK.FName __name_AllowCamera;
-    /// <summary>
-    /// Function: AllowCamera
-    /// </summary>
     public unsafe virtual bool AllowCamera(BmSDK.BmGame.RSpecialMoveConfig SpecialMove)
     {
         if (__name_AllowCamera.Index == 0) __name_AllowCamera = new("AllowCamera");
@@ -184,9 +152,6 @@ public partial class RPawnBossClayfaceBase : BmSDK.BmGame.RPawnVillain, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_SpawnPawn;
-    /// <summary>
-    /// Function: SpawnPawn
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RPawn SpawnPawn(BmSDK.Class NewPawnClass, BmSDK.Class NewCharacterClass, BmSDK.Class NewWeaponClass, System.Numerics.Vector3 NewSpawnLoc, BmSDK.Rotator NewSpawnRot)
     {
         if (__fn_SpawnPawn?.IsValid != true) __fn_SpawnPawn = this.FindFunction("SpawnPawn", true);
@@ -208,81 +173,54 @@ public partial class RPawnBossClayfaceBase : BmSDK.BmGame.RPawnVillain, BmSDK.IG
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawn>(paramsPtr + 36);
     }
 
-    /// <summary>
-    /// ObjectProperty: Batman
-    /// </summary>
     public unsafe BmSDK.BmGame.RPlayerController Batman
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPlayerController>(Ptr + 3560); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3560); }
     }
 
-    /// <summary>
-    /// FloatProperty: BatmanDamageImmunity
-    /// </summary>
     public unsafe float BatmanDamageImmunity
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 3564); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3564); }
     }
 
-    /// <summary>
-    /// ObjectProperty: BatmanExtraAnims
-    /// </summary>
     public unsafe BmSDK.Engine.AnimSet BatmanExtraAnims
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(Ptr + 3568); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3568); }
     }
 
-    /// <summary>
-    /// FloatProperty: BMClayVal
-    /// </summary>
     public unsafe float BMClayVal
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 3572); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3572); }
     }
 
-    /// <summary>
-    /// BoolProperty: DebugOn
-    /// </summary>
     public unsafe bool DebugOn
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3576) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3576); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 3576); }
     }
 
-    /// <summary>
-    /// FloatProperty: DebugDroneTrackingSpeed
-    /// </summary>
     public unsafe float DebugDroneTrackingSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 3580); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3580); }
     }
 
-    /// <summary>
-    /// FloatProperty: DebugDroneRunSpeed
-    /// </summary>
     public unsafe float DebugDroneRunSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 3584); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3584); }
     }
 
-    /// <summary>
-    /// IntProperty: DebugAttackingDrones
-    /// </summary>
     public unsafe int DebugAttackingDrones
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3588); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3588); }
     }
 
-    /// <summary>
-    /// ObjectProperty: FastSlideMove
-    /// </summary>
     public unsafe BmSDK.BmGame.RSpecialMoveConfig FastSlideMove
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSpecialMoveConfig>(Ptr + 3592); }

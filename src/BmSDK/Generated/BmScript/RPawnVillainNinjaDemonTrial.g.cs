@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RPawnVillainNinjaDemonTrial<br/>
-/// (size = 3664)
-/// (flags = 10485814)
-/// </summary>
 public partial class RPawnVillainNinjaDemonTrial : BmSDK.BmScript.RPawnVillainNinja, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPawnVillainNinjaDemonTrial : BmSDK.BmScript.RPawnVillainNi
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Died;
-    /// <summary>
-    /// Function: Died
-    /// </summary>
     public unsafe override bool Died(BmSDK.Engine.Controller Killer, BmSDK.Class DamageType, System.Numerics.Vector3 HitLocation)
     {
         if (__name_Died.Index == 0) __name_Died = new("Died");
@@ -95,9 +84,6 @@ public partial class RPawnVillainNinjaDemonTrial : BmSDK.BmScript.RPawnVillainNi
     }
 
     private static BmSDK.Function __fn_SpawnDesintegrateParticles;
-    /// <summary>
-    /// Function: SpawnDesintegrateParticles
-    /// </summary>
     public unsafe virtual void SpawnDesintegrateParticles(bool bPlaySfx = default)
     {
         if (__fn_SpawnDesintegrateParticles?.IsValid != true) __fn_SpawnDesintegrateParticles = this.FindFunction("SpawnDesintegrateParticles", true);
@@ -109,9 +95,6 @@ public partial class RPawnVillainNinjaDemonTrial : BmSDK.BmScript.RPawnVillainNi
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -123,9 +106,6 @@ public partial class RPawnVillainNinjaDemonTrial : BmSDK.BmScript.RPawnVillainNi
     }
 
     private static BmSDK.Function __fn_SetSandCloneVisibilityFx;
-    /// <summary>
-    /// Function: SetSandCloneVisibilityFx
-    /// </summary>
     public unsafe virtual void SetSandCloneVisibilityFx(float Param)
     {
         if (__fn_SetSandCloneVisibilityFx?.IsValid != true) __fn_SetSandCloneVisibilityFx = this.FindFunction("SetSandCloneVisibilityFx", true);
@@ -137,9 +117,6 @@ public partial class RPawnVillainNinjaDemonTrial : BmSDK.BmScript.RPawnVillainNi
     }
 
     private static BmSDK.Function __fn_UpdateDesintegrate;
-    /// <summary>
-    /// Function: UpdateDesintegrate
-    /// </summary>
     public unsafe virtual bool UpdateDesintegrate(float DeltaTime)
     {
         if (__fn_UpdateDesintegrate?.IsValid != true) __fn_UpdateDesintegrate = this.FindFunction("UpdateDesintegrate", true);
@@ -150,81 +127,54 @@ public partial class RPawnVillainNinjaDemonTrial : BmSDK.BmScript.RPawnVillainNi
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
-    /// <summary>
-    /// BoolProperty: bDestroyPending
-    /// </summary>
     public unsafe bool bDestroyPending
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3612) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3612); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 3612); }
     }
 
-    /// <summary>
-    /// FloatProperty: DesintegrateVal
-    /// </summary>
     public unsafe float DesintegrateVal
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 3616); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3616); }
     }
 
-    /// <summary>
-    /// ObjectProperty: SandMaterialHead
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInstanceConstant SandMaterialHead
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInstanceConstant>(Ptr + 3620); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3620); }
     }
 
-    /// <summary>
-    /// ObjectProperty: SandMaterialChest
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInstanceConstant SandMaterialChest
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInstanceConstant>(Ptr + 3624); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3624); }
     }
 
-    /// <summary>
-    /// ObjectProperty: SandMaterialLegs
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInstanceConstant SandMaterialLegs
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInstanceConstant>(Ptr + 3628); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3628); }
     }
 
-    /// <summary>
-    /// ObjectProperty: SandMaterialFins
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInstanceConstant SandMaterialFins
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInstanceConstant>(Ptr + 3632); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3632); }
     }
 
-    /// <summary>
-    /// ArrayProperty: SandTrail
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ParticleSystemComponent> SandTrail
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.ParticleSystemComponent>>(Ptr + 3636); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3636); }
     }
 
-    /// <summary>
-    /// ArrayProperty: SandTrailBone
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> SandTrailBone
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FName>>(Ptr + 3648); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3648); }
     }
 
-    /// <summary>
-    /// ObjectProperty: DestroyedFx
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystem DestroyedFx
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystem>(Ptr + 3660); }

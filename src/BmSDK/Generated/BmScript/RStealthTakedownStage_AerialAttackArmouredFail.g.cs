@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RStealthTakedownStage_AerialAttackArmouredFail<br/>
-/// (size = 1036)
-/// (flags = 8388626)
-/// </summary>
 public partial class RStealthTakedownStage_AerialAttackArmouredFail : BmSDK.BmScript.RStealthTakedownStage_ArmouredFail, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RStealthTakedownStage_AerialAttackArmouredFail : BmSDK.BmSc
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ChooseVictimAnimSet;
-    /// <summary>
-    /// Function: ChooseVictimAnimSet
-    /// </summary>
     public unsafe override BmSDK.Engine.AnimSet ChooseVictimAnimSet(BmSDK.BmGame.RPawnPlayer Attacker)
     {
         if (__name_ChooseVictimAnimSet.Index == 0) __name_ChooseVictimAnimSet = new("ChooseVictimAnimSet");
@@ -93,9 +82,6 @@ public partial class RStealthTakedownStage_AerialAttackArmouredFail : BmSDK.BmSc
     }
 
     private static BmSDK.FName __name_GetReferencePosition;
-    /// <summary>
-    /// Function: GetReferencePosition
-    /// </summary>
     public unsafe override void GetReferencePosition(out System.Numerics.Vector3 ReferencePosition, out BmSDK.Rotator ReferenceRotation)
     {
         if (__name_GetReferencePosition.Index == 0) __name_GetReferencePosition = new("GetReferencePosition");

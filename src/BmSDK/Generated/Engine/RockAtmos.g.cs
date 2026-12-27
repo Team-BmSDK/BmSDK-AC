@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: RockAtmos<br/>
-/// (size = 292)
-/// (flags = 134217874)
-/// </summary>
 public partial class RockAtmos : BmSDK.Engine.DOFBloomMotionBlurEffect, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,174 +70,108 @@ public partial class RockAtmos : BmSDK.Engine.DOFBloomMotionBlurEffect, BmSDK.IG
         where TComponent : class, Framework.IScriptComponent<RockAtmos>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: AtmosD1_Colour_PP
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FColor AtmosD1_Colour_PP
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 180);
 
-    /// <summary>
-    /// FloatProperty: AtmosD1_Density_PP
-    /// </summary>
     public unsafe float AtmosD1_Density_PP
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 184); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 184); }
     }
 
-    /// <summary>
-    /// FloatProperty: AtmosD1_DistanceStart_PP
-    /// </summary>
     public unsafe float AtmosD1_DistanceStart_PP
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 188); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 188); }
     }
 
-    /// <summary>
-    /// FloatProperty: AtmosD1_DistanceEnd_PP
-    /// </summary>
     public unsafe float AtmosD1_DistanceEnd_PP
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 192); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 192); }
     }
 
-    /// <summary>
-    /// StructProperty: AtmosD2_Colour_PP
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FColor AtmosD2_Colour_PP
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 196);
 
-    /// <summary>
-    /// FloatProperty: AtmosD2_Density_PP
-    /// </summary>
     public unsafe float AtmosD2_Density_PP
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 200); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 200); }
     }
 
-    /// <summary>
-    /// FloatProperty: AtmosD2_DistanceStart_PP
-    /// </summary>
     public unsafe float AtmosD2_DistanceStart_PP
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// FloatProperty: AtmosD2_DistanceEnd_PP
-    /// </summary>
     public unsafe float AtmosD2_DistanceEnd_PP
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 208); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 208); }
     }
 
-    /// <summary>
-    /// StructProperty: AtmosH1_Colour_PP
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FColor AtmosH1_Colour_PP
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 212);
 
-    /// <summary>
-    /// FloatProperty: AtmosH1_Density_PP
-    /// </summary>
     public unsafe float AtmosH1_Density_PP
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 216); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 216); }
     }
 
-    /// <summary>
-    /// FloatProperty: AtmosH1_GradientSize_PP
-    /// </summary>
     public unsafe float AtmosH1_GradientSize_PP
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 220); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 220); }
     }
 
-    /// <summary>
-    /// FloatProperty: AtmosH1_GradientPosition_PP
-    /// </summary>
     public unsafe float AtmosH1_GradientPosition_PP
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 224); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 224); }
     }
 
-    /// <summary>
-    /// StructProperty: AtmosH2_Colour_PP
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FColor AtmosH2_Colour_PP
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 228);
 
-    /// <summary>
-    /// FloatProperty: AtmosH2_Density_PP
-    /// </summary>
     public unsafe float AtmosH2_Density_PP
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 232); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 232); }
     }
 
-    /// <summary>
-    /// FloatProperty: AtmosH2_GradientSize_PP
-    /// </summary>
     public unsafe float AtmosH2_GradientSize_PP
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 236); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 236); }
     }
 
-    /// <summary>
-    /// FloatProperty: AtmosH2_GradientPosition_PP
-    /// </summary>
     public unsafe float AtmosH2_GradientPosition_PP
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 240); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 240); }
     }
 
-    /// <summary>
-    /// StructProperty: AtmosNoiseWind_PP
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 AtmosNoiseWind_PP
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 244);
 
-    /// <summary>
-    /// StructProperty: AtmosGlobal_Gradient_Colour_PP
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FColor AtmosGlobal_Gradient_Colour_PP
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 256);
 
-    /// <summary>
-    /// StructProperty: AtmosGlobal_Gradient_Direction_PP
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 AtmosGlobal_Gradient_Direction_PP
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 260);
 
-    /// <summary>
-    /// FloatProperty: AtmosGlobal_Gradient_Density_PP
-    /// </summary>
     public unsafe float AtmosGlobal_Gradient_Density_PP
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 272); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 272); }
     }
 
-    /// <summary>
-    /// StructProperty: AtmosNoiseOffset_PP
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 AtmosNoiseOffset_PP
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 276);
 
-    /// <summary>
-    /// FloatProperty: AtmosNoiseFade_PP
-    /// </summary>
     public unsafe float AtmosNoiseFade_PP
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 288); }

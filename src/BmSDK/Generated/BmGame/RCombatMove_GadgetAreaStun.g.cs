@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RCombatMove_GadgetAreaStun<br/>
-/// (size = 492)
-/// (flags = 8388627)
-/// </summary>
 public partial class RCombatMove_GadgetAreaStun : BmSDK.BmGame.RCombatMove_BatmanAttack, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

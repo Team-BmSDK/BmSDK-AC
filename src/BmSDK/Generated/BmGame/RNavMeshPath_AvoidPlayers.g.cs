@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RNavMeshPath_AvoidPlayers<br/>
-/// (size = 92)
-/// (flags = 134217874)
-/// </summary>
 public partial class RNavMeshPath_AvoidPlayers : BmSDK.Engine.NavMeshPathConstraint, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RNavMeshPath_AvoidPlayers : BmSDK.Engine.NavMeshPathConstra
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_AvoidPlayers;
-    /// <summary>
-    /// Function: AvoidPlayers
-    /// </summary>
     public unsafe static bool AvoidPlayers(BmSDK.BmGame.RNavigationHandle NavHandle, float NewAvoidStrength = default, float NewAvoidRadius = default, float NewFailThreshold = default)
     {
         if (__fn_AvoidPlayers?.IsValid != true) __fn_AvoidPlayers = StaticClass().DefaultObject.FindFunction("AvoidPlayers", true);
@@ -96,9 +85,6 @@ public partial class RNavMeshPath_AvoidPlayers : BmSDK.Engine.NavMeshPathConstra
     }
 
     private static BmSDK.Function __fn_SetPlayerLocations;
-    /// <summary>
-    /// Function: SetPlayerLocations
-    /// </summary>
     public unsafe virtual void SetPlayerLocations(BmSDK.BmGame.RNavigationHandle NavHandle)
     {
         if (__fn_SetPlayerLocations?.IsValid != true) __fn_SetPlayerLocations = this.FindFunction("SetPlayerLocations", true);
@@ -109,45 +95,30 @@ public partial class RNavMeshPath_AvoidPlayers : BmSDK.Engine.NavMeshPathConstra
         return;
     }
 
-    /// <summary>
-    /// ArrayProperty: AvoidLocations
-    /// </summary>
     public unsafe BmSDK.TArray<System.Numerics.Vector3> AvoidLocations
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<System.Numerics.Vector3>>(Ptr + 64); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 64); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCanFail
-    /// </summary>
     public unsafe bool bCanFail
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 76); }
     }
 
-    /// <summary>
-    /// FloatProperty: FailThreshold
-    /// </summary>
     public unsafe float FailThreshold
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 80); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 80); }
     }
 
-    /// <summary>
-    /// FloatProperty: AvoidRadius
-    /// </summary>
     public unsafe float AvoidRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 84); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 84); }
     }
 
-    /// <summary>
-    /// FloatProperty: AvoidStrength
-    /// </summary>
     public unsafe float AvoidStrength
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 88); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RParticleModuleSpawnOnDeath<br/>
-/// (size = 60)
-/// (flags = 134230162)
-/// </summary>
 public partial class RParticleModuleSpawnOnDeath : BmSDK.BmGame.RParticleModuleOnDeathBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RParticleModuleSpawnOnDeath : BmSDK.BmGame.RParticleModuleO
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_SpawnParticles;
-    /// <summary>
-    /// Function: SpawnParticles
-    /// </summary>
     public unsafe virtual void SpawnParticles(BmSDK.Engine.Actor OwningActor, System.Numerics.Vector3 Position)
     {
         if (__fn_SpawnParticles?.IsValid != true) __fn_SpawnParticles = this.FindFunction("SpawnParticles", true);
@@ -93,9 +82,6 @@ public partial class RParticleModuleSpawnOnDeath : BmSDK.BmGame.RParticleModuleO
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: ParticleEffect
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystem ParticleEffect
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystem>(Ptr + 56); }

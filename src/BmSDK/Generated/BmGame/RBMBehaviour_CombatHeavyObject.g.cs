@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMBehaviour_CombatHeavyObject<br/>
-/// (size = 768)
-/// (flags = 134226066)
-/// </summary>
 public partial class RBMBehaviour_CombatHeavyObject : BmSDK.BmGame.RBMBehaviour_CombatAI, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMBehaviour_CombatHeavyObject : BmSDK.BmGame.RBMBehaviour_
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_TriggerWeaponBomb;
-    /// <summary>
-    /// Function: TriggerWeaponBomb
-    /// </summary>
     public unsafe override bool TriggerWeaponBomb()
     {
         if (__name_TriggerWeaponBomb.Index == 0) __name_TriggerWeaponBomb = new("TriggerWeaponBomb");
@@ -92,9 +81,6 @@ public partial class RBMBehaviour_CombatHeavyObject : BmSDK.BmGame.RBMBehaviour_
     }
 
     private static BmSDK.Function __fn_DropHeavyObject;
-    /// <summary>
-    /// Function: DropHeavyObject
-    /// </summary>
     public unsafe virtual void DropHeavyObject()
     {
         if (__fn_DropHeavyObject?.IsValid != true) __fn_DropHeavyObject = this.FindFunction("DropHeavyObject", true);
@@ -105,9 +91,6 @@ public partial class RBMBehaviour_CombatHeavyObject : BmSDK.BmGame.RBMBehaviour_
     }
 
     private static BmSDK.FName __name_GetMovementForce;
-    /// <summary>
-    /// Function: GetMovementForce
-    /// </summary>
     public unsafe override System.Numerics.Vector3 GetMovementForce(System.Numerics.Vector3 SourceLocation = default)
     {
         if (__name_GetMovementForce.Index == 0) __name_GetMovementForce = new("GetMovementForce");
@@ -126,9 +109,6 @@ public partial class RBMBehaviour_CombatHeavyObject : BmSDK.BmGame.RBMBehaviour_
     }
 
     private static BmSDK.FName __name_GetAttackPriority;
-    /// <summary>
-    /// Function: GetAttackPriority
-    /// </summary>
     public unsafe override int GetAttackPriority(bool bForceAttack)
     {
         if (__name_GetAttackPriority.Index == 0) __name_GetAttackPriority = new("GetAttackPriority");
@@ -140,9 +120,6 @@ public partial class RBMBehaviour_CombatHeavyObject : BmSDK.BmGame.RBMBehaviour_
     }
 
     private static BmSDK.FName __name_GetPossibleMoves;
-    /// <summary>
-    /// Function: GetPossibleMoves
-    /// </summary>
     public unsafe override void GetPossibleMoves(out BmSDK.TArray<BmSDK.Class> PossibleMoves)
     {
         if (__name_GetPossibleMoves.Index == 0) __name_GetPossibleMoves = new("GetPossibleMoves");
@@ -154,9 +131,6 @@ public partial class RBMBehaviour_CombatHeavyObject : BmSDK.BmGame.RBMBehaviour_
     }
 
     private static BmSDK.FName __name_ShouldUseEnvironment;
-    /// <summary>
-    /// Function: ShouldUseEnvironment
-    /// </summary>
     public unsafe override bool ShouldUseEnvironment(float DeltaTime, bool bForceCheck)
     {
         if (__name_ShouldUseEnvironment.Index == 0) __name_ShouldUseEnvironment = new("ShouldUseEnvironment");
@@ -168,9 +142,6 @@ public partial class RBMBehaviour_CombatHeavyObject : BmSDK.BmGame.RBMBehaviour_
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 8);
     }
 
-    /// <summary>
-    /// FloatProperty: DropBoxTimer
-    /// </summary>
     public unsafe float DropBoxTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 764); }

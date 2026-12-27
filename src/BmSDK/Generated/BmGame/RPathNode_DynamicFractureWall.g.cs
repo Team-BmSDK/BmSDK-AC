@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RPathNode_DynamicFractureWall<br/>
-/// (size = 668)
-/// (flags = 142606994)
-/// </summary>
 public partial class RPathNode_DynamicFractureWall : BmSDK.BmGame.RPathNode, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

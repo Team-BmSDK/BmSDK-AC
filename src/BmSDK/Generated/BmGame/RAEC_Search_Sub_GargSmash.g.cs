@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAEC_Search_Sub_GargSmash<br/>
-/// (size = 592)
-/// (flags = 8388626)
-/// </summary>
 public partial class RAEC_Search_Sub_GargSmash : BmSDK.BmGame.RAEC_Search_Sub, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RAEC_Search_Sub_GargSmash : BmSDK.BmGame.RAEC_Search_Sub, B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_BuildGargSearch;
-    /// <summary>
-    /// Function: BuildGargSearch
-    /// </summary>
     public unsafe virtual void BuildGargSearch()
     {
         if (__fn_BuildGargSearch?.IsValid != true) __fn_BuildGargSearch = this.FindFunction("BuildGargSearch", true);
@@ -92,9 +81,6 @@ public partial class RAEC_Search_Sub_GargSmash : BmSDK.BmGame.RAEC_Search_Sub, B
     }
 
     private static BmSDK.Function __fn_ClearGargSearch;
-    /// <summary>
-    /// Function: ClearGargSearch
-    /// </summary>
     public unsafe virtual void ClearGargSearch()
     {
         if (__fn_ClearGargSearch?.IsValid != true) __fn_ClearGargSearch = this.FindFunction("ClearGargSearch", true);
@@ -105,9 +91,6 @@ public partial class RAEC_Search_Sub_GargSmash : BmSDK.BmGame.RAEC_Search_Sub, B
     }
 
     private static BmSDK.FName __name_AtUltimateDest;
-    /// <summary>
-    /// Function: AtUltimateDest
-    /// </summary>
     public unsafe override void AtUltimateDest()
     {
         if (__name_AtUltimateDest.Index == 0) __name_AtUltimateDest = new("AtUltimateDest");
@@ -118,9 +101,6 @@ public partial class RAEC_Search_Sub_GargSmash : BmSDK.BmGame.RAEC_Search_Sub, B
     }
 
     private static BmSDK.Function __fn_ImmiediateSmash;
-    /// <summary>
-    /// Function: ImmiediateSmash
-    /// </summary>
     public unsafe virtual void ImmiediateSmash()
     {
         if (__fn_ImmiediateSmash?.IsValid != true) __fn_ImmiediateSmash = this.FindFunction("ImmiediateSmash", true);
@@ -131,9 +111,6 @@ public partial class RAEC_Search_Sub_GargSmash : BmSDK.BmGame.RAEC_Search_Sub, B
     }
 
     private static BmSDK.FName __name_NotifyGunEmpty;
-    /// <summary>
-    /// Function: NotifyGunEmpty
-    /// </summary>
     public unsafe override void NotifyGunEmpty()
     {
         if (__name_NotifyGunEmpty.Index == 0) __name_NotifyGunEmpty = new("NotifyGunEmpty");
@@ -144,9 +121,6 @@ public partial class RAEC_Search_Sub_GargSmash : BmSDK.BmGame.RAEC_Search_Sub, B
     }
 
     private static BmSDK.FName __name_PreStreamOut;
-    /// <summary>
-    /// Function: PreStreamOut
-    /// </summary>
     public unsafe override void PreStreamOut()
     {
         if (__name_PreStreamOut.Index == 0) __name_PreStreamOut = new("PreStreamOut");
@@ -156,24 +130,15 @@ public partial class RAEC_Search_Sub_GargSmash : BmSDK.BmGame.RAEC_Search_Sub, B
         return;
     }
 
-    /// <summary>
-    /// Struct: FGargSearchItem
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FGargSearchItem
     {
-        /// <summary>
-        /// ObjectProperty: Path
-        /// </summary>
         public unsafe BmSDK.BmGame.RNavigationHandle Path
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RNavigationHandle>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: Garg
-        /// </summary>
         public unsafe BmSDK.BmGame.RHidePoint Garg
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RHidePoint>(Ptr + 4); }; }
@@ -181,27 +146,18 @@ public partial class RAEC_Search_Sub_GargSmash : BmSDK.BmGame.RAEC_Search_Sub, B
         }
     }
 
-    /// <summary>
-    /// ObjectProperty: CurrentTargetVantage
-    /// </summary>
     public unsafe BmSDK.BmGame.RHidePoint CurrentTargetVantage
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RHidePoint>(Ptr + 572); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 572); }
     }
 
-    /// <summary>
-    /// ArrayProperty: GargSearch
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RAEC_Search_Sub_GargSmash.FGargSearchItem> GargSearch
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RAEC_Search_Sub_GargSmash.FGargSearchItem>>(Ptr + 576); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 576); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHasDoneOneSmash
-    /// </summary>
     public unsafe bool bHasDoneOneSmash
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 588) & 1) != 0; }

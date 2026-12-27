@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RBMBehaviour_MoveToBase<br/>
-/// (size = 445)
-/// (flags = 134226067)
-/// </summary>
 public partial class RBMBehaviour_MoveToBase : BmSDK.BmGame.RBMBehaviour, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RBMBehaviour_MoveToBase : BmSDK.BmGame.RBMBehaviour, BmSDK.
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -87,9 +76,6 @@ public partial class RBMBehaviour_MoveToBase : BmSDK.BmGame.RBMBehaviour, BmSDK.
     }
 
     private static BmSDK.FName __name_CheckForCloseProximity;
-    /// <summary>
-    /// Function: CheckForCloseProximity
-    /// </summary>
     public unsafe virtual bool CheckForCloseProximity(float DeltaTime)
     {
         if (__name_CheckForCloseProximity.Index == 0) __name_CheckForCloseProximity = new("CheckForCloseProximity");
@@ -101,9 +87,6 @@ public partial class RBMBehaviour_MoveToBase : BmSDK.BmGame.RBMBehaviour, BmSDK.
     }
 
     private static BmSDK.FName __name_PlayerBumped;
-    /// <summary>
-    /// Function: PlayerBumped
-    /// </summary>
     public unsafe override void PlayerBumped(bool bFriendly)
     {
         if (__name_PlayerBumped.Index == 0) __name_PlayerBumped = new("PlayerBumped");
@@ -115,9 +98,6 @@ public partial class RBMBehaviour_MoveToBase : BmSDK.BmGame.RBMBehaviour, BmSDK.
     }
 
     private static BmSDK.FName __name_GadgetNoise;
-    /// <summary>
-    /// Function: GadgetNoise
-    /// </summary>
     public unsafe override void GadgetNoise(System.Numerics.Vector3 HitLoc)
     {
         if (__name_GadgetNoise.Index == 0) __name_GadgetNoise = new("GadgetNoise");
@@ -129,9 +109,6 @@ public partial class RBMBehaviour_MoveToBase : BmSDK.BmGame.RBMBehaviour, BmSDK.
     }
 
     private static BmSDK.FName __name_PlayStartedAnimation;
-    /// <summary>
-    /// Function: PlayStartedAnimation
-    /// </summary>
     public unsafe virtual void PlayStartedAnimation()
     {
         if (__name_PlayStartedAnimation.Index == 0) __name_PlayStartedAnimation = new("PlayStartedAnimation");
@@ -142,9 +119,6 @@ public partial class RBMBehaviour_MoveToBase : BmSDK.BmGame.RBMBehaviour, BmSDK.
     }
 
     private static BmSDK.FName __name_IsReadyToPlayStartledAnimation;
-    /// <summary>
-    /// Function: IsReadyToPlayStartledAnimation
-    /// </summary>
     public unsafe virtual bool IsReadyToPlayStartledAnimation()
     {
         if (__name_IsReadyToPlayStartledAnimation.Index == 0) __name_IsReadyToPlayStartledAnimation = new("IsReadyToPlayStartledAnimation");
@@ -155,9 +129,6 @@ public partial class RBMBehaviour_MoveToBase : BmSDK.BmGame.RBMBehaviour, BmSDK.
     }
 
     private static BmSDK.Function __fn_SetMoveToSpeed;
-    /// <summary>
-    /// Function: SetMoveToSpeed
-    /// </summary>
     public unsafe virtual void SetMoveToSpeed()
     {
         if (__fn_SetMoveToSpeed?.IsValid != true) __fn_SetMoveToSpeed = this.FindFunction("SetMoveToSpeed", true);
@@ -168,9 +139,6 @@ public partial class RBMBehaviour_MoveToBase : BmSDK.BmGame.RBMBehaviour, BmSDK.
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -180,9 +148,6 @@ public partial class RBMBehaviour_MoveToBase : BmSDK.BmGame.RBMBehaviour, BmSDK.
         return;
     }
 
-    /// <summary>
-    /// Enum: MoveToSpeed
-    /// </summary>
     public enum MoveToSpeed : byte
     {
         MOVETOSPEED_Walk = 0,
@@ -191,51 +156,33 @@ public partial class RBMBehaviour_MoveToBase : BmSDK.BmGame.RBMBehaviour, BmSDK.
         MOVETOSPEED_MAX = 3,
     }
 
-    /// <summary>
-    /// Struct: FStartleOptions
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 44)]
     public partial record struct FStartleOptions
     {
-        /// <summary>
-        /// FloatProperty: TimeBetweenStartles
-        /// </summary>
         public unsafe float TimeBetweenStartles
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: StartledAnimations
-        /// </summary>
         public unsafe BmSDK.BmGame.RBMBehaviour_MoveToBase.FMoveToStartledAnimationData StartledAnimations
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMBehaviour_MoveToBase.FMoveToStartledAnimationData>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: StartledAnimSet
-        /// </summary>
         public unsafe BmSDK.Engine.AnimSet StartledAnimSet
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(Ptr + 28); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 28); }; }
         }
 
-        /// <summary>
-        /// NameProperty: StateBeforeStartle
-        /// </summary>
         public unsafe BmSDK.FName StateBeforeStartle
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 32); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 32); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: StartledTimer
-        /// </summary>
         public unsafe float StartledTimer
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 40); }; }
@@ -243,24 +190,15 @@ public partial class RBMBehaviour_MoveToBase : BmSDK.BmGame.RBMBehaviour, BmSDK.
         }
     }
 
-    /// <summary>
-    /// Struct: FMoveToStartledAnimationData
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FMoveToStartledAnimationData
     {
-        /// <summary>
-        /// StructProperty: FrontStartle
-        /// </summary>
         public unsafe BmSDK.BmGame.RBMBehaviour_MoveToBase.FMoveToRandomAnimation FrontStartle
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMBehaviour_MoveToBase.FMoveToRandomAnimation>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: BackStartle
-        /// </summary>
         public unsafe BmSDK.BmGame.RBMBehaviour_MoveToBase.FMoveToRandomAnimation BackStartle
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMBehaviour_MoveToBase.FMoveToRandomAnimation>(Ptr + 12); }; }
@@ -268,24 +206,15 @@ public partial class RBMBehaviour_MoveToBase : BmSDK.BmGame.RBMBehaviour, BmSDK.
         }
     }
 
-    /// <summary>
-    /// Struct: FMoveToRandomAnimation
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FMoveToRandomAnimation
     {
-        /// <summary>
-        /// NameProperty: AnimationName
-        /// </summary>
         public unsafe BmSDK.FName AnimationName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bHasNoMovement
-        /// </summary>
         public unsafe bool bHasNoMovement
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 8) & 1) != 0; }; }
@@ -293,24 +222,15 @@ public partial class RBMBehaviour_MoveToBase : BmSDK.BmGame.RBMBehaviour, BmSDK.
         }
     }
 
-    /// <summary>
-    /// ObjectProperty: Batman
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnPlayer Batman
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnPlayer>(Ptr + 396); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 396); }
     }
 
-    /// <summary>
-    /// StructProperty: StartleSettings
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RBMBehaviour_MoveToBase.FStartleOptions StartleSettings
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RBMBehaviour_MoveToBase.FStartleOptions>(Ptr + 400);
 
-    /// <summary>
-    /// ByteProperty: Speed
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMBehaviour_MoveToBase.MoveToSpeed Speed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMBehaviour_MoveToBase.MoveToSpeed>(Ptr + 444); }

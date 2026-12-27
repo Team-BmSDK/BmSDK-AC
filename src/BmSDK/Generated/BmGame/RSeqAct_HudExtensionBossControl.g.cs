@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqAct_HudExtensionBossControl<br/>
-/// (size = 205)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_HudExtensionBossControl : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_HudExtensionBossControl : BmSDK.Engine.SequenceActi
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -91,18 +80,12 @@ public partial class RSeqAct_HudExtensionBossControl : BmSDK.Engine.SequenceActi
         return;
     }
 
-    /// <summary>
-    /// ByteProperty: TheAction
-    /// </summary>
     public unsafe BmSDK.BmGame.RSeqAct_HudExtensionBossControl.BossHUDControl TheAction
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSeqAct_HudExtensionBossControl.BossHUDControl>(Ptr + 204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// Enum: BossHUDControl
-    /// </summary>
     public enum BossHUDControl : byte
     {
         BHC_Show = 0,

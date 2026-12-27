@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RHarleyRocket<br/>
-/// (size = 600)
-/// (flags = 8388626)
-/// </summary>
 public partial class RHarleyRocket : BmSDK.BmGame.RPenguinRocketBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RHarleyRocket : BmSDK.BmGame.RPenguinRocketBase, BmSDK.IGam
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_RemoveBomb;
-    /// <summary>
-    /// Function: RemoveBomb
-    /// </summary>
     public unsafe virtual void RemoveBomb()
     {
         if (__name_RemoveBomb.Index == 0) __name_RemoveBomb = new("RemoveBomb");
@@ -92,9 +81,6 @@ public partial class RHarleyRocket : BmSDK.BmGame.RPenguinRocketBase, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_HurtBatman;
-    /// <summary>
-    /// Function: HurtBatman
-    /// </summary>
     public unsafe virtual void HurtBatman()
     {
         if (__fn_HurtBatman?.IsValid != true) __fn_HurtBatman = this.FindFunction("HurtBatman", true);
@@ -105,9 +91,6 @@ public partial class RHarleyRocket : BmSDK.BmGame.RPenguinRocketBase, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_HitLevel;
-    /// <summary>
-    /// Function: HitLevel
-    /// </summary>
     public unsafe override void HitLevel(System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
         if (__name_HitLevel.Index == 0) __name_HitLevel = new("HitLevel");
@@ -120,9 +103,6 @@ public partial class RHarleyRocket : BmSDK.BmGame.RPenguinRocketBase, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_TriggerCowerEvent;
-    /// <summary>
-    /// Function: TriggerCowerEvent
-    /// </summary>
     public unsafe virtual void TriggerCowerEvent()
     {
         if (__name_TriggerCowerEvent.Index == 0) __name_TriggerCowerEvent = new("TriggerCowerEvent");
@@ -133,9 +113,6 @@ public partial class RHarleyRocket : BmSDK.BmGame.RPenguinRocketBase, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_Explode;
-    /// <summary>
-    /// Function: Explode
-    /// </summary>
     public unsafe virtual void Explode()
     {
         if (__name_Explode.Index == 0) __name_Explode = new("Explode");
@@ -146,9 +123,6 @@ public partial class RHarleyRocket : BmSDK.BmGame.RPenguinRocketBase, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_InitialiseRocket;
-    /// <summary>
-    /// Function: InitialiseRocket
-    /// </summary>
     public unsafe virtual void InitialiseRocket(BmSDK.BmGame.RPawnVillain Spawner, float Damage, float FlightSpd, float ExplosionRadius, float StartAngle, float MaxWidth, bool forceHurtPlayer = default)
     {
         if (__name_InitialiseRocket.Index == 0) __name_InitialiseRocket = new("InitialiseRocket");
@@ -166,9 +140,6 @@ public partial class RHarleyRocket : BmSDK.BmGame.RPenguinRocketBase, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -180,9 +151,6 @@ public partial class RHarleyRocket : BmSDK.BmGame.RPenguinRocketBase, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_UpdateMoveTarget;
-    /// <summary>
-    /// Function: UpdateMoveTarget
-    /// </summary>
     public unsafe virtual void UpdateMoveTarget(float DeltaTime)
     {
         if (__name_UpdateMoveTarget.Index == 0) __name_UpdateMoveTarget = new("UpdateMoveTarget");
@@ -194,9 +162,6 @@ public partial class RHarleyRocket : BmSDK.BmGame.RPenguinRocketBase, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_GetTargetLoc;
-    /// <summary>
-    /// Function: GetTargetLoc
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetTargetLoc()
     {
         if (__name_GetTargetLoc.Index == 0) __name_GetTargetLoc = new("GetTargetLoc");
@@ -207,9 +172,6 @@ public partial class RHarleyRocket : BmSDK.BmGame.RPenguinRocketBase, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_CheckRagdollThugs;
-    /// <summary>
-    /// Function: CheckRagdollThugs
-    /// </summary>
     public unsafe virtual void CheckRagdollThugs()
     {
         if (__name_CheckRagdollThugs.Index == 0) __name_CheckRagdollThugs = new("CheckRagdollThugs");
@@ -220,9 +182,6 @@ public partial class RHarleyRocket : BmSDK.BmGame.RPenguinRocketBase, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_IsExploded;
-    /// <summary>
-    /// Function: IsExploded
-    /// </summary>
     public unsafe virtual bool IsExploded(BmSDK.BmGame.RPawnVillain TestThug)
     {
         if (__name_IsExploded.Index == 0) __name_IsExploded = new("IsExploded");
@@ -234,9 +193,6 @@ public partial class RHarleyRocket : BmSDK.BmGame.RPenguinRocketBase, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_IsBMImmune;
-    /// <summary>
-    /// Function: IsBMImmune
-    /// </summary>
     public unsafe virtual bool IsBMImmune()
     {
         if (__name_IsBMImmune.Index == 0) __name_IsBMImmune = new("IsBMImmune");
@@ -247,9 +203,6 @@ public partial class RHarleyRocket : BmSDK.BmGame.RPenguinRocketBase, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_IsInfluenced;
-    /// <summary>
-    /// Function: IsInfluenced
-    /// </summary>
     public unsafe virtual bool IsInfluenced(BmSDK.BmGame.RPawnVillain TestThug)
     {
         if (__name_IsInfluenced.Index == 0) __name_IsInfluenced = new("IsInfluenced");
@@ -261,9 +214,6 @@ public partial class RHarleyRocket : BmSDK.BmGame.RPenguinRocketBase, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_CheckThugInfluence;
-    /// <summary>
-    /// Function: CheckThugInfluence
-    /// </summary>
     public unsafe virtual void CheckThugInfluence()
     {
         if (__name_CheckThugInfluence.Index == 0) __name_CheckThugInfluence = new("CheckThugInfluence");
@@ -274,9 +224,6 @@ public partial class RHarleyRocket : BmSDK.BmGame.RPenguinRocketBase, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_CheckDistanceToTargets;
-    /// <summary>
-    /// Function: CheckDistanceToTargets
-    /// </summary>
     public unsafe virtual void CheckDistanceToTargets()
     {
         if (__name_CheckDistanceToTargets.Index == 0) __name_CheckDistanceToTargets = new("CheckDistanceToTargets");
@@ -286,218 +233,140 @@ public partial class RHarleyRocket : BmSDK.BmGame.RPenguinRocketBase, BmSDK.IGam
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bExtraExplosive
-    /// </summary>
     public unsafe bool bExtraExplosive
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 484); }
     }
 
-    /// <summary>
-    /// BoolProperty: bExploded
-    /// </summary>
     public unsafe bool bExploded
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 484); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHitPlayer
-    /// </summary>
     public unsafe bool bHitPlayer
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 484); }
     }
 
-    /// <summary>
-    /// BoolProperty: bNoLOSCheckForHurtBatman
-    /// </summary>
     public unsafe bool bNoLOSCheckForHurtBatman
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 484); }
     }
 
-    /// <summary>
-    /// InlineArray{ComponentProperty}: ExplosionFX
-    /// </summary>
     public InlineArray<BmSDK.Engine.ParticleSystemComponent> ExplosionFX => new(2, Ptr + 488, 4, this);
 
-    /// <summary>
-    /// ComponentProperty: ExplosionFX
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystemComponent ExplosionFX_0
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystemComponent>(Ptr + 488); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 488); }
     }
-    /// <summary>
-    /// ComponentProperty: ExplosionFX
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystemComponent ExplosionFX_1
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystemComponent>(Ptr + 492); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 492); }
     }
 
-    /// <summary>
-    /// ComponentProperty: FuseFX
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystemComponent FuseFX
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystemComponent>(Ptr + 496); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 496); }
     }
 
-    /// <summary>
-    /// InlineArray{FloatProperty}: dmgRadius
-    /// </summary>
     public InlineArray<float> dmgRadius => new(2, Ptr + 500, 4, this);
 
-    /// <summary>
-    /// FloatProperty: dmgRadius
-    /// </summary>
     public unsafe float dmgRadius_0
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 500); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 500); }
     }
-    /// <summary>
-    /// FloatProperty: dmgRadius
-    /// </summary>
     public unsafe float dmgRadius_1
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 504); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 504); }
     }
 
-    /// <summary>
-    /// FloatProperty: BombExplodeRadius
-    /// </summary>
     public unsafe float BombExplodeRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 508); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 508); }
     }
 
-    /// <summary>
-    /// FloatProperty: BombKillPlayerDamage
-    /// </summary>
     public unsafe float BombKillPlayerDamage
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 512); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 512); }
     }
 
-    /// <summary>
-    /// FloatProperty: ExplosionImpulse
-    /// </summary>
     public unsafe float ExplosionImpulse
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 516); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 516); }
     }
 
-    /// <summary>
-    /// FloatProperty: Lifetime
-    /// </summary>
     public unsafe float Lifetime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 520); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 520); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Bats
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnPlayer Bats
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnPlayer>(Ptr + 524); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 524); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Harley
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnVillain Harley
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnVillain>(Ptr + 528); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 528); }
     }
 
-    /// <summary>
-    /// StructProperty: FlightDirection
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 FlightDirection
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 532);
 
-    /// <summary>
-    /// FloatProperty: FlightSpeed
-    /// </summary>
     public unsafe float FlightSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 544); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 544); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ExplodeEvent
-    /// </summary>
     public unsafe BmSDK.Engine.AkEvent ExplodeEvent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 548); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 548); }
     }
 
-    /// <summary>
-    /// FloatProperty: CollisionCheckImmunity
-    /// </summary>
     public unsafe float CollisionCheckImmunity
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 552); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 552); }
     }
 
-    /// <summary>
-    /// StructProperty: DownSpeed
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 DownSpeed
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 556);
 
-    /// <summary>
-    /// ArrayProperty: InfluencedThugs
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RPawnVillain> InfluencedThugs
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RPawnVillain>>(Ptr + 568); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 568); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ExplodedThugs
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RPawnVillain> ExplodedThugs
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RPawnVillain>>(Ptr + 580); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 580); }
     }
 
-    /// <summary>
-    /// FloatProperty: InfluenceRadius
-    /// </summary>
     public unsafe float InfluenceRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 592); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 592); }
     }
 
-    /// <summary>
-    /// FloatProperty: explodeScale
-    /// </summary>
     public unsafe float explodeScale
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 596); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: UIDataStore_Strings<br/>
-/// (size = 120)
-/// (flags = 134217882)
-/// </summary>
 public partial class UIDataStore_Strings : BmSDK.Engine.UIDataStore_StringBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class UIDataStore_Strings : BmSDK.Engine.UIDataStore_StringBase, 
         where TComponent : class, Framework.IScriptComponent<UIDataStore_Strings>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ArrayProperty: LocFileProviders
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.UIConfigFileProvider> LocFileProviders
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.UIConfigFileProvider>>(Ptr + 108); }

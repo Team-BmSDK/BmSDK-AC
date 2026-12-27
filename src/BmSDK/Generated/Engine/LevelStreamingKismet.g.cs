@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: LevelStreamingKismet<br/>
-/// (size = 164)
-/// (flags = 134221970)
+/// Kismet triggerable streaming implementation.
 /// </summary>
 public partial class LevelStreamingKismet : BmSDK.Engine.LevelStreaming, BmSDK.IGameObject
 {

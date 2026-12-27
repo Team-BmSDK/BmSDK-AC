@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RRiddlerRewardCage<br/>
-/// (size = 544)
-/// (flags = 8389138)
-/// </summary>
 public partial class RRiddlerRewardCage : BmSDK.BmGame.RSkeletalMeshActor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RRiddlerRewardCage : BmSDK.BmGame.RSkeletalMeshActor, BmSDK
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -93,9 +82,6 @@ public partial class RRiddlerRewardCage : BmSDK.BmGame.RSkeletalMeshActor, BmSDK
     }
 
     private static BmSDK.FName __name_OnToggle;
-    /// <summary>
-    /// Function: OnToggle
-    /// </summary>
     public unsafe override void OnToggle(BmSDK.Engine.SeqAct_Toggle Action)
     {
         if (__name_OnToggle.Index == 0) __name_OnToggle = new("OnToggle");
@@ -107,9 +93,6 @@ public partial class RRiddlerRewardCage : BmSDK.BmGame.RSkeletalMeshActor, BmSDK
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -120,9 +103,6 @@ public partial class RRiddlerRewardCage : BmSDK.BmGame.RSkeletalMeshActor, BmSDK
     }
 
     private static BmSDK.Function __fn_Close;
-    /// <summary>
-    /// Function: Close
-    /// </summary>
     public unsafe virtual void Close()
     {
         if (__fn_Close?.IsValid != true) __fn_Close = this.FindFunction("Close", true);
@@ -133,9 +113,6 @@ public partial class RRiddlerRewardCage : BmSDK.BmGame.RSkeletalMeshActor, BmSDK
     }
 
     private static BmSDK.Function __fn_Open;
-    /// <summary>
-    /// Function: Open
-    /// </summary>
     public unsafe virtual void Open()
     {
         if (__fn_Open?.IsValid != true) __fn_Open = this.FindFunction("Open", true);
@@ -146,9 +123,6 @@ public partial class RRiddlerRewardCage : BmSDK.BmGame.RSkeletalMeshActor, BmSDK
     }
 
     private static BmSDK.Function __fn_ResetStasis;
-    /// <summary>
-    /// Function: ResetStasis
-    /// </summary>
     public unsafe virtual void ResetStasis()
     {
         if (__fn_ResetStasis?.IsValid != true) __fn_ResetStasis = this.FindFunction("ResetStasis", true);
@@ -159,9 +133,6 @@ public partial class RRiddlerRewardCage : BmSDK.BmGame.RSkeletalMeshActor, BmSDK
     }
 
     private static BmSDK.Function __fn_BlendToOpen;
-    /// <summary>
-    /// Function: BlendToOpen
-    /// </summary>
     public unsafe virtual void BlendToOpen()
     {
         if (__fn_BlendToOpen?.IsValid != true) __fn_BlendToOpen = this.FindFunction("BlendToOpen", true);
@@ -172,9 +143,6 @@ public partial class RRiddlerRewardCage : BmSDK.BmGame.RSkeletalMeshActor, BmSDK
     }
 
     private static BmSDK.Function __fn_BlendToClose;
-    /// <summary>
-    /// Function: BlendToClose
-    /// </summary>
     public unsafe virtual void BlendToClose()
     {
         if (__fn_BlendToClose?.IsValid != true) __fn_BlendToClose = this.FindFunction("BlendToClose", true);
@@ -184,36 +152,24 @@ public partial class RRiddlerRewardCage : BmSDK.BmGame.RSkeletalMeshActor, BmSDK
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: QuestionMark
-    /// </summary>
     public unsafe BmSDK.BmGame.RPickupBase QuestionMark
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPickupBase>(Ptr + 528); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 528); }
     }
 
-    /// <summary>
-    /// FloatProperty: OpenTime
-    /// </summary>
     public unsafe float OpenTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 532); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 532); }
     }
 
-    /// <summary>
-    /// FloatProperty: CurrentTimeOpen
-    /// </summary>
     public unsafe float CurrentTimeOpen
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 536); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 536); }
     }
 
-    /// <summary>
-    /// BoolProperty: bOpen
-    /// </summary>
     public unsafe bool bOpen
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 540) & 1) != 0; }

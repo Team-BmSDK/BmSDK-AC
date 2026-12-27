@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RPawnVillainThugNoMirror<br/>
-/// (size = 3564)
-/// (flags = 10485814)
-/// </summary>
 public partial class RPawnVillainThugNoMirror : BmSDK.BmGame.RPawnVillainThug, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

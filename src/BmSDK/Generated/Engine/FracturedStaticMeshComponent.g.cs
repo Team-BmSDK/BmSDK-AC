@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: FracturedStaticMeshComponent<br/>
-/// (size = 616)
-/// (flags = 2290094226)
-/// </summary>
 public partial class FracturedStaticMeshComponent : BmSDK.Engine.FracturedBaseComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,7 +72,7 @@ public partial class FracturedStaticMeshComponent : BmSDK.Engine.FracturedBaseCo
 
     private static BmSDK.Function __fn_GetFracturedMeshPhysMaterial;
     /// <summary>
-    /// Function: GetFracturedMeshPhysMaterial
+    /// Util for getting the PhysicalMaterial applied to this mesh
     /// </summary>
     public unsafe virtual BmSDK.Engine.PhysicalMaterial GetFracturedMeshPhysMaterial()
     {
@@ -100,7 +92,7 @@ public partial class FracturedStaticMeshComponent : BmSDK.Engine.FracturedBaseCo
 
     private static BmSDK.Function __fn_RecreatePhysState;
     /// <summary>
-    /// Function: RecreatePhysState
+    /// Re-create physics state - needed if hiding parts would change physics collision of the object.
     /// </summary>
     public unsafe virtual void RecreatePhysState()
     {
@@ -120,7 +112,7 @@ public partial class FracturedStaticMeshComponent : BmSDK.Engine.FracturedBaseCo
 
     private static BmSDK.Function __fn_GetCoreFragmentIndex;
     /// <summary>
-    /// Function: GetCoreFragmentIndex
+    /// Gets the index that is the 'core' of this mesh.
     /// </summary>
     public unsafe virtual int GetCoreFragmentIndex()
     {
@@ -140,7 +132,7 @@ public partial class FracturedStaticMeshComponent : BmSDK.Engine.FracturedBaseCo
 
     private static BmSDK.Function __fn_GetFragmentAverageExteriorNormal;
     /// <summary>
-    /// Function: GetFragmentAverageExteriorNormal
+    /// Returns average exterior normal of a particular chunk.
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetFragmentAverageExteriorNormal(int FragmentIndex)
     {
@@ -161,7 +153,7 @@ public partial class FracturedStaticMeshComponent : BmSDK.Engine.FracturedBaseCo
 
     private static BmSDK.Function __fn_GetFragmentBox;
     /// <summary>
-    /// Function: GetFragmentBox
+    /// Get the bounding box of a specific chunk, in world space.
     /// </summary>
     public unsafe virtual BmSDK.GameObject.FBox GetFragmentBox(int FragmentIndex)
     {
@@ -182,7 +174,7 @@ public partial class FracturedStaticMeshComponent : BmSDK.Engine.FracturedBaseCo
 
     private static BmSDK.Function __fn_IsNoPhysFragment;
     /// <summary>
-    /// Function: IsNoPhysFragment
+    /// Returns if this fragment should never spawn a physics object.
     /// </summary>
     public unsafe virtual bool IsNoPhysFragment(int FragmentIndex)
     {
@@ -203,7 +195,7 @@ public partial class FracturedStaticMeshComponent : BmSDK.Engine.FracturedBaseCo
 
     private static BmSDK.Function __fn_IsFragmentDestroyable;
     /// <summary>
-    /// Function: IsFragmentDestroyable
+    /// Returns if this fragment is destroyable.
     /// </summary>
     public unsafe virtual bool IsFragmentDestroyable(int FragmentIndex)
     {
@@ -224,7 +216,7 @@ public partial class FracturedStaticMeshComponent : BmSDK.Engine.FracturedBaseCo
 
     private static BmSDK.Function __fn_SetVisibleFragments;
     /// <summary>
-    /// Function: SetVisibleFragments
+    /// Change the set of visible fragments.
     /// </summary>
     public unsafe virtual void SetVisibleFragments(BmSDK.TArray<byte> VisibilityFactors)
     {
@@ -243,24 +235,15 @@ public partial class FracturedStaticMeshComponent : BmSDK.Engine.FracturedBaseCo
         return;
     }
 
-    /// <summary>
-    /// Struct: FFragmentGroup
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FFragmentGroup
     {
-        /// <summary>
-        /// ArrayProperty: FragmentIndices
-        /// </summary>
         public unsafe BmSDK.TArray<int> FragmentIndices
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bGroupIsRooted
-        /// </summary>
         public unsafe bool bGroupIsRooted
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 12) & 1) != 0; }; }
@@ -269,7 +252,7 @@ public partial class FracturedStaticMeshComponent : BmSDK.Engine.FracturedBaseCo
     }
 
     /// <summary>
-    /// ArrayProperty: FragmentNeighborsVisible
+    /// Stores non-zero for each fragment whose neighbors are all visible, and 0 otherwise.
     /// </summary>
     public unsafe BmSDK.TArray<byte> FragmentNeighborsVisible
     {
@@ -278,13 +261,13 @@ public partial class FracturedStaticMeshComponent : BmSDK.Engine.FracturedBaseCo
     }
 
     /// <summary>
-    /// StructProperty: VisibleBox
+    /// Local space bounding box of visible fragments, updated on attach.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FBox VisibleBox
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FBox>(Ptr + 524);
 
     /// <summary>
-    /// BoolProperty: bUseSkinnedRendering
+    /// If true, all fragment visibility and transform information will be forwarded to SkinnedComponent, which will handle rendering.
     /// </summary>
     public unsafe bool bUseSkinnedRendering
     {
@@ -293,7 +276,7 @@ public partial class FracturedStaticMeshComponent : BmSDK.Engine.FracturedBaseCo
     }
 
     /// <summary>
-    /// BoolProperty: bUseVisibleVertsForBounds
+    /// If true, the only thing considered when calculating the bounds of this component are the graphics verts current visible. Using this and having simplified collision will cause unpredictable results.
     /// </summary>
     public unsafe bool bUseVisibleVertsForBounds
     {
@@ -302,7 +285,7 @@ public partial class FracturedStaticMeshComponent : BmSDK.Engine.FracturedBaseCo
     }
 
     /// <summary>
-    /// BoolProperty: bTopFragmentsRootNonDestroyable
+    /// Allows per-instance override of chunk support/destroyable flags. Marks chunks at top of mesh as 'root' and 'non destroyable'.
     /// </summary>
     public unsafe bool bTopFragmentsRootNonDestroyable
     {
@@ -311,7 +294,7 @@ public partial class FracturedStaticMeshComponent : BmSDK.Engine.FracturedBaseCo
     }
 
     /// <summary>
-    /// BoolProperty: bBottomFragmentsRootNonDestroyable
+    /// Allows per-instance override of chunk support/destroyable flags. Marks chunks at bottom of mesh as 'root' and 'non destroyable'.
     /// </summary>
     public unsafe bool bBottomFragmentsRootNonDestroyable
     {
@@ -319,18 +302,12 @@ public partial class FracturedStaticMeshComponent : BmSDK.Engine.FracturedBaseCo
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 552); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 552); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCopyParentMaterialInstancesOnAttach
-    /// </summary>
     public unsafe bool bCopyParentMaterialInstancesOnAttach
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 552) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 552); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 552); }
     }
 
-    /// <summary>
-    /// BoolProperty: XRaySet
-    /// </summary>
     public unsafe bool XRaySet
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 552) & 32) != 0; }
@@ -338,7 +315,7 @@ public partial class FracturedStaticMeshComponent : BmSDK.Engine.FracturedBaseCo
     }
 
     /// <summary>
-    /// FloatProperty: TopBottomFragmentDistThreshold
+    /// Threshold distance of fragment box from top/bottom of mesh to be considered for bTop/BottomFragmentsRootNonDestroyable
     /// </summary>
     public unsafe float TopBottomFragmentDistThreshold
     {
@@ -347,7 +324,7 @@ public partial class FracturedStaticMeshComponent : BmSDK.Engine.FracturedBaseCo
     }
 
     /// <summary>
-    /// ObjectProperty: LoseChunkOutsideMaterialOverride
+    /// Allows overriding the LoseChunkOutsideMaterial on a per-instance basis.
     /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface LoseChunkOutsideMaterialOverride
     {
@@ -356,7 +333,7 @@ public partial class FracturedStaticMeshComponent : BmSDK.Engine.FracturedBaseCo
     }
 
     /// <summary>
-    /// FloatProperty: FragmentBoundsMaxZ
+    /// Z value of top of fractured piece bounds.
     /// </summary>
     public unsafe float FragmentBoundsMaxZ
     {
@@ -365,7 +342,7 @@ public partial class FracturedStaticMeshComponent : BmSDK.Engine.FracturedBaseCo
     }
 
     /// <summary>
-    /// FloatProperty: FragmentBoundsMinZ
+    /// Z value of bottom of fractured piece bounds.
     /// </summary>
     public unsafe float FragmentBoundsMinZ
     {
@@ -374,7 +351,7 @@ public partial class FracturedStaticMeshComponent : BmSDK.Engine.FracturedBaseCo
     }
 
     /// <summary>
-    /// ComponentProperty: SkinnedComponent
+    /// Component which handles rendering if bUseSkinnedRendering is true.
     /// </summary>
     public unsafe BmSDK.Engine.FracturedSkinnedMeshComponent SkinnedComponent
     {
@@ -382,86 +359,53 @@ public partial class FracturedStaticMeshComponent : BmSDK.Engine.FracturedBaseCo
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 572); }
     }
 
-    /// <summary>
-    /// InlineArray{ObjectProperty}: OldMaterial
-    /// </summary>
     public InlineArray<BmSDK.Engine.MaterialInterface> OldMaterial => new(10, Ptr + 576, 4, this);
 
-    /// <summary>
-    /// ObjectProperty: OldMaterial
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface OldMaterial_0
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 576); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 576); }
     }
-    /// <summary>
-    /// ObjectProperty: OldMaterial
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface OldMaterial_1
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 580); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 580); }
     }
-    /// <summary>
-    /// ObjectProperty: OldMaterial
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface OldMaterial_2
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 584); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 584); }
     }
-    /// <summary>
-    /// ObjectProperty: OldMaterial
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface OldMaterial_3
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 588); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 588); }
     }
-    /// <summary>
-    /// ObjectProperty: OldMaterial
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface OldMaterial_4
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 592); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 592); }
     }
-    /// <summary>
-    /// ObjectProperty: OldMaterial
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface OldMaterial_5
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 596); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 596); }
     }
-    /// <summary>
-    /// ObjectProperty: OldMaterial
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface OldMaterial_6
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 600); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 600); }
     }
-    /// <summary>
-    /// ObjectProperty: OldMaterial
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface OldMaterial_7
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 604); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 604); }
     }
-    /// <summary>
-    /// ObjectProperty: OldMaterial
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface OldMaterial_8
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 608); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 608); }
     }
-    /// <summary>
-    /// ObjectProperty: OldMaterial
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface OldMaterial_9
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 612); }

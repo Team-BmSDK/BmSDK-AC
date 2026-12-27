@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RMultiNavHandleWrapper<br/>
-/// (size = 84)
-/// (flags = 18)
-/// </summary>
 public partial class RMultiNavHandleWrapper : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RMultiNavHandleWrapper : BmSDK.GameObject, BmSDK.IGameObjec
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_IsEmpty;
-    /// <summary>
-    /// Function: IsEmpty
-    /// </summary>
     public unsafe virtual bool IsEmpty()
     {
         if (__fn_IsEmpty?.IsValid != true) __fn_IsEmpty = this.FindFunction("IsEmpty", true);
@@ -92,9 +81,6 @@ public partial class RMultiNavHandleWrapper : BmSDK.GameObject, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_IsSearching;
-    /// <summary>
-    /// Function: IsSearching
-    /// </summary>
     public unsafe virtual bool IsSearching()
     {
         if (__fn_IsSearching?.IsValid != true) __fn_IsSearching = this.FindFunction("IsSearching", true);
@@ -105,9 +91,6 @@ public partial class RMultiNavHandleWrapper : BmSDK.GameObject, BmSDK.IGameObjec
     }
 
     private static BmSDK.FName __name_FreeAllHandles;
-    /// <summary>
-    /// Function: FreeAllHandles
-    /// </summary>
     public unsafe virtual void FreeAllHandles()
     {
         if (__name_FreeAllHandles.Index == 0) __name_FreeAllHandles = new("FreeAllHandles");
@@ -118,9 +101,6 @@ public partial class RMultiNavHandleWrapper : BmSDK.GameObject, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_RemovePathByIndex;
-    /// <summary>
-    /// Function: RemovePathByIndex
-    /// </summary>
     public unsafe virtual void RemovePathByIndex(int RemIndex)
     {
         if (__fn_RemovePathByIndex?.IsValid != true) __fn_RemovePathByIndex = this.FindFunction("RemovePathByIndex", true);
@@ -132,9 +112,6 @@ public partial class RMultiNavHandleWrapper : BmSDK.GameObject, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_GetDestForIndex;
-    /// <summary>
-    /// Function: GetDestForIndex
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetDestForIndex(int TestIndex)
     {
         if (__fn_GetDestForIndex?.IsValid != true) __fn_GetDestForIndex = this.FindFunction("GetDestForIndex", true);
@@ -146,9 +123,6 @@ public partial class RMultiNavHandleWrapper : BmSDK.GameObject, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_GetDistForPathToIndex;
-    /// <summary>
-    /// Function: GetDistForPathToIndex
-    /// </summary>
     public unsafe virtual float GetDistForPathToIndex(int TestIndex)
     {
         if (__fn_GetDistForPathToIndex?.IsValid != true) __fn_GetDistForPathToIndex = this.FindFunction("GetDistForPathToIndex", true);
@@ -160,9 +134,6 @@ public partial class RMultiNavHandleWrapper : BmSDK.GameObject, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_GetDestIndexClosestTo;
-    /// <summary>
-    /// Function: GetDestIndexClosestTo
-    /// </summary>
     public unsafe virtual int GetDestIndexClosestTo(System.Numerics.Vector3 TestPos)
     {
         if (__fn_GetDestIndexClosestTo?.IsValid != true) __fn_GetDestIndexClosestTo = this.FindFunction("GetDestIndexClosestTo", true);
@@ -174,9 +145,6 @@ public partial class RMultiNavHandleWrapper : BmSDK.GameObject, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_GetNumPaths;
-    /// <summary>
-    /// Function: GetNumPaths
-    /// </summary>
     public unsafe virtual int GetNumPaths()
     {
         if (__fn_GetNumPaths?.IsValid != true) __fn_GetNumPaths = this.FindFunction("GetNumPaths", true);
@@ -187,9 +155,6 @@ public partial class RMultiNavHandleWrapper : BmSDK.GameObject, BmSDK.IGameObjec
     }
 
     private static BmSDK.FName __name_GetShortestPath;
-    /// <summary>
-    /// Function: GetShortestPath
-    /// </summary>
     public unsafe virtual bool GetShortestPath(out float bestDist, out int BestPath)
     {
         if (__name_GetShortestPath.Index == 0) __name_GetShortestPath = new("GetShortestPath");
@@ -202,9 +167,6 @@ public partial class RMultiNavHandleWrapper : BmSDK.GameObject, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_AddDestination;
-    /// <summary>
-    /// Function: AddDestination
-    /// </summary>
     public unsafe virtual void AddDestination(System.Numerics.Vector3 NewLoc, int NewIndex = default)
     {
         if (__fn_AddDestination?.IsValid != true) __fn_AddDestination = this.FindFunction("AddDestination", true);
@@ -217,9 +179,6 @@ public partial class RMultiNavHandleWrapper : BmSDK.GameObject, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_DisplaySearches;
-    /// <summary>
-    /// Function: DisplaySearches
-    /// </summary>
     public unsafe virtual void DisplaySearches()
     {
         if (__fn_DisplaySearches?.IsValid != true) __fn_DisplaySearches = this.FindFunction("DisplaySearches", true);
@@ -230,9 +189,6 @@ public partial class RMultiNavHandleWrapper : BmSDK.GameObject, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_SetAvoidPlayers;
-    /// <summary>
-    /// Function: SetAvoidPlayers
-    /// </summary>
     public unsafe virtual void SetAvoidPlayers(bool bNewVal)
     {
         if (__fn_SetAvoidPlayers?.IsValid != true) __fn_SetAvoidPlayers = this.FindFunction("SetAvoidPlayers", true);
@@ -244,9 +200,6 @@ public partial class RMultiNavHandleWrapper : BmSDK.GameObject, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_GetThug;
-    /// <summary>
-    /// Function: GetThug
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RBMPawnAI GetThug()
     {
         if (__fn_GetThug?.IsValid != true) __fn_GetThug = this.FindFunction("GetThug", true);
@@ -257,9 +210,6 @@ public partial class RMultiNavHandleWrapper : BmSDK.GameObject, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_SetThug;
-    /// <summary>
-    /// Function: SetThug
-    /// </summary>
     public unsafe virtual void SetThug(BmSDK.BmGame.RBMPawnAI NewThug, BmSDK.FName NewClaimName = default)
     {
         if (__fn_SetThug?.IsValid != true) __fn_SetThug = this.FindFunction("SetThug", true);
@@ -271,24 +221,15 @@ public partial class RMultiNavHandleWrapper : BmSDK.GameObject, BmSDK.IGameObjec
         return;
     }
 
-    /// <summary>
-    /// Struct: FIndexedNavHandle
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FIndexedNavHandle
     {
-        /// <summary>
-        /// ObjectProperty: NavHandle
-        /// </summary>
         public unsafe BmSDK.BmGame.RNavigationHandle NavHandle
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RNavigationHandle>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// IntProperty: Index
-        /// </summary>
         public unsafe int Index
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 4); }; }
@@ -296,42 +237,27 @@ public partial class RMultiNavHandleWrapper : BmSDK.GameObject, BmSDK.IGameObjec
         }
     }
 
-    /// <summary>
-    /// StructProperty: OverrideStartLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 OverrideStartLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 44);
 
-    /// <summary>
-    /// ObjectProperty: Thug
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMPawnAI Thug
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMPawnAI>(Ptr + 56); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 56); }
     }
 
-    /// <summary>
-    /// ArrayProperty: Path
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RMultiNavHandleWrapper.FIndexedNavHandle> Path
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RMultiNavHandleWrapper.FIndexedNavHandle>>(Ptr + 60); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 60); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAvoidPlayers
-    /// </summary>
     public unsafe bool bAvoidPlayers
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 72) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 72); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 72); }
     }
 
-    /// <summary>
-    /// NameProperty: ClaimName
-    /// </summary>
     public unsafe BmSDK.FName ClaimName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 76); }

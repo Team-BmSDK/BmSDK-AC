@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionVectorParameter<br/>
-/// (size = 120)
-/// (flags = 134226066)
-/// </summary>
 public partial class MaterialExpressionVectorParameter : BmSDK.Engine.MaterialExpressionParameter, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class MaterialExpressionVectorParameter : BmSDK.Engine.MaterialEx
         where TComponent : class, Framework.IScriptComponent<MaterialExpressionVectorParameter>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: DefaultValue
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FLinearColor DefaultValue
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FLinearColor>(Ptr + 104);
 }

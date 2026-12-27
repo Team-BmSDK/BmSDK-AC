@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionReflectionUV<br/>
-/// (size = 108)
-/// (flags = 134226066)
-/// </summary>
 public partial class MaterialExpressionReflectionUV : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,36 +70,24 @@ public partial class MaterialExpressionReflectionUV : BmSDK.Engine.MaterialExpre
         where TComponent : class, Framework.IScriptComponent<MaterialExpressionReflectionUV>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ObjectProperty: MaskTexture
-    /// </summary>
     public unsafe BmSDK.Engine.Texture MaskTexture
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Texture>(Ptr + 92); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 92); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ReflectionBufferTexture
-    /// </summary>
     public unsafe BmSDK.Engine.Texture ReflectionBufferTexture
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Texture>(Ptr + 96); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 96); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUseMaskTexture
-    /// </summary>
     public unsafe bool bUseMaskTexture
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 100) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 100); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 100); }
     }
 
-    /// <summary>
-    /// FloatProperty: NormalWeight
-    /// </summary>
     public unsafe float NormalWeight
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 104); }

@@ -1,12 +1,11 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SeqEvent_Console<br/>
-/// (size = 248)
-/// (flags = 134217874)
+/// Event which is activated when the user a console command.
+/// <list type="bullet">
+/// <item>Originator: the PlayerController for the player that typed the console command</item>
+/// <item>Instigator: the pawn of the player that typed the console command.</item>
+/// </list>
 /// </summary>
 public partial class SeqEvent_Console : BmSDK.Engine.SequenceEvent, BmSDK.IGameObject
 {
@@ -79,7 +78,7 @@ public partial class SeqEvent_Console : BmSDK.Engine.SequenceEvent, BmSDK.IGameO
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// NameProperty: ConsoleEventName
+    /// Name to match when entered from the console
     /// </summary>
     public unsafe BmSDK.FName ConsoleEventName
     {
@@ -88,7 +87,7 @@ public partial class SeqEvent_Console : BmSDK.Engine.SequenceEvent, BmSDK.IGameO
     }
 
     /// <summary>
-    /// StrProperty: EventDesc
+    /// Description to display when listing summary of all console events
     /// </summary>
     public unsafe BmSDK.FString EventDesc
     {

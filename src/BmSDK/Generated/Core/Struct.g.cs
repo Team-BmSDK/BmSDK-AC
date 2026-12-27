@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK;
 
 /// <summary>
-/// Class: Struct<br/>
-/// (size = 108)
-/// (flags = 268435584)
+/// Base class for all UObject types that contain fields.
 /// </summary>
 public partial class Struct : BmSDK.Field, BmSDK.IGameObject
 {

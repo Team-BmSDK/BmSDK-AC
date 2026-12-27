@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RPawnVillainGunWithCard<br/>
-/// (size = 3700)
-/// (flags = 10485814)
-/// </summary>
 public partial class RPawnVillainGunWithCard : BmSDK.BmScript.RPawnVillainGun, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPawnVillainGunWithCard : BmSDK.BmScript.RPawnVillainGun, B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_SetCanPickPocket;
-    /// <summary>
-    /// Function: SetCanPickPocket
-    /// </summary>
     public unsafe override void SetCanPickPocket(bool bEnable)
     {
         if (__name_SetCanPickPocket.Index == 0) __name_SetCanPickPocket = new("SetCanPickPocket");
@@ -93,9 +82,6 @@ public partial class RPawnVillainGunWithCard : BmSDK.BmScript.RPawnVillainGun, B
     }
 
     private static BmSDK.FName __name_HidePickPocketTarget;
-    /// <summary>
-    /// Function: HidePickPocketTarget
-    /// </summary>
     public unsafe override void HidePickPocketTarget(bool bHide)
     {
         if (__name_HidePickPocketTarget.Index == 0) __name_HidePickPocketTarget = new("HidePickPocketTarget");
@@ -107,9 +93,6 @@ public partial class RPawnVillainGunWithCard : BmSDK.BmScript.RPawnVillainGun, B
     }
 
     private static BmSDK.FName __name_AddPawnProps;
-    /// <summary>
-    /// Function: AddPawnProps
-    /// </summary>
     public unsafe override void AddPawnProps()
     {
         if (__name_AddPawnProps.Index == 0) __name_AddPawnProps = new("AddPawnProps");
@@ -120,9 +103,6 @@ public partial class RPawnVillainGunWithCard : BmSDK.BmScript.RPawnVillainGun, B
     }
 
     private static BmSDK.FName __name_PostInitCharacter;
-    /// <summary>
-    /// Function: PostInitCharacter
-    /// </summary>
     public unsafe override void PostInitCharacter()
     {
         if (__name_PostInitCharacter.Index == 0) __name_PostInitCharacter = new("PostInitCharacter");
@@ -133,9 +113,6 @@ public partial class RPawnVillainGunWithCard : BmSDK.BmScript.RPawnVillainGun, B
     }
 
     private static BmSDK.FName __name_GetSecurityCardMesh;
-    /// <summary>
-    /// Function: GetSecurityCardMesh
-    /// </summary>
     public unsafe override BmSDK.Engine.StaticMesh GetSecurityCardMesh()
     {
         if (__name_GetSecurityCardMesh.Index == 0) __name_GetSecurityCardMesh = new("GetSecurityCardMesh");
@@ -146,9 +123,6 @@ public partial class RPawnVillainGunWithCard : BmSDK.BmScript.RPawnVillainGun, B
     }
 
     private static BmSDK.Function __fn_UpdateCardParticle;
-    /// <summary>
-    /// Function: UpdateCardParticle
-    /// </summary>
     public unsafe virtual void UpdateCardParticle()
     {
         if (__fn_UpdateCardParticle?.IsValid != true) __fn_UpdateCardParticle = this.FindFunction("UpdateCardParticle", true);
@@ -159,9 +133,6 @@ public partial class RPawnVillainGunWithCard : BmSDK.BmScript.RPawnVillainGun, B
     }
 
     private static BmSDK.FName __name_ShowSecurityCard;
-    /// <summary>
-    /// Function: ShowSecurityCard
-    /// </summary>
     public unsafe override void ShowSecurityCard()
     {
         if (__name_ShowSecurityCard.Index == 0) __name_ShowSecurityCard = new("ShowSecurityCard");
@@ -172,9 +143,6 @@ public partial class RPawnVillainGunWithCard : BmSDK.BmScript.RPawnVillainGun, B
     }
 
     private static BmSDK.FName __name_HideSecurityCard;
-    /// <summary>
-    /// Function: HideSecurityCard
-    /// </summary>
     public unsafe override void HideSecurityCard()
     {
         if (__name_HideSecurityCard.Index == 0) __name_HideSecurityCard = new("HideSecurityCard");
@@ -185,9 +153,6 @@ public partial class RPawnVillainGunWithCard : BmSDK.BmScript.RPawnVillainGun, B
     }
 
     private static BmSDK.FName __name_SetInXrayMode;
-    /// <summary>
-    /// Function: SetInXrayMode
-    /// </summary>
     public unsafe override void SetInXrayMode(bool On, bool bForceOff)
     {
         if (__name_SetInXrayMode.Index == 0) __name_SetInXrayMode = new("SetInXrayMode");
@@ -199,81 +164,54 @@ public partial class RPawnVillainGunWithCard : BmSDK.BmScript.RPawnVillainGun, B
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: SecurityCardMesh
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMesh SecurityCardMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMesh>(Ptr + 3652); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3652); }
     }
 
-    /// <summary>
-    /// ComponentProperty: SecurityCard
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent SecurityCard
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMeshComponent>(Ptr + 3656); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3656); }
     }
 
-    /// <summary>
-    /// NameProperty: SecurityCardSocket
-    /// </summary>
     public unsafe BmSDK.FName SecurityCardSocket
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 3660); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3660); }
     }
 
-    /// <summary>
-    /// ComponentProperty: CardGlintParticle
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystemComponent CardGlintParticle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystemComponent>(Ptr + 3668); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3668); }
     }
 
-    /// <summary>
-    /// ComponentProperty: CardGlintParticleThermal
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystemComponent CardGlintParticleThermal
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystemComponent>(Ptr + 3672); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3672); }
     }
 
-    /// <summary>
-    /// ArrayProperty: OldMaterials
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.MaterialInterface> OldMaterials
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.MaterialInterface>>(Ptr + 3676); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3676); }
     }
 
-    /// <summary>
-    /// ObjectProperty: CardMaterial
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInstance CardMaterial
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInstance>(Ptr + 3688); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3688); }
     }
 
-    /// <summary>
-    /// ObjectProperty: CardMaterialMIC
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInstanceConstant CardMaterialMIC
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInstanceConstant>(Ptr + 3692); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3692); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCardVisible
-    /// </summary>
     public unsafe bool bCardVisible
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3696) & 1) != 0; }

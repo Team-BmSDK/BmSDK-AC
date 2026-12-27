@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: KMeshProps<br/>
-/// (size = 112)
-/// (flags = 402)
+/// It would be nice if you could subclass structs in script.. ah well. Don't want overhead of making these UObjects.
 /// </summary>
 public partial class KMeshProps : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -79,62 +74,41 @@ public partial class KMeshProps : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: COMNudge
+    /// User-entered offset. UNREAL UNITS
     /// </summary>
     public unsafe ref System.Numerics.Vector3 COMNudge
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 44);
 
-    /// <summary>
-    /// StructProperty: AggGeom
-    /// </summary>
     public unsafe ref BmSDK.Engine.KMeshProps.FKAggregateGeom AggGeom
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.KMeshProps.FKAggregateGeom>(Ptr + 56);
 
-    /// <summary>
-    /// Struct: FKAggregateGeom
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 56)]
     public partial record struct FKAggregateGeom
     {
-        /// <summary>
-        /// ArrayProperty: SphereElems
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.KMeshProps.FKSphereElem> SphereElems
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.KMeshProps.FKSphereElem>>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ArrayProperty: BoxElems
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.KMeshProps.FKBoxElem> BoxElems
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.KMeshProps.FKBoxElem>>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// ArrayProperty: SphylElems
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.KMeshProps.FKSphylElem> SphylElems
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.KMeshProps.FKSphylElem>>(Ptr + 24); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 24); }; }
         }
 
-        /// <summary>
-        /// ArrayProperty: ConvexElems
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.KMeshProps.FKConvexElem> ConvexElems
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.KMeshProps.FKConvexElem>>(Ptr + 36); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 36); }; }
         }
 
-        /// <summary>
-        /// StructProperty: RenderInfo
-        /// </summary>
         public unsafe System.IntPtr RenderInfo
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 48); }; }
@@ -142,7 +116,7 @@ public partial class KMeshProps : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bSkipCloseAndParallelChecks
+        /// Collision against this geom will not specially handle the "close and parallel" case. Special-case.
         /// </summary>
         public unsafe bool bSkipCloseAndParallelChecks
         {
@@ -152,13 +126,13 @@ public partial class KMeshProps : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FKConvexElem
+    /// One convex hull, used for simplified collision.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 104)]
     public partial record struct FKConvexElem
     {
         /// <summary>
-        /// ArrayProperty: VertexData
+        /// Array of indices that make up the convex hull.
         /// </summary>
         public unsafe BmSDK.TArray<System.Numerics.Vector3> VertexData
         {
@@ -167,7 +141,7 @@ public partial class KMeshProps : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ArrayProperty: PermutedVertexData
+        /// Array of planes holding the vertex data in SIMD order
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.GameObject.FPlane> PermutedVertexData
         {
@@ -176,7 +150,7 @@ public partial class KMeshProps : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ArrayProperty: FaceTriData
+        /// Index buffer for triangles making up the faces of this convex hull.
         /// </summary>
         public unsafe BmSDK.TArray<int> FaceTriData
         {
@@ -185,7 +159,7 @@ public partial class KMeshProps : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ArrayProperty: EdgeDirections
+        /// All different directions of edges in this hull.
         /// </summary>
         public unsafe BmSDK.TArray<System.Numerics.Vector3> EdgeDirections
         {
@@ -194,7 +168,7 @@ public partial class KMeshProps : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ArrayProperty: FaceNormalDirections
+        /// All different directions of face normals in this hull.
         /// </summary>
         public unsafe BmSDK.TArray<System.Numerics.Vector3> FaceNormalDirections
         {
@@ -203,7 +177,7 @@ public partial class KMeshProps : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ArrayProperty: FacePlaneData
+        /// Array of the planes that make up this convex hull.
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.GameObject.FPlane> FacePlaneData
         {
@@ -212,7 +186,7 @@ public partial class KMeshProps : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: ElemBox
+        /// Bounding box of this convex hull.
         /// </summary>
         public unsafe BmSDK.GameObject.FBox ElemBox
         {
@@ -220,9 +194,6 @@ public partial class KMeshProps : BmSDK.GameObject, BmSDK.IGameObject
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 72); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bNoRBCollision
-        /// </summary>
         public unsafe bool bNoRBCollision
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 100) & 1) != 0; }; }
@@ -230,14 +201,11 @@ public partial class KMeshProps : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FKSphylElem
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 80)]
     public partial record struct FKSphylElem
     {
         /// <summary>
-        /// StructProperty: TM
+        /// The transform assumes the sphyl axis points down Z.
         /// </summary>
         public unsafe BmSDK.GameObject.FMatrix TM
         {
@@ -245,9 +213,6 @@ public partial class KMeshProps : BmSDK.GameObject, BmSDK.IGameObject
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: Radius
-        /// </summary>
         public unsafe float Radius
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 64); }; }
@@ -255,7 +220,7 @@ public partial class KMeshProps : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: Length
+        /// This is of line-segment ie. add Radius to both ends to find total length.
         /// </summary>
         public unsafe float Length
         {
@@ -264,7 +229,7 @@ public partial class KMeshProps : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bNoRBCollision
+        /// Disable rigid body collision for this shape.
         /// </summary>
         public unsafe bool bNoRBCollision
         {
@@ -273,7 +238,7 @@ public partial class KMeshProps : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bPerPolyShape
+        /// Check against this shape even when per-poly collision is being used.
         /// </summary>
         public unsafe bool bPerPolyShape
         {
@@ -282,15 +247,9 @@ public partial class KMeshProps : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FKBoxElem
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 80)]
     public partial record struct FKBoxElem
     {
-        /// <summary>
-        /// StructProperty: TM
-        /// </summary>
         public unsafe BmSDK.GameObject.FMatrix TM
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FMatrix>(Ptr + 0); }; }
@@ -298,7 +257,7 @@ public partial class KMeshProps : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: X
+        /// length (not radius)
         /// </summary>
         public unsafe float X
         {
@@ -307,7 +266,7 @@ public partial class KMeshProps : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: Y
+        /// length (not radius)
         /// </summary>
         public unsafe float Y
         {
@@ -316,7 +275,7 @@ public partial class KMeshProps : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: Z
+        /// length (not radius)
         /// </summary>
         public unsafe float Z
         {
@@ -324,18 +283,12 @@ public partial class KMeshProps : BmSDK.GameObject, BmSDK.IGameObject
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 72); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bIsAxisAligned
-        /// </summary>
         public unsafe bool bIsAxisAligned
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76) & 1) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 76); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bHasCookedAlignmentData
-        /// </summary>
         public unsafe bool bHasCookedAlignmentData
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76) & 2) != 0; }; }
@@ -343,7 +296,7 @@ public partial class KMeshProps : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bNoRBCollision
+        /// Disable rigid body collision for this shape.
         /// </summary>
         public unsafe bool bNoRBCollision
         {
@@ -352,7 +305,7 @@ public partial class KMeshProps : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bPerPolyShape
+        /// Check against this shape even when per-poly collision is being used.
         /// </summary>
         public unsafe bool bPerPolyShape
         {
@@ -361,24 +314,15 @@ public partial class KMeshProps : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FKSphereElem
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 80)]
     public partial record struct FKSphereElem
     {
-        /// <summary>
-        /// StructProperty: TM
-        /// </summary>
         public unsafe BmSDK.GameObject.FMatrix TM
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FMatrix>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: Radius
-        /// </summary>
         public unsafe float Radius
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 64); }; }
@@ -386,7 +330,7 @@ public partial class KMeshProps : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bNoRBCollision
+        /// Disable rigid body collision for this shape.
         /// </summary>
         public unsafe bool bNoRBCollision
         {
@@ -395,7 +339,7 @@ public partial class KMeshProps : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bPerPolyShape
+        /// Check against this shape even when per-poly collision is being used.
         /// </summary>
         public unsafe bool bPerPolyShape
         {

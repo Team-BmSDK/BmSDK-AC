@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSpecialMoveInstance_SaveJackRyderFromDeadShot<br/>
-/// (size = 584)
-/// (flags = 8388626)
-/// </summary>
 public partial class RSpecialMoveInstance_SaveJackRyderFromDeadShot : BmSDK.BmGame.RSpecialMoveInstance, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSpecialMoveInstance_SaveJackRyderFromDeadShot : BmSDK.BmGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_SniperRifleFired;
-    /// <summary>
-    /// Function: SniperRifleFired
-    /// </summary>
     public unsafe virtual void SniperRifleFired()
     {
         if (__fn_SniperRifleFired?.IsValid != true) __fn_SniperRifleFired = this.FindFunction("SniperRifleFired", true);
@@ -92,9 +81,6 @@ public partial class RSpecialMoveInstance_SaveJackRyderFromDeadShot : BmSDK.BmGa
     }
 
     private static BmSDK.FName __name_TriggerSpecialMove;
-    /// <summary>
-    /// Function: TriggerSpecialMove
-    /// </summary>
     public unsafe override void TriggerSpecialMove(BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator MoveLocation)
     {
         if (__name_TriggerSpecialMove.Index == 0) __name_TriggerSpecialMove = new("TriggerSpecialMove");
@@ -106,9 +92,6 @@ public partial class RSpecialMoveInstance_SaveJackRyderFromDeadShot : BmSDK.BmGa
     }
 
     private static BmSDK.Function __fn_SetKillSeqAct;
-    /// <summary>
-    /// Function: SetKillSeqAct
-    /// </summary>
     public unsafe virtual void SetKillSeqAct(BmSDK.BmScript.RSeqAct_DeadShotKillingJackRyder Seq)
     {
         if (__fn_SetKillSeqAct?.IsValid != true) __fn_SetKillSeqAct = this.FindFunction("SetKillSeqAct", true);
@@ -120,9 +103,6 @@ public partial class RSpecialMoveInstance_SaveJackRyderFromDeadShot : BmSDK.BmGa
     }
 
     private static BmSDK.Function __fn_SetSaveSeqAct;
-    /// <summary>
-    /// Function: SetSaveSeqAct
-    /// </summary>
     public unsafe virtual void SetSaveSeqAct(BmSDK.BmScript.RSeqAct_DeadShotJackRyder Seq)
     {
         if (__fn_SetSaveSeqAct?.IsValid != true) __fn_SetSaveSeqAct = this.FindFunction("SetSaveSeqAct", true);
@@ -133,18 +113,12 @@ public partial class RSpecialMoveInstance_SaveJackRyderFromDeadShot : BmSDK.BmGa
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: seqActSaveJR
-    /// </summary>
     public unsafe BmSDK.BmScript.RSeqAct_DeadShotJackRyder seqActSaveJR
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RSeqAct_DeadShotJackRyder>(Ptr + 576); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 576); }
     }
 
-    /// <summary>
-    /// ObjectProperty: seqActJRDies
-    /// </summary>
     public unsafe BmSDK.BmScript.RSeqAct_DeadShotKillingJackRyder seqActJRDies
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RSeqAct_DeadShotKillingJackRyder>(Ptr + 580); }

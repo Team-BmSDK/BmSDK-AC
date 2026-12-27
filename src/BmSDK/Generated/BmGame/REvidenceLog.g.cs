@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: REvidenceLog<br/>
-/// (size = 88)
-/// (flags = 134217874)
-/// </summary>
 public partial class REvidenceLog : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class REvidenceLog : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_SetEvidenceAnnounced;
-    /// <summary>
-    /// Function: SetEvidenceAnnounced
-    /// </summary>
     public unsafe virtual void SetEvidenceAnnounced(BmSDK.GameObject evidence)
     {
         if (__fn_SetEvidenceAnnounced?.IsValid != true) __fn_SetEvidenceAnnounced = this.FindFunction("SetEvidenceAnnounced", true);
@@ -93,9 +82,6 @@ public partial class REvidenceLog : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetEvidenceFound;
-    /// <summary>
-    /// Function: SetEvidenceFound
-    /// </summary>
     public unsafe virtual bool SetEvidenceFound(BmSDK.GameObject evidence)
     {
         if (__fn_SetEvidenceFound?.IsValid != true) __fn_SetEvidenceFound = this.FindFunction("SetEvidenceFound", true);
@@ -107,9 +93,6 @@ public partial class REvidenceLog : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetEvidenceScanned;
-    /// <summary>
-    /// Function: SetEvidenceScanned
-    /// </summary>
     public unsafe virtual bool SetEvidenceScanned(BmSDK.BmGame.REvidenceInterface evidence)
     {
         if (__fn_SetEvidenceScanned?.IsValid != true) __fn_SetEvidenceScanned = this.FindFunction("SetEvidenceScanned", true);
@@ -121,9 +104,6 @@ public partial class REvidenceLog : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IsRoomUnlocked;
-    /// <summary>
-    /// Function: IsRoomUnlocked
-    /// </summary>
     public unsafe virtual bool IsRoomUnlocked(BmSDK.FName roomName)
     {
         if (__fn_IsRoomUnlocked?.IsValid != true) __fn_IsRoomUnlocked = this.FindFunction("IsRoomUnlocked", true);
@@ -135,9 +115,6 @@ public partial class REvidenceLog : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetRoomUnlocked;
-    /// <summary>
-    /// Function: SetRoomUnlocked
-    /// </summary>
     public unsafe virtual void SetRoomUnlocked(BmSDK.FName roomName, bool bUnLock, BmSDK.BmGame.RPlayerController PC)
     {
         if (__fn_SetRoomUnlocked?.IsValid != true) __fn_SetRoomUnlocked = this.FindFunction("SetRoomUnlocked", true);
@@ -151,9 +128,6 @@ public partial class REvidenceLog : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_RefreshRooms;
-    /// <summary>
-    /// Function: RefreshRooms
-    /// </summary>
     public unsafe virtual void RefreshRooms()
     {
         if (__fn_RefreshRooms?.IsValid != true) __fn_RefreshRooms = this.FindFunction("RefreshRooms", true);
@@ -164,9 +138,6 @@ public partial class REvidenceLog : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_HasEvidenceBeenFoundAndNotAnnounced;
-    /// <summary>
-    /// Function: HasEvidenceBeenFoundAndNotAnnounced
-    /// </summary>
     public unsafe virtual bool HasEvidenceBeenFoundAndNotAnnounced(BmSDK.GameObject evidence)
     {
         if (__fn_HasEvidenceBeenFoundAndNotAnnounced?.IsValid != true) __fn_HasEvidenceBeenFoundAndNotAnnounced = this.FindFunction("HasEvidenceBeenFoundAndNotAnnounced", true);
@@ -178,9 +149,6 @@ public partial class REvidenceLog : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_HasEvidenceBeenScanned;
-    /// <summary>
-    /// Function: HasEvidenceBeenScanned
-    /// </summary>
     public unsafe virtual bool HasEvidenceBeenScanned(BmSDK.BmGame.REvidence evidence)
     {
         if (__fn_HasEvidenceBeenScanned?.IsValid != true) __fn_HasEvidenceBeenScanned = this.FindFunction("HasEvidenceBeenScanned", true);
@@ -192,9 +160,6 @@ public partial class REvidenceLog : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetFilterName;
-    /// <summary>
-    /// Function: GetFilterName
-    /// </summary>
     public unsafe virtual BmSDK.FString GetFilterName()
     {
         if (__fn_GetFilterName?.IsValid != true) __fn_GetFilterName = this.FindFunction("GetFilterName", true);
@@ -205,9 +170,6 @@ public partial class REvidenceLog : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DeleteFilterAndAwardXp;
-    /// <summary>
-    /// Function: DeleteFilterAndAwardXp
-    /// </summary>
     public unsafe virtual void DeleteFilterAndAwardXp()
     {
         if (__fn_DeleteFilterAndAwardXp?.IsValid != true) __fn_DeleteFilterAndAwardXp = this.FindFunction("DeleteFilterAndAwardXp", true);
@@ -218,9 +180,6 @@ public partial class REvidenceLog : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetOwner;
-    /// <summary>
-    /// Function: SetOwner
-    /// </summary>
     public unsafe virtual void SetOwner(BmSDK.BmGame.RPlayerController Owner)
     {
         if (__fn_SetOwner?.IsValid != true) __fn_SetOwner = this.FindFunction("SetOwner", true);
@@ -231,45 +190,30 @@ public partial class REvidenceLog : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: Controller
-    /// </summary>
     public unsafe BmSDK.BmGame.RPlayerController Controller
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPlayerController>(Ptr + 44); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// ArrayProperty: EvidenceItems
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.REvidence> EvidenceItems
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.REvidence>>(Ptr + 48); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 48); }
     }
 
-    /// <summary>
-    /// ArrayProperty: RoomNames
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> RoomNames
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FName>>(Ptr + 60); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 60); }
     }
 
-    /// <summary>
-    /// StrProperty: LastEvidence
-    /// </summary>
     public unsafe BmSDK.FString LastEvidence
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 72); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 72); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeToDisplayEvidenceFound
-    /// </summary>
     public unsafe float TimeToDisplayEvidenceFound
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 84); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RMoveableCinematicCameraActor<br/>
-/// (size = 888)
-/// (flags = 10486290)
-/// </summary>
 public partial class RMoveableCinematicCameraActor : BmSDK.BmGame.RCinematicCameraActor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RMoveableCinematicCameraActor : BmSDK.BmGame.RCinematicCame
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -92,24 +81,15 @@ public partial class RMoveableCinematicCameraActor : BmSDK.BmGame.RCinematicCame
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bAllowMovement
-    /// </summary>
     public unsafe bool bAllowMovement
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 868) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 868); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 868); }
     }
 
-    /// <summary>
-    /// StructProperty: SavedCameraRot
-    /// </summary>
     public unsafe ref BmSDK.Rotator SavedCameraRot
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 872);
 
-    /// <summary>
-    /// FloatProperty: CurrentLookAroundBlendTime
-    /// </summary>
     public unsafe float CurrentLookAroundBlendTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 884); }

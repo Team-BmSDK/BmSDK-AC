@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBreakableTV<br/>
-/// (size = 472)
-/// (flags = 8389138)
-/// </summary>
 public partial class RBreakableTV : BmSDK.Engine.StaticMeshActor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBreakableTV : BmSDK.Engine.StaticMeshActor, BmSDK.IGameObj
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_OnSetMaterial;
-    /// <summary>
-    /// Function: OnSetMaterial
-    /// </summary>
     public unsafe virtual void OnSetMaterial(BmSDK.Engine.SeqAct_SetMaterial Action)
     {
         if (__fn_OnSetMaterial?.IsValid != true) __fn_OnSetMaterial = this.FindFunction("OnSetMaterial", true);
@@ -93,9 +82,6 @@ public partial class RBreakableTV : BmSDK.Engine.StaticMeshActor, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_SetStatic;
-    /// <summary>
-    /// Function: SetStatic
-    /// </summary>
     public unsafe virtual void SetStatic()
     {
         if (__fn_SetStatic?.IsValid != true) __fn_SetStatic = this.FindFunction("SetStatic", true);
@@ -106,9 +92,6 @@ public partial class RBreakableTV : BmSDK.Engine.StaticMeshActor, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_SetTexture;
-    /// <summary>
-    /// Function: SetTexture
-    /// </summary>
     public unsafe virtual void SetTexture(BmSDK.Engine.Texture NewTexture)
     {
         if (__fn_SetTexture?.IsValid != true) __fn_SetTexture = this.FindFunction("SetTexture", true);
@@ -120,9 +103,6 @@ public partial class RBreakableTV : BmSDK.Engine.StaticMeshActor, BmSDK.IGameObj
     }
 
     private static BmSDK.FName __name_TakeDamage;
-    /// <summary>
-    /// Function: TakeDamage
-    /// </summary>
     public unsafe override void TakeDamage(int Damage, BmSDK.Engine.Controller InstigatedBy, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 Momentum, BmSDK.Class DamageType, BmSDK.Engine.Actor.FTraceHitInfo HitInfo = default, BmSDK.Engine.Actor DamageCauser = default)
     {
         if (__name_TakeDamage.Index == 0) __name_TakeDamage = new("TakeDamage");
@@ -140,9 +120,6 @@ public partial class RBreakableTV : BmSDK.Engine.StaticMeshActor, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_SetDistortion;
-    /// <summary>
-    /// Function: SetDistortion
-    /// </summary>
     public unsafe virtual void SetDistortion(bool bUseFX)
     {
         if (__fn_SetDistortion?.IsValid != true) __fn_SetDistortion = this.FindFunction("SetDistortion", true);
@@ -154,9 +131,6 @@ public partial class RBreakableTV : BmSDK.Engine.StaticMeshActor, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_SetOverrideMaterial;
-    /// <summary>
-    /// Function: SetOverrideMaterial
-    /// </summary>
     public unsafe virtual void SetOverrideMaterial()
     {
         if (__fn_SetOverrideMaterial?.IsValid != true) __fn_SetOverrideMaterial = this.FindFunction("SetOverrideMaterial", true);
@@ -167,9 +141,6 @@ public partial class RBreakableTV : BmSDK.Engine.StaticMeshActor, BmSDK.IGameObj
     }
 
     private static BmSDK.FName __name_PreBeginPlay;
-    /// <summary>
-    /// Function: PreBeginPlay
-    /// </summary>
     public unsafe override void PreBeginPlay()
     {
         if (__name_PreBeginPlay.Index == 0) __name_PreBeginPlay = new("PreBeginPlay");
@@ -179,81 +150,54 @@ public partial class RBreakableTV : BmSDK.Engine.StaticMeshActor, BmSDK.IGameObj
         return;
     }
 
-    /// <summary>
-    /// IntProperty: MaterialIndex
-    /// </summary>
     public unsafe int MaterialIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 440); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 440); }
     }
 
-    /// <summary>
-    /// ObjectProperty: MaterialToInstance
-    /// </summary>
     public unsafe BmSDK.Engine.Material MaterialToInstance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Material>(Ptr + 444); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 444); }
     }
 
-    /// <summary>
-    /// ObjectProperty: OverrideMaterial
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInstanceConstant OverrideMaterial
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInstanceConstant>(Ptr + 448); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 448); }
     }
 
-    /// <summary>
-    /// BoolProperty: StartWithStatic
-    /// </summary>
     public unsafe bool StartWithStatic
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 452) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 452); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 452); }
     }
 
-    /// <summary>
-    /// BoolProperty: bBroken
-    /// </summary>
     public unsafe bool bBroken
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 452) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 452); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 452); }
     }
 
-    /// <summary>
-    /// ObjectProperty: StartTexture
-    /// </summary>
     public unsafe BmSDK.Engine.Texture StartTexture
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Texture>(Ptr + 456); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 456); }
     }
 
-    /// <summary>
-    /// ObjectProperty: BreakCue
-    /// </summary>
     public unsafe BmSDK.Engine.AkEvent BreakCue
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 460); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 460); }
     }
 
-    /// <summary>
-    /// ObjectProperty: SmashCue
-    /// </summary>
     public unsafe BmSDK.Engine.AkEvent SmashCue
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 464); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 464); }
     }
 
-    /// <summary>
-    /// ComponentProperty: TurnOnFx
-    /// </summary>
     public unsafe BmSDK.Engine.AudioComponent TurnOnFx
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AudioComponent>(Ptr + 468); }

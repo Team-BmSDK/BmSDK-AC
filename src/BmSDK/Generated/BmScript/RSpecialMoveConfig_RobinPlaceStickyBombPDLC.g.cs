@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSpecialMoveConfig_RobinPlaceStickyBombPDLC<br/>
-/// (size = 396)
-/// (flags = 4114)
-/// </summary>
 public partial class RSpecialMoveConfig_RobinPlaceStickyBombPDLC : BmSDK.BmScript.RSpecialMoveConfig_RobinPlaceStickyBomb, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqAct_ChangeCape<br/>
-/// (size = 272)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_ChangeCape : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_ChangeCape : BmSDK.Engine.SequenceAction, BmSDK.IGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -92,9 +81,6 @@ public partial class RSeqAct_ChangeCape : BmSDK.Engine.SequenceAction, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_FindCapeComponent;
-    /// <summary>
-    /// Function: FindCapeComponent
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RCapeComponent FindCapeComponent(BmSDK.GameObject InObject)
     {
         if (__fn_FindCapeComponent?.IsValid != true) __fn_FindCapeComponent = this.FindFunction("FindCapeComponent", true);
@@ -105,15 +91,9 @@ public partial class RSeqAct_ChangeCape : BmSDK.Engine.SequenceAction, BmSDK.IGa
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RCapeComponent>(paramsPtr + 4);
     }
 
-    /// <summary>
-    /// StructProperty: StateChangeData
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RPhysUtil.FCapeStateChangeData StateChangeData
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RPhysUtil.FCapeStateChangeData>(Ptr + 204);
 
-    /// <summary>
-    /// StructProperty: CapeChangeData
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RPhysUtil.FCapeChangeData CapeChangeData
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RPhysUtil.FCapeChangeData>(Ptr + 264);
 }

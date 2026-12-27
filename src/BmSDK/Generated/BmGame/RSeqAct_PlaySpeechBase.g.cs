@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RSeqAct_PlaySpeechBase<br/>
-/// (size = 237)
-/// (flags = 134226067)
-/// </summary>
 public partial class RSeqAct_PlaySpeechBase : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RSeqAct_PlaySpeechBase : BmSDK.Engine.SeqAct_Latent, BmSDK.
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -87,9 +76,6 @@ public partial class RSeqAct_PlaySpeechBase : BmSDK.Engine.SeqAct_Latent, BmSDK.
     }
 
     private static BmSDK.FName __name_AnimationTriggerCallback;
-    /// <summary>
-    /// Function: AnimationTriggerCallback
-    /// </summary>
     public unsafe virtual void AnimationTriggerCallback(BmSDK.FName TagName, BmSDK.TArray<BmSDK.FString> Params, BmSDK.Engine.AnimSet TagAnimSet, float Time)
     {
         if (__name_AnimationTriggerCallback.Index == 0) __name_AnimationTriggerCallback = new("AnimationTriggerCallback");
@@ -104,9 +90,6 @@ public partial class RSeqAct_PlaySpeechBase : BmSDK.Engine.SeqAct_Latent, BmSDK.
     }
 
     private static BmSDK.FName __name_Update;
-    /// <summary>
-    /// Function: Update
-    /// </summary>
     public unsafe override bool Update(float DeltaTime)
     {
         if (__name_Update.Index == 0) __name_Update = new("Update");
@@ -118,9 +101,6 @@ public partial class RSeqAct_PlaySpeechBase : BmSDK.Engine.SeqAct_Latent, BmSDK.
     }
 
     private static BmSDK.FName __name_ExitSpeech;
-    /// <summary>
-    /// Function: ExitSpeech
-    /// </summary>
     public unsafe virtual void ExitSpeech()
     {
         if (__name_ExitSpeech.Index == 0) __name_ExitSpeech = new("ExitSpeech");
@@ -131,9 +111,6 @@ public partial class RSeqAct_PlaySpeechBase : BmSDK.Engine.SeqAct_Latent, BmSDK.
     }
 
     private static BmSDK.FName __name_SelectLine;
-    /// <summary>
-    /// Function: SelectLine
-    /// </summary>
     public unsafe virtual void SelectLine()
     {
         if (__name_SelectLine.Index == 0) __name_SelectLine = new("SelectLine");
@@ -144,9 +121,6 @@ public partial class RSeqAct_PlaySpeechBase : BmSDK.Engine.SeqAct_Latent, BmSDK.
     }
 
     private static BmSDK.FName __name_CueAborted;
-    /// <summary>
-    /// Function: CueAborted
-    /// </summary>
     public unsafe virtual void CueAborted()
     {
         if (__name_CueAborted.Index == 0) __name_CueAborted = new("CueAborted");
@@ -157,9 +131,6 @@ public partial class RSeqAct_PlaySpeechBase : BmSDK.Engine.SeqAct_Latent, BmSDK.
     }
 
     private static BmSDK.FName __name_CueFinished;
-    /// <summary>
-    /// Function: CueFinished
-    /// </summary>
     public unsafe virtual void CueFinished()
     {
         if (__name_CueFinished.Index == 0) __name_CueFinished = new("CueFinished");
@@ -170,9 +141,6 @@ public partial class RSeqAct_PlaySpeechBase : BmSDK.Engine.SeqAct_Latent, BmSDK.
     }
 
     private static BmSDK.FName __name_Deactivated;
-    /// <summary>
-    /// Function: Deactivated
-    /// </summary>
     public unsafe override void Deactivated()
     {
         if (__name_Deactivated.Index == 0) __name_Deactivated = new("Deactivated");
@@ -183,9 +151,6 @@ public partial class RSeqAct_PlaySpeechBase : BmSDK.Engine.SeqAct_Latent, BmSDK.
     }
 
     private static BmSDK.FName __name_ActivatedFromDialogueManager;
-    /// <summary>
-    /// Function: ActivatedFromDialogueManager
-    /// </summary>
     public unsafe virtual void ActivatedFromDialogueManager()
     {
         if (__name_ActivatedFromDialogueManager.Index == 0) __name_ActivatedFromDialogueManager = new("ActivatedFromDialogueManager");
@@ -196,9 +161,6 @@ public partial class RSeqAct_PlaySpeechBase : BmSDK.Engine.SeqAct_Latent, BmSDK.
     }
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -209,9 +171,6 @@ public partial class RSeqAct_PlaySpeechBase : BmSDK.Engine.SeqAct_Latent, BmSDK.
     }
 
     private static BmSDK.Function __fn_EnableQuitLines;
-    /// <summary>
-    /// Function: EnableQuitLines
-    /// </summary>
     public unsafe virtual void EnableQuitLines()
     {
         if (__fn_EnableQuitLines?.IsValid != true) __fn_EnableQuitLines = this.FindFunction("EnableQuitLines", true);
@@ -222,9 +181,6 @@ public partial class RSeqAct_PlaySpeechBase : BmSDK.Engine.SeqAct_Latent, BmSDK.
     }
 
     private static BmSDK.Function __fn_GetDialogueManager;
-    /// <summary>
-    /// Function: GetDialogueManager
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RDialogueManager GetDialogueManager()
     {
         if (__fn_GetDialogueManager?.IsValid != true) __fn_GetDialogueManager = this.FindFunction("GetDialogueManager", true);
@@ -242,9 +198,6 @@ public partial class RSeqAct_PlaySpeechBase : BmSDK.Engine.SeqAct_Latent, BmSDK.
     }
 
     private static BmSDK.Function __fn_DisableQuitLines;
-    /// <summary>
-    /// Function: DisableQuitLines
-    /// </summary>
     public unsafe virtual void DisableQuitLines()
     {
         if (__fn_DisableQuitLines?.IsValid != true) __fn_DisableQuitLines = this.FindFunction("DisableQuitLines", true);
@@ -261,9 +214,6 @@ public partial class RSeqAct_PlaySpeechBase : BmSDK.Engine.SeqAct_Latent, BmSDK.
         return;
     }
 
-    /// <summary>
-    /// Enum: EDialogueType
-    /// </summary>
     public enum EDialogueType : byte
     {
         DT_Normal = 0,
@@ -276,108 +226,72 @@ public partial class RSeqAct_PlaySpeechBase : BmSDK.Engine.SeqAct_Latent, BmSDK.
         DT_MAX = 7,
     }
 
-    /// <summary>
-    /// BoolProperty: bFinished
-    /// </summary>
     public unsafe bool bFinished
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 220); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHasBegunStateChange
-    /// </summary>
     public unsafe bool bHasBegunStateChange
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 220); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHasBegunFirstLine
-    /// </summary>
     public unsafe bool bHasBegunFirstLine
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 220); }
     }
 
-    /// <summary>
-    /// BoolProperty: bForceDucked
-    /// </summary>
     public unsafe bool bForceDucked
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 220); }
     }
 
-    /// <summary>
-    /// BoolProperty: bWentThroughStreamingDoor
-    /// </summary>
     public unsafe bool bWentThroughStreamingDoor
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 220); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDontStopTapes
-    /// </summary>
     public unsafe bool bDontStopTapes
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220) & 32) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 220); }
     }
 
-    /// <summary>
-    /// BoolProperty: bQuitting
-    /// </summary>
     public unsafe bool bQuitting
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220) & 64) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220); var newMask = value ? (currentMask | 64) : (currentMask & ~64); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 220); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCouldNotPlay
-    /// </summary>
     public unsafe bool bCouldNotPlay
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220) & 128) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220); var newMask = value ? (currentMask | 128) : (currentMask & ~128); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 220); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAllowedToActivate
-    /// </summary>
     public unsafe bool bAllowedToActivate
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220) & 256) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220); var newMask = value ? (currentMask | 256) : (currentMask & ~256); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 220); }
     }
 
-    /// <summary>
-    /// BoolProperty: DialoguePending
-    /// </summary>
     public unsafe bool DialoguePending
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220) & 512) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220); var newMask = value ? (currentMask | 512) : (currentMask & ~512); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 220); }
     }
 
-    /// <summary>
-    /// StrProperty: DebugString
-    /// </summary>
     public unsafe BmSDK.FString DebugString
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 224); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 224); }
     }
 
-    /// <summary>
-    /// ByteProperty: DialogueType
-    /// </summary>
     public unsafe BmSDK.BmGame.RSeqAct_PlaySpeechBase.EDialogueType DialogueType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSeqAct_PlaySpeechBase.EDialogueType>(Ptr + 236); }

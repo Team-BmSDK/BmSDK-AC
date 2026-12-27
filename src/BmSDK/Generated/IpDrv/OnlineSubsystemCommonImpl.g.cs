@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.IpDrv;
 
 /// <summary>
-/// ABSTRACT Class: OnlineSubsystemCommonImpl<br/>
-/// (size = 228)
-/// (flags = 134217879)
+/// Class that implements commonly needed members/features across all platforms
 /// </summary>
 public partial class OnlineSubsystemCommonImpl : BmSDK.Engine.OnlineSubsystem, BmSDK.IGameObject
 {
@@ -74,9 +69,6 @@ public partial class OnlineSubsystemCommonImpl : BmSDK.Engine.OnlineSubsystem, B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetPlayerUniqueNetIdFromIndex;
-    /// <summary>
-    /// Function: GetPlayerUniqueNetIdFromIndex
-    /// </summary>
     public unsafe virtual BmSDK.Engine.OnlineSubsystem.FUniqueNetId GetPlayerUniqueNetIdFromIndex(int UserIndex)
     {
         if (__name_GetPlayerUniqueNetIdFromIndex.Index == 0) __name_GetPlayerUniqueNetIdFromIndex = new("GetPlayerUniqueNetIdFromIndex");
@@ -89,8 +81,14 @@ public partial class OnlineSubsystemCommonImpl : BmSDK.Engine.OnlineSubsystem, B
 
     private static BmSDK.FName __name_GetPlayerNicknameFromIndex;
     /// <summary>
-    /// Function: GetPlayerNicknameFromIndex
+    /// Returns the name of the player for the specified index
     /// </summary>
+    /// <param name="UserIndex">
+    /// the user to return the name of
+    /// </param>
+    /// <returns>
+    /// the name of the player at the specified index
+    /// </returns>
     public unsafe virtual BmSDK.FString GetPlayerNicknameFromIndex(int UserIndex)
     {
         if (__name_GetPlayerNicknameFromIndex.Index == 0) __name_GetPlayerNicknameFromIndex = new("GetPlayerNicknameFromIndex");
@@ -102,7 +100,7 @@ public partial class OnlineSubsystemCommonImpl : BmSDK.Engine.OnlineSubsystem, B
     }
 
     /// <summary>
-    /// StructProperty: VoiceEngine
+    /// Holds the pointer to the platform specific FVoiceInterface implementation used for voice communication
     /// </summary>
     public unsafe System.IntPtr VoiceEngine
     {
@@ -111,7 +109,7 @@ public partial class OnlineSubsystemCommonImpl : BmSDK.Engine.OnlineSubsystem, B
     }
 
     /// <summary>
-    /// IntProperty: MaxLocalTalkers
+    /// Holds the maximum number of local talkers allowed
     /// </summary>
     public unsafe int MaxLocalTalkers
     {
@@ -120,7 +118,7 @@ public partial class OnlineSubsystemCommonImpl : BmSDK.Engine.OnlineSubsystem, B
     }
 
     /// <summary>
-    /// IntProperty: MaxRemoteTalkers
+    /// Holds the maximum number of remote talkers allowed (clamped to 30 which is XHV max)
     /// </summary>
     public unsafe int MaxRemoteTalkers
     {
@@ -129,7 +127,7 @@ public partial class OnlineSubsystemCommonImpl : BmSDK.Engine.OnlineSubsystem, B
     }
 
     /// <summary>
-    /// BoolProperty: bIsUsingSpeechRecognition
+    /// Whether speech recognition is enabled
     /// </summary>
     public unsafe bool bIsUsingSpeechRecognition
     {
@@ -138,7 +136,7 @@ public partial class OnlineSubsystemCommonImpl : BmSDK.Engine.OnlineSubsystem, B
     }
 
     /// <summary>
-    /// ObjectProperty: GameInterfaceImpl
+    /// The object that handles the game interface implementation across platforms
     /// </summary>
     public unsafe BmSDK.IpDrv.OnlineGameInterfaceImpl GameInterfaceImpl
     {

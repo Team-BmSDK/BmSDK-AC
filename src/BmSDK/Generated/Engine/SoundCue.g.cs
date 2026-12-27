@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SoundCue<br/>
-/// (size = 164)
-/// (flags = 134217874)
-/// </summary>
 public partial class SoundCue : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,63 +70,42 @@ public partial class SoundCue : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<SoundCue>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StrProperty: FMODCategory
-    /// </summary>
     public unsafe BmSDK.FString FMODCategory
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 44); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// ObjectProperty: FirstNode
-    /// </summary>
     public unsafe BmSDK.Engine.SoundNode FirstNode
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SoundNode>(Ptr + 56); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 56); }
     }
 
-    /// <summary>
-    /// MapProperty: EditorData
-    /// </summary>
     public unsafe BmSDK.TMap<object, object> /* TODO */ EditorData
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TMap<object, object> /* TODO */>(Ptr + 60); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 60); }
     }
 
-    /// <summary>
-    /// FloatProperty: VolumeMultiplier
-    /// </summary>
     public unsafe float VolumeMultiplier
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 120); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 120); }
     }
 
-    /// <summary>
-    /// FloatProperty: PitchMultiplier
-    /// </summary>
     public unsafe float PitchMultiplier
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 124); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 124); }
     }
 
-    /// <summary>
-    /// FloatProperty: Duration
-    /// </summary>
     public unsafe float Duration
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 128); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 128); }
     }
 
-    /// <summary>
-    /// BoolProperty: IgnorePitch
-    /// </summary>
     public unsafe bool IgnorePitch
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 132) & 1) != 0; }
@@ -142,7 +113,7 @@ public partial class SoundCue : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: FaceFXAnimSetRef
+    /// Reference to FaceFX AnimSet package the animation is in
     /// </summary>
     public unsafe BmSDK.Engine.FaceFXAnimSet FaceFXAnimSetRef
     {
@@ -151,7 +122,7 @@ public partial class SoundCue : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StrProperty: FaceFXGroupName
+    /// Name of the FaceFX Group the animation is in
     /// </summary>
     public unsafe BmSDK.FString FaceFXGroupName
     {
@@ -160,7 +131,7 @@ public partial class SoundCue : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StrProperty: FaceFXAnimName
+    /// Name of the FaceFX Animation
     /// </summary>
     public unsafe BmSDK.FString FaceFXAnimName
     {
@@ -168,24 +139,15 @@ public partial class SoundCue : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 152); }
     }
 
-    /// <summary>
-    /// Struct: FSoundNodeEditorData
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FSoundNodeEditorData
     {
-        /// <summary>
-        /// IntProperty: NodePosX
-        /// </summary>
         public unsafe int NodePosX
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// IntProperty: NodePosY
-        /// </summary>
         public unsafe int NodePosY
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 4); }; }

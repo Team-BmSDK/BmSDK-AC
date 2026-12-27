@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RGFxMovieScoreHUD<br/>
-/// (size = 508)
-/// (flags = 18)
-/// </summary>
 public partial class RGFxMovieScoreHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RGFxMovieScoreHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObje
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_SetNumStars;
-    /// <summary>
-    /// Function: SetNumStars
-    /// </summary>
     public unsafe virtual void SetNumStars(int num_stars, bool Snap)
     {
         if (__fn_SetNumStars?.IsValid != true) __fn_SetNumStars = this.FindFunction("SetNumStars", true);
@@ -94,9 +83,6 @@ public partial class RGFxMovieScoreHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_SetTime;
-    /// <summary>
-    /// Function: SetTime
-    /// </summary>
     public unsafe virtual void SetTime(float inTimeSecs)
     {
         if (__fn_SetTime?.IsValid != true) __fn_SetTime = this.FindFunction("SetTime", true);
@@ -108,9 +94,6 @@ public partial class RGFxMovieScoreHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_SetOpponentScore;
-    /// <summary>
-    /// Function: SetOpponentScore
-    /// </summary>
     public unsafe virtual void SetOpponentScore(int Score)
     {
         if (__fn_SetOpponentScore?.IsValid != true) __fn_SetOpponentScore = this.FindFunction("SetOpponentScore", true);
@@ -122,9 +105,6 @@ public partial class RGFxMovieScoreHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_SetScore;
-    /// <summary>
-    /// Function: SetScore
-    /// </summary>
     public unsafe virtual void SetScore(int Score)
     {
         if (__fn_SetScore?.IsValid != true) __fn_SetScore = this.FindFunction("SetScore", true);
@@ -136,9 +116,6 @@ public partial class RGFxMovieScoreHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_OnCloseHUD;
-    /// <summary>
-    /// Function: OnCloseHUD
-    /// </summary>
     public unsafe virtual void OnCloseHUD()
     {
         if (__fn_OnCloseHUD?.IsValid != true) __fn_OnCloseHUD = this.FindFunction("OnCloseHUD", true);
@@ -149,9 +126,6 @@ public partial class RGFxMovieScoreHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_CloseScreen;
-    /// <summary>
-    /// Function: CloseScreen
-    /// </summary>
     public unsafe virtual void CloseScreen()
     {
         if (__fn_CloseScreen?.IsValid != true) __fn_CloseScreen = this.FindFunction("CloseScreen", true);
@@ -162,9 +136,6 @@ public partial class RGFxMovieScoreHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_Hide;
-    /// <summary>
-    /// Function: Hide
-    /// </summary>
     public unsafe virtual void Hide()
     {
         if (__fn_Hide?.IsValid != true) __fn_Hide = this.FindFunction("Hide", true);
@@ -175,9 +146,6 @@ public partial class RGFxMovieScoreHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_show;
-    /// <summary>
-    /// Function: show
-    /// </summary>
     public unsafe virtual void show()
     {
         if (__fn_show?.IsValid != true) __fn_show = this.FindFunction("show", true);
@@ -188,9 +156,6 @@ public partial class RGFxMovieScoreHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_HideItem;
-    /// <summary>
-    /// Function: HideItem
-    /// </summary>
     public unsafe virtual void HideItem(BmSDK.FString ItemName)
     {
         if (__fn_HideItem?.IsValid != true) __fn_HideItem = this.FindFunction("HideItem", true);
@@ -202,9 +167,6 @@ public partial class RGFxMovieScoreHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_ShowItem;
-    /// <summary>
-    /// Function: ShowItem
-    /// </summary>
     public unsafe virtual void ShowItem(BmSDK.FString ItemName)
     {
         if (__fn_ShowItem?.IsValid != true) __fn_ShowItem = this.FindFunction("ShowItem", true);
@@ -216,9 +178,6 @@ public partial class RGFxMovieScoreHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_KismetControlsInOut;
-    /// <summary>
-    /// Function: KismetControlsInOut
-    /// </summary>
     public unsafe virtual void KismetControlsInOut(bool bTrue)
     {
         if (__fn_KismetControlsInOut?.IsValid != true) __fn_KismetControlsInOut = this.FindFunction("KismetControlsInOut", true);
@@ -230,9 +189,6 @@ public partial class RGFxMovieScoreHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_Init;
-    /// <summary>
-    /// Function: Init
-    /// </summary>
     public unsafe override void Init(BmSDK.Engine.LocalPlayer LocPlay = default)
     {
         if (__name_Init.Index == 0) __name_Init = new("Init");
@@ -244,9 +200,6 @@ public partial class RGFxMovieScoreHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_SetMedalScores;
-    /// <summary>
-    /// Function: SetMedalScores
-    /// </summary>
     public unsafe virtual void SetMedalScores(int NewBronzeScore, int NewSilverScore, int NewGoldScore)
     {
         if (__fn_SetMedalScores?.IsValid != true) __fn_SetMedalScores = this.FindFunction("SetMedalScores", true);
@@ -260,9 +213,6 @@ public partial class RGFxMovieScoreHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_SendMedalScores;
-    /// <summary>
-    /// Function: SendMedalScores
-    /// </summary>
     public unsafe virtual void SendMedalScores(int NewBronzeScore, int NewSilverScore, int NewGoldScore)
     {
         if (__fn_SendMedalScores?.IsValid != true) __fn_SendMedalScores = this.FindFunction("SendMedalScores", true);
@@ -275,36 +225,24 @@ public partial class RGFxMovieScoreHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObje
         return;
     }
 
-    /// <summary>
-    /// IntProperty: TotalScore
-    /// </summary>
     public unsafe int TotalScore
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 496); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 496); }
     }
 
-    /// <summary>
-    /// FloatProperty: PredatorTime
-    /// </summary>
     public unsafe float PredatorTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 500); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 500); }
     }
 
-    /// <summary>
-    /// BoolProperty: bNoPause
-    /// </summary>
     public unsafe bool bNoPause
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 504) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 504); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 504); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUseHeadToHeadScores
-    /// </summary>
     public unsafe bool bUseHeadToHeadScores
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 504) & 2) != 0; }

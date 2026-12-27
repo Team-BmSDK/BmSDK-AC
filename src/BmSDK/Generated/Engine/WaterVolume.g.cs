@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: WaterVolume<br/>
-/// (size = 576)
-/// (flags = 8388626)
+/// Games should create placeable subclasses of WaterVolume for use in game levels.
 /// </summary>
 public partial class WaterVolume : BmSDK.Engine.PhysicsVolume, BmSDK.IGameObject
 {
@@ -79,9 +74,6 @@ public partial class WaterVolume : BmSDK.Engine.PhysicsVolume, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_PlayExitSplash;
-    /// <summary>
-    /// Function: PlayExitSplash
-    /// </summary>
     public unsafe virtual void PlayExitSplash(BmSDK.Engine.Actor Other)
     {
         if (__fn_PlayExitSplash?.IsValid != true) __fn_PlayExitSplash = this.FindFunction("PlayExitSplash", true);
@@ -93,9 +85,6 @@ public partial class WaterVolume : BmSDK.Engine.PhysicsVolume, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_UnTouch;
-    /// <summary>
-    /// Function: UnTouch
-    /// </summary>
     public unsafe override void UnTouch(BmSDK.Engine.Actor Other)
     {
         if (__name_UnTouch.Index == 0) __name_UnTouch = new("UnTouch");
@@ -107,9 +96,6 @@ public partial class WaterVolume : BmSDK.Engine.PhysicsVolume, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_PlayEntrySplash;
-    /// <summary>
-    /// Function: PlayEntrySplash
-    /// </summary>
     public unsafe virtual void PlayEntrySplash(BmSDK.Engine.Actor Other)
     {
         if (__fn_PlayEntrySplash?.IsValid != true) __fn_PlayEntrySplash = this.FindFunction("PlayEntrySplash", true);
@@ -121,9 +107,6 @@ public partial class WaterVolume : BmSDK.Engine.PhysicsVolume, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_Touch;
-    /// <summary>
-    /// Function: Touch
-    /// </summary>
     public unsafe override void Touch(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
         if (__name_Touch.Index == 0) __name_Touch = new("Touch");
@@ -138,7 +121,7 @@ public partial class WaterVolume : BmSDK.Engine.PhysicsVolume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: EntrySound
+    /// Sound played when touched by an actor that can splash
     /// </summary>
     public unsafe BmSDK.Engine.SoundCue EntrySound
     {
@@ -147,7 +130,7 @@ public partial class WaterVolume : BmSDK.Engine.PhysicsVolume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ClassProperty: EntryActor
+    /// Effect spawned when touched by an actor that can splash
     /// </summary>
     public unsafe BmSDK.Class EntryActor
     {
@@ -156,7 +139,7 @@ public partial class WaterVolume : BmSDK.Engine.PhysicsVolume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: ExitSound
+    /// Sound played when untouched by an actor that can splash
     /// </summary>
     public unsafe BmSDK.Engine.SoundCue ExitSound
     {
@@ -165,7 +148,7 @@ public partial class WaterVolume : BmSDK.Engine.PhysicsVolume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ClassProperty: ExitActor
+    /// Effect spawned when untouched by an actor that can splash
     /// </summary>
     public unsafe BmSDK.Class ExitActor
     {

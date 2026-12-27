@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: UIDataProvider_PlayerAchievements<br/>
-/// (size = 92)
-/// (flags = 134217882)
+/// This class is responsible for providing access to information about the achievements available to the player
 /// </summary>
 public partial class UIDataProvider_PlayerAchievements : BmSDK.Engine.UIDataProvider_OnlinePlayerDataBase, BmSDK.IGameObject
 {
@@ -80,7 +75,7 @@ public partial class UIDataProvider_PlayerAchievements : BmSDK.Engine.UIDataProv
 
     private static BmSDK.Function __fn_UpdateAchievements;
     /// <summary>
-    /// Function: UpdateAchievements
+    /// Queries the online service for the player's list of achievements.
     /// </summary>
     public unsafe virtual void UpdateAchievements()
     {
@@ -93,8 +88,11 @@ public partial class UIDataProvider_PlayerAchievements : BmSDK.Engine.UIDataProv
 
     private static BmSDK.Function __fn_OnLoginChange;
     /// <summary>
-    /// Function: OnLoginChange
+    /// Handlers for the player's login changed delegate. Refreshes the list of achievements.
     /// </summary>
+    /// <param name="LocalUserNum">
+    /// the player that logged in/out
+    /// </param>
     public unsafe virtual void OnLoginChange(byte LocalUserNum)
     {
         if (__fn_OnLoginChange?.IsValid != true) __fn_OnLoginChange = this.FindFunction("OnLoginChange", true);
@@ -107,7 +105,7 @@ public partial class UIDataProvider_PlayerAchievements : BmSDK.Engine.UIDataProv
 
     private static BmSDK.FName __name_OnUnregister;
     /// <summary>
-    /// Function: OnUnregister
+    /// Clears our delegate for getting login change notifications
     /// </summary>
     public unsafe override void OnUnregister()
     {
@@ -120,8 +118,11 @@ public partial class UIDataProvider_PlayerAchievements : BmSDK.Engine.UIDataProv
 
     private static BmSDK.FName __name_OnRegister;
     /// <summary>
-    /// Function: OnRegister
+    /// Binds the player to this provider. Starts the async friends list gathering
     /// </summary>
+    /// <param name="InPlayer">
+    /// the player that we are retrieving friends for
+    /// </param>
     public unsafe override void OnRegister(BmSDK.Engine.LocalPlayer InPlayer)
     {
         if (__name_OnRegister.Index == 0) __name_OnRegister = new("OnRegister");
@@ -134,7 +135,7 @@ public partial class UIDataProvider_PlayerAchievements : BmSDK.Engine.UIDataProv
 
     private static BmSDK.Function __fn_OnPlayerAchievementUnlocked;
     /// <summary>
-    /// Function: OnPlayerAchievementUnlocked
+    /// Handler for online service's callback for the player unlocking an achievement.
     /// </summary>
     public unsafe virtual void OnPlayerAchievementUnlocked(bool bWasSuccessful)
     {
@@ -148,8 +149,11 @@ public partial class UIDataProvider_PlayerAchievements : BmSDK.Engine.UIDataProv
 
     private static BmSDK.Function __fn_OnPlayerAchievementsChanged;
     /// <summary>
-    /// Function: OnPlayerAchievementsChanged
+    /// Called when the async achievements read has completed
     /// </summary>
+    /// <param name="TitleId">
+    /// the title id that the read was for (0 means current title)
+    /// </param>
     public unsafe virtual void OnPlayerAchievementsChanged(int TitleId)
     {
         if (__fn_OnPlayerAchievementsChanged?.IsValid != true) __fn_OnPlayerAchievementsChanged = this.FindFunction("OnPlayerAchievementsChanged", true);
@@ -162,7 +166,7 @@ public partial class UIDataProvider_PlayerAchievements : BmSDK.Engine.UIDataProv
 
     private static BmSDK.FName __name_PopulateAchievementIcons;
     /// <summary>
-    /// Function: PopulateAchievementIcons
+    /// Loads the achievement icons from the .ini and applies them to the list of achievements.
     /// </summary>
     public unsafe virtual void PopulateAchievementIcons()
     {
@@ -173,9 +177,6 @@ public partial class UIDataProvider_PlayerAchievements : BmSDK.Engine.UIDataProv
         return;
     }
 
-    /// <summary>
-    /// ArrayProperty: Achievements
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.OnlineSubsystem.FAchievementDetails> Achievements
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.OnlineSubsystem.FAchievementDetails>>(Ptr + 80); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSeqAct_SetCharacterProgressText<br/>
-/// (size = 220)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_SetCharacterProgressText : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_SetCharacterProgressText : BmSDK.Engine.SequenceAct
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -91,36 +80,24 @@ public partial class RSeqAct_SetCharacterProgressText : BmSDK.Engine.SequenceAct
         return;
     }
 
-    /// <summary>
-    /// ByteProperty: Character
-    /// </summary>
     public unsafe BmSDK.BmGame.RPersistentData.EProgressCharacter Character
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPersistentData.EProgressCharacter>(Ptr + 204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// IntProperty: SynopsisId
-    /// </summary>
     public unsafe int SynopsisId
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 208); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 208); }
     }
 
-    /// <summary>
-    /// IntProperty: ProgressId
-    /// </summary>
     public unsafe int ProgressId
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 212); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 212); }
     }
 
-    /// <summary>
-    /// IntProperty: Percentage
-    /// </summary>
     public unsafe int Percentage
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 216); }

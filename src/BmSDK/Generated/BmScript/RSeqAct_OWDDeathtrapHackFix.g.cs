@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSeqAct_OWDDeathtrapHackFix<br/>
-/// (size = 232)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_OWDDeathtrapHackFix : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_OWDDeathtrapHackFix : BmSDK.Engine.SeqAct_Latent, B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RSeqAct_OWDDeathtrapHackFix : BmSDK.Engine.SeqAct_Latent, B
     }
 
     private static BmSDK.FName __name_Update;
-    /// <summary>
-    /// Function: Update
-    /// </summary>
     public unsafe override bool Update(float DeltaTime)
     {
         if (__name_Update.Index == 0) __name_Update = new("Update");
@@ -106,9 +92,6 @@ public partial class RSeqAct_OWDDeathtrapHackFix : BmSDK.Engine.SeqAct_Latent, B
     }
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -118,27 +101,18 @@ public partial class RSeqAct_OWDDeathtrapHackFix : BmSDK.Engine.SeqAct_Latent, B
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: RiddlerBox
-    /// </summary>
     public unsafe BmSDK.BmScript.RDisruptableControlBox RiddlerBox
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RDisruptableControlBox>(Ptr + 220); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 220); }
     }
 
-    /// <summary>
-    /// ObjectProperty: APC
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnCharacter APC
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnCharacter>(Ptr + 224); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 224); }
     }
 
-    /// <summary>
-    /// FloatProperty: DelayTimer
-    /// </summary>
     public unsafe float DelayTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 228); }

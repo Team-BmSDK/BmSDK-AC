@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: DrawBoxComponent<br/>
-/// (size = 428)
-/// (flags = 2155884946)
-/// </summary>
 public partial class DrawBoxComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,48 +70,30 @@ public partial class DrawBoxComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.I
         where TComponent : class, Framework.IScriptComponent<DrawBoxComponent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: BoxColor
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FColor BoxColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 404);
 
-    /// <summary>
-    /// ObjectProperty: BoxMaterial
-    /// </summary>
     public unsafe BmSDK.Engine.Material BoxMaterial
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Material>(Ptr + 408); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 408); }
     }
 
-    /// <summary>
-    /// StructProperty: BoxExtent
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 BoxExtent
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 412);
 
-    /// <summary>
-    /// BoolProperty: bDrawWireBox
-    /// </summary>
     public unsafe bool bDrawWireBox
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 424) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 424); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 424); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDrawLitBox
-    /// </summary>
     public unsafe bool bDrawLitBox
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 424) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 424); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 424); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDrawOnlyIfSelected
-    /// </summary>
     public unsafe bool bDrawOnlyIfSelected
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 424) & 4) != 0; }

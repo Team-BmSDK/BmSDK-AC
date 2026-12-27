@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: FogVolumeDensityComponent<br/>
-/// (size = 132)
-/// (flags = 134221971)
-/// </summary>
 public partial class FogVolumeDensityComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -75,8 +67,11 @@ public partial class FogVolumeDensityComponent : BmSDK.Engine.ActorComponent, Bm
 
     private static BmSDK.Function __fn_SetEnabled;
     /// <summary>
-    /// Function: SetEnabled
+    /// Changes the enabled state of the height fog component.
     /// </summary>
+    /// <param name="bSetEnabled">
+    /// The new value for bEnabled.
+    /// </param>
     public unsafe virtual void SetEnabled(bool bSetEnabled)
     {
         if (__fn_SetEnabled?.IsValid != true) __fn_SetEnabled = this.FindFunction("SetEnabled", true);
@@ -95,7 +90,7 @@ public partial class FogVolumeDensityComponent : BmSDK.Engine.ActorComponent, Bm
     }
 
     /// <summary>
-    /// ObjectProperty: FogMaterial
+    /// Fog Material to use on the AutomaticComponent. This will not be used on FogVolumeActors, they will use their existing materials.
     /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface FogMaterial
     {
@@ -103,9 +98,6 @@ public partial class FogVolumeDensityComponent : BmSDK.Engine.ActorComponent, Bm
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 72); }
     }
 
-    /// <summary>
-    /// ObjectProperty: DefaultFogVolumeMaterial
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface DefaultFogVolumeMaterial
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 76); }
@@ -113,7 +105,7 @@ public partial class FogVolumeDensityComponent : BmSDK.Engine.ActorComponent, Bm
     }
 
     /// <summary>
-    /// BoolProperty: bEnabled
+    /// True if the fog is enabled.
     /// </summary>
     public unsafe bool bEnabled
     {
@@ -122,7 +114,8 @@ public partial class FogVolumeDensityComponent : BmSDK.Engine.ActorComponent, Bm
     }
 
     /// <summary>
-    /// BoolProperty: bAffectsTranslucency
+    /// Controls whether the fog volume affects intersecting translucency.
+    /// <br/>If FALSE, the fog volume will sort normally with translucency and not fog intersecting translucent objects.
     /// </summary>
     public unsafe bool bAffectsTranslucency
     {
@@ -131,7 +124,7 @@ public partial class FogVolumeDensityComponent : BmSDK.Engine.ActorComponent, Bm
     }
 
     /// <summary>
-    /// BoolProperty: bOnlyAffectsTranslucency
+    /// Controls whether the fog volume affects opaque pixels, or just intersecting translucency.
     /// </summary>
     public unsafe bool bOnlyAffectsTranslucency
     {
@@ -140,19 +133,21 @@ public partial class FogVolumeDensityComponent : BmSDK.Engine.ActorComponent, Bm
     }
 
     /// <summary>
-    /// StructProperty: SimpleLightColor
+    /// Sets the 'EmissiveColor' Vector Parameter of FogMaterial.
+    /// <br/>This will have no effect if FogMaterial has been overridden with a material that does not have a 'EmissiveColor' parameter.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FLinearColor SimpleLightColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FLinearColor>(Ptr + 84);
 
     /// <summary>
-    /// StructProperty: ApproxFogLightColor
+    /// Color used to approximate fog material color on transparency.
+    /// <br/>Important: Set this color to match the overall color of the fog material, otherwise transparency will not be fogged correctly.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FLinearColor ApproxFogLightColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FLinearColor>(Ptr + 100);
 
     /// <summary>
-    /// FloatProperty: StartDistance
+    /// Distance from the camera that the fog should start, in world units.
     /// </summary>
     public unsafe float StartDistance
     {
@@ -161,7 +156,7 @@ public partial class FogVolumeDensityComponent : BmSDK.Engine.ActorComponent, Bm
     }
 
     /// <summary>
-    /// ArrayProperty: FogVolumeActors
+    /// Optional array of actors that will define the shape of the fog volume. These actors will not be moved along with the fog volume, and they can be selected directly.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Actor> FogVolumeActors
     {

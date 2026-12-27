@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.AkAudio;
 
-/// <summary>
-/// Class: SeqAct_AkAudioStateReset<br/>
-/// (size = 208)
-/// (flags = 134226066)
-/// </summary>
 public partial class SeqAct_AkAudioStateReset : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class SeqAct_AkAudioStateReset : BmSDK.Engine.SequenceAction, BmS
         where TComponent : class, Framework.IScriptComponent<SeqAct_AkAudioStateReset>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ObjectProperty: StateGroup
-    /// </summary>
     public unsafe BmSDK.Engine.AkStateGroupName StateGroup
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkStateGroupName>(Ptr + 204); }

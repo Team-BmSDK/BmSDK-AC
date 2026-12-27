@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RHidePoint_Plinth<br/>
-/// (size = 964)
-/// (flags = 2155872786)
-/// </summary>
 public partial class RHidePoint_Plinth : BmSDK.BmGame.RHidePoint_Mesh, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

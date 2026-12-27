@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMAIAction_PlaceMine<br/>
-/// (size = 584)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMAIAction_PlaceMine : BmSDK.BmGame.RBMAIAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMAIAction_PlaceMine : BmSDK.BmGame.RBMAIAction, BmSDK.IGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ActionTick;
-    /// <summary>
-    /// Function: ActionTick
-    /// </summary>
     public unsafe override BmSDK.BmGame.RBMAIAction.ActionTickResult ActionTick(float DeltaTime)
     {
         if (__name_ActionTick.Index == 0) __name_ActionTick = new("ActionTick");
@@ -93,9 +82,6 @@ public partial class RBMAIAction_PlaceMine : BmSDK.BmGame.RBMAIAction, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_PlaceMine;
-    /// <summary>
-    /// Function: PlaceMine
-    /// </summary>
     public unsafe virtual void PlaceMine()
     {
         if (__fn_PlaceMine?.IsValid != true) __fn_PlaceMine = this.FindFunction("PlaceMine", true);
@@ -106,9 +92,6 @@ public partial class RBMAIAction_PlaceMine : BmSDK.BmGame.RBMAIAction, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_MineInHand;
-    /// <summary>
-    /// Function: MineInHand
-    /// </summary>
     public unsafe virtual void MineInHand()
     {
         if (__fn_MineInHand?.IsValid != true) __fn_MineInHand = this.FindFunction("MineInHand", true);
@@ -119,9 +102,6 @@ public partial class RBMAIAction_PlaceMine : BmSDK.BmGame.RBMAIAction, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_StartPlaceAnim;
-    /// <summary>
-    /// Function: StartPlaceAnim
-    /// </summary>
     public unsafe virtual void StartPlaceAnim(System.Numerics.Vector3 MineAnimPos, float MineAnimYaw)
     {
         if (__fn_StartPlaceAnim?.IsValid != true) __fn_StartPlaceAnim = this.FindFunction("StartPlaceAnim", true);
@@ -134,9 +114,6 @@ public partial class RBMAIAction_PlaceMine : BmSDK.BmGame.RBMAIAction, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_OnDeactivate;
-    /// <summary>
-    /// Function: OnDeactivate
-    /// </summary>
     public unsafe override void OnDeactivate()
     {
         if (__name_OnDeactivate.Index == 0) __name_OnDeactivate = new("OnDeactivate");
@@ -147,9 +124,6 @@ public partial class RBMAIAction_PlaceMine : BmSDK.BmGame.RBMAIAction, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_SetupMinePoint;
-    /// <summary>
-    /// Function: SetupMinePoint
-    /// </summary>
     public unsafe virtual void SetupMinePoint(BmSDK.BmGame.RThugMineablePointBase NewMinePoint)
     {
         if (__fn_SetupMinePoint?.IsValid != true) __fn_SetupMinePoint = this.FindFunction("SetupMinePoint", true);
@@ -160,24 +134,15 @@ public partial class RBMAIAction_PlaceMine : BmSDK.BmGame.RBMAIAction, BmSDK.IGa
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: MinePoint
-    /// </summary>
     public unsafe BmSDK.BmGame.RThugMineablePointBase MinePoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RThugMineablePointBase>(Ptr + 572); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 572); }
     }
 
-    /// <summary>
-    /// StructProperty: PlaceAnimID
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId PlaceAnimID
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 576);
 
-    /// <summary>
-    /// BoolProperty: bAnimStarted
-    /// </summary>
     public unsafe bool bAnimStarted
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580) & 1) != 0; }

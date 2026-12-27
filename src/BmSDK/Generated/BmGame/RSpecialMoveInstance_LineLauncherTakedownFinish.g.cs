@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSpecialMoveInstance_LineLauncherTakedownFinish<br/>
-/// (size = 660)
-/// (flags = 8388626)
-/// </summary>
 public partial class RSpecialMoveInstance_LineLauncherTakedownFinish : BmSDK.BmGame.RSpecialMoveInstance_RelativeAnimMove, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSpecialMoveInstance_LineLauncherTakedownFinish : BmSDK.BmG
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_FinishSpecialMove;
-    /// <summary>
-    /// Function: FinishSpecialMove
-    /// </summary>
     public unsafe override void FinishSpecialMove()
     {
         if (__name_FinishSpecialMove.Index == 0) __name_FinishSpecialMove = new("FinishSpecialMove");
@@ -92,9 +81,6 @@ public partial class RSpecialMoveInstance_LineLauncherTakedownFinish : BmSDK.BmG
     }
 
     private static BmSDK.FName __name_CancelSpecialMove;
-    /// <summary>
-    /// Function: CancelSpecialMove
-    /// </summary>
     public unsafe override void CancelSpecialMove(BmSDK.BmGame.RSpecialMoveConfig NextSpecialMove)
     {
         if (__name_CancelSpecialMove.Index == 0) __name_CancelSpecialMove = new("CancelSpecialMove");
@@ -106,9 +92,6 @@ public partial class RSpecialMoveInstance_LineLauncherTakedownFinish : BmSDK.BmG
     }
 
     private static BmSDK.Function __fn_FinishGrabbedVictim;
-    /// <summary>
-    /// Function: FinishGrabbedVictim
-    /// </summary>
     public unsafe virtual void FinishGrabbedVictim()
     {
         if (__fn_FinishGrabbedVictim?.IsValid != true) __fn_FinishGrabbedVictim = this.FindFunction("FinishGrabbedVictim", true);
@@ -119,9 +102,6 @@ public partial class RSpecialMoveInstance_LineLauncherTakedownFinish : BmSDK.BmG
     }
 
     private static BmSDK.FName __name_TriggerSpecialMove;
-    /// <summary>
-    /// Function: TriggerSpecialMove
-    /// </summary>
     public unsafe override void TriggerSpecialMove(BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator Loc)
     {
         if (__name_TriggerSpecialMove.Index == 0) __name_TriggerSpecialMove = new("TriggerSpecialMove");
@@ -132,18 +112,12 @@ public partial class RSpecialMoveInstance_LineLauncherTakedownFinish : BmSDK.BmG
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: GrabbedVictim
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnVillain GrabbedVictim
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnVillain>(Ptr + 652); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 652); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ControlledBehaviour
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMBehaviour ControlledBehaviour
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMBehaviour>(Ptr + 656); }

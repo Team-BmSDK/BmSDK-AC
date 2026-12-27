@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSkeletalMeshActorSpawnable<br/>
-/// (size = 528)
-/// (flags = 8388626)
-/// </summary>
 public partial class RSkeletalMeshActorSpawnable : BmSDK.BmGame.RSkeletalMeshActor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

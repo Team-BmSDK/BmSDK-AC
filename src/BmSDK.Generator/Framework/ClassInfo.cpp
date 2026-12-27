@@ -92,7 +92,6 @@ PropertyInfo::PropertyInfo(UProperty* prop, bool isInStruct)
     Name = prop->GetName();
     ManagedName = GetFieldNameManaged(prop);
     TypeName = prop->GetInnerTypeNameManaged();
-    ClassName = prop->Class->GetName();
     ArrayDim = prop->ArrayDim;
     Offset = prop->Offset;
     ElementSize = prop->ElementSize;
@@ -113,6 +112,7 @@ PropertyInfo::PropertyInfo(UProperty* prop, bool isInStruct)
 
 StructInfo::StructInfo(UStruct* _struct)
 {
+    Name = _struct->GetName();
     ManagedName = GetFieldNameManaged(_struct);
     PropertiesSize = _struct->PropertiesSize;
 }
@@ -212,7 +212,6 @@ ClassInfo::ClassInfo(UClass* _class) : StructInfo((UStruct*)_class)
 {
     Class = _class;
     SuperClass = (UClass*)_class->SuperStruct;
-    Name = _class->GetName();
     PathName = _class->GetPathName();
     PackageName = _class->GetPackageName();
     PackageNameManaged = _class->GetPackageNameManaged();

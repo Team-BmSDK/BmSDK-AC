@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: AnimNodeBlendDirectional<br/>
-/// (size = 256)
-/// (flags = 144703634)
+/// TODO: This node could also 'lock' animation rate/phase together for its children (for cadence matching)? Should this be a general blender property?
 /// </summary>
 public partial class AnimNodeBlendDirectional : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class AnimNodeBlendDirectional : BmSDK.Engine.AnimNodeBlendBase, 
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// FloatProperty: DirDegreesPerSecond
+    /// Allows control over how quickly the directional blend should be allowed to change.
     /// </summary>
     public unsafe float DirDegreesPerSecond
     {
@@ -88,7 +83,7 @@ public partial class AnimNodeBlendDirectional : BmSDK.Engine.AnimNodeBlendBase, 
     }
 
     /// <summary>
-    /// FloatProperty: DirAngle
+    /// In radians. Between -PI and PI. 0.0 is running the way we are looking.
     /// </summary>
     public unsafe float DirAngle
     {
@@ -97,7 +92,7 @@ public partial class AnimNodeBlendDirectional : BmSDK.Engine.AnimNodeBlendBase, 
     }
 
     /// <summary>
-    /// IntProperty: SingleAnimAtOrAboveLOD
+    /// If the LOD for the mesh is at or above this LOD level, only use a single directional animation instead of blending.
     /// </summary>
     public unsafe int SingleAnimAtOrAboveLOD
     {
@@ -106,14 +101,11 @@ public partial class AnimNodeBlendDirectional : BmSDK.Engine.AnimNodeBlendBase, 
     }
 
     /// <summary>
-    /// StructProperty: RotationOffset
+    /// Rotational offset to apply
     /// </summary>
     public unsafe ref BmSDK.Rotator RotationOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 240);
 
-    /// <summary>
-    /// BoolProperty: bDontUpdateBasedOnVelocity
-    /// </summary>
     public unsafe bool bDontUpdateBasedOnVelocity
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 252) & 1) != 0; }
@@ -121,7 +113,7 @@ public partial class AnimNodeBlendDirectional : BmSDK.Engine.AnimNodeBlendBase, 
     }
 
     /// <summary>
-    /// BoolProperty: bUseAcceleration
+    /// Use acceleration instead of Velocity to determine speed
     /// </summary>
     public unsafe bool bUseAcceleration
     {

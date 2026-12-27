@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK;
 
-/// <summary>
-/// ABSTRACT Class: DistributionFloat<br/>
-/// (size = 64)
-/// (flags = 134230163)
-/// </summary>
 public partial class DistributionFloat : BmSDK.Component, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -73,78 +65,51 @@ public partial class DistributionFloat : BmSDK.Component, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<DistributionFloat>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// Struct: FRawDistributionFloat
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 28)]
     public partial record struct FRawDistributionFloat
     {
-        /// <summary>
-        /// ByteProperty: Type
-        /// </summary>
         public unsafe byte Type
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: Op
-        /// </summary>
         public unsafe byte Op
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 1); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: LookupTableNumElements
-        /// </summary>
         public unsafe byte LookupTableNumElements
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 2); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 2); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: LookupTableChunkSize
-        /// </summary>
         public unsafe byte LookupTableChunkSize
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 3); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3); }; }
         }
 
-        /// <summary>
-        /// ArrayProperty: LookupTable
-        /// </summary>
         public unsafe BmSDK.TArray<float> LookupTable
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<float>>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: LookupTableTimeScale
-        /// </summary>
         public unsafe float LookupTableTimeScale
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 16); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: LookupTableStartTime
-        /// </summary>
         public unsafe float LookupTableStartTime
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 20); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 20); }; }
         }
 
-        /// <summary>
-        /// ComponentProperty: Distribution
-        /// </summary>
         public unsafe BmSDK.DistributionFloat Distribution
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.DistributionFloat>(Ptr + 24); }; }
@@ -152,9 +117,6 @@ public partial class DistributionFloat : BmSDK.Component, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// StructProperty: VfTable_FCurveEdInterface
-    /// </summary>
     public unsafe System.IntPtr VfTable_FCurveEdInterface
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 56); }
@@ -162,7 +124,7 @@ public partial class DistributionFloat : BmSDK.Component, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bCanBeBaked
+    /// Can this variable be baked out to a FRawDistribution? Should be TRUE 99% of the time
     /// </summary>
     public unsafe bool bCanBeBaked
     {
@@ -171,7 +133,7 @@ public partial class DistributionFloat : BmSDK.Component, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bIsDirty
+    /// Set internally when the distribution is updated so that that FRawDistribution can know to update itself
     /// </summary>
     public unsafe bool bIsDirty
     {

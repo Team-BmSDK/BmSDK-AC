@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RCharacter_GuardBM2_TigerBaseBase<br/>
-/// (size = 428)
-/// (flags = 201326739)
-/// </summary>
 public partial class RCharacter_GuardBM2_TigerBaseBase : BmSDK.BmGame.RCharacter, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -73,18 +65,12 @@ public partial class RCharacter_GuardBM2_TigerBaseBase : BmSDK.BmGame.RCharacter
         where TComponent : class, Framework.IScriptComponent<RCharacter_GuardBM2_TigerBaseBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// NameProperty: BodyColourName
-    /// </summary>
     public unsafe BmSDK.FName BodyColourName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 408); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 408); }
     }
 
-    /// <summary>
-    /// ArrayProperty: PresetBodyColours
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.GameObject.FLinearColor> PresetBodyColours
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.GameObject.FLinearColor>>(Ptr + 416); }

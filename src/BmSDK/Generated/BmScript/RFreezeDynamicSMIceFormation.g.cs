@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RFreezeDynamicSMIceFormation<br/>
-/// (size = 496)
-/// (flags = 8389138)
-/// </summary>
 public partial class RFreezeDynamicSMIceFormation : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RFreezeDynamicSMIceFormation : BmSDK.Engine.DynamicSMActor,
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -93,9 +82,6 @@ public partial class RFreezeDynamicSMIceFormation : BmSDK.Engine.DynamicSMActor,
     }
 
     private static BmSDK.Function __fn_Rehide;
-    /// <summary>
-    /// Function: Rehide
-    /// </summary>
     public unsafe virtual void Rehide()
     {
         if (__fn_Rehide?.IsValid != true) __fn_Rehide = this.FindFunction("Rehide", true);
@@ -106,9 +92,6 @@ public partial class RFreezeDynamicSMIceFormation : BmSDK.Engine.DynamicSMActor,
     }
 
     private static BmSDK.Function __fn_TickRailFreezeEffect;
-    /// <summary>
-    /// Function: TickRailFreezeEffect
-    /// </summary>
     public unsafe virtual void TickRailFreezeEffect(float DeltaTime)
     {
         if (__fn_TickRailFreezeEffect?.IsValid != true) __fn_TickRailFreezeEffect = this.FindFunction("TickRailFreezeEffect", true);
@@ -120,9 +103,6 @@ public partial class RFreezeDynamicSMIceFormation : BmSDK.Engine.DynamicSMActor,
     }
 
     private static BmSDK.Function __fn_MakeResponsibleForRailFreezeEffect;
-    /// <summary>
-    /// Function: MakeResponsibleForRailFreezeEffect
-    /// </summary>
     public unsafe virtual void MakeResponsibleForRailFreezeEffect(BmSDK.BmScript.RFreezeEnvironmentTarget _ParentForCallback)
     {
         if (__fn_MakeResponsibleForRailFreezeEffect?.IsValid != true) __fn_MakeResponsibleForRailFreezeEffect = this.FindFunction("MakeResponsibleForRailFreezeEffect", true);
@@ -134,9 +114,6 @@ public partial class RFreezeDynamicSMIceFormation : BmSDK.Engine.DynamicSMActor,
     }
 
     private static BmSDK.Function __fn_TriggerGrateEjection;
-    /// <summary>
-    /// Function: TriggerGrateEjection
-    /// </summary>
     public unsafe virtual void TriggerGrateEjection()
     {
         if (__fn_TriggerGrateEjection?.IsValid != true) __fn_TriggerGrateEjection = this.FindFunction("TriggerGrateEjection", true);
@@ -147,9 +124,6 @@ public partial class RFreezeDynamicSMIceFormation : BmSDK.Engine.DynamicSMActor,
     }
 
     private static BmSDK.Function __fn_MakeResponsibleForTriggeringGrateEjection;
-    /// <summary>
-    /// Function: MakeResponsibleForTriggeringGrateEjection
-    /// </summary>
     public unsafe virtual void MakeResponsibleForTriggeringGrateEjection(BmSDK.BmScript.RFreezeEnvironmentTarget _ParentForCallback, float ejection_delay)
     {
         if (__fn_MakeResponsibleForTriggeringGrateEjection?.IsValid != true) __fn_MakeResponsibleForTriggeringGrateEjection = this.FindFunction("MakeResponsibleForTriggeringGrateEjection", true);
@@ -162,9 +136,6 @@ public partial class RFreezeDynamicSMIceFormation : BmSDK.Engine.DynamicSMActor,
     }
 
     private static BmSDK.Function __fn_FreezeWithDelay;
-    /// <summary>
-    /// Function: FreezeWithDelay
-    /// </summary>
     public unsafe virtual void FreezeWithDelay(float the_delay)
     {
         if (__fn_FreezeWithDelay?.IsValid != true) __fn_FreezeWithDelay = this.FindFunction("FreezeWithDelay", true);
@@ -176,9 +147,6 @@ public partial class RFreezeDynamicSMIceFormation : BmSDK.Engine.DynamicSMActor,
     }
 
     private static BmSDK.Function __fn_PostDelayFreeze;
-    /// <summary>
-    /// Function: PostDelayFreeze
-    /// </summary>
     public unsafe virtual void PostDelayFreeze()
     {
         if (__fn_PostDelayFreeze?.IsValid != true) __fn_PostDelayFreeze = this.FindFunction("PostDelayFreeze", true);
@@ -189,9 +157,6 @@ public partial class RFreezeDynamicSMIceFormation : BmSDK.Engine.DynamicSMActor,
     }
 
     private static BmSDK.Function __fn_FreezeNow;
-    /// <summary>
-    /// Function: FreezeNow
-    /// </summary>
     public unsafe virtual void FreezeNow()
     {
         if (__fn_FreezeNow?.IsValid != true) __fn_FreezeNow = this.FindFunction("FreezeNow", true);
@@ -202,9 +167,6 @@ public partial class RFreezeDynamicSMIceFormation : BmSDK.Engine.DynamicSMActor,
     }
 
     private static BmSDK.Function __fn_SetUnhidden;
-    /// <summary>
-    /// Function: SetUnhidden
-    /// </summary>
     public unsafe virtual void SetUnhidden()
     {
         if (__fn_SetUnhidden?.IsValid != true) __fn_SetUnhidden = this.FindFunction("SetUnhidden", true);
@@ -215,9 +177,6 @@ public partial class RFreezeDynamicSMIceFormation : BmSDK.Engine.DynamicSMActor,
     }
 
     private static BmSDK.Function __fn_CheckDisableTick;
-    /// <summary>
-    /// Function: CheckDisableTick
-    /// </summary>
     public unsafe virtual void CheckDisableTick()
     {
         if (__fn_CheckDisableTick?.IsValid != true) __fn_CheckDisableTick = this.FindFunction("CheckDisableTick", true);
@@ -228,9 +187,6 @@ public partial class RFreezeDynamicSMIceFormation : BmSDK.Engine.DynamicSMActor,
     }
 
     private static BmSDK.FName __name_PreBeginPlay;
-    /// <summary>
-    /// Function: PreBeginPlay
-    /// </summary>
     public unsafe override void PreBeginPlay()
     {
         if (__name_PreBeginPlay.Index == 0) __name_PreBeginPlay = new("PreBeginPlay");
@@ -240,45 +196,30 @@ public partial class RFreezeDynamicSMIceFormation : BmSDK.Engine.DynamicSMActor,
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bStartHidden
-    /// </summary>
     public unsafe bool bStartHidden
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 484); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSolidOnceVisible
-    /// </summary>
     public unsafe bool bSolidOnceVisible
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 484); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHandlingRailFreezeEffect
-    /// </summary>
     public unsafe bool bHandlingRailFreezeEffect
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 484); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ParentForCallback
-    /// </summary>
     public unsafe BmSDK.BmScript.RFreezeEnvironmentTarget ParentForCallback
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RFreezeEnvironmentTarget>(Ptr + 488); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 488); }
     }
 
-    /// <summary>
-    /// IntProperty: NumTimersKeepingTickActive
-    /// </summary>
     public unsafe int NumTimersKeepingTickActive
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 492); }

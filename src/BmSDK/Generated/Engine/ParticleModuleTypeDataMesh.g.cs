@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ParticleModuleTypeDataMesh<br/>
-/// (size = 80)
-/// (flags = 134221970)
-/// </summary>
 public partial class ParticleModuleTypeDataMesh : BmSDK.Engine.ParticleModuleTypeDataBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class ParticleModuleTypeDataMesh : BmSDK.Engine.ParticleModuleTyp
         where TComponent : class, Framework.IScriptComponent<ParticleModuleTypeDataMesh>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// Enum: EMeshCameraFacingOptions
-    /// </summary>
     public enum EMeshCameraFacingOptions : byte
     {
         XAxisFacing_NoUp = 0,
@@ -99,9 +88,6 @@ public partial class ParticleModuleTypeDataMesh : BmSDK.Engine.ParticleModuleTyp
         EMeshCameraFacingOptions_MAX = 13,
     }
 
-    /// <summary>
-    /// Enum: EMeshCameraFacingUpAxis
-    /// </summary>
     public enum EMeshCameraFacingUpAxis : byte
     {
         CameraFacing_NoneUP = 0,
@@ -112,9 +98,6 @@ public partial class ParticleModuleTypeDataMesh : BmSDK.Engine.ParticleModuleTyp
         CameraFacing_MAX = 5,
     }
 
-    /// <summary>
-    /// Enum: EMeshScreenAlignment
-    /// </summary>
     public enum EMeshScreenAlignment : byte
     {
         PSMA_MeshFaceCameraWithRoll = 0,
@@ -124,7 +107,7 @@ public partial class ParticleModuleTypeDataMesh : BmSDK.Engine.ParticleModuleTyp
     }
 
     /// <summary>
-    /// ObjectProperty: Mesh
+    /// The static mesh to render at the particle positions
     /// </summary>
     public unsafe BmSDK.Engine.StaticMesh Mesh
     {
@@ -133,7 +116,7 @@ public partial class ParticleModuleTypeDataMesh : BmSDK.Engine.ParticleModuleTyp
     }
 
     /// <summary>
-    /// BoolProperty: CastShadows
+    /// If TRUE, has the meshes cast shadows
     /// </summary>
     public unsafe bool CastShadows
     {
@@ -142,7 +125,7 @@ public partial class ParticleModuleTypeDataMesh : BmSDK.Engine.ParticleModuleTyp
     }
 
     /// <summary>
-    /// BoolProperty: DoCollisions
+    /// UNUSED (the collision module dictates doing collisions)
     /// </summary>
     public unsafe bool DoCollisions
     {
@@ -151,7 +134,7 @@ public partial class ParticleModuleTypeDataMesh : BmSDK.Engine.ParticleModuleTyp
     }
 
     /// <summary>
-    /// BoolProperty: bAllowMotionBlur
+    /// Allow this mesh emitter to render using motion blur. This adds a velocity rendering pass
     /// </summary>
     public unsafe bool bAllowMotionBlur
     {
@@ -160,7 +143,7 @@ public partial class ParticleModuleTypeDataMesh : BmSDK.Engine.ParticleModuleTyp
     }
 
     /// <summary>
-    /// BoolProperty: bOverrideMaterial
+    /// If TRUE, use the emitter material when rendering rather than the one applied to the static mesh model.
     /// </summary>
     public unsafe bool bOverrideMaterial
     {
@@ -169,7 +152,8 @@ public partial class ParticleModuleTypeDataMesh : BmSDK.Engine.ParticleModuleTyp
     }
 
     /// <summary>
-    /// BoolProperty: bCameraFacing
+    /// If TRUE, then point the X-axis of the mesh towards the camera.
+    /// <br/>When set, AxisLockOption as well as all other locked axis/screen alignment settings are ignored.
     /// </summary>
     public unsafe bool bCameraFacing
     {
@@ -178,7 +162,8 @@ public partial class ParticleModuleTypeDataMesh : BmSDK.Engine.ParticleModuleTyp
     }
 
     /// <summary>
-    /// BoolProperty: bApplyParticleRotationAsSpin
+    /// If TRUE, apply 'sprite' particle rotation about the orientation axis (direction mesh is pointing).
+    /// <br/>If FALSE, apply 'sprite' particle rotation about the camera facing axis.
     /// </summary>
     public unsafe bool bApplyParticleRotationAsSpin
     {
@@ -187,7 +172,14 @@ public partial class ParticleModuleTypeDataMesh : BmSDK.Engine.ParticleModuleTyp
     }
 
     /// <summary>
-    /// ByteProperty: MeshAlignment
+    /// The alignment to use on the meshes emitted.
+    /// <br/>The RequiredModule-&gt;ScreenAlignment MUST be set to PSA_TypeSpecific to use. One of the following:
+    /// <br/>PSMA_MeshFaceCameraWithRoll
+    /// <br/>Face the camera allowing for rotation around the mesh-to-camera vector (amount provided by the standard particle sprite rotation).
+    /// <br/>PSMA_MeshFaceCameraWithSpin
+    /// <br/>Face the camera allowing for the mesh to rotate about the tangential axis.
+    /// <br/>PSMA_MeshFaceCameraWithLockedAxis
+    /// <br/>Face the camera while maintaining the up vector as the locked direction.
     /// </summary>
     public unsafe BmSDK.Engine.ParticleModuleTypeDataMesh.EMeshScreenAlignment MeshAlignment
     {
@@ -196,7 +188,19 @@ public partial class ParticleModuleTypeDataMesh : BmSDK.Engine.ParticleModuleTyp
     }
 
     /// <summary>
-    /// ByteProperty: AxisLockOption
+    /// The axis to lock the mesh on. This overrides TypeSpecific mesh alignment as well as the LockAxis module.
+    /// <list type="bullet">
+    /// <item>EPAL_NONE - No locking to an axis.</item>
+    /// <item>EPAL_X - Lock the mesh X-axis facing towards +X.</item>
+    /// <item>EPAL_Y - Lock the mesh X-axis facing towards +Y.</item>
+    /// <item>EPAL_Z - Lock the mesh X-axis facing towards +Z.</item>
+    /// <item>EPAL_NEGATIVE_X - Lock the mesh X-axis facing towards -X.</item>
+    /// <item>EPAL_NEGATIVE_Y - Lock the mesh X-axis facing towards -Y.</item>
+    /// <item>EPAL_NEGATIVE_Z - Lock the mesh X-axis facing towards -Z.</item>
+    /// <item>EPAL_ROTATE_X - Ignored for mesh emitters. Treated as EPAL_NONE.</item>
+    /// <item>EPAL_ROTATE_Y - Ignored for mesh emitters. Treated as EPAL_NONE.</item>
+    /// <item>EPAL_ROTATE_Z - Ignored for mesh emitters. Treated as EPAL_NONE.</item>
+    /// </list>
     /// </summary>
     public unsafe BmSDK.Engine.ParticleModuleOrientationAxisLock.EParticleAxisLock AxisLockOption
     {
@@ -205,7 +209,14 @@ public partial class ParticleModuleTypeDataMesh : BmSDK.Engine.ParticleModuleTyp
     }
 
     /// <summary>
-    /// ByteProperty: CameraFacingUpAxisOption
+    /// The axis of the mesh to point up when camera facing the X-axis.
+    /// <list type="bullet">
+    /// <item>CameraFacing_NoneUP No attempt to face an axis up or down.</item>
+    /// <item>CameraFacing_ZUp Z-axis of the mesh should attempt to point up.</item>
+    /// <item>CameraFacing_NegativeZUp Z-axis of the mesh should attempt to point down.</item>
+    /// <item>CameraFacing_YUp Y-axis of the mesh should attempt to point up.</item>
+    /// <item>CameraFacing_NegativeYUp Y-axis of the mesh should attempt to point down.</item>
+    /// </list>
     /// </summary>
     public unsafe BmSDK.Engine.ParticleModuleTypeDataMesh.EMeshCameraFacingUpAxis CameraFacingUpAxisOption
     {
@@ -214,7 +225,22 @@ public partial class ParticleModuleTypeDataMesh : BmSDK.Engine.ParticleModuleTyp
     }
 
     /// <summary>
-    /// ByteProperty: CameraFacingOption
+    /// The camera facing option to use:
+    /// <br/>All camera facing options without locked axis assume X-axis will be facing the camera.
+    /// <br/>XAxisFacing_NoUp - X-axis camera facing, no attempt to face an axis up or down.
+    /// <br/>XAxisFacing_ZUp - X-axis camera facing, Z-axis of the mesh should attempt to point up.
+    /// <br/>XAxisFacing_NegativeZUp - X-axis camera facing, Z-axis of the mesh should attempt to point down.
+    /// <br/>XAxisFacing_YUp - X-axis camera facing, Y-axis of the mesh should attempt to point up.
+    /// <br/>XAxisFacing_NegativeYUp - X-axis camera facing, Y-axis of the mesh should attempt to point down. All axis-locked camera facing options assume the AxisLockOption is set. EPAL_NONE will be treated as EPAL_X.
+    /// <br/>LockedAxis_ZAxisFacing - X-axis locked on AxisLockOption axis, rotate Z-axis of the mesh to face towards camera.
+    /// <br/>LockedAxis_NegativeZAxisFacing - X-axis locked on AxisLockOption axis, rotate Z-axis of the mesh to face away from camera.
+    /// <br/>LockedAxis_YAxisFacing - X-axis locked on AxisLockOption axis, rotate Y-axis of the mesh to face towards camera.
+    /// <br/>LockedAxis_NegativeYAxisFacing - X-axis locked on AxisLockOption axis, rotate Y-axis of the mesh to face away from camera. All velocity-aligned options do NOT require the ScreenAlignment be set to PSA_Velocity.
+    /// <br/>Doing so will result in additional work being performed... (it will orient the mesh twice).
+    /// <br/>VelocityAligned_ZAxisFacing - X-axis aligned to the velocity, rotate the Z-axis of the mesh to face towards camera.
+    /// <br/>VelocityAligned_NegativeZAxisFacing - X-axis aligned to the velocity, rotate the Z-axis of the mesh to face away from camera.
+    /// <br/>VelocityAligned_YAxisFacing - X-axis aligned to the velocity, rotate the Y-axis of the mesh to face towards camera.
+    /// <br/>VelocityAligned_NegativeYAxisFacing - X-axis aligned to the velocity, rotate the Y-axis of the mesh to face away from camera.
     /// </summary>
     public unsafe BmSDK.Engine.ParticleModuleTypeDataMesh.EMeshCameraFacingOptions CameraFacingOption
     {
@@ -223,7 +249,7 @@ public partial class ParticleModuleTypeDataMesh : BmSDK.Engine.ParticleModuleTyp
     }
 
     /// <summary>
-    /// FloatProperty: Pitch
+    /// The 'pre' rotation pitch (in degrees) to apply to the static mesh used.
     /// </summary>
     public unsafe float Pitch
     {
@@ -232,7 +258,7 @@ public partial class ParticleModuleTypeDataMesh : BmSDK.Engine.ParticleModuleTyp
     }
 
     /// <summary>
-    /// FloatProperty: Roll
+    /// The 'pre' rotation roll (in degrees) to apply to the static mesh used.
     /// </summary>
     public unsafe float Roll
     {
@@ -241,7 +267,7 @@ public partial class ParticleModuleTypeDataMesh : BmSDK.Engine.ParticleModuleTyp
     }
 
     /// <summary>
-    /// FloatProperty: Yaw
+    /// The 'pre' rotation yaw (in degrees) to apply to the static mesh used.
     /// </summary>
     public unsafe float Yaw
     {

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RFreezeBreakableNoraStatue<br/>
-/// (size = 600)
-/// (flags = 8389138)
-/// </summary>
 public partial class RFreezeBreakableNoraStatue : BmSDK.Engine.FracturedStaticMeshActor, BmSDK.BmGame.RBatarangableInterface, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RFreezeBreakableNoraStatue : BmSDK.Engine.FracturedStaticMe
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_EncroachedBy;
-    /// <summary>
-    /// Function: EncroachedBy
-    /// </summary>
     public unsafe override void EncroachedBy(BmSDK.Engine.Actor Other)
     {
         if (__name_EncroachedBy.Index == 0) __name_EncroachedBy = new("EncroachedBy");
@@ -93,9 +82,6 @@ public partial class RFreezeBreakableNoraStatue : BmSDK.Engine.FracturedStaticMe
     }
 
     private static BmSDK.FName __name_Bump;
-    /// <summary>
-    /// Function: Bump
-    /// </summary>
     public unsafe override void Bump(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitNormal)
     {
         if (__name_Bump.Index == 0) __name_Bump = new("Bump");
@@ -109,9 +95,6 @@ public partial class RFreezeBreakableNoraStatue : BmSDK.Engine.FracturedStaticMe
     }
 
     private static BmSDK.FName __name_Touch;
-    /// <summary>
-    /// Function: Touch
-    /// </summary>
     public unsafe override void Touch(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
         if (__name_Touch.Index == 0) __name_Touch = new("Touch");
@@ -126,9 +109,6 @@ public partial class RFreezeBreakableNoraStatue : BmSDK.Engine.FracturedStaticMe
     }
 
     private static BmSDK.FName __name_TakeDamage;
-    /// <summary>
-    /// Function: TakeDamage
-    /// </summary>
     public unsafe override void TakeDamage(int Damage, BmSDK.Engine.Controller EventInstigator, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 Momentum, BmSDK.Class DamageType, BmSDK.Engine.Actor.FTraceHitInfo HitInfo = default, BmSDK.Engine.Actor DamageCauser = default)
     {
         if (__name_TakeDamage.Index == 0) __name_TakeDamage = new("TakeDamage");
@@ -146,9 +126,6 @@ public partial class RFreezeBreakableNoraStatue : BmSDK.Engine.FracturedStaticMe
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -159,9 +136,6 @@ public partial class RFreezeBreakableNoraStatue : BmSDK.Engine.FracturedStaticMe
     }
 
     private static BmSDK.Function __fn_BreakNow;
-    /// <summary>
-    /// Function: BreakNow
-    /// </summary>
     public unsafe virtual void BreakNow(System.Numerics.Vector3 DamageSource)
     {
         if (__fn_BreakNow?.IsValid != true) __fn_BreakNow = this.FindFunction("BreakNow", true);
@@ -173,9 +147,6 @@ public partial class RFreezeBreakableNoraStatue : BmSDK.Engine.FracturedStaticMe
     }
 
     private static BmSDK.Function __fn_GetBatarangSpeedBoost;
-    /// <summary>
-    /// Function: GetBatarangSpeedBoost
-    /// </summary>
     public unsafe virtual float GetBatarangSpeedBoost()
     {
         if (__fn_GetBatarangSpeedBoost?.IsValid != true) __fn_GetBatarangSpeedBoost = this.FindFunction("GetBatarangSpeedBoost", true);
@@ -186,9 +157,6 @@ public partial class RFreezeBreakableNoraStatue : BmSDK.Engine.FracturedStaticMe
     }
 
     private static BmSDK.Function __fn_ForceHitAtEndOfFlight;
-    /// <summary>
-    /// Function: ForceHitAtEndOfFlight
-    /// </summary>
     public unsafe virtual bool ForceHitAtEndOfFlight()
     {
         if (__fn_ForceHitAtEndOfFlight?.IsValid != true) __fn_ForceHitAtEndOfFlight = this.FindFunction("ForceHitAtEndOfFlight", true);
@@ -199,9 +167,6 @@ public partial class RFreezeBreakableNoraStatue : BmSDK.Engine.FracturedStaticMe
     }
 
     private static BmSDK.Function __fn_GetBatarangPriority;
-    /// <summary>
-    /// Function: GetBatarangPriority
-    /// </summary>
     public unsafe virtual float GetBatarangPriority()
     {
         if (__fn_GetBatarangPriority?.IsValid != true) __fn_GetBatarangPriority = this.FindFunction("GetBatarangPriority", true);
@@ -212,9 +177,6 @@ public partial class RFreezeBreakableNoraStatue : BmSDK.Engine.FracturedStaticMe
     }
 
     private static BmSDK.Function __fn_IsBatarangable;
-    /// <summary>
-    /// Function: IsBatarangable
-    /// </summary>
     public unsafe virtual bool IsBatarangable()
     {
         if (__fn_IsBatarangable?.IsValid != true) __fn_IsBatarangable = this.FindFunction("IsBatarangable", true);
@@ -225,9 +187,6 @@ public partial class RFreezeBreakableNoraStatue : BmSDK.Engine.FracturedStaticMe
     }
 
     private static BmSDK.Function __fn_GetBatarangTargetPosition;
-    /// <summary>
-    /// Function: GetBatarangTargetPosition
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetBatarangTargetPosition(System.Numerics.Vector3 AimLocation, System.Numerics.Vector3 AimDirection, bool bDuringTargetPhase = default)
     {
         if (__fn_GetBatarangTargetPosition?.IsValid != true) __fn_GetBatarangTargetPosition = this.FindFunction("GetBatarangTargetPosition", true);
@@ -240,33 +199,21 @@ public partial class RFreezeBreakableNoraStatue : BmSDK.Engine.FracturedStaticMe
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 28);
     }
 
-    /// <summary>
-    /// BoolProperty: bHasBeenBroken
-    /// </summary>
     public unsafe bool bHasBeenBroken
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 580); }
     }
 
-    /// <summary>
-    /// BoolProperty: bWasBrokenByFreeze
-    /// </summary>
     public unsafe bool bWasBrokenByFreeze
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 580); }
     }
 
-    /// <summary>
-    /// StructProperty: ExplosionMiddle
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 ExplosionMiddle
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 584);
 
-    /// <summary>
-    /// ObjectProperty: FreezePawn
-    /// </summary>
     public unsafe BmSDK.BmScript.RPawnVillainFreeze FreezePawn
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RPawnVillainFreeze>(Ptr + 596); }

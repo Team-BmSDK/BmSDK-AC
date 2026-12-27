@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RRope2Component<br/>
-/// (size = 512)
-/// (flags = 2292187282)
-/// </summary>
 public partial class RRope2Component : BmSDK.Engine.PrimitiveComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RRope2Component : BmSDK.Engine.PrimitiveComponent, BmSDK.IG
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetThoughts;
-    /// <summary>
-    /// Function: GetThoughts
-    /// </summary>
     public unsafe virtual void GetThoughts(out BmSDK.TArray<BmSDK.Engine.Actor.FThought> ThoughtList, out System.Numerics.Vector3 ThoughtLocationOverride, BmSDK.FString IndentString = default)
     {
         if (__fn_GetThoughts?.IsValid != true) __fn_GetThoughts = this.FindFunction("GetThoughts", true);
@@ -95,9 +84,6 @@ public partial class RRope2Component : BmSDK.Engine.PrimitiveComponent, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_AddThought;
-    /// <summary>
-    /// Function: AddThought
-    /// </summary>
     public unsafe virtual void AddThought(out BmSDK.TArray<BmSDK.Engine.Actor.FThought> ThoughtList, BmSDK.FString Text, byte Red = default, byte Green = default, byte Blue = default, byte Alpha = default)
     {
         if (__fn_AddThought?.IsValid != true) __fn_AddThought = this.FindFunction("AddThought", true);
@@ -114,9 +100,6 @@ public partial class RRope2Component : BmSDK.Engine.PrimitiveComponent, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_TriggerRopeCutEvent;
-    /// <summary>
-    /// Function: TriggerRopeCutEvent
-    /// </summary>
     public unsafe virtual void TriggerRopeCutEvent()
     {
         if (__fn_TriggerRopeCutEvent?.IsValid != true) __fn_TriggerRopeCutEvent = this.FindFunction("TriggerRopeCutEvent", true);
@@ -127,9 +110,6 @@ public partial class RRope2Component : BmSDK.Engine.PrimitiveComponent, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_CallQueueReattach;
-    /// <summary>
-    /// Function: CallQueueReattach
-    /// </summary>
     public unsafe virtual void CallQueueReattach()
     {
         if (__fn_CallQueueReattach?.IsValid != true) __fn_CallQueueReattach = this.FindFunction("CallQueueReattach", true);
@@ -140,9 +120,6 @@ public partial class RRope2Component : BmSDK.Engine.PrimitiveComponent, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_DetachRopeEnd;
-    /// <summary>
-    /// Function: DetachRopeEnd
-    /// </summary>
     public unsafe virtual void DetachRopeEnd(BmSDK.BmGame.RRope2Component.ERope2EndType RopeEnd)
     {
         if (__fn_DetachRopeEnd?.IsValid != true) __fn_DetachRopeEnd = this.FindFunction("DetachRopeEnd", true);
@@ -161,9 +138,6 @@ public partial class RRope2Component : BmSDK.Engine.PrimitiveComponent, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_AttachRopeEnd;
-    /// <summary>
-    /// Function: AttachRopeEnd
-    /// </summary>
     public unsafe virtual void AttachRopeEnd(BmSDK.BmGame.RRope2Component.ERope2EndType RopeEnd, BmSDK.BmGame.RRope2Component.FRopeEndAttachData EndAttachData)
     {
         if (__fn_AttachRopeEnd?.IsValid != true) __fn_AttachRopeEnd = this.FindFunction("AttachRopeEnd", true);
@@ -183,9 +157,6 @@ public partial class RRope2Component : BmSDK.Engine.PrimitiveComponent, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_GetIsEndAttached;
-    /// <summary>
-    /// Function: GetIsEndAttached
-    /// </summary>
     public unsafe virtual bool GetIsEndAttached(BmSDK.BmGame.RRope2Component.ERope2EndType RopeEnd)
     {
         if (__fn_GetIsEndAttached?.IsValid != true) __fn_GetIsEndAttached = this.FindFunction("GetIsEndAttached", true);
@@ -204,9 +175,6 @@ public partial class RRope2Component : BmSDK.Engine.PrimitiveComponent, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_GetPositionOfRopePos;
-    /// <summary>
-    /// Function: GetPositionOfRopePos
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetPositionOfRopePos(float RopePos)
     {
         if (__fn_GetPositionOfRopePos?.IsValid != true) __fn_GetPositionOfRopePos = this.FindFunction("GetPositionOfRopePos", true);
@@ -225,9 +193,6 @@ public partial class RRope2Component : BmSDK.Engine.PrimitiveComponent, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_GetNearestPointOnRopeToPoint;
-    /// <summary>
-    /// Function: GetNearestPointOnRopeToPoint
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetNearestPointOnRopeToPoint(System.Numerics.Vector3 WorldSpacePos, out float OutRopePos)
     {
         if (__fn_GetNearestPointOnRopeToPoint?.IsValid != true) __fn_GetNearestPointOnRopeToPoint = this.FindFunction("GetNearestPointOnRopeToPoint", true);
@@ -247,9 +212,6 @@ public partial class RRope2Component : BmSDK.Engine.PrimitiveComponent, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_GetNearestPointOnRopeToRay;
-    /// <summary>
-    /// Function: GetNearestPointOnRopeToRay
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetNearestPointOnRopeToRay(System.Numerics.Vector3 RayStartPos, System.Numerics.Vector3 RayDirection, out float OutRopePos, out float OutRayPos, float BufferLength = default)
     {
         if (__fn_GetNearestPointOnRopeToRay?.IsValid != true) __fn_GetNearestPointOnRopeToRay = this.FindFunction("GetNearestPointOnRopeToRay", true);
@@ -272,9 +234,6 @@ public partial class RRope2Component : BmSDK.Engine.PrimitiveComponent, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_Finalise;
-    /// <summary>
-    /// Function: Finalise
-    /// </summary>
     public unsafe virtual void Finalise()
     {
         if (__fn_Finalise?.IsValid != true) __fn_Finalise = this.FindFunction("Finalise", true);
@@ -292,9 +251,6 @@ public partial class RRope2Component : BmSDK.Engine.PrimitiveComponent, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe virtual void Initialise()
     {
         if (__fn_Initialise?.IsValid != true) __fn_Initialise = this.FindFunction("Initialise", true);
@@ -312,9 +268,6 @@ public partial class RRope2Component : BmSDK.Engine.PrimitiveComponent, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_GetIsInitialised;
-    /// <summary>
-    /// Function: GetIsInitialised
-    /// </summary>
     public unsafe virtual bool GetIsInitialised()
     {
         if (__fn_GetIsInitialised?.IsValid != true) __fn_GetIsInitialised = this.FindFunction("GetIsInitialised", true);
@@ -331,166 +284,106 @@ public partial class RRope2Component : BmSDK.Engine.PrimitiveComponent, BmSDK.IG
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// InlineArray{StructProperty}: RopeEndAttachDatas
-    /// </summary>
     public InlineArray<BmSDK.BmGame.RRope2Component.FRopeEndAttachData> RopeEndAttachDatas => new(2, Ptr + 404, 28, this);
 
-    /// <summary>
-    /// StructProperty: RopeEndAttachDatas
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RRope2Component.FRopeEndAttachData RopeEndAttachDatas_0
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RRope2Component.FRopeEndAttachData>(Ptr + 404);
-    /// <summary>
-    /// StructProperty: RopeEndAttachDatas
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RRope2Component.FRopeEndAttachData RopeEndAttachDatas_1
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RRope2Component.FRopeEndAttachData>(Ptr + 432);
 
-    /// <summary>
-    /// FloatProperty: RopeLength
-    /// </summary>
     public unsafe float RopeLength
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 460); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 460); }
     }
 
-    /// <summary>
-    /// FloatProperty: RopeWidth
-    /// </summary>
     public unsafe float RopeWidth
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 464); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 464); }
     }
 
-    /// <summary>
-    /// ObjectProperty: RopeRenderUpdater
-    /// </summary>
     public unsafe BmSDK.BmGame.RRope2RenderUpdater RopeRenderUpdater
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RRope2RenderUpdater>(Ptr + 468); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 468); }
     }
 
-    /// <summary>
-    /// ObjectProperty: RopePhysicsUpdater
-    /// </summary>
     public unsafe BmSDK.BmGame.RRope2PhysicsUpdater RopePhysicsUpdater
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RRope2PhysicsUpdater>(Ptr + 472); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 472); }
     }
 
-    /// <summary>
-    /// ArrayProperty: RopeUpdaters
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RRope2Updater> RopeUpdaters
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RRope2Updater>>(Ptr + 476); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 476); }
     }
 
-    /// <summary>
-    /// FloatProperty: RopeRenderStartPos
-    /// </summary>
     public unsafe float RopeRenderStartPos
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 488); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 488); }
     }
 
-    /// <summary>
-    /// FloatProperty: RenderStretch
-    /// </summary>
     public unsafe float RenderStretch
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 492); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 492); }
     }
 
-    /// <summary>
-    /// BoolProperty: bInitialised
-    /// </summary>
     public unsafe bool bInitialised
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 496) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 496); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 496); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPhysicsDirtied
-    /// </summary>
     public unsafe bool bPhysicsDirtied
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 496) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 496); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 496); }
     }
 
-    /// <summary>
-    /// BoolProperty: bRenderDirtied
-    /// </summary>
     public unsafe bool bRenderDirtied
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 496) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 496); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 496); }
     }
 
-    /// <summary>
-    /// BoolProperty: bInitialisationDataNeedsUpdating
-    /// </summary>
     public unsafe bool bInitialisationDataNeedsUpdating
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 496) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 496); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 496); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAllowPhysInitialise
-    /// </summary>
     public unsafe bool bAllowPhysInitialise
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 496) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 496); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 496); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAllowStasis
-    /// </summary>
     public unsafe bool bAllowStasis
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 496) & 32) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 496); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 496); }
     }
 
-    /// <summary>
-    /// ArrayProperty: DependentRopeSections
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RRope2Component> DependentRopeSections
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RRope2Component>>(Ptr + 500); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 500); }
     }
 
-    /// <summary>
-    /// Struct: FRopeRenderPoint
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 32)]
     public partial record struct FRopeRenderPoint
     {
-        /// <summary>
-        /// StructProperty: Position
-        /// </summary>
         public unsafe System.Numerics.Vector3 Position
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: Rotation
-        /// </summary>
         public unsafe BmSDK.GameObject.FQuat Rotation
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FQuat>(Ptr + 16); }; }
@@ -498,69 +391,45 @@ public partial class RRope2Component : BmSDK.Engine.PrimitiveComponent, BmSDK.IG
         }
     }
 
-    /// <summary>
-    /// Struct: FConnectionAttachCalculatedData
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 160)]
     public partial record struct FConnectionAttachCalculatedData
     {
-        /// <summary>
-        /// StructProperty: ConnectActor
-        /// </summary>
         public unsafe System.IntPtr ConnectActor
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: ActorAttachPose
-        /// </summary>
         public unsafe BmSDK.GameObject.FMatrix ActorAttachPose
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FMatrix>(Ptr + 16); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
 
-        /// <summary>
-        /// StructProperty: RopeAttachPose
-        /// </summary>
         public unsafe BmSDK.GameObject.FMatrix RopeAttachPose
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FMatrix>(Ptr + 80); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 80); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: ConnectMaxDistance
-        /// </summary>
         public unsafe float ConnectMaxDistance
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 144); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 144); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: ConnectSwingLimit
-        /// </summary>
         public unsafe float ConnectSwingLimit
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 148); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 148); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: ConnectTwistLimit
-        /// </summary>
         public unsafe float ConnectTwistLimit
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 152); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 152); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bSpringConnection
-        /// </summary>
         public unsafe bool bSpringConnection
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 156) & 1) != 0; }; }
@@ -568,33 +437,21 @@ public partial class RRope2Component : BmSDK.Engine.PrimitiveComponent, BmSDK.IG
         }
     }
 
-    /// <summary>
-    /// Struct: FRopeEndAttachData
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 28)]
     public partial record struct FRopeEndAttachData
     {
-        /// <summary>
-        /// ArrayProperty: RopeEndConnections
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.BmGame.RRope2Component.FRopeConnectData> RopeEndConnections
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RRope2Component.FRopeConnectData>>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: RopeEndRenderOffset
-        /// </summary>
         public unsafe System.Numerics.Vector3 RopeEndRenderOffset
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bInludeEndBeforeEndWithRenderOffset
-        /// </summary>
         public unsafe bool bInludeEndBeforeEndWithRenderOffset
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 24) & 1) != 0; }; }
@@ -602,132 +459,87 @@ public partial class RRope2Component : BmSDK.Engine.PrimitiveComponent, BmSDK.IG
         }
     }
 
-    /// <summary>
-    /// Struct: FRopeConnectData
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 84)]
     public partial record struct FRopeConnectData
     {
-        /// <summary>
-        /// ComponentProperty: ConnectComponent
-        /// </summary>
         public unsafe BmSDK.Engine.PrimitiveComponent ConnectComponent
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PrimitiveComponent>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// NameProperty: ConnectBoneName
-        /// </summary>
         public unsafe BmSDK.FName ConnectBoneName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// NameProperty: ConnectSocketName
-        /// </summary>
         public unsafe BmSDK.FName ConnectSocketName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// StructProperty: ConnectComponentLocation
-        /// </summary>
         public unsafe System.Numerics.Vector3 ConnectComponentLocation
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 20); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 20); }; }
         }
 
-        /// <summary>
-        /// StructProperty: ConnectComponentRotation
-        /// </summary>
         public unsafe BmSDK.Rotator ConnectComponentRotation
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Rotator>(Ptr + 32); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 32); }; }
         }
 
-        /// <summary>
-        /// StructProperty: ConnectRopeLocation
-        /// </summary>
         public unsafe System.Numerics.Vector3 ConnectRopeLocation
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 44); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }; }
         }
 
-        /// <summary>
-        /// StructProperty: ConnectRopeRotation
-        /// </summary>
         public unsafe BmSDK.Rotator ConnectRopeRotation
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Rotator>(Ptr + 56); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 56); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: ConnectMaxDistance
-        /// </summary>
         public unsafe float ConnectMaxDistance
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 68); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 68); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: ConnectSwingLimit
-        /// </summary>
         public unsafe float ConnectSwingLimit
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 72); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 72); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: ConnectTwistLimit
-        /// </summary>
         public unsafe float ConnectTwistLimit
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 76); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 76); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bSpringConnection
-        /// </summary>
         public unsafe bool bSpringConnection
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 80) & 1) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 80); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 80); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bDisableEndCollision
-        /// </summary>
         public unsafe bool bDisableEndCollision
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 80) & 2) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 80); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 80); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bAllowDirectConnection
-        /// </summary>
         public unsafe bool bAllowDirectConnection
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 80) & 4) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 80); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 80); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bAllowRenderToConnection
-        /// </summary>
         public unsafe bool bAllowRenderToConnection
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 80) & 8) != 0; }; }
@@ -735,9 +547,6 @@ public partial class RRope2Component : BmSDK.Engine.PrimitiveComponent, BmSDK.IG
         }
     }
 
-    /// <summary>
-    /// Enum: ERope2LengthChangeEndType
-    /// </summary>
     public enum ERope2LengthChangeEndType : byte
     {
         ROPE2LENGTHCHANGEEND_ChangeFromEnd1 = 0,
@@ -746,9 +555,6 @@ public partial class RRope2Component : BmSDK.Engine.PrimitiveComponent, BmSDK.IG
         ROPE2LENGTHCHANGEEND_MAX = 3,
     }
 
-    /// <summary>
-    /// Enum: ERope2EndType
-    /// </summary>
     public enum ERope2EndType : byte
     {
         ROPE2END_End1 = 0,

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RPredatorSpecialMovePoint<br/>
-/// (size = 440)
-/// (flags = 8388626)
-/// </summary>
 public partial class RPredatorSpecialMovePoint : BmSDK.BmGame.RPredatorSpecialMovePointBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPredatorSpecialMovePoint : BmSDK.BmGame.RPredatorSpecialMo
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_UnLockPredatorPoint;
-    /// <summary>
-    /// Function: UnLockPredatorPoint
-    /// </summary>
     public unsafe override void UnLockPredatorPoint(BmSDK.BmGame.RPawnVillain TestPawn)
     {
         if (__name_UnLockPredatorPoint.Index == 0) __name_UnLockPredatorPoint = new("UnLockPredatorPoint");
@@ -93,9 +82,6 @@ public partial class RPredatorSpecialMovePoint : BmSDK.BmGame.RPredatorSpecialMo
     }
 
     private static BmSDK.FName __name_LockPredatorPoint;
-    /// <summary>
-    /// Function: LockPredatorPoint
-    /// </summary>
     public unsafe override void LockPredatorPoint(BmSDK.BmGame.RPawnVillain TestPawn)
     {
         if (__name_LockPredatorPoint.Index == 0) __name_LockPredatorPoint = new("LockPredatorPoint");
@@ -107,9 +93,6 @@ public partial class RPredatorSpecialMovePoint : BmSDK.BmGame.RPredatorSpecialMo
     }
 
     private static BmSDK.FName __name_CanBeUsedBy;
-    /// <summary>
-    /// Function: CanBeUsedBy
-    /// </summary>
     public unsafe override bool CanBeUsedBy(BmSDK.BmGame.RPawnVillain TestPawn)
     {
         if (__name_CanBeUsedBy.Index == 0) __name_CanBeUsedBy = new("CanBeUsedBy");
@@ -120,18 +103,12 @@ public partial class RPredatorSpecialMovePoint : BmSDK.BmGame.RPredatorSpecialMo
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
-    /// <summary>
-    /// ObjectProperty: LockedBy
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnVillain LockedBy
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnVillain>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// FloatProperty: LastUseTime
-    /// </summary>
     public unsafe float LastUseTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 436); }

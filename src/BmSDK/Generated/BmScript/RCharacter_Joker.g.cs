@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RCharacter_Joker<br/>
-/// (size = 420)
-/// (flags = 18)
-/// </summary>
 public partial class RCharacter_Joker : BmSDK.BmGame.RCharacter, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCharacter_Joker : BmSDK.BmGame.RCharacter, BmSDK.IGameObje
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_SetupCustomPhysics;
-    /// <summary>
-    /// Function: SetupCustomPhysics
-    /// </summary>
     public unsafe static void SetupCustomPhysics(BmSDK.BmGame.RBMPawnAI Pawn)
     {
         if (__fn_SetupCustomPhysics?.IsValid != true) __fn_SetupCustomPhysics = StaticClass().DefaultObject.FindFunction("SetupCustomPhysics", true);
@@ -92,9 +81,6 @@ public partial class RCharacter_Joker : BmSDK.BmGame.RCharacter, BmSDK.IGameObje
         return;
     }
 
-    /// <summary>
-    /// ArrayProperty: CustomConstraintConfigs
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RCharacter.FCharacterCustomConstraintConfig> CustomConstraintConfigs
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RCharacter.FCharacterCustomConstraintConfig>>(Ptr + 408); }

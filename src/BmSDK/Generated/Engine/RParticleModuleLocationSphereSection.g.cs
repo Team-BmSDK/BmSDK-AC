@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: RParticleModuleLocationSphereSection<br/>
-/// (size = 256)
-/// (flags = 142618770)
-/// </summary>
 public partial class RParticleModuleLocationSphereSection : BmSDK.Engine.ParticleModuleLocationBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,54 +70,30 @@ public partial class RParticleModuleLocationSphereSection : BmSDK.Engine.Particl
         where TComponent : class, Framework.IScriptComponent<RParticleModuleLocationSphereSection>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: RadiusMin
-    /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat RadiusMin
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 56);
 
-    /// <summary>
-    /// StructProperty: RadiusMax
-    /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat RadiusMax
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 84);
 
-    /// <summary>
-    /// StructProperty: ThetaMin
-    /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat ThetaMin
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 112);
 
-    /// <summary>
-    /// StructProperty: ThetaMax
-    /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat ThetaMax
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 140);
 
-    /// <summary>
-    /// StructProperty: PhiMin
-    /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat PhiMin
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 168);
 
-    /// <summary>
-    /// StructProperty: PhiMax
-    /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat PhiMax
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 196);
 
-    /// <summary>
-    /// BoolProperty: Velocity
-    /// </summary>
     public unsafe bool Velocity
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 224) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 224); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 224); }
     }
 
-    /// <summary>
-    /// StructProperty: VelocityScale
-    /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat VelocityScale
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 228);
 }

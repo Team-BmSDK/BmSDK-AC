@@ -112,6 +112,15 @@ void Runtime::GenerateSDK()
 {
     TRACE("Preparing SDK generation");
 
+    // Load the docs first, so that a problem with them leaves the existing bindings alone
+    ifstream docsStream("..\\..\\..\\src\\api-reference.json");
+    auto docs = json::parse(docsStream, nullptr, false);
+    if (docs.is_discarded())
+    {
+        TRACE("Couldn't read api-reference.json, aborting");
+        return;
+    }
+
     LoadClassesIntoMemory();
 
     TRACE("Scanning {} objects for classes", Runtime::GObjects->Num);
@@ -168,7 +177,7 @@ void Runtime::GenerateSDK()
             continue;
         }
 
-        Printer::PrintFile(classObj, classFileStream);
+        Printer::PrintFile(classObj, docs, classFileStream);
     }
 
     // Print StaticInit file

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: Trigger_Dynamic<br/>
-/// (size = 440)
-/// (flags = 8389138)
-/// </summary>
 public partial class Trigger_Dynamic : BmSDK.Engine.Trigger, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

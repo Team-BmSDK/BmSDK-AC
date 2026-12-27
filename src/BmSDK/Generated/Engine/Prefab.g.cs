@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: Prefab<br/>
-/// (size = 80)
-/// (flags = 134217874)
-/// </summary>
 public partial class Prefab : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class Prefab : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// IntProperty: PrefabVersion
+    /// Version number of this prefab.
     /// </summary>
     public unsafe int PrefabVersion
     {
@@ -88,7 +80,7 @@ public partial class Prefab : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: PrefabArchetypes
+    /// Array of archetypes, one for each object in the prefab.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.GameObject> PrefabArchetypes
     {
@@ -97,7 +89,7 @@ public partial class Prefab : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: RemovedArchetypes
+    /// Array of archetypes that used to be in this Prefab, but no longer are.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.GameObject> RemovedArchetypes
     {
@@ -106,7 +98,7 @@ public partial class Prefab : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: PrefabSequence
+    /// The Kismet sequence that associated with this Prefab.
     /// </summary>
     public unsafe BmSDK.Engine.PrefabSequence PrefabSequence
     {
@@ -115,7 +107,7 @@ public partial class Prefab : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: PrefabPreview
+    /// Snapshot of Prefab used for thumbnail in the browser.
     /// </summary>
     public unsafe BmSDK.Engine.Texture2D PrefabPreview
     {

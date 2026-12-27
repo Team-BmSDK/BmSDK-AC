@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqAct_ControlMovieTexture<br/>
-/// (size = 208)
-/// (flags = 8210)
-/// </summary>
 public partial class SeqAct_ControlMovieTexture : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class SeqAct_ControlMovieTexture : BmSDK.Engine.SequenceAction, B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -91,18 +80,12 @@ public partial class SeqAct_ControlMovieTexture : BmSDK.Engine.SequenceAction, B
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: MovieTexture
-    /// </summary>
     public unsafe BmSDK.Engine.TextureMovie MovieTexture
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.TextureMovie>(Ptr + 204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// Enum: EMovieControlType
-    /// </summary>
     public enum EMovieControlType : byte
     {
         MCT_Play = 0,

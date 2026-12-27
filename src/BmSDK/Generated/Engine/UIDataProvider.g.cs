@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: UIDataProvider<br/>
-/// (size = 76)
-/// (flags = 134217883)
+/// Base class for all classes which provide data stores with data about specific instances of a particular data type.
 /// </summary>
 public partial class UIDataProvider : BmSDK.Engine.UIRoot, BmSDK.IGameObject
 {
@@ -74,9 +69,6 @@ public partial class UIDataProvider : BmSDK.Engine.UIRoot, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_RemovePropertyNotificationChangeRequest;
-    /// <summary>
-    /// Function: RemovePropertyNotificationChangeRequest
-    /// </summary>
     public unsafe virtual bool RemovePropertyNotificationChangeRequest(System.IntPtr InDelegate)
     {
         if (__fn_RemovePropertyNotificationChangeRequest?.IsValid != true) __fn_RemovePropertyNotificationChangeRequest = this.FindFunction("RemovePropertyNotificationChangeRequest", true);
@@ -88,9 +80,6 @@ public partial class UIDataProvider : BmSDK.Engine.UIRoot, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_AddPropertyNotificationChangeRequest;
-    /// <summary>
-    /// Function: AddPropertyNotificationChangeRequest
-    /// </summary>
     public unsafe virtual bool AddPropertyNotificationChangeRequest(System.IntPtr InDelegate, bool bAllowDuplicates = default)
     {
         if (__fn_AddPropertyNotificationChangeRequest?.IsValid != true) __fn_AddPropertyNotificationChangeRequest = this.FindFunction("AddPropertyNotificationChangeRequest", true);
@@ -103,9 +92,6 @@ public partial class UIDataProvider : BmSDK.Engine.UIRoot, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_NotifyPropertyChanged;
-    /// <summary>
-    /// Function: NotifyPropertyChanged
-    /// </summary>
     public unsafe virtual void NotifyPropertyChanged(BmSDK.FName PropTag = default)
     {
         if (__fn_NotifyPropertyChanged?.IsValid != true) __fn_NotifyPropertyChanged = this.FindFunction("NotifyPropertyChanged", true);
@@ -117,9 +103,6 @@ public partial class UIDataProvider : BmSDK.Engine.UIRoot, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_GenerateFillerData;
-    /// <summary>
-    /// Function: GenerateFillerData
-    /// </summary>
     public unsafe virtual BmSDK.FString GenerateFillerData(BmSDK.FString DataTag)
     {
         if (__name_GenerateFillerData.Index == 0) __name_GenerateFillerData = new("GenerateFillerData");
@@ -131,9 +114,6 @@ public partial class UIDataProvider : BmSDK.Engine.UIRoot, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_GenerateScriptMarkupString;
-    /// <summary>
-    /// Function: GenerateScriptMarkupString
-    /// </summary>
     public unsafe virtual BmSDK.FString GenerateScriptMarkupString(BmSDK.FName DataTag)
     {
         if (__name_GenerateScriptMarkupString.Index == 0) __name_GenerateScriptMarkupString = new("GenerateScriptMarkupString");
@@ -145,9 +125,6 @@ public partial class UIDataProvider : BmSDK.Engine.UIRoot, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_SetFieldValue;
-    /// <summary>
-    /// Function: SetFieldValue
-    /// </summary>
     public unsafe virtual bool SetFieldValue(BmSDK.FString FieldName, out BmSDK.Engine.UIRoot.FUIProviderScriptFieldValue FieldValue, int ArrayIndex = default)
     {
         if (__name_SetFieldValue.Index == 0) __name_SetFieldValue = new("SetFieldValue");
@@ -161,9 +138,6 @@ public partial class UIDataProvider : BmSDK.Engine.UIRoot, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_GetFieldValue;
-    /// <summary>
-    /// Function: GetFieldValue
-    /// </summary>
     public unsafe virtual bool GetFieldValue(BmSDK.FString FieldName, out BmSDK.Engine.UIRoot.FUIProviderScriptFieldValue FieldValue, int ArrayIndex = default)
     {
         if (__name_GetFieldValue.Index == 0) __name_GetFieldValue = new("GetFieldValue");
@@ -177,9 +151,6 @@ public partial class UIDataProvider : BmSDK.Engine.UIRoot, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_AllowPublishingToField;
-    /// <summary>
-    /// Function: AllowPublishingToField
-    /// </summary>
     public unsafe virtual bool AllowPublishingToField(BmSDK.FString FieldName, int ArrayIndex = default)
     {
         if (__name_AllowPublishingToField.Index == 0) __name_AllowPublishingToField = new("AllowPublishingToField");
@@ -192,9 +163,6 @@ public partial class UIDataProvider : BmSDK.Engine.UIRoot, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_GetSupportedScriptFields;
-    /// <summary>
-    /// Function: GetSupportedScriptFields
-    /// </summary>
     public unsafe virtual void GetSupportedScriptFields(out BmSDK.TArray<BmSDK.Engine.UIDataProvider.FUIDataProviderField> out_Fields)
     {
         if (__name_GetSupportedScriptFields.Index == 0) __name_GetSupportedScriptFields = new("GetSupportedScriptFields");
@@ -206,9 +174,6 @@ public partial class UIDataProvider : BmSDK.Engine.UIRoot, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_OnDataProviderPropertyChange;
-    /// <summary>
-    /// Function: OnDataProviderPropertyChange
-    /// </summary>
     public unsafe virtual void OnDataProviderPropertyChange(BmSDK.Engine.UIDataProvider SourceProvider, BmSDK.FName PropTag = default)
     {
         if (__name_OnDataProviderPropertyChange.Index == 0) __name_OnDataProviderPropertyChange = new("OnDataProviderPropertyChange");
@@ -220,36 +185,24 @@ public partial class UIDataProvider : BmSDK.Engine.UIRoot, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// ByteProperty: WriteAccessType
-    /// </summary>
     public unsafe BmSDK.Engine.UIDataProvider.EProviderAccessType WriteAccessType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.UIDataProvider.EProviderAccessType>(Ptr + 48); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 48); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ProviderChangedNotifies
-    /// </summary>
     public unsafe BmSDK.TArray<System.IntPtr> ProviderChangedNotifies
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<System.IntPtr>>(Ptr + 52); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 52); }
     }
 
-    /// <summary>
-    /// DelegateProperty: __OnDataProviderPropertyChange__Delegate
-    /// </summary>
     public unsafe System.IntPtr __OnDataProviderPropertyChange__Delegate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 64); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 64); }
     }
 
-    /// <summary>
-    /// Enum: EProviderAccessType
-    /// </summary>
     public enum EProviderAccessType : byte
     {
         ACCESS_ReadOnly = 0,
@@ -258,33 +211,21 @@ public partial class UIDataProvider : BmSDK.Engine.UIRoot, BmSDK.IGameObject
         ACCESS_MAX = 3,
     }
 
-    /// <summary>
-    /// Struct: FUIDataProviderField
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FUIDataProviderField
     {
-        /// <summary>
-        /// NameProperty: FieldTag
-        /// </summary>
         public unsafe BmSDK.FName FieldTag
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: FieldType
-        /// </summary>
         public unsafe BmSDK.Engine.UIRoot.EUIDataProviderFieldType FieldType
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.UIRoot.EUIDataProviderFieldType>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// ArrayProperty: FieldProviders
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.UIDataProvider> FieldProviders
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.UIDataProvider>>(Ptr + 12); }; }

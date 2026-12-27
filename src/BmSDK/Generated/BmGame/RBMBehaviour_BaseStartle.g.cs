@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RBMBehaviour_BaseStartle<br/>
-/// (size = 464)
-/// (flags = 8211)
-/// </summary>
 public partial class RBMBehaviour_BaseStartle : BmSDK.BmGame.RBMBehaviour, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RBMBehaviour_BaseStartle : BmSDK.BmGame.RBMBehaviour, BmSDK
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_SetThreatLocation;
-    /// <summary>
-    /// Function: SetThreatLocation
-    /// </summary>
     public unsafe virtual void SetThreatLocation(System.Numerics.Vector3 NewLoc)
     {
         if (__name_SetThreatLocation.Index == 0) __name_SetThreatLocation = new("SetThreatLocation");
@@ -88,9 +77,6 @@ public partial class RBMBehaviour_BaseStartle : BmSDK.BmGame.RBMBehaviour, BmSDK
     }
 
     private static BmSDK.Function __fn_GetStartleName;
-    /// <summary>
-    /// Function: GetStartleName
-    /// </summary>
     public unsafe virtual BmSDK.FName GetStartleName()
     {
         if (__fn_GetStartleName?.IsValid != true) __fn_GetStartleName = this.FindFunction("GetStartleName", true);
@@ -101,9 +87,6 @@ public partial class RBMBehaviour_BaseStartle : BmSDK.BmGame.RBMBehaviour, BmSDK
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -115,9 +98,6 @@ public partial class RBMBehaviour_BaseStartle : BmSDK.BmGame.RBMBehaviour, BmSDK
     }
 
     private static BmSDK.FName __name_OnBeginInterrupt;
-    /// <summary>
-    /// Function: OnBeginInterrupt
-    /// </summary>
     public unsafe override void OnBeginInterrupt()
     {
         if (__name_OnBeginInterrupt.Index == 0) __name_OnBeginInterrupt = new("OnBeginInterrupt");
@@ -127,78 +107,51 @@ public partial class RBMBehaviour_BaseStartle : BmSDK.BmGame.RBMBehaviour, BmSDK
         return;
     }
 
-    /// <summary>
-    /// StructProperty: ThreatLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 ThreatLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 396);
 
-    /// <summary>
-    /// FloatProperty: ThreatYaw
-    /// </summary>
     public unsafe float ThreatYaw
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 408); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 408); }
     }
 
-    /// <summary>
-    /// NameProperty: StartleName
-    /// </summary>
     public unsafe BmSDK.FName StartleName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 412); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 412); }
     }
 
-    /// <summary>
-    /// NameProperty: EndPose
-    /// </summary>
     public unsafe BmSDK.FName EndPose
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 420); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 420); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPauseStarted
-    /// </summary>
     public unsafe bool bPauseStarted
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 428); }
     }
 
-    /// <summary>
-    /// NameProperty: AnimFront
-    /// </summary>
     public unsafe BmSDK.FName AnimFront
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// NameProperty: AnimBack
-    /// </summary>
     public unsafe BmSDK.FName AnimBack
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 440); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 440); }
     }
 
-    /// <summary>
-    /// NameProperty: AnimLeft
-    /// </summary>
     public unsafe BmSDK.FName AnimLeft
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 448); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 448); }
     }
 
-    /// <summary>
-    /// NameProperty: AnimRight
-    /// </summary>
     public unsafe BmSDK.FName AnimRight
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 456); }

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK;
 
 /// <summary>
-/// Class: ObjectSerializer<br/>
-/// (size = 56)
-/// (flags = 268435592)
+/// This nested class is used to provide a UObject interface between non UObject classes and the UObject system. It handles forwarding all calls of Serialize() to objects/ classes that register with it.
 /// </summary>
 public partial class ObjectSerializer : BmSDK.GameObject, BmSDK.IGameObject
 {

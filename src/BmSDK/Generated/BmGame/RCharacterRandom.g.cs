@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCharacterRandom<br/>
-/// (size = 408)
-/// (flags = 201326738)
-/// </summary>
 public partial class RCharacterRandom : BmSDK.BmGame.RCharacter, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCharacterRandom : BmSDK.BmGame.RCharacter, BmSDK.IGameObje
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetRandomType;
-    /// <summary>
-    /// Function: GetRandomType
-    /// </summary>
     public unsafe static BmSDK.Class GetRandomType(int randomVal)
     {
         if (__fn_GetRandomType?.IsValid != true) __fn_GetRandomType = StaticClass().DefaultObject.FindFunction("GetRandomType", true);

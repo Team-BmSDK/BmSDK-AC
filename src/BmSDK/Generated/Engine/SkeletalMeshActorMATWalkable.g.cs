@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SkeletalMeshActorMATWalkable<br/>
-/// (size = 508)
-/// (flags = 8388626)
-/// </summary>
 public partial class SkeletalMeshActorMATWalkable : BmSDK.Engine.SkeletalMeshActorMAT, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

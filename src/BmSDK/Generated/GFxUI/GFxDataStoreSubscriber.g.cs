@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.GFxUI;
 
-/// <summary>
-/// Class: GFxDataStoreSubscriber<br/>
-/// (size = 52)
-/// (flags = 134217874)
-/// </summary>
 public partial class GFxDataStoreSubscriber : BmSDK.GameObject, BmSDK.Engine.UIDataStorePublisher, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class GFxDataStoreSubscriber : BmSDK.GameObject, BmSDK.Engine.UID
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_NotifyDataStoreValueUpdated;
-    /// <summary>
-    /// Function: NotifyDataStoreValueUpdated
-    /// </summary>
     public unsafe virtual void NotifyDataStoreValueUpdated(BmSDK.Engine.UIDataStore SourceDataStore, bool bValuesInvalidated, BmSDK.FName PropertyTag, BmSDK.Engine.UIDataProvider SourceProvider, int ArrayIndex)
     {
         if (__fn_NotifyDataStoreValueUpdated?.IsValid != true) __fn_NotifyDataStoreValueUpdated = this.FindFunction("NotifyDataStoreValueUpdated", true);
@@ -103,18 +92,12 @@ public partial class GFxDataStoreSubscriber : BmSDK.GameObject, BmSDK.Engine.UID
         return;
     }
 
-    /// <summary>
-    /// StructProperty: VfTable_IUIDataStorePublisher
-    /// </summary>
     public unsafe System.IntPtr VfTable_IUIDataStorePublisher
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 44); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Movie
-    /// </summary>
     public unsafe BmSDK.GFxUI.GFxMoviePlayer Movie
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GFxUI.GFxMoviePlayer>(Ptr + 48); }

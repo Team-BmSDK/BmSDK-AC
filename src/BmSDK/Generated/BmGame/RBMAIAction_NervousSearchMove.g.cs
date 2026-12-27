@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RBMAIAction_NervousSearchMove<br/>
-/// (size = 588)
-/// (flags = 8388627)
-/// </summary>
 public partial class RBMAIAction_NervousSearchMove : BmSDK.BmGame.RBMAIAction_BaseMove, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RBMAIAction_NervousSearchMove : BmSDK.BmGame.RBMAIAction_Ba
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_DoMineSafeReactionIfValid;
-    /// <summary>
-    /// Function: DoMineSafeReactionIfValid
-    /// </summary>
     public unsafe virtual void DoMineSafeReactionIfValid()
     {
         if (__fn_DoMineSafeReactionIfValid?.IsValid != true) __fn_DoMineSafeReactionIfValid = this.FindFunction("DoMineSafeReactionIfValid", true);
@@ -87,9 +76,6 @@ public partial class RBMAIAction_NervousSearchMove : BmSDK.BmGame.RBMAIAction_Ba
     }
 
     private static BmSDK.Function __fn_UpdateStance;
-    /// <summary>
-    /// Function: UpdateStance
-    /// </summary>
     public unsafe virtual void UpdateStance()
     {
         if (__fn_UpdateStance?.IsValid != true) __fn_UpdateStance = this.FindFunction("UpdateStance", true);
@@ -100,9 +86,6 @@ public partial class RBMAIAction_NervousSearchMove : BmSDK.BmGame.RBMAIAction_Ba
     }
 
     private static BmSDK.Function __fn_SetWalkSlow;
-    /// <summary>
-    /// Function: SetWalkSlow
-    /// </summary>
     public unsafe virtual void SetWalkSlow(bool bNewWalkSlow)
     {
         if (__fn_SetWalkSlow?.IsValid != true) __fn_SetWalkSlow = this.FindFunction("SetWalkSlow", true);
@@ -114,9 +97,6 @@ public partial class RBMAIAction_NervousSearchMove : BmSDK.BmGame.RBMAIAction_Ba
     }
 
     private static BmSDK.FName __name_HandlesGlance;
-    /// <summary>
-    /// Function: HandlesGlance
-    /// </summary>
     public unsafe override bool HandlesGlance()
     {
         if (__name_HandlesGlance.Index == 0) __name_HandlesGlance = new("HandlesGlance");
@@ -127,9 +107,6 @@ public partial class RBMAIAction_NervousSearchMove : BmSDK.BmGame.RBMAIAction_Ba
     }
 
     private static BmSDK.FName __name_ActionTick;
-    /// <summary>
-    /// Function: ActionTick
-    /// </summary>
     public unsafe override BmSDK.BmGame.RBMAIAction.ActionTickResult ActionTick(float DeltaTime)
     {
         if (__name_ActionTick.Index == 0) __name_ActionTick = new("ActionTick");
@@ -141,9 +118,6 @@ public partial class RBMAIAction_NervousSearchMove : BmSDK.BmGame.RBMAIAction_Ba
     }
 
     private static BmSDK.Function __fn_SetHasBackwardsFollower;
-    /// <summary>
-    /// Function: SetHasBackwardsFollower
-    /// </summary>
     public unsafe virtual void SetHasBackwardsFollower(bool bNewVal)
     {
         if (__fn_SetHasBackwardsFollower?.IsValid != true) __fn_SetHasBackwardsFollower = this.FindFunction("SetHasBackwardsFollower", true);
@@ -155,9 +129,6 @@ public partial class RBMAIAction_NervousSearchMove : BmSDK.BmGame.RBMAIAction_Ba
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -167,18 +138,12 @@ public partial class RBMAIAction_NervousSearchMove : BmSDK.BmGame.RBMAIAction_Ba
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bHasBackwardsFollower
-    /// </summary>
     public unsafe bool bHasBackwardsFollower
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 580); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeBeforeWalkCycleVariation
-    /// </summary>
     public unsafe float TimeBeforeWalkCycleVariation
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 584); }

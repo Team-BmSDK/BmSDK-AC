@@ -1,12 +1,11 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SeqEvent_Used<br/>
-/// (size = 276)
-/// (flags = 134217874)
+/// Activated when a "usable" actor (such as a trigger) is used.
+/// <list type="bullet">
+/// <item>Originator: the usable actor that was used</item>
+/// <item>Instigator: The pawn associated with the player did the using</item>
+/// </list>
 /// </summary>
 public partial class SeqEvent_Used : BmSDK.Engine.SequenceEvent, BmSDK.IGameObject
 {
@@ -79,7 +78,7 @@ public partial class SeqEvent_Used : BmSDK.Engine.SequenceEvent, BmSDK.IGameObje
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// BoolProperty: bAimToInteract
+    /// if true, requires player to aim at trigger to be able to interact with it. False, simple radius check will be performed
     /// </summary>
     public unsafe bool bAimToInteract
     {
@@ -88,7 +87,7 @@ public partial class SeqEvent_Used : BmSDK.Engine.SequenceEvent, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: InteractDistance
+    /// Max distance from instigator to allow interactions.
     /// </summary>
     public unsafe float InteractDistance
     {
@@ -97,7 +96,7 @@ public partial class SeqEvent_Used : BmSDK.Engine.SequenceEvent, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// StrProperty: InteractText
+    /// Text to display when looking at this event
     /// </summary>
     public unsafe BmSDK.FString InteractText
     {
@@ -106,7 +105,7 @@ public partial class SeqEvent_Used : BmSDK.Engine.SequenceEvent, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ObjectProperty: InteractIcon
+    /// Icon to display when looking at this event
     /// </summary>
     public unsafe BmSDK.Engine.Texture2D InteractIcon
     {
@@ -115,7 +114,7 @@ public partial class SeqEvent_Used : BmSDK.Engine.SequenceEvent, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ArrayProperty: ClassProximityTypes
+    /// List of class types that are considered valid for this event
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Class> ClassProximityTypes
     {
@@ -124,7 +123,7 @@ public partial class SeqEvent_Used : BmSDK.Engine.SequenceEvent, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ArrayProperty: IgnoredClassProximityTypes
+    /// List of class types that are considered valid for this event
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Class> IgnoredClassProximityTypes
     {

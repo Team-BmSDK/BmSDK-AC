@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RPred_MuseumBoothReactionPointBase<br/>
-/// (size = 456)
-/// (flags = 8389138)
-/// </summary>
 public partial class RPred_MuseumBoothReactionPointBase : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPred_MuseumBoothReactionPointBase : BmSDK.Engine.Actor, Bm
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetAnimRot;
-    /// <summary>
-    /// Function: GetAnimRot
-    /// </summary>
     public unsafe virtual BmSDK.Rotator GetAnimRot()
     {
         if (__fn_GetAnimRot?.IsValid != true) __fn_GetAnimRot = this.FindFunction("GetAnimRot", true);
@@ -92,9 +81,6 @@ public partial class RPred_MuseumBoothReactionPointBase : BmSDK.Engine.Actor, Bm
     }
 
     private static BmSDK.Function __fn_GetMovePoint;
-    /// <summary>
-    /// Function: GetMovePoint
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetMovePoint(BmSDK.BmGame.RBMPawnAI TestPawn)
     {
         if (__fn_GetMovePoint?.IsValid != true) __fn_GetMovePoint = this.FindFunction("GetMovePoint", true);
@@ -106,9 +92,6 @@ public partial class RPred_MuseumBoothReactionPointBase : BmSDK.Engine.Actor, Bm
     }
 
     private static BmSDK.Function __fn_TriggerReaction;
-    /// <summary>
-    /// Function: TriggerReaction
-    /// </summary>
     public unsafe virtual void TriggerReaction()
     {
         if (__fn_TriggerReaction?.IsValid != true) __fn_TriggerReaction = this.FindFunction("TriggerReaction", true);
@@ -119,9 +102,6 @@ public partial class RPred_MuseumBoothReactionPointBase : BmSDK.Engine.Actor, Bm
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -131,36 +111,24 @@ public partial class RPred_MuseumBoothReactionPointBase : BmSDK.Engine.Actor, Bm
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: AEC_MusBooth
-    /// </summary>
     public unsafe BmSDK.BmGame.RAEC_MuseumBooth AEC_MusBooth
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAEC_MuseumBooth>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// NameProperty: AtPointAnimName
-    /// </summary>
     public unsafe BmSDK.FName AtPointAnimName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// ObjectProperty: AtPointAnimSet
-    /// </summary>
     public unsafe BmSDK.Engine.AnimSet AtPointAnimSet
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(Ptr + 440); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 440); }
     }
 
-    /// <summary>
-    /// StructProperty: RotationOffset
-    /// </summary>
     public unsafe ref BmSDK.Rotator RotationOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 444);
 }

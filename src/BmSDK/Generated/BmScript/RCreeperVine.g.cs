@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RCreeperVine<br/>
-/// (size = 500)
-/// (flags = 8389138)
-/// </summary>
 public partial class RCreeperVine : BmSDK.BmGame.RCreeperVineBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCreeperVine : BmSDK.BmGame.RCreeperVineBase, BmSDK.IGameOb
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -92,9 +81,6 @@ public partial class RCreeperVine : BmSDK.BmGame.RCreeperVineBase, BmSDK.IGameOb
     }
 
     private static BmSDK.Function __fn_SetHumpRotation;
-    /// <summary>
-    /// Function: SetHumpRotation
-    /// </summary>
     public unsafe virtual void SetHumpRotation(BmSDK.Rotator Rot)
     {
         if (__fn_SetHumpRotation?.IsValid != true) __fn_SetHumpRotation = this.FindFunction("SetHumpRotation", true);

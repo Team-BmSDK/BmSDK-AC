@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: PendingLevel<br/>
-/// (size = 168)
-/// (flags = 268435593)
+/// Class controlling a pending game level.
 /// </summary>
 public partial class PendingLevel : BmSDK.Engine.LevelBase, BmSDK.IGameObject
 {

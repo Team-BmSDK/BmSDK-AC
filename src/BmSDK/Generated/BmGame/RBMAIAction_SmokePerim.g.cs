@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMAIAction_SmokePerim<br/>
-/// (size = 604)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMAIAction_SmokePerim : BmSDK.BmGame.RBMAIAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMAIAction_SmokePerim : BmSDK.BmGame.RBMAIAction, BmSDK.IG
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ActionTick;
-    /// <summary>
-    /// Function: ActionTick
-    /// </summary>
     public unsafe override BmSDK.BmGame.RBMAIAction.ActionTickResult ActionTick(float DeltaTime)
     {
         if (__name_ActionTick.Index == 0) __name_ActionTick = new("ActionTick");
@@ -93,9 +82,6 @@ public partial class RBMAIAction_SmokePerim : BmSDK.BmGame.RBMAIAction, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_PlayLookAnim;
-    /// <summary>
-    /// Function: PlayLookAnim
-    /// </summary>
     public unsafe virtual void PlayLookAnim(BmSDK.FName AnimName)
     {
         if (__fn_PlayLookAnim?.IsValid != true) __fn_PlayLookAnim = this.FindFunction("PlayLookAnim", true);
@@ -107,9 +93,6 @@ public partial class RBMAIAction_SmokePerim : BmSDK.BmGame.RBMAIAction, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_FaceAtIsCloseEnoughToTarget;
-    /// <summary>
-    /// Function: FaceAtIsCloseEnoughToTarget
-    /// </summary>
     public unsafe virtual bool FaceAtIsCloseEnoughToTarget()
     {
         if (__fn_FaceAtIsCloseEnoughToTarget?.IsValid != true) __fn_FaceAtIsCloseEnoughToTarget = this.FindFunction("FaceAtIsCloseEnoughToTarget", true);
@@ -120,9 +103,6 @@ public partial class RBMAIAction_SmokePerim : BmSDK.BmGame.RBMAIAction, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_SetAimTarget;
-    /// <summary>
-    /// Function: SetAimTarget
-    /// </summary>
     public unsafe virtual void SetAimTarget(System.Numerics.Vector3 NewTarget)
     {
         if (__fn_SetAimTarget?.IsValid != true) __fn_SetAimTarget = this.FindFunction("SetAimTarget", true);
@@ -133,48 +113,30 @@ public partial class RBMAIAction_SmokePerim : BmSDK.BmGame.RBMAIAction, BmSDK.IG
         return;
     }
 
-    /// <summary>
-    /// StructProperty: AimPos
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 AimPos
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 572);
 
-    /// <summary>
-    /// FloatProperty: AimTime
-    /// </summary>
     public unsafe float AimTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 584); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 584); }
     }
 
-    /// <summary>
-    /// FloatProperty: Lifetime
-    /// </summary>
     public unsafe float Lifetime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 588); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 588); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPlayingLookOutAnim
-    /// </summary>
     public unsafe bool bPlayingLookOutAnim
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 592) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 592); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 592); }
     }
 
-    /// <summary>
-    /// StructProperty: LookOutAnim
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId LookOutAnim
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 596);
 
-    /// <summary>
-    /// FloatProperty: AnimTimer
-    /// </summary>
     public unsafe float AnimTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 600); }

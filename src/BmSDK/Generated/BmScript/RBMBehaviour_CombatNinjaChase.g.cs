@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMBehaviour_CombatNinjaChase<br/>
-/// (size = 772)
-/// (flags = 8210)
-/// </summary>
 public partial class RBMBehaviour_CombatNinjaChase : BmSDK.BmGame.RBMBehaviour_CombatNinja, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMBehaviour_CombatNinjaChase : BmSDK.BmGame.RBMBehaviour_C
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ProcessTauntAnims;
-    /// <summary>
-    /// Function: ProcessTauntAnims
-    /// </summary>
     public unsafe override void ProcessTauntAnims(float DeltaTime)
     {
         if (__name_ProcessTauntAnims.Index == 0) __name_ProcessTauntAnims = new("ProcessTauntAnims");
@@ -93,9 +82,6 @@ public partial class RBMBehaviour_CombatNinjaChase : BmSDK.BmGame.RBMBehaviour_C
     }
 
     private static BmSDK.FName __name_GetPossibleMoves;
-    /// <summary>
-    /// Function: GetPossibleMoves
-    /// </summary>
     public unsafe override void GetPossibleMoves(out BmSDK.TArray<BmSDK.Class> PossibleMoves)
     {
         if (__name_GetPossibleMoves.Index == 0) __name_GetPossibleMoves = new("GetPossibleMoves");
@@ -107,9 +93,6 @@ public partial class RBMBehaviour_CombatNinjaChase : BmSDK.BmGame.RBMBehaviour_C
     }
 
     private static BmSDK.FName __name_DoVisionChecks;
-    /// <summary>
-    /// Function: DoVisionChecks
-    /// </summary>
     public unsafe override bool DoVisionChecks()
     {
         if (__name_DoVisionChecks.Index == 0) __name_DoVisionChecks = new("DoVisionChecks");
@@ -120,9 +103,6 @@ public partial class RBMBehaviour_CombatNinjaChase : BmSDK.BmGame.RBMBehaviour_C
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");

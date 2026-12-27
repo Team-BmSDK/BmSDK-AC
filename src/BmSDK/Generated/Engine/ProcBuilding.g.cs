@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ProcBuilding<br/>
-/// (size = 684)
-/// (flags = 2290090642)
-/// </summary>
 public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,7 +72,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ClearBuildingMeshes;
     /// <summary>
-    /// Function: ClearBuildingMeshes
+    /// Remove all the building meshes from this building
     /// </summary>
     public unsafe virtual void ClearBuildingMeshes()
     {
@@ -98,87 +90,57 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// Struct: FPBMemUsageInfo
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 36)]
     public partial record struct FPBMemUsageInfo
     {
-        /// <summary>
-        /// ObjectProperty: Building
-        /// </summary>
         public unsafe BmSDK.Engine.ProcBuilding Building
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ProcBuilding>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: Ruleset
-        /// </summary>
         public unsafe BmSDK.Engine.ProcBuildingRuleset Ruleset
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ProcBuildingRuleset>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// IntProperty: NumStaticMeshComponent
-        /// </summary>
         public unsafe int NumStaticMeshComponent
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// IntProperty: NumInstancedStaticMeshComponents
-        /// </summary>
         public unsafe int NumInstancedStaticMeshComponents
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// IntProperty: NumInstancedTris
-        /// </summary>
         public unsafe int NumInstancedTris
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 16); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
 
-        /// <summary>
-        /// IntProperty: LightmapMemBytes
-        /// </summary>
         public unsafe int LightmapMemBytes
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 20); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 20); }; }
         }
 
-        /// <summary>
-        /// IntProperty: ShadowmapMemBytes
-        /// </summary>
         public unsafe int ShadowmapMemBytes
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 24); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 24); }; }
         }
 
-        /// <summary>
-        /// IntProperty: LODDiffuseMemBytes
-        /// </summary>
         public unsafe int LODDiffuseMemBytes
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 28); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 28); }; }
         }
 
-        /// <summary>
-        /// IntProperty: LODLightingMemBytes
-        /// </summary>
         public unsafe int LODLightingMemBytes
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 32); }; }
@@ -187,7 +149,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: EBuildingStatsBrowserColumns
+    /// Enumeration of stats for columns in Building Stats Browser.
     /// </summary>
     public enum EBuildingStatsBrowserColumns : byte
     {
@@ -204,13 +166,13 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FPBMaterialParam
+    /// Struct used to store information for building-wide material instances
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FPBMaterialParam
     {
         /// <summary>
-        /// NameProperty: ParamName
+        /// Name of parameter to set in all building MICs
         /// </summary>
         public unsafe BmSDK.FName ParamName
         {
@@ -219,7 +181,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: Color
+        /// Value to set parameter to in all building MICs
         /// </summary>
         public unsafe BmSDK.GameObject.FLinearColor Color
         {
@@ -228,14 +190,11 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FPBFracMeshCompInfo
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FPBFracMeshCompInfo
     {
         /// <summary>
-        /// ComponentProperty: FracMeshComp
+        /// Fractured mesh instance used to make up facade
         /// </summary>
         public unsafe BmSDK.Engine.FracturedStaticMeshComponent FracMeshComp
         {
@@ -244,7 +203,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: TopLevelScopeIndex
+        /// Index into TopLevelScopes of scope that this mesh makes up part of
         /// </summary>
         public unsafe int TopLevelScopeIndex
         {
@@ -254,13 +213,13 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FPBMeshCompInfo
+    /// Struct that gives information about each component making up the facades of a building
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FPBMeshCompInfo
     {
         /// <summary>
-        /// ComponentProperty: MeshComp
+        /// Mesh instance used to make up facade
         /// </summary>
         public unsafe BmSDK.Engine.StaticMeshComponent MeshComp
         {
@@ -269,7 +228,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: TopLevelScopeIndex
+        /// Index into TopLevelScopes of scope that this mesh makes up part of
         /// </summary>
         public unsafe int TopLevelScopeIndex
         {
@@ -279,7 +238,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: Ruleset
+    /// Pointer to ruleset in package used to build facade geometry for building
     /// </summary>
     public unsafe BmSDK.Engine.ProcBuildingRuleset Ruleset
     {
@@ -288,7 +247,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: BuildingMeshCompInfos
+    /// Array of information about each component making up the final building
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ProcBuilding.FPBMeshCompInfo> BuildingMeshCompInfos
     {
@@ -297,7 +256,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: BuildingFracMeshCompInfos
+    /// Array of information about each fractured mesh making up the final building
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ProcBuilding.FPBFracMeshCompInfo> BuildingFracMeshCompInfos
     {
@@ -306,7 +265,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ComponentProperty: SimpleMeshComp
+    /// Component used to display simple one-mesh version of building
     /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent SimpleMeshComp
     {
@@ -315,7 +274,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bGenerateRoofMesh
+    /// If TRUE, generate a poly to fill the hole on the top of the building
     /// </summary>
     public unsafe bool bGenerateRoofMesh
     {
@@ -324,7 +283,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bGenerateFloorMesh
+    /// If TRUE, generate a poly to fill the hole on the bottom of the building volume
     /// </summary>
     public unsafe bool bGenerateFloorMesh
     {
@@ -333,7 +292,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bApplyRulesToRoof
+    /// If TRUE, meshing rules are applied to roof of building, instead of just leaving it as a flat poly
     /// </summary>
     public unsafe bool bApplyRulesToRoof
     {
@@ -342,7 +301,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bApplyRulesToFloor
+    /// If TRUE, meshing rules are applied to floor of building, instead of just leaving it as a flat poly
     /// </summary>
     public unsafe bool bApplyRulesToFloor
     {
@@ -351,7 +310,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bSplitWallsAtRoofLevels
+    /// If TRUE, wall scopes will be split at each roof/floor level in the building group.
     /// </summary>
     public unsafe bool bSplitWallsAtRoofLevels
     {
@@ -360,7 +319,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bSplitWallsAtWallEdges
+    /// If TRUE, wall scopes will be split when another wall ends in the middle of a face.
     /// </summary>
     public unsafe bool bSplitWallsAtWallEdges
     {
@@ -369,7 +328,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bQuickEdited
+    /// If TRUE, this actor has been edited in 'quick' mode, and needs regen-ing when quick mode exits.
     /// </summary>
     public unsafe bool bQuickEdited
     {
@@ -378,7 +337,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bBuildingBrushCollision
+    /// Controls if the simple brush has collision.
     /// </summary>
     public unsafe bool bBuildingBrushCollision
     {
@@ -387,7 +346,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bDebugDrawEdgeInfo
+    /// If TRUE, show face-&gt;edge relationships when this building is selected.
     /// </summary>
     public unsafe bool bDebugDrawEdgeInfo
     {
@@ -396,7 +355,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bDebugDrawScopes
+    /// If TRUE, show scopes extracted from brushes.
     /// </summary>
     public unsafe bool bDebugDrawScopes
     {
@@ -405,7 +364,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: LODMeshComps
+    /// Components that are used for intermediate LOD, which should be hidden when generating render-to-texture
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.StaticMeshComponent> LODMeshComps
     {
@@ -414,7 +373,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: LODMeshUVInfos
+    /// UV Information about quads used for intermediate LOD - each element corresponds to element in LODMeshComps
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ProcBuilding.FPBFaceUVInfo> LODMeshUVInfos
     {
@@ -423,7 +382,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: TopLevelScopes
+    /// List of the top level rectangular scopes building
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ProcBuilding.FPBScope2D> TopLevelScopes
     {
@@ -432,7 +391,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: NumMeshedTopLevelScopes
+    /// This is the divider between TopLevelScopes that are used for meshing, and those used as bounds not non-rect polys for generating texture.
     /// </summary>
     public unsafe int NumMeshedTopLevelScopes
     {
@@ -441,7 +400,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: TopLevelScopeUVInfos
+    /// List of UV info for each top level scope, should match size of TopLevelScopes.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ProcBuilding.FPBFaceUVInfo> TopLevelScopeUVInfos
     {
@@ -450,7 +409,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: TopLevelScopeInfos
+    /// Array of rulesets applied to each TopLevelScope of building
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ProcBuilding.FPBScopeProcessInfo> TopLevelScopeInfos
     {
@@ -459,7 +418,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: EdgeInfos
+    /// Set of all edges between scopes, indicating which scopes the edge connects, as well as angle and location
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ProcBuilding.FPBEdgeInfo> EdgeInfos
     {
@@ -468,7 +427,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: MaxFacadeZ
+    /// Top-most z value of facade scopes
     /// </summary>
     public unsafe float MaxFacadeZ
     {
@@ -477,7 +436,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: MinFacadeZ
+    /// Bottom-most z value of facade scopes
     /// </summary>
     public unsafe float MinFacadeZ
     {
@@ -486,7 +445,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: OverlappingBuildings
+    /// Temporarty set of buildings that overlap this building.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ProcBuilding> OverlappingBuildings
     {
@@ -495,7 +454,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: SimpleMeshMassiveLODDistance
+    /// Distance at which MassiveLOD will kick in and change between high detail meshes and the SimpleMeshComp / LowLODPersistentActor
     /// </summary>
     public unsafe float SimpleMeshMassiveLODDistance
     {
@@ -504,7 +463,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: RenderToTexturePullBackAmount
+    /// Amount to pull back from the face to render from (caging depth). Nearby meshes closer than this will be rendered into the buildings RTT.
     /// </summary>
     public unsafe float RenderToTexturePullBackAmount
     {
@@ -513,7 +472,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: RoofLightmapRes
+    /// Light map resolution used for generated roof plane mesh
     /// </summary>
     public unsafe int RoofLightmapRes
     {
@@ -522,7 +481,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: NonRectWallLightmapRes
+    /// Light map resolution used for generated non-rectangular wall meshes
     /// </summary>
     public unsafe int NonRectWallLightmapRes
     {
@@ -531,7 +490,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: LODRenderToTextureScale
+    /// Amount to scale the resolution of LOD color and lighting textures, generated using render-to-texture
     /// </summary>
     public unsafe float LODRenderToTextureScale
     {
@@ -540,7 +499,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// NameProperty: ParamSwatchName
+    /// Name of the parameter 'swatch' (stored in the Ruleset) that is applied to this building
     /// </summary>
     public unsafe BmSDK.FName ParamSwatchName
     {
@@ -549,7 +508,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: BuildingMaterialParams
+    /// Optional parameters than are set on all MICs applied to building.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ProcBuilding.FPBMaterialParam> BuildingMaterialParams
     {
@@ -558,7 +517,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: BuildingMatParamMICs
+    /// Array of MICs created to set BuildingMaterialParams on meshes in this building.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.MaterialInstanceConstant> BuildingMatParamMICs
     {
@@ -567,7 +526,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: LowLODPersistentActor
+    /// Since we want the low lod mesh of the building to be always loaded, we need an actor in the P map (or other always loaded level); this is that actor
     /// </summary>
     public unsafe BmSDK.Engine.StaticMeshActor LowLODPersistentActor
     {
@@ -576,7 +535,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ComponentProperty: CurrentSimpleMeshComp
+    /// This is the low detail component, either owned by this actor or in another level (transient as it's only really valid while updating building)
     /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent CurrentSimpleMeshComp
     {
@@ -585,7 +544,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: CurrentSimpleMeshActor
+    /// This is the actor that owns the simple mesh component (either the building itself, or the LowLODPersistentActor) (transient as it's only valid while updating building)
     /// </summary>
     public unsafe BmSDK.Engine.Actor CurrentSimpleMeshActor
     {
@@ -594,7 +553,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: AttachedBuildings
+    /// Set of buildings which are directly attached to this one (using Base pointer)
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ProcBuilding> AttachedBuildings
     {
@@ -603,7 +562,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: BuildingInstanceVersion
+    /// Current version of building - set to PROCBUILDING_VERSION when building meshed.
     /// </summary>
     public unsafe int BuildingInstanceVersion
     {
@@ -612,7 +571,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: EPBCornerType
+    /// Enum for choosing how to adjust roof/floor poly to fit with corner meshes
     /// </summary>
     public enum EPBCornerType : byte
     {
@@ -623,13 +582,13 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FPBEdgeInfo
+    /// Struct that contains info about an edge between two scopes.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 44)]
     public partial record struct FPBEdgeInfo
     {
         /// <summary>
-        /// StructProperty: EdgeEnd
+        /// End point (in building space) of this edge
         /// </summary>
         public unsafe System.Numerics.Vector3 EdgeEnd
         {
@@ -638,7 +597,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: EdgeStart
+        /// Start point (in building space) of this edge
         /// </summary>
         public unsafe System.Numerics.Vector3 EdgeStart
         {
@@ -647,7 +606,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: ScopeAIndex
+        /// Index of first scope that meets at this edge, in the ToplevelScopes array
         /// </summary>
         public unsafe int ScopeAIndex
         {
@@ -656,7 +615,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ByteProperty: ScopeAEdge
+        /// What edge of ScopeA this edge forms
         /// </summary>
         public unsafe BmSDK.Engine.ProcBuilding.EScopeEdge ScopeAEdge
         {
@@ -665,7 +624,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: ScopeBIndex
+        /// Index of second scope that meets at this edge, in the ToplevelScopes array
         /// </summary>
         public unsafe int ScopeBIndex
         {
@@ -674,7 +633,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ByteProperty: ScopeBEdge
+        /// What edge of ScopeB this edge forms
         /// </summary>
         public unsafe BmSDK.Engine.ProcBuilding.EScopeEdge ScopeBEdge
         {
@@ -683,7 +642,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: EdgeAngle
+        /// Angle at this edge, in degrees. 0 means flat, positive is convex (outside) corner, negative is interior
         /// </summary>
         public unsafe float EdgeAngle
         {
@@ -693,7 +652,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: EScopeEdge
+    /// Enum used for indicating a particular edge of a scope
     /// </summary>
     public enum EScopeEdge : byte
     {
@@ -706,13 +665,13 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FPBFaceUVInfo
+    /// Struct that contains information about the UVs of one face in the low detail mesh
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FPBFaceUVInfo
     {
         /// <summary>
-        /// StructProperty: Offset
+        /// Offset into the texture page
         /// </summary>
         public unsafe System.Numerics.Vector2 Offset
         {
@@ -721,7 +680,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: Size
+        /// Size of the face's region in the texture page
         /// </summary>
         public unsafe System.Numerics.Vector2 Size
         {
@@ -731,13 +690,13 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FPBScopeProcessInfo
+    /// Additional information about each scope of the building
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 20)]
     public partial record struct FPBScopeProcessInfo
     {
         /// <summary>
-        /// ObjectProperty: OwningBuilding
+        /// Building (could be 'child' building) that generated this scope.
         /// </summary>
         public unsafe BmSDK.Engine.ProcBuilding OwningBuilding
         {
@@ -746,7 +705,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ObjectProperty: Ruleset
+        /// Which building ruleset is applied to this scope
         /// </summary>
         public unsafe BmSDK.Engine.ProcBuildingRuleset Ruleset
         {
@@ -755,7 +714,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// NameProperty: RulesetVariation
+        /// Name of the ruleset variation desired on this scope
         /// </summary>
         public unsafe BmSDK.FName RulesetVariation
         {
@@ -764,7 +723,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bGenerateLODPoly
+        /// Whether we want to generate a RTT poly for this scope in the low LOD building
         /// </summary>
         public unsafe bool bGenerateLODPoly
         {
@@ -773,7 +732,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bPartOfNonRect
+        /// If this scope is within non-rectangular polygon.
         /// </summary>
         public unsafe bool bPartOfNonRect
         {
@@ -783,13 +742,13 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FPBScope2D
+    /// Struct that defines a 2D 'scope' - region of a building face
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 80)]
     public partial record struct FPBScope2D
     {
         /// <summary>
-        /// StructProperty: ScopeFrame
+        /// Transform (in actor space) of the bottom-left corner of scope
         /// </summary>
         public unsafe BmSDK.GameObject.FMatrix ScopeFrame
         {
@@ -798,7 +757,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: DimX
+        /// Size of scope along its X axis
         /// </summary>
         public unsafe float DimX
         {
@@ -807,7 +766,7 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: DimZ
+        /// Size of scope along its Z axis
         /// </summary>
         public unsafe float DimZ
         {

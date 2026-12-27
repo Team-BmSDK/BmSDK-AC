@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: ParticleModuleEventSendToGame<br/>
-/// (size = 44)
-/// (flags = 134221971)
-/// </summary>
 public partial class ParticleModuleEventSendToGame : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

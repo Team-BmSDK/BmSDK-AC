@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSeqEvent_RobotScanningBegins<br/>
-/// (size = 228)
-/// (flags = 18)
-/// </summary>
 public partial class RSeqEvent_RobotScanningBegins : BmSDK.Engine.SequenceEvent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

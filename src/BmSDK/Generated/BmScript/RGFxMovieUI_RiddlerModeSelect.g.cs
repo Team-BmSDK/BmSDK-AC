@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RGFxMovieUI_RiddlerModeSelect<br/>
-/// (size = 708)
-/// (flags = 18)
-/// </summary>
 public partial class RGFxMovieUI_RiddlerModeSelect : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RGFxMovieUI_RiddlerModeSelect : BmSDK.BmGame.RGFxMovieUI, B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_OnTick;
-    /// <summary>
-    /// Function: OnTick
-    /// </summary>
     public unsafe override void OnTick()
     {
         if (__name_OnTick.Index == 0) __name_OnTick = new("OnTick");
@@ -92,9 +81,6 @@ public partial class RGFxMovieUI_RiddlerModeSelect : BmSDK.BmGame.RGFxMovieUI, B
     }
 
     private static BmSDK.Function __fn_PS3SignIn;
-    /// <summary>
-    /// Function: PS3SignIn
-    /// </summary>
     public unsafe virtual void PS3SignIn()
     {
         if (__fn_PS3SignIn?.IsValid != true) __fn_PS3SignIn = this.FindFunction("PS3SignIn", true);
@@ -105,9 +91,6 @@ public partial class RGFxMovieUI_RiddlerModeSelect : BmSDK.BmGame.RGFxMovieUI, B
     }
 
     private static BmSDK.FName __name_OnClicked;
-    /// <summary>
-    /// Function: OnClicked
-    /// </summary>
     public unsafe override void OnClicked(int Index)
     {
         if (__name_OnClicked.Index == 0) __name_OnClicked = new("OnClicked");
@@ -119,9 +102,6 @@ public partial class RGFxMovieUI_RiddlerModeSelect : BmSDK.BmGame.RGFxMovieUI, B
     }
 
     private static BmSDK.FName __name_OnClosed;
-    /// <summary>
-    /// Function: OnClosed
-    /// </summary>
     public unsafe override void OnClosed()
     {
         if (__name_OnClosed.Index == 0) __name_OnClosed = new("OnClosed");
@@ -132,9 +112,6 @@ public partial class RGFxMovieUI_RiddlerModeSelect : BmSDK.BmGame.RGFxMovieUI, B
     }
 
     private static BmSDK.Function __fn_SaveActiveMode;
-    /// <summary>
-    /// Function: SaveActiveMode
-    /// </summary>
     public unsafe virtual void SaveActiveMode(int Mode)
     {
         if (__fn_SaveActiveMode?.IsValid != true) __fn_SaveActiveMode = this.FindFunction("SaveActiveMode", true);
@@ -146,9 +123,6 @@ public partial class RGFxMovieUI_RiddlerModeSelect : BmSDK.BmGame.RGFxMovieUI, B
     }
 
     private static BmSDK.Function __fn_GetActiveMode;
-    /// <summary>
-    /// Function: GetActiveMode
-    /// </summary>
     public unsafe virtual int GetActiveMode()
     {
         if (__fn_GetActiveMode?.IsValid != true) __fn_GetActiveMode = this.FindFunction("GetActiveMode", true);
@@ -159,9 +133,6 @@ public partial class RGFxMovieUI_RiddlerModeSelect : BmSDK.BmGame.RGFxMovieUI, B
     }
 
     private static BmSDK.FName __name_PopupRequester_Callback;
-    /// <summary>
-    /// Function: PopupRequester_Callback
-    /// </summary>
     public unsafe override void PopupRequester_Callback(BmSDK.BmGame.RGFxMoviePopupRequester ThePopUpMsg, int ButtonId)
     {
         if (__name_PopupRequester_Callback.Index == 0) __name_PopupRequester_Callback = new("PopupRequester_Callback");
@@ -174,9 +145,6 @@ public partial class RGFxMovieUI_RiddlerModeSelect : BmSDK.BmGame.RGFxMovieUI, B
     }
 
     private static BmSDK.FName __name_Init;
-    /// <summary>
-    /// Function: Init
-    /// </summary>
     public unsafe override void Init(BmSDK.Engine.LocalPlayer LocPlay = default)
     {
         if (__name_Init.Index == 0) __name_Init = new("Init");
@@ -187,117 +155,78 @@ public partial class RGFxMovieUI_RiddlerModeSelect : BmSDK.BmGame.RGFxMovieUI, B
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: CMan
-    /// </summary>
     public unsafe BmSDK.BmGame.RChallengeManager CMan
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RChallengeManager>(Ptr + 660); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 660); }
     }
 
-    /// <summary>
-    /// IntProperty: RankedGot
-    /// </summary>
     public unsafe int RankedGot
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 664); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 664); }
     }
 
-    /// <summary>
-    /// IntProperty: RankedTotal
-    /// </summary>
     public unsafe int RankedTotal
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 668); }
     }
 
-    /// <summary>
-    /// IntProperty: CustomGot
-    /// </summary>
     public unsafe int CustomGot
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 672); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 672); }
     }
 
-    /// <summary>
-    /// IntProperty: CustomTotal
-    /// </summary>
     public unsafe int CustomTotal
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 676); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 676); }
     }
 
-    /// <summary>
-    /// IntProperty: CampaignGot
-    /// </summary>
     public unsafe int CampaignGot
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 680); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 680); }
     }
 
-    /// <summary>
-    /// IntProperty: CampaignTotal
-    /// </summary>
     public unsafe int CampaignTotal
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 684); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 684); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ModeName
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> ModeName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 688); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 688); }
     }
 
-    /// <summary>
-    /// ByteProperty: PopupType
-    /// </summary>
     public unsafe BmSDK.BmScript.RGFxMovieUI_RiddlerModeSelect.RMMPopTypes PopupType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RGFxMovieUI_RiddlerModeSelect.RMMPopTypes>(Ptr + 700); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 700); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPS3BeginSignIn
-    /// </summary>
     public unsafe bool bPS3BeginSignIn
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 704) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 704); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 704); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPS3LoggingIn
-    /// </summary>
     public unsafe bool bPS3LoggingIn
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 704) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 704); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 704); }
     }
 
-    /// <summary>
-    /// BoolProperty: bWaitForNickName
-    /// </summary>
     public unsafe bool bWaitForNickName
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 704) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 704); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 704); }
     }
 
-    /// <summary>
-    /// Enum: RMMPopTypes
-    /// </summary>
     public enum RMMPopTypes : byte
     {
         RMMPopType_None = 0,
@@ -306,9 +235,6 @@ public partial class RGFxMovieUI_RiddlerModeSelect : BmSDK.BmGame.RGFxMovieUI, B
         RMMPopType_MAX = 3,
     }
 
-    /// <summary>
-    /// Enum: RiddlerModeItems
-    /// </summary>
     public enum RiddlerModeItems : byte
     {
         RMT_None = 0,

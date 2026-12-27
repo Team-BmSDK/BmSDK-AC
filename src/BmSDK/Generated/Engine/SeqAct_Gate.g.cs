@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqAct_Gate<br/>
-/// (size = 216)
-/// (flags = 134226066)
-/// </summary>
 public partial class SeqAct_Gate : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class SeqAct_Gate : BmSDK.Engine.SequenceAction, BmSDK.IGameObjec
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// BoolProperty: bOpen
+    /// Is this gate currently open?
     /// </summary>
     public unsafe bool bOpen
     {
@@ -88,7 +80,7 @@ public partial class SeqAct_Gate : BmSDK.Engine.SequenceAction, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// IntProperty: AutoCloseCount
+    /// Auto close after this many activations
     /// </summary>
     public unsafe int AutoCloseCount
     {
@@ -97,7 +89,7 @@ public partial class SeqAct_Gate : BmSDK.Engine.SequenceAction, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// IntProperty: CurrentCloseCount
+    /// Current threshold for closing the gate (increments to keep pace with ActivateCount)
     /// </summary>
     public unsafe int CurrentCloseCount
     {

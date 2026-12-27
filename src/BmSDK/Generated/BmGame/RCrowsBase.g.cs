@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RCrowsBase<br/>
-/// (size = 476)
-/// (flags = 142606483)
-/// </summary>
 public partial class RCrowsBase : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RCrowsBase : BmSDK.Engine.Actor, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Startle;
-    /// <summary>
-    /// Function: Startle
-    /// </summary>
     public unsafe virtual void Startle(System.Numerics.Vector3 StartleLoc, bool startledByKismet = default)
     {
         if (__name_Startle.Index == 0) __name_Startle = new("Startle");
@@ -89,9 +78,6 @@ public partial class RCrowsBase : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_UpdateEditorComponents;
-    /// <summary>
-    /// Function: UpdateEditorComponents
-    /// </summary>
     public unsafe virtual void UpdateEditorComponents()
     {
         if (__fn_UpdateEditorComponents?.IsValid != true) __fn_UpdateEditorComponents = this.FindFunction("UpdateEditorComponents", true);
@@ -109,9 +95,6 @@ public partial class RCrowsBase : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_CheckForThugsScaring;
-    /// <summary>
-    /// Function: CheckForThugsScaring
-    /// </summary>
     public unsafe virtual void CheckForThugsScaring()
     {
         if (__fn_CheckForThugsScaring?.IsValid != true) __fn_CheckForThugsScaring = this.FindFunction("CheckForThugsScaring", true);
@@ -129,9 +112,6 @@ public partial class RCrowsBase : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_FindClosestCrowWithinRange;
-    /// <summary>
-    /// Function: FindClosestCrowWithinRange
-    /// </summary>
     public unsafe static bool FindClosestCrowWithinRange(System.Numerics.Vector3 TestLoc, float Range, out System.Numerics.Vector3 CrowLoc, out BmSDK.BmGame.RCrowsBase Crow, bool IgnoreFlying, bool IgnoreIdle)
     {
         if (__fn_FindClosestCrowWithinRange?.IsValid != true) __fn_FindClosestCrowWithinRange = StaticClass().DefaultObject.FindFunction("FindClosestCrowWithinRange", true);
@@ -154,115 +134,73 @@ public partial class RCrowsBase : BmSDK.Engine.Actor, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 40);
     }
 
-    /// <summary>
-    /// FloatProperty: CROW_VS_HELICOPTER_RANGE
-    /// </summary>
     public unsafe float CROW_VS_HELICOPTER_RANGE
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// InlineArray{ComponentProperty}: crowMeshes
-    /// </summary>
     public InlineArray<BmSDK.Engine.SkeletalMeshComponent> crowMeshes => new(3, Ptr + 432, 4, this);
 
-    /// <summary>
-    /// ComponentProperty: crowMeshes
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMeshComponent crowMeshes_0
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMeshComponent>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
-    /// <summary>
-    /// ComponentProperty: crowMeshes
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMeshComponent crowMeshes_1
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMeshComponent>(Ptr + 436); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 436); }
     }
-    /// <summary>
-    /// ComponentProperty: crowMeshes
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMeshComponent crowMeshes_2
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMeshComponent>(Ptr + 440); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 440); }
     }
 
-    /// <summary>
-    /// BoolProperty: bFlying
-    /// </summary>
     public unsafe bool bFlying
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 444) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 444); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 444); }
     }
 
-    /// <summary>
-    /// FloatProperty: maxTakeOffYawLeft
-    /// </summary>
     public unsafe float maxTakeOffYawLeft
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 448); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 448); }
     }
 
-    /// <summary>
-    /// FloatProperty: maxTakeOffYawRight
-    /// </summary>
     public unsafe float maxTakeOffYawRight
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 452); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
 
-    /// <summary>
-    /// FloatProperty: flightYawDeviation
-    /// </summary>
     public unsafe float flightYawDeviation
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 456); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 456); }
     }
 
-    /// <summary>
-    /// FloatProperty: fadeInnerDistance
-    /// </summary>
     public unsafe float fadeInnerDistance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 460); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 460); }
     }
 
-    /// <summary>
-    /// FloatProperty: fadeOuterDistance
-    /// </summary>
     public unsafe float fadeOuterDistance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 464); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 464); }
     }
 
-    /// <summary>
-    /// InlineArray{ComponentProperty}: editorLines
-    /// </summary>
     public InlineArray<BmSDK.Engine.DrawConeComponent> editorLines => new(2, Ptr + 468, 4, this);
 
-    /// <summary>
-    /// ComponentProperty: editorLines
-    /// </summary>
     public unsafe BmSDK.Engine.DrawConeComponent editorLines_0
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.DrawConeComponent>(Ptr + 468); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 468); }
     }
-    /// <summary>
-    /// ComponentProperty: editorLines
-    /// </summary>
     public unsafe BmSDK.Engine.DrawConeComponent editorLines_1
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.DrawConeComponent>(Ptr + 472); }

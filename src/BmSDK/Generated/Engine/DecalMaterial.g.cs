@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: DecalMaterial<br/>
-/// (size = 1412)
-/// (flags = 134217874)
-/// </summary>
 public partial class DecalMaterial : BmSDK.Engine.Material, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

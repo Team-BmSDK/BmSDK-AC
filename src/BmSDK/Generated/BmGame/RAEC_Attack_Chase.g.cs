@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAEC_Attack_Chase<br/>
-/// (size = 564)
-/// (flags = 8388626)
-/// </summary>
 public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetFenceNodeLockFor;
-    /// <summary>
-    /// Function: GetFenceNodeLockFor
-    /// </summary>
     public unsafe virtual bool GetFenceNodeLockFor(BmSDK.BmGame.RBMAIController TestCon, BmSDK.BmGame.RBMPathNode_FenceJumpProxy TargetNode, System.Numerics.Vector3 LockPos)
     {
         if (__fn_GetFenceNodeLockFor?.IsValid != true) __fn_GetFenceNodeLockFor = this.FindFunction("GetFenceNodeLockFor", true);
@@ -95,9 +84,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_DoChaseInProgressBark;
-    /// <summary>
-    /// Function: DoChaseInProgressBark
-    /// </summary>
     public unsafe virtual void DoChaseInProgressBark()
     {
         if (__fn_DoChaseInProgressBark?.IsValid != true) __fn_DoChaseInProgressBark = this.FindFunction("DoChaseInProgressBark", true);
@@ -108,9 +94,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_StopDistantRunners;
-    /// <summary>
-    /// Function: StopDistantRunners
-    /// </summary>
     public unsafe virtual void StopDistantRunners()
     {
         if (__fn_StopDistantRunners?.IsValid != true) __fn_StopDistantRunners = this.FindFunction("StopDistantRunners", true);
@@ -121,9 +104,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_DropPriorityDueToVantageEscape;
-    /// <summary>
-    /// Function: DropPriorityDueToVantageEscape
-    /// </summary>
     public unsafe virtual void DropPriorityDueToVantageEscape()
     {
         if (__fn_DropPriorityDueToVantageEscape?.IsValid != true) __fn_DropPriorityDueToVantageEscape = this.FindFunction("DropPriorityDueToVantageEscape", true);
@@ -134,9 +114,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_CreateSmokeAEC;
-    /// <summary>
-    /// Function: CreateSmokeAEC
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RAEC_Attack_Smoke CreateSmokeAEC(BmSDK.BmGame.RSmokeScreen NewSmokeScreen)
     {
         if (__fn_CreateSmokeAEC?.IsValid != true) __fn_CreateSmokeAEC = this.FindFunction("CreateSmokeAEC", true);
@@ -148,9 +125,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_AreOtherPawnsInRadius;
-    /// <summary>
-    /// Function: AreOtherPawnsInRadius
-    /// </summary>
     public unsafe virtual bool AreOtherPawnsInRadius(System.Numerics.Vector3 ExplodePoint, float ExplodeRadius)
     {
         if (__fn_AreOtherPawnsInRadius?.IsValid != true) __fn_AreOtherPawnsInRadius = this.FindFunction("AreOtherPawnsInRadius", true);
@@ -163,9 +137,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_IsSafeToThrowGrenade;
-    /// <summary>
-    /// Function: IsSafeToThrowGrenade
-    /// </summary>
     public unsafe virtual bool IsSafeToThrowGrenade(float ShortestDistToRunToTarget)
     {
         if (__fn_IsSafeToThrowGrenade?.IsValid != true) __fn_IsSafeToThrowGrenade = this.FindFunction("IsSafeToThrowGrenade", true);
@@ -177,9 +148,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_TryAssignVentThrower;
-    /// <summary>
-    /// Function: TryAssignVentThrower
-    /// </summary>
     public unsafe virtual bool TryAssignVentThrower(out System.Numerics.Vector3 NewChasePos)
     {
         if (__fn_TryAssignVentThrower?.IsValid != true) __fn_TryAssignVentThrower = this.FindFunction("TryAssignVentThrower", true);
@@ -191,9 +159,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_FindTunnelFunnelToGrenade;
-    /// <summary>
-    /// Function: FindTunnelFunnelToGrenade
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RTunnelFunnel FindTunnelFunnelToGrenade()
     {
         if (__fn_FindTunnelFunnelToGrenade?.IsValid != true) __fn_FindTunnelFunnelToGrenade = this.FindFunction("FindTunnelFunnelToGrenade", true);
@@ -204,9 +169,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_TryGrenadeThrow;
-    /// <summary>
-    /// Function: TryGrenadeThrow
-    /// </summary>
     public unsafe virtual bool TryGrenadeThrow()
     {
         if (__fn_TryGrenadeThrow?.IsValid != true) __fn_TryGrenadeThrow = this.FindFunction("TryGrenadeThrow", true);
@@ -217,9 +179,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_InitThugEdgeSearch;
-    /// <summary>
-    /// Function: InitThugEdgeSearch
-    /// </summary>
     public unsafe virtual void InitThugEdgeSearch(int TS_j)
     {
         if (__fn_InitThugEdgeSearch?.IsValid != true) __fn_InitThugEdgeSearch = this.FindFunction("InitThugEdgeSearch", true);
@@ -231,9 +190,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_InitEdgeSearchMultiNavHandleWrapper;
-    /// <summary>
-    /// Function: InitEdgeSearchMultiNavHandleWrapper
-    /// </summary>
     public unsafe virtual void InitEdgeSearchMultiNavHandleWrapper()
     {
         if (__fn_InitEdgeSearchMultiNavHandleWrapper?.IsValid != true) __fn_InitEdgeSearchMultiNavHandleWrapper = this.FindFunction("InitEdgeSearchMultiNavHandleWrapper", true);
@@ -244,9 +200,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_PostLadderChaseAssign;
-    /// <summary>
-    /// Function: PostLadderChaseAssign
-    /// </summary>
     public unsafe virtual void PostLadderChaseAssign(BmSDK.BmGame.RBMAIController C)
     {
         if (__fn_PostLadderChaseAssign?.IsValid != true) __fn_PostLadderChaseAssign = this.FindFunction("PostLadderChaseAssign", true);
@@ -258,9 +211,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_GetBestPushPastRootChild;
-    /// <summary>
-    /// Function: GetBestPushPastRootChild
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RChasePoint GetBestPushPastRootChild(BmSDK.BmGame.RChasePoint TestChasePoint, float TargetDepth, float DepthSoFar)
     {
         if (__fn_GetBestPushPastRootChild?.IsValid != true) __fn_GetBestPushPastRootChild = this.FindFunction("GetBestPushPastRootChild", true);
@@ -274,9 +224,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_MarkAssigned;
-    /// <summary>
-    /// Function: MarkAssigned
-    /// </summary>
     public unsafe virtual void MarkAssigned(BmSDK.BmGame.RChasePoint LatestChildChasePoint, BmSDK.BmGame.RChasePoint AlreadyDoneChasePoint)
     {
         if (__fn_MarkAssigned?.IsValid != true) __fn_MarkAssigned = this.FindFunction("MarkAssigned", true);
@@ -289,9 +236,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_InitChaser;
-    /// <summary>
-    /// Function: InitChaser
-    /// </summary>
     public unsafe virtual void InitChaser(BmSDK.BmGame.RBMAIController C, bool bForceThroughChaseRoot = default, float RootDist = default)
     {
         if (__fn_InitChaser?.IsValid != true) __fn_InitChaser = this.FindFunction("InitChaser", true);
@@ -305,9 +249,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_ClearChaseSearch;
-    /// <summary>
-    /// Function: ClearChaseSearch
-    /// </summary>
     public unsafe virtual void ClearChaseSearch()
     {
         if (__fn_ClearChaseSearch?.IsValid != true) __fn_ClearChaseSearch = this.FindFunction("ClearChaseSearch", true);
@@ -318,9 +259,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_ClearThugEdgeRequests;
-    /// <summary>
-    /// Function: ClearThugEdgeRequests
-    /// </summary>
     public unsafe virtual void ClearThugEdgeRequests()
     {
         if (__fn_ClearThugEdgeRequests?.IsValid != true) __fn_ClearThugEdgeRequests = this.FindFunction("ClearThugEdgeRequests", true);
@@ -331,9 +269,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_ClearEdgeSearch;
-    /// <summary>
-    /// Function: ClearEdgeSearch
-    /// </summary>
     public unsafe virtual void ClearEdgeSearch()
     {
         if (__fn_ClearEdgeSearch?.IsValid != true) __fn_ClearEdgeSearch = this.FindFunction("ClearEdgeSearch", true);
@@ -344,9 +279,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_ClearGrenVentRequests;
-    /// <summary>
-    /// Function: ClearGrenVentRequests
-    /// </summary>
     public unsafe virtual void ClearGrenVentRequests()
     {
         if (__fn_ClearGrenVentRequests?.IsValid != true) __fn_ClearGrenVentRequests = this.FindFunction("ClearGrenVentRequests", true);
@@ -357,9 +289,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_ClearChaseRootRequests;
-    /// <summary>
-    /// Function: ClearChaseRootRequests
-    /// </summary>
     public unsafe virtual void ClearChaseRootRequests()
     {
         if (__fn_ClearChaseRootRequests?.IsValid != true) __fn_ClearChaseRootRequests = this.FindFunction("ClearChaseRootRequests", true);
@@ -370,9 +299,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_ClearAllNavRequests;
-    /// <summary>
-    /// Function: ClearAllNavRequests
-    /// </summary>
     public unsafe virtual void ClearAllNavRequests()
     {
         if (__fn_ClearAllNavRequests?.IsValid != true) __fn_ClearAllNavRequests = this.FindFunction("ClearAllNavRequests", true);
@@ -383,9 +309,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_FinishChaseFor;
-    /// <summary>
-    /// Function: FinishChaseFor
-    /// </summary>
     public unsafe virtual void FinishChaseFor(BmSDK.BmGame.RAEC_Attack_Sub_Chase FinishedSub)
     {
         if (__fn_FinishChaseFor?.IsValid != true) __fn_FinishChaseFor = this.FindFunction("FinishChaseFor", true);
@@ -397,9 +320,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_FindInterceptMeetFollowerChasePoint;
-    /// <summary>
-    /// Function: FindInterceptMeetFollowerChasePoint
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RChasePoint FindInterceptMeetFollowerChasePoint(BmSDK.BmGame.RChasePoint TestCP)
     {
         if (__fn_FindInterceptMeetFollowerChasePoint?.IsValid != true) __fn_FindInterceptMeetFollowerChasePoint = this.FindFunction("FindInterceptMeetFollowerChasePoint", true);
@@ -411,9 +331,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_FindBestChildChasePoint;
-    /// <summary>
-    /// Function: FindBestChildChasePoint
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RChasePoint FindBestChildChasePoint(BmSDK.BmGame.RAEC_Attack_Sub_Chase Arrivee, BmSDK.BmGame.RChasePoint TestCP)
     {
         if (__fn_FindBestChildChasePoint?.IsValid != true) __fn_FindBestChildChasePoint = this.FindFunction("FindBestChildChasePoint", true);
@@ -426,9 +343,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_GetScoreForBranchPoint;
-    /// <summary>
-    /// Function: GetScoreForBranchPoint
-    /// </summary>
     public unsafe virtual float GetScoreForBranchPoint(BmSDK.BmGame.RAEC_Attack_Sub_Chase Arrivee, BmSDK.BmGame.RChasePoint TestCP)
     {
         if (__fn_GetScoreForBranchPoint?.IsValid != true) __fn_GetScoreForBranchPoint = this.FindFunction("GetScoreForBranchPoint", true);
@@ -441,9 +355,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_GetNextChasePointFor;
-    /// <summary>
-    /// Function: GetNextChasePointFor
-    /// </summary>
     public unsafe virtual bool GetNextChasePointFor(BmSDK.BmGame.RAEC_Attack_Sub_Chase Arrivee, out BmSDK.BmGame.RChasePoint NextChasePoint)
     {
         if (__fn_GetNextChasePointFor?.IsValid != true) __fn_GetNextChasePointFor = this.FindFunction("GetNextChasePointFor", true);
@@ -456,9 +367,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_InitUnreachableChaseHandling;
-    /// <summary>
-    /// Function: InitUnreachableChaseHandling
-    /// </summary>
     public unsafe virtual void InitUnreachableChaseHandling()
     {
         if (__fn_InitUnreachableChaseHandling?.IsValid != true) __fn_InitUnreachableChaseHandling = this.FindFunction("InitUnreachableChaseHandling", true);
@@ -469,9 +377,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_CullBranchesHeadingAwayFromPlayer;
-    /// <summary>
-    /// Function: CullBranchesHeadingAwayFromPlayer
-    /// </summary>
     public unsafe virtual void CullBranchesHeadingAwayFromPlayer()
     {
         if (__fn_CullBranchesHeadingAwayFromPlayer?.IsValid != true) __fn_CullBranchesHeadingAwayFromPlayer = this.FindFunction("CullBranchesHeadingAwayFromPlayer", true);
@@ -482,9 +387,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_ChaseSearchFailed;
-    /// <summary>
-    /// Function: ChaseSearchFailed
-    /// </summary>
     public unsafe virtual void ChaseSearchFailed(BmSDK.BmGame.RChaseLocationSearch CompletedSearch)
     {
         if (__fn_ChaseSearchFailed?.IsValid != true) __fn_ChaseSearchFailed = this.FindFunction("ChaseSearchFailed", true);
@@ -496,9 +398,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_ChaseSearchDone;
-    /// <summary>
-    /// Function: ChaseSearchDone
-    /// </summary>
     public unsafe virtual void ChaseSearchDone(BmSDK.BmGame.RChaseLocationSearch CompletedSearch)
     {
         if (__fn_ChaseSearchDone?.IsValid != true) __fn_ChaseSearchDone = this.FindFunction("ChaseSearchDone", true);
@@ -510,9 +409,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_ChaseFailAlert;
-    /// <summary>
-    /// Function: ChaseFailAlert
-    /// </summary>
     public unsafe virtual void ChaseFailAlert()
     {
         if (__fn_ChaseFailAlert?.IsValid != true) __fn_ChaseFailAlert = this.FindFunction("ChaseFailAlert", true);
@@ -523,9 +419,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_InitVentPathSearch;
-    /// <summary>
-    /// Function: InitVentPathSearch
-    /// </summary>
     public unsafe virtual void InitVentPathSearch()
     {
         if (__fn_InitVentPathSearch?.IsValid != true) __fn_InitVentPathSearch = this.FindFunction("InitVentPathSearch", true);
@@ -536,9 +429,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_InitChaseRootSearch;
-    /// <summary>
-    /// Function: InitChaseRootSearch
-    /// </summary>
     public unsafe virtual void InitChaseRootSearch()
     {
         if (__fn_InitChaseRootSearch?.IsValid != true) __fn_InitChaseRootSearch = this.FindFunction("InitChaseRootSearch", true);
@@ -549,9 +439,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_FindOverLookFences;
-    /// <summary>
-    /// Function: FindOverLookFences
-    /// </summary>
     public unsafe virtual void FindOverLookFences(System.Numerics.Vector3 EstimatedPlayerPos)
     {
         if (__fn_FindOverLookFences?.IsValid != true) __fn_FindOverLookFences = this.FindFunction("FindOverLookFences", true);
@@ -563,9 +450,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_InitEdgeWatchFinder;
-    /// <summary>
-    /// Function: InitEdgeWatchFinder
-    /// </summary>
     public unsafe virtual void InitEdgeWatchFinder()
     {
         if (__fn_InitEdgeWatchFinder?.IsValid != true) __fn_InitEdgeWatchFinder = this.FindFunction("InitEdgeWatchFinder", true);
@@ -576,9 +460,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_InitChaseTreeFinder;
-    /// <summary>
-    /// Function: InitChaseTreeFinder
-    /// </summary>
     public unsafe virtual void InitChaseTreeFinder(BmSDK.BmGame.RLadder DangerLadder = default)
     {
         if (__fn_InitChaseTreeFinder?.IsValid != true) __fn_InitChaseTreeFinder = this.FindFunction("InitChaseTreeFinder", true);
@@ -590,9 +471,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_GetDangerLadder;
-    /// <summary>
-    /// Function: GetDangerLadder
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RLadder GetDangerLadder()
     {
         if (__fn_GetDangerLadder?.IsValid != true) __fn_GetDangerLadder = this.FindFunction("GetDangerLadder", true);
@@ -603,9 +481,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.FName __name_InitCeilingWatchAndWait;
-    /// <summary>
-    /// Function: InitCeilingWatchAndWait
-    /// </summary>
     public unsafe virtual void InitCeilingWatchAndWait()
     {
         if (__name_InitCeilingWatchAndWait.Index == 0) __name_InitCeilingWatchAndWait = new("InitCeilingWatchAndWait");
@@ -616,9 +491,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_PrepChase;
-    /// <summary>
-    /// Function: PrepChase
-    /// </summary>
     public unsafe virtual void PrepChase()
     {
         if (__fn_PrepChase?.IsValid != true) __fn_PrepChase = this.FindFunction("PrepChase", true);
@@ -629,9 +501,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_TryDrawChaseState;
-    /// <summary>
-    /// Function: TryDrawChaseState
-    /// </summary>
     public unsafe virtual void TryDrawChaseState()
     {
         if (__fn_TryDrawChaseState?.IsValid != true) __fn_TryDrawChaseState = this.FindFunction("TryDrawChaseState", true);
@@ -642,9 +511,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.FName __name_NotifyFinished;
-    /// <summary>
-    /// Function: NotifyFinished
-    /// </summary>
     public unsafe override void NotifyFinished(BmSDK.BmGame.RBMAIController FinishedCon, BmSDK.BmGame.RBMAIAction FinishedAction)
     {
         if (__name_NotifyFinished.Index == 0) __name_NotifyFinished = new("NotifyFinished");
@@ -657,9 +523,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.FName __name_VillainStolen;
-    /// <summary>
-    /// Function: VillainStolen
-    /// </summary>
     public unsafe override void VillainStolen(BmSDK.BmGame.RBMAIController Stolen)
     {
         if (__name_VillainStolen.Index == 0) __name_VillainStolen = new("VillainStolen");
@@ -671,9 +534,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.FName __name_GetThoughts;
-    /// <summary>
-    /// Function: GetThoughts
-    /// </summary>
     public unsafe override void GetThoughts(out BmSDK.TArray<BmSDK.Engine.Actor.FThought> ThoughtList)
     {
         if (__name_GetThoughts.Index == 0) __name_GetThoughts = new("GetThoughts");
@@ -685,9 +545,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_AreAttackersActive;
-    /// <summary>
-    /// Function: AreAttackersActive
-    /// </summary>
     public unsafe virtual bool AreAttackersActive()
     {
         if (__fn_AreAttackersActive?.IsValid != true) __fn_AreAttackersActive = this.FindFunction("AreAttackersActive", true);
@@ -698,9 +555,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.FName __name_RemoveChild;
-    /// <summary>
-    /// Function: RemoveChild
-    /// </summary>
     public unsafe override void RemoveChild(BmSDK.BmGame.RAlertEventCoordinatorBase RemAEC)
     {
         if (__name_RemoveChild.Index == 0) __name_RemoveChild = new("RemoveChild");
@@ -712,9 +566,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.FName __name_PreStreamOut;
-    /// <summary>
-    /// Function: PreStreamOut
-    /// </summary>
     public unsafe override void PreStreamOut()
     {
         if (__name_PreStreamOut.Index == 0) __name_PreStreamOut = new("PreStreamOut");
@@ -725,9 +576,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_SetTargetPlayer;
-    /// <summary>
-    /// Function: SetTargetPlayer
-    /// </summary>
     public unsafe virtual void SetTargetPlayer(BmSDK.BmGame.RPawnPlayer NewTargetPlayer)
     {
         if (__fn_SetTargetPlayer?.IsValid != true) __fn_SetTargetPlayer = this.FindFunction("SetTargetPlayer", true);
@@ -739,9 +587,6 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -751,168 +596,111 @@ public partial class RAEC_Attack_Chase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: TargetPlayer
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnPlayer TargetPlayer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnPlayer>(Ptr + 452); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
 
-    /// <summary>
-    /// BoolProperty: bChasingFromSighting
-    /// </summary>
     public unsafe bool bChasingFromSighting
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 456) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 456); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 456); }
     }
 
-    /// <summary>
-    /// BoolProperty: bChaseTreeReady
-    /// </summary>
     public unsafe bool bChaseTreeReady
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 456) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 456); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 456); }
     }
 
-    /// <summary>
-    /// BoolProperty: bChaseTreeGood
-    /// </summary>
     public unsafe bool bChaseTreeGood
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 456) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 456); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 456); }
     }
 
-    /// <summary>
-    /// BoolProperty: bChaseAfterGrenade
-    /// </summary>
     public unsafe bool bChaseAfterGrenade
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 456) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 456); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 456); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ChaseLocSearch
-    /// </summary>
     public unsafe BmSDK.BmGame.RChaseLocationSearch ChaseLocSearch
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RChaseLocationSearch>(Ptr + 460); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 460); }
     }
 
-    /// <summary>
-    /// StructProperty: LastChaseStart
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 LastChaseStart
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 464);
 
-    /// <summary>
-    /// ArrayProperty: ChaseRootRequest
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RNavigationHandle> ChaseRootRequest
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RNavigationHandle>>(Ptr + 476); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 476); }
     }
 
-    /// <summary>
-    /// ObjectProperty: VentGrenadeTarget
-    /// </summary>
     public unsafe BmSDK.BmGame.RTunnelFunnel VentGrenadeTarget
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RTunnelFunnel>(Ptr + 488); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 488); }
     }
 
-    /// <summary>
-    /// ArrayProperty: GrenVentSearch
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RMultiNavHandleWrapper> GrenVentSearch
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RMultiNavHandleWrapper>>(Ptr + 492); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 492); }
     }
 
-    /// <summary>
-    /// ObjectProperty: GrenadeCon
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMAIController GrenadeCon
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMAIController>(Ptr + 504); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 504); }
     }
 
-    /// <summary>
-    /// ArrayProperty: OverLookFence
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RBMPathNode_FenceJumpProxy> OverLookFence
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RBMPathNode_FenceJumpProxy>>(Ptr + 508); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 508); }
     }
 
-    /// <summary>
-    /// ArrayProperty: OverLookFencePos
-    /// </summary>
     public unsafe BmSDK.TArray<System.Numerics.Vector3> OverLookFencePos
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<System.Numerics.Vector3>>(Ptr + 520); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 520); }
     }
 
-    /// <summary>
-    /// ObjectProperty: EdgeSearch
-    /// </summary>
     public unsafe BmSDK.BmGame.RAttackEdgeSearch EdgeSearch
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAttackEdgeSearch>(Ptr + 532); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 532); }
     }
 
-    /// <summary>
-    /// IntProperty: ThugEdgeSearchIndex
-    /// </summary>
     public unsafe int ThugEdgeSearchIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 536); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 536); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ThugEdgeSearch
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RMultiNavHandleWrapper> ThugEdgeSearch
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RMultiNavHandleWrapper>>(Ptr + 540); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 540); }
     }
 
-    /// <summary>
-    /// ObjectProperty: AEC_WatchAndWait
-    /// </summary>
     public unsafe BmSDK.BmGame.RAEC_Attack_WatchAndWait AEC_WatchAndWait
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAEC_Attack_WatchAndWait>(Ptr + 552); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 552); }
     }
 
-    /// <summary>
-    /// ObjectProperty: AEC_LadderChase
-    /// </summary>
     public unsafe BmSDK.BmGame.RAEC_Attack_LadderChase AEC_LadderChase
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAEC_Attack_LadderChase>(Ptr + 556); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 556); }
     }
 
-    /// <summary>
-    /// FloatProperty: LastChaseEndTime
-    /// </summary>
     public unsafe float LastChaseEndTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 560); }

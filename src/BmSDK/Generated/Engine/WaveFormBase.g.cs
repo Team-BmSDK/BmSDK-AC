@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: WaveFormBase<br/>
-/// (size = 48)
-/// (flags = 134217875)
+/// This class is the base class for waveforms that can be played via AnimNotify_Rumble or any of the other PlayWaveform functions that exist
 /// </summary>
 public partial class WaveFormBase : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -74,7 +69,7 @@ public partial class WaveFormBase : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ObjectProperty: TheWaveForm
+    /// This is the waveform data
     /// </summary>
     public unsafe BmSDK.Engine.ForceFeedbackWaveform TheWaveForm
     {

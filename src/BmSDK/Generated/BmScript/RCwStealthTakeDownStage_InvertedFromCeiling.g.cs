@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RCwStealthTakeDownStage_InvertedFromCeiling<br/>
-/// (size = 1080)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCwStealthTakeDownStage_InvertedFromCeiling : BmSDK.BmGame.RStealthTakedownStageQuickBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCwStealthTakeDownStage_InvertedFromCeiling : BmSDK.BmGame.
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetReferencePosition;
-    /// <summary>
-    /// Function: GetReferencePosition
-    /// </summary>
     public unsafe override void GetReferencePosition(out System.Numerics.Vector3 ReferencePosition, out BmSDK.Rotator ReferenceRotation)
     {
         if (__name_GetReferencePosition.Index == 0) __name_GetReferencePosition = new("GetReferencePosition");
@@ -93,15 +82,9 @@ public partial class RCwStealthTakeDownStage_InvertedFromCeiling : BmSDK.BmGame.
         return;
     }
 
-    /// <summary>
-    /// StructProperty: CeilingPos
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 CeilingPos
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 1056);
 
-    /// <summary>
-    /// StructProperty: CeilingNormal
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 CeilingNormal
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 1068);
 }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: ROceanAttachedToCamera<br/>
-/// (size = 456)
-/// (flags = 8389138)
-/// </summary>
 public partial class ROceanAttachedToCamera : BmSDK.BmGame.ROceanAttachedToCameraBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class ROceanAttachedToCamera : BmSDK.BmGame.ROceanAttachedToCamer
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -93,9 +82,6 @@ public partial class ROceanAttachedToCamera : BmSDK.BmGame.ROceanAttachedToCamer
     }
 
     private static BmSDK.FName __name_Destroyed;
-    /// <summary>
-    /// Function: Destroyed
-    /// </summary>
     public unsafe override void Destroyed()
     {
         if (__name_Destroyed.Index == 0) __name_Destroyed = new("Destroyed");
@@ -106,9 +92,6 @@ public partial class ROceanAttachedToCamera : BmSDK.BmGame.ROceanAttachedToCamer
     }
 
     private static BmSDK.Function __fn_StopOceanFX;
-    /// <summary>
-    /// Function: StopOceanFX
-    /// </summary>
     public unsafe virtual void StopOceanFX()
     {
         if (__fn_StopOceanFX?.IsValid != true) __fn_StopOceanFX = this.FindFunction("StopOceanFX", true);
@@ -119,9 +102,6 @@ public partial class ROceanAttachedToCamera : BmSDK.BmGame.ROceanAttachedToCamer
     }
 
     private static BmSDK.Function __fn_StartOceanFX;
-    /// <summary>
-    /// Function: StartOceanFX
-    /// </summary>
     public unsafe virtual void StartOceanFX(BmSDK.Engine.ROceanComponent.FRockOceanSettings OceanSettings, BmSDK.Engine.StaticMesh OceanM)
     {
         if (__fn_StartOceanFX?.IsValid != true) __fn_StartOceanFX = this.FindFunction("StartOceanFX", true);
@@ -133,24 +113,15 @@ public partial class ROceanAttachedToCamera : BmSDK.BmGame.ROceanAttachedToCamer
         return;
     }
 
-    /// <summary>
-    /// StructProperty: CameraPos
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 CameraPos
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 436);
 
-    /// <summary>
-    /// ComponentProperty: OceanBaseMesh
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent OceanBaseMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMeshComponent>(Ptr + 448); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 448); }
     }
 
-    /// <summary>
-    /// IntProperty: UpdateStage
-    /// </summary>
     public unsafe int UpdateStage
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 452); }

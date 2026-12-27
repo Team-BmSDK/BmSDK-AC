@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RGFxMovieUI_FrontendCredits<br/>
-/// (size = 676)
-/// (flags = 22)
-/// </summary>
 public partial class RGFxMovieUI_FrontendCredits : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RGFxMovieUI_FrontendCredits : BmSDK.BmGame.RGFxMovieUI, BmS
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_CreditsTrigger;
-    /// <summary>
-    /// Function: CreditsTrigger
-    /// </summary>
     public unsafe virtual void CreditsTrigger(int TriggerId)
     {
         if (__fn_CreditsTrigger?.IsValid != true) __fn_CreditsTrigger = this.FindFunction("CreditsTrigger", true);
@@ -93,9 +82,6 @@ public partial class RGFxMovieUI_FrontendCredits : BmSDK.BmGame.RGFxMovieUI, BmS
     }
 
     private static BmSDK.Function __fn_ShowB;
-    /// <summary>
-    /// Function: ShowB
-    /// </summary>
     public unsafe virtual void ShowB(bool bShow)
     {
         if (__fn_ShowB?.IsValid != true) __fn_ShowB = this.FindFunction("ShowB", true);
@@ -107,9 +93,6 @@ public partial class RGFxMovieUI_FrontendCredits : BmSDK.BmGame.RGFxMovieUI, BmS
     }
 
     private static BmSDK.Function __fn_SkipCredits;
-    /// <summary>
-    /// Function: SkipCredits
-    /// </summary>
     public unsafe virtual void SkipCredits()
     {
         if (__fn_SkipCredits?.IsValid != true) __fn_SkipCredits = this.FindFunction("SkipCredits", true);
@@ -120,9 +103,6 @@ public partial class RGFxMovieUI_FrontendCredits : BmSDK.BmGame.RGFxMovieUI, BmS
     }
 
     private static BmSDK.Function __fn_CreditsDone;
-    /// <summary>
-    /// Function: CreditsDone
-    /// </summary>
     public unsafe virtual void CreditsDone()
     {
         if (__fn_CreditsDone?.IsValid != true) __fn_CreditsDone = this.FindFunction("CreditsDone", true);
@@ -133,9 +113,6 @@ public partial class RGFxMovieUI_FrontendCredits : BmSDK.BmGame.RGFxMovieUI, BmS
     }
 
     private static BmSDK.Function __fn_RequestCredits;
-    /// <summary>
-    /// Function: RequestCredits
-    /// </summary>
     public unsafe virtual void RequestCredits(BmSDK.FString TargetPath)
     {
         if (__fn_RequestCredits?.IsValid != true) __fn_RequestCredits = this.FindFunction("RequestCredits", true);
@@ -147,9 +124,6 @@ public partial class RGFxMovieUI_FrontendCredits : BmSDK.BmGame.RGFxMovieUI, BmS
     }
 
     private static BmSDK.Function __fn_OnBackReal;
-    /// <summary>
-    /// Function: OnBackReal
-    /// </summary>
     public unsafe virtual void OnBackReal()
     {
         if (__fn_OnBackReal?.IsValid != true) __fn_OnBackReal = this.FindFunction("OnBackReal", true);
@@ -160,9 +134,6 @@ public partial class RGFxMovieUI_FrontendCredits : BmSDK.BmGame.RGFxMovieUI, BmS
     }
 
     private static BmSDK.FName __name_OnBack;
-    /// <summary>
-    /// Function: OnBack
-    /// </summary>
     public unsafe override void OnBack()
     {
         if (__name_OnBack.Index == 0) __name_OnBack = new("OnBack");
@@ -173,9 +144,6 @@ public partial class RGFxMovieUI_FrontendCredits : BmSDK.BmGame.RGFxMovieUI, BmS
     }
 
     private static BmSDK.FName __name_Init;
-    /// <summary>
-    /// Function: Init
-    /// </summary>
     public unsafe override void Init(BmSDK.Engine.LocalPlayer LocPlay = default)
     {
         if (__name_Init.Index == 0) __name_Init = new("Init");
@@ -186,27 +154,18 @@ public partial class RGFxMovieUI_FrontendCredits : BmSDK.BmGame.RGFxMovieUI, BmS
         return;
     }
 
-    /// <summary>
-    /// ArrayProperty: CreditsSectionOrder
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> CreditsSectionOrder
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 660); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 660); }
     }
 
-    /// <summary>
-    /// BoolProperty: bShown
-    /// </summary>
     public unsafe bool bShown
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 672) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 672); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 672); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDone
-    /// </summary>
     public unsafe bool bDone
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 672) & 2) != 0; }

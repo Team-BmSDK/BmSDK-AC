@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: RB_BodySetup<br/>
-/// (size = 200)
-/// (flags = 134217874)
-/// </summary>
 public partial class RB_BodySetup : BmSDK.Engine.KMeshProps, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,14 +71,11 @@ public partial class RB_BodySetup : BmSDK.Engine.KMeshProps, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// Struct: FKCachedConvexData
+    /// Script mittot of cached pre-cooked physics data for this simplified collision
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FKCachedConvexData
     {
-        /// <summary>
-        /// ArrayProperty: CachedConvexElements
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.RB_BodySetup.FKCachedConvexDataElement> CachedConvexElements
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.RB_BodySetup.FKCachedConvexDataElement>>(Ptr + 0); }; }
@@ -95,14 +84,11 @@ public partial class RB_BodySetup : BmSDK.Engine.KMeshProps, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FKCachedConvexDataElement
+    /// Script mirror of cached pre-cooked physics data for one convex hull
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FKCachedConvexDataElement
     {
-        /// <summary>
-        /// ArrayProperty: ConvexElementData
-        /// </summary>
         public unsafe BmSDK.TArray<byte> ConvexElementData
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<byte>>(Ptr + 0); }; }
@@ -111,7 +97,7 @@ public partial class RB_BodySetup : BmSDK.Engine.KMeshProps, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ByteProperty: SleepFamily
+    /// The set of values used in considering when put this body to sleep.
     /// </summary>
     public unsafe BmSDK.Engine.RB_BodySetup.ESleepFamily SleepFamily
     {
@@ -120,7 +106,7 @@ public partial class RB_BodySetup : BmSDK.Engine.KMeshProps, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// NameProperty: BoneName
+    /// Used in the PhysicsAsset case. Associates this Body with Bone in a skeletal mesh.
     /// </summary>
     public unsafe BmSDK.FName BoneName
     {
@@ -128,9 +114,6 @@ public partial class RB_BodySetup : BmSDK.Engine.KMeshProps, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 116); }
     }
 
-    /// <summary>
-    /// NameProperty: GroupName
-    /// </summary>
     public unsafe BmSDK.FName GroupName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 124); }
@@ -138,7 +121,7 @@ public partial class RB_BodySetup : BmSDK.Engine.KMeshProps, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bFixed
+    /// No dynamics on this body - fixed relative to the world.
     /// </summary>
     public unsafe bool bFixed
     {
@@ -147,7 +130,7 @@ public partial class RB_BodySetup : BmSDK.Engine.KMeshProps, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bNoCollision
+    /// This body will not collide with anything.
     /// </summary>
     public unsafe bool bNoCollision
     {
@@ -155,18 +138,12 @@ public partial class RB_BodySetup : BmSDK.Engine.KMeshProps, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 132); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 132); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPawnCollisionOnly
-    /// </summary>
     public unsafe bool bPawnCollisionOnly
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 132) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 132); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 132); }
     }
 
-    /// <summary>
-    /// BoolProperty: bNoPawnCollision
-    /// </summary>
     public unsafe bool bNoPawnCollision
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 132) & 8) != 0; }
@@ -174,7 +151,7 @@ public partial class RB_BodySetup : BmSDK.Engine.KMeshProps, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bBlockZeroExtent
+    /// When doing line checks against this PhysicsAsset, this body should return hits with zero-extent (ie line) checks.
     /// </summary>
     public unsafe bool bBlockZeroExtent
     {
@@ -183,7 +160,7 @@ public partial class RB_BodySetup : BmSDK.Engine.KMeshProps, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bBlockNonZeroExtent
+    /// When doing line checks against this PhysicsAsset, this body should return hits with non-zero-extent (ie swept-box) checks.
     /// </summary>
     public unsafe bool bBlockNonZeroExtent
     {
@@ -192,7 +169,7 @@ public partial class RB_BodySetup : BmSDK.Engine.KMeshProps, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bEnableContinuousCollisionDetection
+    /// Turn on continuous collision detection for this body. This should avoid it passing through other objects when moving quickly.
     /// </summary>
     public unsafe bool bEnableContinuousCollisionDetection
     {
@@ -200,18 +177,12 @@ public partial class RB_BodySetup : BmSDK.Engine.KMeshProps, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 132); var newMask = value ? (currentMask | 64) : (currentMask & ~64); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 132); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIgnorePhysicsTranslation
-    /// </summary>
     public unsafe bool bIgnorePhysicsTranslation
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 132) & 128) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 132); var newMask = value ? (currentMask | 128) : (currentMask & ~128); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 132); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDisableMinCollisionThickness
-    /// </summary>
     public unsafe bool bDisableMinCollisionThickness
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 132) & 256) != 0; }
@@ -219,7 +190,7 @@ public partial class RB_BodySetup : BmSDK.Engine.KMeshProps, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bAlwaysFullAnimWeight
+    /// If true (and bEnableFullAnimWeightBodies in SkelMeshComp is true), the physics of this bone will always be blended into the skeletal mesh, regardless of what PhysicsWeight of the SkelMeshComp is. This is useful for bones that should always be physics, even when blending physics in and out for hit reactions (eg cloth or pony-tails).
     /// </summary>
     public unsafe bool bAlwaysFullAnimWeight
     {
@@ -228,7 +199,7 @@ public partial class RB_BodySetup : BmSDK.Engine.KMeshProps, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bConsiderForBounds
+    /// Should this BodySetup be considered for the bounding box of the PhysicsAsset (and hence SkeletalMeshComponent). There is a speed improvement from having less BodySetups processed each frame when updating the bounds.
     /// </summary>
     public unsafe bool bConsiderForBounds
     {
@@ -236,9 +207,6 @@ public partial class RB_BodySetup : BmSDK.Engine.KMeshProps, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 132); var newMask = value ? (currentMask | 1024) : (currentMask & ~1024); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 132); }
     }
 
-    /// <summary>
-    /// ObjectProperty: FlapBodySetup
-    /// </summary>
     public unsafe BmSDK.Engine.RFlaps_BodySetup FlapBodySetup
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RFlaps_BodySetup>(Ptr + 136); }
@@ -246,7 +214,7 @@ public partial class RB_BodySetup : BmSDK.Engine.KMeshProps, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: PhysMaterial
+    /// Physical material to use for this body. Encodes information about density, friction etc.
     /// </summary>
     public unsafe BmSDK.Engine.PhysicalMaterial PhysMaterial
     {
@@ -255,7 +223,7 @@ public partial class RB_BodySetup : BmSDK.Engine.KMeshProps, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: MassScale
+    /// The mass of a body is calculated automatically based on the volume of the collision geometry and the density specified by the PhysicalMaterial. This parameters allows you to scale the auto-generated value for this specific body.
     /// </summary>
     public unsafe float MassScale
     {
@@ -264,7 +232,7 @@ public partial class RB_BodySetup : BmSDK.Engine.KMeshProps, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: CollisionGeom
+    /// Cache of physics-engine specific collision shapes at different scales. Physics engines do not normally support per-instance collision shape scaling.
     /// </summary>
     public unsafe BmSDK.TArray<System.IntPtr> CollisionGeom
     {
@@ -273,7 +241,7 @@ public partial class RB_BodySetup : BmSDK.Engine.KMeshProps, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: CollisionGeomScale3D
+    /// Scale factors for each CollisionGeom entry. CollisionGeom.Length == CollisionGeomScale3D.Length.
     /// </summary>
     public unsafe BmSDK.TArray<System.Numerics.Vector3> CollisionGeomScale3D
     {
@@ -282,7 +250,7 @@ public partial class RB_BodySetup : BmSDK.Engine.KMeshProps, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: PreCachedPhysScale
+    /// Scales to pre-cache physics data for this collision at.
     /// </summary>
     public unsafe BmSDK.TArray<System.Numerics.Vector3> PreCachedPhysScale
     {
@@ -291,7 +259,7 @@ public partial class RB_BodySetup : BmSDK.Engine.KMeshProps, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: PreCachedPhysData
+    /// Array of cached convex physics data.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.RB_BodySetup.FKCachedConvexData> PreCachedPhysData
     {
@@ -300,7 +268,7 @@ public partial class RB_BodySetup : BmSDK.Engine.KMeshProps, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: PreCachedPhysDataVersion
+    /// Version of cached physics data.
     /// </summary>
     public unsafe int PreCachedPhysDataVersion
     {
@@ -309,11 +277,17 @@ public partial class RB_BodySetup : BmSDK.Engine.KMeshProps, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: ESleepFamily
+    /// Presets of values used in considering when put this body to sleep.
     /// </summary>
     public enum ESleepFamily : byte
     {
+        /// <summary>
+        /// Engine defaults.
+        /// </summary>
         SF_Normal = 0,
+        /// <summary>
+        /// A family of values with a lower sleep threshold; good for slower pendulum-like physics.
+        /// </summary>
         SF_Sensitive = 1,
         SF_MAX = 2,
     }

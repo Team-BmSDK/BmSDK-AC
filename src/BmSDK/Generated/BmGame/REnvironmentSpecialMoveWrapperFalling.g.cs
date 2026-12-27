@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: REnvironmentSpecialMoveWrapperFalling<br/>
-/// (size = 100)
-/// (flags = 134221970)
-/// </summary>
 public partial class REnvironmentSpecialMoveWrapperFalling : BmSDK.BmGame.REnvironmentSpecialMoveWrapper, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,18 +70,12 @@ public partial class REnvironmentSpecialMoveWrapperFalling : BmSDK.BmGame.REnvir
         where TComponent : class, Framework.IScriptComponent<REnvironmentSpecialMoveWrapperFalling>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// FloatProperty: MinFallSpeed
-    /// </summary>
     public unsafe float MinFallSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 92); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 92); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaxFallSpeed
-    /// </summary>
     public unsafe float MaxFallSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 96); }

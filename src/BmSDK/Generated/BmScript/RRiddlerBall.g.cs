@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RRiddlerBall<br/>
-/// (size = 540)
-/// (flags = 8389138)
-/// </summary>
 public partial class RRiddlerBall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractInterface, BmSDK.BmGame.RMagneticBlastInterface, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RRiddlerBall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_RigidBodyCollision;
-    /// <summary>
-    /// Function: RigidBodyCollision
-    /// </summary>
     public unsafe override void RigidBodyCollision(BmSDK.Engine.PrimitiveComponent HitComponent, BmSDK.Engine.PrimitiveComponent OtherComponent, out BmSDK.Engine.Actor.FCollisionImpactData RigidCollisionData, int ContactIndex, float Speed, int Index0, int Index1)
     {
         if (__name_RigidBodyCollision.Index == 0) __name_RigidBodyCollision = new("RigidBodyCollision");
@@ -99,9 +88,6 @@ public partial class RRiddlerBall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -113,9 +99,6 @@ public partial class RRiddlerBall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_GetMagTargetTangent;
-    /// <summary>
-    /// Function: GetMagTargetTangent
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetMagTargetTangent()
     {
         if (__fn_GetMagTargetTangent?.IsValid != true) __fn_GetMagTargetTangent = this.FindFunction("GetMagTargetTangent", true);
@@ -126,9 +109,6 @@ public partial class RRiddlerBall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_IsSecondaryTarget;
-    /// <summary>
-    /// Function: IsSecondaryTarget
-    /// </summary>
     public unsafe virtual bool IsSecondaryTarget()
     {
         if (__fn_IsSecondaryTarget?.IsValid != true) __fn_IsSecondaryTarget = this.FindFunction("IsSecondaryTarget", true);
@@ -139,9 +119,6 @@ public partial class RRiddlerBall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_IsMagActive;
-    /// <summary>
-    /// Function: IsMagActive
-    /// </summary>
     public unsafe virtual bool IsMagActive()
     {
         if (__fn_IsMagActive?.IsValid != true) __fn_IsMagActive = this.FindFunction("IsMagActive", true);
@@ -152,9 +129,6 @@ public partial class RRiddlerBall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_GetActor;
-    /// <summary>
-    /// Function: GetActor
-    /// </summary>
     public unsafe virtual BmSDK.Engine.Actor GetActor()
     {
         if (__fn_GetActor?.IsValid != true) __fn_GetActor = this.FindFunction("GetActor", true);
@@ -165,9 +139,6 @@ public partial class RRiddlerBall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_GetMagLocation;
-    /// <summary>
-    /// Function: GetMagLocation
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetMagLocation()
     {
         if (__fn_GetMagLocation?.IsValid != true) __fn_GetMagLocation = this.FindFunction("GetMagLocation", true);
@@ -178,9 +149,6 @@ public partial class RRiddlerBall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_SetMagnetStrength;
-    /// <summary>
-    /// Function: SetMagnetStrength
-    /// </summary>
     public unsafe virtual float SetMagnetStrength(BmSDK.BmGame.RMagneticBlastReceiver REC, float MagStr, System.Numerics.Vector3 MagPos, float DeltaTime, bool bInitialImpulse, BmSDK.BmGame.RMagneticSurfaceSMBase Surface)
     {
         if (__fn_SetMagnetStrength?.IsValid != true) __fn_SetMagnetStrength = this.FindFunction("SetMagnetStrength", true);
@@ -197,9 +165,6 @@ public partial class RRiddlerBall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_IsMagnetAllowed;
-    /// <summary>
-    /// Function: IsMagnetAllowed
-    /// </summary>
     public unsafe virtual bool IsMagnetAllowed(BmSDK.BmGame.RMagneticSurfaceSMBase Surface)
     {
         if (__fn_IsMagnetAllowed?.IsValid != true) __fn_IsMagnetAllowed = this.FindFunction("IsMagnetAllowed", true);
@@ -211,9 +176,6 @@ public partial class RRiddlerBall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_ApplyImpulse;
-    /// <summary>
-    /// Function: ApplyImpulse
-    /// </summary>
     public unsafe virtual void ApplyImpulse(System.Numerics.Vector3 ImpulseDir, float ImpulseMag, System.Numerics.Vector3 HitLocation, BmSDK.Engine.Actor.FTraceHitInfo HitInfo = default, BmSDK.Class DamageType = default)
     {
         if (__fn_ApplyImpulse?.IsValid != true) __fn_ApplyImpulse = this.FindFunction("ApplyImpulse", true);
@@ -229,9 +191,6 @@ public partial class RRiddlerBall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_OverridesRun;
-    /// <summary>
-    /// Function: OverridesRun
-    /// </summary>
     public unsafe virtual float OverridesRun(BmSDK.BmGame.RPlayerController PC)
     {
         if (__fn_OverridesRun?.IsValid != true) __fn_OverridesRun = this.FindFunction("OverridesRun", true);
@@ -243,9 +202,6 @@ public partial class RRiddlerBall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_UsesAttackButton;
-    /// <summary>
-    /// Function: UsesAttackButton
-    /// </summary>
     public unsafe virtual bool UsesAttackButton()
     {
         if (__fn_UsesAttackButton?.IsValid != true) __fn_UsesAttackButton = this.FindFunction("UsesAttackButton", true);
@@ -256,9 +212,6 @@ public partial class RRiddlerBall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_CanReachItem;
-    /// <summary>
-    /// Function: CanReachItem
-    /// </summary>
     public unsafe virtual bool CanReachItem(BmSDK.Engine.Pawn CheckingPawn)
     {
         if (__fn_CanReachItem?.IsValid != true) __fn_CanReachItem = this.FindFunction("CanReachItem", true);
@@ -270,9 +223,6 @@ public partial class RRiddlerBall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_GetLocationOffset;
-    /// <summary>
-    /// Function: GetLocationOffset
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetLocationOffset()
     {
         if (__fn_GetLocationOffset?.IsValid != true) __fn_GetLocationOffset = this.FindFunction("GetLocationOffset", true);
@@ -283,9 +233,6 @@ public partial class RRiddlerBall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_CanUseInCinematicMode;
-    /// <summary>
-    /// Function: CanUseInCinematicMode
-    /// </summary>
     public unsafe virtual bool CanUseInCinematicMode()
     {
         if (__fn_CanUseInCinematicMode?.IsValid != true) __fn_CanUseInCinematicMode = this.FindFunction("CanUseInCinematicMode", true);
@@ -296,9 +243,6 @@ public partial class RRiddlerBall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_Interact;
-    /// <summary>
-    /// Function: Interact
-    /// </summary>
     public unsafe virtual void Interact(BmSDK.BmGame.RPlayerController PC)
     {
         if (__fn_Interact?.IsValid != true) __fn_Interact = this.FindFunction("Interact", true);
@@ -310,9 +254,6 @@ public partial class RRiddlerBall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_MustBeCrouched;
-    /// <summary>
-    /// Function: MustBeCrouched
-    /// </summary>
     public unsafe virtual bool MustBeCrouched()
     {
         if (__fn_MustBeCrouched?.IsValid != true) __fn_MustBeCrouched = this.FindFunction("MustBeCrouched", true);
@@ -323,9 +264,6 @@ public partial class RRiddlerBall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_IsCounterButton;
-    /// <summary>
-    /// Function: IsCounterButton
-    /// </summary>
     public unsafe virtual bool IsCounterButton()
     {
         if (__fn_IsCounterButton?.IsValid != true) __fn_IsCounterButton = this.FindFunction("IsCounterButton", true);
@@ -336,9 +274,6 @@ public partial class RRiddlerBall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_EitherButtonAllowed;
-    /// <summary>
-    /// Function: EitherButtonAllowed
-    /// </summary>
     public unsafe virtual bool EitherButtonAllowed()
     {
         if (__fn_EitherButtonAllowed?.IsValid != true) __fn_EitherButtonAllowed = this.FindFunction("EitherButtonAllowed", true);
@@ -349,9 +284,6 @@ public partial class RRiddlerBall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_IsButtonPrompt;
-    /// <summary>
-    /// Function: IsButtonPrompt
-    /// </summary>
     public unsafe virtual bool IsButtonPrompt()
     {
         if (__fn_IsButtonPrompt?.IsValid != true) __fn_IsButtonPrompt = this.FindFunction("IsButtonPrompt", true);
@@ -362,9 +294,6 @@ public partial class RRiddlerBall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_IsActive;
-    /// <summary>
-    /// Function: IsActive
-    /// </summary>
     public unsafe virtual bool IsActive(BmSDK.BmGame.RPlayerController PC)
     {
         if (__fn_IsActive?.IsValid != true) __fn_IsActive = this.FindFunction("IsActive", true);
@@ -376,9 +305,6 @@ public partial class RRiddlerBall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_GetPriority;
-    /// <summary>
-    /// Function: GetPriority
-    /// </summary>
     public unsafe virtual float GetPriority()
     {
         if (__fn_GetPriority?.IsValid != true) __fn_GetPriority = this.FindFunction("GetPriority", true);
@@ -389,9 +315,6 @@ public partial class RRiddlerBall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_GetFOVDegrees;
-    /// <summary>
-    /// Function: GetFOVDegrees
-    /// </summary>
     public unsafe virtual float GetFOVDegrees()
     {
         if (__fn_GetFOVDegrees?.IsValid != true) __fn_GetFOVDegrees = this.FindFunction("GetFOVDegrees", true);
@@ -402,9 +325,6 @@ public partial class RRiddlerBall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_GetHeightRange;
-    /// <summary>
-    /// Function: GetHeightRange
-    /// </summary>
     public unsafe virtual float GetHeightRange()
     {
         if (__fn_GetHeightRange?.IsValid != true) __fn_GetHeightRange = this.FindFunction("GetHeightRange", true);
@@ -415,9 +335,6 @@ public partial class RRiddlerBall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_GetUpperPrompt;
-    /// <summary>
-    /// Function: GetUpperPrompt
-    /// </summary>
     public unsafe virtual BmSDK.FString GetUpperPrompt()
     {
         if (__fn_GetUpperPrompt?.IsValid != true) __fn_GetUpperPrompt = this.FindFunction("GetUpperPrompt", true);
@@ -428,9 +345,6 @@ public partial class RRiddlerBall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_GetRange;
-    /// <summary>
-    /// Function: GetRange
-    /// </summary>
     public unsafe virtual float GetRange()
     {
         if (__fn_GetRange?.IsValid != true) __fn_GetRange = this.FindFunction("GetRange", true);
@@ -441,9 +355,6 @@ public partial class RRiddlerBall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_GetPrompt;
-    /// <summary>
-    /// Function: GetPrompt
-    /// </summary>
     public unsafe virtual BmSDK.FString GetPrompt(BmSDK.Engine.PlayerController PC)
     {
         if (__fn_GetPrompt?.IsValid != true) __fn_GetPrompt = this.FindFunction("GetPrompt", true);
@@ -455,9 +366,6 @@ public partial class RRiddlerBall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_OnInteract;
-    /// <summary>
-    /// Function: OnInteract
-    /// </summary>
     public unsafe virtual void OnInteract(BmSDK.BmGame.RPlayerController PC)
     {
         if (__fn_OnInteract?.IsValid != true) __fn_OnInteract = this.FindFunction("OnInteract", true);
@@ -469,9 +377,6 @@ public partial class RRiddlerBall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_AttachPickup;
-    /// <summary>
-    /// Function: AttachPickup
-    /// </summary>
     public unsafe virtual void AttachPickup()
     {
         if (__fn_AttachPickup?.IsValid != true) __fn_AttachPickup = this.FindFunction("AttachPickup", true);
@@ -482,9 +387,6 @@ public partial class RRiddlerBall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -494,222 +396,147 @@ public partial class RRiddlerBall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
         return;
     }
 
-    /// <summary>
-    /// ComponentProperty: SkeletalMeshComponent
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMeshComponent SkeletalMeshComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMeshComponent>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// ObjectProperty: InteractableVolume
-    /// </summary>
     public unsafe BmSDK.Engine.TriggerVolume InteractableVolume
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.TriggerVolume>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Pickup
-    /// </summary>
     public unsafe BmSDK.BmGame.RPickup_Riddler Pickup
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPickup_Riddler>(Ptr + 436); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 436); }
     }
 
-    /// <summary>
-    /// StructProperty: PickupRelativeOffset
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 PickupRelativeOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 440);
 
-    /// <summary>
-    /// BoolProperty: bUsed
-    /// </summary>
     public unsafe bool bUsed
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 452) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 452); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 452); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAllowInCineMode
-    /// </summary>
     public unsafe bool bAllowInCineMode
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 452) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 452); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 452); }
     }
 
-    /// <summary>
-    /// BoolProperty: bOnlyReactToMagneticSurface
-    /// </summary>
     public unsafe bool bOnlyReactToMagneticSurface
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 452) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 452); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 452); }
     }
 
-    /// <summary>
-    /// BoolProperty: bApplyDampening
-    /// </summary>
     public unsafe bool bApplyDampening
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 452) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 452); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 452); }
     }
 
-    /// <summary>
-    /// StrProperty: Prompt
-    /// </summary>
     public unsafe BmSDK.FString Prompt
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 456); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 456); }
     }
 
-    /// <summary>
-    /// FloatProperty: Range
-    /// </summary>
     public unsafe float Range
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 468); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 468); }
     }
 
-    /// <summary>
-    /// FloatProperty: HeightRange
-    /// </summary>
     public unsafe float HeightRange
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 472); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 472); }
     }
 
-    /// <summary>
-    /// FloatProperty: InteractPriorityDistance
-    /// </summary>
     public unsafe float InteractPriorityDistance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 476); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 476); }
     }
 
-    /// <summary>
-    /// FloatProperty: OverridesRunVal
-    /// </summary>
     public unsafe float OverridesRunVal
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 480); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 480); }
     }
 
-    /// <summary>
-    /// ObjectProperty: InteractMove
-    /// </summary>
     public unsafe BmSDK.BmGame.RSpecialMoveConfig InteractMove
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSpecialMoveConfig>(Ptr + 484); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 484); }
     }
 
-    /// <summary>
-    /// ObjectProperty: InteractMoveReference
-    /// </summary>
     public unsafe BmSDK.Engine.Actor InteractMoveReference
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 488); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 488); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaxAcceleration
-    /// </summary>
     public unsafe float MaxAcceleration
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 492); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 492); }
     }
 
-    /// <summary>
-    /// FloatProperty: MinMagStrength
-    /// </summary>
     public unsafe float MinMagStrength
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 496); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 496); }
     }
 
-    /// <summary>
-    /// FloatProperty: MassFactor
-    /// </summary>
     public unsafe float MassFactor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 500); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 500); }
     }
 
-    /// <summary>
-    /// FloatProperty: OverrideAttractImpulse
-    /// </summary>
     public unsafe float OverrideAttractImpulse
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 504); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 504); }
     }
 
-    /// <summary>
-    /// FloatProperty: OverrideRepelImpulse
-    /// </summary>
     public unsafe float OverrideRepelImpulse
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 508); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 508); }
     }
 
-    /// <summary>
-    /// FloatProperty: OverrideAttractForce
-    /// </summary>
     public unsafe float OverrideAttractForce
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 512); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 512); }
     }
 
-    /// <summary>
-    /// FloatProperty: OverrideRepelForce
-    /// </summary>
     public unsafe float OverrideRepelForce
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 516); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 516); }
     }
 
-    /// <summary>
-    /// ObjectProperty: OverrideImpulseVolume
-    /// </summary>
     public unsafe BmSDK.BmGame.RMagneticBlastVolume OverrideImpulseVolume
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RMagneticBlastVolume>(Ptr + 520); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 520); }
     }
 
-    /// <summary>
-    /// ComponentProperty: DeathPart
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystemComponent DeathPart
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystemComponent>(Ptr + 524); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 524); }
     }
 
-    /// <summary>
-    /// ArrayProperty: MagnetAllowList
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RMagneticSurfaceSMBase> MagnetAllowList
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RMagneticSurfaceSMBase>>(Ptr + 528); }

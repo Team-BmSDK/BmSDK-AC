@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionCustom<br/>
-/// (size = 132)
-/// (flags = 134226066)
-/// </summary>
 public partial class MaterialExpressionCustom : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,60 +70,39 @@ public partial class MaterialExpressionCustom : BmSDK.Engine.MaterialExpression,
         where TComponent : class, Framework.IScriptComponent<MaterialExpressionCustom>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StrProperty: Code
-    /// </summary>
     public unsafe BmSDK.FString Code
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 92); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 92); }
     }
 
-    /// <summary>
-    /// ByteProperty: OutputType
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialExpressionCustom.ECustomMaterialOutputType OutputType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialExpressionCustom.ECustomMaterialOutputType>(Ptr + 104); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 104); }
     }
 
-    /// <summary>
-    /// StrProperty: Description
-    /// </summary>
     public unsafe BmSDK.FString Description
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 108); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 108); }
     }
 
-    /// <summary>
-    /// ArrayProperty: Inputs
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.MaterialExpressionCustom.FCustomInput> Inputs
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.MaterialExpressionCustom.FCustomInput>>(Ptr + 120); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 120); }
     }
 
-    /// <summary>
-    /// Struct: FCustomInput
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 40)]
     public partial record struct FCustomInput
     {
-        /// <summary>
-        /// StrProperty: InputName
-        /// </summary>
         public unsafe BmSDK.FString InputName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: Input
-        /// </summary>
         public unsafe BmSDK.Engine.MaterialExpression.FExpressionInput Input
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 12); }; }
@@ -139,9 +110,6 @@ public partial class MaterialExpressionCustom : BmSDK.Engine.MaterialExpression,
         }
     }
 
-    /// <summary>
-    /// Enum: ECustomMaterialOutputType
-    /// </summary>
     public enum ECustomMaterialOutputType : byte
     {
         CMOT_Float1 = 0,

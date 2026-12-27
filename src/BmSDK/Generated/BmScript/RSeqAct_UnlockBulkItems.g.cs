@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSeqAct_UnlockBulkItems<br/>
-/// (size = 276)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_UnlockBulkItems : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_UnlockBulkItems : BmSDK.Engine.SequenceAction, BmSD
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -91,54 +80,36 @@ public partial class RSeqAct_UnlockBulkItems : BmSDK.Engine.SequenceAction, BmSD
         return;
     }
 
-    /// <summary>
-    /// StrProperty: BulkUnlockTitle
-    /// </summary>
     public unsafe BmSDK.FString BulkUnlockTitle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// StrProperty: BulkUnlockDesc
-    /// </summary>
     public unsafe BmSDK.FString BulkUnlockDesc
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 216); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 216); }
     }
 
-    /// <summary>
-    /// ArrayProperty: Characters
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RPersistentData.EBioCharacter> Characters
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RPersistentData.EBioCharacter>>(Ptr + 228); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 228); }
     }
 
-    /// <summary>
-    /// ArrayProperty: Trophys
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RPersistentData.ECharacterViewer> Trophys
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RPersistentData.ECharacterViewer>>(Ptr + 240); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 240); }
     }
 
-    /// <summary>
-    /// ArrayProperty: GalleryIds
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RPersistentData.EConceptArt> GalleryIds
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RPersistentData.EConceptArt>>(Ptr + 252); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 252); }
     }
 
-    /// <summary>
-    /// ArrayProperty: Tapes
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RPersistentData.ETapeCharacter> Tapes
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RPersistentData.ETapeCharacter>>(Ptr + 264); }

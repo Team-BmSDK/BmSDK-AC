@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RPawnVillainGunPredLite<br/>
-/// (size = 3612)
-/// (flags = 10485814)
-/// </summary>
 public partial class RPawnVillainGunPredLite : BmSDK.BmGame.RPawnVillainGunPredBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPawnVillainGunPredLite : BmSDK.BmGame.RPawnVillainGunPredB
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_CreateLitePredPanicWeaponConfig;
-    /// <summary>
-    /// Function: CreateLitePredPanicWeaponConfig
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RWeaponConfig CreateLitePredPanicWeaponConfig(BmSDK.GameObject NewOwner, BmSDK.Engine.AnimSet AnimSet1, BmSDK.Engine.AnimSet AnimSet2, BmSDK.Engine.AnimSet AnimSet3, BmSDK.Engine.AnimSet AnimSet4, BmSDK.Engine.AnimSet TurnAnimSet2)
     {
         if (__fn_CreateLitePredPanicWeaponConfig?.IsValid != true) __fn_CreateLitePredPanicWeaponConfig = this.FindFunction("CreateLitePredPanicWeaponConfig", true);
@@ -98,9 +87,6 @@ public partial class RPawnVillainGunPredLite : BmSDK.BmGame.RPawnVillainGunPredB
     }
 
     private static BmSDK.FName __name_CreateWeapon;
-    /// <summary>
-    /// Function: CreateWeapon
-    /// </summary>
     public unsafe override BmSDK.BmGame.RBMWeapon CreateWeapon()
     {
         if (__name_CreateWeapon.Index == 0) __name_CreateWeapon = new("CreateWeapon");

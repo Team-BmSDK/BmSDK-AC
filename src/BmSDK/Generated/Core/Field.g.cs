@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK;
 
 /// <summary>
-/// ABSTRACT Class: Field<br/>
-/// (size = 48)
-/// (flags = 268435585)
+/// Base class of UnrealScript language objects.
 /// </summary>
 public partial class Field : BmSDK.GameObject, BmSDK.IGameObject
 {

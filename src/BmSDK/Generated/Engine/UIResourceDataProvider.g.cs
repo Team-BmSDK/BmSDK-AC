@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: UIResourceDataProvider<br/>
-/// (size = 76)
-/// (flags = 27)
+/// Base class for data providers which provide data for static game resources.
 /// </summary>
 public partial class UIResourceDataProvider : BmSDK.Engine.UIPropertyDataProvider, BmSDK.IGameObject
 {

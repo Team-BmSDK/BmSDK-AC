@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAEC_Attack<br/>
-/// (size = 500)
-/// (flags = 8388626)
-/// </summary>
 public partial class RAEC_Attack : BmSDK.BmGame.RAEC_Attack_Base, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RAEC_Attack : BmSDK.BmGame.RAEC_Attack_Base, BmSDK.IGameObj
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_PlayExclaim;
-    /// <summary>
-    /// Function: PlayExclaim
-    /// </summary>
     public unsafe virtual void PlayExclaim(System.Numerics.Vector3 EventCentre)
     {
         if (__fn_PlayExclaim?.IsValid != true) __fn_PlayExclaim = this.FindFunction("PlayExclaim", true);
@@ -93,9 +82,6 @@ public partial class RAEC_Attack : BmSDK.BmGame.RAEC_Attack_Base, BmSDK.IGameObj
     }
 
     private static BmSDK.FName __name_CreateSmokeAEC;
-    /// <summary>
-    /// Function: CreateSmokeAEC
-    /// </summary>
     public unsafe override BmSDK.BmGame.RAEC_Attack_Smoke CreateSmokeAEC(BmSDK.BmGame.RSmokeScreen NewSmokeScreen)
     {
         if (__name_CreateSmokeAEC.Index == 0) __name_CreateSmokeAEC = new("CreateSmokeAEC");
@@ -107,9 +93,6 @@ public partial class RAEC_Attack : BmSDK.BmGame.RAEC_Attack_Base, BmSDK.IGameObj
     }
 
     private static BmSDK.FName __name_PlayerDead;
-    /// <summary>
-    /// Function: PlayerDead
-    /// </summary>
     public unsafe override void PlayerDead()
     {
         if (__name_PlayerDead.Index == 0) __name_PlayerDead = new("PlayerDead");
@@ -120,9 +103,6 @@ public partial class RAEC_Attack : BmSDK.BmGame.RAEC_Attack_Base, BmSDK.IGameObj
     }
 
     private static BmSDK.FName __name_BatmanVantageEscape;
-    /// <summary>
-    /// Function: BatmanVantageEscape
-    /// </summary>
     public unsafe override void BatmanVantageEscape()
     {
         if (__name_BatmanVantageEscape.Index == 0) __name_BatmanVantageEscape = new("BatmanVantageEscape");
@@ -133,9 +113,6 @@ public partial class RAEC_Attack : BmSDK.BmGame.RAEC_Attack_Base, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_UnregisterSniperAEC;
-    /// <summary>
-    /// Function: UnregisterSniperAEC
-    /// </summary>
     public unsafe virtual void UnregisterSniperAEC(BmSDK.BmGame.RAEC_Search_Sub_Sniper ExSniperAEC)
     {
         if (__fn_UnregisterSniperAEC?.IsValid != true) __fn_UnregisterSniperAEC = this.FindFunction("UnregisterSniperAEC", true);
@@ -147,9 +124,6 @@ public partial class RAEC_Attack : BmSDK.BmGame.RAEC_Attack_Base, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_RegisterSniperAEC;
-    /// <summary>
-    /// Function: RegisterSniperAEC
-    /// </summary>
     public unsafe virtual void RegisterSniperAEC(BmSDK.BmGame.RAEC_Search_Sub_Sniper NewSniperAEC)
     {
         if (__fn_RegisterSniperAEC?.IsValid != true) __fn_RegisterSniperAEC = this.FindFunction("RegisterSniperAEC", true);
@@ -161,9 +135,6 @@ public partial class RAEC_Attack : BmSDK.BmGame.RAEC_Attack_Base, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_ThugsAttacking;
-    /// <summary>
-    /// Function: ThugsAttacking
-    /// </summary>
     public unsafe virtual bool ThugsAttacking()
     {
         if (__fn_ThugsAttacking?.IsValid != true) __fn_ThugsAttacking = this.FindFunction("ThugsAttacking", true);
@@ -174,9 +145,6 @@ public partial class RAEC_Attack : BmSDK.BmGame.RAEC_Attack_Base, BmSDK.IGameObj
     }
 
     private static BmSDK.FName __name_AreAttackersActive;
-    /// <summary>
-    /// Function: AreAttackersActive
-    /// </summary>
     public unsafe override BmSDK.BmGame.RGameRI.EPredAttackState AreAttackersActive()
     {
         if (__name_AreAttackersActive.Index == 0) __name_AreAttackersActive = new("AreAttackersActive");
@@ -187,9 +155,6 @@ public partial class RAEC_Attack : BmSDK.BmGame.RAEC_Attack_Base, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_AttackEventFinished;
-    /// <summary>
-    /// Function: AttackEventFinished
-    /// </summary>
     public unsafe virtual void AttackEventFinished()
     {
         if (__fn_AttackEventFinished?.IsValid != true) __fn_AttackEventFinished = this.FindFunction("AttackEventFinished", true);
@@ -200,9 +165,6 @@ public partial class RAEC_Attack : BmSDK.BmGame.RAEC_Attack_Base, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_PrepChase;
-    /// <summary>
-    /// Function: PrepChase
-    /// </summary>
     public unsafe virtual void PrepChase()
     {
         if (__fn_PrepChase?.IsValid != true) __fn_PrepChase = this.FindFunction("PrepChase", true);
@@ -213,9 +175,6 @@ public partial class RAEC_Attack : BmSDK.BmGame.RAEC_Attack_Base, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_SpecialBarkAvailable;
-    /// <summary>
-    /// Function: SpecialBarkAvailable
-    /// </summary>
     public unsafe virtual void SpecialBarkAvailable(BmSDK.BmGame.RBMAIController.BarkType TypeOfSpecialBark)
     {
         if (__fn_SpecialBarkAvailable?.IsValid != true) __fn_SpecialBarkAvailable = this.FindFunction("SpecialBarkAvailable", true);
@@ -227,9 +186,6 @@ public partial class RAEC_Attack : BmSDK.BmGame.RAEC_Attack_Base, BmSDK.IGameObj
     }
 
     private static BmSDK.FName __name_SpecialMoveEndNotify;
-    /// <summary>
-    /// Function: SpecialMoveEndNotify
-    /// </summary>
     public unsafe override void SpecialMoveEndNotify(System.Numerics.Vector3 NotifyLoc)
     {
         if (__name_SpecialMoveEndNotify.Index == 0) __name_SpecialMoveEndNotify = new("SpecialMoveEndNotify");
@@ -241,9 +197,6 @@ public partial class RAEC_Attack : BmSDK.BmGame.RAEC_Attack_Base, BmSDK.IGameObj
     }
 
     private static BmSDK.FName __name_HandleGadgetImpactNoise;
-    /// <summary>
-    /// Function: HandleGadgetImpactNoise
-    /// </summary>
     public unsafe override bool HandleGadgetImpactNoise(System.Numerics.Vector3 HitLoc, System.Numerics.Vector3 ThrownFromPos, float ReactRange)
     {
         if (__name_HandleGadgetImpactNoise.Index == 0) __name_HandleGadgetImpactNoise = new("HandleGadgetImpactNoise");
@@ -257,9 +210,6 @@ public partial class RAEC_Attack : BmSDK.BmGame.RAEC_Attack_Base, BmSDK.IGameObj
     }
 
     private static BmSDK.FName __name_ThugEscapedTakedown;
-    /// <summary>
-    /// Function: ThugEscapedTakedown
-    /// </summary>
     public unsafe override void ThugEscapedTakedown(BmSDK.BmGame.RBMAIController NewMember)
     {
         if (__name_ThugEscapedTakedown.Index == 0) __name_ThugEscapedTakedown = new("ThugEscapedTakedown");
@@ -271,9 +221,6 @@ public partial class RAEC_Attack : BmSDK.BmGame.RAEC_Attack_Base, BmSDK.IGameObj
     }
 
     private static BmSDK.FName __name_AddAttacker;
-    /// <summary>
-    /// Function: AddAttacker
-    /// </summary>
     public unsafe override void AddAttacker(BmSDK.BmGame.RBMAIController NewMember, bool bPlaySpottedLine = default)
     {
         if (__name_AddAttacker.Index == 0) __name_AddAttacker = new("AddAttacker");
@@ -286,9 +233,6 @@ public partial class RAEC_Attack : BmSDK.BmGame.RAEC_Attack_Base, BmSDK.IGameObj
     }
 
     private static BmSDK.FName __name_ThugSawPlayer;
-    /// <summary>
-    /// Function: ThugSawPlayer
-    /// </summary>
     public unsafe override void ThugSawPlayer(BmSDK.BmGame.RBMAIController NewMember)
     {
         if (__name_ThugSawPlayer.Index == 0) __name_ThugSawPlayer = new("ThugSawPlayer");
@@ -300,9 +244,6 @@ public partial class RAEC_Attack : BmSDK.BmGame.RAEC_Attack_Base, BmSDK.IGameObj
     }
 
     private static BmSDK.FName __name_ForceNearbyAttackLook;
-    /// <summary>
-    /// Function: ForceNearbyAttackLook
-    /// </summary>
     public unsafe override void ForceNearbyAttackLook()
     {
         if (__name_ForceNearbyAttackLook.Index == 0) __name_ForceNearbyAttackLook = new("ForceNearbyAttackLook");
@@ -313,9 +254,6 @@ public partial class RAEC_Attack : BmSDK.BmGame.RAEC_Attack_Base, BmSDK.IGameObj
     }
 
     private static BmSDK.FName __name_ForceStartAttack;
-    /// <summary>
-    /// Function: ForceStartAttack
-    /// </summary>
     public unsafe override void ForceStartAttack(bool bForceRestart = default)
     {
         if (__name_ForceStartAttack.Index == 0) __name_ForceStartAttack = new("ForceStartAttack");
@@ -327,9 +265,6 @@ public partial class RAEC_Attack : BmSDK.BmGame.RAEC_Attack_Base, BmSDK.IGameObj
     }
 
     private static BmSDK.FName __name_IndirectAlertTriggered;
-    /// <summary>
-    /// Function: IndirectAlertTriggered
-    /// </summary>
     public unsafe override void IndirectAlertTriggered(System.Numerics.Vector3 AlertLoc)
     {
         if (__name_IndirectAlertTriggered.Index == 0) __name_IndirectAlertTriggered = new("IndirectAlertTriggered");
@@ -341,9 +276,6 @@ public partial class RAEC_Attack : BmSDK.BmGame.RAEC_Attack_Base, BmSDK.IGameObj
     }
 
     private static BmSDK.FName __name_RemoveChild;
-    /// <summary>
-    /// Function: RemoveChild
-    /// </summary>
     public unsafe override void RemoveChild(BmSDK.BmGame.RAlertEventCoordinatorBase RemAEC)
     {
         if (__name_RemoveChild.Index == 0) __name_RemoveChild = new("RemoveChild");
@@ -355,9 +287,6 @@ public partial class RAEC_Attack : BmSDK.BmGame.RAEC_Attack_Base, BmSDK.IGameObj
     }
 
     private static BmSDK.FName __name_VillainStolen;
-    /// <summary>
-    /// Function: VillainStolen
-    /// </summary>
     public unsafe override void VillainStolen(BmSDK.BmGame.RBMAIController Stolen)
     {
         if (__name_VillainStolen.Index == 0) __name_VillainStolen = new("VillainStolen");
@@ -369,9 +298,6 @@ public partial class RAEC_Attack : BmSDK.BmGame.RAEC_Attack_Base, BmSDK.IGameObj
     }
 
     private static BmSDK.FName __name_TargetPlayerUpdated;
-    /// <summary>
-    /// Function: TargetPlayerUpdated
-    /// </summary>
     public unsafe override void TargetPlayerUpdated()
     {
         if (__name_TargetPlayerUpdated.Index == 0) __name_TargetPlayerUpdated = new("TargetPlayerUpdated");
@@ -382,9 +308,6 @@ public partial class RAEC_Attack : BmSDK.BmGame.RAEC_Attack_Base, BmSDK.IGameObj
     }
 
     private static BmSDK.FName __name_CreateChildren;
-    /// <summary>
-    /// Function: CreateChildren
-    /// </summary>
     public unsafe override void CreateChildren()
     {
         if (__name_CreateChildren.Index == 0) __name_CreateChildren = new("CreateChildren");
@@ -394,72 +317,48 @@ public partial class RAEC_Attack : BmSDK.BmGame.RAEC_Attack_Base, BmSDK.IGameObj
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: PrimaryAttackChild
-    /// </summary>
     public unsafe BmSDK.BmGame.RAEC_Attack_Converge PrimaryAttackChild
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAEC_Attack_Converge>(Ptr + 468); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 468); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ChaseChild
-    /// </summary>
     public unsafe BmSDK.BmGame.RAEC_Attack_Chase ChaseChild
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAEC_Attack_Chase>(Ptr + 472); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 472); }
     }
 
-    /// <summary>
-    /// ObjectProperty: GargChild
-    /// </summary>
     public unsafe BmSDK.BmGame.RAEC_Attack_CheckGarg GargChild
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAEC_Attack_CheckGarg>(Ptr + 476); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 476); }
     }
 
-    /// <summary>
-    /// ObjectProperty: StartleChild
-    /// </summary>
     public unsafe BmSDK.BmGame.RAEC_Attack_Startle StartleChild
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAEC_Attack_Startle>(Ptr + 480); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 480); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSpottedThisConverge
-    /// </summary>
     public unsafe bool bSpottedThisConverge
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 484); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAttackStarted
-    /// </summary>
     public unsafe bool bAttackStarted
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 484); }
     }
 
-    /// <summary>
-    /// BoolProperty: bVantageEscapePlayed
-    /// </summary>
     public unsafe bool bVantageEscapePlayed
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 484); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ActiveSnipers
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RAEC_Search_Sub_Sniper> ActiveSnipers
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RAEC_Search_Sub_Sniper>>(Ptr + 488); }

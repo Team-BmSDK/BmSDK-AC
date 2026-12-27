@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: PhysicsAsset<br/>
-/// (size = 180)
-/// (flags = 136315026)
-/// </summary>
 public partial class PhysicsAsset : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class PhysicsAsset : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ObjectProperty: DefaultSkelMesh
+    /// Default skeletal mesh to use when previewing this PhysicsAsset etc. Is the one that was used as the basis for creating this Asset.
     /// </summary>
     public unsafe BmSDK.Engine.SkeletalMesh DefaultSkelMesh
     {
@@ -87,18 +79,12 @@ public partial class PhysicsAsset : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// ObjectProperty: DefaultExtraSkelMesh
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMesh DefaultExtraSkelMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMesh>(Ptr + 48); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 48); }
     }
 
-    /// <summary>
-    /// ArrayProperty: DefaultExtraSkelMeshes
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.SkeletalMesh> DefaultExtraSkelMeshes
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.SkeletalMesh>>(Ptr + 52); }
@@ -106,7 +92,7 @@ public partial class PhysicsAsset : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: BodySetup
+    /// Array of RB_BodySetup objects. Stores information about collision shape etc. for each body. Does not include body position - those are taken from mesh.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.RB_BodySetup> BodySetup
     {
@@ -115,13 +101,13 @@ public partial class PhysicsAsset : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: BodySetupIndexMap
+    /// This caches the BodySetup Index by BodyName to speed up FindBodyIndex
     /// </summary>
     public unsafe ref BmSDK.GameObject.FMap_Mirror BodySetupIndexMap
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FMap_Mirror>(Ptr + 76);
 
     /// <summary>
-    /// ArrayProperty: BoundsBodies
+    /// Index of bodies that are marked bConsiderForBounds
     /// </summary>
     public unsafe BmSDK.TArray<int> BoundsBodies
     {
@@ -129,9 +115,6 @@ public partial class PhysicsAsset : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 136); }
     }
 
-    /// <summary>
-    /// ArrayProperty: Bounds
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.GameObject.FSimpleBox> Bounds
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.GameObject.FSimpleBox>>(Ptr + 148); }
@@ -139,7 +122,8 @@ public partial class PhysicsAsset : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: ConstraintSetup
+    /// Array of RB_ConstraintSetup objects.
+    /// <br/>Stores information about a joint between two bodies, such as position relative to each body, joint limits etc.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.RB_ConstraintSetup> ConstraintSetup
     {
@@ -148,7 +132,7 @@ public partial class PhysicsAsset : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: DefaultInstance
+    /// Default per-instance paramters for this PhysicsAsset.
     /// </summary>
     public unsafe BmSDK.Engine.PhysicsAssetInstance DefaultInstance
     {
@@ -156,9 +140,6 @@ public partial class PhysicsAsset : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 172); }
     }
 
-    /// <summary>
-    /// ObjectProperty: FlapsAsset
-    /// </summary>
     public unsafe BmSDK.Engine.RFlapsAsset FlapsAsset
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RFlapsAsset>(Ptr + 176); }

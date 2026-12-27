@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMAIAction_BaseMove<br/>
-/// (size = 580)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMAIAction_BaseMove : BmSDK.BmGame.RBMAIAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMAIAction_BaseMove : BmSDK.BmGame.RBMAIAction, BmSDK.IGam
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetPathDir;
-    /// <summary>
-    /// Function: GetPathDir
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetPathDir()
     {
         if (__fn_GetPathDir?.IsValid != true) __fn_GetPathDir = this.FindFunction("GetPathDir", true);
@@ -92,9 +81,6 @@ public partial class RBMAIAction_BaseMove : BmSDK.BmGame.RBMAIAction, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_GetPathLength;
-    /// <summary>
-    /// Function: GetPathLength
-    /// </summary>
     public unsafe virtual float GetPathLength()
     {
         if (__fn_GetPathLength?.IsValid != true) __fn_GetPathLength = this.FindFunction("GetPathLength", true);
@@ -105,9 +91,6 @@ public partial class RBMAIAction_BaseMove : BmSDK.BmGame.RBMAIAction, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_HasPath;
-    /// <summary>
-    /// Function: HasPath
-    /// </summary>
     public unsafe virtual bool HasPath()
     {
         if (__fn_HasPath?.IsValid != true) __fn_HasPath = this.FindFunction("HasPath", true);
@@ -118,9 +101,6 @@ public partial class RBMAIAction_BaseMove : BmSDK.BmGame.RBMAIAction, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_PathReachedEdge;
-    /// <summary>
-    /// Function: PathReachedEdge
-    /// </summary>
     public unsafe virtual void PathReachedEdge(BmSDK.BmGame.RNavigationHandle NotifyHandle, int EdgeID)
     {
         if (__fn_PathReachedEdge?.IsValid != true) __fn_PathReachedEdge = this.FindFunction("PathReachedEdge", true);
@@ -133,9 +113,6 @@ public partial class RBMAIAction_BaseMove : BmSDK.BmGame.RBMAIAction, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_PathFound;
-    /// <summary>
-    /// Function: PathFound
-    /// </summary>
     public unsafe virtual void PathFound(BmSDK.BmGame.RNavigationHandle NotifyHandle)
     {
         if (__name_PathFound.Index == 0) __name_PathFound = new("PathFound");
@@ -147,9 +124,6 @@ public partial class RBMAIAction_BaseMove : BmSDK.BmGame.RBMAIAction, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_Cleanup;
-    /// <summary>
-    /// Function: Cleanup
-    /// </summary>
     public unsafe override void Cleanup()
     {
         if (__name_Cleanup.Index == 0) __name_Cleanup = new("Cleanup");
@@ -160,9 +134,6 @@ public partial class RBMAIAction_BaseMove : BmSDK.BmGame.RBMAIAction, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_BuildHandle;
-    /// <summary>
-    /// Function: BuildHandle
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RNavigationHandle BuildHandle()
     {
         if (__name_BuildHandle.Index == 0) __name_BuildHandle = new("BuildHandle");
@@ -173,9 +144,6 @@ public partial class RBMAIAction_BaseMove : BmSDK.BmGame.RBMAIAction, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_GetNavHandle;
-    /// <summary>
-    /// Function: GetNavHandle
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RNavigationHandle GetNavHandle(bool bFullSmooth = default)
     {
         if (__fn_GetNavHandle?.IsValid != true) __fn_GetNavHandle = this.FindFunction("GetNavHandle", true);
@@ -187,9 +155,6 @@ public partial class RBMAIAction_BaseMove : BmSDK.BmGame.RBMAIAction, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_ActionTick;
-    /// <summary>
-    /// Function: ActionTick
-    /// </summary>
     public unsafe override BmSDK.BmGame.RBMAIAction.ActionTickResult ActionTick(float DeltaTime)
     {
         if (__name_ActionTick.Index == 0) __name_ActionTick = new("ActionTick");
@@ -201,9 +166,6 @@ public partial class RBMAIAction_BaseMove : BmSDK.BmGame.RBMAIAction, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_SetGoalDistTolerance;
-    /// <summary>
-    /// Function: SetGoalDistTolerance
-    /// </summary>
     public unsafe virtual void SetGoalDistTolerance(float NewVal)
     {
         if (__fn_SetGoalDistTolerance?.IsValid != true) __fn_SetGoalDistTolerance = this.FindFunction("SetGoalDistTolerance", true);
@@ -215,9 +177,6 @@ public partial class RBMAIAction_BaseMove : BmSDK.BmGame.RBMAIAction, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_OnDeactivate;
-    /// <summary>
-    /// Function: OnDeactivate
-    /// </summary>
     public unsafe override void OnDeactivate()
     {
         if (__name_OnDeactivate.Index == 0) __name_OnDeactivate = new("OnDeactivate");
@@ -228,9 +187,6 @@ public partial class RBMAIAction_BaseMove : BmSDK.BmGame.RBMAIAction, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -240,18 +196,12 @@ public partial class RBMAIAction_BaseMove : BmSDK.BmGame.RBMAIAction, BmSDK.IGam
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: NavHandle
-    /// </summary>
     public unsafe BmSDK.BmGame.RNavigationHandle NavHandle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RNavigationHandle>(Ptr + 572); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 572); }
     }
 
-    /// <summary>
-    /// FloatProperty: GoalDistTolerance
-    /// </summary>
     public unsafe float GoalDistTolerance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 576); }

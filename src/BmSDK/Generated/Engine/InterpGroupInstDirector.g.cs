@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: InterpGroupInstDirector<br/>
-/// (size = 64)
-/// (flags = 134217874)
-/// </summary>
 public partial class InterpGroupInstDirector : BmSDK.Engine.InterpGroupInst, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

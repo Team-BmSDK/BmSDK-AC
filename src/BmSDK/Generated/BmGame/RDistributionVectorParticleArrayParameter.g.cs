@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RDistributionVectorParticleArrayParameter<br/>
-/// (size = 156)
-/// (flags = 142618770)
-/// </summary>
 public partial class RDistributionVectorParticleArrayParameter : BmSDK.Engine.DistributionVectorParameterBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,27 +70,18 @@ public partial class RDistributionVectorParticleArrayParameter : BmSDK.Engine.Di
         where TComponent : class, Framework.IScriptComponent<RDistributionVectorParticleArrayParameter>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// FloatProperty: LastRenderTime
-    /// </summary>
     public unsafe float LastRenderTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 144); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 144); }
     }
 
-    /// <summary>
-    /// IntProperty: ParticleIndex
-    /// </summary>
     public unsafe int ParticleIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 148); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 148); }
     }
 
-    /// <summary>
-    /// IntProperty: DynamicCount
-    /// </summary>
     public unsafe int DynamicCount
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 152); }

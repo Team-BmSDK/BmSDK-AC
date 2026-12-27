@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RCharacter_ThugBase<br/>
-/// (size = 524)
-/// (flags = 201326739)
-/// </summary>
 public partial class RCharacter_ThugBase : BmSDK.BmGame.RCharacter, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -73,156 +65,102 @@ public partial class RCharacter_ThugBase : BmSDK.BmGame.RCharacter, BmSDK.IGameO
         where TComponent : class, Framework.IScriptComponent<RCharacter_ThugBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// NameProperty: VestOnName
-    /// </summary>
     public unsafe BmSDK.FName VestOnName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 408); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 408); }
     }
 
-    /// <summary>
-    /// NameProperty: BlackHeadName
-    /// </summary>
     public unsafe BmSDK.FName BlackHeadName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 416); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 416); }
     }
 
-    /// <summary>
-    /// NameProperty: VestColourName
-    /// </summary>
     public unsafe BmSDK.FName VestColourName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 424); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 424); }
     }
 
-    /// <summary>
-    /// NameProperty: ClothesColourName
-    /// </summary>
     public unsafe BmSDK.FName ClothesColourName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// NameProperty: TattoosOnName
-    /// </summary>
     public unsafe BmSDK.FName TattoosOnName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 440); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 440); }
     }
 
-    /// <summary>
-    /// BoolProperty: VestOnDef
-    /// </summary>
     public unsafe bool VestOnDef
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 448) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 448); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 448); }
     }
 
-    /// <summary>
-    /// BoolProperty: TattoosOnDef
-    /// </summary>
     public unsafe bool TattoosOnDef
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 448) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 448); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 448); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCanRandomise
-    /// </summary>
     public unsafe bool bCanRandomise
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 448) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 448); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 448); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSyncVestAndClothesColour
-    /// </summary>
     public unsafe bool bSyncVestAndClothesColour
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 448) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 448); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 448); }
     }
 
-    /// <summary>
-    /// BoolProperty: BlackHeadDef
-    /// </summary>
     public unsafe bool BlackHeadDef
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 448) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 448); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 448); }
     }
 
-    /// <summary>
-    /// StructProperty: VestColourDef
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FLinearColor VestColourDef
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FLinearColor>(Ptr + 452);
 
-    /// <summary>
-    /// StructProperty: ClothesColourDef
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FLinearColor ClothesColourDef
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FLinearColor>(Ptr + 468);
 
-    /// <summary>
-    /// ArrayProperty: PresetVestColours
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.GameObject.FLinearColor> PresetVestColours
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.GameObject.FLinearColor>>(Ptr + 484); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 484); }
     }
 
-    /// <summary>
-    /// ArrayProperty: PresetClothesColours
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.GameObject.FLinearColor> PresetClothesColours
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.GameObject.FLinearColor>>(Ptr + 496); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 496); }
     }
 
-    /// <summary>
-    /// ObjectProperty: VestOverrideMat
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInstanceConstant VestOverrideMat
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInstanceConstant>(Ptr + 508); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 508); }
     }
 
-    /// <summary>
-    /// ObjectProperty: BlackHeadOverrideMat
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInstanceConstant BlackHeadOverrideMat
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInstanceConstant>(Ptr + 512); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 512); }
     }
 
-    /// <summary>
-    /// ObjectProperty: BlackBodyOverrideMat
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInstanceConstant BlackBodyOverrideMat
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInstanceConstant>(Ptr + 516); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 516); }
     }
 
-    /// <summary>
-    /// ObjectProperty: GunRelaxedSpeechSet
-    /// </summary>
     public unsafe BmSDK.Engine.AnimSet GunRelaxedSpeechSet
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(Ptr + 520); }

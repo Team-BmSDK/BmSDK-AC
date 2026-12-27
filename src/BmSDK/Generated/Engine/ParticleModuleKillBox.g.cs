@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ParticleModuleKillBox<br/>
-/// (size = 116)
-/// (flags = 142610578)
-/// </summary>
 public partial class ParticleModuleKillBox : BmSDK.Engine.ParticleModuleKillBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,19 +71,19 @@ public partial class ParticleModuleKillBox : BmSDK.Engine.ParticleModuleKillBase
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: LowerLeftCorner
+    /// The lower left corner of the box.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector LowerLeftCorner
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 56);
 
     /// <summary>
-    /// StructProperty: UpperRightCorner
+    /// The upper right corner of the box.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector UpperRightCorner
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 84);
 
     /// <summary>
-    /// BoolProperty: bAbsolute
+    /// If TRUE, the box coordinates are in world space./
     /// </summary>
     public unsafe bool bAbsolute
     {
@@ -100,7 +92,8 @@ public partial class ParticleModuleKillBox : BmSDK.Engine.ParticleModuleKillBase
     }
 
     /// <summary>
-    /// BoolProperty: bKillInside
+    /// If TRUE, particles INSIDE the box will be killed.
+    /// <br/>If FALSE (the default), particles OUTSIDE the box will be killed.
     /// </summary>
     public unsafe bool bKillInside
     {

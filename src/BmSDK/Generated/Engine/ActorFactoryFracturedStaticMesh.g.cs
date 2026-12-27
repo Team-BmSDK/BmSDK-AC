@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ActorFactoryFracturedStaticMesh<br/>
-/// (size = 108)
-/// (flags = 134230166)
-/// </summary>
 public partial class ActorFactoryFracturedStaticMesh : BmSDK.Engine.ActorFactory, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,18 +70,12 @@ public partial class ActorFactoryFracturedStaticMesh : BmSDK.Engine.ActorFactory
         where TComponent : class, Framework.IScriptComponent<ActorFactoryFracturedStaticMesh>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ObjectProperty: FracturedStaticMesh
-    /// </summary>
     public unsafe BmSDK.Engine.FracturedStaticMesh FracturedStaticMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.FracturedStaticMesh>(Ptr + 92); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 92); }
     }
 
-    /// <summary>
-    /// StructProperty: DrawScale3D
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 DrawScale3D
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 96);
 }

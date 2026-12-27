@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RHidePoint_OWGargoyle<br/>
-/// (size = 968)
-/// (flags = 2155872786)
-/// </summary>
 public partial class RHidePoint_OWGargoyle : BmSDK.BmGame.RHidePoint_Mesh, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RHidePoint_OWGargoyle : BmSDK.BmGame.RHidePoint_Mesh, BmSDK
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_SetInThermalMode;
-    /// <summary>
-    /// Function: SetInThermalMode
-    /// </summary>
     public unsafe override void SetInThermalMode(bool On, bool bForceOff)
     {
         if (__name_SetInThermalMode.Index == 0) __name_SetInThermalMode = new("SetInThermalMode");
@@ -94,9 +83,6 @@ public partial class RHidePoint_OWGargoyle : BmSDK.BmGame.RHidePoint_Mesh, BmSDK
     }
 
     private static BmSDK.FName __name_SetInvestigateHighlighted;
-    /// <summary>
-    /// Function: SetInvestigateHighlighted
-    /// </summary>
     public unsafe override void SetInvestigateHighlighted(BmSDK.Engine.MaterialInstanceConstant highMat, bool On)
     {
         if (__name_SetInvestigateHighlighted.Index == 0) __name_SetInvestigateHighlighted = new("SetInvestigateHighlighted");
@@ -108,9 +94,6 @@ public partial class RHidePoint_OWGargoyle : BmSDK.BmGame.RHidePoint_Mesh, BmSDK
         return;
     }
 
-    /// <summary>
-    /// ComponentProperty: GargoyleMesh
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent GargoyleMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMeshComponent>(Ptr + 964); }

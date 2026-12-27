@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqAct_DisableSurveillance<br/>
-/// (size = 204)
-/// (flags = 134226066)
-/// </summary>
 public partial class RSeqAct_DisableSurveillance : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

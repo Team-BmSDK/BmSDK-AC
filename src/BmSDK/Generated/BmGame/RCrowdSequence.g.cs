@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RCrowdSequence<br/>
-/// (size = 452)
-/// (flags = 142606483)
-/// </summary>
 public partial class RCrowdSequence : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RCrowdSequence : BmSDK.Engine.Actor, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -88,9 +77,6 @@ public partial class RCrowdSequence : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_EndSequence;
-    /// <summary>
-    /// Function: EndSequence
-    /// </summary>
     public unsafe virtual void EndSequence()
     {
         if (__name_EndSequence.Index == 0) __name_EndSequence = new("EndSequence");
@@ -101,9 +87,6 @@ public partial class RCrowdSequence : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_AgentAdvancedToStage;
-    /// <summary>
-    /// Function: AgentAdvancedToStage
-    /// </summary>
     public unsafe virtual void AgentAdvancedToStage(int NewStage)
     {
         if (__name_AgentAdvancedToStage.Index == 0) __name_AgentAdvancedToStage = new("AgentAdvancedToStage");
@@ -115,9 +98,6 @@ public partial class RCrowdSequence : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_UpdateAttractors;
-    /// <summary>
-    /// Function: UpdateAttractors
-    /// </summary>
     public unsafe virtual void UpdateAttractors(float DeltaTime)
     {
         if (__name_UpdateAttractors.Index == 0) __name_UpdateAttractors = new("UpdateAttractors");
@@ -129,9 +109,6 @@ public partial class RCrowdSequence : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_CreateAttractors;
-    /// <summary>
-    /// Function: CreateAttractors
-    /// </summary>
     public unsafe virtual void CreateAttractors()
     {
         if (__name_CreateAttractors.Index == 0) __name_CreateAttractors = new("CreateAttractors");
@@ -142,9 +119,6 @@ public partial class RCrowdSequence : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_GetSpawnLocation;
-    /// <summary>
-    /// Function: GetSpawnLocation
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetSpawnLocation()
     {
         if (__name_GetSpawnLocation.Index == 0) __name_GetSpawnLocation = new("GetSpawnLocation");
@@ -155,9 +129,6 @@ public partial class RCrowdSequence : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_StartSequence;
-    /// <summary>
-    /// Function: StartSequence
-    /// </summary>
     public unsafe virtual void StartSequence()
     {
         if (__fn_StartSequence?.IsValid != true) __fn_StartSequence = this.FindFunction("StartSequence", true);
@@ -167,81 +138,54 @@ public partial class RCrowdSequence : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: CrowdManager
-    /// </summary>
     public unsafe BmSDK.BmGame.RCrowdManager CrowdManager
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RCrowdManager>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// IntProperty: FlockID
-    /// </summary>
     public unsafe int FlockID
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Spawner
-    /// </summary>
     public unsafe BmSDK.BmGame.RCrowdSpawner Spawner
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RCrowdSpawner>(Ptr + 436); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 436); }
     }
 
-    /// <summary>
-    /// IntProperty: CrowdSize
-    /// </summary>
     public unsafe int CrowdSize
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 440); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 440); }
     }
 
-    /// <summary>
-    /// BoolProperty: bActive
-    /// </summary>
     public unsafe bool bActive
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 444) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 444); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 444); }
     }
 
-    /// <summary>
-    /// BoolProperty: bWaitingForCinematic
-    /// </summary>
     public unsafe bool bWaitingForCinematic
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 444) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 444); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 444); }
     }
 
-    /// <summary>
-    /// BoolProperty: bLoopFlockStages
-    /// </summary>
     public unsafe bool bLoopFlockStages
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 444) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 444); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 444); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPerformGroupFlocking
-    /// </summary>
     public unsafe bool bPerformGroupFlocking
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 444) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 444); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 444); }
     }
 
-    /// <summary>
-    /// ClassProperty: CrowdSpawnerClass
-    /// </summary>
     public unsafe BmSDK.Class CrowdSpawnerClass
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(Ptr + 448); }

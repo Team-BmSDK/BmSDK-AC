@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionSceneDepth<br/>
-/// (size = 124)
-/// (flags = 134226066)
-/// </summary>
 public partial class MaterialExpressionSceneDepth : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,13 +71,13 @@ public partial class MaterialExpressionSceneDepth : BmSDK.Engine.MaterialExpress
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: Coordinates
+    /// texture coordinate inputt expression for this node
     /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput Coordinates
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 92);
 
     /// <summary>
-    /// BoolProperty: bNormalize
+    /// normalize the depth values to [near,far] -&gt; [0,1]
     /// </summary>
     public unsafe bool bNormalize
     {

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMCombatPoint_StunStickOnFloor<br/>
-/// (size = 516)
-/// (flags = 8389138)
-/// </summary>
 public partial class RBMCombatPoint_StunStickOnFloor : BmSDK.BmGame.RBMCombatPoint_EnvironmentWeapon, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMCombatPoint_StunStickOnFloor : BmSDK.BmGame.RBMCombatPoi
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetAnimInfo_Yaw;
-    /// <summary>
-    /// Function: GetAnimInfo_Yaw
-    /// </summary>
     public unsafe override float GetAnimInfo_Yaw()
     {
         if (__name_GetAnimInfo_Yaw.Index == 0) __name_GetAnimInfo_Yaw = new("GetAnimInfo_Yaw");
@@ -92,9 +81,6 @@ public partial class RBMCombatPoint_StunStickOnFloor : BmSDK.BmGame.RBMCombatPoi
     }
 
     private static BmSDK.FName __name_GetAnimInfo_AimAtLocation;
-    /// <summary>
-    /// Function: GetAnimInfo_AimAtLocation
-    /// </summary>
     public unsafe override System.Numerics.Vector3 GetAnimInfo_AimAtLocation()
     {
         if (__name_GetAnimInfo_AimAtLocation.Index == 0) __name_GetAnimInfo_AimAtLocation = new("GetAnimInfo_AimAtLocation");
@@ -105,9 +91,6 @@ public partial class RBMCombatPoint_StunStickOnFloor : BmSDK.BmGame.RBMCombatPoi
     }
 
     private static BmSDK.FName __name_GetAnimInfo_Location;
-    /// <summary>
-    /// Function: GetAnimInfo_Location
-    /// </summary>
     public unsafe override System.Numerics.Vector3 GetAnimInfo_Location()
     {
         if (__name_GetAnimInfo_Location.Index == 0) __name_GetAnimInfo_Location = new("GetAnimInfo_Location");
@@ -118,9 +101,6 @@ public partial class RBMCombatPoint_StunStickOnFloor : BmSDK.BmGame.RBMCombatPoi
     }
 
     private static BmSDK.FName __name_GetAnimInfo_Name;
-    /// <summary>
-    /// Function: GetAnimInfo_Name
-    /// </summary>
     public unsafe override BmSDK.FName GetAnimInfo_Name()
     {
         if (__name_GetAnimInfo_Name.Index == 0) __name_GetAnimInfo_Name = new("GetAnimInfo_Name");

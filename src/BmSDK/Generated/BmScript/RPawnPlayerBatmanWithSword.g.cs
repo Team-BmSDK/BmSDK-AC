@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RPawnPlayerBatmanWithSword<br/>
-/// (size = 6160)
-/// (flags = 10486326)
-/// </summary>
 public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_SpawnWeaponDestroy;
-    /// <summary>
-    /// Function: SpawnWeaponDestroy
-    /// </summary>
     public unsafe override void SpawnWeaponDestroy(BmSDK.BmGame.RPawnVillain TargetPawn)
     {
         if (__name_SpawnWeaponDestroy.Index == 0) __name_SpawnWeaponDestroy = new("SpawnWeaponDestroy");
@@ -93,9 +82,6 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     }
 
     private static BmSDK.FName __name_SpawnFailMove;
-    /// <summary>
-    /// Function: SpawnFailMove
-    /// </summary>
     public unsafe override void SpawnFailMove(BmSDK.FName FailAnim, bool bCanBecomeThrow = default, bool bCanBecomeTakedown = default, bool bCanBecomeFloorTakedown = default, bool bCanBecomeWeaponDestroy = default, BmSDK.FName FailCapeState = default)
     {
         if (__name_SpawnFailMove.Index == 0) __name_SpawnFailMove = new("SpawnFailMove");
@@ -112,9 +98,6 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     }
 
     private static BmSDK.FName __name_GetProjectileCounterClass;
-    /// <summary>
-    /// Function: GetProjectileCounterClass
-    /// </summary>
     public unsafe override BmSDK.Class GetProjectileCounterClass()
     {
         if (__name_GetProjectileCounterClass.Index == 0) __name_GetProjectileCounterClass = new("GetProjectileCounterClass");
@@ -125,9 +108,6 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     }
 
     private static BmSDK.FName __name_GetFailMovementStance;
-    /// <summary>
-    /// Function: GetFailMovementStance
-    /// </summary>
     public unsafe override BmSDK.FName GetFailMovementStance()
     {
         if (__name_GetFailMovementStance.Index == 0) __name_GetFailMovementStance = new("GetFailMovementStance");
@@ -138,9 +118,6 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     }
 
     private static BmSDK.FName __name_GetHitReactionMovementPose;
-    /// <summary>
-    /// Function: GetHitReactionMovementPose
-    /// </summary>
     public unsafe override BmSDK.FName GetHitReactionMovementPose()
     {
         if (__name_GetHitReactionMovementPose.Index == 0) __name_GetHitReactionMovementPose = new("GetHitReactionMovementPose");
@@ -151,9 +128,6 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     }
 
     private static BmSDK.FName __name_GetRedirectMovementPose;
-    /// <summary>
-    /// Function: GetRedirectMovementPose
-    /// </summary>
     public unsafe override BmSDK.FName GetRedirectMovementPose()
     {
         if (__name_GetRedirectMovementPose.Index == 0) __name_GetRedirectMovementPose = new("GetRedirectMovementPose");
@@ -164,9 +138,6 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     }
 
     private static BmSDK.FName __name_GetEvadeMovementStance;
-    /// <summary>
-    /// Function: GetEvadeMovementStance
-    /// </summary>
     public unsafe override BmSDK.FName GetEvadeMovementStance()
     {
         if (__name_GetEvadeMovementStance.Index == 0) __name_GetEvadeMovementStance = new("GetEvadeMovementStance");
@@ -177,9 +148,6 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     }
 
     private static BmSDK.FName __name_SpawnComboTakeDown;
-    /// <summary>
-    /// Function: SpawnComboTakeDown
-    /// </summary>
     public unsafe override void SpawnComboTakeDown(BmSDK.BmGame.RPawnVillain TargetPawn)
     {
         if (__name_SpawnComboTakeDown.Index == 0) __name_SpawnComboTakeDown = new("SpawnComboTakeDown");
@@ -191,9 +159,6 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     }
 
     private static BmSDK.FName __name_Bump;
-    /// <summary>
-    /// Function: Bump
-    /// </summary>
     public unsafe override void Bump(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitNormal)
     {
         if (__name_Bump.Index == 0) __name_Bump = new("Bump");
@@ -207,9 +172,6 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     }
 
     private static BmSDK.FName __name_AddMovementMovesToWeaponConfig;
-    /// <summary>
-    /// Function: AddMovementMovesToWeaponConfig
-    /// </summary>
     public unsafe override void AddMovementMovesToWeaponConfig(BmSDK.BmGame.RWeaponConfig WeaponConfig)
     {
         if (__name_AddMovementMovesToWeaponConfig.Index == 0) __name_AddMovementMovesToWeaponConfig = new("AddMovementMovesToWeaponConfig");
@@ -221,9 +183,6 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     }
 
     private static BmSDK.FName __name_CreateUnarmedWeaponConfig;
-    /// <summary>
-    /// Function: CreateUnarmedWeaponConfig
-    /// </summary>
     public unsafe override BmSDK.BmGame.RWeaponConfig CreateUnarmedWeaponConfig()
     {
         if (__name_CreateUnarmedWeaponConfig.Index == 0) __name_CreateUnarmedWeaponConfig = new("CreateUnarmedWeaponConfig");
@@ -234,9 +193,6 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     }
 
     private static BmSDK.Function __fn_CreateSwordWeaponConfig;
-    /// <summary>
-    /// Function: CreateSwordWeaponConfig
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RWeaponConfig CreateSwordWeaponConfig()
     {
         if (__fn_CreateSwordWeaponConfig?.IsValid != true) __fn_CreateSwordWeaponConfig = this.FindFunction("CreateSwordWeaponConfig", true);
@@ -247,9 +203,6 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     }
 
     private static BmSDK.Function __fn_HideSword;
-    /// <summary>
-    /// Function: HideSword
-    /// </summary>
     public unsafe virtual void HideSword()
     {
         if (__fn_HideSword?.IsValid != true) __fn_HideSword = this.FindFunction("HideSword", true);
@@ -260,9 +213,6 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     }
 
     private static BmSDK.Function __fn_ShowSword;
-    /// <summary>
-    /// Function: ShowSword
-    /// </summary>
     public unsafe virtual void ShowSword()
     {
         if (__fn_ShowSword?.IsValid != true) __fn_ShowSword = this.FindFunction("ShowSword", true);
@@ -273,9 +223,6 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     }
 
     private static BmSDK.FName __name_DeInitAttackMoveWeapons;
-    /// <summary>
-    /// Function: DeInitAttackMoveWeapons
-    /// </summary>
     public unsafe override void DeInitAttackMoveWeapons()
     {
         if (__name_DeInitAttackMoveWeapons.Index == 0) __name_DeInitAttackMoveWeapons = new("DeInitAttackMoveWeapons");
@@ -286,9 +233,6 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     }
 
     private static BmSDK.FName __name_InitAttackMoveWeapons;
-    /// <summary>
-    /// Function: InitAttackMoveWeapons
-    /// </summary>
     public unsafe override void InitAttackMoveWeapons(bool bMirrored)
     {
         if (__name_InitAttackMoveWeapons.Index == 0) __name_InitAttackMoveWeapons = new("InitAttackMoveWeapons");
@@ -300,9 +244,6 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     }
 
     private static BmSDK.FName __name_NotifyGadgetEquip;
-    /// <summary>
-    /// Function: NotifyGadgetEquip
-    /// </summary>
     public unsafe override void NotifyGadgetEquip(bool equip)
     {
         if (__name_NotifyGadgetEquip.Index == 0) __name_NotifyGadgetEquip = new("NotifyGadgetEquip");
@@ -314,9 +255,6 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     }
 
     private static BmSDK.FName __name_OverrideChangeRunningModeStance;
-    /// <summary>
-    /// Function: OverrideChangeRunningModeStance
-    /// </summary>
     public unsafe override bool OverrideChangeRunningModeStance()
     {
         if (__name_OverrideChangeRunningModeStance.Index == 0) __name_OverrideChangeRunningModeStance = new("OverrideChangeRunningModeStance");
@@ -327,9 +265,6 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     }
 
     private static BmSDK.FName __name_OverrideChangeWalkingModeStance;
-    /// <summary>
-    /// Function: OverrideChangeWalkingModeStance
-    /// </summary>
     public unsafe override bool OverrideChangeWalkingModeStance()
     {
         if (__name_OverrideChangeWalkingModeStance.Index == 0) __name_OverrideChangeWalkingModeStance = new("OverrideChangeWalkingModeStance");
@@ -340,9 +275,6 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -354,9 +286,6 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     }
 
     private static BmSDK.FName __name_GetSlideEndMovementStance;
-    /// <summary>
-    /// Function: GetSlideEndMovementStance
-    /// </summary>
     public unsafe override BmSDK.FName GetSlideEndMovementStance()
     {
         if (__name_GetSlideEndMovementStance.Index == 0) __name_GetSlideEndMovementStance = new("GetSlideEndMovementStance");
@@ -367,9 +296,6 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     }
 
     private static BmSDK.FName __name_GetStrikeMovementStance;
-    /// <summary>
-    /// Function: GetStrikeMovementStance
-    /// </summary>
     public unsafe override BmSDK.FName GetStrikeMovementStance()
     {
         if (__name_GetStrikeMovementStance.Index == 0) __name_GetStrikeMovementStance = new("GetStrikeMovementStance");
@@ -380,9 +306,6 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     }
 
     private static BmSDK.FName __name_GetQuickStrikeDamageType;
-    /// <summary>
-    /// Function: GetQuickStrikeDamageType
-    /// </summary>
     public unsafe override BmSDK.Class GetQuickStrikeDamageType()
     {
         if (__name_GetQuickStrikeDamageType.Index == 0) __name_GetQuickStrikeDamageType = new("GetQuickStrikeDamageType");
@@ -393,9 +316,6 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     }
 
     private static BmSDK.FName __name_GetQuickStrikeType;
-    /// <summary>
-    /// Function: GetQuickStrikeType
-    /// </summary>
     public unsafe override BmSDK.Class GetQuickStrikeType()
     {
         if (__name_GetQuickStrikeType.Index == 0) __name_GetQuickStrikeType = new("GetQuickStrikeType");
@@ -406,9 +326,6 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     }
 
     private static BmSDK.FName __name_GetHeavyStrikeType;
-    /// <summary>
-    /// Function: GetHeavyStrikeType
-    /// </summary>
     public unsafe override BmSDK.Class GetHeavyStrikeType()
     {
         if (__name_GetHeavyStrikeType.Index == 0) __name_GetHeavyStrikeType = new("GetHeavyStrikeType");
@@ -419,9 +336,6 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     }
 
     private static BmSDK.FName __name_GetHeavyStrikeDamageType;
-    /// <summary>
-    /// Function: GetHeavyStrikeDamageType
-    /// </summary>
     public unsafe override BmSDK.Class GetHeavyStrikeDamageType()
     {
         if (__name_GetHeavyStrikeDamageType.Index == 0) __name_GetHeavyStrikeDamageType = new("GetHeavyStrikeDamageType");
@@ -432,9 +346,6 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     }
 
     private static BmSDK.Function __fn_CounterHitClay;
-    /// <summary>
-    /// Function: CounterHitClay
-    /// </summary>
     public unsafe virtual void CounterHitClay()
     {
         if (__fn_CounterHitClay?.IsValid != true) __fn_CounterHitClay = this.FindFunction("CounterHitClay", true);
@@ -445,9 +356,6 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     }
 
     private static BmSDK.Function __fn_EndSword;
-    /// <summary>
-    /// Function: EndSword
-    /// </summary>
     public unsafe virtual void EndSword()
     {
         if (__fn_EndSword?.IsValid != true) __fn_EndSword = this.FindFunction("EndSword", true);
@@ -458,9 +366,6 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     }
 
     private static BmSDK.Function __fn_StartSword;
-    /// <summary>
-    /// Function: StartSword
-    /// </summary>
     public unsafe virtual void StartSword()
     {
         if (__fn_StartSword?.IsValid != true) __fn_StartSword = this.FindFunction("StartSword", true);
@@ -471,9 +376,6 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     }
 
     private static BmSDK.FName __name_GetCinematicModeMovementStance;
-    /// <summary>
-    /// Function: GetCinematicModeMovementStance
-    /// </summary>
     public unsafe override BmSDK.FName GetCinematicModeMovementStance()
     {
         if (__name_GetCinematicModeMovementStance.Index == 0) __name_GetCinematicModeMovementStance = new("GetCinematicModeMovementStance");
@@ -484,9 +386,6 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     }
 
     private static BmSDK.FName __name_GetRunningStrikeClass;
-    /// <summary>
-    /// Function: GetRunningStrikeClass
-    /// </summary>
     public unsafe override BmSDK.Class GetRunningStrikeClass()
     {
         if (__name_GetRunningStrikeClass.Index == 0) __name_GetRunningStrikeClass = new("GetRunningStrikeClass");
@@ -497,9 +396,6 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     }
 
     private static BmSDK.FName __name_GetStunMove;
-    /// <summary>
-    /// Function: GetStunMove
-    /// </summary>
     public unsafe override BmSDK.Class GetStunMove()
     {
         if (__name_GetStunMove.Index == 0) __name_GetStunMove = new("GetStunMove");
@@ -510,9 +406,6 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     }
 
     private static BmSDK.FName __name_SetIsValidCombatant;
-    /// <summary>
-    /// Function: SetIsValidCombatant
-    /// </summary>
     public unsafe override void SetIsValidCombatant(bool bNewValue)
     {
         if (__name_SetIsValidCombatant.Index == 0) __name_SetIsValidCombatant = new("SetIsValidCombatant");
@@ -524,9 +417,6 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     }
 
     private static BmSDK.FName __name_Destroyed;
-    /// <summary>
-    /// Function: Destroyed
-    /// </summary>
     public unsafe override void Destroyed()
     {
         if (__name_Destroyed.Index == 0) __name_Destroyed = new("Destroyed");
@@ -537,9 +427,6 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     }
 
     private static BmSDK.FName __name_PlayDying;
-    /// <summary>
-    /// Function: PlayDying
-    /// </summary>
     public unsafe override void PlayDying(BmSDK.Class DamageType, System.Numerics.Vector3 HitLoc)
     {
         if (__name_PlayDying.Index == 0) __name_PlayDying = new("PlayDying");
@@ -552,9 +439,6 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     }
 
     private static BmSDK.Function __fn_CheckForSwordHits;
-    /// <summary>
-    /// Function: CheckForSwordHits
-    /// </summary>
     public unsafe virtual void CheckForSwordHits()
     {
         if (__fn_CheckForSwordHits?.IsValid != true) __fn_CheckForSwordHits = this.FindFunction("CheckForSwordHits", true);
@@ -565,9 +449,6 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     }
 
     private static BmSDK.Function __fn_HurtDrone;
-    /// <summary>
-    /// Function: HurtDrone
-    /// </summary>
     public unsafe virtual void HurtDrone(BmSDK.BmScript.RPawnVillainClayfaceDrone TestDrone)
     {
         if (__fn_HurtDrone?.IsValid != true) __fn_HurtDrone = this.FindFunction("HurtDrone", true);
@@ -579,9 +460,6 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     }
 
     private static BmSDK.Function __fn_MultiHitRestart;
-    /// <summary>
-    /// Function: MultiHitRestart
-    /// </summary>
     public unsafe virtual void MultiHitRestart()
     {
         if (__fn_MultiHitRestart?.IsValid != true) __fn_MultiHitRestart = this.FindFunction("MultiHitRestart", true);
@@ -592,9 +470,6 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     }
 
     private static BmSDK.Function __fn_SliceClayface;
-    /// <summary>
-    /// Function: SliceClayface
-    /// </summary>
     public unsafe virtual void SliceClayface()
     {
         if (__fn_SliceClayface?.IsValid != true) __fn_SliceClayface = this.FindFunction("SliceClayface", true);
@@ -605,9 +480,6 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -618,9 +490,6 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     }
 
     private static BmSDK.Function __fn_GetSword;
-    /// <summary>
-    /// Function: GetSword
-    /// </summary>
     public unsafe virtual void GetSword()
     {
         if (__fn_GetSword?.IsValid != true) __fn_GetSword = this.FindFunction("GetSword", true);
@@ -631,9 +500,6 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     }
 
     private static BmSDK.Function __fn_ForceGadgetUpdate;
-    /// <summary>
-    /// Function: ForceGadgetUpdate
-    /// </summary>
     public unsafe virtual void ForceGadgetUpdate()
     {
         if (__fn_ForceGadgetUpdate?.IsValid != true) __fn_ForceGadgetUpdate = this.FindFunction("ForceGadgetUpdate", true);
@@ -644,9 +510,6 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     }
 
     private static BmSDK.FName __name_PossessedBy;
-    /// <summary>
-    /// Function: PossessedBy
-    /// </summary>
     public unsafe override void PossessedBy(BmSDK.Engine.Controller C, bool bVehicleTransition)
     {
         if (__name_PossessedBy.Index == 0) __name_PossessedBy = new("PossessedBy");
@@ -659,9 +522,6 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     }
 
     private static BmSDK.FName __name_GetPlayerConfig;
-    /// <summary>
-    /// Function: GetPlayerConfig
-    /// </summary>
     public unsafe override BmSDK.BmGame.RAddContentPlayerCharacter GetPlayerConfig(out BmSDK.BmGame.RAddContentPlayerCharacterMesh MeshData)
     {
         if (__name_GetPlayerConfig.Index == 0) __name_GetPlayerConfig = new("GetPlayerConfig");
@@ -673,9 +533,6 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     }
 
     private static BmSDK.FName __name_CounterClass;
-    /// <summary>
-    /// Function: CounterClass
-    /// </summary>
     public unsafe override BmSDK.Class CounterClass()
     {
         if (__name_CounterClass.Index == 0) __name_CounterClass = new("CounterClass");
@@ -685,69 +542,45 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// ComponentProperty: Sword
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMeshComponent Sword
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMeshComponent>(Ptr + 6124); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 6124); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSwordOn
-    /// </summary>
     public unsafe bool bSwordOn
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 6128) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 6128); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 6128); }
     }
 
-    /// <summary>
-    /// BoolProperty: UseSwordStance
-    /// </summary>
     public unsafe bool UseSwordStance
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 6128) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 6128); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 6128); }
     }
 
-    /// <summary>
-    /// ObjectProperty: DamageProxy3
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMCombatDamageProxy DamageProxy3
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMCombatDamageProxy>(Ptr + 6132); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 6132); }
     }
 
-    /// <summary>
-    /// ByteProperty: LastStrikeDir
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnPlayerCombat.StrikeDamageDirection LastStrikeDir
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnPlayerCombat.StrikeDamageDirection>(Ptr + 6136); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 6136); }
     }
 
-    /// <summary>
-    /// StructProperty: LastSwordPoint
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 LastSwordPoint
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 6140);
 
-    /// <summary>
-    /// IntProperty: SlicingClayfaceStage
-    /// </summary>
     public unsafe int SlicingClayfaceStage
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 6152); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 6152); }
     }
 
-    /// <summary>
-    /// ObjectProperty: BatmanSwordWeapon
-    /// </summary>
     public unsafe BmSDK.BmScript.RBMWeaponBatmanSword BatmanSwordWeapon
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RBMWeaponBatmanSword>(Ptr + 6156); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: NavMeshGoalFilter_OutSideOfDotProductWedge<br/>
-/// (size = 84)
-/// (flags = 134217874)
-/// </summary>
 public partial class NavMeshGoalFilter_OutSideOfDotProductWedge : BmSDK.Engine.NavMeshGoal_Filter, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,20 +71,14 @@ public partial class NavMeshGoalFilter_OutSideOfDotProductWedge : BmSDK.Engine.N
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: Location
+    /// Location to compare from
     /// </summary>
     public unsafe ref System.Numerics.Vector3 Location
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 56);
 
-    /// <summary>
-    /// StructProperty: Rotation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 Rotation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 68);
 
-    /// <summary>
-    /// FloatProperty: Epsilon
-    /// </summary>
     public unsafe float Epsilon
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 80); }

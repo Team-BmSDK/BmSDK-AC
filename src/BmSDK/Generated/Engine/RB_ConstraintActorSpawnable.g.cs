@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: RB_ConstraintActorSpawnable<br/>
-/// (size = 456)
-/// (flags = 10485778)
+/// RB_ConstraintActor spawnable during gameplay
 /// </summary>
 public partial class RB_ConstraintActorSpawnable : BmSDK.Engine.RB_ConstraintActor, BmSDK.IGameObject
 {

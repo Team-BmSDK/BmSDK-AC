@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqAct_GetMatInstVectorParam<br/>
-/// (size = 216)
-/// (flags = 134226066)
-/// </summary>
 public partial class SeqAct_GetMatInstVectorParam : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class SeqAct_GetMatInstVectorParam : BmSDK.Engine.SequenceAction,
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -92,9 +81,6 @@ public partial class SeqAct_GetMatInstVectorParam : BmSDK.Engine.SequenceAction,
     }
 
     private static BmSDK.Function __fn_GetColour;
-    /// <summary>
-    /// Function: GetColour
-    /// </summary>
     public unsafe virtual void GetColour(out BmSDK.GameObject.FLinearColor Colour)
     {
         if (__fn_GetColour?.IsValid != true) __fn_GetColour = this.FindFunction("GetColour", true);
@@ -112,18 +98,12 @@ public partial class SeqAct_GetMatInstVectorParam : BmSDK.Engine.SequenceAction,
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: MatInst
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInstanceConstant MatInst
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInstanceConstant>(Ptr + 204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// NameProperty: ParamName
-    /// </summary>
     public unsafe BmSDK.FName ParamName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 208); }

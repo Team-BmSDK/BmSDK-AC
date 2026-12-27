@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RPawnVillainThugToughJoker<br/>
-/// (size = 3572)
-/// (flags = 10485814)
-/// </summary>
 public partial class RPawnVillainThugToughJoker : BmSDK.BmScript.RPawnVillainThugTough, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPawnVillainThugToughJoker : BmSDK.BmScript.RPawnVillainThu
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_IsAwareOfPlayer;
-    /// <summary>
-    /// Function: IsAwareOfPlayer
-    /// </summary>
     public unsafe override bool IsAwareOfPlayer(BmSDK.BmGame.RPawnPlayer PlayerPawn, BmSDK.Class dmgType = default)
     {
         if (__name_IsAwareOfPlayer.Index == 0) __name_IsAwareOfPlayer = new("IsAwareOfPlayer");
@@ -94,9 +83,6 @@ public partial class RPawnVillainThugToughJoker : BmSDK.BmScript.RPawnVillainThu
     }
 
     private static BmSDK.FName __name_GetFailedPairedAnimMoveAnimset;
-    /// <summary>
-    /// Function: GetFailedPairedAnimMoveAnimset
-    /// </summary>
     public unsafe override void GetFailedPairedAnimMoveAnimset(out BmSDK.Engine.AnimSet MyAnimset, BmSDK.BmGame.RPawnCombat OtherPawn)
     {
         if (__name_GetFailedPairedAnimMoveAnimset.Index == 0) __name_GetFailedPairedAnimMoveAnimset = new("GetFailedPairedAnimMoveAnimset");
@@ -109,9 +95,6 @@ public partial class RPawnVillainThugToughJoker : BmSDK.BmScript.RPawnVillainThu
     }
 
     private static BmSDK.FName __name_DamagedBy;
-    /// <summary>
-    /// Function: DamagedBy
-    /// </summary>
     public unsafe override BmSDK.BmGame.RPawnCombat.DamageResult DamagedBy(BmSDK.BmGame.RPawnCombat.FDamageInfo DmgInfo)
     {
         if (__name_DamagedBy.Index == 0) __name_DamagedBy = new("DamagedBy");
@@ -123,9 +106,6 @@ public partial class RPawnVillainThugToughJoker : BmSDK.BmScript.RPawnVillainThu
     }
 
     private static BmSDK.Function __fn_EnterMercyMode;
-    /// <summary>
-    /// Function: EnterMercyMode
-    /// </summary>
     public unsafe virtual void EnterMercyMode()
     {
         if (__fn_EnterMercyMode?.IsValid != true) __fn_EnterMercyMode = this.FindFunction("EnterMercyMode", true);
@@ -136,9 +116,6 @@ public partial class RPawnVillainThugToughJoker : BmSDK.BmScript.RPawnVillainThu
     }
 
     private static BmSDK.FName __name_CanBeatdownFinish;
-    /// <summary>
-    /// Function: CanBeatdownFinish
-    /// </summary>
     public unsafe override bool CanBeatdownFinish()
     {
         if (__name_CanBeatdownFinish.Index == 0) __name_CanBeatdownFinish = new("CanBeatdownFinish");
@@ -149,9 +126,6 @@ public partial class RPawnVillainThugToughJoker : BmSDK.BmScript.RPawnVillainThu
     }
 
     private static BmSDK.Function __fn_ShouldGotoMercy;
-    /// <summary>
-    /// Function: ShouldGotoMercy
-    /// </summary>
     public unsafe virtual bool ShouldGotoMercy()
     {
         if (__fn_ShouldGotoMercy?.IsValid != true) __fn_ShouldGotoMercy = this.FindFunction("ShouldGotoMercy", true);
@@ -162,9 +136,6 @@ public partial class RPawnVillainThugToughJoker : BmSDK.BmScript.RPawnVillainThu
     }
 
     private static BmSDK.Function __fn_SetMercyMode;
-    /// <summary>
-    /// Function: SetMercyMode
-    /// </summary>
     public unsafe virtual void SetMercyMode(float NewMercyHealthLimit)
     {
         if (__fn_SetMercyMode?.IsValid != true) __fn_SetMercyMode = this.FindFunction("SetMercyMode", true);
@@ -176,9 +147,6 @@ public partial class RPawnVillainThugToughJoker : BmSDK.BmScript.RPawnVillainThu
     }
 
     private static BmSDK.FName __name_GetSpecialMoveAnimset;
-    /// <summary>
-    /// Function: GetSpecialMoveAnimset
-    /// </summary>
     public unsafe override BmSDK.Engine.AnimSet GetSpecialMoveAnimset()
     {
         if (__name_GetSpecialMoveAnimset.Index == 0) __name_GetSpecialMoveAnimset = new("GetSpecialMoveAnimset");
@@ -189,9 +157,6 @@ public partial class RPawnVillainThugToughJoker : BmSDK.BmScript.RPawnVillainThu
     }
 
     private static BmSDK.FName __name_CreateWeaponConfigUnarmed;
-    /// <summary>
-    /// Function: CreateWeaponConfigUnarmed
-    /// </summary>
     public unsafe override BmSDK.BmGame.RWeaponConfig CreateWeaponConfigUnarmed(BmSDK.GameObject NewOwner)
     {
         if (__name_CreateWeaponConfigUnarmed.Index == 0) __name_CreateWeaponConfigUnarmed = new("CreateWeaponConfigUnarmed");
@@ -203,9 +168,6 @@ public partial class RPawnVillainThugToughJoker : BmSDK.BmScript.RPawnVillainThu
     }
 
     private static BmSDK.FName __name_CreateCombatWeaponConfig;
-    /// <summary>
-    /// Function: CreateCombatWeaponConfig
-    /// </summary>
     public unsafe override BmSDK.BmGame.RWeaponConfig CreateCombatWeaponConfig(BmSDK.GameObject NewOwner, BmSDK.Engine.AnimSet AnimSet1, BmSDK.Engine.AnimSet AnimSet2, BmSDK.Engine.AnimSet AnimSet3, BmSDK.Engine.AnimSet AnimSet4 = default)
     {
         if (__name_CreateCombatWeaponConfig.Index == 0) __name_CreateCombatWeaponConfig = new("CreateCombatWeaponConfig");
@@ -221,9 +183,6 @@ public partial class RPawnVillainThugToughJoker : BmSDK.BmScript.RPawnVillainThu
     }
 
     private static BmSDK.Function __fn_CreateMercyWeaponConfig;
-    /// <summary>
-    /// Function: CreateMercyWeaponConfig
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RWeaponConfig CreateMercyWeaponConfig(BmSDK.GameObject NewOwner)
     {
         if (__fn_CreateMercyWeaponConfig?.IsValid != true) __fn_CreateMercyWeaponConfig = this.FindFunction("CreateMercyWeaponConfig", true);
@@ -234,18 +193,12 @@ public partial class RPawnVillainThugToughJoker : BmSDK.BmScript.RPawnVillainThu
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RWeaponConfig>(paramsPtr + 4);
     }
 
-    /// <summary>
-    /// BoolProperty: bMercyAtNextOpportunity
-    /// </summary>
     public unsafe bool bMercyAtNextOpportunity
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3564) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3564); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 3564); }
     }
 
-    /// <summary>
-    /// FloatProperty: MercyHealthLimit
-    /// </summary>
     public unsafe float MercyHealthLimit
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 3568); }

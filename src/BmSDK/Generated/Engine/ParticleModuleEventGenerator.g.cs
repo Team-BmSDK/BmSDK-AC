@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ParticleModuleEventGenerator<br/>
-/// (size = 68)
-/// (flags = 134221970)
-/// </summary>
 public partial class ParticleModuleEventGenerator : BmSDK.Engine.ParticleModuleEventBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,23 +70,17 @@ public partial class ParticleModuleEventGenerator : BmSDK.Engine.ParticleModuleE
         where TComponent : class, Framework.IScriptComponent<ParticleModuleEventGenerator>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ArrayProperty: Events
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ParticleModuleEventGenerator.FParticleEvent_GenerateInfo> Events
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.ParticleModuleEventGenerator.FParticleEvent_GenerateInfo>>(Ptr + 56); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 56); }
     }
 
-    /// <summary>
-    /// Struct: FParticleEvent_GenerateInfo
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 40)]
     public partial record struct FParticleEvent_GenerateInfo
     {
         /// <summary>
-        /// ByteProperty: Type
+        /// The type of event.
         /// </summary>
         public unsafe BmSDK.Engine.ParticleSystemComponent.EParticleEventType Type
         {
@@ -103,7 +89,7 @@ public partial class ParticleModuleEventGenerator : BmSDK.Engine.ParticleModuleE
         }
 
         /// <summary>
-        /// IntProperty: Frequency
+        /// How often to trigger the event (&lt;= 1 means EVERY time).
         /// </summary>
         public unsafe int Frequency
         {
@@ -112,7 +98,7 @@ public partial class ParticleModuleEventGenerator : BmSDK.Engine.ParticleModuleE
         }
 
         /// <summary>
-        /// IntProperty: LowFreq
+        /// Frequency range? (-1 indicates no - else [LowFreq..Frequency].
         /// </summary>
         public unsafe int LowFreq
         {
@@ -121,7 +107,7 @@ public partial class ParticleModuleEventGenerator : BmSDK.Engine.ParticleModuleE
         }
 
         /// <summary>
-        /// IntProperty: ParticleFrequency
+        /// How often to trigger the event per particle (&lt;= 1 means EVERY time) (collision only).
         /// </summary>
         public unsafe int ParticleFrequency
         {
@@ -130,7 +116,7 @@ public partial class ParticleModuleEventGenerator : BmSDK.Engine.ParticleModuleE
         }
 
         /// <summary>
-        /// BoolProperty: FirstTimeOnly
+        /// Only fire the first time (collision only).
         /// </summary>
         public unsafe bool FirstTimeOnly
         {
@@ -139,7 +125,7 @@ public partial class ParticleModuleEventGenerator : BmSDK.Engine.ParticleModuleE
         }
 
         /// <summary>
-        /// BoolProperty: LastTimeOnly
+        /// Only fire the last time (collision only).
         /// </summary>
         public unsafe bool LastTimeOnly
         {
@@ -148,7 +134,7 @@ public partial class ParticleModuleEventGenerator : BmSDK.Engine.ParticleModuleE
         }
 
         /// <summary>
-        /// BoolProperty: UseReflectedImpactVector
+        /// Use the impact vector not the hit normal (collision only).
         /// </summary>
         public unsafe bool UseReflectedImpactVector
         {
@@ -157,7 +143,7 @@ public partial class ParticleModuleEventGenerator : BmSDK.Engine.ParticleModuleE
         }
 
         /// <summary>
-        /// NameProperty: CustomName
+        /// Should the event tag with a custom name? Leave blank for the default.
         /// </summary>
         public unsafe BmSDK.FName CustomName
         {
@@ -166,7 +152,7 @@ public partial class ParticleModuleEventGenerator : BmSDK.Engine.ParticleModuleE
         }
 
         /// <summary>
-        /// ArrayProperty: ParticleModuleEventsToSendToGame
+        /// The events we want to fire off when this event has been generated
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.ParticleModuleEventSendToGame> ParticleModuleEventsToSendToGame
         {

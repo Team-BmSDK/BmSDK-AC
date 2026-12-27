@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqEvent_SetMatineeController<br/>
-/// (size = 228)
-/// (flags = 18)
-/// </summary>
 public partial class RSeqEvent_SetMatineeController : BmSDK.Engine.SequenceEvent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqEvent_SetMatineeController : BmSDK.Engine.SequenceEvent
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RSeqEvent_SetMatineeController : BmSDK.Engine.SequenceEvent
     }
 
     private static BmSDK.Function __fn_UpdateLinkToMatinee;
-    /// <summary>
-    /// Function: UpdateLinkToMatinee
-    /// </summary>
     public unsafe virtual void UpdateLinkToMatinee()
     {
         if (__fn_UpdateLinkToMatinee?.IsValid != true) __fn_UpdateLinkToMatinee = this.FindFunction("UpdateLinkToMatinee", true);
@@ -105,9 +91,6 @@ public partial class RSeqEvent_SetMatineeController : BmSDK.Engine.SequenceEvent
     }
 
     private static BmSDK.FName __name_Toggled;
-    /// <summary>
-    /// Function: Toggled
-    /// </summary>
     public unsafe override void Toggled()
     {
         if (__name_Toggled.Index == 0) __name_Toggled = new("Toggled");
@@ -118,9 +101,6 @@ public partial class RSeqEvent_SetMatineeController : BmSDK.Engine.SequenceEvent
     }
 
     private static BmSDK.FName __name_RegisterEvent;
-    /// <summary>
-    /// Function: RegisterEvent
-    /// </summary>
     public unsafe override void RegisterEvent()
     {
         if (__name_RegisterEvent.Index == 0) __name_RegisterEvent = new("RegisterEvent");

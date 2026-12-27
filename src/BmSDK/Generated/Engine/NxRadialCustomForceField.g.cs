@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: NxRadialCustomForceField<br/>
-/// (size = 520)
-/// (flags = 142606994)
-/// </summary>
 public partial class NxRadialCustomForceField : BmSDK.Engine.NxRadialForceField, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class NxRadialCustomForceField : BmSDK.Engine.NxRadialForceField,
         where TComponent : class, Framework.IScriptComponent<NxRadialCustomForceField>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// FloatProperty: SelfRotationStrength
-    /// </summary>
     public unsafe float SelfRotationStrength
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 512); }
@@ -88,7 +77,7 @@ public partial class NxRadialCustomForceField : BmSDK.Engine.NxRadialForceField,
     }
 
     /// <summary>
-    /// StructProperty: Kernel
+    /// custom force field kernel
     /// </summary>
     public unsafe System.IntPtr Kernel
     {

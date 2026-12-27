@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSpecialMoveInstance_CwClawClimbStart<br/>
-/// (size = 888)
-/// (flags = 8388626)
-/// </summary>
 public partial class RSpecialMoveInstance_CwClawClimbStart : BmSDK.BmGame.RSpecialMoveInstance_RelativeAnimMove, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSpecialMoveInstance_CwClawClimbStart : BmSDK.BmGame.RSpeci
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_HandleAction;
-    /// <summary>
-    /// Function: HandleAction
-    /// </summary>
     public unsafe override void HandleAction(BmSDK.FName ActionName)
     {
         if (__name_HandleAction.Index == 0) __name_HandleAction = new("HandleAction");
@@ -93,9 +82,6 @@ public partial class RSpecialMoveInstance_CwClawClimbStart : BmSDK.BmGame.RSpeci
     }
 
     private static BmSDK.FName __name_FinishSpecialMove;
-    /// <summary>
-    /// Function: FinishSpecialMove
-    /// </summary>
     public unsafe override void FinishSpecialMove()
     {
         if (__name_FinishSpecialMove.Index == 0) __name_FinishSpecialMove = new("FinishSpecialMove");
@@ -106,9 +92,6 @@ public partial class RSpecialMoveInstance_CwClawClimbStart : BmSDK.BmGame.RSpeci
     }
 
     private static BmSDK.Function __fn_StartNextPounceAnimation;
-    /// <summary>
-    /// Function: StartNextPounceAnimation
-    /// </summary>
     public unsafe virtual void StartNextPounceAnimation()
     {
         if (__fn_StartNextPounceAnimation?.IsValid != true) __fn_StartNextPounceAnimation = this.FindFunction("StartNextPounceAnimation", true);
@@ -119,9 +102,6 @@ public partial class RSpecialMoveInstance_CwClawClimbStart : BmSDK.BmGame.RSpeci
     }
 
     private static BmSDK.Function __fn_TriggerLaunchCam;
-    /// <summary>
-    /// Function: TriggerLaunchCam
-    /// </summary>
     public unsafe virtual void TriggerLaunchCam()
     {
         if (__fn_TriggerLaunchCam?.IsValid != true) __fn_TriggerLaunchCam = this.FindFunction("TriggerLaunchCam", true);
@@ -132,9 +112,6 @@ public partial class RSpecialMoveInstance_CwClawClimbStart : BmSDK.BmGame.RSpeci
     }
 
     private static BmSDK.Function __fn_WallClimbStartCam;
-    /// <summary>
-    /// Function: WallClimbStartCam
-    /// </summary>
     public unsafe virtual void WallClimbStartCam()
     {
         if (__fn_WallClimbStartCam?.IsValid != true) __fn_WallClimbStartCam = this.FindFunction("WallClimbStartCam", true);
@@ -145,9 +122,6 @@ public partial class RSpecialMoveInstance_CwClawClimbStart : BmSDK.BmGame.RSpeci
     }
 
     private static BmSDK.Function __fn_LookAtLandPoint;
-    /// <summary>
-    /// Function: LookAtLandPoint
-    /// </summary>
     public unsafe virtual void LookAtLandPoint()
     {
         if (__fn_LookAtLandPoint?.IsValid != true) __fn_LookAtLandPoint = this.FindFunction("LookAtLandPoint", true);
@@ -158,9 +132,6 @@ public partial class RSpecialMoveInstance_CwClawClimbStart : BmSDK.BmGame.RSpeci
     }
 
     private static BmSDK.FName __name_TriggerSpecialMove;
-    /// <summary>
-    /// Function: TriggerSpecialMove
-    /// </summary>
     public unsafe override void TriggerSpecialMove(BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator MoveLocation)
     {
         if (__name_TriggerSpecialMove.Index == 0) __name_TriggerSpecialMove = new("TriggerSpecialMove");
@@ -171,78 +142,51 @@ public partial class RSpecialMoveInstance_CwClawClimbStart : BmSDK.BmGame.RSpeci
         return;
     }
 
-    /// <summary>
-    /// StructProperty: WallLocation
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator WallLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator>(Ptr + 652);
 
-    /// <summary>
-    /// IntProperty: Phase
-    /// </summary>
     public unsafe int Phase
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 764); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 764); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAllowCancelling
-    /// </summary>
     public unsafe bool bAllowCancelling
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 768) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 768); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 768); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCancelPressed
-    /// </summary>
     public unsafe bool bCancelPressed
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 768) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 768); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 768); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDebugExtraPounce
-    /// </summary>
     public unsafe bool bDebugExtraPounce
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 768) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 768); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 768); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPlayingLongPounceIn
-    /// </summary>
     public unsafe bool bPlayingLongPounceIn
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 768) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 768); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 768); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPlayingRunPounceIn
-    /// </summary>
     public unsafe bool bPlayingRunPounceIn
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 768) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 768); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 768); }
     }
 
-    /// <summary>
-    /// ObjectProperty: GrappleGun
-    /// </summary>
     public unsafe BmSDK.BmScript.RCwGrappleGun GrappleGun
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RCwGrappleGun>(Ptr + 772); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 772); }
     }
 
-    /// <summary>
-    /// StructProperty: GroundLocation
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator GroundLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator>(Ptr + 776);
 }

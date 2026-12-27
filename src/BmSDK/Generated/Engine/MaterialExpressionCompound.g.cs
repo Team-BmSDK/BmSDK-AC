@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionCompound<br/>
-/// (size = 120)
-/// (flags = 134226066)
-/// </summary>
 public partial class MaterialExpressionCompound : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,27 +70,18 @@ public partial class MaterialExpressionCompound : BmSDK.Engine.MaterialExpressio
         where TComponent : class, Framework.IScriptComponent<MaterialExpressionCompound>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ArrayProperty: MaterialExpressions
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.MaterialExpression> MaterialExpressions
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.MaterialExpression>>(Ptr + 92); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 92); }
     }
 
-    /// <summary>
-    /// StrProperty: Caption
-    /// </summary>
     public unsafe BmSDK.FString Caption
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 104); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 104); }
     }
 
-    /// <summary>
-    /// BoolProperty: bExpanded
-    /// </summary>
     public unsafe bool bExpanded
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 116) & 1) != 0; }

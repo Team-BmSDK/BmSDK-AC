@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RPawnVillainStrange<br/>
-/// (size = 2756)
-/// (flags = 10485814)
-/// </summary>
 public partial class RPawnVillainStrange : BmSDK.BmGame.RPawnFriendly, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPawnVillainStrange : BmSDK.BmGame.RPawnFriendly, BmSDK.IGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetPrompt;
-    /// <summary>
-    /// Function: GetPrompt
-    /// </summary>
     public unsafe override BmSDK.FString GetPrompt(BmSDK.Engine.PlayerController PC)
     {
         if (__name_GetPrompt.Index == 0) __name_GetPrompt = new("GetPrompt");
@@ -93,9 +82,6 @@ public partial class RPawnVillainStrange : BmSDK.BmGame.RPawnFriendly, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_IsActive;
-    /// <summary>
-    /// Function: IsActive
-    /// </summary>
     public unsafe override bool IsActive(BmSDK.BmGame.RPlayerController PC)
     {
         if (__name_IsActive.Index == 0) __name_IsActive = new("IsActive");
@@ -107,9 +93,6 @@ public partial class RPawnVillainStrange : BmSDK.BmGame.RPawnFriendly, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_IsCounterButton;
-    /// <summary>
-    /// Function: IsCounterButton
-    /// </summary>
     public unsafe override bool IsCounterButton()
     {
         if (__name_IsCounterButton.Index == 0) __name_IsCounterButton = new("IsCounterButton");
@@ -120,9 +103,6 @@ public partial class RPawnVillainStrange : BmSDK.BmGame.RPawnFriendly, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_IsButtonPrompt;
-    /// <summary>
-    /// Function: IsButtonPrompt
-    /// </summary>
     public unsafe override bool IsButtonPrompt()
     {
         if (__name_IsButtonPrompt.Index == 0) __name_IsButtonPrompt = new("IsButtonPrompt");
@@ -133,9 +113,6 @@ public partial class RPawnVillainStrange : BmSDK.BmGame.RPawnFriendly, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_EitherButtonAllowed;
-    /// <summary>
-    /// Function: EitherButtonAllowed
-    /// </summary>
     public unsafe override bool EitherButtonAllowed()
     {
         if (__name_EitherButtonAllowed.Index == 0) __name_EitherButtonAllowed = new("EitherButtonAllowed");
@@ -146,9 +123,6 @@ public partial class RPawnVillainStrange : BmSDK.BmGame.RPawnFriendly, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_Interact;
-    /// <summary>
-    /// Function: Interact
-    /// </summary>
     public unsafe override void Interact(BmSDK.BmGame.RPlayerController PC)
     {
         if (__name_Interact.Index == 0) __name_Interact = new("Interact");
@@ -160,9 +134,6 @@ public partial class RPawnVillainStrange : BmSDK.BmGame.RPawnFriendly, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_UsesAttackButton;
-    /// <summary>
-    /// Function: UsesAttackButton
-    /// </summary>
     public unsafe override bool UsesAttackButton()
     {
         if (__name_UsesAttackButton.Index == 0) __name_UsesAttackButton = new("UsesAttackButton");
@@ -172,18 +143,12 @@ public partial class RPawnVillainStrange : BmSDK.BmGame.RPawnFriendly, BmSDK.IGa
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// BoolProperty: bUppercutStarted
-    /// </summary>
     public unsafe bool bUppercutStarted
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 2748) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 2748); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 2748); }
     }
 
-    /// <summary>
-    /// ObjectProperty: FinishPenguinMove
-    /// </summary>
     public unsafe BmSDK.BmGame.RSpecialMoveConfig FinishPenguinMove
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSpecialMoveConfig>(Ptr + 2752); }

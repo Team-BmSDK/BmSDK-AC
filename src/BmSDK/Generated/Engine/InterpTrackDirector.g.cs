@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: InterpTrackDirector<br/>
-/// (size = 132)
-/// (flags = 134226066)
-/// </summary>
 public partial class InterpTrackDirector : BmSDK.Engine.InterpTrack, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,36 +70,24 @@ public partial class InterpTrackDirector : BmSDK.Engine.InterpTrack, BmSDK.IGame
         where TComponent : class, Framework.IScriptComponent<InterpTrackDirector>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// BoolProperty: bResetCameraBehindBatman
-    /// </summary>
     public unsafe bool bResetCameraBehindBatman
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 112) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 112); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 112); }
     }
 
-    /// <summary>
-    /// BoolProperty: bKeepBatmanOnScreen
-    /// </summary>
     public unsafe bool bKeepBatmanOnScreen
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 112) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 112); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 112); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDisableCamerCollisionDuringBlend
-    /// </summary>
     public unsafe bool bDisableCamerCollisionDuringBlend
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 112) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 112); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 112); }
     }
 
-    /// <summary>
-    /// BoolProperty: bResetCameraBehindBatmanOnSkip
-    /// </summary>
     public unsafe bool bResetCameraBehindBatmanOnSkip
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 112) & 8) != 0; }
@@ -115,7 +95,7 @@ public partial class InterpTrackDirector : BmSDK.Engine.InterpTrack, BmSDK.IGame
     }
 
     /// <summary>
-    /// BoolProperty: bSimulateCameraCutsOnClients
+    /// True to allow clients to simulate their own camera cuts. Can help with latency-induced timing issues.
     /// </summary>
     public unsafe bool bSimulateCameraCutsOnClients
     {
@@ -123,18 +103,12 @@ public partial class InterpTrackDirector : BmSDK.Engine.InterpTrack, BmSDK.IGame
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 112); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 112); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDetachMic
-    /// </summary>
     public unsafe bool bDetachMic
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 112) & 32) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 112); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 112); }
     }
 
-    /// <summary>
-    /// FloatProperty: SkipBlendTime
-    /// </summary>
     public unsafe float SkipBlendTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 116); }
@@ -142,7 +116,7 @@ public partial class InterpTrackDirector : BmSDK.Engine.InterpTrack, BmSDK.IGame
     }
 
     /// <summary>
-    /// ArrayProperty: CutTrack
+    /// Array of cuts between cameras.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.InterpTrackDirector.FDirectorTrackCut> CutTrack
     {
@@ -151,13 +125,13 @@ public partial class InterpTrackDirector : BmSDK.Engine.InterpTrack, BmSDK.IGame
     }
 
     /// <summary>
-    /// Struct: FDirectorTrackCut
+    /// Information for one cut in this track.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FDirectorTrackCut
     {
         /// <summary>
-        /// FloatProperty: Time
+        /// Time to perform the cut.
         /// </summary>
         public unsafe float Time
         {
@@ -166,7 +140,7 @@ public partial class InterpTrackDirector : BmSDK.Engine.InterpTrack, BmSDK.IGame
         }
 
         /// <summary>
-        /// FloatProperty: TransitionTime
+        /// Time taken to move view to new camera.
         /// </summary>
         public unsafe float TransitionTime
         {
@@ -175,7 +149,7 @@ public partial class InterpTrackDirector : BmSDK.Engine.InterpTrack, BmSDK.IGame
         }
 
         /// <summary>
-        /// NameProperty: TargetCamGroup
+        /// GroupName of InterpGroup to cut viewpoint to.
         /// </summary>
         public unsafe BmSDK.FName TargetCamGroup
         {

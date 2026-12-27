@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RHarpoonProjectileNw<br/>
-/// (size = 624)
-/// (flags = 8388626)
-/// </summary>
 public partial class RHarpoonProjectileNw : BmSDK.BmScript.RHarpoonProjectileBm, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

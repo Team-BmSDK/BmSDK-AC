@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RRope2<br/>
-/// (size = 488)
-/// (flags = 8389138)
-/// </summary>
 public partial class RRope2 : BmSDK.BmGame.RRope2Base, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RRope2 : BmSDK.BmGame.RRope2Base, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_SpawnRope;
-    /// <summary>
-    /// Function: SpawnRope
-    /// </summary>
     public unsafe override BmSDK.BmGame.RRope2Base SpawnRope()
     {
         if (__name_SpawnRope.Index == 0) __name_SpawnRope = new("SpawnRope");

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RAnimNotify_IK<br/>
-/// (size = 45)
-/// (flags = 134230163)
-/// </summary>
 public partial class RAnimNotify_IK : BmSDK.Engine.AnimNotify, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -73,18 +65,12 @@ public partial class RAnimNotify_IK : BmSDK.Engine.AnimNotify, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RAnimNotify_IK>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ByteProperty: Hand
-    /// </summary>
     public unsafe BmSDK.BmGame.RAnimNotify_IK.EIKHand Hand
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAnimNotify_IK.EIKHand>(Ptr + 44); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// Enum: EIKHand
-    /// </summary>
     public enum EIKHand : byte
     {
         IKH_Left = 0,

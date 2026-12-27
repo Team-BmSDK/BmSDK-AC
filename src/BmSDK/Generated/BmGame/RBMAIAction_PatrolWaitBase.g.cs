@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RBMAIAction_PatrolWaitBase<br/>
-/// (size = 600)
-/// (flags = 8388627)
-/// </summary>
 public partial class RBMAIAction_PatrolWaitBase : BmSDK.BmGame.RBMAIAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RBMAIAction_PatrolWaitBase : BmSDK.BmGame.RBMAIAction, BmSD
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PlayShortOverlayAnim;
-    /// <summary>
-    /// Function: PlayShortOverlayAnim
-    /// </summary>
     public unsafe virtual void PlayShortOverlayAnim()
     {
         if (__name_PlayShortOverlayAnim.Index == 0) __name_PlayShortOverlayAnim = new("PlayShortOverlayAnim");
@@ -87,9 +76,6 @@ public partial class RBMAIAction_PatrolWaitBase : BmSDK.BmGame.RBMAIAction, BmSD
     }
 
     private static BmSDK.FName __name_PlayLongOverlayAnim;
-    /// <summary>
-    /// Function: PlayLongOverlayAnim
-    /// </summary>
     public unsafe virtual void PlayLongOverlayAnim()
     {
         if (__name_PlayLongOverlayAnim.Index == 0) __name_PlayLongOverlayAnim = new("PlayLongOverlayAnim");
@@ -100,9 +86,6 @@ public partial class RBMAIAction_PatrolWaitBase : BmSDK.BmGame.RBMAIAction, BmSD
     }
 
     private static BmSDK.Function __fn_SetWaitTime;
-    /// <summary>
-    /// Function: SetWaitTime
-    /// </summary>
     public unsafe virtual void SetWaitTime(float MinTime = default, float Range = default)
     {
         if (__fn_SetWaitTime?.IsValid != true) __fn_SetWaitTime = this.FindFunction("SetWaitTime", true);
@@ -115,9 +98,6 @@ public partial class RBMAIAction_PatrolWaitBase : BmSDK.BmGame.RBMAIAction, BmSD
     }
 
     private static BmSDK.Function __fn_SetAimAtTime;
-    /// <summary>
-    /// Function: SetAimAtTime
-    /// </summary>
     public unsafe virtual void SetAimAtTime(float MinTime = default, float Range = default)
     {
         if (__fn_SetAimAtTime?.IsValid != true) __fn_SetAimAtTime = this.FindFunction("SetAimAtTime", true);
@@ -130,9 +110,6 @@ public partial class RBMAIAction_PatrolWaitBase : BmSDK.BmGame.RBMAIAction, BmSD
     }
 
     private static BmSDK.FName __name_ActionTick;
-    /// <summary>
-    /// Function: ActionTick
-    /// </summary>
     public unsafe override BmSDK.BmGame.RBMAIAction.ActionTickResult ActionTick(float DeltaTime)
     {
         if (__name_ActionTick.Index == 0) __name_ActionTick = new("ActionTick");
@@ -144,9 +121,6 @@ public partial class RBMAIAction_PatrolWaitBase : BmSDK.BmGame.RBMAIAction, BmSD
     }
 
     private static BmSDK.Function __fn_SetAimTargets;
-    /// <summary>
-    /// Function: SetAimTargets
-    /// </summary>
     public unsafe virtual void SetAimTargets(BmSDK.TArray<BmSDK.Engine.Actor> NewAimTargets, bool bNewSetAimOnce, bool bNewCanDoLongOverlay)
     {
         if (__fn_SetAimTargets?.IsValid != true) __fn_SetAimTargets = this.FindFunction("SetAimTargets", true);
@@ -159,54 +133,36 @@ public partial class RBMAIAction_PatrolWaitBase : BmSDK.BmGame.RBMAIAction, BmSD
         return;
     }
 
-    /// <summary>
-    /// ArrayProperty: AimTargets
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Actor> AimTargets
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.Actor>>(Ptr + 572); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 572); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSetAimOnce
-    /// </summary>
     public unsafe bool bSetAimOnce
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 584) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 584); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 584); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCanDoLongOverlay
-    /// </summary>
     public unsafe bool bCanDoLongOverlay
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 584) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 584); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 584); }
     }
 
-    /// <summary>
-    /// FloatProperty: AimAtTime
-    /// </summary>
     public unsafe float AimAtTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 588); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 588); }
     }
 
-    /// <summary>
-    /// FloatProperty: WaitTime
-    /// </summary>
     public unsafe float WaitTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 592); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 592); }
     }
 
-    /// <summary>
-    /// StructProperty: OverlayAnimID
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId OverlayAnimID
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 596);
 }

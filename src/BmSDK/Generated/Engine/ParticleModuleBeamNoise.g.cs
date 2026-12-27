@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: ParticleModuleBeamNoise<br/>
-/// (size = 228)
-/// (flags = 142610578)
+/// This module implements noise for a beam emitter.
 /// </summary>
 public partial class ParticleModuleBeamNoise : BmSDK.Engine.ParticleModuleBeamBase, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class ParticleModuleBeamNoise : BmSDK.Engine.ParticleModuleBeamBa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// BoolProperty: bLowFreq_Enabled
+    /// Is low frequency noise enabled.
     /// </summary>
     public unsafe bool bLowFreq_Enabled
     {
@@ -88,7 +83,8 @@ public partial class ParticleModuleBeamNoise : BmSDK.Engine.ParticleModuleBeamBa
     }
 
     /// <summary>
-    /// BoolProperty: bNRScaleEmitterTime
+    /// If TRUE, the NoiseRangeScale will be grabbed based on the emitter time.
+    /// <br/>If FALSE, the NoiseRangeScale will be grabbed based on the particle time.
     /// </summary>
     public unsafe bool bNRScaleEmitterTime
     {
@@ -97,7 +93,7 @@ public partial class ParticleModuleBeamNoise : BmSDK.Engine.ParticleModuleBeamBa
     }
 
     /// <summary>
-    /// BoolProperty: bSmooth
+    /// Whether the noise movement should be smooth or 'jerky'.
     /// </summary>
     public unsafe bool bSmooth
     {
@@ -106,7 +102,7 @@ public partial class ParticleModuleBeamNoise : BmSDK.Engine.ParticleModuleBeamBa
     }
 
     /// <summary>
-    /// BoolProperty: bNoiseLock
+    /// INTERNAL - Whether the noise points should be locked.
     /// </summary>
     public unsafe bool bNoiseLock
     {
@@ -115,7 +111,7 @@ public partial class ParticleModuleBeamNoise : BmSDK.Engine.ParticleModuleBeamBa
     }
 
     /// <summary>
-    /// BoolProperty: bOscillate
+    /// Whether the noise points should be oscillate.
     /// </summary>
     public unsafe bool bOscillate
     {
@@ -124,7 +120,7 @@ public partial class ParticleModuleBeamNoise : BmSDK.Engine.ParticleModuleBeamBa
     }
 
     /// <summary>
-    /// BoolProperty: bUseNoiseTangents
+    /// If TRUE, calculate tangents at each noise point.
     /// </summary>
     public unsafe bool bUseNoiseTangents
     {
@@ -133,7 +129,7 @@ public partial class ParticleModuleBeamNoise : BmSDK.Engine.ParticleModuleBeamBa
     }
 
     /// <summary>
-    /// BoolProperty: bTargetNoise
+    /// Whether to apply noise to the target point (or end of line in distance mode...) If TRUE, the beam could potentially 'leave' the target...
     /// </summary>
     public unsafe bool bTargetNoise
     {
@@ -142,7 +138,7 @@ public partial class ParticleModuleBeamNoise : BmSDK.Engine.ParticleModuleBeamBa
     }
 
     /// <summary>
-    /// BoolProperty: bApplyNoiseScale
+    /// If TRUE, apply the noise scale to the beam.
     /// </summary>
     public unsafe bool bApplyNoiseScale
     {
@@ -151,7 +147,7 @@ public partial class ParticleModuleBeamNoise : BmSDK.Engine.ParticleModuleBeamBa
     }
 
     /// <summary>
-    /// IntProperty: Frequency
+    /// The frequency of noise points.
     /// </summary>
     public unsafe int Frequency
     {
@@ -160,7 +156,7 @@ public partial class ParticleModuleBeamNoise : BmSDK.Engine.ParticleModuleBeamBa
     }
 
     /// <summary>
-    /// IntProperty: Frequency_LowRange
+    /// If not 0, then the frequency will select a random value in the range [Frequency_LowRange..Frequency]
     /// </summary>
     public unsafe int Frequency_LowRange
     {
@@ -169,25 +165,25 @@ public partial class ParticleModuleBeamNoise : BmSDK.Engine.ParticleModuleBeamBa
     }
 
     /// <summary>
-    /// StructProperty: NoiseRange
+    /// The noise point ranges.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector NoiseRange
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 68);
 
     /// <summary>
-    /// StructProperty: NoiseRangeScale
+    /// A scale factor that will be applied to the noise range.
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat NoiseRangeScale
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 96);
 
     /// <summary>
-    /// StructProperty: NoiseSpeed
+    /// The speed with which to move each noise point.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector NoiseSpeed
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 124);
 
     /// <summary>
-    /// FloatProperty: NoiseLockRadius
+    /// Default target-point information to use if the beam method is endpoint.
     /// </summary>
     public unsafe float NoiseLockRadius
     {
@@ -196,7 +192,7 @@ public partial class ParticleModuleBeamNoise : BmSDK.Engine.ParticleModuleBeamBa
     }
 
     /// <summary>
-    /// FloatProperty: NoiseLockTime
+    /// How long the noise points should be locked - 0.0 indicates forever.
     /// </summary>
     public unsafe float NoiseLockTime
     {
@@ -205,7 +201,7 @@ public partial class ParticleModuleBeamNoise : BmSDK.Engine.ParticleModuleBeamBa
     }
 
     /// <summary>
-    /// FloatProperty: NoiseTension
+    /// The tension to apply to the tessellated noise line.
     /// </summary>
     public unsafe float NoiseTension
     {
@@ -214,13 +210,13 @@ public partial class ParticleModuleBeamNoise : BmSDK.Engine.ParticleModuleBeamBa
     }
 
     /// <summary>
-    /// StructProperty: NoiseTangentStrength
+    /// The strength of noise tangents, if enabled.
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat NoiseTangentStrength
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 164);
 
     /// <summary>
-    /// IntProperty: NoiseTessellation
+    /// The amount of tessellation between noise points.
     /// </summary>
     public unsafe int NoiseTessellation
     {
@@ -229,7 +225,9 @@ public partial class ParticleModuleBeamNoise : BmSDK.Engine.ParticleModuleBeamBa
     }
 
     /// <summary>
-    /// FloatProperty: FrequencyDistance
+    /// The distance at which to deposit noise points.
+    /// <br/>If 0.0, then use the static frequency value.
+    /// <br/>If not, distribute noise points at the given distance, up to the static Frequency value. At that point, evenly distribute them along the beam.
     /// </summary>
     public unsafe float FrequencyDistance
     {
@@ -238,7 +236,8 @@ public partial class ParticleModuleBeamNoise : BmSDK.Engine.ParticleModuleBeamBa
     }
 
     /// <summary>
-    /// StructProperty: NoiseScale
+    /// The scale factor to apply to noise range.
+    /// <br/>The lookup value is determined by dividing the number of noise points present by the maximum number of noise points (Frequency).
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat NoiseScale
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 200);

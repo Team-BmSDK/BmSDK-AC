@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: InterpTrackInstVectorProp<br/>
-/// (size = 68)
-/// (flags = 134217874)
-/// </summary>
 public partial class InterpTrackInstVectorProp : BmSDK.Engine.InterpTrackInstProperty, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class InterpTrackInstVectorProp : BmSDK.Engine.InterpTrackInstPro
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: VectorProp
+    /// Pointer to vector property in TrackObject.
     /// </summary>
     public unsafe System.IntPtr VectorProp
     {
@@ -88,7 +80,7 @@ public partial class InterpTrackInstVectorProp : BmSDK.Engine.InterpTrackInstPro
     }
 
     /// <summary>
-    /// StructProperty: ResetVector
+    /// Saved value for restoring state when exiting Matinee.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 ResetVector
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 56);

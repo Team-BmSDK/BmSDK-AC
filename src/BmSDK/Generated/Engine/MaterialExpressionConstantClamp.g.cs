@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionConstantClamp<br/>
-/// (size = 128)
-/// (flags = 134217874)
-/// </summary>
 public partial class MaterialExpressionConstantClamp : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,24 +70,15 @@ public partial class MaterialExpressionConstantClamp : BmSDK.Engine.MaterialExpr
         where TComponent : class, Framework.IScriptComponent<MaterialExpressionConstantClamp>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: Input
-    /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput Input
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 92);
 
-    /// <summary>
-    /// FloatProperty: Min
-    /// </summary>
     public unsafe float Min
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 120); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 120); }
     }
 
-    /// <summary>
-    /// FloatProperty: Max
-    /// </summary>
     public unsafe float Max
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 124); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RConstrainingComponent<br/>
-/// (size = 104)
-/// (flags = 144703634)
-/// </summary>
 public partial class RConstrainingComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RConstrainingComponent : BmSDK.Engine.ActorComponent, BmSDK
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_Finalise;
-    /// <summary>
-    /// Function: Finalise
-    /// </summary>
     public unsafe virtual void Finalise()
     {
         if (__fn_Finalise?.IsValid != true) __fn_Finalise = this.FindFunction("Finalise", true);
@@ -92,9 +81,6 @@ public partial class RConstrainingComponent : BmSDK.Engine.ActorComponent, BmSDK
     }
 
     private static BmSDK.Function __fn_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe virtual void Initialise()
     {
         if (__fn_Initialise?.IsValid != true) __fn_Initialise = this.FindFunction("Initialise", true);
@@ -105,9 +91,6 @@ public partial class RConstrainingComponent : BmSDK.Engine.ActorComponent, BmSDK
     }
 
     private static BmSDK.Function __fn_UpdateRBConstraints;
-    /// <summary>
-    /// Function: UpdateRBConstraints
-    /// </summary>
     public unsafe virtual bool UpdateRBConstraints(bool bNoPhys = default)
     {
         if (__fn_UpdateRBConstraints?.IsValid != true) __fn_UpdateRBConstraints = this.FindFunction("UpdateRBConstraints", true);
@@ -126,9 +109,6 @@ public partial class RConstrainingComponent : BmSDK.Engine.ActorComponent, BmSDK
     }
 
     private static BmSDK.Function __fn_ClearRBConstraints;
-    /// <summary>
-    /// Function: ClearRBConstraints
-    /// </summary>
     public unsafe virtual void ClearRBConstraints()
     {
         if (__fn_ClearRBConstraints?.IsValid != true) __fn_ClearRBConstraints = this.FindFunction("ClearRBConstraints", true);
@@ -146,9 +126,6 @@ public partial class RConstrainingComponent : BmSDK.Engine.ActorComponent, BmSDK
     }
 
     private static BmSDK.Function __fn_AddRBConstraint;
-    /// <summary>
-    /// Function: AddRBConstraint
-    /// </summary>
     public unsafe virtual void AddRBConstraint(BmSDK.Engine.RB_ConstraintSetup ConstraintSetup)
     {
         if (__fn_AddRBConstraint?.IsValid != true) __fn_AddRBConstraint = this.FindFunction("AddRBConstraint", true);
@@ -166,36 +143,24 @@ public partial class RConstrainingComponent : BmSDK.Engine.ActorComponent, BmSDK
         return;
     }
 
-    /// <summary>
-    /// ComponentProperty: ConstrainedComponent
-    /// </summary>
     public unsafe BmSDK.Engine.PrimitiveComponent ConstrainedComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PrimitiveComponent>(Ptr + 72); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 72); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ConstraintSetups
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.RB_ConstraintSetup> ConstraintSetups
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.RB_ConstraintSetup>>(Ptr + 76); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 76); }
     }
 
-    /// <summary>
-    /// ArrayProperty: Constraints
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.RB_ConstraintInstance> Constraints
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.RB_ConstraintInstance>>(Ptr + 88); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 88); }
     }
 
-    /// <summary>
-    /// BoolProperty: bConstraintsCleared
-    /// </summary>
     public unsafe bool bConstraintsCleared
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 100) & 1) != 0; }

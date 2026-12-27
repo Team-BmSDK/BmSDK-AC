@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAnimNotify_IdleConfigOutput<br/>
-/// (size = 80)
-/// (flags = 134230162)
-/// </summary>
 public partial class RAnimNotify_IdleConfigOutput : BmSDK.Engine.AnimNotify_Script, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,15 +70,9 @@ public partial class RAnimNotify_IdleConfigOutput : BmSDK.Engine.AnimNotify_Scri
         where TComponent : class, Framework.IScriptComponent<RAnimNotify_IdleConfigOutput>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: Gid
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FGuid Gid
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FGuid>(Ptr + 68);
 
-    /// <summary>
-    /// NameProperty: KismetOutputName
-    /// </summary>
     public unsafe BmSDK.FName KismetOutputName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 72); }

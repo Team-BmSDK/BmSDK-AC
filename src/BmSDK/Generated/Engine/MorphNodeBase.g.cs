@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: MorphNodeBase<br/>
-/// (size = 92)
-/// (flags = 142606483)
-/// </summary>
 public partial class MorphNodeBase : BmSDK.Engine.AnimObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,7 +66,7 @@ public partial class MorphNodeBase : BmSDK.Engine.AnimObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// NameProperty: NodeName
+    /// User-defined name of morph node, used for identifying a particular by node for example.
     /// </summary>
     public unsafe BmSDK.FName NodeName
     {
@@ -83,7 +75,7 @@ public partial class MorphNodeBase : BmSDK.Engine.AnimObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bDrawSlider
+    /// If true, draw a slider for this node in the AnimSetViewer.
     /// </summary>
     public unsafe bool bDrawSlider
     {

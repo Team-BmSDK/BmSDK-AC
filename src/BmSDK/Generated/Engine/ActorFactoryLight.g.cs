@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ActorFactoryLight<br/>
-/// (size = 96)
-/// (flags = 142618774)
-/// </summary>
 public partial class ActorFactoryLight : BmSDK.Engine.ActorFactory, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class ActorFactoryLight : BmSDK.Engine.ActorFactory, BmSDK.IGameO
         where TComponent : class, Framework.IScriptComponent<ActorFactoryLight>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ComponentProperty: LightComponent
-    /// </summary>
     public unsafe BmSDK.Engine.PointLightComponent LightComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PointLightComponent>(Ptr + 92); }

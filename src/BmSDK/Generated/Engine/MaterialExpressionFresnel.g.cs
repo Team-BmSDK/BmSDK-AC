@@ -1,12 +1,9 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: MaterialExpressionFresnel<br/>
-/// (size = 124)
-/// (flags = 134226066)
+/// Allows the artists to quickly set up a Fresnel term. Returns:
+/// <para/>
+/// pow(1 - max(Normal dot Camera,0),Exponent)
 /// </summary>
 public partial class MaterialExpressionFresnel : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
@@ -79,7 +76,7 @@ public partial class MaterialExpressionFresnel : BmSDK.Engine.MaterialExpression
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// FloatProperty: Exponent
+    /// The exponent to pass into the pow() function
     /// </summary>
     public unsafe float Exponent
     {
@@ -88,7 +85,7 @@ public partial class MaterialExpressionFresnel : BmSDK.Engine.MaterialExpression
     }
 
     /// <summary>
-    /// StructProperty: Normal
+    /// The normal to dot with the camera vector
     /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput Normal
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 96);

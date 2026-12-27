@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMAIAction_ArmourThugCasBrag<br/>
-/// (size = 592)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMAIAction_ArmourThugCasBrag : BmSDK.BmGame.RBMAIAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMAIAction_ArmourThugCasBrag : BmSDK.BmGame.RBMAIAction, B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_PlayBragAnim;
-    /// <summary>
-    /// Function: PlayBragAnim
-    /// </summary>
     public unsafe virtual void PlayBragAnim()
     {
         if (__fn_PlayBragAnim?.IsValid != true) __fn_PlayBragAnim = this.FindFunction("PlayBragAnim", true);
@@ -92,9 +81,6 @@ public partial class RBMAIAction_ArmourThugCasBrag : BmSDK.BmGame.RBMAIAction, B
     }
 
     private static BmSDK.FName __name_ActionTick;
-    /// <summary>
-    /// Function: ActionTick
-    /// </summary>
     public unsafe override BmSDK.BmGame.RBMAIAction.ActionTickResult ActionTick(float DeltaTime)
     {
         if (__name_ActionTick.Index == 0) __name_ActionTick = new("ActionTick");
@@ -106,9 +92,6 @@ public partial class RBMAIAction_ArmourThugCasBrag : BmSDK.BmGame.RBMAIAction, B
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -119,9 +102,6 @@ public partial class RBMAIAction_ArmourThugCasBrag : BmSDK.BmGame.RBMAIAction, B
     }
 
     private static BmSDK.Function __fn_SetCasualty;
-    /// <summary>
-    /// Function: SetCasualty
-    /// </summary>
     public unsafe virtual void SetCasualty(BmSDK.BmGame.RPawnVillain NewCas)
     {
         if (__fn_SetCasualty?.IsValid != true) __fn_SetCasualty = this.FindFunction("SetCasualty", true);
@@ -132,51 +112,33 @@ public partial class RBMAIAction_ArmourThugCasBrag : BmSDK.BmGame.RBMAIAction, B
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: Casualty
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnVillain Casualty
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnVillain>(Ptr + 572); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 572); }
     }
 
-    /// <summary>
-    /// BoolProperty: bStartedPlayBrag
-    /// </summary>
     public unsafe bool bStartedPlayBrag
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 576) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 576); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 576); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIsExiting
-    /// </summary>
     public unsafe bool bIsExiting
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 576) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 576); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 576); }
     }
 
-    /// <summary>
-    /// IntProperty: PrevAnimIndex
-    /// </summary>
     public unsafe int PrevAnimIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 580); }
     }
 
-    /// <summary>
-    /// StructProperty: BragAnim
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId BragAnim
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 584);
 
-    /// <summary>
-    /// FloatProperty: NewAnimTimer
-    /// </summary>
     public unsafe float NewAnimTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 588); }

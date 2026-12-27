@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: PointLightMovable<br/>
-/// (size = 444)
-/// (flags = 142606994)
+/// Movable version of PointLight.
 /// </summary>
 public partial class PointLightMovable : BmSDK.Engine.PointLight, BmSDK.IGameObject
 {

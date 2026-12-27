@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCombatMove_BatmanEvade<br/>
-/// (size = 532)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_BatmanEvade : BmSDK.BmGame.RCombatMove_BatmanAttack, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_BatmanEvade : BmSDK.BmGame.RCombatMove_BatmanAt
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_MovingAwayFrom;
-    /// <summary>
-    /// Function: MovingAwayFrom
-    /// </summary>
     public unsafe override bool MovingAwayFrom(BmSDK.BmGame.RPawnVillain testVillain)
     {
         if (__name_MovingAwayFrom.Index == 0) __name_MovingAwayFrom = new("MovingAwayFrom");
@@ -93,9 +82,6 @@ public partial class RCombatMove_BatmanEvade : BmSDK.BmGame.RCombatMove_BatmanAt
     }
 
     private static BmSDK.FName __name_ExitMove;
-    /// <summary>
-    /// Function: ExitMove
-    /// </summary>
     public unsafe override void ExitMove()
     {
         if (__name_ExitMove.Index == 0) __name_ExitMove = new("ExitMove");
@@ -106,9 +92,6 @@ public partial class RCombatMove_BatmanEvade : BmSDK.BmGame.RCombatMove_BatmanAt
     }
 
     private static BmSDK.Function __fn_StartLedgeCheck;
-    /// <summary>
-    /// Function: StartLedgeCheck
-    /// </summary>
     public unsafe virtual void StartLedgeCheck()
     {
         if (__fn_StartLedgeCheck?.IsValid != true) __fn_StartLedgeCheck = this.FindFunction("StartLedgeCheck", true);
@@ -119,9 +102,6 @@ public partial class RCombatMove_BatmanEvade : BmSDK.BmGame.RCombatMove_BatmanAt
     }
 
     private static BmSDK.Function __fn_SetCameraLookAt;
-    /// <summary>
-    /// Function: SetCameraLookAt
-    /// </summary>
     public unsafe virtual void SetCameraLookAt()
     {
         if (__fn_SetCameraLookAt?.IsValid != true) __fn_SetCameraLookAt = this.FindFunction("SetCameraLookAt", true);
@@ -132,9 +112,6 @@ public partial class RCombatMove_BatmanEvade : BmSDK.BmGame.RCombatMove_BatmanAt
     }
 
     private static BmSDK.FName __name_TriggerStrikeAttempted;
-    /// <summary>
-    /// Function: TriggerStrikeAttempted
-    /// </summary>
     public unsafe override void TriggerStrikeAttempted(bool bStun = default)
     {
         if (__name_TriggerStrikeAttempted.Index == 0) __name_TriggerStrikeAttempted = new("TriggerStrikeAttempted");
@@ -146,9 +123,6 @@ public partial class RCombatMove_BatmanEvade : BmSDK.BmGame.RCombatMove_BatmanAt
     }
 
     private static BmSDK.FName __name_CanBeTracked;
-    /// <summary>
-    /// Function: CanBeTracked
-    /// </summary>
     public unsafe override bool CanBeTracked()
     {
         if (__name_CanBeTracked.Index == 0) __name_CanBeTracked = new("CanBeTracked");
@@ -159,9 +133,6 @@ public partial class RCombatMove_BatmanEvade : BmSDK.BmGame.RCombatMove_BatmanAt
     }
 
     private static BmSDK.FName __name_AllowNextStrike;
-    /// <summary>
-    /// Function: AllowNextStrike
-    /// </summary>
     public unsafe override void AllowNextStrike()
     {
         if (__name_AllowNextStrike.Index == 0) __name_AllowNextStrike = new("AllowNextStrike");
@@ -172,9 +143,6 @@ public partial class RCombatMove_BatmanEvade : BmSDK.BmGame.RCombatMove_BatmanAt
     }
 
     private static BmSDK.FName __name_InitialiseSimulated;
-    /// <summary>
-    /// Function: InitialiseSimulated
-    /// </summary>
     public unsafe override void InitialiseSimulated()
     {
         if (__name_InitialiseSimulated.Index == 0) __name_InitialiseSimulated = new("InitialiseSimulated");
@@ -185,9 +153,6 @@ public partial class RCombatMove_BatmanEvade : BmSDK.BmGame.RCombatMove_BatmanAt
     }
 
     private static BmSDK.FName __name_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe override void Initialise()
     {
         if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");
@@ -198,9 +163,6 @@ public partial class RCombatMove_BatmanEvade : BmSDK.BmGame.RCombatMove_BatmanAt
     }
 
     private static BmSDK.Function __fn_DiveOnGround;
-    /// <summary>
-    /// Function: DiveOnGround
-    /// </summary>
     public unsafe virtual void DiveOnGround()
     {
         if (__fn_DiveOnGround?.IsValid != true) __fn_DiveOnGround = this.FindFunction("DiveOnGround", true);
@@ -211,9 +173,6 @@ public partial class RCombatMove_BatmanEvade : BmSDK.BmGame.RCombatMove_BatmanAt
     }
 
     private static BmSDK.Function __fn_DiveInAir;
-    /// <summary>
-    /// Function: DiveInAir
-    /// </summary>
     public unsafe virtual void DiveInAir()
     {
         if (__fn_DiveInAir?.IsValid != true) __fn_DiveInAir = this.FindFunction("DiveInAir", true);
@@ -223,36 +182,21 @@ public partial class RCombatMove_BatmanEvade : BmSDK.BmGame.RCombatMove_BatmanAt
         return;
     }
 
-    /// <summary>
-    /// StructProperty: EvadeDir
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 EvadeDir
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 492);
 
-    /// <summary>
-    /// StructProperty: EvadeAnimID
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId EvadeAnimID
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 504);
 
-    /// <summary>
-    /// NameProperty: EvadeName
-    /// </summary>
     public unsafe BmSDK.FName EvadeName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 508); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 508); }
     }
 
-    /// <summary>
-    /// StructProperty: PredictedEndLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 PredictedEndLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 516);
 
-    /// <summary>
-    /// BoolProperty: bDiveInAir
-    /// </summary>
     public unsafe bool bDiveInAir
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528) & 1) != 0; }

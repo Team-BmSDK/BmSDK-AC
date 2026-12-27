@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAnimNotify_SpawnParticleFX<br/>
-/// (size = 76)
-/// (flags = 134230162)
-/// </summary>
 public partial class RAnimNotify_SpawnParticleFX : BmSDK.Engine.AnimNotify, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,108 +70,72 @@ public partial class RAnimNotify_SpawnParticleFX : BmSDK.Engine.AnimNotify, BmSD
         where TComponent : class, Framework.IScriptComponent<RAnimNotify_SpawnParticleFX>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ByteProperty: BoneOrSocket
-    /// </summary>
     public unsafe BmSDK.BmGame.RAnimNotify_SpawnParticleFX.BoneOrSocketSource BoneOrSocket
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAnimNotify_SpawnParticleFX.BoneOrSocketSource>(Ptr + 44); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// NameProperty: SocketName
-    /// </summary>
     public unsafe BmSDK.FName SocketName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 48); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 48); }
     }
 
-    /// <summary>
-    /// NameProperty: SocketNameMirrored
-    /// </summary>
     public unsafe BmSDK.FName SocketNameMirrored
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 56); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 56); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ParticleSystem
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystem ParticleSystem
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystem>(Ptr + 64); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 64); }
     }
 
-    /// <summary>
-    /// BoolProperty: AttachToBone
-    /// </summary>
     public unsafe bool AttachToBone
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 68) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 68); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 68); }
     }
 
-    /// <summary>
-    /// BoolProperty: IgnoreBoneYaw
-    /// </summary>
     public unsafe bool IgnoreBoneYaw
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 68) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 68); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 68); }
     }
 
-    /// <summary>
-    /// BoolProperty: IgnoreBonePitch
-    /// </summary>
     public unsafe bool IgnoreBonePitch
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 68) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 68); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 68); }
     }
 
-    /// <summary>
-    /// BoolProperty: IgnoreBoneRoll
-    /// </summary>
     public unsafe bool IgnoreBoneRoll
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 68) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 68); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 68); }
     }
 
-    /// <summary>
-    /// BoolProperty: SnapToGround
-    /// </summary>
     public unsafe bool SnapToGround
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 68) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 68); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 68); }
     }
 
-    /// <summary>
-    /// BoolProperty: EditorPreview
-    /// </summary>
     public unsafe bool EditorPreview
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 68) & 32) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 68); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 68); }
     }
 
-    /// <summary>
-    /// IntProperty: TranslucencySortPriority
-    /// </summary>
     public unsafe int TranslucencySortPriority
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 72); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 72); }
     }
 
-    /// <summary>
-    /// Enum: BoneOrSocketSource
-    /// </summary>
     public enum BoneOrSocketSource : byte
     {
         BOSS_Bone = 0,

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RPawnVillainChapter0KickingGuard<br/>
-/// (size = 3616)
-/// (flags = 10485814)
-/// </summary>
 public partial class RPawnVillainChapter0KickingGuard : BmSDK.BmGame.RPawnVillainThug, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPawnVillainChapter0KickingGuard : BmSDK.BmGame.RPawnVillai
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_CheckBossCounter;
-    /// <summary>
-    /// Function: CheckBossCounter
-    /// </summary>
     public unsafe override bool CheckBossCounter(BmSDK.BmGame.RPawnVillain targ)
     {
         if (__name_CheckBossCounter.Index == 0) __name_CheckBossCounter = new("CheckBossCounter");
@@ -93,9 +82,6 @@ public partial class RPawnVillainChapter0KickingGuard : BmSDK.BmGame.RPawnVillai
     }
 
     private static BmSDK.Function __fn_GotoKismetBehaviour;
-    /// <summary>
-    /// Function: GotoKismetBehaviour
-    /// </summary>
     public unsafe virtual void GotoKismetBehaviour()
     {
         if (__fn_GotoKismetBehaviour?.IsValid != true) __fn_GotoKismetBehaviour = this.FindFunction("GotoKismetBehaviour", true);
@@ -106,9 +92,6 @@ public partial class RPawnVillainChapter0KickingGuard : BmSDK.BmGame.RPawnVillai
     }
 
     private static BmSDK.FName __name_IsVulnerableToPawn;
-    /// <summary>
-    /// Function: IsVulnerableToPawn
-    /// </summary>
     public unsafe override bool IsVulnerableToPawn(BmSDK.BmGame.RPawnCombat Attacker)
     {
         if (__name_IsVulnerableToPawn.Index == 0) __name_IsVulnerableToPawn = new("IsVulnerableToPawn");
@@ -120,9 +103,6 @@ public partial class RPawnVillainChapter0KickingGuard : BmSDK.BmGame.RPawnVillai
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -134,9 +114,6 @@ public partial class RPawnVillainChapter0KickingGuard : BmSDK.BmGame.RPawnVillai
     }
 
     private static BmSDK.FName __name_ProcessDamagedBy;
-    /// <summary>
-    /// Function: ProcessDamagedBy
-    /// </summary>
     public unsafe override BmSDK.BmGame.RPawnCombat.DamageResult ProcessDamagedBy(out BmSDK.BmGame.RPawnCombat.FDamageInfo DmgInfo)
     {
         if (__name_ProcessDamagedBy.Index == 0) __name_ProcessDamagedBy = new("ProcessDamagedBy");
@@ -148,9 +125,6 @@ public partial class RPawnVillainChapter0KickingGuard : BmSDK.BmGame.RPawnVillai
     }
 
     private static BmSDK.FName __name_IsVulnerableToTakedown;
-    /// <summary>
-    /// Function: IsVulnerableToTakedown
-    /// </summary>
     public unsafe override bool IsVulnerableToTakedown(BmSDK.FString takedown)
     {
         if (__name_IsVulnerableToTakedown.Index == 0) __name_IsVulnerableToTakedown = new("IsVulnerableToTakedown");
@@ -162,9 +136,6 @@ public partial class RPawnVillainChapter0KickingGuard : BmSDK.BmGame.RPawnVillai
     }
 
     private static BmSDK.FName __name_IsAwareOfPlayer;
-    /// <summary>
-    /// Function: IsAwareOfPlayer
-    /// </summary>
     public unsafe override bool IsAwareOfPlayer(BmSDK.BmGame.RPawnPlayer PlayerPawn, BmSDK.Class dmgType = default)
     {
         if (__name_IsAwareOfPlayer.Index == 0) __name_IsAwareOfPlayer = new("IsAwareOfPlayer");
@@ -177,9 +148,6 @@ public partial class RPawnVillainChapter0KickingGuard : BmSDK.BmGame.RPawnVillai
     }
 
     private static BmSDK.FName __name_IsBoss;
-    /// <summary>
-    /// Function: IsBoss
-    /// </summary>
     public unsafe override bool IsBoss()
     {
         if (__name_IsBoss.Index == 0) __name_IsBoss = new("IsBoss");
@@ -190,9 +158,6 @@ public partial class RPawnVillainChapter0KickingGuard : BmSDK.BmGame.RPawnVillai
     }
 
     private static BmSDK.Function __fn_HideRadio;
-    /// <summary>
-    /// Function: HideRadio
-    /// </summary>
     public unsafe virtual void HideRadio()
     {
         if (__fn_HideRadio?.IsValid != true) __fn_HideRadio = this.FindFunction("HideRadio", true);
@@ -203,9 +168,6 @@ public partial class RPawnVillainChapter0KickingGuard : BmSDK.BmGame.RPawnVillai
     }
 
     private static BmSDK.FName __name_ModifyDamageAmount;
-    /// <summary>
-    /// Function: ModifyDamageAmount
-    /// </summary>
     public unsafe override void ModifyDamageAmount(BmSDK.Class dmgType, out float DmgAmount)
     {
         if (__name_ModifyDamageAmount.Index == 0) __name_ModifyDamageAmount = new("ModifyDamageAmount");
@@ -217,75 +179,48 @@ public partial class RPawnVillainChapter0KickingGuard : BmSDK.BmGame.RPawnVillai
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: Bats
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnPlayer Bats
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnPlayer>(Ptr + 3564); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3564); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHasBeenAttacked
-    /// </summary>
     public unsafe bool bHasBeenAttacked
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3568) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3568); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 3568); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDoneFirstAttack
-    /// </summary>
     public unsafe bool bDoneFirstAttack
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3568) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3568); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 3568); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAttackingNow
-    /// </summary>
     public unsafe bool bAttackingNow
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3568) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3568); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 3568); }
     }
 
-    /// <summary>
-    /// StructProperty: SavedDireciton
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 SavedDireciton
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 3572);
 
-    /// <summary>
-    /// ObjectProperty: DCBMCounterAnimset
-    /// </summary>
     public unsafe BmSDK.Engine.AnimSet DCBMCounterAnimset
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(Ptr + 3584); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3584); }
     }
 
-    /// <summary>
-    /// ObjectProperty: DCCounterAnimset
-    /// </summary>
     public unsafe BmSDK.Engine.AnimSet DCCounterAnimset
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(Ptr + 3588); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3588); }
     }
 
-    /// <summary>
-    /// StructProperty: SpawnLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 SpawnLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 3592);
 
-    /// <summary>
-    /// StructProperty: SpawnRotation
-    /// </summary>
     public unsafe ref BmSDK.Rotator SpawnRotation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 3604);
 }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MorphNodeWeightByBoneAngle<br/>
-/// (size = 164)
-/// (flags = 142606482)
-/// </summary>
 public partial class MorphNodeWeightByBoneAngle : BmSDK.Engine.MorphNodeWeightBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,23 +71,17 @@ public partial class MorphNodeWeightByBoneAngle : BmSDK.Engine.MorphNodeWeightBa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// Struct: FBoneAngleMorph
+    /// Structure defining Angle to Morph weight correspondance
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FBoneAngleMorph
     {
-        /// <summary>
-        /// FloatProperty: Angle
-        /// </summary>
         public unsafe float Angle
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: TargetWeight
-        /// </summary>
         public unsafe float TargetWeight
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 4); }; }
@@ -103,18 +89,12 @@ public partial class MorphNodeWeightByBoneAngle : BmSDK.Engine.MorphNodeWeightBa
         }
     }
 
-    /// <summary>
-    /// FloatProperty: Angle
-    /// </summary>
     public unsafe float Angle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 104); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 104); }
     }
 
-    /// <summary>
-    /// FloatProperty: NodeWeight
-    /// </summary>
     public unsafe float NodeWeight
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 108); }
@@ -122,7 +102,7 @@ public partial class MorphNodeWeightByBoneAngle : BmSDK.Engine.MorphNodeWeightBa
     }
 
     /// <summary>
-    /// NameProperty: BaseBoneName
+    /// Base Bone Name
     /// </summary>
     public unsafe BmSDK.FName BaseBoneName
     {
@@ -131,7 +111,7 @@ public partial class MorphNodeWeightByBoneAngle : BmSDK.Engine.MorphNodeWeightBa
     }
 
     /// <summary>
-    /// ByteProperty: BaseBoneAxis
+    /// Axis to use on Base Bone, X, Y or Z
     /// </summary>
     public unsafe BmSDK.GameObject.EAxis BaseBoneAxis
     {
@@ -140,7 +120,7 @@ public partial class MorphNodeWeightByBoneAngle : BmSDK.Engine.MorphNodeWeightBa
     }
 
     /// <summary>
-    /// ByteProperty: AngleBoneAxis
+    /// Axis to use on Angle Bone, X, Y or Z
     /// </summary>
     public unsafe BmSDK.GameObject.EAxis AngleBoneAxis
     {
@@ -149,7 +129,7 @@ public partial class MorphNodeWeightByBoneAngle : BmSDK.Engine.MorphNodeWeightBa
     }
 
     /// <summary>
-    /// BoolProperty: bInvertBaseBoneAxis
+    /// Should the Angle bone axis be inverted?
     /// </summary>
     public unsafe bool bInvertBaseBoneAxis
     {
@@ -158,7 +138,7 @@ public partial class MorphNodeWeightByBoneAngle : BmSDK.Engine.MorphNodeWeightBa
     }
 
     /// <summary>
-    /// BoolProperty: bInvertAngleBoneAxis
+    /// Should the Angle bone axis be inverted?
     /// </summary>
     public unsafe bool bInvertAngleBoneAxis
     {
@@ -166,9 +146,6 @@ public partial class MorphNodeWeightByBoneAngle : BmSDK.Engine.MorphNodeWeightBa
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 124); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 124); }
     }
 
-    /// <summary>
-    /// BoolProperty: bControlMaterialParameter
-    /// </summary>
     public unsafe bool bControlMaterialParameter
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 124) & 4) != 0; }
@@ -176,7 +153,7 @@ public partial class MorphNodeWeightByBoneAngle : BmSDK.Engine.MorphNodeWeightBa
     }
 
     /// <summary>
-    /// NameProperty: AngleBoneName
+    /// Angle bone name
     /// </summary>
     public unsafe BmSDK.FName AngleBoneName
     {
@@ -184,27 +161,18 @@ public partial class MorphNodeWeightByBoneAngle : BmSDK.Engine.MorphNodeWeightBa
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 128); }
     }
 
-    /// <summary>
-    /// IntProperty: MaterialSlotId
-    /// </summary>
     public unsafe int MaterialSlotId
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 136); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 136); }
     }
 
-    /// <summary>
-    /// NameProperty: ScalarParameterName
-    /// </summary>
     public unsafe BmSDK.FName ScalarParameterName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 140); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 140); }
     }
 
-    /// <summary>
-    /// ObjectProperty: MaterialInstanceConstant
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInstanceConstant MaterialInstanceConstant
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInstanceConstant>(Ptr + 148); }
@@ -212,7 +180,7 @@ public partial class MorphNodeWeightByBoneAngle : BmSDK.Engine.MorphNodeWeightBa
     }
 
     /// <summary>
-    /// ArrayProperty: WeightArray
+    /// Array of points translating angles into morph weights
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.MorphNodeWeightByBoneAngle.FBoneAngleMorph> WeightArray
     {

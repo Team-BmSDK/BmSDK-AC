@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqAct_SetParticleSysParam<br/>
-/// (size = 224)
-/// (flags = 8396818)
-/// </summary>
 public partial class SeqAct_SetParticleSysParam : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class SeqAct_SetParticleSysParam : BmSDK.Engine.SequenceAction, B
         where TComponent : class, Framework.IScriptComponent<SeqAct_SetParticleSysParam>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ArrayProperty: InstanceParameters
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ParticleSystemComponent.FParticleSysParam> InstanceParameters
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.ParticleSystemComponent.FParticleSysParam>>(Ptr + 204); }
@@ -88,7 +77,7 @@ public partial class SeqAct_SetParticleSysParam : BmSDK.Engine.SequenceAction, B
     }
 
     /// <summary>
-    /// BoolProperty: bOverrideScalar
+    /// Should ScalarValue override any entries to InstanceParameters?
     /// </summary>
     public unsafe bool bOverrideScalar
     {
@@ -97,7 +86,7 @@ public partial class SeqAct_SetParticleSysParam : BmSDK.Engine.SequenceAction, B
     }
 
     /// <summary>
-    /// FloatProperty: ScalarValue
+    /// Override scalar value
     /// </summary>
     public unsafe float ScalarValue
     {

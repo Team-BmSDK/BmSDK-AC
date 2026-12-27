@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMBehaviour_DoctorWithPipe<br/>
-/// (size = 504)
-/// (flags = 8210)
-/// </summary>
 public partial class RBMBehaviour_DoctorWithPipe : BmSDK.BmGame.RBMBehaviour_Combat, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMBehaviour_DoctorWithPipe : BmSDK.BmGame.RBMBehaviour_Com
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_IsCurrentCombatant;
-    /// <summary>
-    /// Function: IsCurrentCombatant
-    /// </summary>
     public unsafe override bool IsCurrentCombatant()
     {
         if (__name_IsCurrentCombatant.Index == 0) __name_IsCurrentCombatant = new("IsCurrentCombatant");
@@ -92,9 +81,6 @@ public partial class RBMBehaviour_DoctorWithPipe : BmSDK.BmGame.RBMBehaviour_Com
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -106,9 +92,6 @@ public partial class RBMBehaviour_DoctorWithPipe : BmSDK.BmGame.RBMBehaviour_Com
     }
 
     private static BmSDK.Function __fn_Attack;
-    /// <summary>
-    /// Function: Attack
-    /// </summary>
     public unsafe virtual void Attack()
     {
         if (__fn_Attack?.IsValid != true) __fn_Attack = this.FindFunction("Attack", true);
@@ -119,9 +102,6 @@ public partial class RBMBehaviour_DoctorWithPipe : BmSDK.BmGame.RBMBehaviour_Com
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -131,18 +111,12 @@ public partial class RBMBehaviour_DoctorWithPipe : BmSDK.BmGame.RBMBehaviour_Com
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bAttacked
-    /// </summary>
     public unsafe bool bAttacked
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 496) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 496); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 496); }
     }
 
-    /// <summary>
-    /// FloatProperty: SaftyTimer
-    /// </summary>
     public unsafe float SaftyTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 500); }

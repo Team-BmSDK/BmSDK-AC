@@ -1,12 +1,11 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SeqEvent_RemoteEvent<br/>
-/// (size = 240)
-/// (flags = 134217874)
+/// Activated by the ActivateRemoteEvent action.
+/// <list type="bullet">
+/// <item>Originator: current WorldInfo</item>
+/// <item>Instigator: the actor that is assigned [in editor] as the ActivateRemoteEvent action's Instigator</item>
+/// </list>
 /// </summary>
 public partial class SeqEvent_RemoteEvent : BmSDK.Engine.SequenceEvent, BmSDK.IGameObject
 {
@@ -79,9 +78,6 @@ public partial class SeqEvent_RemoteEvent : BmSDK.Engine.SequenceEvent, BmSDK.IG
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,7 +88,7 @@ public partial class SeqEvent_RemoteEvent : BmSDK.Engine.SequenceEvent, BmSDK.IG
     }
 
     /// <summary>
-    /// NameProperty: EventName
+    /// Name of this event for remote activation
     /// </summary>
     public unsafe BmSDK.FName EventName
     {
@@ -101,7 +97,7 @@ public partial class SeqEvent_RemoteEvent : BmSDK.Engine.SequenceEvent, BmSDK.IG
     }
 
     /// <summary>
-    /// BoolProperty: bStatusIsOk
+    /// For use in Kismet, to indicate if this variable is ok. Updated in UpdateStatus.
     /// </summary>
     public unsafe bool bStatusIsOk
     {

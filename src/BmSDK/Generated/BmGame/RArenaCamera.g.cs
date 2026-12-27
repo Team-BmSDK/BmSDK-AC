@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RArenaCamera<br/>
-/// (size = 956)
-/// (flags = 144704146)
-/// </summary>
 public partial class RArenaCamera : BmSDK.BmGame.RMultiTargetCamera, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RArenaCamera : BmSDK.BmGame.RMultiTargetCamera, BmSDK.IGame
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_UpdateCorrection;
-    /// <summary>
-    /// Function: UpdateCorrection
-    /// </summary>
     public unsafe virtual void UpdateCorrection(float DeltaTime)
     {
         if (__fn_UpdateCorrection?.IsValid != true) __fn_UpdateCorrection = this.FindFunction("UpdateCorrection", true);
@@ -100,9 +89,6 @@ public partial class RArenaCamera : BmSDK.BmGame.RMultiTargetCamera, BmSDK.IGame
     }
 
     private static BmSDK.FName __name_GetCameraView;
-    /// <summary>
-    /// Function: GetCameraView
-    /// </summary>
     public unsafe override void GetCameraView(float DeltaTime, out BmSDK.GameObject.FTPOV OutPOV)
     {
         if (__name_GetCameraView.Index == 0) __name_GetCameraView = new("GetCameraView");
@@ -115,9 +101,6 @@ public partial class RArenaCamera : BmSDK.BmGame.RMultiTargetCamera, BmSDK.IGame
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -128,45 +111,30 @@ public partial class RArenaCamera : BmSDK.BmGame.RMultiTargetCamera, BmSDK.IGame
         return;
     }
 
-    /// <summary>
-    /// FloatProperty: FOVCorrection
-    /// </summary>
     public unsafe float FOVCorrection
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 936); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 936); }
     }
 
-    /// <summary>
-    /// FloatProperty: RotationYawCorrection
-    /// </summary>
     public unsafe float RotationYawCorrection
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 940); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 940); }
     }
 
-    /// <summary>
-    /// FloatProperty: RotationPitchCorrection
-    /// </summary>
     public unsafe float RotationPitchCorrection
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 944); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 944); }
     }
 
-    /// <summary>
-    /// FloatProperty: ExtraPlayerRadius
-    /// </summary>
     public unsafe float ExtraPlayerRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 948); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 948); }
     }
 
-    /// <summary>
-    /// FloatProperty: InterpStrength
-    /// </summary>
     public unsafe float InterpStrength
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 952); }

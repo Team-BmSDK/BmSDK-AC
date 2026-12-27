@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCapeRenderingComponent<br/>
-/// (size = 88)
-/// (flags = 142606486)
-/// </summary>
 public partial class RCapeRenderingComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCapeRenderingComponent : BmSDK.Engine.ActorComponent, BmSD
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_HandleDebugLineDrawing;
-    /// <summary>
-    /// Function: HandleDebugLineDrawing
-    /// </summary>
     public unsafe virtual void HandleDebugLineDrawing()
     {
         if (__fn_HandleDebugLineDrawing?.IsValid != true) __fn_HandleDebugLineDrawing = this.FindFunction("HandleDebugLineDrawing", true);
@@ -98,36 +87,24 @@ public partial class RCapeRenderingComponent : BmSDK.Engine.ActorComponent, BmSD
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: IsRenderCape
-    /// </summary>
     public unsafe bool IsRenderCape
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 72) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 72); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 72); }
     }
 
-    /// <summary>
-    /// IntProperty: DebugRenderBoneChainIndex
-    /// </summary>
     public unsafe int DebugRenderBoneChainIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 76); }
     }
 
-    /// <summary>
-    /// IntProperty: DebugRenderBoneLinkIndex
-    /// </summary>
     public unsafe int DebugRenderBoneLinkIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 80); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 80); }
     }
 
-    /// <summary>
-    /// ComponentProperty: CapeComponent
-    /// </summary>
     public unsafe BmSDK.BmGame.RCapeComponent CapeComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RCapeComponent>(Ptr + 84); }

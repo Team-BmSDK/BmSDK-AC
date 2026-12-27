@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqAct_Switch<br/>
-/// (size = 228)
-/// (flags = 134226066)
-/// </summary>
 public partial class SeqAct_Switch : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class SeqAct_Switch : BmSDK.Engine.SequenceAction, BmSDK.IGameObj
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// IntProperty: LinkCount
+    /// Total number of links to expose
     /// </summary>
     public unsafe int LinkCount
     {
@@ -88,7 +80,7 @@ public partial class SeqAct_Switch : BmSDK.Engine.SequenceAction, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// IntProperty: IncrementAmount
+    /// Number to increment attached variables upon activation
     /// </summary>
     public unsafe int IncrementAmount
     {
@@ -97,7 +89,7 @@ public partial class SeqAct_Switch : BmSDK.Engine.SequenceAction, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// BoolProperty: bLooping
+    /// Loop index back to beginning to cycle
     /// </summary>
     public unsafe bool bLooping
     {
@@ -106,7 +98,7 @@ public partial class SeqAct_Switch : BmSDK.Engine.SequenceAction, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// BoolProperty: bAutoDisableLinks
+    /// Automatically disable an output once its activated?
     /// </summary>
     public unsafe bool bAutoDisableLinks
     {
@@ -115,7 +107,7 @@ public partial class SeqAct_Switch : BmSDK.Engine.SequenceAction, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// ArrayProperty: Indices
+    /// List of links to activate
     /// </summary>
     public unsafe BmSDK.TArray<int> Indices
     {

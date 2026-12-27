@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAEC_Casualty_Sub_PointAtCas<br/>
-/// (size = 460)
-/// (flags = 8388626)
-/// </summary>
 public partial class RAEC_Casualty_Sub_PointAtCas : BmSDK.BmGame.RAEC_Casualty_Sub_Centre, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RAEC_Casualty_Sub_PointAtCas : BmSDK.BmGame.RAEC_Casualty_S
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_PlayDiscoverBark;
-    /// <summary>
-    /// Function: PlayDiscoverBark
-    /// </summary>
     public unsafe virtual void PlayDiscoverBark()
     {
         if (__fn_PlayDiscoverBark?.IsValid != true) __fn_PlayDiscoverBark = this.FindFunction("PlayDiscoverBark", true);
@@ -92,9 +81,6 @@ public partial class RAEC_Casualty_Sub_PointAtCas : BmSDK.BmGame.RAEC_Casualty_S
     }
 
     private static BmSDK.FName __name_IsAtCasualty;
-    /// <summary>
-    /// Function: IsAtCasualty
-    /// </summary>
     public unsafe override bool IsAtCasualty()
     {
         if (__name_IsAtCasualty.Index == 0) __name_IsAtCasualty = new("IsAtCasualty");
@@ -105,9 +91,6 @@ public partial class RAEC_Casualty_Sub_PointAtCas : BmSDK.BmGame.RAEC_Casualty_S
     }
 
     private static BmSDK.FName __name_HasDoneDiscoverGesture;
-    /// <summary>
-    /// Function: HasDoneDiscoverGesture
-    /// </summary>
     public unsafe override bool HasDoneDiscoverGesture()
     {
         if (__name_HasDoneDiscoverGesture.Index == 0) __name_HasDoneDiscoverGesture = new("HasDoneDiscoverGesture");
@@ -118,9 +101,6 @@ public partial class RAEC_Casualty_Sub_PointAtCas : BmSDK.BmGame.RAEC_Casualty_S
     }
 
     private static BmSDK.FName __name_NotifyEvent;
-    /// <summary>
-    /// Function: NotifyEvent
-    /// </summary>
     public unsafe override void NotifyEvent(BmSDK.BmGame.RBMAIController EventCon, BmSDK.BmGame.RBMAIAction EventAction, BmSDK.FString EventType)
     {
         if (__name_NotifyEvent.Index == 0) __name_NotifyEvent = new("NotifyEvent");
@@ -134,9 +114,6 @@ public partial class RAEC_Casualty_Sub_PointAtCas : BmSDK.BmGame.RAEC_Casualty_S
     }
 
     private static BmSDK.FName __name_NotifyFinished;
-    /// <summary>
-    /// Function: NotifyFinished
-    /// </summary>
     public unsafe override void NotifyFinished(BmSDK.BmGame.RBMAIController FinishedCon, BmSDK.BmGame.RBMAIAction FinishedAction)
     {
         if (__name_NotifyFinished.Index == 0) __name_NotifyFinished = new("NotifyFinished");
@@ -149,9 +126,6 @@ public partial class RAEC_Casualty_Sub_PointAtCas : BmSDK.BmGame.RAEC_Casualty_S
     }
 
     private static BmSDK.FName __name_AssignCasualty;
-    /// <summary>
-    /// Function: AssignCasualty
-    /// </summary>
     public unsafe override void AssignCasualty(BmSDK.BmGame.RPawnVillain NewCas)
     {
         if (__name_AssignCasualty.Index == 0) __name_AssignCasualty = new("AssignCasualty");

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: ParticleModuleTrailTaper<br/>
-/// (size = 88)
-/// (flags = 142618770)
+/// Trail taper module
 /// </summary>
 public partial class ParticleModuleTrailTaper : BmSDK.Engine.ParticleModuleTrailBase, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class ParticleModuleTrailTaper : BmSDK.Engine.ParticleModuleTrail
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ByteProperty: TaperMethod
+    /// Tapering mode
     /// </summary>
     public unsafe BmSDK.Engine.ParticleModuleTrailTaper.ETrailTaperMethod TaperMethod
     {
@@ -88,18 +83,24 @@ public partial class ParticleModuleTrailTaper : BmSDK.Engine.ParticleModuleTrail
     }
 
     /// <summary>
-    /// StructProperty: TaperFactor
+    /// Tapering factor, 0 = source of beam, 1 = target
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat TaperFactor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 60);
 
-    /// <summary>
-    /// Enum: ETrailTaperMethod
-    /// </summary>
     public enum ETrailTaperMethod : byte
     {
+        /// <summary>
+        /// No tapering is applied
+        /// </summary>
         PETTM_None = 0,
+        /// <summary>
+        /// Taper the trail relative to source--&gt;target, regardless of current beam length
+        /// </summary>
         PETTM_Full = 1,
+        /// <summary>
+        /// Taper the trail relative to source--&gt;location, 0=source,1=endpoint
+        /// </summary>
         PETTM_Partial = 2,
         PETTM_MAX = 3,
     }

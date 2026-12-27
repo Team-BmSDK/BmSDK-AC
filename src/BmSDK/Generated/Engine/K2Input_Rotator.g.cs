@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: K2Input_Rotator<br/>
-/// (size = 80)
-/// (flags = 134217874)
-/// </summary>
 public partial class K2Input_Rotator : BmSDK.Engine.K2Input, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class K2Input_Rotator : BmSDK.Engine.K2Input, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<K2Input_Rotator>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: DefaultRotator
-    /// </summary>
     public unsafe ref BmSDK.Rotator DefaultRotator
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 68);
 }

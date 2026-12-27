@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMBehaviour_Ladder<br/>
-/// (size = 432)
-/// (flags = 8210)
-/// </summary>
 public partial class RBMBehaviour_Ladder : BmSDK.BmGame.RBMBehaviour, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMBehaviour_Ladder : BmSDK.BmGame.RBMBehaviour, BmSDK.IGam
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_CanCheckFalling;
-    /// <summary>
-    /// Function: CanCheckFalling
-    /// </summary>
     public unsafe override bool CanCheckFalling()
     {
         if (__name_CanCheckFalling.Index == 0) __name_CanCheckFalling = new("CanCheckFalling");
@@ -92,9 +81,6 @@ public partial class RBMBehaviour_Ladder : BmSDK.BmGame.RBMBehaviour, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_AllowNextClimber;
-    /// <summary>
-    /// Function: AllowNextClimber
-    /// </summary>
     public unsafe virtual void AllowNextClimber()
     {
         if (__fn_AllowNextClimber?.IsValid != true) __fn_AllowNextClimber = this.FindFunction("AllowNextClimber", true);
@@ -105,9 +91,6 @@ public partial class RBMBehaviour_Ladder : BmSDK.BmGame.RBMBehaviour, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_EnableRagdollOnHit;
-    /// <summary>
-    /// Function: EnableRagdollOnHit
-    /// </summary>
     public unsafe virtual void EnableRagdollOnHit()
     {
         if (__fn_EnableRagdollOnHit?.IsValid != true) __fn_EnableRagdollOnHit = this.FindFunction("EnableRagdollOnHit", true);
@@ -118,9 +101,6 @@ public partial class RBMBehaviour_Ladder : BmSDK.BmGame.RBMBehaviour, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_DisableRagdollOnHit;
-    /// <summary>
-    /// Function: DisableRagdollOnHit
-    /// </summary>
     public unsafe virtual void DisableRagdollOnHit()
     {
         if (__fn_DisableRagdollOnHit?.IsValid != true) __fn_DisableRagdollOnHit = this.FindFunction("DisableRagdollOnHit", true);
@@ -131,9 +111,6 @@ public partial class RBMBehaviour_Ladder : BmSDK.BmGame.RBMBehaviour, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_NotifyChase;
-    /// <summary>
-    /// Function: NotifyChase
-    /// </summary>
     public unsafe virtual void NotifyChase(System.Numerics.Vector3 LadderForward)
     {
         if (__fn_NotifyChase?.IsValid != true) __fn_NotifyChase = this.FindFunction("NotifyChase", true);
@@ -145,9 +122,6 @@ public partial class RBMBehaviour_Ladder : BmSDK.BmGame.RBMBehaviour, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_CheckPawnsBelow;
-    /// <summary>
-    /// Function: CheckPawnsBelow
-    /// </summary>
     public unsafe virtual void CheckPawnsBelow()
     {
         if (__fn_CheckPawnsBelow?.IsValid != true) __fn_CheckPawnsBelow = this.FindFunction("CheckPawnsBelow", true);
@@ -158,9 +132,6 @@ public partial class RBMBehaviour_Ladder : BmSDK.BmGame.RBMBehaviour, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_KnockBackPawn;
-    /// <summary>
-    /// Function: KnockBackPawn
-    /// </summary>
     public unsafe virtual void KnockBackPawn(BmSDK.BmGame.RPawnCombat TestPawn)
     {
         if (__fn_KnockBackPawn?.IsValid != true) __fn_KnockBackPawn = this.FindFunction("KnockBackPawn", true);
@@ -172,9 +143,6 @@ public partial class RBMBehaviour_Ladder : BmSDK.BmGame.RBMBehaviour, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_WillLandOnPawn;
-    /// <summary>
-    /// Function: WillLandOnPawn
-    /// </summary>
     public unsafe virtual bool WillLandOnPawn(BmSDK.BmGame.RPawn TestPawn)
     {
         if (__fn_WillLandOnPawn?.IsValid != true) __fn_WillLandOnPawn = this.FindFunction("WillLandOnPawn", true);
@@ -186,9 +154,6 @@ public partial class RBMBehaviour_Ladder : BmSDK.BmGame.RBMBehaviour, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_OnBeginInterrupt;
-    /// <summary>
-    /// Function: OnBeginInterrupt
-    /// </summary>
     public unsafe override void OnBeginInterrupt()
     {
         if (__name_OnBeginInterrupt.Index == 0) __name_OnBeginInterrupt = new("OnBeginInterrupt");
@@ -199,9 +164,6 @@ public partial class RBMBehaviour_Ladder : BmSDK.BmGame.RBMBehaviour, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_OnDeactivate;
-    /// <summary>
-    /// Function: OnDeactivate
-    /// </summary>
     public unsafe override void OnDeactivate()
     {
         if (__name_OnDeactivate.Index == 0) __name_OnDeactivate = new("OnDeactivate");
@@ -212,9 +174,6 @@ public partial class RBMBehaviour_Ladder : BmSDK.BmGame.RBMBehaviour, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -225,9 +184,6 @@ public partial class RBMBehaviour_Ladder : BmSDK.BmGame.RBMBehaviour, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_StartTraversal;
-    /// <summary>
-    /// Function: StartTraversal
-    /// </summary>
     public unsafe virtual void StartTraversal(BmSDK.BmGame.RLadder NewLadder, bool bClimbing)
     {
         if (__fn_StartTraversal?.IsValid != true) __fn_StartTraversal = this.FindFunction("StartTraversal", true);
@@ -239,39 +195,24 @@ public partial class RBMBehaviour_Ladder : BmSDK.BmGame.RBMBehaviour, BmSDK.IGam
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: Ladder
-    /// </summary>
     public unsafe BmSDK.BmGame.RLadder Ladder
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RLadder>(Ptr + 396); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 396); }
     }
 
-    /// <summary>
-    /// BoolProperty: bClimbingLadder
-    /// </summary>
     public unsafe bool bClimbingLadder
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 400) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 400); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 400); }
     }
 
-    /// <summary>
-    /// StructProperty: LadderAnimID
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId LadderAnimID
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 404);
 
-    /// <summary>
-    /// StructProperty: LadderTop
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 LadderTop
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 408);
 
-    /// <summary>
-    /// StructProperty: StartLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 StartLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 420);
 }

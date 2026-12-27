@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCombatMove_RasDemonBlast<br/>
-/// (size = 540)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_RasDemonBlast : BmSDK.BmGame.RCombatMove_RasAttack, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_RasDemonBlast : BmSDK.BmGame.RCombatMove_RasAtt
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ExitMove;
-    /// <summary>
-    /// Function: ExitMove
-    /// </summary>
     public unsafe override void ExitMove()
     {
         if (__name_ExitMove.Index == 0) __name_ExitMove = new("ExitMove");
@@ -92,9 +81,6 @@ public partial class RCombatMove_RasDemonBlast : BmSDK.BmGame.RCombatMove_RasAtt
     }
 
     private static BmSDK.Function __fn_StartChargeUpFX;
-    /// <summary>
-    /// Function: StartChargeUpFX
-    /// </summary>
     public unsafe virtual void StartChargeUpFX(int Variation)
     {
         if (__fn_StartChargeUpFX?.IsValid != true) __fn_StartChargeUpFX = this.FindFunction("StartChargeUpFX", true);
@@ -106,9 +92,6 @@ public partial class RCombatMove_RasDemonBlast : BmSDK.BmGame.RCombatMove_RasAtt
     }
 
     private static BmSDK.Function __fn_OnTryQueueNextThrow;
-    /// <summary>
-    /// Function: OnTryQueueNextThrow
-    /// </summary>
     public unsafe virtual void OnTryQueueNextThrow()
     {
         if (__fn_OnTryQueueNextThrow?.IsValid != true) __fn_OnTryQueueNextThrow = this.FindFunction("OnTryQueueNextThrow", true);
@@ -119,9 +102,6 @@ public partial class RCombatMove_RasDemonBlast : BmSDK.BmGame.RCombatMove_RasAtt
     }
 
     private static BmSDK.Function __fn_OnReleaseShurikan;
-    /// <summary>
-    /// Function: OnReleaseShurikan
-    /// </summary>
     public unsafe virtual void OnReleaseShurikan()
     {
         if (__fn_OnReleaseShurikan?.IsValid != true) __fn_OnReleaseShurikan = this.FindFunction("OnReleaseShurikan", true);
@@ -132,9 +112,6 @@ public partial class RCombatMove_RasDemonBlast : BmSDK.BmGame.RCombatMove_RasAtt
     }
 
     private static BmSDK.Function __fn_GetThrowTransitionName;
-    /// <summary>
-    /// Function: GetThrowTransitionName
-    /// </summary>
     public unsafe virtual BmSDK.FName GetThrowTransitionName(int Variation)
     {
         if (__fn_GetThrowTransitionName?.IsValid != true) __fn_GetThrowTransitionName = this.FindFunction("GetThrowTransitionName", true);
@@ -146,9 +123,6 @@ public partial class RCombatMove_RasDemonBlast : BmSDK.BmGame.RCombatMove_RasAtt
     }
 
     private static BmSDK.Function __fn_SelectThrowVariation;
-    /// <summary>
-    /// Function: SelectThrowVariation
-    /// </summary>
     public unsafe virtual void SelectThrowVariation()
     {
         if (__fn_SelectThrowVariation?.IsValid != true) __fn_SelectThrowVariation = this.FindFunction("SelectThrowVariation", true);
@@ -159,9 +133,6 @@ public partial class RCombatMove_RasDemonBlast : BmSDK.BmGame.RCombatMove_RasAtt
     }
 
     private static BmSDK.FName __name_IsAttacking;
-    /// <summary>
-    /// Function: IsAttacking
-    /// </summary>
     public unsafe override bool IsAttacking()
     {
         if (__name_IsAttacking.Index == 0) __name_IsAttacking = new("IsAttacking");
@@ -172,9 +143,6 @@ public partial class RCombatMove_RasDemonBlast : BmSDK.BmGame.RCombatMove_RasAtt
     }
 
     private static BmSDK.FName __name_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe override void Initialise()
     {
         if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");
@@ -184,51 +152,33 @@ public partial class RCombatMove_RasDemonBlast : BmSDK.BmGame.RCombatMove_RasAtt
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: SpectralRas
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnBossRasBase SpectralRas
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnBossRasBase>(Ptr + 516); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 516); }
     }
 
-    /// <summary>
-    /// StructProperty: ThrowAnimID
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId ThrowAnimID
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 520);
 
-    /// <summary>
-    /// ComponentProperty: ShurikanChargeUpFx
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystemComponent ShurikanChargeUpFx
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystemComponent>(Ptr + 524); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 524); }
     }
 
-    /// <summary>
-    /// IntProperty: NumThrows
-    /// </summary>
     public unsafe int NumThrows
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 528); }
     }
 
-    /// <summary>
-    /// IntProperty: NumThrowVariations
-    /// </summary>
     public unsafe int NumThrowVariations
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 532); }
     }
 
-    /// <summary>
-    /// IntProperty: CurrentThrowVariation
-    /// </summary>
     public unsafe int CurrentThrowVariation
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 536); }

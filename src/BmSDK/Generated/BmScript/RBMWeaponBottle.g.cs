@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMWeaponBottle<br/>
-/// (size = 960)
-/// (flags = 8388658)
-/// </summary>
 public partial class RBMWeaponBottle : BmSDK.BmScript.RBMWeaponKnifeBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMWeaponBottle : BmSDK.BmScript.RBMWeaponKnifeBase, BmSDK.
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_PlaySmashFX;
-    /// <summary>
-    /// Function: PlaySmashFX
-    /// </summary>
     public unsafe virtual void PlaySmashFX()
     {
         if (__fn_PlaySmashFX?.IsValid != true) __fn_PlaySmashFX = this.FindFunction("PlaySmashFX", true);
@@ -92,9 +81,6 @@ public partial class RBMWeaponBottle : BmSDK.BmScript.RBMWeaponKnifeBase, BmSDK.
     }
 
     private static BmSDK.Function __fn_Smash;
-    /// <summary>
-    /// Function: Smash
-    /// </summary>
     public unsafe virtual void Smash()
     {
         if (__fn_Smash?.IsValid != true) __fn_Smash = this.FindFunction("Smash", true);
@@ -105,9 +91,6 @@ public partial class RBMWeaponBottle : BmSDK.BmScript.RBMWeaponKnifeBase, BmSDK.
     }
 
     private static BmSDK.Function __fn_Unsmash;
-    /// <summary>
-    /// Function: Unsmash
-    /// </summary>
     public unsafe virtual void Unsmash()
     {
         if (__fn_Unsmash?.IsValid != true) __fn_Unsmash = this.FindFunction("Unsmash", true);

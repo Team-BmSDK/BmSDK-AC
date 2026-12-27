@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RSpecialMoveInstance_HarpoonDragObject<br/>
-/// (size = 648)
-/// (flags = 142606483)
-/// </summary>
 public partial class RSpecialMoveInstance_HarpoonDragObject : BmSDK.BmGame.RSpecialMoveInstance_HarpoonBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RSpecialMoveInstance_HarpoonDragObject : BmSDK.BmGame.RSpec
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetHelpPrompt;
-    /// <summary>
-    /// Function: GetHelpPrompt
-    /// </summary>
     public unsafe override void GetHelpPrompt(BmSDK.BmGame.RHUDPrompt HelpPrompt, bool bKismetHelpOn)
     {
         if (__name_GetHelpPrompt.Index == 0) __name_GetHelpPrompt = new("GetHelpPrompt");
@@ -89,9 +78,6 @@ public partial class RSpecialMoveInstance_HarpoonDragObject : BmSDK.BmGame.RSpec
     }
 
     private static BmSDK.FName __name_StartPull;
-    /// <summary>
-    /// Function: StartPull
-    /// </summary>
     public unsafe virtual void StartPull()
     {
         if (__name_StartPull.Index == 0) __name_StartPull = new("StartPull");
@@ -102,9 +88,6 @@ public partial class RSpecialMoveInstance_HarpoonDragObject : BmSDK.BmGame.RSpec
     }
 
     private static BmSDK.Function __fn_GetPullRate;
-    /// <summary>
-    /// Function: GetPullRate
-    /// </summary>
     public unsafe virtual float GetPullRate()
     {
         if (__fn_GetPullRate?.IsValid != true) __fn_GetPullRate = this.FindFunction("GetPullRate", true);
@@ -115,9 +98,6 @@ public partial class RSpecialMoveInstance_HarpoonDragObject : BmSDK.BmGame.RSpec
     }
 
     private static BmSDK.Function __fn_AllowPull;
-    /// <summary>
-    /// Function: AllowPull
-    /// </summary>
     public unsafe virtual void AllowPull()
     {
         if (__fn_AllowPull?.IsValid != true) __fn_AllowPull = this.FindFunction("AllowPull", true);
@@ -128,9 +108,6 @@ public partial class RSpecialMoveInstance_HarpoonDragObject : BmSDK.BmGame.RSpec
     }
 
     private static BmSDK.FName __name_HandleAction;
-    /// <summary>
-    /// Function: HandleAction
-    /// </summary>
     public unsafe override void HandleAction(BmSDK.FName ActionName)
     {
         if (__name_HandleAction.Index == 0) __name_HandleAction = new("HandleAction");
@@ -142,9 +119,6 @@ public partial class RSpecialMoveInstance_HarpoonDragObject : BmSDK.BmGame.RSpec
     }
 
     private static BmSDK.Function __fn_PlayPullSound;
-    /// <summary>
-    /// Function: PlayPullSound
-    /// </summary>
     public unsafe virtual void PlayPullSound()
     {
         if (__fn_PlayPullSound?.IsValid != true) __fn_PlayPullSound = this.FindFunction("PlayPullSound", true);
@@ -155,9 +129,6 @@ public partial class RSpecialMoveInstance_HarpoonDragObject : BmSDK.BmGame.RSpec
     }
 
     private static BmSDK.Function __fn_ReleaseTarget;
-    /// <summary>
-    /// Function: ReleaseTarget
-    /// </summary>
     public unsafe virtual void ReleaseTarget()
     {
         if (__fn_ReleaseTarget?.IsValid != true) __fn_ReleaseTarget = this.FindFunction("ReleaseTarget", true);
@@ -168,9 +139,6 @@ public partial class RSpecialMoveInstance_HarpoonDragObject : BmSDK.BmGame.RSpec
     }
 
     private static BmSDK.FName __name_CancelSpecialMove;
-    /// <summary>
-    /// Function: CancelSpecialMove
-    /// </summary>
     public unsafe override void CancelSpecialMove(BmSDK.BmGame.RSpecialMoveConfig NextSpecialMove)
     {
         if (__name_CancelSpecialMove.Index == 0) __name_CancelSpecialMove = new("CancelSpecialMove");
@@ -182,9 +150,6 @@ public partial class RSpecialMoveInstance_HarpoonDragObject : BmSDK.BmGame.RSpec
     }
 
     private static BmSDK.FName __name_FinishSpecialMove;
-    /// <summary>
-    /// Function: FinishSpecialMove
-    /// </summary>
     public unsafe override void FinishSpecialMove()
     {
         if (__name_FinishSpecialMove.Index == 0) __name_FinishSpecialMove = new("FinishSpecialMove");
@@ -195,9 +160,6 @@ public partial class RSpecialMoveInstance_HarpoonDragObject : BmSDK.BmGame.RSpec
     }
 
     private static BmSDK.FName __name_DragObjectEndingNotCancelled;
-    /// <summary>
-    /// Function: DragObjectEndingNotCancelled
-    /// </summary>
     public unsafe virtual void DragObjectEndingNotCancelled()
     {
         if (__name_DragObjectEndingNotCancelled.Index == 0) __name_DragObjectEndingNotCancelled = new("DragObjectEndingNotCancelled");
@@ -208,9 +170,6 @@ public partial class RSpecialMoveInstance_HarpoonDragObject : BmSDK.BmGame.RSpec
     }
 
     private static BmSDK.FName __name_UpdateSpecialMove;
-    /// <summary>
-    /// Function: UpdateSpecialMove
-    /// </summary>
     public unsafe override bool UpdateSpecialMove(float DeltaTime)
     {
         if (__name_UpdateSpecialMove.Index == 0) __name_UpdateSpecialMove = new("UpdateSpecialMove");
@@ -222,9 +181,6 @@ public partial class RSpecialMoveInstance_HarpoonDragObject : BmSDK.BmGame.RSpec
     }
 
     private static BmSDK.FName __name_TriggerSpecialMove;
-    /// <summary>
-    /// Function: TriggerSpecialMove
-    /// </summary>
     public unsafe override void TriggerSpecialMove(BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator MoveLocation)
     {
         if (__name_TriggerSpecialMove.Index == 0) __name_TriggerSpecialMove = new("TriggerSpecialMove");
@@ -236,9 +192,6 @@ public partial class RSpecialMoveInstance_HarpoonDragObject : BmSDK.BmGame.RSpec
     }
 
     private static BmSDK.FName __name_GetRopeEndLoc;
-    /// <summary>
-    /// Function: GetRopeEndLoc
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetRopeEndLoc()
     {
         if (__name_GetRopeEndLoc.Index == 0) __name_GetRopeEndLoc = new("GetRopeEndLoc");
@@ -249,9 +202,6 @@ public partial class RSpecialMoveInstance_HarpoonDragObject : BmSDK.BmGame.RSpec
     }
 
     private static BmSDK.FName __name_IsRopeTooShort;
-    /// <summary>
-    /// Function: IsRopeTooShort
-    /// </summary>
     public unsafe virtual bool IsRopeTooShort()
     {
         if (__name_IsRopeTooShort.Index == 0) __name_IsRopeTooShort = new("IsRopeTooShort");
@@ -262,9 +212,6 @@ public partial class RSpecialMoveInstance_HarpoonDragObject : BmSDK.BmGame.RSpec
     }
 
     private static BmSDK.FName __name_DestroyRope;
-    /// <summary>
-    /// Function: DestroyRope
-    /// </summary>
     public unsafe virtual void DestroyRope()
     {
         if (__name_DestroyRope.Index == 0) __name_DestroyRope = new("DestroyRope");
@@ -275,9 +222,6 @@ public partial class RSpecialMoveInstance_HarpoonDragObject : BmSDK.BmGame.RSpec
     }
 
     private static BmSDK.FName __name_UpdateRope;
-    /// <summary>
-    /// Function: UpdateRope
-    /// </summary>
     public unsafe virtual void UpdateRope(float DeltaTime)
     {
         if (__name_UpdateRope.Index == 0) __name_UpdateRope = new("UpdateRope");
@@ -289,9 +233,6 @@ public partial class RSpecialMoveInstance_HarpoonDragObject : BmSDK.BmGame.RSpec
     }
 
     private static BmSDK.FName __name_SetupRope;
-    /// <summary>
-    /// Function: SetupRope
-    /// </summary>
     public unsafe virtual void SetupRope()
     {
         if (__name_SetupRope.Index == 0) __name_SetupRope = new("SetupRope");
@@ -301,78 +242,51 @@ public partial class RSpecialMoveInstance_HarpoonDragObject : BmSDK.BmGame.RSpec
         return;
     }
 
-    /// <summary>
-    /// IntProperty: BashCount
-    /// </summary>
     public unsafe int BashCount
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 604); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 604); }
     }
 
-    /// <summary>
-    /// FloatProperty: DragSpeed
-    /// </summary>
     public unsafe float DragSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 608); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 608); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCanPull
-    /// </summary>
     public unsafe bool bCanPull
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 612) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 612); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 612); }
     }
 
-    /// <summary>
-    /// FloatProperty: LastPullScore
-    /// </summary>
     public unsafe float LastPullScore
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 616); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 616); }
     }
 
-    /// <summary>
-    /// FloatProperty: CurrentPullScore
-    /// </summary>
     public unsafe float CurrentPullScore
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 620); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 620); }
     }
 
-    /// <summary>
-    /// StructProperty: RopeTensionSoundHandle
-    /// </summary>
     public unsafe ref BmSDK.Engine.AkWwise.FAkSoundHandle RopeTensionSoundHandle
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.AkWwise.FAkSoundHandle>(Ptr + 624);
 
-    /// <summary>
-    /// IntProperty: RopeTensionSoundState
-    /// </summary>
     public unsafe int RopeTensionSoundState
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 636); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 636); }
     }
 
-    /// <summary>
-    /// FloatProperty: RopeTensionValue
-    /// </summary>
     public unsafe float RopeTensionValue
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 640); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 640); }
     }
 
-    /// <summary>
-    /// FloatProperty: PullAnimRate
-    /// </summary>
     public unsafe float PullAnimRate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 644); }

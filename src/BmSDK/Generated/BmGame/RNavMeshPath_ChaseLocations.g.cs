@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RNavMeshPath_ChaseLocations<br/>
-/// (size = 68)
-/// (flags = 134217874)
-/// </summary>
 public partial class RNavMeshPath_ChaseLocations : BmSDK.Engine.NavMeshPathConstraint, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RNavMeshPath_ChaseLocations : BmSDK.Engine.NavMeshPathConst
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Recycle;
-    /// <summary>
-    /// Function: Recycle
-    /// </summary>
     public unsafe override void Recycle()
     {
         if (__name_Recycle.Index == 0) __name_Recycle = new("Recycle");
@@ -92,9 +81,6 @@ public partial class RNavMeshPath_ChaseLocations : BmSDK.Engine.NavMeshPathConst
     }
 
     private static BmSDK.Function __fn_BuildChaseLocations;
-    /// <summary>
-    /// Function: BuildChaseLocations
-    /// </summary>
     public unsafe static BmSDK.BmGame.RNavMeshPath_ChaseLocations BuildChaseLocations(BmSDK.Engine.NavigationHandle NavHandle, BmSDK.BmGame.RChaseLocationSearch NewChaseSearch)
     {
         if (__fn_BuildChaseLocations?.IsValid != true) __fn_BuildChaseLocations = StaticClass().DefaultObject.FindFunction("BuildChaseLocations", true);
@@ -106,9 +92,6 @@ public partial class RNavMeshPath_ChaseLocations : BmSDK.Engine.NavMeshPathConst
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RNavMeshPath_ChaseLocations>(paramsPtr + 8);
     }
 
-    /// <summary>
-    /// ObjectProperty: ChaseSearch
-    /// </summary>
     public unsafe BmSDK.BmGame.RChaseLocationSearch ChaseSearch
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RChaseLocationSearch>(Ptr + 64); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RGadgetProjectileBase<br/>
-/// (size = 548)
-/// (flags = 142606482)
-/// </summary>
 public partial class RGadgetProjectileBase : BmSDK.Engine.Projectile, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RGadgetProjectileBase : BmSDK.Engine.Projectile, BmSDK.IGam
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_TriggerSniperReaction;
-    /// <summary>
-    /// Function: TriggerSniperReaction
-    /// </summary>
     public unsafe virtual void TriggerSniperReaction(System.Numerics.Vector3 EventLocation)
     {
         if (__fn_TriggerSniperReaction?.IsValid != true) __fn_TriggerSniperReaction = this.FindFunction("TriggerSniperReaction", true);
@@ -93,9 +82,6 @@ public partial class RGadgetProjectileBase : BmSDK.Engine.Projectile, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_TriggerCombatReaction;
-    /// <summary>
-    /// Function: TriggerCombatReaction
-    /// </summary>
     public unsafe virtual void TriggerCombatReaction(System.Numerics.Vector3 EventLocation)
     {
         if (__fn_TriggerCombatReaction?.IsValid != true) __fn_TriggerCombatReaction = this.FindFunction("TriggerCombatReaction", true);
@@ -107,9 +93,6 @@ public partial class RGadgetProjectileBase : BmSDK.Engine.Projectile, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_PredAIStartleReaction;
-    /// <summary>
-    /// Function: PredAIStartleReaction
-    /// </summary>
     public unsafe virtual void PredAIStartleReaction(System.Numerics.Vector3 SafeNoiseLocation)
     {
         if (__name_PredAIStartleReaction.Index == 0) __name_PredAIStartleReaction = new("PredAIStartleReaction");
@@ -121,9 +104,6 @@ public partial class RGadgetProjectileBase : BmSDK.Engine.Projectile, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_TriggerAIReaction;
-    /// <summary>
-    /// Function: TriggerAIReaction
-    /// </summary>
     public unsafe virtual void TriggerAIReaction(System.Numerics.Vector3 SafeNoiseLocation, bool bWasBoothButton)
     {
         if (__fn_TriggerAIReaction?.IsValid != true) __fn_TriggerAIReaction = this.FindFunction("TriggerAIReaction", true);
@@ -136,9 +116,6 @@ public partial class RGadgetProjectileBase : BmSDK.Engine.Projectile, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_TriggerNoiseEvent;
-    /// <summary>
-    /// Function: TriggerNoiseEvent
-    /// </summary>
     public unsafe virtual void TriggerNoiseEvent()
     {
         if (__fn_TriggerNoiseEvent?.IsValid != true) __fn_TriggerNoiseEvent = this.FindFunction("TriggerNoiseEvent", true);
@@ -149,9 +126,6 @@ public partial class RGadgetProjectileBase : BmSDK.Engine.Projectile, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_IsBlockedByActorComp;
-    /// <summary>
-    /// Function: IsBlockedByActorComp
-    /// </summary>
     public unsafe virtual bool IsBlockedByActorComp(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp)
     {
         if (__fn_IsBlockedByActorComp?.IsValid != true) __fn_IsBlockedByActorComp = this.FindFunction("IsBlockedByActorComp", true);
@@ -171,9 +145,6 @@ public partial class RGadgetProjectileBase : BmSDK.Engine.Projectile, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_Touch;
-    /// <summary>
-    /// Function: Touch
-    /// </summary>
     public unsafe override void Touch(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
         if (__name_Touch.Index == 0) __name_Touch = new("Touch");
@@ -188,9 +159,6 @@ public partial class RGadgetProjectileBase : BmSDK.Engine.Projectile, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_Fire;
-    /// <summary>
-    /// Function: Fire
-    /// </summary>
     public unsafe virtual void Fire(System.Numerics.Vector3 LaunchLocation, System.Numerics.Vector3 TargetLocation, System.Numerics.Vector3 StartSpeed, bool bSecondary, BmSDK.Engine.Actor Target)
     {
         if (__fn_Fire?.IsValid != true) __fn_Fire = this.FindFunction("Fire", true);
@@ -205,99 +173,63 @@ public partial class RGadgetProjectileBase : BmSDK.Engine.Projectile, BmSDK.IGam
         return;
     }
 
-    /// <summary>
-    /// ComponentProperty: ProjectileMesh
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMeshComponent ProjectileMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMeshComponent>(Ptr + 488); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 488); }
     }
 
-    /// <summary>
-    /// StructProperty: StartLoc
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 StartLoc
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 492);
 
-    /// <summary>
-    /// StructProperty: EndLoc
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 EndLoc
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 504);
 
-    /// <summary>
-    /// StructProperty: InitialSpeed
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 InitialSpeed
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 516);
 
-    /// <summary>
-    /// IntProperty: LaunchID
-    /// </summary>
     public unsafe int LaunchID
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 528); }
     }
 
-    /// <summary>
-    /// FloatProperty: T
-    /// </summary>
     public unsafe float T
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 532); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 532); }
     }
 
-    /// <summary>
-    /// ObjectProperty: TargetActor
-    /// </summary>
     public unsafe BmSDK.Engine.Actor TargetActor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 536); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 536); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Launcher
-    /// </summary>
     public unsafe BmSDK.BmGame.RProjectileGadgetBase Launcher
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RProjectileGadgetBase>(Ptr + 540); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 540); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSecondaryFire
-    /// </summary>
     public unsafe bool bSecondaryFire
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 544) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 544); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 544); }
     }
 
-    /// <summary>
-    /// BoolProperty: bLaunchedFromGargoyle
-    /// </summary>
     public unsafe bool bLaunchedFromGargoyle
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 544) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 544); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 544); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCheckVillainMeshTouch
-    /// </summary>
     public unsafe bool bCheckVillainMeshTouch
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 544) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 544); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 544); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDoingMeshTrace
-    /// </summary>
     public unsafe bool bDoingMeshTrace
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 544) & 8) != 0; }

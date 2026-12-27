@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqCond_CompareFloat<br/>
-/// (size = 188)
-/// (flags = 134217874)
-/// </summary>
 public partial class SeqCond_CompareFloat : BmSDK.Engine.SequenceCondition, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,18 +70,12 @@ public partial class SeqCond_CompareFloat : BmSDK.Engine.SequenceCondition, BmSD
         where TComponent : class, Framework.IScriptComponent<SeqCond_CompareFloat>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// FloatProperty: ValueA
-    /// </summary>
     public unsafe float ValueA
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 180); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 180); }
     }
 
-    /// <summary>
-    /// FloatProperty: ValueB
-    /// </summary>
     public unsafe float ValueB
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 184); }

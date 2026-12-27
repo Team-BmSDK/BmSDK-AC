@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RFreezePlaceableFootprint<br/>
-/// (size = 464)
-/// (flags = 8388626)
-/// </summary>
 public partial class RFreezePlaceableFootprint : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RFreezePlaceableFootprint : BmSDK.Engine.Actor, BmSDK.IGame
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -93,9 +82,6 @@ public partial class RFreezePlaceableFootprint : BmSDK.Engine.Actor, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_SetAlpha;
-    /// <summary>
-    /// Function: SetAlpha
-    /// </summary>
     public unsafe virtual void SetAlpha(float new_alpha)
     {
         if (__fn_SetAlpha?.IsValid != true) __fn_SetAlpha = this.FindFunction("SetAlpha", true);
@@ -107,9 +93,6 @@ public partial class RFreezePlaceableFootprint : BmSDK.Engine.Actor, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_Fluoresce;
-    /// <summary>
-    /// Function: Fluoresce
-    /// </summary>
     public unsafe virtual void Fluoresce()
     {
         if (__fn_Fluoresce?.IsValid != true) __fn_Fluoresce = this.FindFunction("Fluoresce", true);
@@ -120,9 +103,6 @@ public partial class RFreezePlaceableFootprint : BmSDK.Engine.Actor, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_RemoveFromWorld;
-    /// <summary>
-    /// Function: RemoveFromWorld
-    /// </summary>
     public unsafe virtual void RemoveFromWorld()
     {
         if (__fn_RemoveFromWorld?.IsValid != true) __fn_RemoveFromWorld = this.FindFunction("RemoveFromWorld", true);
@@ -133,9 +113,6 @@ public partial class RFreezePlaceableFootprint : BmSDK.Engine.Actor, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_InitFootprint;
-    /// <summary>
-    /// Function: InitFootprint
-    /// </summary>
     public unsafe virtual void InitFootprint(BmSDK.BmScript.RBMBehaviour_Freeze _BehaviourReference, int _FootprintIndex)
     {
         if (__fn_InitFootprint?.IsValid != true) __fn_InitFootprint = this.FindFunction("InitFootprint", true);
@@ -147,81 +124,54 @@ public partial class RFreezePlaceableFootprint : BmSDK.Engine.Actor, BmSDK.IGame
         return;
     }
 
-    /// <summary>
-    /// ComponentProperty: FootprintMesh
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent FootprintMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMeshComponent>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PrintMaterial
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInstanceConstant PrintMaterial
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInstanceConstant>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// FloatProperty: fFluoresceTimer
-    /// </summary>
     public unsafe float fFluoresceTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 436); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 436); }
     }
 
-    /// <summary>
-    /// FloatProperty: fFluorescePeriod
-    /// </summary>
     public unsafe float fFluorescePeriod
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 440); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 440); }
     }
 
-    /// <summary>
-    /// FloatProperty: fRefluoresceStun
-    /// </summary>
     public unsafe float fRefluoresceStun
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 444); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 444); }
     }
 
-    /// <summary>
-    /// ObjectProperty: FluoresceSound
-    /// </summary>
     public unsafe BmSDK.Engine.AkEvent FluoresceSound
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 448); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 448); }
     }
 
-    /// <summary>
-    /// ObjectProperty: BehaviourReference
-    /// </summary>
     public unsafe BmSDK.BmScript.RBMBehaviour_Freeze BehaviourReference
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RBMBehaviour_Freeze>(Ptr + 452); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
 
-    /// <summary>
-    /// IntProperty: FootprintIndex
-    /// </summary>
     public unsafe int FootprintIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 456); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 456); }
     }
 
-    /// <summary>
-    /// BoolProperty: HasBeenDestroyed
-    /// </summary>
     public unsafe bool HasBeenDestroyed
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 460) & 1) != 0; }

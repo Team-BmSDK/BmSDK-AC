@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RRobinForensicsDevice<br/>
-/// (size = 1120)
-/// (flags = 10485778)
-/// </summary>
 public partial class RRobinForensicsDevice : BmSDK.BmGame.RForensicsDevice, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RRobinForensicsDevice : BmSDK.BmGame.RForensicsDevice, BmSD
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_RestoreMaterialsForXray;
-    /// <summary>
-    /// Function: RestoreMaterialsForXray
-    /// </summary>
     public unsafe override void RestoreMaterialsForXray(bool force_swap = default)
     {
         if (__name_RestoreMaterialsForXray.Index == 0) __name_RestoreMaterialsForXray = new("RestoreMaterialsForXray");
@@ -93,9 +82,6 @@ public partial class RRobinForensicsDevice : BmSDK.BmGame.RForensicsDevice, BmSD
     }
 
     private static BmSDK.FName __name_DrawHUD;
-    /// <summary>
-    /// Function: DrawHUD
-    /// </summary>
     public unsafe override void DrawHUD(BmSDK.Engine.Canvas Canvas)
     {
         if (__name_DrawHUD.Index == 0) __name_DrawHUD = new("DrawHUD");
@@ -107,9 +93,6 @@ public partial class RRobinForensicsDevice : BmSDK.BmGame.RForensicsDevice, BmSD
     }
 
     private static BmSDK.FName __name_SwapMaterialsForXray;
-    /// <summary>
-    /// Function: SwapMaterialsForXray
-    /// </summary>
     public unsafe override void SwapMaterialsForXray(bool force_swap = default)
     {
         if (__name_SwapMaterialsForXray.Index == 0) __name_SwapMaterialsForXray = new("SwapMaterialsForXray");
@@ -121,9 +104,6 @@ public partial class RRobinForensicsDevice : BmSDK.BmGame.RForensicsDevice, BmSD
     }
 
     private static BmSDK.FName __name_SetForensicsRenderType;
-    /// <summary>
-    /// Function: SetForensicsRenderType
-    /// </summary>
     public unsafe override void SetForensicsRenderType(bool On)
     {
         if (__name_SetForensicsRenderType.Index == 0) __name_SetForensicsRenderType = new("SetForensicsRenderType");

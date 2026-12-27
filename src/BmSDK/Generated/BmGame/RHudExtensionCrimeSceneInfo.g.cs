@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RHudExtensionCrimeSceneInfo<br/>
-/// (size = 136)
-/// (flags = 18)
-/// </summary>
 public partial class RHudExtensionCrimeSceneInfo : BmSDK.BmGame.RHudExtension, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RHudExtensionCrimeSceneInfo : BmSDK.BmGame.RHudExtension, B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_UpdateCompletionText;
-    /// <summary>
-    /// Function: UpdateCompletionText
-    /// </summary>
     public unsafe virtual void UpdateCompletionText(BmSDK.FString CompletionText)
     {
         if (__fn_UpdateCompletionText?.IsValid != true) __fn_UpdateCompletionText = this.FindFunction("UpdateCompletionText", true);
@@ -93,9 +82,6 @@ public partial class RHudExtensionCrimeSceneInfo : BmSDK.BmGame.RHudExtension, B
     }
 
     private static BmSDK.Function __fn_InitCrimeSceneInfoCaseFile;
-    /// <summary>
-    /// Function: InitCrimeSceneInfoCaseFile
-    /// </summary>
     public unsafe virtual void InitCrimeSceneInfoCaseFile(BmSDK.FString CaseFileName, BmSDK.FString CrimeSceneName, BmSDK.FString CompletionText)
     {
         if (__fn_InitCrimeSceneInfoCaseFile?.IsValid != true) __fn_InitCrimeSceneInfoCaseFile = this.FindFunction("InitCrimeSceneInfoCaseFile", true);
@@ -109,9 +95,6 @@ public partial class RHudExtensionCrimeSceneInfo : BmSDK.BmGame.RHudExtension, B
     }
 
     private static BmSDK.Function __fn_InitCrimeSceneInfo;
-    /// <summary>
-    /// Function: InitCrimeSceneInfo
-    /// </summary>
     public unsafe virtual void InitCrimeSceneInfo(BmSDK.FString CrimeSceneName, BmSDK.FString CompletionText)
     {
         if (__fn_InitCrimeSceneInfo?.IsValid != true) __fn_InitCrimeSceneInfo = this.FindFunction("InitCrimeSceneInfo", true);
@@ -124,9 +107,6 @@ public partial class RHudExtensionCrimeSceneInfo : BmSDK.BmGame.RHudExtension, B
     }
 
     private static BmSDK.FName __name_Hide;
-    /// <summary>
-    /// Function: Hide
-    /// </summary>
     public unsafe override void Hide()
     {
         if (__name_Hide.Index == 0) __name_Hide = new("Hide");
@@ -137,9 +117,6 @@ public partial class RHudExtensionCrimeSceneInfo : BmSDK.BmGame.RHudExtension, B
     }
 
     private static BmSDK.FName __name_Close;
-    /// <summary>
-    /// Function: Close
-    /// </summary>
     public unsafe override void Close()
     {
         if (__name_Close.Index == 0) __name_Close = new("Close");
@@ -150,9 +127,6 @@ public partial class RHudExtensionCrimeSceneInfo : BmSDK.BmGame.RHudExtension, B
     }
 
     private static BmSDK.FName __name_Init;
-    /// <summary>
-    /// Function: Init
-    /// </summary>
     public unsafe override bool Init(BmSDK.BmGame.RPlayerController _RPC, BmSDK.FString _ExtensionName, BmSDK.FString _ExtensionPath)
     {
         if (__name_Init.Index == 0) __name_Init = new("Init");
@@ -165,9 +139,6 @@ public partial class RHudExtensionCrimeSceneInfo : BmSDK.BmGame.RHudExtension, B
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 28);
     }
 
-    /// <summary>
-    /// ObjectProperty: MovieInfo
-    /// </summary>
     public unsafe BmSDK.GFxUI.SwfMovie MovieInfo
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GFxUI.SwfMovie>(Ptr + 132); }

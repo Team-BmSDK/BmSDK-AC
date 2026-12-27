@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialInstanceTimeVaryingActor<br/>
-/// (size = 432)
-/// (flags = 8389138)
-/// </summary>
 public partial class MaterialInstanceTimeVaryingActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class MaterialInstanceTimeVaryingActor : BmSDK.Engine.Actor, BmSD
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ObjectProperty: MatInst
+    /// Pointer to MaterialInterface that we want to activate
     /// </summary>
     public unsafe BmSDK.Engine.MaterialInstanceTimeVarying MatInst
     {

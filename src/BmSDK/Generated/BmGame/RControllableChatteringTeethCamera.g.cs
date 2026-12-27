@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RControllableChatteringTeethCamera<br/>
-/// (size = 960)
-/// (flags = 144704146)
-/// </summary>
 public partial class RControllableChatteringTeethCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RControllableChatteringTeethCamera : BmSDK.BmGame.RCameraAc
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_UpdateCurrentExplodePose;
-    /// <summary>
-    /// Function: UpdateCurrentExplodePose
-    /// </summary>
     public unsafe virtual void UpdateCurrentExplodePose(float DeltaTime)
     {
         if (__fn_UpdateCurrentExplodePose?.IsValid != true) __fn_UpdateCurrentExplodePose = this.FindFunction("UpdateCurrentExplodePose", true);
@@ -100,9 +89,6 @@ public partial class RControllableChatteringTeethCamera : BmSDK.BmGame.RCameraAc
     }
 
     private static BmSDK.Function __fn_UpdateCurrentFollowPose;
-    /// <summary>
-    /// Function: UpdateCurrentFollowPose
-    /// </summary>
     public unsafe virtual void UpdateCurrentFollowPose(float DeltaTime)
     {
         if (__fn_UpdateCurrentFollowPose?.IsValid != true) __fn_UpdateCurrentFollowPose = this.FindFunction("UpdateCurrentFollowPose", true);
@@ -121,9 +107,6 @@ public partial class RControllableChatteringTeethCamera : BmSDK.BmGame.RCameraAc
     }
 
     private static BmSDK.Function __fn_HandleExplode;
-    /// <summary>
-    /// Function: HandleExplode
-    /// </summary>
     public unsafe virtual void HandleExplode()
     {
         if (__fn_HandleExplode?.IsValid != true) __fn_HandleExplode = this.FindFunction("HandleExplode", true);
@@ -134,9 +117,6 @@ public partial class RControllableChatteringTeethCamera : BmSDK.BmGame.RCameraAc
     }
 
     private static BmSDK.Function __fn_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe virtual void Initialise(BmSDK.BmGame.RControllableChatteringTeethBase NewTargetTeeth)
     {
         if (__fn_Initialise?.IsValid != true) __fn_Initialise = this.FindFunction("Initialise", true);
@@ -147,78 +127,48 @@ public partial class RControllableChatteringTeethCamera : BmSDK.BmGame.RCameraAc
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: TargetTeeth
-    /// </summary>
     public unsafe BmSDK.BmGame.RControllableChatteringTeethBase TargetTeeth
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RControllableChatteringTeethBase>(Ptr + 864); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 864); }
     }
 
-    /// <summary>
-    /// StructProperty: CameraTargetOffset
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 CameraTargetOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 868);
 
-    /// <summary>
-    /// StructProperty: CameraFallbackOffset
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 CameraFallbackOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 880);
 
-    /// <summary>
-    /// StructProperty: CameraDragOffset
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 CameraDragOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 892);
 
-    /// <summary>
-    /// FloatProperty: CameraDragDistance
-    /// </summary>
     public unsafe float CameraDragDistance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 904); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 904); }
     }
 
-    /// <summary>
-    /// FloatProperty: CameraTargetExplodeRegressionSpeed
-    /// </summary>
     public unsafe float CameraTargetExplodeRegressionSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 908); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 908); }
     }
 
-    /// <summary>
-    /// FloatProperty: CameraTargetExplodeRegressionAcc
-    /// </summary>
     public unsafe float CameraTargetExplodeRegressionAcc
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 912); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 912); }
     }
 
-    /// <summary>
-    /// FloatProperty: CameraTargetExplodeSettleDistance
-    /// </summary>
     public unsafe float CameraTargetExplodeSettleDistance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 916); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 916); }
     }
 
-    /// <summary>
-    /// StructProperty: TeethCameraSmoother
-    /// </summary>
     public unsafe ref BmSDK.BmGame.R3rdPersonCamera.FCameraSmoother TeethCameraSmoother
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.R3rdPersonCamera.FCameraSmoother>(Ptr + 920);
 
-    /// <summary>
-    /// StructProperty: TeethCameraVelocity
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 TeethCameraVelocity
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 948);
 }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAEC_Search_Sub_Guard<br/>
-/// (size = 480)
-/// (flags = 8388626)
-/// </summary>
 public partial class RAEC_Search_Sub_Guard : BmSDK.BmGame.RAlertEventCoordinatorBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RAEC_Search_Sub_Guard : BmSDK.BmGame.RAlertEventCoordinator
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_ForceAttack;
-    /// <summary>
-    /// Function: ForceAttack
-    /// </summary>
     public unsafe virtual void ForceAttack()
     {
         if (__fn_ForceAttack?.IsValid != true) __fn_ForceAttack = this.FindFunction("ForceAttack", true);
@@ -92,9 +81,6 @@ public partial class RAEC_Search_Sub_Guard : BmSDK.BmGame.RAlertEventCoordinator
     }
 
     private static BmSDK.FName __name_FinishGadgetWatch;
-    /// <summary>
-    /// Function: FinishGadgetWatch
-    /// </summary>
     public unsafe virtual void FinishGadgetWatch()
     {
         if (__name_FinishGadgetWatch.Index == 0) __name_FinishGadgetWatch = new("FinishGadgetWatch");
@@ -105,9 +91,6 @@ public partial class RAEC_Search_Sub_Guard : BmSDK.BmGame.RAlertEventCoordinator
     }
 
     private static BmSDK.FName __name_StartleForImpact;
-    /// <summary>
-    /// Function: StartleForImpact
-    /// </summary>
     public unsafe virtual void StartleForImpact(System.Numerics.Vector3 NewPos, bool bTerrorShootStartle)
     {
         if (__name_StartleForImpact.Index == 0) __name_StartleForImpact = new("StartleForImpact");
@@ -120,9 +103,6 @@ public partial class RAEC_Search_Sub_Guard : BmSDK.BmGame.RAlertEventCoordinator
     }
 
     private static BmSDK.Function __fn_RespondToGadgetImpact;
-    /// <summary>
-    /// Function: RespondToGadgetImpact
-    /// </summary>
     public unsafe virtual void RespondToGadgetImpact(System.Numerics.Vector3 HitLoc, float HitAimTime, System.Numerics.Vector3 NewLaunchLoc)
     {
         if (__fn_RespondToGadgetImpact?.IsValid != true) __fn_RespondToGadgetImpact = this.FindFunction("RespondToGadgetImpact", true);
@@ -136,9 +116,6 @@ public partial class RAEC_Search_Sub_Guard : BmSDK.BmGame.RAlertEventCoordinator
     }
 
     private static BmSDK.FName __name_IsAttacking;
-    /// <summary>
-    /// Function: IsAttacking
-    /// </summary>
     public unsafe virtual bool IsAttacking()
     {
         if (__name_IsAttacking.Index == 0) __name_IsAttacking = new("IsAttacking");
@@ -149,9 +126,6 @@ public partial class RAEC_Search_Sub_Guard : BmSDK.BmGame.RAlertEventCoordinator
     }
 
     private static BmSDK.FName __name_NotifyGunEmpty;
-    /// <summary>
-    /// Function: NotifyGunEmpty
-    /// </summary>
     public unsafe override void NotifyGunEmpty()
     {
         if (__name_NotifyGunEmpty.Index == 0) __name_NotifyGunEmpty = new("NotifyGunEmpty");
@@ -162,9 +136,6 @@ public partial class RAEC_Search_Sub_Guard : BmSDK.BmGame.RAlertEventCoordinator
     }
 
     private static BmSDK.Function __fn_GuardPointStolen;
-    /// <summary>
-    /// Function: GuardPointStolen
-    /// </summary>
     public unsafe virtual void GuardPointStolen()
     {
         if (__fn_GuardPointStolen?.IsValid != true) __fn_GuardPointStolen = this.FindFunction("GuardPointStolen", true);
@@ -175,9 +146,6 @@ public partial class RAEC_Search_Sub_Guard : BmSDK.BmGame.RAlertEventCoordinator
     }
 
     private static BmSDK.FName __name_WillGlanceAtLowPriorityTarget;
-    /// <summary>
-    /// Function: WillGlanceAtLowPriorityTarget
-    /// </summary>
     public unsafe override bool WillGlanceAtLowPriorityTarget(BmSDK.Engine.Actor PotentialGlanceTarget)
     {
         if (__name_WillGlanceAtLowPriorityTarget.Index == 0) __name_WillGlanceAtLowPriorityTarget = new("WillGlanceAtLowPriorityTarget");
@@ -189,9 +157,6 @@ public partial class RAEC_Search_Sub_Guard : BmSDK.BmGame.RAlertEventCoordinator
     }
 
     private static BmSDK.FName __name_NotifyFailed;
-    /// <summary>
-    /// Function: NotifyFailed
-    /// </summary>
     public unsafe override void NotifyFailed(BmSDK.BmGame.RBMAIController FinishedCon, BmSDK.BmGame.RBMAIAction FinishedAction)
     {
         if (__name_NotifyFailed.Index == 0) __name_NotifyFailed = new("NotifyFailed");
@@ -204,9 +169,6 @@ public partial class RAEC_Search_Sub_Guard : BmSDK.BmGame.RAlertEventCoordinator
     }
 
     private static BmSDK.FName __name_NotifyFinished;
-    /// <summary>
-    /// Function: NotifyFinished
-    /// </summary>
     public unsafe override void NotifyFinished(BmSDK.BmGame.RBMAIController FinishedCon, BmSDK.BmGame.RBMAIAction FinishedAction)
     {
         if (__name_NotifyFinished.Index == 0) __name_NotifyFinished = new("NotifyFinished");
@@ -219,9 +181,6 @@ public partial class RAEC_Search_Sub_Guard : BmSDK.BmGame.RAlertEventCoordinator
     }
 
     private static BmSDK.Function __fn_SetGuardPoint;
-    /// <summary>
-    /// Function: SetGuardPoint
-    /// </summary>
     public unsafe virtual void SetGuardPoint(BmSDK.BmGame.RGuardPoint NewGuardPoint)
     {
         if (__fn_SetGuardPoint?.IsValid != true) __fn_SetGuardPoint = this.FindFunction("SetGuardPoint", true);
@@ -233,9 +192,6 @@ public partial class RAEC_Search_Sub_Guard : BmSDK.BmGame.RAlertEventCoordinator
     }
 
     private static BmSDK.Function __fn_StartChild;
-    /// <summary>
-    /// Function: StartChild
-    /// </summary>
     public unsafe virtual bool StartChild(BmSDK.BmGame.RBMAIController NewCon, int NewPriority, bool bForceClaim = default)
     {
         if (__fn_StartChild?.IsValid != true) __fn_StartChild = this.FindFunction("StartChild", true);
@@ -249,9 +205,6 @@ public partial class RAEC_Search_Sub_Guard : BmSDK.BmGame.RAlertEventCoordinator
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -263,9 +216,6 @@ public partial class RAEC_Search_Sub_Guard : BmSDK.BmGame.RAlertEventCoordinator
     }
 
     private static BmSDK.FName __name_VillainStolen;
-    /// <summary>
-    /// Function: VillainStolen
-    /// </summary>
     public unsafe override void VillainStolen(BmSDK.BmGame.RBMAIController Stolen)
     {
         if (__name_VillainStolen.Index == 0) __name_VillainStolen = new("VillainStolen");
@@ -276,42 +226,27 @@ public partial class RAEC_Search_Sub_Guard : BmSDK.BmGame.RAlertEventCoordinator
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: SearchCon
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMAIController SearchCon
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMAIController>(Ptr + 452); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
 
-    /// <summary>
-    /// ObjectProperty: GuardPoint
-    /// </summary>
     public unsafe BmSDK.BmGame.RGuardPoint GuardPoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RGuardPoint>(Ptr + 456); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 456); }
     }
 
-    /// <summary>
-    /// ObjectProperty: BmPlayer
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnPlayer BmPlayer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnPlayer>(Ptr + 460); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 460); }
     }
 
-    /// <summary>
-    /// StructProperty: LaunchLoc
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 LaunchLoc
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 464);
 
-    /// <summary>
-    /// BoolProperty: bMoveFinished
-    /// </summary>
     public unsafe bool bMoveFinished
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 476) & 1) != 0; }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RSeqAct_StartCombatChallengeBase<br/>
-/// (size = 220)
-/// (flags = 8211)
-/// </summary>
 public partial class RSeqAct_StartCombatChallengeBase : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RSeqAct_StartCombatChallengeBase : BmSDK.Engine.SeqAct_Late
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PublishStats;
-    /// <summary>
-    /// Function: PublishStats
-    /// </summary>
     public unsafe virtual void PublishStats(BmSDK.BmGame.RGFxMovieChallengeHUD GFXHud)
     {
         if (__name_PublishStats.Index == 0) __name_PublishStats = new("PublishStats");
@@ -88,9 +77,6 @@ public partial class RSeqAct_StartCombatChallengeBase : BmSDK.Engine.SeqAct_Late
     }
 
     private static BmSDK.FName __name_ClearChallengeStats;
-    /// <summary>
-    /// Function: ClearChallengeStats
-    /// </summary>
     public unsafe virtual void ClearChallengeStats()
     {
         if (__name_ClearChallengeStats.Index == 0) __name_ClearChallengeStats = new("ClearChallengeStats");
@@ -101,9 +87,6 @@ public partial class RSeqAct_StartCombatChallengeBase : BmSDK.Engine.SeqAct_Late
     }
 
     private static BmSDK.FName __name_OutputMoveScores;
-    /// <summary>
-    /// Function: OutputMoveScores
-    /// </summary>
     public unsafe virtual void OutputMoveScores()
     {
         if (__name_OutputMoveScores.Index == 0) __name_OutputMoveScores = new("OutputMoveScores");
@@ -114,9 +97,6 @@ public partial class RSeqAct_StartCombatChallengeBase : BmSDK.Engine.SeqAct_Late
     }
 
     private static BmSDK.FName __name_AddCombatMove;
-    /// <summary>
-    /// Function: AddCombatMove
-    /// </summary>
     public unsafe virtual void AddCombatMove(BmSDK.BmGame.RGameInfo.EComboMoveType MoveType, int MoveScore, int MoveMultiplier)
     {
         if (__name_AddCombatMove.Index == 0) __name_AddCombatMove = new("AddCombatMove");

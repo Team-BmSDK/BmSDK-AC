@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMAIAction_RestoreThermal<br/>
-/// (size = 592)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMAIAction_RestoreThermal : BmSDK.BmGame.RBMAIAction_RestoreSpecial, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

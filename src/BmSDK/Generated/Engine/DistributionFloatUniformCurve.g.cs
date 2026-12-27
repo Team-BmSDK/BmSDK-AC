@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: DistributionFloatUniformCurve<br/>
-/// (size = 80)
-/// (flags = 134230162)
-/// </summary>
 public partial class DistributionFloatUniformCurve : BmSDK.DistributionFloat, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class DistributionFloatUniformCurve : BmSDK.DistributionFloat, Bm
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: ConstantCurve
+    /// Keyframe data for how output constant varies over time.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FInterpCurveVector2D ConstantCurve
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FInterpCurveVector2D>(Ptr + 64);

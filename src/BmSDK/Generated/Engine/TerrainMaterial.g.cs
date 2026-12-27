@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: TerrainMaterial<br/>
-/// (size = 144)
-/// (flags = 134217874)
-/// </summary>
 public partial class TerrainMaterial : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class TerrainMaterial : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<TerrainMaterial>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// Enum: ETerrainMappingType
-    /// </summary>
     public enum ETerrainMappingType : byte
     {
         TMT_Auto = 0,
@@ -90,14 +79,11 @@ public partial class TerrainMaterial : BmSDK.GameObject, BmSDK.IGameObject
         TMT_MAX = 4,
     }
 
-    /// <summary>
-    /// StructProperty: LocalToMapping
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FMatrix LocalToMapping
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FMatrix>(Ptr + 48);
 
     /// <summary>
-    /// ByteProperty: MappingType
+    /// Determines the mapping place to use on the terrain.
     /// </summary>
     public unsafe BmSDK.Engine.TerrainMaterial.ETerrainMappingType MappingType
     {
@@ -106,7 +92,7 @@ public partial class TerrainMaterial : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: MappingScale
+    /// Uniform scale to apply to the mapping.
     /// </summary>
     public unsafe float MappingScale
     {
@@ -115,7 +101,7 @@ public partial class TerrainMaterial : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: MappingRotation
+    /// Rotation to apply to the mapping.
     /// </summary>
     public unsafe float MappingRotation
     {
@@ -124,7 +110,7 @@ public partial class TerrainMaterial : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: MappingPanU
+    /// Offset to apply to the mapping along U.
     /// </summary>
     public unsafe float MappingPanU
     {
@@ -133,7 +119,7 @@ public partial class TerrainMaterial : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: MappingPanV
+    /// Offset to apply to the mapping along V.
     /// </summary>
     public unsafe float MappingPanV
     {
@@ -142,7 +128,7 @@ public partial class TerrainMaterial : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: Material
+    /// The Material to apply to the terrain.
     /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface Material
     {
@@ -151,7 +137,7 @@ public partial class TerrainMaterial : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: DisplacementMap
+    /// Grayscale image to move vertices of the terrain along the surface normal.
     /// </summary>
     public unsafe BmSDK.Engine.Texture2D DisplacementMap
     {
@@ -160,7 +146,7 @@ public partial class TerrainMaterial : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: DisplacementScale
+    /// The amount to sacle the displacement texture by.
     /// </summary>
     public unsafe float DisplacementScale
     {

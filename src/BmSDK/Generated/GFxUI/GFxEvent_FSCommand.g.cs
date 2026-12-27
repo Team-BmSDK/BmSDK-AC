@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.GFxUI;
 
-/// <summary>
-/// Class: GFxEvent_FSCommand<br/>
-/// (size = 248)
-/// (flags = 134217874)
-/// </summary>
 public partial class GFxEvent_FSCommand : BmSDK.Engine.SequenceEvent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class GFxEvent_FSCommand : BmSDK.Engine.SequenceEvent, BmSDK.IGam
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ObjectProperty: Movie
+    /// Swf Movie data to use.
     /// </summary>
     public unsafe BmSDK.GFxUI.SwfMovie Movie
     {
@@ -88,7 +80,7 @@ public partial class GFxEvent_FSCommand : BmSDK.Engine.SequenceEvent, BmSDK.IGam
     }
 
     /// <summary>
-    /// StrProperty: FSCommand
+    /// name of fscommand to trigger on
     /// </summary>
     public unsafe BmSDK.FString FSCommand
     {
@@ -97,7 +89,7 @@ public partial class GFxEvent_FSCommand : BmSDK.Engine.SequenceEvent, BmSDK.IGam
     }
 
     /// <summary>
-    /// ObjectProperty: Handler
+    /// Command handler to route events through
     /// </summary>
     public unsafe BmSDK.GFxUI.GFxFSCmdHandler_Kismet Handler
     {

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: InterpTrackInstBoolProp<br/>
-/// (size = 60)
-/// (flags = 134217874)
-/// </summary>
 public partial class InterpTrackInstBoolProp : BmSDK.Engine.InterpTrackInstProperty, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class InterpTrackInstBoolProp : BmSDK.Engine.InterpTrackInstPrope
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: BoolProp
+    /// Pointer to boolean property in TrackObject.
     /// </summary>
     public unsafe System.IntPtr BoolProp
     {
@@ -88,7 +80,7 @@ public partial class InterpTrackInstBoolProp : BmSDK.Engine.InterpTrackInstPrope
     }
 
     /// <summary>
-    /// BoolProperty: ResetBool
+    /// Saved value for restoring state when exiting Matinee.
     /// </summary>
     public unsafe bool ResetBool
     {

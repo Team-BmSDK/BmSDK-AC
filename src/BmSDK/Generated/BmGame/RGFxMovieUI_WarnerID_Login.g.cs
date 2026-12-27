@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RGFxMovieUI_WarnerID_Login<br/>
-/// (size = 688)
-/// (flags = 134217874)
-/// </summary>
 public partial class RGFxMovieUI_WarnerID_Login : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RGFxMovieUI_WarnerID_Login : BmSDK.BmGame.RGFxMovieUI, BmSD
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_CloseScreen;
-    /// <summary>
-    /// Function: CloseScreen
-    /// </summary>
     public unsafe override void CloseScreen()
     {
         if (__name_CloseScreen.Index == 0) __name_CloseScreen = new("CloseScreen");
@@ -92,9 +81,6 @@ public partial class RGFxMovieUI_WarnerID_Login : BmSDK.BmGame.RGFxMovieUI, BmSD
     }
 
     private static BmSDK.Function __fn_LaunchedFromMainMenu;
-    /// <summary>
-    /// Function: LaunchedFromMainMenu
-    /// </summary>
     public unsafe virtual bool LaunchedFromMainMenu()
     {
         if (__fn_LaunchedFromMainMenu?.IsValid != true) __fn_LaunchedFromMainMenu = this.FindFunction("LaunchedFromMainMenu", true);
@@ -105,9 +91,6 @@ public partial class RGFxMovieUI_WarnerID_Login : BmSDK.BmGame.RGFxMovieUI, BmSD
     }
 
     private static BmSDK.FName __name_AllDone;
-    /// <summary>
-    /// Function: AllDone
-    /// </summary>
     public unsafe virtual void AllDone()
     {
         if (__name_AllDone.Index == 0) __name_AllDone = new("AllDone");
@@ -118,9 +101,6 @@ public partial class RGFxMovieUI_WarnerID_Login : BmSDK.BmGame.RGFxMovieUI, BmSD
     }
 
     private static BmSDK.FName __name_Init;
-    /// <summary>
-    /// Function: Init
-    /// </summary>
     public unsafe override void Init(BmSDK.Engine.LocalPlayer LocPlay = default)
     {
         if (__name_Init.Index == 0) __name_Init = new("Init");
@@ -132,9 +112,6 @@ public partial class RGFxMovieUI_WarnerID_Login : BmSDK.BmGame.RGFxMovieUI, BmSD
     }
 
     private static BmSDK.FName __name_ExtraEvent;
-    /// <summary>
-    /// Function: ExtraEvent
-    /// </summary>
     public unsafe virtual void ExtraEvent(BmSDK.FString Arguments)
     {
         if (__name_ExtraEvent.Index == 0) __name_ExtraEvent = new("ExtraEvent");
@@ -146,9 +123,6 @@ public partial class RGFxMovieUI_WarnerID_Login : BmSDK.BmGame.RGFxMovieUI, BmSD
     }
 
     private static BmSDK.FName __name_PrivacyTextCallback;
-    /// <summary>
-    /// Function: PrivacyTextCallback
-    /// </summary>
     public unsafe virtual void PrivacyTextCallback(BmSDK.FString PrivacyText)
     {
         if (__name_PrivacyTextCallback.Index == 0) __name_PrivacyTextCallback = new("PrivacyTextCallback");
@@ -160,9 +134,6 @@ public partial class RGFxMovieUI_WarnerID_Login : BmSDK.BmGame.RGFxMovieUI, BmSD
     }
 
     private static BmSDK.FName __name_WBIDCallback;
-    /// <summary>
-    /// Function: WBIDCallback
-    /// </summary>
     public unsafe virtual void WBIDCallback(bool bWasSuccessful)
     {
         if (__name_WBIDCallback.Index == 0) __name_WBIDCallback = new("WBIDCallback");
@@ -174,9 +145,6 @@ public partial class RGFxMovieUI_WarnerID_Login : BmSDK.BmGame.RGFxMovieUI, BmSD
     }
 
     private static BmSDK.FName __name_ExtraFunction;
-    /// <summary>
-    /// Function: ExtraFunction
-    /// </summary>
     public unsafe virtual bool ExtraFunction(BmSDK.FString Arguments)
     {
         if (__name_ExtraFunction.Index == 0) __name_ExtraFunction = new("ExtraFunction");
@@ -195,9 +163,6 @@ public partial class RGFxMovieUI_WarnerID_Login : BmSDK.BmGame.RGFxMovieUI, BmSD
     }
 
     private static BmSDK.Function __fn_AttemptWBIDGetEntitlements;
-    /// <summary>
-    /// Function: AttemptWBIDGetEntitlements
-    /// </summary>
     public unsafe virtual bool AttemptWBIDGetEntitlements()
     {
         if (__fn_AttemptWBIDGetEntitlements?.IsValid != true) __fn_AttemptWBIDGetEntitlements = this.FindFunction("AttemptWBIDGetEntitlements", true);
@@ -215,9 +180,6 @@ public partial class RGFxMovieUI_WarnerID_Login : BmSDK.BmGame.RGFxMovieUI, BmSD
     }
 
     private static BmSDK.Function __fn_RequestLegalsText;
-    /// <summary>
-    /// Function: RequestLegalsText
-    /// </summary>
     public unsafe virtual bool RequestLegalsText()
     {
         if (__fn_RequestLegalsText?.IsValid != true) __fn_RequestLegalsText = this.FindFunction("RequestLegalsText", true);
@@ -235,9 +197,6 @@ public partial class RGFxMovieUI_WarnerID_Login : BmSDK.BmGame.RGFxMovieUI, BmSD
     }
 
     private static BmSDK.Function __fn_AttemptWBIDResetPassword;
-    /// <summary>
-    /// Function: AttemptWBIDResetPassword
-    /// </summary>
     public unsafe virtual bool AttemptWBIDResetPassword()
     {
         if (__fn_AttemptWBIDResetPassword?.IsValid != true) __fn_AttemptWBIDResetPassword = this.FindFunction("AttemptWBIDResetPassword", true);
@@ -255,9 +214,6 @@ public partial class RGFxMovieUI_WarnerID_Login : BmSDK.BmGame.RGFxMovieUI, BmSD
     }
 
     private static BmSDK.Function __fn_AttemptCreateNewWBID;
-    /// <summary>
-    /// Function: AttemptCreateNewWBID
-    /// </summary>
     public unsafe virtual bool AttemptCreateNewWBID()
     {
         if (__fn_AttemptCreateNewWBID?.IsValid != true) __fn_AttemptCreateNewWBID = this.FindFunction("AttemptCreateNewWBID", true);
@@ -275,9 +231,6 @@ public partial class RGFxMovieUI_WarnerID_Login : BmSDK.BmGame.RGFxMovieUI, BmSD
     }
 
     private static BmSDK.Function __fn_AttemptWBIDLogin;
-    /// <summary>
-    /// Function: AttemptWBIDLogin
-    /// </summary>
     public unsafe virtual bool AttemptWBIDLogin()
     {
         if (__fn_AttemptWBIDLogin?.IsValid != true) __fn_AttemptWBIDLogin = this.FindFunction("AttemptWBIDLogin", true);
@@ -295,9 +248,6 @@ public partial class RGFxMovieUI_WarnerID_Login : BmSDK.BmGame.RGFxMovieUI, BmSD
     }
 
     private static BmSDK.Function __fn_AttemptWBIDAutoLogin;
-    /// <summary>
-    /// Function: AttemptWBIDAutoLogin
-    /// </summary>
     public unsafe virtual bool AttemptWBIDAutoLogin()
     {
         if (__fn_AttemptWBIDAutoLogin?.IsValid != true) __fn_AttemptWBIDAutoLogin = this.FindFunction("AttemptWBIDAutoLogin", true);
@@ -315,9 +265,6 @@ public partial class RGFxMovieUI_WarnerID_Login : BmSDK.BmGame.RGFxMovieUI, BmSD
     }
 
     private static BmSDK.Function __fn_CheckAlreadyLoggedIn;
-    /// <summary>
-    /// Function: CheckAlreadyLoggedIn
-    /// </summary>
     public unsafe virtual bool CheckAlreadyLoggedIn()
     {
         if (__fn_CheckAlreadyLoggedIn?.IsValid != true) __fn_CheckAlreadyLoggedIn = this.FindFunction("CheckAlreadyLoggedIn", true);
@@ -335,9 +282,6 @@ public partial class RGFxMovieUI_WarnerID_Login : BmSDK.BmGame.RGFxMovieUI, BmSD
     }
 
     private static BmSDK.Function __fn_TerminateWBIDSystem;
-    /// <summary>
-    /// Function: TerminateWBIDSystem
-    /// </summary>
     public unsafe virtual bool TerminateWBIDSystem()
     {
         if (__fn_TerminateWBIDSystem?.IsValid != true) __fn_TerminateWBIDSystem = this.FindFunction("TerminateWBIDSystem", true);
@@ -355,9 +299,6 @@ public partial class RGFxMovieUI_WarnerID_Login : BmSDK.BmGame.RGFxMovieUI, BmSD
     }
 
     private static BmSDK.FName __name_GetIsWBIDInitialized;
-    /// <summary>
-    /// Function: GetIsWBIDInitialized
-    /// </summary>
     public unsafe virtual bool GetIsWBIDInitialized()
     {
         if (__name_GetIsWBIDInitialized.Index == 0) __name_GetIsWBIDInitialized = new("GetIsWBIDInitialized");
@@ -375,9 +316,6 @@ public partial class RGFxMovieUI_WarnerID_Login : BmSDK.BmGame.RGFxMovieUI, BmSD
     }
 
     private static BmSDK.FName __name_GetIsInitializingWBID;
-    /// <summary>
-    /// Function: GetIsInitializingWBID
-    /// </summary>
     public unsafe virtual bool GetIsInitializingWBID()
     {
         if (__name_GetIsInitializingWBID.Index == 0) __name_GetIsInitializingWBID = new("GetIsInitializingWBID");
@@ -395,9 +333,6 @@ public partial class RGFxMovieUI_WarnerID_Login : BmSDK.BmGame.RGFxMovieUI, BmSD
     }
 
     private static BmSDK.Function __fn_InitWBIDSystem;
-    /// <summary>
-    /// Function: InitWBIDSystem
-    /// </summary>
     public unsafe virtual bool InitWBIDSystem()
     {
         if (__fn_InitWBIDSystem?.IsValid != true) __fn_InitWBIDSystem = this.FindFunction("InitWBIDSystem", true);
@@ -414,27 +349,18 @@ public partial class RGFxMovieUI_WarnerID_Login : BmSDK.BmGame.RGFxMovieUI, BmSD
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// IntProperty: LocalUserNum
-    /// </summary>
     public unsafe int LocalUserNum
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 660); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 660); }
     }
 
-    /// <summary>
-    /// StrProperty: WBIDEmailAddress
-    /// </summary>
     public unsafe BmSDK.FString WBIDEmailAddress
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 664); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 664); }
     }
 
-    /// <summary>
-    /// StrProperty: WBIDPassword
-    /// </summary>
     public unsafe BmSDK.FString WBIDPassword
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 676); }

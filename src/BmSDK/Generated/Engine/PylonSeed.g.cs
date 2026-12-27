@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: PylonSeed<br/>
-/// (size = 432)
-/// (flags = 142606994)
+/// These are useful when you have a space that wasn't explored by a pylon but it safely enclosed in the pylon (e.g. a ledge that a mantle check didn't explore properly but should be able to have jump down edges) but you don't feel it's necessary to add a whole new pylon/navmesh/heavyweight thing it's just an exploration hint for the path generator or mesh generator
 /// </summary>
 public partial class PylonSeed : BmSDK.Engine.Actor, BmSDK.Engine.Interface_NavMeshPathObject, BmSDK.IGameObject
 {
@@ -78,9 +73,6 @@ public partial class PylonSeed : BmSDK.Engine.Actor, BmSDK.Engine.Interface_NavM
         where TComponent : class, Framework.IScriptComponent<PylonSeed>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: VfTable_IInterface_NavMeshPathObject
-    /// </summary>
     public unsafe System.IntPtr VfTable_IInterface_NavMeshPathObject
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 428); }

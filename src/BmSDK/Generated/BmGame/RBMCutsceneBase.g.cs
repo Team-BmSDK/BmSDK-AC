@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMCutsceneBase<br/>
-/// (size = 888)
-/// (flags = 142606994)
-/// </summary>
 public partial class RBMCutsceneBase : BmSDK.Engine.CameraActor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMCutsceneBase : BmSDK.Engine.CameraActor, BmSDK.IGameObje
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_SetFOV;
-    /// <summary>
-    /// Function: SetFOV
-    /// </summary>
     public unsafe virtual void SetFOV(float NewFOV)
     {
         if (__fn_SetFOV?.IsValid != true) __fn_SetFOV = this.FindFunction("SetFOV", true);
@@ -93,9 +82,6 @@ public partial class RBMCutsceneBase : BmSDK.Engine.CameraActor, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_Skip;
-    /// <summary>
-    /// Function: Skip
-    /// </summary>
     public unsafe virtual void Skip()
     {
         if (__name_Skip.Index == 0) __name_Skip = new("Skip");
@@ -106,9 +92,6 @@ public partial class RBMCutsceneBase : BmSDK.Engine.CameraActor, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_CanSkip;
-    /// <summary>
-    /// Function: CanSkip
-    /// </summary>
     public unsafe virtual bool CanSkip()
     {
         if (__fn_CanSkip?.IsValid != true) __fn_CanSkip = this.FindFunction("CanSkip", true);
@@ -119,9 +102,6 @@ public partial class RBMCutsceneBase : BmSDK.Engine.CameraActor, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_PickCamera;
-    /// <summary>
-    /// Function: PickCamera
-    /// </summary>
     public unsafe virtual void PickCamera()
     {
         if (__name_PickCamera.Index == 0) __name_PickCamera = new("PickCamera");
@@ -132,9 +112,6 @@ public partial class RBMCutsceneBase : BmSDK.Engine.CameraActor, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_InitialiseCutscene;
-    /// <summary>
-    /// Function: InitialiseCutscene
-    /// </summary>
     public unsafe virtual void InitialiseCutscene(BmSDK.BmGame.RPlayerController NewCutsceneOwner, BmSDK.BmGame.RPawn NewCutsceneTarget)
     {
         if (__fn_InitialiseCutscene?.IsValid != true) __fn_InitialiseCutscene = this.FindFunction("InitialiseCutscene", true);
@@ -147,9 +124,6 @@ public partial class RBMCutsceneBase : BmSDK.Engine.CameraActor, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_GetCamFocusLocation;
-    /// <summary>
-    /// Function: GetCamFocusLocation
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetCamFocusLocation()
     {
         if (__fn_GetCamFocusLocation?.IsValid != true) __fn_GetCamFocusLocation = this.FindFunction("GetCamFocusLocation", true);
@@ -160,9 +134,6 @@ public partial class RBMCutsceneBase : BmSDK.Engine.CameraActor, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_EndCam;
-    /// <summary>
-    /// Function: EndCam
-    /// </summary>
     public unsafe virtual void EndCam()
     {
         if (__fn_EndCam?.IsValid != true) __fn_EndCam = this.FindFunction("EndCam", true);
@@ -173,9 +144,6 @@ public partial class RBMCutsceneBase : BmSDK.Engine.CameraActor, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_GetTargetPawnLocation;
-    /// <summary>
-    /// Function: GetTargetPawnLocation
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetTargetPawnLocation()
     {
         if (__fn_GetTargetPawnLocation?.IsValid != true) __fn_GetTargetPawnLocation = this.FindFunction("GetTargetPawnLocation", true);
@@ -186,9 +154,6 @@ public partial class RBMCutsceneBase : BmSDK.Engine.CameraActor, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_InitialiseBoneFollowers;
-    /// <summary>
-    /// Function: InitialiseBoneFollowers
-    /// </summary>
     public unsafe virtual void InitialiseBoneFollowers(BmSDK.FName TargetBoneToFollow)
     {
         if (__name_InitialiseBoneFollowers.Index == 0) __name_InitialiseBoneFollowers = new("InitialiseBoneFollowers");
@@ -199,72 +164,48 @@ public partial class RBMCutsceneBase : BmSDK.Engine.CameraActor, BmSDK.IGameObje
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: CutsceneOwner
-    /// </summary>
     public unsafe BmSDK.BmGame.RPlayerController CutsceneOwner
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPlayerController>(Ptr + 852); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 852); }
     }
 
-    /// <summary>
-    /// ObjectProperty: CutsceneTarget
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawn CutsceneTarget
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawn>(Ptr + 856); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 856); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCutsceneActive
-    /// </summary>
     public unsafe bool bCutsceneActive
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 860) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 860); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 860); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSkipped
-    /// </summary>
     public unsafe bool bSkipped
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 860) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 860); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 860); }
     }
 
-    /// <summary>
-    /// ClassProperty: CutsceneCamClass
-    /// </summary>
     public unsafe BmSDK.Class CutsceneCamClass
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(Ptr + 864); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 864); }
     }
 
-    /// <summary>
-    /// ObjectProperty: CutsceneCam
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMCutscene_Cam CutsceneCam
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMCutscene_Cam>(Ptr + 868); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 868); }
     }
 
-    /// <summary>
-    /// ArrayProperty: DeathCamClasses
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Class> DeathCamClasses
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Class>>(Ptr + 872); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 872); }
     }
 
-    /// <summary>
-    /// ComponentProperty: TargetBone
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMRagdollBoneFollower TargetBone
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMRagdollBoneFollower>(Ptr + 884); }

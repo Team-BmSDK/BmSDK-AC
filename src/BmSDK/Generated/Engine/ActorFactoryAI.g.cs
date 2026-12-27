@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ActorFactoryAI<br/>
-/// (size = 132)
-/// (flags = 134230166)
-/// </summary>
 public partial class ActorFactoryAI : BmSDK.Engine.ActorFactory, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,27 +70,18 @@ public partial class ActorFactoryAI : BmSDK.Engine.ActorFactory, BmSDK.IGameObje
         where TComponent : class, Framework.IScriptComponent<ActorFactoryAI>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ClassProperty: ControllerClass
-    /// </summary>
     public unsafe BmSDK.Class ControllerClass
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(Ptr + 92); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 92); }
     }
 
-    /// <summary>
-    /// ClassProperty: PawnClass
-    /// </summary>
     public unsafe BmSDK.Class PawnClass
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(Ptr + 96); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 96); }
     }
 
-    /// <summary>
-    /// StrProperty: PawnName
-    /// </summary>
     public unsafe BmSDK.FString PawnName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 100); }
@@ -106,7 +89,7 @@ public partial class ActorFactoryAI : BmSDK.Engine.ActorFactory, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bGiveDefaultInventory
+    /// whether or not to give the spawned Pawn the default inventory for the gametype being played
     /// </summary>
     public unsafe bool bGiveDefaultInventory
     {
@@ -115,7 +98,7 @@ public partial class ActorFactoryAI : BmSDK.Engine.ActorFactory, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ArrayProperty: InventoryList
+    /// additional inventory to give the Pawn
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Class> InventoryList
     {
@@ -124,7 +107,7 @@ public partial class ActorFactoryAI : BmSDK.Engine.ActorFactory, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// IntProperty: TeamIndex
+    /// what team to put the AI on
     /// </summary>
     public unsafe int TeamIndex
     {

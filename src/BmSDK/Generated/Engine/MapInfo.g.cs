@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: MapInfo<br/>
-/// (size = 44)
-/// (flags = 134221971)
+/// contains game-specific map data, attached to the WorldInfo
 /// </summary>
 public partial class MapInfo : BmSDK.GameObject, BmSDK.IGameObject
 {

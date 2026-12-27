@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAnimNotify_Footstep<br/>
-/// (size = 47)
-/// (flags = 134230162)
-/// </summary>
 public partial class RAnimNotify_Footstep : BmSDK.Engine.AnimNotify, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,36 +70,24 @@ public partial class RAnimNotify_Footstep : BmSDK.Engine.AnimNotify, BmSDK.IGame
         where TComponent : class, Framework.IScriptComponent<RAnimNotify_Footstep>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ByteProperty: Foot
-    /// </summary>
     public unsafe BmSDK.BmGame.RAnimNotify_Footstep.EFoot Foot
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAnimNotify_Footstep.EFoot>(Ptr + 44); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// ByteProperty: Contact
-    /// </summary>
     public unsafe BmSDK.BmGame.RAnimNotify_Footstep.EContactType Contact
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAnimNotify_Footstep.EContactType>(Ptr + 45); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 45); }
     }
 
-    /// <summary>
-    /// ByteProperty: SurfaceFinder
-    /// </summary>
     public unsafe BmSDK.BmGame.RAnimNotify_Footstep.EFootstepSurfaceFinder SurfaceFinder
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAnimNotify_Footstep.EFootstepSurfaceFinder>(Ptr + 46); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 46); }
     }
 
-    /// <summary>
-    /// Enum: EFootstepSurfaceFinder
-    /// </summary>
     public enum EFootstepSurfaceFinder : byte
     {
         FSF_Auto = 0,
@@ -118,9 +98,6 @@ public partial class RAnimNotify_Footstep : BmSDK.Engine.AnimNotify, BmSDK.IGame
         FSF_MAX = 5,
     }
 
-    /// <summary>
-    /// Enum: EContactType
-    /// </summary>
     public enum EContactType : byte
     {
         Contact_Normal = 0,
@@ -148,9 +125,6 @@ public partial class RAnimNotify_Footstep : BmSDK.Engine.AnimNotify, BmSDK.IGame
         Contact_MAX = 22,
     }
 
-    /// <summary>
-    /// Enum: EFoot
-    /// </summary>
     public enum EFoot : byte
     {
         Foot_Left = 0,

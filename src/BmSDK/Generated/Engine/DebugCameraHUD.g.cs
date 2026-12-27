@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: DebugCameraHUD<br/>
-/// (size = 1076)
-/// (flags = 8388638)
-/// </summary>
 public partial class DebugCameraHUD : BmSDK.Engine.HUD, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class DebugCameraHUD : BmSDK.Engine.HUD, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PostRender;
-    /// <summary>
-    /// Function: PostRender
-    /// </summary>
     public unsafe override void PostRender()
     {
         if (__name_PostRender.Index == 0) __name_PostRender = new("PostRender");
@@ -92,9 +81,6 @@ public partial class DebugCameraHUD : BmSDK.Engine.HUD, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DisplayMaterials;
-    /// <summary>
-    /// Function: DisplayMaterials
-    /// </summary>
     public unsafe virtual bool DisplayMaterials(float X, out float Y, float DY, BmSDK.Engine.MeshComponent MeshComp)
     {
         if (__fn_DisplayMaterials?.IsValid != true) __fn_DisplayMaterials = this.FindFunction("DisplayMaterials", true);
@@ -109,9 +95,6 @@ public partial class DebugCameraHUD : BmSDK.Engine.HUD, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");

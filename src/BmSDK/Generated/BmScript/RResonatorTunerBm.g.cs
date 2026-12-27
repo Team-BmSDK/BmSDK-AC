@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RResonatorTunerBm<br/>
-/// (size = 1204)
-/// (flags = 8388658)
-/// </summary>
 public partial class RResonatorTunerBm : BmSDK.BmGame.RResonatorTuner, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RResonatorTunerBm : BmSDK.BmGame.RResonatorTuner, BmSDK.IGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ConversationReTriggerTimeout;
-    /// <summary>
-    /// Function: ConversationReTriggerTimeout
-    /// </summary>
     public unsafe virtual void ConversationReTriggerTimeout()
     {
         if (__name_ConversationReTriggerTimeout.Index == 0) __name_ConversationReTriggerTimeout = new("ConversationReTriggerTimeout");
@@ -92,9 +81,6 @@ public partial class RResonatorTunerBm : BmSDK.BmGame.RResonatorTuner, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_PlayCodesNeededDialogue;
-    /// <summary>
-    /// Function: PlayCodesNeededDialogue
-    /// </summary>
     public unsafe override void PlayCodesNeededDialogue()
     {
         if (__name_PlayCodesNeededDialogue.Index == 0) __name_PlayCodesNeededDialogue = new("PlayCodesNeededDialogue");

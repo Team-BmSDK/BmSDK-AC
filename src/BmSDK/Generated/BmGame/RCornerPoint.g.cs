@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCornerPoint<br/>
-/// (size = 472)
-/// (flags = 8389138)
-/// </summary>
 public partial class RCornerPoint : BmSDK.BmGame.RCornerPointBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

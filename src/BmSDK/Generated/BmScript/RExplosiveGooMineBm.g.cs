@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RExplosiveGooMineBm<br/>
-/// (size = 676)
-/// (flags = 10486290)
-/// </summary>
 public partial class RExplosiveGooMineBm : BmSDK.BmGame.RExplosiveGooMine, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RExplosiveGooMineBm : BmSDK.BmGame.RExplosiveGooMine, BmSDK
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_TickAudio;
-    /// <summary>
-    /// Function: TickAudio
-    /// </summary>
     public unsafe virtual void TickAudio(float DeltaTime)
     {
         if (__name_TickAudio.Index == 0) __name_TickAudio = new("TickAudio");
@@ -93,9 +82,6 @@ public partial class RExplosiveGooMineBm : BmSDK.BmGame.RExplosiveGooMine, BmSDK
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -107,9 +93,6 @@ public partial class RExplosiveGooMineBm : BmSDK.BmGame.RExplosiveGooMine, BmSDK
     }
 
     private static BmSDK.FName __name_EndGelSpray2;
-    /// <summary>
-    /// Function: EndGelSpray2
-    /// </summary>
     public unsafe override void EndGelSpray2()
     {
         if (__name_EndGelSpray2.Index == 0) __name_EndGelSpray2 = new("EndGelSpray2");
@@ -120,9 +103,6 @@ public partial class RExplosiveGooMineBm : BmSDK.BmGame.RExplosiveGooMine, BmSDK
     }
 
     private static BmSDK.FName __name_StartGelSpray2;
-    /// <summary>
-    /// Function: StartGelSpray2
-    /// </summary>
     public unsafe override void StartGelSpray2()
     {
         if (__name_StartGelSpray2.Index == 0) __name_StartGelSpray2 = new("StartGelSpray2");
@@ -133,9 +113,6 @@ public partial class RExplosiveGooMineBm : BmSDK.BmGame.RExplosiveGooMine, BmSDK
     }
 
     private static BmSDK.FName __name_EndGelSpray;
-    /// <summary>
-    /// Function: EndGelSpray
-    /// </summary>
     public unsafe override void EndGelSpray()
     {
         if (__name_EndGelSpray.Index == 0) __name_EndGelSpray = new("EndGelSpray");
@@ -146,9 +123,6 @@ public partial class RExplosiveGooMineBm : BmSDK.BmGame.RExplosiveGooMine, BmSDK
     }
 
     private static BmSDK.FName __name_StartGelSpray;
-    /// <summary>
-    /// Function: StartGelSpray
-    /// </summary>
     public unsafe override void StartGelSpray()
     {
         if (__name_StartGelSpray.Index == 0) __name_StartGelSpray = new("StartGelSpray");
@@ -159,9 +133,6 @@ public partial class RExplosiveGooMineBm : BmSDK.BmGame.RExplosiveGooMine, BmSDK
     }
 
     private static BmSDK.FName __name_DamageVictim;
-    /// <summary>
-    /// Function: DamageVictim
-    /// </summary>
     public unsafe virtual void DamageVictim(BmSDK.BmGame.RPawnVillain Victim)
     {
         if (__name_DamageVictim.Index == 0) __name_DamageVictim = new("DamageVictim");
@@ -173,9 +144,6 @@ public partial class RExplosiveGooMineBm : BmSDK.BmGame.RExplosiveGooMine, BmSDK
     }
 
     private static BmSDK.FName __name_PlayExplosionSound;
-    /// <summary>
-    /// Function: PlayExplosionSound
-    /// </summary>
     public unsafe virtual void PlayExplosionSound()
     {
         if (__name_PlayExplosionSound.Index == 0) __name_PlayExplosionSound = new("PlayExplosionSound");
@@ -186,9 +154,6 @@ public partial class RExplosiveGooMineBm : BmSDK.BmGame.RExplosiveGooMine, BmSDK
     }
 
     private static BmSDK.FName __name_Explode;
-    /// <summary>
-    /// Function: Explode
-    /// </summary>
     public unsafe override void Explode()
     {
         if (__name_Explode.Index == 0) __name_Explode = new("Explode");
@@ -198,18 +163,12 @@ public partial class RExplosiveGooMineBm : BmSDK.BmGame.RExplosiveGooMine, BmSDK
         return;
     }
 
-    /// <summary>
-    /// ComponentProperty: ForceField
-    /// </summary>
     public unsafe BmSDK.Engine.NxForceFieldRadialComponent ForceField
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.NxForceFieldRadialComponent>(Ptr + 668); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 668); }
     }
 
-    /// <summary>
-    /// BoolProperty: bMovePerformed
-    /// </summary>
     public unsafe bool bMovePerformed
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 672) & 1) != 0; }

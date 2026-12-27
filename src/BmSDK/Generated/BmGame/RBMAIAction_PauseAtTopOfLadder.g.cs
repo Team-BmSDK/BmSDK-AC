@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMAIAction_PauseAtTopOfLadder<br/>
-/// (size = 592)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMAIAction_PauseAtTopOfLadder : BmSDK.BmGame.RBMAIAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMAIAction_PauseAtTopOfLadder : BmSDK.BmGame.RBMAIAction, 
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ActionTick;
-    /// <summary>
-    /// Function: ActionTick
-    /// </summary>
     public unsafe override BmSDK.BmGame.RBMAIAction.ActionTickResult ActionTick(float DeltaTime)
     {
         if (__name_ActionTick.Index == 0) __name_ActionTick = new("ActionTick");
@@ -93,9 +82,6 @@ public partial class RBMAIAction_PauseAtTopOfLadder : BmSDK.BmGame.RBMAIAction, 
     }
 
     private static BmSDK.Function __fn_CancelLooking;
-    /// <summary>
-    /// Function: CancelLooking
-    /// </summary>
     public unsafe virtual void CancelLooking()
     {
         if (__fn_CancelLooking?.IsValid != true) __fn_CancelLooking = this.FindFunction("CancelLooking", true);
@@ -106,9 +92,6 @@ public partial class RBMAIAction_PauseAtTopOfLadder : BmSDK.BmGame.RBMAIAction, 
     }
 
     private static BmSDK.Function __fn_SetLookPoints;
-    /// <summary>
-    /// Function: SetLookPoints
-    /// </summary>
     public unsafe virtual void SetLookPoints(BmSDK.TArray<System.Numerics.Vector3> NewLookPoint)
     {
         if (__fn_SetLookPoints?.IsValid != true) __fn_SetLookPoints = this.FindFunction("SetLookPoints", true);
@@ -119,27 +102,18 @@ public partial class RBMAIAction_PauseAtTopOfLadder : BmSDK.BmGame.RBMAIAction, 
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bLookPointSet
-    /// </summary>
     public unsafe bool bLookPointSet
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 572) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 572); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 572); }
     }
 
-    /// <summary>
-    /// ArrayProperty: LookPoint
-    /// </summary>
     public unsafe BmSDK.TArray<System.Numerics.Vector3> LookPoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<System.Numerics.Vector3>>(Ptr + 576); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 576); }
     }
 
-    /// <summary>
-    /// FloatProperty: AimTimer
-    /// </summary>
     public unsafe float AimTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 588); }

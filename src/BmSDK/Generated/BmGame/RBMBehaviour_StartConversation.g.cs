@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMBehaviour_StartConversation<br/>
-/// (size = 460)
-/// (flags = 134226066)
-/// </summary>
 public partial class RBMBehaviour_StartConversation : BmSDK.BmGame.RBMBehaviour_Conversation, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMBehaviour_StartConversation : BmSDK.BmGame.RBMBehaviour_
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RBMBehaviour_StartConversation : BmSDK.BmGame.RBMBehaviour_
     }
 
     private static BmSDK.Function __fn_PlayNextLine;
-    /// <summary>
-    /// Function: PlayNextLine
-    /// </summary>
     public unsafe virtual void PlayNextLine()
     {
         if (__fn_PlayNextLine?.IsValid != true) __fn_PlayNextLine = this.FindFunction("PlayNextLine", true);
@@ -105,9 +91,6 @@ public partial class RBMBehaviour_StartConversation : BmSDK.BmGame.RBMBehaviour_
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -119,9 +102,6 @@ public partial class RBMBehaviour_StartConversation : BmSDK.BmGame.RBMBehaviour_
     }
 
     private static BmSDK.FName __name_OnDeactivate;
-    /// <summary>
-    /// Function: OnDeactivate
-    /// </summary>
     public unsafe override void OnDeactivate()
     {
         if (__name_OnDeactivate.Index == 0) __name_OnDeactivate = new("OnDeactivate");
@@ -132,9 +112,6 @@ public partial class RBMBehaviour_StartConversation : BmSDK.BmGame.RBMBehaviour_
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -145,9 +122,6 @@ public partial class RBMBehaviour_StartConversation : BmSDK.BmGame.RBMBehaviour_
     }
 
     private static BmSDK.Function __fn_ContainsSpeaker;
-    /// <summary>
-    /// Function: ContainsSpeaker
-    /// </summary>
     public unsafe virtual bool ContainsSpeaker(BmSDK.Engine.Pawn Speaker)
     {
         if (__fn_ContainsSpeaker?.IsValid != true) __fn_ContainsSpeaker = this.FindFunction("ContainsSpeaker", true);
@@ -159,9 +133,6 @@ public partial class RBMBehaviour_StartConversation : BmSDK.BmGame.RBMBehaviour_
     }
 
     private static BmSDK.Function __fn_SetPawnFromVariable;
-    /// <summary>
-    /// Function: SetPawnFromVariable
-    /// </summary>
     public unsafe virtual void SetPawnFromVariable(int I)
     {
         if (__fn_SetPawnFromVariable?.IsValid != true) __fn_SetPawnFromVariable = this.FindFunction("SetPawnFromVariable", true);
@@ -173,9 +144,6 @@ public partial class RBMBehaviour_StartConversation : BmSDK.BmGame.RBMBehaviour_
     }
 
     private static BmSDK.Function __fn_SetVariableLinkExpectedType;
-    /// <summary>
-    /// Function: SetVariableLinkExpectedType
-    /// </summary>
     public unsafe virtual void SetVariableLinkExpectedType(int I)
     {
         if (__fn_SetVariableLinkExpectedType?.IsValid != true) __fn_SetVariableLinkExpectedType = this.FindFunction("SetVariableLinkExpectedType", true);
@@ -186,81 +154,54 @@ public partial class RBMBehaviour_StartConversation : BmSDK.BmGame.RBMBehaviour_
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: Conversation
-    /// </summary>
     public unsafe BmSDK.BmGame.RScriptConversation Conversation
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RScriptConversation>(Ptr + 396); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 396); }
     }
 
-    /// <summary>
-    /// ArrayProperty: TalkToPawns
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RPawnCharacter> TalkToPawns
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RPawnCharacter>>(Ptr + 400); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 400); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSubtitles
-    /// </summary>
     public unsafe bool bSubtitles
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 412) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 412); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 412); }
     }
 
-    /// <summary>
-    /// IntProperty: CurrentSpeechIndex
-    /// </summary>
     public unsafe int CurrentSpeechIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 416); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 416); }
     }
 
-    /// <summary>
-    /// NameProperty: ScriptName_Host
-    /// </summary>
     public unsafe BmSDK.FName ScriptName_Host
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 420); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 420); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ScriptName_Clients
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> ScriptName_Clients
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FName>>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// ArrayProperty: TalkToSpeechBehaviour
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RBMBehaviour_Conversation> TalkToSpeechBehaviour
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RBMBehaviour_Conversation>>(Ptr + 440); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 440); }
     }
 
-    /// <summary>
-    /// ObjectProperty: OldTalkToSpeechBehaviour
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMBehaviour_Conversation OldTalkToSpeechBehaviour
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMBehaviour_Conversation>(Ptr + 452); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
 
-    /// <summary>
-    /// FloatProperty: PauseTimer
-    /// </summary>
     public unsafe float PauseTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 456); }

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: PickupFactory<br/>
-/// (size = 656)
-/// (flags = 142609043)
+/// Produces pickups when active and touched by valid toucher Combines functionality of old Pickup and InventorySpot classes Pickup class now just used for dropped/individual items
 /// </summary>
 public partial class PickupFactory : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
 {
@@ -74,9 +69,9 @@ public partial class PickupFactory : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_DelayRespawn;
-    /// <summary>
-    /// Function: DelayRespawn
-    /// </summary>
+    /// <returns>
+    /// whether the respawning process for this pickup is currently halted
+    /// </returns>
     public unsafe virtual bool DelayRespawn()
     {
         if (__fn_DelayRespawn?.IsValid != true) __fn_DelayRespawn = this.FindFunction("DelayRespawn", true);
@@ -87,9 +82,6 @@ public partial class PickupFactory : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
     }
 
     private static BmSDK.FName __name_Destroyed;
-    /// <summary>
-    /// Function: Destroyed
-    /// </summary>
     public unsafe override void Destroyed()
     {
         if (__name_Destroyed.Index == 0) __name_Destroyed = new("Destroyed");
@@ -101,7 +93,7 @@ public partial class PickupFactory : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
 
     private static BmSDK.Function __fn_SetPickupVisible;
     /// <summary>
-    /// Function: SetPickupVisible
+    /// Make pickup mesh and associated effects visible.
     /// </summary>
     public unsafe virtual void SetPickupVisible()
     {
@@ -114,7 +106,7 @@ public partial class PickupFactory : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
 
     private static BmSDK.Function __fn_SetPickupHidden;
     /// <summary>
-    /// Function: SetPickupHidden
+    /// Make pickup mesh and associated effects hidden.
     /// </summary>
     public unsafe virtual void SetPickupHidden()
     {
@@ -126,9 +118,6 @@ public partial class PickupFactory : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
     }
 
     private static BmSDK.FName __name_RespawnEffect;
-    /// <summary>
-    /// Function: RespawnEffect
-    /// </summary>
     public unsafe virtual void RespawnEffect()
     {
         if (__name_RespawnEffect.Index == 0) __name_RespawnEffect = new("RespawnEffect");
@@ -139,9 +128,6 @@ public partial class PickupFactory : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
     }
 
     private static BmSDK.Function __fn_GetRespawnTime;
-    /// <summary>
-    /// Function: GetRespawnTime
-    /// </summary>
     public unsafe virtual float GetRespawnTime()
     {
         if (__fn_GetRespawnTime?.IsValid != true) __fn_GetRespawnTime = this.FindFunction("GetRespawnTime", true);
@@ -152,9 +138,6 @@ public partial class PickupFactory : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
     }
 
     private static BmSDK.FName __name_RecheckValidTouch;
-    /// <summary>
-    /// Function: RecheckValidTouch
-    /// </summary>
     public unsafe virtual void RecheckValidTouch()
     {
         if (__name_RecheckValidTouch.Index == 0) __name_RecheckValidTouch = new("RecheckValidTouch");
@@ -165,9 +148,6 @@ public partial class PickupFactory : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
     }
 
     private static BmSDK.Function __fn_PickedUpBy;
-    /// <summary>
-    /// Function: PickedUpBy
-    /// </summary>
     public unsafe virtual void PickedUpBy(BmSDK.Engine.Pawn P)
     {
         if (__fn_PickedUpBy?.IsValid != true) __fn_PickedUpBy = this.FindFunction("PickedUpBy", true);
@@ -180,7 +160,7 @@ public partial class PickupFactory : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
 
     private static BmSDK.Function __fn_GiveTo;
     /// <summary>
-    /// Function: GiveTo
+    /// give pickup to player
     /// </summary>
     public unsafe virtual void GiveTo(BmSDK.Engine.Pawn P)
     {
@@ -193,9 +173,6 @@ public partial class PickupFactory : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
     }
 
     private static BmSDK.Function __fn_SpawnCopyFor;
-    /// <summary>
-    /// Function: SpawnCopyFor
-    /// </summary>
     public unsafe virtual void SpawnCopyFor(BmSDK.Engine.Pawn Recipient)
     {
         if (__fn_SpawnCopyFor?.IsValid != true) __fn_SpawnCopyFor = this.FindFunction("SpawnCopyFor", true);
@@ -208,7 +185,7 @@ public partial class PickupFactory : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
 
     private static BmSDK.FName __name_DetourWeight;
     /// <summary>
-    /// Function: DetourWeight
+    /// value of this path to take a quick detour (usually 0, used when on route to distant objective, but want to grab inventory for example)
     /// </summary>
     public unsafe override float DetourWeight(BmSDK.Engine.Pawn Other, float PathWeight)
     {
@@ -222,9 +199,6 @@ public partial class PickupFactory : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
     }
 
     private static BmSDK.FName __name_StartSleeping;
-    /// <summary>
-    /// Function: StartSleeping
-    /// </summary>
     public unsafe virtual void StartSleeping()
     {
         if (__name_StartSleeping.Index == 0) __name_StartSleeping = new("StartSleeping");
@@ -236,7 +210,7 @@ public partial class PickupFactory : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
 
     private static BmSDK.Function __fn_SetRespawn;
     /// <summary>
-    /// Function: SetRespawn
+    /// Set up respawn waiting if desired.
     /// </summary>
     public unsafe virtual void SetRespawn()
     {
@@ -248,9 +222,6 @@ public partial class PickupFactory : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
     }
 
     private static BmSDK.FName __name_CheckForErrors;
-    /// <summary>
-    /// Function: CheckForErrors
-    /// </summary>
     public unsafe override bool CheckForErrors()
     {
         if (__name_CheckForErrors.Index == 0) __name_CheckForErrors = new("CheckForErrors");
@@ -262,7 +233,7 @@ public partial class PickupFactory : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
 
     private static BmSDK.FName __name_Reset;
     /// <summary>
-    /// Function: Reset
+    /// reset actor to initial state - used when restarting level without reloading.
     /// </summary>
     public unsafe override void Reset()
     {
@@ -274,9 +245,6 @@ public partial class PickupFactory : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
     }
 
     private static BmSDK.Function __fn_SetPickupMesh;
-    /// <summary>
-    /// Function: SetPickupMesh
-    /// </summary>
     public unsafe virtual void SetPickupMesh()
     {
         if (__fn_SetPickupMesh?.IsValid != true) __fn_SetPickupMesh = this.FindFunction("SetPickupMesh", true);
@@ -287,9 +255,6 @@ public partial class PickupFactory : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
     }
 
     private static BmSDK.FName __name_ShutDown;
-    /// <summary>
-    /// Function: ShutDown
-    /// </summary>
     public unsafe override void ShutDown()
     {
         if (__name_ShutDown.Index == 0) __name_ShutDown = new("ShutDown");
@@ -301,7 +266,7 @@ public partial class PickupFactory : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
 
     private static BmSDK.FName __name_SetInitialState;
     /// <summary>
-    /// Function: SetInitialState
+    /// Called after PostBeginPlay.
     /// </summary>
     public unsafe override void SetInitialState()
     {
@@ -313,9 +278,6 @@ public partial class PickupFactory : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
     }
 
     private static BmSDK.Function __fn_InitializePickup;
-    /// <summary>
-    /// Function: InitializePickup
-    /// </summary>
     public unsafe virtual void InitializePickup()
     {
         if (__fn_InitializePickup?.IsValid != true) __fn_InitializePickup = this.FindFunction("InitializePickup", true);
@@ -326,9 +288,6 @@ public partial class PickupFactory : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
     }
 
     private static BmSDK.FName __name_PreBeginPlay;
-    /// <summary>
-    /// Function: PreBeginPlay
-    /// </summary>
     public unsafe override void PreBeginPlay()
     {
         if (__name_PreBeginPlay.Index == 0) __name_PreBeginPlay = new("PreBeginPlay");
@@ -339,9 +298,6 @@ public partial class PickupFactory : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
     }
 
     private static BmSDK.FName __name_ReplicatedEvent;
-    /// <summary>
-    /// Function: ReplicatedEvent
-    /// </summary>
     public unsafe override void ReplicatedEvent(BmSDK.FName VarName)
     {
         if (__name_ReplicatedEvent.Index == 0) __name_ReplicatedEvent = new("ReplicatedEvent");
@@ -353,7 +309,7 @@ public partial class PickupFactory : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: bOnlyReplicateHidden
+    /// only replicate changes in bPickupHidden and bHidden
     /// </summary>
     public unsafe bool bOnlyReplicateHidden
     {
@@ -362,7 +318,7 @@ public partial class PickupFactory : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: bPickupHidden
+    /// Whether the pickup mesh should be hidden
     /// </summary>
     public unsafe bool bPickupHidden
     {
@@ -371,7 +327,7 @@ public partial class PickupFactory : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: bPredictRespawns
+    /// high skill bots may predict respawns for this item
     /// </summary>
     public unsafe bool bPredictRespawns
     {
@@ -379,9 +335,6 @@ public partial class PickupFactory : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 628); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 628); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIsSuperItem
-    /// </summary>
     public unsafe bool bIsSuperItem
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 628) & 8) != 0; }
@@ -389,7 +342,7 @@ public partial class PickupFactory : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: bRespawnPaused
+    /// set when the respawn process has been paused because DelayRespawn() is returning true
     /// </summary>
     public unsafe bool bRespawnPaused
     {
@@ -397,36 +350,24 @@ public partial class PickupFactory : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 628); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 628); }
     }
 
-    /// <summary>
-    /// ClassProperty: InventoryType
-    /// </summary>
     public unsafe BmSDK.Class InventoryType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(Ptr + 632); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 632); }
     }
 
-    /// <summary>
-    /// FloatProperty: RespawnEffectTime
-    /// </summary>
     public unsafe float RespawnEffectTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 636); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 636); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaxDesireability
-    /// </summary>
     public unsafe float MaxDesireability
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 640); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 640); }
     }
 
-    /// <summary>
-    /// ComponentProperty: PickupMesh
-    /// </summary>
     public unsafe BmSDK.Engine.PrimitiveComponent PickupMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PrimitiveComponent>(Ptr + 644); }
@@ -434,7 +375,7 @@ public partial class PickupFactory : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// ObjectProperty: ReplacementFactory
+    /// when replacing a pickup factory with another (e.g. mutators), set this property on the original to point to the replacement so that AI queries can be redirected to the right one
     /// </summary>
     public unsafe BmSDK.Engine.PickupFactory ReplacementFactory
     {
@@ -443,7 +384,7 @@ public partial class PickupFactory : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// ObjectProperty: OriginalFactory
+    /// similarly, set this property on the replacement to point to the original so that it can optimally anchor itself on the path network
     /// </summary>
     public unsafe BmSDK.Engine.PickupFactory OriginalFactory
     {

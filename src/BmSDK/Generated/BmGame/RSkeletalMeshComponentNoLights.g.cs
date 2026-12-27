@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSkeletalMeshComponentNoLights<br/>
-/// (size = 1716)
-/// (flags = 2157973526)
-/// </summary>
 public partial class RSkeletalMeshComponentNoLights : BmSDK.Engine.SkeletalMeshComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

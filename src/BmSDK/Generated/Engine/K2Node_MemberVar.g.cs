@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: K2Node_MemberVar<br/>
-/// (size = 92)
-/// (flags = 134217874)
-/// </summary>
 public partial class K2Node_MemberVar : BmSDK.Engine.K2Node_Code, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,18 +70,12 @@ public partial class K2Node_MemberVar : BmSDK.Engine.K2Node_Code, BmSDK.IGameObj
         where TComponent : class, Framework.IScriptComponent<K2Node_MemberVar>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ByteProperty: VarType
-    /// </summary>
     public unsafe BmSDK.Engine.K2Connector.EK2ConnectorType VarType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.K2Connector.EK2ConnectorType>(Ptr + 76); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 76); }
     }
 
-    /// <summary>
-    /// StrProperty: VarName
-    /// </summary>
     public unsafe BmSDK.FString VarName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 80); }

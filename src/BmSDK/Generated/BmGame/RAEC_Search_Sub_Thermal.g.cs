@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAEC_Search_Sub_Thermal<br/>
-/// (size = 584)
-/// (flags = 8388626)
-/// </summary>
 public partial class RAEC_Search_Sub_Thermal : BmSDK.BmGame.RAEC_Search_Sub, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RAEC_Search_Sub_Thermal : BmSDK.BmGame.RAEC_Search_Sub, BmS
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_AtUltimateDest;
-    /// <summary>
-    /// Function: AtUltimateDest
-    /// </summary>
     public unsafe override void AtUltimateDest()
     {
         if (__name_AtUltimateDest.Index == 0) __name_AtUltimateDest = new("AtUltimateDest");
@@ -92,9 +81,6 @@ public partial class RAEC_Search_Sub_Thermal : BmSDK.BmGame.RAEC_Search_Sub, BmS
     }
 
     private static BmSDK.Function __fn_SetNextVantagePoint;
-    /// <summary>
-    /// Function: SetNextVantagePoint
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RAEC_Search_Sub_Thermal.VantageSearchResult SetNextVantagePoint()
     {
         if (__fn_SetNextVantagePoint?.IsValid != true) __fn_SetNextVantagePoint = this.FindFunction("SetNextVantagePoint", true);
@@ -105,9 +91,6 @@ public partial class RAEC_Search_Sub_Thermal : BmSDK.BmGame.RAEC_Search_Sub, BmS
     }
 
     private static BmSDK.Function __fn_SetStateForChosenPoint;
-    /// <summary>
-    /// Function: SetStateForChosenPoint
-    /// </summary>
     public unsafe virtual void SetStateForChosenPoint(BmSDK.BmGame.RHidePoint BestVantage, System.Numerics.Vector3 VantageCheckStandPoint)
     {
         if (__fn_SetStateForChosenPoint?.IsValid != true) __fn_SetStateForChosenPoint = this.FindFunction("SetStateForChosenPoint", true);
@@ -120,9 +103,6 @@ public partial class RAEC_Search_Sub_Thermal : BmSDK.BmGame.RAEC_Search_Sub, BmS
     }
 
     private static BmSDK.FName __name_StartFromChase;
-    /// <summary>
-    /// Function: StartFromChase
-    /// </summary>
     public unsafe override void StartFromChase(BmSDK.BmGame.RBMAIController NewCon, System.Numerics.Vector3 NewUDestFromChase)
     {
         if (__name_StartFromChase.Index == 0) __name_StartFromChase = new("StartFromChase");
@@ -135,9 +115,6 @@ public partial class RAEC_Search_Sub_Thermal : BmSDK.BmGame.RAEC_Search_Sub, BmS
     }
 
     private static BmSDK.FName __name_CheckHandleForSpecialMoves;
-    /// <summary>
-    /// Function: CheckHandleForSpecialMoves
-    /// </summary>
     public unsafe override void CheckHandleForSpecialMoves(BmSDK.BmGame.RNavigationHandle ActiveHandle)
     {
         if (__name_CheckHandleForSpecialMoves.Index == 0) __name_CheckHandleForSpecialMoves = new("CheckHandleForSpecialMoves");
@@ -148,9 +125,6 @@ public partial class RAEC_Search_Sub_Thermal : BmSDK.BmGame.RAEC_Search_Sub, BmS
         return;
     }
 
-    /// <summary>
-    /// Enum: VantageSearchResult
-    /// </summary>
     public enum VantageSearchResult : byte
     {
         VSR_TotalFail = 0,
@@ -159,27 +133,18 @@ public partial class RAEC_Search_Sub_Thermal : BmSDK.BmGame.RAEC_Search_Sub, BmS
         VSR_MAX = 3,
     }
 
-    /// <summary>
-    /// ObjectProperty: CurrentTargetVantage
-    /// </summary>
     public unsafe BmSDK.BmGame.RHidePoint CurrentTargetVantage
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RHidePoint>(Ptr + 572); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 572); }
     }
 
-    /// <summary>
-    /// ObjectProperty: LastCheckedVantage
-    /// </summary>
     public unsafe BmSDK.BmGame.RHidePoint LastCheckedVantage
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RHidePoint>(Ptr + 576); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 576); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAntibacktrackNextUDest
-    /// </summary>
     public unsafe bool bAntibacktrackNextUDest
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580) & 1) != 0; }

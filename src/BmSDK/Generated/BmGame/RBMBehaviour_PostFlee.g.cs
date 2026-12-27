@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMBehaviour_PostFlee<br/>
-/// (size = 440)
-/// (flags = 8210)
-/// </summary>
 public partial class RBMBehaviour_PostFlee : BmSDK.BmGame.RBMBehaviour, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMBehaviour_PostFlee : BmSDK.BmGame.RBMBehaviour, BmSDK.IG
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetThoughts;
-    /// <summary>
-    /// Function: GetThoughts
-    /// </summary>
     public unsafe override void GetThoughts(out BmSDK.TArray<BmSDK.Engine.Actor.FThought> ThoughtList)
     {
         if (__name_GetThoughts.Index == 0) __name_GetThoughts = new("GetThoughts");
@@ -93,9 +82,6 @@ public partial class RBMBehaviour_PostFlee : BmSDK.BmGame.RBMBehaviour, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_ReachedPostFleePoint;
-    /// <summary>
-    /// Function: ReachedPostFleePoint
-    /// </summary>
     public unsafe virtual void ReachedPostFleePoint(BmSDK.BmGame.RNavigationHandle Nav)
     {
         if (__fn_ReachedPostFleePoint?.IsValid != true) __fn_ReachedPostFleePoint = this.FindFunction("ReachedPostFleePoint", true);
@@ -107,9 +93,6 @@ public partial class RBMBehaviour_PostFlee : BmSDK.BmGame.RBMBehaviour, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_StartPathingToPostFleePoint;
-    /// <summary>
-    /// Function: StartPathingToPostFleePoint
-    /// </summary>
     public unsafe virtual void StartPathingToPostFleePoint()
     {
         if (__fn_StartPathingToPostFleePoint?.IsValid != true) __fn_StartPathingToPostFleePoint = this.FindFunction("StartPathingToPostFleePoint", true);
@@ -120,9 +103,6 @@ public partial class RBMBehaviour_PostFlee : BmSDK.BmGame.RBMBehaviour, BmSDK.IG
     }
 
     private static BmSDK.FName __name_ShouldReactBeforeJoiningCombat;
-    /// <summary>
-    /// Function: ShouldReactBeforeJoiningCombat
-    /// </summary>
     public unsafe override bool ShouldReactBeforeJoiningCombat()
     {
         if (__name_ShouldReactBeforeJoiningCombat.Index == 0) __name_ShouldReactBeforeJoiningCombat = new("ShouldReactBeforeJoiningCombat");
@@ -133,9 +113,6 @@ public partial class RBMBehaviour_PostFlee : BmSDK.BmGame.RBMBehaviour, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_TriggerCombat;
-    /// <summary>
-    /// Function: TriggerCombat
-    /// </summary>
     public unsafe virtual void TriggerCombat()
     {
         if (__fn_TriggerCombat?.IsValid != true) __fn_TriggerCombat = this.FindFunction("TriggerCombat", true);
@@ -146,9 +123,6 @@ public partial class RBMBehaviour_PostFlee : BmSDK.BmGame.RBMBehaviour, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_UpdateLOS;
-    /// <summary>
-    /// Function: UpdateLOS
-    /// </summary>
     public unsafe virtual void UpdateLOS()
     {
         if (__fn_UpdateLOS?.IsValid != true) __fn_UpdateLOS = this.FindFunction("UpdateLOS", true);
@@ -159,9 +133,6 @@ public partial class RBMBehaviour_PostFlee : BmSDK.BmGame.RBMBehaviour, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_SetPostFleePoint;
-    /// <summary>
-    /// Function: SetPostFleePoint
-    /// </summary>
     public unsafe virtual bool SetPostFleePoint()
     {
         if (__fn_SetPostFleePoint?.IsValid != true) __fn_SetPostFleePoint = this.FindFunction("SetPostFleePoint", true);
@@ -172,9 +143,6 @@ public partial class RBMBehaviour_PostFlee : BmSDK.BmGame.RBMBehaviour, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_SetPostFleePointFromKismet;
-    /// <summary>
-    /// Function: SetPostFleePointFromKismet
-    /// </summary>
     public unsafe virtual bool SetPostFleePointFromKismet()
     {
         if (__fn_SetPostFleePointFromKismet?.IsValid != true) __fn_SetPostFleePointFromKismet = this.FindFunction("SetPostFleePointFromKismet", true);
@@ -185,9 +153,6 @@ public partial class RBMBehaviour_PostFlee : BmSDK.BmGame.RBMBehaviour, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_SetupMultiNavHandleWrapper;
-    /// <summary>
-    /// Function: SetupMultiNavHandleWrapper
-    /// </summary>
     public unsafe virtual void SetupMultiNavHandleWrapper()
     {
         if (__fn_SetupMultiNavHandleWrapper?.IsValid != true) __fn_SetupMultiNavHandleWrapper = this.FindFunction("SetupMultiNavHandleWrapper", true);
@@ -198,9 +163,6 @@ public partial class RBMBehaviour_PostFlee : BmSDK.BmGame.RBMBehaviour, BmSDK.IG
     }
 
     private static BmSDK.FName __name_OnDeactivate;
-    /// <summary>
-    /// Function: OnDeactivate
-    /// </summary>
     public unsafe override void OnDeactivate()
     {
         if (__name_OnDeactivate.Index == 0) __name_OnDeactivate = new("OnDeactivate");
@@ -211,9 +173,6 @@ public partial class RBMBehaviour_PostFlee : BmSDK.BmGame.RBMBehaviour, BmSDK.IG
     }
 
     private static BmSDK.FName __name_SetInitialState;
-    /// <summary>
-    /// Function: SetInitialState
-    /// </summary>
     public unsafe override void SetInitialState()
     {
         if (__name_SetInitialState.Index == 0) __name_SetInitialState = new("SetInitialState");
@@ -224,9 +183,6 @@ public partial class RBMBehaviour_PostFlee : BmSDK.BmGame.RBMBehaviour, BmSDK.IG
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -236,63 +192,42 @@ public partial class RBMBehaviour_PostFlee : BmSDK.BmGame.RBMBehaviour, BmSDK.IG
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: GRI
-    /// </summary>
     public unsafe BmSDK.BmGame.RGameRI GRI
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RGameRI>(Ptr + 396); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 396); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PostFleePoint
-    /// </summary>
     public unsafe BmSDK.BmGame.RPostFleePoint PostFleePoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPostFleePoint>(Ptr + 400); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 400); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PostFleeSearch
-    /// </summary>
     public unsafe BmSDK.BmGame.RMultiNavHandleWrapper PostFleeSearch
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RMultiNavHandleWrapper>(Ptr + 404); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 404); }
     }
 
-    /// <summary>
-    /// ObjectProperty: NavHandle
-    /// </summary>
     public unsafe BmSDK.BmGame.RNavigationHandle NavHandle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RNavigationHandle>(Ptr + 408); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 408); }
     }
 
-    /// <summary>
-    /// ArrayProperty: KismetPostFleePoints
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RPostFleePoint> KismetPostFleePoints
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RPostFleePoint>>(Ptr + 412); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 412); }
     }
 
-    /// <summary>
-    /// BoolProperty: bInstantUse
-    /// </summary>
     public unsafe bool bInstantUse
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 424) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 424); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 424); }
     }
 
-    /// <summary>
-    /// ArrayProperty: StoredLevelPostFleePoints
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RPostFleePoint> StoredLevelPostFleePoints
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RPostFleePoint>>(Ptr + 428); }

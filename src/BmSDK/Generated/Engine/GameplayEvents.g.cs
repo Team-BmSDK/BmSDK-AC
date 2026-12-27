@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: GameplayEvents<br/>
-/// (size = 320)
-/// (flags = 134217875)
+/// Gameplay event interface
 /// </summary>
 public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -74,7 +69,7 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: Archive
+    /// FArchive pointer to serialize the data to/from disk
     /// </summary>
     public unsafe System.IntPtr Archive
     {
@@ -83,7 +78,7 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StrProperty: StatsFileName
+    /// The name of the file we are writing the data to (const so set only upon create natively)
     /// </summary>
     public unsafe BmSDK.FString StatsFileName
     {
@@ -92,19 +87,19 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: Header
+    /// Header of the gameplay events file
     /// </summary>
     public unsafe ref BmSDK.Engine.GameplayEvents.FGameplayEventsHeader Header
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.GameplayEvents.FGameplayEventsHeader>(Ptr + 60);
 
     /// <summary>
-    /// StructProperty: CurrentSessionInfo
+    /// Information specific to the session when it was run
     /// </summary>
     public unsafe ref BmSDK.Engine.GameplayEvents.FGameSessionInformation CurrentSessionInfo
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.GameplayEvents.FGameSessionInformation>(Ptr + 104);
 
     /// <summary>
-    /// ArrayProperty: PlayerList
+    /// Array of all players 'seen' by the game in this session
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.GameplayEvents.FPlayerInformationNew> PlayerList
     {
@@ -113,7 +108,7 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: TeamList
+    /// Array of all teams 'seen' by the game in this session
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.GameplayEvents.FTeamInformation> TeamList
     {
@@ -122,7 +117,7 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: SupportedEvents
+    /// The set of events that the game supports writing to disk
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.GameplayEvents.FGameplayEventMetaData> SupportedEvents
     {
@@ -131,7 +126,7 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: WeaponClassArray
+    /// The set of weapons recorded during gameplay
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.GameplayEvents.FWeaponClassEventData> WeaponClassArray
     {
@@ -140,7 +135,7 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: DamageClassArray
+    /// The set of damage types recorded during gameplay
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.GameplayEvents.FDamageClassEventData> DamageClassArray
     {
@@ -149,7 +144,7 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: ProjectileClassArray
+    /// The set of projectiles recorded during gameplay
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.GameplayEvents.FProjectileClassEventData> ProjectileClassArray
     {
@@ -158,7 +153,7 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: PawnClassArray
+    /// The set of pawns recorded during gameplay
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.GameplayEvents.FPawnClassEventData> PawnClassArray
     {
@@ -167,7 +162,7 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: ActorArray
+    /// The set of actors recorded during gameplay
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> ActorArray
     {
@@ -176,7 +171,7 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: SoundCueArray
+    /// The set of sound cues encountered during gameplay
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> SoundCueArray
     {
@@ -185,13 +180,13 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FPawnClassEventData
+    /// Metadata describing the pawn classes recorded during gameplay
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FPawnClassEventData
     {
         /// <summary>
-        /// StrProperty: PawnClassName
+        /// Name of the pawn class used
         /// </summary>
         public unsafe BmSDK.FString PawnClassName
         {
@@ -201,13 +196,13 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FProjectileClassEventData
+    /// Metadata describing the projectile classes recorded during gameplay
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FProjectileClassEventData
     {
         /// <summary>
-        /// StrProperty: ProjectileClassName
+        /// name of the projectile class used
         /// </summary>
         public unsafe BmSDK.FString ProjectileClassName
         {
@@ -217,13 +212,13 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FDamageClassEventData
+    /// Metadata describing the damage classes recorded during gameplay
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FDamageClassEventData
     {
         /// <summary>
-        /// StrProperty: DamageClassName
+        /// Name of the damage class used
         /// </summary>
         public unsafe BmSDK.FString DamageClassName
         {
@@ -233,13 +228,13 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FWeaponClassEventData
+    /// Metadata describing the weapon classes recorded during gameplay
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FWeaponClassEventData
     {
         /// <summary>
-        /// StrProperty: WeaponClassName
+        /// Name of the weapon class used
         /// </summary>
         public unsafe BmSDK.FString WeaponClassName
         {
@@ -249,13 +244,13 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FGameplayEventMetaData
+    /// Holds the information describing a gameplay event
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FGameplayEventMetaData
     {
         /// <summary>
-        /// IntProperty: EventID
+        /// The unique id of the event (16 bits clamped)
         /// </summary>
         public unsafe int EventID
         {
@@ -264,7 +259,7 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// NameProperty: EventName
+        /// Human readable name of the event
         /// </summary>
         public unsafe BmSDK.FName EventName
         {
@@ -273,7 +268,7 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: StatGroup
+        /// Group that this stat belongs to, for filtering
         /// </summary>
         public unsafe BmSDK.Engine.GameplayEvents.FGameStatGroup StatGroup
         {
@@ -282,7 +277,7 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: EventDataType
+        /// Type of data associated with this event
         /// </summary>
         public unsafe int EventDataType
         {
@@ -291,42 +286,27 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FPlayerInformationNew
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 36)]
     public partial record struct FPlayerInformationNew
     {
-        /// <summary>
-        /// StrProperty: ControllerName
-        /// </summary>
         public unsafe BmSDK.FString ControllerName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StrProperty: PlayerName
-        /// </summary>
         public unsafe BmSDK.FString PlayerName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// StructProperty: UniqueId
-        /// </summary>
         public unsafe BmSDK.Engine.OnlineSubsystem.FUniqueNetId UniqueId
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.OnlineSubsystem.FUniqueNetId>(Ptr + 24); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 24); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bIsBot
-        /// </summary>
         public unsafe bool bIsBot
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 32) & 1) != 0; }; }
@@ -335,13 +315,13 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FTeamInformation
+    /// List of team information cached during the play session
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FTeamInformation
     {
         /// <summary>
-        /// IntProperty: TeamIndex
+        /// Index of the team in game
         /// </summary>
         public unsafe int TeamIndex
         {
@@ -350,7 +330,7 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StrProperty: TeamName
+        /// Name of the team
         /// </summary>
         public unsafe BmSDK.FString TeamName
         {
@@ -359,7 +339,7 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: TeamColor
+        /// Color of the team
         /// </summary>
         public unsafe BmSDK.GameObject.FColor TeamColor
         {
@@ -368,7 +348,7 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: MaxSize
+        /// Max size during the game
         /// </summary>
         public unsafe int MaxSize
         {
@@ -378,13 +358,13 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FGameSessionInformation
+    /// Game stats session information recorded at log start
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 108)]
     public partial record struct FGameSessionInformation
     {
         /// <summary>
-        /// IntProperty: AppTitleID
+        /// Unique title identifier
         /// </summary>
         public unsafe int AppTitleID
         {
@@ -393,7 +373,7 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: PlatformType
+        /// Platform the session was run on
         /// </summary>
         public unsafe int PlatformType
         {
@@ -402,7 +382,7 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StrProperty: Language
+        /// Language the session was run in
         /// </summary>
         public unsafe BmSDK.FString Language
         {
@@ -411,7 +391,7 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StrProperty: GameplaySessionTimestamp
+        /// Time this session was begun (real time)
         /// </summary>
         public unsafe BmSDK.FString GameplaySessionTimestamp
         {
@@ -420,7 +400,7 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: GameplaySessionStartTime
+        /// Time this session was started (game time)
         /// </summary>
         public unsafe float GameplaySessionStartTime
         {
@@ -429,7 +409,7 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: GameplaySessionEndTime
+        /// Time this session was ended (game time)
         /// </summary>
         public unsafe float GameplaySessionEndTime
         {
@@ -438,7 +418,7 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bGameplaySessionInProgress
+        /// Is a session currently in progress
         /// </summary>
         public unsafe bool bGameplaySessionInProgress
         {
@@ -447,7 +427,7 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StrProperty: GameplaySessionID
+        /// Unique session ID
         /// </summary>
         public unsafe BmSDK.FString GameplaySessionID
         {
@@ -456,7 +436,7 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StrProperty: GameClassName
+        /// Name of the game class used
         /// </summary>
         public unsafe BmSDK.FString GameClassName
         {
@@ -465,7 +445,7 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StrProperty: MapName
+        /// Name of map at time of session
         /// </summary>
         public unsafe BmSDK.FString MapName
         {
@@ -474,7 +454,7 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StrProperty: MapURL
+        /// Game URL at time of session
         /// </summary>
         public unsafe BmSDK.FString MapURL
         {
@@ -483,7 +463,7 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: SessionInstance
+        /// Value used to distinguish between contiguous sections
         /// </summary>
         public unsafe int SessionInstance
         {
@@ -492,7 +472,7 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: GameTypeId
+        /// Gametype ID
         /// </summary>
         public unsafe int GameTypeId
         {
@@ -501,7 +481,7 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: OwningNetId
+        /// UniqueID of player logging stats
         /// </summary>
         public unsafe BmSDK.Engine.OnlineSubsystem.FUniqueNetId OwningNetId
         {
@@ -511,13 +491,13 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FGameplayEventsHeader
+    /// Basic file header when writing to disk
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 44)]
     public partial record struct FGameplayEventsHeader
     {
         /// <summary>
-        /// IntProperty: EngineVersion
+        /// Version of engine at the time of writing the file
         /// </summary>
         public unsafe int EngineVersion
         {
@@ -526,7 +506,7 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: StatsWriterVersion
+        /// Version of the stats format at the time of writing the file
         /// </summary>
         public unsafe int StatsWriterVersion
         {
@@ -535,7 +515,7 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: StreamOffset
+        /// Offset into the file for the stream data
         /// </summary>
         public unsafe int StreamOffset
         {
@@ -544,7 +524,7 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: AggregateOffset
+        /// Offset into the file for aggregate data
         /// </summary>
         public unsafe int AggregateOffset
         {
@@ -553,7 +533,7 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: FooterOffset
+        /// Offset into the file where the metadata is written
         /// </summary>
         public unsafe int FooterOffset
         {
@@ -562,7 +542,7 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: TotalStreamSize
+        /// Amount of data in the stream (not including header/footer data)
         /// </summary>
         public unsafe int TotalStreamSize
         {
@@ -571,7 +551,7 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: FileSize
+        /// File size on disk
         /// </summary>
         public unsafe int FileSize
         {
@@ -580,7 +560,7 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StrProperty: FilterClass
+        /// What filter class is being used on the data, if any
         /// </summary>
         public unsafe BmSDK.FString FilterClass
         {
@@ -589,7 +569,7 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: Flags
+        /// Various settings
         /// </summary>
         public unsafe int Flags
         {
@@ -598,14 +578,11 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FGameStatGroup
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FGameStatGroup
     {
         /// <summary>
-        /// ByteProperty: Group
+        /// Group stat belongs to
         /// </summary>
         public unsafe BmSDK.Engine.GameplayEvents.EGameStatGroups Group
         {
@@ -614,7 +591,7 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: Level
+        /// Level of the stat
         /// </summary>
         public unsafe int Level
         {
@@ -624,7 +601,7 @@ public partial class GameplayEvents : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: EGameStatGroups
+    /// Stat verbosity level
     /// </summary>
     public enum EGameStatGroups : byte
     {

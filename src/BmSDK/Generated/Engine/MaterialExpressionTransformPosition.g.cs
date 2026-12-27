@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionTransformPosition<br/>
-/// (size = 121)
-/// (flags = 134226066)
-/// </summary>
 public partial class MaterialExpressionTransformPosition : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,22 +71,25 @@ public partial class MaterialExpressionTransformPosition : BmSDK.Engine.Material
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// Enum: EMaterialPositionTransform
+    /// type of transform to apply to the input expression
     /// </summary>
     public enum EMaterialPositionTransform : byte
     {
+        /// <summary>
+        /// transform from post projection to world space
+        /// </summary>
         TRANSFORMPOS_World = 0,
         TRANSFORMPOS_MAX = 1,
     }
 
     /// <summary>
-    /// StructProperty: Input
+    /// input expression for this transform
     /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput Input
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 92);
 
     /// <summary>
-    /// ByteProperty: TransformType
+    /// type of transform to apply to the input expression
     /// </summary>
     public unsafe BmSDK.Engine.MaterialExpressionTransformPosition.EMaterialPositionTransform TransformType
     {

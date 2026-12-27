@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSpecialMoveConfig_CwPickPocket<br/>
-/// (size = 376)
-/// (flags = 4114)
-/// </summary>
 public partial class RSpecialMoveConfig_CwPickPocket : BmSDK.BmGame.RSpecialMoveConfig_RelativeAnimMove, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,27 +70,18 @@ public partial class RSpecialMoveConfig_CwPickPocket : BmSDK.BmGame.RSpecialMove
         where TComponent : class, Framework.IScriptComponent<RSpecialMoveConfig_CwPickPocket>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// NameProperty: CrouchedPickPocketAnim
-    /// </summary>
     public unsafe BmSDK.FName CrouchedPickPocketAnim
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 348); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 348); }
     }
 
-    /// <summary>
-    /// NameProperty: StandingPickPocketAnim
-    /// </summary>
     public unsafe BmSDK.FName StandingPickPocketAnim
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 356); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 356); }
     }
 
-    /// <summary>
-    /// StructProperty: SecurityCardRotationOffset
-    /// </summary>
     public unsafe ref BmSDK.Rotator SecurityCardRotationOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 364);
 }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: InterpTrackEvent<br/>
-/// (size = 128)
-/// (flags = 134226066)
-/// </summary>
 public partial class InterpTrackEvent : BmSDK.Engine.InterpTrack, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class InterpTrackEvent : BmSDK.Engine.InterpTrack, BmSDK.IGameObj
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ArrayProperty: EventTrack
+    /// Array of events to fire off.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.InterpTrackEvent.FEventTrackKey> EventTrack
     {
@@ -88,7 +80,7 @@ public partial class InterpTrackEvent : BmSDK.Engine.InterpTrack, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// BoolProperty: bFireEventsWhenForwards
+    /// If events should be fired when passed playing the sequence forwards.
     /// </summary>
     public unsafe bool bFireEventsWhenForwards
     {
@@ -97,7 +89,7 @@ public partial class InterpTrackEvent : BmSDK.Engine.InterpTrack, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// BoolProperty: bFireEventsWhenBackwards
+    /// If events should be fired when passed playing the sequence backwards.
     /// </summary>
     public unsafe bool bFireEventsWhenBackwards
     {
@@ -106,7 +98,7 @@ public partial class InterpTrackEvent : BmSDK.Engine.InterpTrack, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// BoolProperty: bFireEventsWhenJumpingForwards
+    /// If true, events on this track are fired even when jumping forwads through a sequence - for example, skipping a cinematic.
     /// </summary>
     public unsafe bool bFireEventsWhenJumpingForwards
     {
@@ -115,23 +107,17 @@ public partial class InterpTrackEvent : BmSDK.Engine.InterpTrack, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// Struct: FEventTrackKey
+    /// Information for one event in the track.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FEventTrackKey
     {
-        /// <summary>
-        /// FloatProperty: Time
-        /// </summary>
         public unsafe float Time
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// NameProperty: EventName
-        /// </summary>
         public unsafe BmSDK.FName EventName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 4); }; }

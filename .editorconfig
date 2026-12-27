@@ -293,6 +293,15 @@ dotnet_diagnostic.IDE0046.severity = silent
 [*.g.cs]
 generated_code = true
 
+# CS0108: Member hides inherited member
+dotnet_diagnostic.CS0108.severity = none
+
+# CS1591: Missing XML comment for publicly visible type or member
+dotnet_diagnostic.CS1591.severity = none
+
+# CS1573: Parameter has no matching param tag (the API reference doesn't describe every parameter)
+dotnet_diagnostic.CS1573.severity = none
+
 # JSON files
 [*.json]
 indent_size = 2

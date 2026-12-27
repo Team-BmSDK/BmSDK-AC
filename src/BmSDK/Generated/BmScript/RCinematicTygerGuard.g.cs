@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RCinematicTygerGuard<br/>
-/// (size = 580)
-/// (flags = 8389138)
-/// </summary>
 public partial class RCinematicTygerGuard : BmSDK.BmGame.RCinematicActor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

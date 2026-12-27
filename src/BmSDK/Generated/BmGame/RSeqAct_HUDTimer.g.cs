@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqAct_HUDTimer<br/>
-/// (size = 260)
-/// (flags = 134226066)
-/// </summary>
 public partial class RSeqAct_HUDTimer : BmSDK.Engine.SeqAct_Latent, BmSDK.BmGame.RHUDInterface, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_HUDTimer : BmSDK.Engine.SeqAct_Latent, BmSDK.BmGame
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_ShutdownHUD;
-    /// <summary>
-    /// Function: ShutdownHUD
-    /// </summary>
     public unsafe virtual void ShutdownHUD()
     {
         if (__fn_ShutdownHUD?.IsValid != true) __fn_ShutdownHUD = this.FindFunction("ShutdownHUD", true);
@@ -92,9 +81,6 @@ public partial class RSeqAct_HUDTimer : BmSDK.Engine.SeqAct_Latent, BmSDK.BmGame
     }
 
     private static BmSDK.Function __fn_SetClockTimer;
-    /// <summary>
-    /// Function: SetClockTimer
-    /// </summary>
     public unsafe virtual void SetClockTimer(BmSDK.BmGame.RPlayerController PC, BmSDK.FString Text, bool bVisible, bool bWarning)
     {
         if (__fn_SetClockTimer?.IsValid != true) __fn_SetClockTimer = this.FindFunction("SetClockTimer", true);
@@ -109,9 +95,6 @@ public partial class RSeqAct_HUDTimer : BmSDK.Engine.SeqAct_Latent, BmSDK.BmGame
     }
 
     private static BmSDK.Function __fn_DrawHUD;
-    /// <summary>
-    /// Function: DrawHUD
-    /// </summary>
     public unsafe virtual void DrawHUD(BmSDK.Engine.Canvas Canvas)
     {
         if (__fn_DrawHUD?.IsValid != true) __fn_DrawHUD = this.FindFunction("DrawHUD", true);
@@ -123,9 +106,6 @@ public partial class RSeqAct_HUDTimer : BmSDK.Engine.SeqAct_Latent, BmSDK.BmGame
     }
 
     private static BmSDK.Function __fn_AddTime;
-    /// <summary>
-    /// Function: AddTime
-    /// </summary>
     public unsafe virtual void AddTime(float TimeToAdd)
     {
         if (__fn_AddTime?.IsValid != true) __fn_AddTime = this.FindFunction("AddTime", true);
@@ -137,9 +117,6 @@ public partial class RSeqAct_HUDTimer : BmSDK.Engine.SeqAct_Latent, BmSDK.BmGame
     }
 
     private static BmSDK.Function __fn_AddTimeForEnemyKO;
-    /// <summary>
-    /// Function: AddTimeForEnemyKO
-    /// </summary>
     public unsafe virtual void AddTimeForEnemyKO()
     {
         if (__fn_AddTimeForEnemyKO?.IsValid != true) __fn_AddTimeForEnemyKO = this.FindFunction("AddTimeForEnemyKO", true);
@@ -150,9 +127,6 @@ public partial class RSeqAct_HUDTimer : BmSDK.Engine.SeqAct_Latent, BmSDK.BmGame
     }
 
     private static BmSDK.Function __fn_InitHUD;
-    /// <summary>
-    /// Function: InitHUD
-    /// </summary>
     public unsafe virtual void InitHUD()
     {
         if (__fn_InitHUD?.IsValid != true) __fn_InitHUD = this.FindFunction("InitHUD", true);
@@ -163,9 +137,6 @@ public partial class RSeqAct_HUDTimer : BmSDK.Engine.SeqAct_Latent, BmSDK.BmGame
     }
 
     private static BmSDK.FName __name_BlockLevelName;
-    /// <summary>
-    /// Function: BlockLevelName
-    /// </summary>
     public unsafe virtual bool BlockLevelName()
     {
         if (__name_BlockLevelName.Index == 0) __name_BlockLevelName = new("BlockLevelName");
@@ -175,135 +146,90 @@ public partial class RSeqAct_HUDTimer : BmSDK.Engine.SeqAct_Latent, BmSDK.BmGame
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// IntProperty: TimeInSeconds
-    /// </summary>
     public unsafe int TimeInSeconds
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 220); }
     }
 
-    /// <summary>
-    /// ArrayProperty: TriggerEventsAtTimes
-    /// </summary>
     public unsafe BmSDK.TArray<int> TriggerEventsAtTimes
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 224); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 224); }
     }
 
-    /// <summary>
-    /// FloatProperty: RemainingTime
-    /// </summary>
     public unsafe float RemainingTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 236); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 236); }
     }
 
-    /// <summary>
-    /// IntProperty: IntRemainingTime
-    /// </summary>
     public unsafe int IntRemainingTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 240); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 240); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPauseTimer
-    /// </summary>
     public unsafe bool bPauseTimer
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 244); }
     }
 
-    /// <summary>
-    /// BoolProperty: bTimerRunning
-    /// </summary>
     public unsafe bool bTimerRunning
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 244); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCountUp
-    /// </summary>
     public unsafe bool bCountUp
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 244); }
     }
 
-    /// <summary>
-    /// BoolProperty: bChallengeModifierTimer
-    /// </summary>
     public unsafe bool bChallengeModifierTimer
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 244); }
     }
 
-    /// <summary>
-    /// BoolProperty: bBespokeChallengeTimer
-    /// </summary>
     public unsafe bool bBespokeChallengeTimer
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 244); }
     }
 
-    /// <summary>
-    /// BoolProperty: WarningIsActive
-    /// </summary>
     public unsafe bool WarningIsActive
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244) & 32) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 244); }
     }
 
-    /// <summary>
-    /// BoolProperty: CurrentlyHidden
-    /// </summary>
     public unsafe bool CurrentlyHidden
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244) & 64) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244); var newMask = value ? (currentMask | 64) : (currentMask & ~64); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 244); }
     }
 
-    /// <summary>
-    /// BoolProperty: ShouldBeHidden
-    /// </summary>
     public unsafe bool ShouldBeHidden
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244) & 128) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244); var newMask = value ? (currentMask | 128) : (currentMask & ~128); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 244); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeToAddPerKO
-    /// </summary>
     public unsafe float TimeToAddPerKO
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 248); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 248); }
     }
 
-    /// <summary>
-    /// FloatProperty: LastUpdateTime
-    /// </summary>
     public unsafe float LastUpdateTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 252); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 252); }
     }
 
-    /// <summary>
-    /// IntProperty: LastDrawTime
-    /// </summary>
     public unsafe int LastDrawTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 256); }

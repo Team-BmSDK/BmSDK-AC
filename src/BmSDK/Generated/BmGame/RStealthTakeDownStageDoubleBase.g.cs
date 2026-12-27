@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RStealthTakeDownStageDoubleBase<br/>
-/// (size = 1156)
-/// (flags = 8388627)
-/// </summary>
 public partial class RStealthTakeDownStageDoubleBase : BmSDK.BmGame.RStealthTakeDownStage, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RStealthTakeDownStageDoubleBase : BmSDK.BmGame.RStealthTake
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PlaySpecialCameraAnim;
-    /// <summary>
-    /// Function: PlaySpecialCameraAnim
-    /// </summary>
     public unsafe override bool PlaySpecialCameraAnim(BmSDK.FName AnimName, bool bCamMirrored, bool CameraCollision = default, float FOV = default, BmSDK.Engine.AnimSet CustomAnimSet = default, float BlendTime = default)
     {
         if (__name_PlaySpecialCameraAnim.Index == 0) __name_PlaySpecialCameraAnim = new("PlaySpecialCameraAnim");
@@ -93,9 +82,6 @@ public partial class RStealthTakeDownStageDoubleBase : BmSDK.BmGame.RStealthTake
     }
 
     private static BmSDK.FName __name_GetReferencePosition;
-    /// <summary>
-    /// Function: GetReferencePosition
-    /// </summary>
     public unsafe override void GetReferencePosition(out System.Numerics.Vector3 ReferencePosition, out BmSDK.Rotator ReferenceRotation)
     {
         if (__name_GetReferencePosition.Index == 0) __name_GetReferencePosition = new("GetReferencePosition");
@@ -108,9 +94,6 @@ public partial class RStealthTakeDownStageDoubleBase : BmSDK.BmGame.RStealthTake
     }
 
     private static BmSDK.FName __name_Cancel;
-    /// <summary>
-    /// Function: Cancel
-    /// </summary>
     public unsafe override void Cancel(bool SetState = default)
     {
         if (__name_Cancel.Index == 0) __name_Cancel = new("Cancel");
@@ -122,9 +105,6 @@ public partial class RStealthTakeDownStageDoubleBase : BmSDK.BmGame.RStealthTake
     }
 
     private static BmSDK.FName __name_OverrideChosenAnim;
-    /// <summary>
-    /// Function: OverrideChosenAnim
-    /// </summary>
     public unsafe override void OverrideChosenAnim(out int Anim)
     {
         if (__name_OverrideChosenAnim.Index == 0) __name_OverrideChosenAnim = new("OverrideChosenAnim");
@@ -136,9 +116,6 @@ public partial class RStealthTakeDownStageDoubleBase : BmSDK.BmGame.RStealthTake
     }
 
     private static BmSDK.FName __name_GetFinishState;
-    /// <summary>
-    /// Function: GetFinishState
-    /// </summary>
     public unsafe override BmSDK.FName GetFinishState()
     {
         if (__name_GetFinishState.Index == 0) __name_GetFinishState = new("GetFinishState");
@@ -149,9 +126,6 @@ public partial class RStealthTakeDownStageDoubleBase : BmSDK.BmGame.RStealthTake
     }
 
     private static BmSDK.FName __name_EarlyFinish;
-    /// <summary>
-    /// Function: EarlyFinish
-    /// </summary>
     public unsafe override void EarlyFinish()
     {
         if (__name_EarlyFinish.Index == 0) __name_EarlyFinish = new("EarlyFinish");
@@ -162,9 +136,6 @@ public partial class RStealthTakeDownStageDoubleBase : BmSDK.BmGame.RStealthTake
     }
 
     private static BmSDK.FName __name_FinishAttackAttacker;
-    /// <summary>
-    /// Function: FinishAttackAttacker
-    /// </summary>
     public unsafe override void FinishAttackAttacker()
     {
         if (__name_FinishAttackAttacker.Index == 0) __name_FinishAttackAttacker = new("FinishAttackAttacker");
@@ -175,9 +146,6 @@ public partial class RStealthTakeDownStageDoubleBase : BmSDK.BmGame.RStealthTake
     }
 
     private static BmSDK.FName __name_FinishAttackVictimN;
-    /// <summary>
-    /// Function: FinishAttackVictimN
-    /// </summary>
     public unsafe virtual bool FinishAttackVictimN(int I)
     {
         if (__name_FinishAttackVictimN.Index == 0) __name_FinishAttackVictimN = new("FinishAttackVictimN");
@@ -189,9 +157,6 @@ public partial class RStealthTakeDownStageDoubleBase : BmSDK.BmGame.RStealthTake
     }
 
     private static BmSDK.FName __name_ResetCameraBehindBatman;
-    /// <summary>
-    /// Function: ResetCameraBehindBatman
-    /// </summary>
     public unsafe override bool ResetCameraBehindBatman(out BmSDK.Rotator out_ResetRotation)
     {
         if (__name_ResetCameraBehindBatman.Index == 0) __name_ResetCameraBehindBatman = new("ResetCameraBehindBatman");
@@ -203,9 +168,6 @@ public partial class RStealthTakeDownStageDoubleBase : BmSDK.BmGame.RStealthTake
     }
 
     private static BmSDK.FName __name_End;
-    /// <summary>
-    /// Function: End
-    /// </summary>
     public unsafe override void End(bool bLastStage = default)
     {
         if (__name_End.Index == 0) __name_End = new("End");
@@ -217,9 +179,6 @@ public partial class RStealthTakeDownStageDoubleBase : BmSDK.BmGame.RStealthTake
     }
 
     private static BmSDK.FName __name_GotoStage;
-    /// <summary>
-    /// Function: GotoStage
-    /// </summary>
     public unsafe override void GotoStage(BmSDK.BmGame.RPawnPlayer.EStealthTakeDownStages NextStageClass)
     {
         if (__name_GotoStage.Index == 0) __name_GotoStage = new("GotoStage");
@@ -231,9 +190,6 @@ public partial class RStealthTakeDownStageDoubleBase : BmSDK.BmGame.RStealthTake
     }
 
     private static BmSDK.FName __name_GetNextStage;
-    /// <summary>
-    /// Function: GetNextStage
-    /// </summary>
     public unsafe override BmSDK.BmGame.RPawnPlayer.EStealthTakeDownStages GetNextStage()
     {
         if (__name_GetNextStage.Index == 0) __name_GetNextStage = new("GetNextStage");
@@ -244,9 +200,6 @@ public partial class RStealthTakeDownStageDoubleBase : BmSDK.BmGame.RStealthTake
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -258,9 +211,6 @@ public partial class RStealthTakeDownStageDoubleBase : BmSDK.BmGame.RStealthTake
     }
 
     private static BmSDK.FName __name_TriggerNextStage;
-    /// <summary>
-    /// Function: TriggerNextStage
-    /// </summary>
     public unsafe override void TriggerNextStage()
     {
         if (__name_TriggerNextStage.Index == 0) __name_TriggerNextStage = new("TriggerNextStage");
@@ -271,9 +221,6 @@ public partial class RStealthTakeDownStageDoubleBase : BmSDK.BmGame.RStealthTake
     }
 
     private static BmSDK.Function __fn_TriggerVictim2;
-    /// <summary>
-    /// Function: TriggerVictim2
-    /// </summary>
     public unsafe virtual void TriggerVictim2()
     {
         if (__fn_TriggerVictim2?.IsValid != true) __fn_TriggerVictim2 = this.FindFunction("TriggerVictim2", true);
@@ -284,9 +231,6 @@ public partial class RStealthTakeDownStageDoubleBase : BmSDK.BmGame.RStealthTake
     }
 
     private static BmSDK.FName __name_TriggerVictim;
-    /// <summary>
-    /// Function: TriggerVictim
-    /// </summary>
     public unsafe override void TriggerVictim()
     {
         if (__name_TriggerVictim.Index == 0) __name_TriggerVictim = new("TriggerVictim");
@@ -297,9 +241,6 @@ public partial class RStealthTakeDownStageDoubleBase : BmSDK.BmGame.RStealthTake
     }
 
     private static BmSDK.Function __fn_PlayVictimAnimEx;
-    /// <summary>
-    /// Function: PlayVictimAnimEx
-    /// </summary>
     public unsafe virtual void PlayVictimAnimEx(int I, float OverrideStartTime = default)
     {
         if (__fn_PlayVictimAnimEx?.IsValid != true) __fn_PlayVictimAnimEx = this.FindFunction("PlayVictimAnimEx", true);
@@ -312,9 +253,6 @@ public partial class RStealthTakeDownStageDoubleBase : BmSDK.BmGame.RStealthTake
     }
 
     private static BmSDK.FName __name_Begin;
-    /// <summary>
-    /// Function: Begin
-    /// </summary>
     public unsafe override void Begin()
     {
         if (__name_Begin.Index == 0) __name_Begin = new("Begin");
@@ -325,9 +263,6 @@ public partial class RStealthTakeDownStageDoubleBase : BmSDK.BmGame.RStealthTake
     }
 
     private static BmSDK.Function __fn_GetStageAnimEx;
-    /// <summary>
-    /// Function: GetStageAnimEx
-    /// </summary>
     public unsafe virtual int GetStageAnimEx()
     {
         if (__fn_GetStageAnimEx?.IsValid != true) __fn_GetStageAnimEx = this.FindFunction("GetStageAnimEx", true);
@@ -337,174 +272,114 @@ public partial class RStealthTakeDownStageDoubleBase : BmSDK.BmGame.RStealthTake
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// ArrayProperty: StageAnimEx
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RStealthTakeDownStageDoubleBase.FTakeDownStageDoubleAnimSet> StageAnimEx
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RStealthTakeDownStageDoubleBase.FTakeDownStageDoubleAnimSet>>(Ptr + 1032); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1032); }
     }
 
-    /// <summary>
-    /// StructProperty: StageAnimsEx
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RStealthTakeDownStageDoubleBase.FTakeDownStageDoubleAnimSet StageAnimsEx
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RStealthTakeDownStageDoubleBase.FTakeDownStageDoubleAnimSet>(Ptr + 1044);
 
-    /// <summary>
-    /// ArrayProperty: VictimTransitions
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId> VictimTransitions
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>>(Ptr + 1144); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1144); }
     }
 
-    /// <summary>
-    /// Struct: FTakeDownStageDoubleAnimSet
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 100)]
     public partial record struct FTakeDownStageDoubleAnimSet
     {
-        /// <summary>
-        /// ArrayProperty: AttackerAnimation
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.FName> AttackerAnimation
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FName>>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: AttackerAnimSet
-        /// </summary>
         public unsafe BmSDK.Engine.AnimSet AttackerAnimSet
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// ArrayProperty: CapeStateName
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.FName> CapeStateName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FName>>(Ptr + 16); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
 
-        /// <summary>
-        /// NameProperty: CapeFinishStateName
-        /// </summary>
         public unsafe BmSDK.FName CapeFinishStateName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 28); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 28); }; }
         }
 
-        /// <summary>
-        /// ArrayProperty: VictimAnimations
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.BmGame.RStealthTakeDownStageDoubleBase.FAnimList> VictimAnimations
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RStealthTakeDownStageDoubleBase.FAnimList>>(Ptr + 36); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 36); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: VictimAnimSet
-        /// </summary>
         public unsafe BmSDK.Engine.AnimSet VictimAnimSet
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(Ptr + 48); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 48); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: MeetingTime
-        /// </summary>
         public unsafe float MeetingTime
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 52); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 52); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: AnimatedCameraFOV
-        /// </summary>
         public unsafe float AnimatedCameraFOV
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 56); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 56); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bMirrored
-        /// </summary>
         public unsafe bool bMirrored
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 60) & 1) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 60); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 60); }; }
         }
 
-        /// <summary>
-        /// NameProperty: AttackerEndPose
-        /// </summary>
         public unsafe BmSDK.FName AttackerEndPose
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 64); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 64); }; }
         }
 
-        /// <summary>
-        /// NameProperty: VictimEndPose
-        /// </summary>
         public unsafe BmSDK.FName VictimEndPose
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 72); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 72); }; }
         }
 
-        /// <summary>
-        /// NameProperty: CameraAnimation
-        /// </summary>
         public unsafe BmSDK.FName CameraAnimation
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 80); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 80); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: ForceCameraAnimation
-        /// </summary>
         public unsafe bool ForceCameraAnimation
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 88) & 1) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 88); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 88); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: CameraCollision
-        /// </summary>
         public unsafe bool CameraCollision
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 88) & 2) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 88); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 88); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: DelayVictimReaction
-        /// </summary>
         public unsafe bool DelayVictimReaction
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 88) & 4) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 88); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 88); }; }
         }
 
-        /// <summary>
-        /// NameProperty: StrikeBone
-        /// </summary>
         public unsafe BmSDK.FName StrikeBone
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 92); }; }
@@ -512,15 +387,9 @@ public partial class RStealthTakeDownStageDoubleBase : BmSDK.BmGame.RStealthTake
         }
     }
 
-    /// <summary>
-    /// Struct: FAnimList
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FAnimList
     {
-        /// <summary>
-        /// ArrayProperty: Anims
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.FName> Anims
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FName>>(Ptr + 0); }; }

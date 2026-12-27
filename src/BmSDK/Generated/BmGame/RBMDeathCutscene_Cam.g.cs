@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMDeathCutscene_Cam<br/>
-/// (size = 176)
-/// (flags = 18)
-/// </summary>
 public partial class RBMDeathCutscene_Cam : BmSDK.BmGame.RBMCutscene_Cam, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMDeathCutscene_Cam : BmSDK.BmGame.RBMCutscene_Cam, BmSDK.
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_StrikeImpact;
-    /// <summary>
-    /// Function: StrikeImpact
-    /// </summary>
     public unsafe virtual void StrikeImpact(bool bFinalImpact = default)
     {
         if (__name_StrikeImpact.Index == 0) __name_StrikeImpact = new("StrikeImpact");
@@ -92,9 +81,6 @@ public partial class RBMDeathCutscene_Cam : BmSDK.BmGame.RBMCutscene_Cam, BmSDK.
         return;
     }
 
-    /// <summary>
-    /// StructProperty: StrikeInfo
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RPawnPlayerCombat.FStrikeInfo StrikeInfo
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RPawnPlayerCombat.FStrikeInfo>(Ptr + 52);
 }

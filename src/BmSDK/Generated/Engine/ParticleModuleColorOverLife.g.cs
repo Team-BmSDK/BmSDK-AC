@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ParticleModuleColorOverLife<br/>
-/// (size = 116)
-/// (flags = 142610578)
-/// </summary>
 public partial class ParticleModuleColorOverLife : BmSDK.Engine.ParticleModuleColorBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,19 +71,19 @@ public partial class ParticleModuleColorOverLife : BmSDK.Engine.ParticleModuleCo
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: ColorOverLife
+    /// The color to apply to the particle, as a function of the particle RelativeTime.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector ColorOverLife
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 56);
 
     /// <summary>
-    /// StructProperty: AlphaOverLife
+    /// The alpha to apply to the particle, as a function of the particle RelativeTime.
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat AlphaOverLife
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 84);
 
     /// <summary>
-    /// BoolProperty: bClampAlpha
+    /// If TRUE, the alpha value will be clamped to the [0..1] range.
     /// </summary>
     public unsafe bool bClampAlpha
     {

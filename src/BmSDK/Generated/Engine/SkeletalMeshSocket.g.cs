@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SkeletalMeshSocket<br/>
-/// (size = 120)
-/// (flags = 142606482)
-/// </summary>
 public partial class SkeletalMeshSocket : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class SkeletalMeshSocket : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// NameProperty: SocketName
+    /// Defines a named attachment location on the SkeletalMesh. These are set up in editor and used as a shortcut instead of specifying everything explicitly to AttachComponent in the SkeletalMeshComponent. The Outer of a SkeletalMeshSocket should always be the SkeletalMesh.
     /// </summary>
     public unsafe BmSDK.FName SocketName
     {
@@ -87,72 +79,45 @@ public partial class SkeletalMeshSocket : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// NameProperty: BoneName
-    /// </summary>
     public unsafe BmSDK.FName BoneName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 52); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 52); }
     }
 
-    /// <summary>
-    /// StructProperty: RelativeLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 RelativeLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 60);
 
-    /// <summary>
-    /// StructProperty: RelativeRotation
-    /// </summary>
     public unsafe ref BmSDK.Rotator RelativeRotation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 72);
 
-    /// <summary>
-    /// StructProperty: RelativeScale
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 RelativeScale
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 84);
 
-    /// <summary>
-    /// ObjectProperty: PreviewSkelMesh
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMesh PreviewSkelMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMesh>(Ptr + 96); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 96); }
     }
 
-    /// <summary>
-    /// ComponentProperty: PreviewSkelComp
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMeshComponent PreviewSkelComp
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMeshComponent>(Ptr + 100); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 100); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PreviewStaticMesh
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMesh PreviewStaticMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMesh>(Ptr + 104); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 104); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PreviewSkelMeshAnimSet
-    /// </summary>
     public unsafe BmSDK.Engine.AnimSet PreviewSkelMeshAnimSet
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(Ptr + 108); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 108); }
     }
 
-    /// <summary>
-    /// NameProperty: PreviewSkelMeshAnimName
-    /// </summary>
     public unsafe BmSDK.FName PreviewSkelMeshAnimName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 112); }

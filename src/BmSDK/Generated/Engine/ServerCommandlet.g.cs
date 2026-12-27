@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ServerCommandlet<br/>
-/// (size = 108)
-/// (flags = 268435624)
-/// </summary>
 public partial class ServerCommandlet : BmSDK.Commandlet, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

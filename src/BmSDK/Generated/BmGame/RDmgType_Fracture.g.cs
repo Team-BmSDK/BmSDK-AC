@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RDmgType_Fracture<br/>
-/// (size = 84)
-/// (flags = 19)
-/// </summary>
 public partial class RDmgType_Fracture : BmSDK.Engine.DamageType, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

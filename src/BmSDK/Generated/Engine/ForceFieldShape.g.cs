@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: ForceFieldShape<br/>
-/// (size = 44)
-/// (flags = 134221971)
-/// </summary>
 public partial class ForceFieldShape : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class ForceFieldShape : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetDrawComponent;
-    /// <summary>
-    /// Function: GetDrawComponent
-    /// </summary>
     public unsafe virtual BmSDK.Engine.PrimitiveComponent GetDrawComponent()
     {
         if (__name_GetDrawComponent.Index == 0) __name_GetDrawComponent = new("GetDrawComponent");
@@ -87,9 +76,6 @@ public partial class ForceFieldShape : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_FillByCylinder;
-    /// <summary>
-    /// Function: FillByCylinder
-    /// </summary>
     public unsafe virtual void FillByCylinder(float BottomRadius, float TopRadius, float Height, float HeightOffset)
     {
         if (__name_FillByCylinder.Index == 0) __name_FillByCylinder = new("FillByCylinder");
@@ -104,9 +90,6 @@ public partial class ForceFieldShape : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_FillByCapsule;
-    /// <summary>
-    /// Function: FillByCapsule
-    /// </summary>
     public unsafe virtual void FillByCapsule(float Height, float Radius)
     {
         if (__name_FillByCapsule.Index == 0) __name_FillByCapsule = new("FillByCapsule");
@@ -119,9 +102,6 @@ public partial class ForceFieldShape : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_FillByBox;
-    /// <summary>
-    /// Function: FillByBox
-    /// </summary>
     public unsafe virtual void FillByBox(System.Numerics.Vector3 Dimension)
     {
         if (__name_FillByBox.Index == 0) __name_FillByBox = new("FillByBox");
@@ -133,9 +113,6 @@ public partial class ForceFieldShape : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_FillBySphere;
-    /// <summary>
-    /// Function: FillBySphere
-    /// </summary>
     public unsafe virtual void FillBySphere(float Radius)
     {
         if (__name_FillBySphere.Index == 0) __name_FillBySphere = new("FillBySphere");

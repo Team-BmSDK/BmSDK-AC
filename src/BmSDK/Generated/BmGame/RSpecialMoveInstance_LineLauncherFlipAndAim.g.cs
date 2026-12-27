@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSpecialMoveInstance_LineLauncherFlipAndAim<br/>
-/// (size = 584)
-/// (flags = 8388626)
-/// </summary>
 public partial class RSpecialMoveInstance_LineLauncherFlipAndAim : BmSDK.BmGame.RSpecialMoveInstance, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSpecialMoveInstance_LineLauncherFlipAndAim : BmSDK.BmGame.
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_StartLineLaunching;
-    /// <summary>
-    /// Function: StartLineLaunching
-    /// </summary>
     public unsafe virtual void StartLineLaunching()
     {
         if (__fn_StartLineLaunching?.IsValid != true) __fn_StartLineLaunching = this.FindFunction("StartLineLaunching", true);
@@ -92,9 +81,6 @@ public partial class RSpecialMoveInstance_LineLauncherFlipAndAim : BmSDK.BmGame.
     }
 
     private static BmSDK.FName __name_FinishSpecialMove;
-    /// <summary>
-    /// Function: FinishSpecialMove
-    /// </summary>
     public unsafe override void FinishSpecialMove()
     {
         if (__name_FinishSpecialMove.Index == 0) __name_FinishSpecialMove = new("FinishSpecialMove");
@@ -105,9 +91,6 @@ public partial class RSpecialMoveInstance_LineLauncherFlipAndAim : BmSDK.BmGame.
     }
 
     private static BmSDK.FName __name_CancelSpecialMove;
-    /// <summary>
-    /// Function: CancelSpecialMove
-    /// </summary>
     public unsafe override void CancelSpecialMove(BmSDK.BmGame.RSpecialMoveConfig NextSpecialMove)
     {
         if (__name_CancelSpecialMove.Index == 0) __name_CancelSpecialMove = new("CancelSpecialMove");
@@ -119,9 +102,6 @@ public partial class RSpecialMoveInstance_LineLauncherFlipAndAim : BmSDK.BmGame.
     }
 
     private static BmSDK.Function __fn_TurnOffRopes;
-    /// <summary>
-    /// Function: TurnOffRopes
-    /// </summary>
     public unsafe virtual void TurnOffRopes()
     {
         if (__fn_TurnOffRopes?.IsValid != true) __fn_TurnOffRopes = this.FindFunction("TurnOffRopes", true);
@@ -132,9 +112,6 @@ public partial class RSpecialMoveInstance_LineLauncherFlipAndAim : BmSDK.BmGame.
     }
 
     private static BmSDK.Function __fn_StopAiming;
-    /// <summary>
-    /// Function: StopAiming
-    /// </summary>
     public unsafe virtual void StopAiming(float SlowMoFadeOutTime = default)
     {
         if (__fn_StopAiming?.IsValid != true) __fn_StopAiming = this.FindFunction("StopAiming", true);
@@ -146,9 +123,6 @@ public partial class RSpecialMoveInstance_LineLauncherFlipAndAim : BmSDK.BmGame.
     }
 
     private static BmSDK.Function __fn_StartAiming;
-    /// <summary>
-    /// Function: StartAiming
-    /// </summary>
     public unsafe virtual void StartAiming()
     {
         if (__fn_StartAiming?.IsValid != true) __fn_StartAiming = this.FindFunction("StartAiming", true);
@@ -159,9 +133,6 @@ public partial class RSpecialMoveInstance_LineLauncherFlipAndAim : BmSDK.BmGame.
     }
 
     private static BmSDK.FName __name_TriggerSpecialMove;
-    /// <summary>
-    /// Function: TriggerSpecialMove
-    /// </summary>
     public unsafe override void TriggerSpecialMove(BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator Loc)
     {
         if (__name_TriggerSpecialMove.Index == 0) __name_TriggerSpecialMove = new("TriggerSpecialMove");
@@ -172,15 +143,9 @@ public partial class RSpecialMoveInstance_LineLauncherFlipAndAim : BmSDK.BmGame.
         return;
     }
 
-    /// <summary>
-    /// StructProperty: Transition
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId Transition
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 576);
 
-    /// <summary>
-    /// BoolProperty: bAiming
-    /// </summary>
     public unsafe bool bAiming
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580) & 1) != 0; }

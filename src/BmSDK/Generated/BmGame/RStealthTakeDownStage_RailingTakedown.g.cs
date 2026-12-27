@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RStealthTakeDownStage_RailingTakedown<br/>
-/// (size = 1176)
-/// (flags = 8388626)
-/// </summary>
 public partial class RStealthTakeDownStage_RailingTakedown : BmSDK.BmGame.RStealthTakeDownStage, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RStealthTakeDownStage_RailingTakedown : BmSDK.BmGame.RSteal
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_ScreenShake;
-    /// <summary>
-    /// Function: ScreenShake
-    /// </summary>
     public unsafe virtual void ScreenShake()
     {
         if (__fn_ScreenShake?.IsValid != true) __fn_ScreenShake = this.FindFunction("ScreenShake", true);
@@ -92,9 +81,6 @@ public partial class RStealthTakeDownStage_RailingTakedown : BmSDK.BmGame.RSteal
     }
 
     private static BmSDK.FName __name_GetReferencePosition;
-    /// <summary>
-    /// Function: GetReferencePosition
-    /// </summary>
     public unsafe override void GetReferencePosition(out System.Numerics.Vector3 ReferencePosition, out BmSDK.Rotator ReferenceRotation)
     {
         if (__name_GetReferencePosition.Index == 0) __name_GetReferencePosition = new("GetReferencePosition");
@@ -107,9 +93,6 @@ public partial class RStealthTakeDownStage_RailingTakedown : BmSDK.BmGame.RSteal
     }
 
     private static BmSDK.FName __name_Begin;
-    /// <summary>
-    /// Function: Begin
-    /// </summary>
     public unsafe override void Begin()
     {
         if (__name_Begin.Index == 0) __name_Begin = new("Begin");
@@ -119,9 +102,6 @@ public partial class RStealthTakeDownStage_RailingTakedown : BmSDK.BmGame.RSteal
         return;
     }
 
-    /// <summary>
-    /// StructProperty: TwistScreenShake
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RBMScreenShakeModifier.FBMScreenShakeStruct TwistScreenShake
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RBMScreenShakeModifier.FBMScreenShakeStruct>(Ptr + 1032);
 }

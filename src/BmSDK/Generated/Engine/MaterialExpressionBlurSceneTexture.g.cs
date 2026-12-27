@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionBlurSceneTexture<br/>
-/// (size = 164)
-/// (flags = 134226066)
-/// </summary>
 public partial class MaterialExpressionBlurSceneTexture : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,75 +70,48 @@ public partial class MaterialExpressionBlurSceneTexture : BmSDK.Engine.MaterialE
         where TComponent : class, Framework.IScriptComponent<MaterialExpressionBlurSceneTexture>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// Enum: ESampleBlurSceneType
-    /// </summary>
     public enum ESampleBlurSceneType : byte
     {
         SampleBlurScene_PoissonDisc = 0,
         SampleBlurScene_MAX = 1,
     }
 
-    /// <summary>
-    /// Enum: EBlurSceneTextureType
-    /// </summary>
     public enum EBlurSceneTextureType : byte
     {
         BlurSceneTex_Lighting = 0,
         BlurSceneTex_MAX = 1,
     }
 
-    /// <summary>
-    /// StructProperty: Coordinates
-    /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput Coordinates
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 92);
 
-    /// <summary>
-    /// StructProperty: SampleRadius
-    /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput SampleRadius
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 120);
 
-    /// <summary>
-    /// ByteProperty: BlurSceneTextureType
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialExpressionBlurSceneTexture.EBlurSceneTextureType BlurSceneTextureType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialExpressionBlurSceneTexture.EBlurSceneTextureType>(Ptr + 148); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 148); }
     }
 
-    /// <summary>
-    /// ByteProperty: SampleBlurSceneType
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialExpressionBlurSceneTexture.ESampleBlurSceneType SampleBlurSceneType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialExpressionBlurSceneTexture.ESampleBlurSceneType>(Ptr + 149); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 149); }
     }
 
-    /// <summary>
-    /// BoolProperty: ScreenAlign
-    /// </summary>
     public unsafe bool ScreenAlign
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 152) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 152); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 152); }
     }
 
-    /// <summary>
-    /// IntProperty: SampleNum
-    /// </summary>
     public unsafe int SampleNum
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 156); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 156); }
     }
 
-    /// <summary>
-    /// FloatProperty: SampleRadiusDefault
-    /// </summary>
     public unsafe float SampleRadiusDefault
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 160); }

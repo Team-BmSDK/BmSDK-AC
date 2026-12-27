@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMCutscene_FallingFinale<br/>
-/// (size = 116)
-/// (flags = 18)
-/// </summary>
 public partial class RBMCutscene_FallingFinale : BmSDK.BmGame.RBMCutscene_SilentPredatorFinale, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMCutscene_FallingFinale : BmSDK.BmGame.RBMCutscene_Silent
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ResetViewTarget;
-    /// <summary>
-    /// Function: ResetViewTarget
-    /// </summary>
     public unsafe override void ResetViewTarget()
     {
         if (__name_ResetViewTarget.Index == 0) __name_ResetViewTarget = new("ResetViewTarget");
@@ -92,9 +81,6 @@ public partial class RBMCutscene_FallingFinale : BmSDK.BmGame.RBMCutscene_Silent
     }
 
     private static BmSDK.Function __fn_CanUseCam;
-    /// <summary>
-    /// Function: CanUseCam
-    /// </summary>
     public unsafe static bool CanUseCam(BmSDK.BmGame.RBMCutsceneBase CheckCutscene)
     {
         if (__fn_CanUseCam?.IsValid != true) __fn_CanUseCam = StaticClass().DefaultObject.FindFunction("CanUseCam", true);

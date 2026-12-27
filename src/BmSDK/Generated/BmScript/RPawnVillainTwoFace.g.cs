@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RPawnVillainTwoFace<br/>
-/// (size = 3588)
-/// (flags = 10485814)
-/// </summary>
 public partial class RPawnVillainTwoFace : BmSDK.BmGame.RPawnVillain, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPawnVillainTwoFace : BmSDK.BmGame.RPawnVillain, BmSDK.IGam
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_DodgedProjectile;
-    /// <summary>
-    /// Function: DodgedProjectile
-    /// </summary>
     public unsafe override void DodgedProjectile()
     {
         if (__name_DodgedProjectile.Index == 0) __name_DodgedProjectile = new("DodgedProjectile");
@@ -92,9 +81,6 @@ public partial class RPawnVillainTwoFace : BmSDK.BmGame.RPawnVillain, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_ReceiveCombatEvent;
-    /// <summary>
-    /// Function: ReceiveCombatEvent
-    /// </summary>
     public unsafe override void ReceiveCombatEvent(BmSDK.BmGame.RPawnCombat EventInstigator, System.Numerics.Vector3 EventLocation, System.Numerics.Vector3 SightingLocation)
     {
         if (__name_ReceiveCombatEvent.Index == 0) __name_ReceiveCombatEvent = new("ReceiveCombatEvent");
@@ -108,9 +94,6 @@ public partial class RPawnVillainTwoFace : BmSDK.BmGame.RPawnVillain, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_GetCombatWeaponStance;
-    /// <summary>
-    /// Function: GetCombatWeaponStance
-    /// </summary>
     public unsafe override BmSDK.FName GetCombatWeaponStance(bool bWeaponWillBeDropped)
     {
         if (__name_GetCombatWeaponStance.Index == 0) __name_GetCombatWeaponStance = new("GetCombatWeaponStance");
@@ -122,9 +105,6 @@ public partial class RPawnVillainTwoFace : BmSDK.BmGame.RPawnVillain, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_GetCombatStance;
-    /// <summary>
-    /// Function: GetCombatStance
-    /// </summary>
     public unsafe override BmSDK.FName GetCombatStance()
     {
         if (__name_GetCombatStance.Index == 0) __name_GetCombatStance = new("GetCombatStance");
@@ -135,9 +115,6 @@ public partial class RPawnVillainTwoFace : BmSDK.BmGame.RPawnVillain, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_ScaredThug;
-    /// <summary>
-    /// Function: ScaredThug
-    /// </summary>
     public unsafe virtual void ScaredThug(BmSDK.BmGame.RPawnCombat Thug)
     {
         if (__fn_ScaredThug?.IsValid != true) __fn_ScaredThug = this.FindFunction("ScaredThug", true);
@@ -149,9 +126,6 @@ public partial class RPawnVillainTwoFace : BmSDK.BmGame.RPawnVillain, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_GetRedirectWeaponStance;
-    /// <summary>
-    /// Function: GetRedirectWeaponStance
-    /// </summary>
     public unsafe override BmSDK.FName GetRedirectWeaponStance()
     {
         if (__name_GetRedirectWeaponStance.Index == 0) __name_GetRedirectWeaponStance = new("GetRedirectWeaponStance");
@@ -162,9 +136,6 @@ public partial class RPawnVillainTwoFace : BmSDK.BmGame.RPawnVillain, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_GetHealthForBeatdown;
-    /// <summary>
-    /// Function: GetHealthForBeatdown
-    /// </summary>
     public unsafe override float GetHealthForBeatdown(bool bBeatdownEndCheck)
     {
         if (__name_GetHealthForBeatdown.Index == 0) __name_GetHealthForBeatdown = new("GetHealthForBeatdown");
@@ -176,9 +147,6 @@ public partial class RPawnVillainTwoFace : BmSDK.BmGame.RPawnVillain, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_GetUpAfterHitFloorDelay;
-    /// <summary>
-    /// Function: GetUpAfterHitFloorDelay
-    /// </summary>
     public unsafe override float GetUpAfterHitFloorDelay()
     {
         if (__name_GetUpAfterHitFloorDelay.Index == 0) __name_GetUpAfterHitFloorDelay = new("GetUpAfterHitFloorDelay");
@@ -189,9 +157,6 @@ public partial class RPawnVillainTwoFace : BmSDK.BmGame.RPawnVillain, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_ShouldGetUpWhenHitFloor;
-    /// <summary>
-    /// Function: ShouldGetUpWhenHitFloor
-    /// </summary>
     public unsafe override bool ShouldGetUpWhenHitFloor()
     {
         if (__name_ShouldGetUpWhenHitFloor.Index == 0) __name_ShouldGetUpWhenHitFloor = new("ShouldGetUpWhenHitFloor");
@@ -202,9 +167,6 @@ public partial class RPawnVillainTwoFace : BmSDK.BmGame.RPawnVillain, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_PreStreamOut;
-    /// <summary>
-    /// Function: PreStreamOut
-    /// </summary>
     public unsafe override void PreStreamOut()
     {
         if (__name_PreStreamOut.Index == 0) __name_PreStreamOut = new("PreStreamOut");
@@ -215,9 +177,6 @@ public partial class RPawnVillainTwoFace : BmSDK.BmGame.RPawnVillain, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_Destroyed;
-    /// <summary>
-    /// Function: Destroyed
-    /// </summary>
     public unsafe override void Destroyed()
     {
         if (__name_Destroyed.Index == 0) __name_Destroyed = new("Destroyed");
@@ -228,9 +187,6 @@ public partial class RPawnVillainTwoFace : BmSDK.BmGame.RPawnVillain, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_Died;
-    /// <summary>
-    /// Function: Died
-    /// </summary>
     public unsafe override bool Died(BmSDK.Engine.Controller Killer, BmSDK.Class DamageType, System.Numerics.Vector3 HitLocation)
     {
         if (__name_Died.Index == 0) __name_Died = new("Died");
@@ -244,9 +200,6 @@ public partial class RPawnVillainTwoFace : BmSDK.BmGame.RPawnVillain, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_SetGoodAsDead;
-    /// <summary>
-    /// Function: SetGoodAsDead
-    /// </summary>
     public unsafe override void SetGoodAsDead()
     {
         if (__name_SetGoodAsDead.Index == 0) __name_SetGoodAsDead = new("SetGoodAsDead");
@@ -257,9 +210,6 @@ public partial class RPawnVillainTwoFace : BmSDK.BmGame.RPawnVillain, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_GetNonFatalTakedownDamage;
-    /// <summary>
-    /// Function: GetNonFatalTakedownDamage
-    /// </summary>
     public unsafe override float GetNonFatalTakedownDamage()
     {
         if (__name_GetNonFatalTakedownDamage.Index == 0) __name_GetNonFatalTakedownDamage = new("GetNonFatalTakedownDamage");
@@ -270,9 +220,6 @@ public partial class RPawnVillainTwoFace : BmSDK.BmGame.RPawnVillain, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_AreTakedownsFatal;
-    /// <summary>
-    /// Function: AreTakedownsFatal
-    /// </summary>
     public unsafe override bool AreTakedownsFatal()
     {
         if (__name_AreTakedownsFatal.Index == 0) __name_AreTakedownsFatal = new("AreTakedownsFatal");
@@ -283,9 +230,6 @@ public partial class RPawnVillainTwoFace : BmSDK.BmGame.RPawnVillain, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_IsAwareOfPlayer;
-    /// <summary>
-    /// Function: IsAwareOfPlayer
-    /// </summary>
     public unsafe override bool IsAwareOfPlayer(BmSDK.BmGame.RPawnPlayer PlayerPawn, BmSDK.Class dmgType = default)
     {
         if (__name_IsAwareOfPlayer.Index == 0) __name_IsAwareOfPlayer = new("IsAwareOfPlayer");
@@ -298,9 +242,6 @@ public partial class RPawnVillainTwoFace : BmSDK.BmGame.RPawnVillain, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_DamagedBy;
-    /// <summary>
-    /// Function: DamagedBy
-    /// </summary>
     public unsafe override BmSDK.BmGame.RPawnCombat.DamageResult DamagedBy(BmSDK.BmGame.RPawnCombat.FDamageInfo DmgInfo)
     {
         if (__name_DamagedBy.Index == 0) __name_DamagedBy = new("DamagedBy");
@@ -312,9 +253,6 @@ public partial class RPawnVillainTwoFace : BmSDK.BmGame.RPawnVillain, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_StartAttack;
-    /// <summary>
-    /// Function: StartAttack
-    /// </summary>
     public unsafe virtual void StartAttack()
     {
         if (__fn_StartAttack?.IsValid != true) __fn_StartAttack = this.FindFunction("StartAttack", true);
@@ -325,9 +263,6 @@ public partial class RPawnVillainTwoFace : BmSDK.BmGame.RPawnVillain, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_CallOthers;
-    /// <summary>
-    /// Function: CallOthers
-    /// </summary>
     public unsafe virtual void CallOthers()
     {
         if (__fn_CallOthers?.IsValid != true) __fn_CallOthers = this.FindFunction("CallOthers", true);
@@ -338,9 +273,6 @@ public partial class RPawnVillainTwoFace : BmSDK.BmGame.RPawnVillain, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_DamagedByTakeDown;
-    /// <summary>
-    /// Function: DamagedByTakeDown
-    /// </summary>
     public unsafe override void DamagedByTakeDown(BmSDK.BmGame.RPawnCombat.FDamageInfo DmgInfo, bool bIsNoisy)
     {
         if (__name_DamagedByTakeDown.Index == 0) __name_DamagedByTakeDown = new("DamagedByTakeDown");
@@ -353,9 +285,6 @@ public partial class RPawnVillainTwoFace : BmSDK.BmGame.RPawnVillain, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_SpawnRocket;
-    /// <summary>
-    /// Function: SpawnRocket
-    /// </summary>
     public unsafe virtual void SpawnRocket()
     {
         if (__fn_SpawnRocket?.IsValid != true) __fn_SpawnRocket = this.FindFunction("SpawnRocket", true);
@@ -366,9 +295,6 @@ public partial class RPawnVillainTwoFace : BmSDK.BmGame.RPawnVillain, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_SetHealth;
-    /// <summary>
-    /// Function: SetHealth
-    /// </summary>
     public unsafe override void SetHealth()
     {
         if (__name_SetHealth.Index == 0) __name_SetHealth = new("SetHealth");
@@ -379,9 +305,6 @@ public partial class RPawnVillainTwoFace : BmSDK.BmGame.RPawnVillain, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_PostInitCharacter;
-    /// <summary>
-    /// Function: PostInitCharacter
-    /// </summary>
     public unsafe override void PostInitCharacter()
     {
         if (__name_PostInitCharacter.Index == 0) __name_PostInitCharacter = new("PostInitCharacter");
@@ -391,63 +314,42 @@ public partial class RPawnVillainTwoFace : BmSDK.BmGame.RPawnVillain, BmSDK.IGam
         return;
     }
 
-    /// <summary>
-    /// FloatProperty: MaxYawDeviation
-    /// </summary>
     public unsafe float MaxYawDeviation
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 3560); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3560); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaxUpwardDeviation
-    /// </summary>
     public unsafe float MaxUpwardDeviation
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 3564); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3564); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaxDownwardDeviation
-    /// </summary>
     public unsafe float MaxDownwardDeviation
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 3568); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3568); }
     }
 
-    /// <summary>
-    /// FloatProperty: RocketDamage
-    /// </summary>
     public unsafe float RocketDamage
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 3572); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3572); }
     }
 
-    /// <summary>
-    /// FloatProperty: RocketSpeed
-    /// </summary>
     public unsafe float RocketSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 3576); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3576); }
     }
 
-    /// <summary>
-    /// FloatProperty: RocketRadius
-    /// </summary>
     public unsafe float RocketRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 3580); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3580); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPlayedAlertDialogue
-    /// </summary>
     public unsafe bool bPlayedAlertDialogue
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3584) & 1) != 0; }

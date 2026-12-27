@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ParticleModuleColor<br/>
-/// (size = 116)
-/// (flags = 142610578)
-/// </summary>
 public partial class ParticleModuleColor : BmSDK.Engine.ParticleModuleColorBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,19 +71,19 @@ public partial class ParticleModuleColor : BmSDK.Engine.ParticleModuleColorBase,
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: StartColor
+    /// Initial color for a particle as a function of Emitter time.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector StartColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 56);
 
     /// <summary>
-    /// StructProperty: StartAlpha
+    /// Initial alpha for a particle as a function of Emitter time.
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat StartAlpha
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 84);
 
     /// <summary>
-    /// BoolProperty: bClampAlpha
+    /// If TRUE, the alpha value will be clamped to the [0..1] range.
     /// </summary>
     public unsafe bool bClampAlpha
     {

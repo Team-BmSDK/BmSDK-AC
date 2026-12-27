@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: InterpGroup<br/>
-/// (size = 96)
-/// (flags = 134226066)
-/// </summary>
 public partial class InterpGroup : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,42 +70,27 @@ public partial class InterpGroup : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<InterpGroup>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// Struct: FInterpEdSelKey
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FInterpEdSelKey
     {
-        /// <summary>
-        /// ObjectProperty: Group
-        /// </summary>
         public unsafe BmSDK.Engine.InterpGroup Group
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.InterpGroup>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: Track
-        /// </summary>
         public unsafe BmSDK.Engine.InterpTrack Track
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.InterpTrack>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// IntProperty: KeyIndex
-        /// </summary>
         public unsafe int KeyIndex
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: UnsnappedPosition
-        /// </summary>
         public unsafe float UnsnappedPosition
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 12); }; }
@@ -121,18 +98,12 @@ public partial class InterpGroup : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// StructProperty: VfTable_FInterpEdInputInterface
-    /// </summary>
     public unsafe System.IntPtr VfTable_FInterpEdInputInterface
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 44); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// ArrayProperty: InterpTracks
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.InterpTrack> InterpTracks
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.InterpTrack>>(Ptr + 48); }
@@ -140,7 +111,8 @@ public partial class InterpGroup : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// NameProperty: GroupName
+    /// Within an InterpData, all GroupNames must be unique.
+    /// <br/>Used for naming Variable connectors on the Action in Kismet and finding each groups object.
     /// </summary>
     public unsafe BmSDK.FName GroupName
     {
@@ -149,13 +121,14 @@ public partial class InterpGroup : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: GroupColor
+    /// Colour used for drawing tracks etc. related to this group.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FColor GroupColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 68);
 
     /// <summary>
-    /// ArrayProperty: GroupAnimSets
+    /// The AnimSets that are used by any AnimControl tracks.
+    /// <br/>These will be passed to the Actor when the cinematic begins, and sequences named in the tracks should be found in them.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.AnimSet> GroupAnimSets
     {
@@ -164,7 +137,7 @@ public partial class InterpGroup : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bCollapsed
+    /// Whether or not this group is folded away in the editor.
     /// </summary>
     public unsafe bool bCollapsed
     {
@@ -173,7 +146,7 @@ public partial class InterpGroup : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bVisible
+    /// Whether or not this group is visible in the editor.
     /// </summary>
     public unsafe bool bVisible
     {
@@ -182,7 +155,7 @@ public partial class InterpGroup : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bIsFolder
+    /// When enabled, this group is treated like a folder in the editor, which should only be used for organization. Folders are never associated with actors and don't have a presence in the Kismet graph.
     /// </summary>
     public unsafe bool bIsFolder
     {
@@ -191,7 +164,7 @@ public partial class InterpGroup : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bIsParented
+    /// When true, this group is considered a 'visual child' of another group. This doesn't at all affect the behavior of the group, it's only for visual organization. Also, it's implied that the parent is the next prior group in the array that doesn't have a parent.
     /// </summary>
     public unsafe bool bIsParented
     {
@@ -200,7 +173,7 @@ public partial class InterpGroup : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bIsSelected
+    /// When enabled, this group will be selected in the interp editor.
     /// </summary>
     public unsafe bool bIsSelected
     {
@@ -208,27 +181,18 @@ public partial class InterpGroup : BmSDK.GameObject, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 84); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 84); }
     }
 
-    /// <summary>
-    /// BoolProperty: CinematicProxy_DisableChangePoseOnFinish
-    /// </summary>
     public unsafe bool CinematicProxy_DisableChangePoseOnFinish
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 84) & 32) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 84); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 84); }
     }
 
-    /// <summary>
-    /// FloatProperty: CinematicProxy_BlendInDuration
-    /// </summary>
     public unsafe float CinematicProxy_BlendInDuration
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 88); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 88); }
     }
 
-    /// <summary>
-    /// FloatProperty: CinematicProxy_BlendOutDuration
-    /// </summary>
     public unsafe float CinematicProxy_BlendOutDuration
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 92); }

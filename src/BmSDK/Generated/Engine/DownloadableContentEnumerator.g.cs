@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: DownloadableContentEnumerator<br/>
-/// (size = 92)
-/// (flags = 134217874)
+/// This object is responsible for the enumeration of downloadable content bundles
 /// </summary>
 public partial class DownloadableContentEnumerator : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -80,7 +75,7 @@ public partial class DownloadableContentEnumerator : BmSDK.GameObject, BmSDK.IGa
 
     private static BmSDK.Function __fn_TriggerFindDLCDelegates;
     /// <summary>
-    /// Function: TriggerFindDLCDelegates
+    /// Triggers the FindDLC delegates
     /// </summary>
     public unsafe virtual void TriggerFindDLCDelegates()
     {
@@ -100,7 +95,7 @@ public partial class DownloadableContentEnumerator : BmSDK.GameObject, BmSDK.IGa
 
     private static BmSDK.Function __fn_InstallAllDLC;
     /// <summary>
-    /// Function: InstallAllDLC
+    /// Adds the list of DLC bundles to the DLC manager
     /// </summary>
     public unsafe virtual void InstallAllDLC()
     {
@@ -113,8 +108,11 @@ public partial class DownloadableContentEnumerator : BmSDK.GameObject, BmSDK.IGa
 
     private static BmSDK.Function __fn_ClearFindDLCDelegate;
     /// <summary>
-    /// Function: ClearFindDLCDelegate
+    /// Removes a delegate from the list of listeners
     /// </summary>
+    /// <param name="InDelegate">
+    /// the delegate to use for notifications
+    /// </param>
     public unsafe virtual void ClearFindDLCDelegate(System.IntPtr InDelegate)
     {
         if (__fn_ClearFindDLCDelegate?.IsValid != true) __fn_ClearFindDLCDelegate = this.FindFunction("ClearFindDLCDelegate", true);
@@ -127,8 +125,11 @@ public partial class DownloadableContentEnumerator : BmSDK.GameObject, BmSDK.IGa
 
     private static BmSDK.Function __fn_AddFindDLCDelegate;
     /// <summary>
-    /// Function: AddFindDLCDelegate
+    /// Adds a delegate to the list of listeners
     /// </summary>
+    /// <param name="InDelegate">
+    /// the delegate to use for notifications
+    /// </param>
     public unsafe virtual void AddFindDLCDelegate(System.IntPtr InDelegate)
     {
         if (__fn_AddFindDLCDelegate?.IsValid != true) __fn_AddFindDLCDelegate = this.FindFunction("AddFindDLCDelegate", true);
@@ -141,7 +142,7 @@ public partial class DownloadableContentEnumerator : BmSDK.GameObject, BmSDK.IGa
 
     private static BmSDK.FName __name_OnFindDLCComplete;
     /// <summary>
-    /// Function: OnFindDLCComplete
+    /// Called once the DLC enumeration is complete
     /// </summary>
     public unsafe virtual void OnFindDLCComplete()
     {
@@ -153,9 +154,6 @@ public partial class DownloadableContentEnumerator : BmSDK.GameObject, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_GetListOfBadBundles;
-    /// <summary>
-    /// Function: GetListOfBadBundles
-    /// </summary>
     public unsafe virtual BmSDK.TArray<BmSDK.FString> GetListOfBadBundles(bool bCorrupt)
     {
         if (__fn_GetListOfBadBundles?.IsValid != true) __fn_GetListOfBadBundles = this.FindFunction("GetListOfBadBundles", true);
@@ -167,9 +165,6 @@ public partial class DownloadableContentEnumerator : BmSDK.GameObject, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_AnyInvalid;
-    /// <summary>
-    /// Function: AnyInvalid
-    /// </summary>
     public unsafe virtual bool AnyInvalid()
     {
         if (__fn_AnyInvalid?.IsValid != true) __fn_AnyInvalid = this.FindFunction("AnyInvalid", true);
@@ -180,9 +175,6 @@ public partial class DownloadableContentEnumerator : BmSDK.GameObject, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_AnyCorrupt;
-    /// <summary>
-    /// Function: AnyCorrupt
-    /// </summary>
     public unsafe virtual bool AnyCorrupt()
     {
         if (__fn_AnyCorrupt?.IsValid != true) __fn_AnyCorrupt = this.FindFunction("AnyCorrupt", true);
@@ -193,9 +185,6 @@ public partial class DownloadableContentEnumerator : BmSDK.GameObject, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_ClearAllContent;
-    /// <summary>
-    /// Function: ClearAllContent
-    /// </summary>
     public unsafe virtual void ClearAllContent()
     {
         if (__name_ClearAllContent.Index == 0) __name_ClearAllContent = new("ClearAllContent");
@@ -207,7 +196,7 @@ public partial class DownloadableContentEnumerator : BmSDK.GameObject, BmSDK.IGa
 
     private static BmSDK.FName __name_FindDLC;
     /// <summary>
-    /// Function: FindDLC
+    /// Looks for DLC and populates the DLC bundles with the information
     /// </summary>
     public unsafe virtual void FindDLC()
     {
@@ -226,7 +215,7 @@ public partial class DownloadableContentEnumerator : BmSDK.GameObject, BmSDK.IGa
     }
 
     /// <summary>
-    /// ArrayProperty: DLCBundles
+    /// The set of DLC this enumerator is aware of
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.OnlineSubsystem.FOnlineContent> DLCBundles
     {
@@ -235,7 +224,7 @@ public partial class DownloadableContentEnumerator : BmSDK.GameObject, BmSDK.IGa
     }
 
     /// <summary>
-    /// StrProperty: DLCRootDir
+    /// The root directory to look for DLC in
     /// </summary>
     public unsafe BmSDK.FString DLCRootDir
     {
@@ -244,7 +233,7 @@ public partial class DownloadableContentEnumerator : BmSDK.GameObject, BmSDK.IGa
     }
 
     /// <summary>
-    /// ArrayProperty: FindDLCDelegates
+    /// List of listeners for the find DLC event
     /// </summary>
     public unsafe BmSDK.TArray<System.IntPtr> FindDLCDelegates
     {
@@ -252,9 +241,6 @@ public partial class DownloadableContentEnumerator : BmSDK.GameObject, BmSDK.IGa
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 68); }
     }
 
-    /// <summary>
-    /// DelegateProperty: __OnFindDLCComplete__Delegate
-    /// </summary>
     public unsafe System.IntPtr __OnFindDLCComplete__Delegate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 80); }

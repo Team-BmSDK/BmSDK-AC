@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAnimNotify_MotionExtractionOffset<br/>
-/// (size = 68)
-/// (flags = 134230162)
-/// </summary>
 public partial class RAnimNotify_MotionExtractionOffset : BmSDK.Engine.AnimNotify, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,15 +70,9 @@ public partial class RAnimNotify_MotionExtractionOffset : BmSDK.Engine.AnimNotif
         where TComponent : class, Framework.IScriptComponent<RAnimNotify_MotionExtractionOffset>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: Localspace_Translation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 Localspace_Translation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 44);
 
-    /// <summary>
-    /// StructProperty: Animspace_Translation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 Animspace_Translation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 56);
 }

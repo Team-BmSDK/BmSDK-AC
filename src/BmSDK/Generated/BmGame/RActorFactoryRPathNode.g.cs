@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RActorFactoryRPathNode<br/>
-/// (size = 92)
-/// (flags = 12310)
-/// </summary>
 public partial class RActorFactoryRPathNode : BmSDK.Engine.ActorFactory, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

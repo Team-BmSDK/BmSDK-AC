@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RMorphNodeAutoSequence<br/>
-/// (size = 116)
-/// (flags = 142606482)
-/// </summary>
 public partial class RMorphNodeAutoSequence : BmSDK.Engine.MorphNodeBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,36 +70,24 @@ public partial class RMorphNodeAutoSequence : BmSDK.Engine.MorphNodeBase, BmSDK.
         where TComponent : class, Framework.IScriptComponent<RMorphNodeAutoSequence>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ObjectProperty: Set
-    /// </summary>
     public unsafe BmSDK.Engine.MorphTargetSet Set
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MorphTargetSet>(Ptr + 92); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 92); }
     }
 
-    /// <summary>
-    /// BoolProperty: SynchronizeToAnim
-    /// </summary>
     public unsafe bool SynchronizeToAnim
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 96) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 96); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 96); }
     }
 
-    /// <summary>
-    /// ArrayProperty: FrameIndexToTargetIndex
-    /// </summary>
     public unsafe BmSDK.TArray<int> FrameIndexToTargetIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 100); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 100); }
     }
 
-    /// <summary>
-    /// FloatProperty: NormalizedTime
-    /// </summary>
     public unsafe float NormalizedTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 112); }

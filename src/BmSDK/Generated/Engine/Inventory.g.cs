@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: Inventory<br/>
-/// (size = 504)
-/// (flags = 142608563)
+/// Inventory is the parent class of all actors that can be carried by other actors.
+/// <br/>Inventory items are placed in the holding actor's inventory chain, a linked list of inventory actors. Each inventory class knows what pickup can spawn it (its PickupClass). When tossed out (using the DropFrom() function), inventory items spawn a DroppedPickup actor to hold them.
 /// </summary>
 public partial class Inventory : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
@@ -74,9 +70,6 @@ public partial class Inventory : BmSDK.Engine.Actor, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetLocalString;
-    /// <summary>
-    /// Function: GetLocalString
-    /// </summary>
     public unsafe static BmSDK.FString GetLocalString(int Switch = default, BmSDK.Engine.PlayerReplicationInfo RelatedPRI_1 = default, BmSDK.Engine.PlayerReplicationInfo RelatedPRI_2 = default)
     {
         if (__fn_GetLocalString?.IsValid != true) __fn_GetLocalString = StaticClass().DefaultObject.FindFunction("GetLocalString", true);
@@ -91,8 +84,14 @@ public partial class Inventory : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_DropFrom;
     /// <summary>
-    /// Function: DropFrom
+    /// Drop this item out in to the world
     /// </summary>
+    /// <param name="StartLocation">
+    /// The World Location to drop this item from
+    /// </param>
+    /// <param name="StartVelocity">
+    /// The initial velocity for the item when dropped
+    /// </param>
     public unsafe virtual void DropFrom(System.Numerics.Vector3 StartLocation, System.Numerics.Vector3 StartVelocity)
     {
         if (__name_DropFrom.Index == 0) __name_DropFrom = new("DropFrom");
@@ -106,8 +105,17 @@ public partial class Inventory : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_DenyPickupQuery;
     /// <summary>
-    /// Function: DenyPickupQuery
+    /// Function which lets existing items in a pawn's inventory prevent the pawn from picking something up.
     /// </summary>
+    /// <param name="ItemClass">
+    /// Class of Inventory our Owner is trying to pick up
+    /// </param>
+    /// <param name="Pickup">
+    /// the Actor containing that item (this may be a PickupFactory or it may be a DroppedPickup)
+    /// </param>
+    /// <returns>
+    /// true to abort pickup or if item handles pickup
+    /// </returns>
     public unsafe virtual bool DenyPickupQuery(BmSDK.Class ItemClass, BmSDK.Engine.Actor Pickup)
     {
         if (__name_DenyPickupQuery.Index == 0) __name_DenyPickupQuery = new("DenyPickupQuery");
@@ -121,7 +129,8 @@ public partial class Inventory : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_ItemRemovedFromInvManager;
     /// <summary>
-    /// Function: ItemRemovedFromInvManager
+    /// Event called when Item is removed from Inventory Manager.
+    /// <br/>Network: Authority
     /// </summary>
     public unsafe virtual void ItemRemovedFromInvManager()
     {
@@ -134,8 +143,11 @@ public partial class Inventory : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_ClientGivenTo;
     /// <summary>
-    /// Function: ClientGivenTo
+    /// This Inventory Item has just been given to this Pawn (owning client only)
     /// </summary>
+    /// <param name="bDoNotActivate">
+    /// If true, this item will not try to activate
+    /// </param>
     public unsafe virtual void ClientGivenTo(BmSDK.Engine.Pawn NewOwner, bool bDoNotActivate)
     {
         if (__name_ClientGivenTo.Index == 0) __name_ClientGivenTo = new("ClientGivenTo");
@@ -149,8 +161,14 @@ public partial class Inventory : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_GivenTo;
     /// <summary>
-    /// Function: GivenTo
+    /// This Inventory Item has just been given to this Pawn (server only)
     /// </summary>
+    /// <param name="thisPawn">
+    /// new Inventory owner
+    /// </param>
+    /// <param name="bDoNotActivate">
+    /// If true, this item will not try to activate
+    /// </param>
     public unsafe virtual void GivenTo(BmSDK.Engine.Pawn thisPawn, bool bDoNotActivate = default)
     {
         if (__name_GivenTo.Index == 0) __name_GivenTo = new("GivenTo");
@@ -164,7 +182,7 @@ public partial class Inventory : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_AnnouncePickup;
     /// <summary>
-    /// Function: AnnouncePickup
+    /// This inventory item was just picked up (from a DroppedPickup or PickupFactory)
     /// </summary>
     public unsafe virtual void AnnouncePickup(BmSDK.Engine.Pawn Other)
     {
@@ -178,7 +196,7 @@ public partial class Inventory : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GiveTo;
     /// <summary>
-    /// Function: GiveTo
+    /// Give this Inventory Item to this Pawn. InvManager.AddInventory implements the correct behavior.
     /// </summary>
     public unsafe virtual void GiveTo(BmSDK.Engine.Pawn Other)
     {
@@ -192,7 +210,7 @@ public partial class Inventory : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_DetourWeight;
     /// <summary>
-    /// Function: DetourWeight
+    /// value of this path to take a quick detour (usually 0, used when on route to distant objective, but want to grab inventory for example)
     /// </summary>
     public unsafe static float DetourWeight(BmSDK.Engine.Pawn Other, float PathWeight)
     {
@@ -206,9 +224,6 @@ public partial class Inventory : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_Destroyed;
-    /// <summary>
-    /// Function: Destroyed
-    /// </summary>
     public unsafe override void Destroyed()
     {
         if (__name_Destroyed.Index == 0) __name_Destroyed = new("Destroyed");
@@ -219,9 +234,6 @@ public partial class Inventory : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_GetHumanReadableName;
-    /// <summary>
-    /// Function: GetHumanReadableName
-    /// </summary>
     public unsafe override BmSDK.FString GetHumanReadableName()
     {
         if (__name_GetHumanReadableName.Index == 0) __name_GetHumanReadableName = new("GetHumanReadableName");
@@ -232,7 +244,7 @@ public partial class Inventory : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: Inventory
+    /// Next Inventory in Linked List
     /// </summary>
     public unsafe BmSDK.Engine.Inventory _Inventory
     {
@@ -240,18 +252,12 @@ public partial class Inventory : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// ObjectProperty: InvManager
-    /// </summary>
     public unsafe BmSDK.Engine.InventoryManager InvManager
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.InventoryManager>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// StrProperty: ItemName
-    /// </summary>
     public unsafe BmSDK.FString ItemName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 436); }
@@ -259,7 +265,7 @@ public partial class Inventory : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bDropOnDeath
+    /// if true, this inventory item should be dropped if the owner dies
     /// </summary>
     public unsafe bool bDropOnDeath
     {
@@ -267,9 +273,6 @@ public partial class Inventory : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 448); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 448); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDelayedSpawn
-    /// </summary>
     public unsafe bool bDelayedSpawn
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 448) & 2) != 0; }
@@ -277,7 +280,7 @@ public partial class Inventory : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bPredictRespawns
+    /// high skill bots may predict respawns for this item
     /// </summary>
     public unsafe bool bPredictRespawns
     {
@@ -286,7 +289,7 @@ public partial class Inventory : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: RespawnTime
+    /// Respawn after this time, 0 for instant.
     /// </summary>
     public unsafe float RespawnTime
     {
@@ -295,7 +298,7 @@ public partial class Inventory : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: MaxDesireability
+    /// Maximum desireability this item will ever have.
     /// </summary>
     public unsafe float MaxDesireability
     {
@@ -304,7 +307,7 @@ public partial class Inventory : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StrProperty: PickupMessage
+    /// Human readable description when picked up.
     /// </summary>
     public unsafe BmSDK.FString PickupMessage
     {
@@ -312,54 +315,36 @@ public partial class Inventory : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 460); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PickupSound
-    /// </summary>
     public unsafe BmSDK.Engine.AkEvent PickupSound
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 472); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 472); }
     }
 
-    /// <summary>
-    /// StrProperty: PickupForce
-    /// </summary>
     public unsafe BmSDK.FString PickupForce
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 476); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 476); }
     }
 
-    /// <summary>
-    /// ClassProperty: DroppedPickupClass
-    /// </summary>
     public unsafe BmSDK.Class DroppedPickupClass
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(Ptr + 488); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 488); }
     }
 
-    /// <summary>
-    /// ComponentProperty: DroppedPickupMesh
-    /// </summary>
     public unsafe BmSDK.Engine.PrimitiveComponent DroppedPickupMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PrimitiveComponent>(Ptr + 492); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 492); }
     }
 
-    /// <summary>
-    /// ComponentProperty: PickupFactoryMesh
-    /// </summary>
     public unsafe BmSDK.Engine.PrimitiveComponent PickupFactoryMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PrimitiveComponent>(Ptr + 496); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 496); }
     }
 
-    /// <summary>
-    /// ComponentProperty: DroppedPickupParticles
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystemComponent DroppedPickupParticles
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystemComponent>(Ptr + 500); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RGargoyleBombBase<br/>
-/// (size = 444)
-/// (flags = 142606482)
-/// </summary>
 public partial class RGargoyleBombBase : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RGargoyleBombBase : BmSDK.Engine.Actor, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_BatmanOnGargoyle;
-    /// <summary>
-    /// Function: BatmanOnGargoyle
-    /// </summary>
     public unsafe virtual void BatmanOnGargoyle()
     {
         if (__name_BatmanOnGargoyle.Index == 0) __name_BatmanOnGargoyle = new("BatmanOnGargoyle");
@@ -92,9 +81,6 @@ public partial class RGargoyleBombBase : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_ActivateBomb;
-    /// <summary>
-    /// Function: ActivateBomb
-    /// </summary>
     public unsafe virtual void ActivateBomb()
     {
         if (__name_ActivateBomb.Index == 0) __name_ActivateBomb = new("ActivateBomb");
@@ -111,36 +97,24 @@ public partial class RGargoyleBombBase : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: TargetHidePoint
-    /// </summary>
     public unsafe BmSDK.BmGame.RHidePoint TargetHidePoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RHidePoint>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// ComponentProperty: BombMesh
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent BombMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMeshComponent>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// ObjectProperty: GargoyleMaterial
-    /// </summary>
     public unsafe BmSDK.Engine.Material GargoyleMaterial
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Material>(Ptr + 436); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 436); }
     }
 
-    /// <summary>
-    /// BoolProperty: Active
-    /// </summary>
     public unsafe bool Active
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 440) & 1) != 0; }

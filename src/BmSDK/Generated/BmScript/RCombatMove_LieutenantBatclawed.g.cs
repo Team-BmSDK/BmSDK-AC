@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RCombatMove_LieutenantBatclawed<br/>
-/// (size = 492)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_LieutenantBatclawed : BmSDK.BmGame.RCombatMove, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_LieutenantBatclawed : BmSDK.BmGame.RCombatMove,
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ExitMove;
-    /// <summary>
-    /// Function: ExitMove
-    /// </summary>
     public unsafe override void ExitMove()
     {
         if (__name_ExitMove.Index == 0) __name_ExitMove = new("ExitMove");
@@ -92,9 +81,6 @@ public partial class RCombatMove_LieutenantBatclawed : BmSDK.BmGame.RCombatMove,
     }
 
     private static BmSDK.Function __fn_GetHitPS;
-    /// <summary>
-    /// Function: GetHitPS
-    /// </summary>
     public unsafe virtual BmSDK.Engine.ParticleSystem GetHitPS()
     {
         if (__fn_GetHitPS?.IsValid != true) __fn_GetHitPS = this.FindFunction("GetHitPS", true);
@@ -105,9 +91,6 @@ public partial class RCombatMove_LieutenantBatclawed : BmSDK.BmGame.RCombatMove,
     }
 
     private static BmSDK.Function __fn_GetHitPSLocation;
-    /// <summary>
-    /// Function: GetHitPSLocation
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetHitPSLocation()
     {
         if (__fn_GetHitPSLocation?.IsValid != true) __fn_GetHitPSLocation = this.FindFunction("GetHitPSLocation", true);
@@ -118,9 +101,6 @@ public partial class RCombatMove_LieutenantBatclawed : BmSDK.BmGame.RCombatMove,
     }
 
     private static BmSDK.Function __fn_PlayHitFX;
-    /// <summary>
-    /// Function: PlayHitFX
-    /// </summary>
     public unsafe virtual void PlayHitFX()
     {
         if (__fn_PlayHitFX?.IsValid != true) __fn_PlayHitFX = this.FindFunction("PlayHitFX", true);
@@ -131,9 +111,6 @@ public partial class RCombatMove_LieutenantBatclawed : BmSDK.BmGame.RCombatMove,
     }
 
     private static BmSDK.FName __name_DamageCollisionBetween;
-    /// <summary>
-    /// Function: DamageCollisionBetween
-    /// </summary>
     public unsafe override void DamageCollisionBetween(BmSDK.BmGame.RPawnCombat Pawn1, BmSDK.BmGame.RPawnCombat Pawn2, System.Numerics.Vector3 DamageDir)
     {
         if (__name_DamageCollisionBetween.Index == 0) __name_DamageCollisionBetween = new("DamageCollisionBetween");
@@ -147,9 +124,6 @@ public partial class RCombatMove_LieutenantBatclawed : BmSDK.BmGame.RCombatMove,
     }
 
     private static BmSDK.Function __fn_CombatAnimHitEnd;
-    /// <summary>
-    /// Function: CombatAnimHitEnd
-    /// </summary>
     public unsafe virtual void CombatAnimHitEnd()
     {
         if (__fn_CombatAnimHitEnd?.IsValid != true) __fn_CombatAnimHitEnd = this.FindFunction("CombatAnimHitEnd", true);
@@ -160,9 +134,6 @@ public partial class RCombatMove_LieutenantBatclawed : BmSDK.BmGame.RCombatMove,
     }
 
     private static BmSDK.Function __fn_CombatAnimHit;
-    /// <summary>
-    /// Function: CombatAnimHit
-    /// </summary>
     public unsafe virtual void CombatAnimHit()
     {
         if (__fn_CombatAnimHit?.IsValid != true) __fn_CombatAnimHit = this.FindFunction("CombatAnimHit", true);
@@ -173,9 +144,6 @@ public partial class RCombatMove_LieutenantBatclawed : BmSDK.BmGame.RCombatMove,
     }
 
     private static BmSDK.FName __name_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe override void Initialise()
     {
         if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");
@@ -185,51 +153,33 @@ public partial class RCombatMove_LieutenantBatclawed : BmSDK.BmGame.RCombatMove,
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: Lieutenant
-    /// </summary>
     public unsafe BmSDK.BmScript.RPawnVillainLieutenant Lieutenant
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RPawnVillainLieutenant>(Ptr + 464); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 464); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Player
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnPlayer Player
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnPlayer>(Ptr + 468); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 468); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPlayerTriggered
-    /// </summary>
     public unsafe bool bPlayerTriggered
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 472) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 472); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 472); }
     }
 
-    /// <summary>
-    /// BoolProperty: bLastHitWasRagdoll
-    /// </summary>
     public unsafe bool bLastHitWasRagdoll
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 472) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 472); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 472); }
     }
 
-    /// <summary>
-    /// StructProperty: AnimId
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId AnimId
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 476);
 
-    /// <summary>
-    /// ArrayProperty: HitTargets
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RPawnCombat> HitTargets
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RPawnCombat>>(Ptr + 480); }

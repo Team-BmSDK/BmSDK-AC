@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMAIAction_TerrorCorner<br/>
-/// (size = 640)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMAIAction_TerrorCorner : BmSDK.BmGame.RBMAIAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMAIAction_TerrorCorner : BmSDK.BmGame.RBMAIAction, BmSDK.
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ActionTick;
-    /// <summary>
-    /// Function: ActionTick
-    /// </summary>
     public unsafe override BmSDK.BmGame.RBMAIAction.ActionTickResult ActionTick(float DeltaTime)
     {
         if (__name_ActionTick.Index == 0) __name_ActionTick = new("ActionTick");
@@ -93,9 +82,6 @@ public partial class RBMAIAction_TerrorCorner : BmSDK.BmGame.RBMAIAction, BmSDK.
     }
 
     private static BmSDK.Function __fn_ShotgunFire;
-    /// <summary>
-    /// Function: ShotgunFire
-    /// </summary>
     public unsafe virtual void ShotgunFire()
     {
         if (__fn_ShotgunFire?.IsValid != true) __fn_ShotgunFire = this.FindFunction("ShotgunFire", true);
@@ -106,9 +92,6 @@ public partial class RBMAIAction_TerrorCorner : BmSDK.BmGame.RBMAIAction, BmSDK.
     }
 
     private static BmSDK.Function __fn_GunStop;
-    /// <summary>
-    /// Function: GunStop
-    /// </summary>
     public unsafe virtual void GunStop()
     {
         if (__fn_GunStop?.IsValid != true) __fn_GunStop = this.FindFunction("GunStop", true);
@@ -119,9 +102,6 @@ public partial class RBMAIAction_TerrorCorner : BmSDK.BmGame.RBMAIAction, BmSDK.
     }
 
     private static BmSDK.Function __fn_GunStart;
-    /// <summary>
-    /// Function: GunStart
-    /// </summary>
     public unsafe virtual void GunStart()
     {
         if (__fn_GunStart?.IsValid != true) __fn_GunStart = this.FindFunction("GunStart", true);
@@ -132,9 +112,6 @@ public partial class RBMAIAction_TerrorCorner : BmSDK.BmGame.RBMAIAction, BmSDK.
     }
 
     private static BmSDK.FName __name_GetOutTransition;
-    /// <summary>
-    /// Function: GetOutTransition
-    /// </summary>
     public unsafe virtual BmSDK.FName GetOutTransition()
     {
         if (__name_GetOutTransition.Index == 0) __name_GetOutTransition = new("GetOutTransition");
@@ -145,9 +122,6 @@ public partial class RBMAIAction_TerrorCorner : BmSDK.BmGame.RBMAIAction, BmSDK.
     }
 
     private static BmSDK.Function __fn_StartCornerOut;
-    /// <summary>
-    /// Function: StartCornerOut
-    /// </summary>
     public unsafe virtual void StartCornerOut(System.Numerics.Vector3 TargetPos, float TargetYaw)
     {
         if (__fn_StartCornerOut?.IsValid != true) __fn_StartCornerOut = this.FindFunction("StartCornerOut", true);
@@ -160,9 +134,6 @@ public partial class RBMAIAction_TerrorCorner : BmSDK.BmGame.RBMAIAction, BmSDK.
     }
 
     private static BmSDK.Function __fn_StartCornerIn;
-    /// <summary>
-    /// Function: StartCornerIn
-    /// </summary>
     public unsafe virtual void StartCornerIn(System.Numerics.Vector3 TargetPos, float TargetYaw)
     {
         if (__fn_StartCornerIn?.IsValid != true) __fn_StartCornerIn = this.FindFunction("StartCornerIn", true);
@@ -175,9 +146,6 @@ public partial class RBMAIAction_TerrorCorner : BmSDK.BmGame.RBMAIAction, BmSDK.
     }
 
     private static BmSDK.FName __name_OnDeactivate;
-    /// <summary>
-    /// Function: OnDeactivate
-    /// </summary>
     public unsafe override void OnDeactivate()
     {
         if (__name_OnDeactivate.Index == 0) __name_OnDeactivate = new("OnDeactivate");
@@ -188,9 +156,6 @@ public partial class RBMAIAction_TerrorCorner : BmSDK.BmGame.RBMAIAction, BmSDK.
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -201,9 +166,6 @@ public partial class RBMAIAction_TerrorCorner : BmSDK.BmGame.RBMAIAction, BmSDK.
     }
 
     private static BmSDK.Function __fn_SetCornerPos;
-    /// <summary>
-    /// Function: SetCornerPos
-    /// </summary>
     public unsafe virtual void SetCornerPos(System.Numerics.Vector3 pos, float Yaw)
     {
         if (__fn_SetCornerPos?.IsValid != true) __fn_SetCornerPos = this.FindFunction("SetCornerPos", true);
@@ -215,81 +177,51 @@ public partial class RBMAIAction_TerrorCorner : BmSDK.BmGame.RBMAIAction, BmSDK.
         return;
     }
 
-    /// <summary>
-    /// StructProperty: CornerPos
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 CornerPos
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 572);
 
-    /// <summary>
-    /// FloatProperty: CornerYaw
-    /// </summary>
     public unsafe float CornerYaw
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 584); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 584); }
     }
 
-    /// <summary>
-    /// StructProperty: EnterCornerID
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId EnterCornerID
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 588);
 
-    /// <summary>
-    /// NameProperty: StanceName
-    /// </summary>
     public unsafe BmSDK.FName StanceName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 592); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 592); }
     }
 
-    /// <summary>
-    /// NameProperty: InTransitionHeadOn
-    /// </summary>
     public unsafe BmSDK.FName InTransitionHeadOn
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 600); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 600); }
     }
 
-    /// <summary>
-    /// NameProperty: InTransitionAlong
-    /// </summary>
     public unsafe BmSDK.FName InTransitionAlong
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 608); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 608); }
     }
 
-    /// <summary>
-    /// FloatProperty: PauseTime
-    /// </summary>
     public unsafe float PauseTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 616); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 616); }
     }
 
-    /// <summary>
-    /// StructProperty: ExitCornerID
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId ExitCornerID
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 620);
 
-    /// <summary>
-    /// BoolProperty: bPlayingOutEnd
-    /// </summary>
     public unsafe bool bPlayingOutEnd
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 624) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 624); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 624); }
     }
 
-    /// <summary>
-    /// StructProperty: StoredRot
-    /// </summary>
     public unsafe ref BmSDK.Rotator StoredRot
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 628);
 }

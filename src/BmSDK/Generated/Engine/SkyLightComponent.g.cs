@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SkyLightComponent<br/>
-/// (size = 416)
-/// (flags = 144707730)
-/// </summary>
 public partial class SkyLightComponent : BmSDK.Engine.LightComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class SkyLightComponent : BmSDK.Engine.LightComponent, BmSDK.IGam
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// FloatProperty: LowerBrightness
+    /// The brightness for the lower hemisphere of the sky light.
     /// </summary>
     public unsafe float LowerBrightness
     {
@@ -88,7 +80,7 @@ public partial class SkyLightComponent : BmSDK.Engine.LightComponent, BmSDK.IGam
     }
 
     /// <summary>
-    /// StructProperty: LowerColor
+    /// The color of the lower hemisphere of the sky light.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FColor LowerColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 412);

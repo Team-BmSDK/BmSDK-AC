@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: RB_PrismaticActor<br/>
-/// (size = 456)
-/// (flags = 10486290)
+/// The Prismatic joint class.
 /// </summary>
 public partial class RB_PrismaticActor : BmSDK.Engine.RB_ConstraintActor, BmSDK.IGameObject
 {

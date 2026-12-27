@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqAct_SmashablePropChange<br/>
-/// (size = 216)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_SmashablePropChange : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_SmashablePropChange : BmSDK.Engine.SequenceAction, 
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -91,45 +80,30 @@ public partial class RSeqAct_SmashablePropChange : BmSDK.Engine.SequenceAction, 
         return;
     }
 
-    /// <summary>
-    /// ByteProperty: PropChangeType
-    /// </summary>
     public unsafe BmSDK.BmGame.RSeqAct_SmashablePropChange.ESmashablePropChangeType PropChangeType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSeqAct_SmashablePropChange.ESmashablePropChangeType>(Ptr + 204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// ByteProperty: NewBreakableType
-    /// </summary>
     public unsafe BmSDK.BmGame.RSmashablePropConfig.EBreakableType NewBreakableType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSmashablePropConfig.EBreakableType>(Ptr + 205); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 205); }
     }
 
-    /// <summary>
-    /// BoolProperty: NewBoolValue
-    /// </summary>
     public unsafe bool NewBoolValue
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 208) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 208); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 208); }
     }
 
-    /// <summary>
-    /// FloatProperty: NewFloatValue
-    /// </summary>
     public unsafe float NewFloatValue
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 212); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 212); }
     }
 
-    /// <summary>
-    /// Enum: ESmashablePropChangeType
-    /// </summary>
     public enum ESmashablePropChangeType : byte
     {
         SMASHABLEPROPCHANGE_TriggerBreakProp = 0,

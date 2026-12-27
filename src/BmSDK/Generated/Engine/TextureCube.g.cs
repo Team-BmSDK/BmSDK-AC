@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: TextureCube<br/>
-/// (size = 256)
-/// (flags = 134217874)
-/// </summary>
 public partial class TextureCube : BmSDK.Engine.Texture, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class TextureCube : BmSDK.Engine.Texture, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// IntProperty: SizeX
+    /// Cached width of the cubemap.
     /// </summary>
     public unsafe int SizeX
     {
@@ -88,7 +80,7 @@ public partial class TextureCube : BmSDK.Engine.Texture, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: SizeY
+    /// Cached height of the cubemap.
     /// </summary>
     public unsafe int SizeY
     {
@@ -97,7 +89,7 @@ public partial class TextureCube : BmSDK.Engine.Texture, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ByteProperty: Format
+    /// Cached format of the cubemap
     /// </summary>
     public unsafe BmSDK.Engine.Texture.EPixelFormat Format
     {
@@ -106,7 +98,7 @@ public partial class TextureCube : BmSDK.Engine.Texture, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: NumMips
+    /// Cached number of mips in the cubemap
     /// </summary>
     public unsafe int NumMips
     {
@@ -115,7 +107,7 @@ public partial class TextureCube : BmSDK.Engine.Texture, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bIsCubemapValid
+    /// Cached information on whether the cubemap is valid, aka all faces are non NULL and match in width, height and format.
     /// </summary>
     public unsafe bool bIsCubemapValid
     {
@@ -123,54 +115,36 @@ public partial class TextureCube : BmSDK.Engine.Texture, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 228); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 228); }
     }
 
-    /// <summary>
-    /// ObjectProperty: FacePosX
-    /// </summary>
     public unsafe BmSDK.Engine.Texture2D FacePosX
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Texture2D>(Ptr + 232); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 232); }
     }
 
-    /// <summary>
-    /// ObjectProperty: FaceNegX
-    /// </summary>
     public unsafe BmSDK.Engine.Texture2D FaceNegX
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Texture2D>(Ptr + 236); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 236); }
     }
 
-    /// <summary>
-    /// ObjectProperty: FacePosY
-    /// </summary>
     public unsafe BmSDK.Engine.Texture2D FacePosY
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Texture2D>(Ptr + 240); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 240); }
     }
 
-    /// <summary>
-    /// ObjectProperty: FaceNegY
-    /// </summary>
     public unsafe BmSDK.Engine.Texture2D FaceNegY
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Texture2D>(Ptr + 244); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 244); }
     }
 
-    /// <summary>
-    /// ObjectProperty: FacePosZ
-    /// </summary>
     public unsafe BmSDK.Engine.Texture2D FacePosZ
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Texture2D>(Ptr + 248); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 248); }
     }
 
-    /// <summary>
-    /// ObjectProperty: FaceNegZ
-    /// </summary>
     public unsafe BmSDK.Engine.Texture2D FaceNegZ
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Texture2D>(Ptr + 252); }

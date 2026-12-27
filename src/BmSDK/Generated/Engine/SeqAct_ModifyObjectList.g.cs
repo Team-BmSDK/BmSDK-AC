@@ -1,12 +1,17 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SeqAct_ModifyObjectList<br/>
-/// (size = 208)
-/// (flags = 134226066)
+/// A ModifyObjectList Action is used to manipulate an ObjectListVar or a set of ObjectListVars.
+/// <para/>
+/// Basically, a ModifyObjectList Action should be thought of as the operations that can be done to a set of ObjectLists. You have the Action point to a set of ObjectLists and then you use the normal kismet firing of events to cause the Action to affect the Lists.
+/// <para/>
+/// The action provides a number of actions:
+/// <para/>
+/// <list type="bullet">
+/// <item>Add: This will add objects that are being referenced to the List(s)</item>
+/// <item>Remove: This will remove objects that are being referenced from the List(s)</item>
+/// <item>Empty: This will remove all objects in the List(s)</item>
+/// </list>
 /// </summary>
 public partial class SeqAct_ModifyObjectList : BmSDK.Engine.SeqAct_SetSequenceVariable, BmSDK.IGameObject
 {
@@ -78,9 +83,6 @@ public partial class SeqAct_ModifyObjectList : BmSDK.Engine.SeqAct_SetSequenceVa
         where TComponent : class, Framework.IScriptComponent<SeqAct_ModifyObjectList>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// IntProperty: ListEntriesCount
-    /// </summary>
     public unsafe int ListEntriesCount
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204); }

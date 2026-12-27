@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RForensicsInvestigator<br/>
-/// (size = 216)
-/// (flags = 134217874)
-/// </summary>
 public partial class RForensicsInvestigator : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RForensicsInvestigator : BmSDK.GameObject, BmSDK.IGameObjec
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_DrawHUD;
-    /// <summary>
-    /// Function: DrawHUD
-    /// </summary>
     public unsafe virtual void DrawHUD(BmSDK.Engine.HUD H, BmSDK.BmGame.RPlayerController RPC)
     {
         if (__fn_DrawHUD?.IsValid != true) __fn_DrawHUD = this.FindFunction("DrawHUD", true);
@@ -94,9 +83,6 @@ public partial class RForensicsInvestigator : BmSDK.GameObject, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_CastVillain;
-    /// <summary>
-    /// Function: CastVillain
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RPawnVillain CastVillain(BmSDK.Engine.Actor A)
     {
         if (__fn_CastVillain?.IsValid != true) __fn_CastVillain = this.FindFunction("CastVillain", true);
@@ -108,9 +94,6 @@ public partial class RForensicsInvestigator : BmSDK.GameObject, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_CastDeadBody;
-    /// <summary>
-    /// Function: CastDeadBody
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RDeadBody CastDeadBody(BmSDK.Engine.Actor A)
     {
         if (__fn_CastDeadBody?.IsValid != true) __fn_CastDeadBody = this.FindFunction("CastDeadBody", true);
@@ -122,9 +105,6 @@ public partial class RForensicsInvestigator : BmSDK.GameObject, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_CastPawn;
-    /// <summary>
-    /// Function: CastPawn
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RBMPawnAI CastPawn(BmSDK.Engine.Actor A)
     {
         if (__fn_CastPawn?.IsValid != true) __fn_CastPawn = this.FindFunction("CastPawn", true);
@@ -136,9 +116,6 @@ public partial class RForensicsInvestigator : BmSDK.GameObject, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_UpdateNPCCounts;
-    /// <summary>
-    /// Function: UpdateNPCCounts
-    /// </summary>
     public unsafe virtual void UpdateNPCCounts(BmSDK.BmGame.RPlayerController RPC, int ArmedNPCs, int UnarmedNPCs)
     {
         if (__fn_UpdateNPCCounts?.IsValid != true) __fn_UpdateNPCCounts = this.FindFunction("UpdateNPCCounts", true);
@@ -152,9 +129,6 @@ public partial class RForensicsInvestigator : BmSDK.GameObject, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_TriggerInvestigateEvent;
-    /// <summary>
-    /// Function: TriggerInvestigateEvent
-    /// </summary>
     public unsafe virtual void TriggerInvestigateEvent(BmSDK.BmGame.RPlayerController RPC)
     {
         if (__fn_TriggerInvestigateEvent?.IsValid != true) __fn_TriggerInvestigateEvent = this.FindFunction("TriggerInvestigateEvent", true);
@@ -166,9 +140,6 @@ public partial class RForensicsInvestigator : BmSDK.GameObject, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_SetNPCInfoCursor;
-    /// <summary>
-    /// Function: SetNPCInfoCursor
-    /// </summary>
     public unsafe virtual void SetNPCInfoCursor(BmSDK.BmGame.RPlayerController RPC, int HeartBeatType, int WeaponType, float ViewDepth)
     {
         if (__fn_SetNPCInfoCursor?.IsValid != true) __fn_SetNPCInfoCursor = this.FindFunction("SetNPCInfoCursor", true);
@@ -183,9 +154,6 @@ public partial class RForensicsInvestigator : BmSDK.GameObject, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_SetBlankInfoCursor;
-    /// <summary>
-    /// Function: SetBlankInfoCursor
-    /// </summary>
     public unsafe virtual void SetBlankInfoCursor(BmSDK.BmGame.RPlayerController RPC)
     {
         if (__fn_SetBlankInfoCursor?.IsValid != true) __fn_SetBlankInfoCursor = this.FindFunction("SetBlankInfoCursor", true);
@@ -197,9 +165,6 @@ public partial class RForensicsInvestigator : BmSDK.GameObject, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_CheckSetBlankInfoCursor;
-    /// <summary>
-    /// Function: CheckSetBlankInfoCursor
-    /// </summary>
     public unsafe virtual bool CheckSetBlankInfoCursor(BmSDK.BmGame.RPlayerController RPC)
     {
         if (__fn_CheckSetBlankInfoCursor?.IsValid != true) __fn_CheckSetBlankInfoCursor = this.FindFunction("CheckSetBlankInfoCursor", true);
@@ -211,9 +176,6 @@ public partial class RForensicsInvestigator : BmSDK.GameObject, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_DrawHUDNative;
-    /// <summary>
-    /// Function: DrawHUDNative
-    /// </summary>
     public unsafe virtual void DrawHUDNative(BmSDK.Engine.HUD H, BmSDK.BmGame.RPlayerController RPC)
     {
         if (__fn_DrawHUDNative?.IsValid != true) __fn_DrawHUDNative = this.FindFunction("DrawHUDNative", true);
@@ -233,9 +195,6 @@ public partial class RForensicsInvestigator : BmSDK.GameObject, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_ClearStored;
-    /// <summary>
-    /// Function: ClearStored
-    /// </summary>
     public unsafe virtual void ClearStored()
     {
         if (__fn_ClearStored?.IsValid != true) __fn_ClearStored = this.FindFunction("ClearStored", true);
@@ -246,9 +205,6 @@ public partial class RForensicsInvestigator : BmSDK.GameObject, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_SortInfoEntryList;
-    /// <summary>
-    /// Function: SortInfoEntryList
-    /// </summary>
     public unsafe virtual void SortInfoEntryList(BmSDK.BmGame.RPlayerController RPC)
     {
         if (__fn_SortInfoEntryList?.IsValid != true) __fn_SortInfoEntryList = this.FindFunction("SortInfoEntryList", true);
@@ -260,9 +216,6 @@ public partial class RForensicsInvestigator : BmSDK.GameObject, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_CanSeeItemTest;
-    /// <summary>
-    /// Function: CanSeeItemTest
-    /// </summary>
     public unsafe virtual bool CanSeeItemTest(BmSDK.Engine.Actor Bats, BmSDK.Engine.Actor Item, System.Numerics.Vector3 ViewPoint, System.Numerics.Vector3 InvestigateLocation, bool bAllowBats = default, bool bComplex = default)
     {
         if (__fn_CanSeeItemTest?.IsValid != true) __fn_CanSeeItemTest = this.FindFunction("CanSeeItemTest", true);
@@ -285,285 +238,189 @@ public partial class RForensicsInvestigator : BmSDK.GameObject, BmSDK.IGameObjec
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 40);
     }
 
-    /// <summary>
-    /// FloatProperty: LastSentInfoX
-    /// </summary>
     public unsafe float LastSentInfoX
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 44); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// FloatProperty: LastSentInfoY
-    /// </summary>
     public unsafe float LastSentInfoY
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 48); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 48); }
     }
 
-    /// <summary>
-    /// FloatProperty: LastSentInfoViewDepth
-    /// </summary>
     public unsafe float LastSentInfoViewDepth
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 52); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 52); }
     }
 
-    /// <summary>
-    /// IntProperty: LastSentNpcCountArmed
-    /// </summary>
     public unsafe int LastSentNpcCountArmed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 56); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 56); }
     }
 
-    /// <summary>
-    /// IntProperty: LastSentNpcCountUnarmed
-    /// </summary>
     public unsafe int LastSentNpcCountUnarmed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 60); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 60); }
     }
 
-    /// <summary>
-    /// ObjectProperty: LastFound
-    /// </summary>
     public unsafe BmSDK.Engine.Actor LastFound
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 64); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 64); }
     }
 
-    /// <summary>
-    /// ObjectProperty: QueuedDialogue
-    /// </summary>
     public unsafe BmSDK.Engine.RDialogueLine QueuedDialogue
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RDialogueLine>(Ptr + 68); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 68); }
     }
 
-    /// <summary>
-    /// FloatProperty: QueuedDialogueTimer
-    /// </summary>
     public unsafe float QueuedDialogueTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 72); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 72); }
     }
 
-    /// <summary>
-    /// IntProperty: QueuedDialogueIndex
-    /// </summary>
     public unsafe int QueuedDialogueIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 76); }
     }
 
-    /// <summary>
-    /// ObjectProperty: SelectedMaterial
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInstanceConstant SelectedMaterial
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInstanceConstant>(Ptr + 80); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 80); }
     }
 
-    /// <summary>
-    /// ArrayProperty: Items
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RForensicsInvestigator.FInfoEntry> Items
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RForensicsInvestigator.FInfoEntry>>(Ptr + 84); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 84); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ExtraItems
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RForensicsInvestigator.FInfoEntry> ExtraItems
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RForensicsInvestigator.FInfoEntry>>(Ptr + 96); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 96); }
     }
 
-    /// <summary>
-    /// BoolProperty: bOutOfRangeButStillHighlight
-    /// </summary>
     public unsafe bool bOutOfRangeButStillHighlight
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 108) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 108); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 108); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDisableThugCount
-    /// </summary>
     public unsafe bool bDisableThugCount
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 108) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 108); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 108); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ForcedObject
-    /// </summary>
     public unsafe BmSDK.Engine.Actor ForcedObject
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 112); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 112); }
     }
 
-    /// <summary>
-    /// ArrayProperty: InvestigateSpokenNames
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> InvestigateSpokenNames
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 116); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 116); }
     }
 
-    /// <summary>
-    /// NameProperty: EmptyName
-    /// </summary>
     public unsafe BmSDK.FName EmptyName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 128); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 128); }
     }
 
-    /// <summary>
-    /// NameProperty: ActorNameInCache
-    /// </summary>
     public unsafe BmSDK.FName ActorNameInCache
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 136); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 136); }
     }
 
-    /// <summary>
-    /// StrProperty: TitleInCache
-    /// </summary>
     public unsafe BmSDK.FString TitleInCache
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 144); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 144); }
     }
 
-    /// <summary>
-    /// StrProperty: MessageInCache
-    /// </summary>
     public unsafe BmSDK.FString MessageInCache
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 156); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 156); }
     }
 
-    /// <summary>
-    /// StrProperty: CachedActorName
-    /// </summary>
     public unsafe BmSDK.FString CachedActorName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 168); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 168); }
     }
 
-    /// <summary>
-    /// StrProperty: CachedTitle
-    /// </summary>
     public unsafe BmSDK.FString CachedTitle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 180); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 180); }
     }
 
-    /// <summary>
-    /// StrProperty: CachedMessage
-    /// </summary>
     public unsafe BmSDK.FString CachedMessage
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 192); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 192); }
     }
 
-    /// <summary>
-    /// StrProperty: LastNPCInfoThug
-    /// </summary>
     public unsafe BmSDK.FString LastNPCInfoThug
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// Struct: FInfoEntry
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 36)]
     public partial record struct FInfoEntry
     {
-        /// <summary>
-        /// FloatProperty: X
-        /// </summary>
         public unsafe float X
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: Y
-        /// </summary>
         public unsafe float Y
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: RealX
-        /// </summary>
         public unsafe float RealX
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: RealY
-        /// </summary>
         public unsafe float RealY
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: Actor
-        /// </summary>
         public unsafe BmSDK.Engine.Actor Actor
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 16); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: PriorityOverride
-        /// </summary>
         public unsafe float PriorityOverride
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 20); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 20); }; }
         }
 
-        /// <summary>
-        /// StructProperty: Location
-        /// </summary>
         public unsafe System.Numerics.Vector3 Location
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 24); }; }

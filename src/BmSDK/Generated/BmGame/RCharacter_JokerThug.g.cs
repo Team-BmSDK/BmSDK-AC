@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCharacter_JokerThug<br/>
-/// (size = 584)
-/// (flags = 67108882)
-/// </summary>
 public partial class RCharacter_JokerThug : BmSDK.BmGame.RCharacter_JokerThugBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

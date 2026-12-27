@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RTunnelGrateCWFlip<br/>
-/// (size = 592)
-/// (flags = 8389138)
-/// </summary>
 public partial class RTunnelGrateCWFlip : BmSDK.BmScript.RTunnelGrateShared, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RTunnelGrateCWFlip : BmSDK.BmScript.RTunnelGrateShared, BmS
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetFOVDegrees;
-    /// <summary>
-    /// Function: GetFOVDegrees
-    /// </summary>
     public unsafe override float GetFOVDegrees()
     {
         if (__name_GetFOVDegrees.Index == 0) __name_GetFOVDegrees = new("GetFOVDegrees");
@@ -92,9 +81,6 @@ public partial class RTunnelGrateCWFlip : BmSDK.BmScript.RTunnelGrateShared, BmS
     }
 
     private static BmSDK.FName __name_SetInThermalMode;
-    /// <summary>
-    /// Function: SetInThermalMode
-    /// </summary>
     public unsafe override void SetInThermalMode(bool On, bool bForceOff)
     {
         if (__name_SetInThermalMode.Index == 0) __name_SetInThermalMode = new("SetInThermalMode");
@@ -107,9 +93,6 @@ public partial class RTunnelGrateCWFlip : BmSDK.BmScript.RTunnelGrateShared, BmS
     }
 
     private static BmSDK.FName __name_SetInvestigateHighlighted;
-    /// <summary>
-    /// Function: SetInvestigateHighlighted
-    /// </summary>
     public unsafe override void SetInvestigateHighlighted(BmSDK.Engine.MaterialInstanceConstant highMat, bool On)
     {
         if (__name_SetInvestigateHighlighted.Index == 0) __name_SetInvestigateHighlighted = new("SetInvestigateHighlighted");
@@ -121,18 +104,12 @@ public partial class RTunnelGrateCWFlip : BmSDK.BmScript.RTunnelGrateShared, BmS
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: OuterThermalMat
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInstance OuterThermalMat
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInstance>(Ptr + 584); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 584); }
     }
 
-    /// <summary>
-    /// ComponentProperty: StaticOuterMesh
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent StaticOuterMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMeshComponent>(Ptr + 588); }

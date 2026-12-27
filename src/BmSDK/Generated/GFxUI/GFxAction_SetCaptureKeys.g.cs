@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.GFxUI;
 
-/// <summary>
-/// Class: GFxAction_SetCaptureKeys<br/>
-/// (size = 220)
-/// (flags = 134226066)
-/// </summary>
 public partial class GFxAction_SetCaptureKeys : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,18 +70,12 @@ public partial class GFxAction_SetCaptureKeys : BmSDK.Engine.SequenceAction, BmS
         where TComponent : class, Framework.IScriptComponent<GFxAction_SetCaptureKeys>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ObjectProperty: Movie
-    /// </summary>
     public unsafe BmSDK.GFxUI.GFxMoviePlayer Movie
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GFxUI.GFxMoviePlayer>(Ptr + 204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// ArrayProperty: CaptureKeys
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> CaptureKeys
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FName>>(Ptr + 208); }

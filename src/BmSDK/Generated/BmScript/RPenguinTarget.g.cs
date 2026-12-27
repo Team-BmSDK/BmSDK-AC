@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RPenguinTarget<br/>
-/// (size = 552)
-/// (flags = 8389138)
-/// </summary>
 public partial class RPenguinTarget : BmSDK.BmGame.RBreakablePickupPenguinBase, BmSDK.BmGame.RBatarangableInterface, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPenguinTarget : BmSDK.BmGame.RBreakablePickupPenguinBase, 
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -93,9 +82,6 @@ public partial class RPenguinTarget : BmSDK.BmGame.RBreakablePickupPenguinBase, 
     }
 
     private static BmSDK.FName __name_TakeDamage;
-    /// <summary>
-    /// Function: TakeDamage
-    /// </summary>
     public unsafe override void TakeDamage(int Damage, BmSDK.Engine.Controller InstigatedBy, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 Momentum, BmSDK.Class DamageType, BmSDK.Engine.Actor.FTraceHitInfo HitInfo = default, BmSDK.Engine.Actor DamageCauser = default)
     {
         if (__name_TakeDamage.Index == 0) __name_TakeDamage = new("TakeDamage");
@@ -113,9 +99,6 @@ public partial class RPenguinTarget : BmSDK.BmGame.RBreakablePickupPenguinBase, 
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -126,9 +109,6 @@ public partial class RPenguinTarget : BmSDK.BmGame.RBreakablePickupPenguinBase, 
     }
 
     private static BmSDK.Function __fn_ResetState;
-    /// <summary>
-    /// Function: ResetState
-    /// </summary>
     public unsafe virtual void ResetState()
     {
         if (__fn_ResetState?.IsValid != true) __fn_ResetState = this.FindFunction("ResetState", true);
@@ -139,9 +119,6 @@ public partial class RPenguinTarget : BmSDK.BmGame.RBreakablePickupPenguinBase, 
     }
 
     private static BmSDK.FName __name_SignalHit;
-    /// <summary>
-    /// Function: SignalHit
-    /// </summary>
     public unsafe virtual bool SignalHit()
     {
         if (__name_SignalHit.Index == 0) __name_SignalHit = new("SignalHit");
@@ -152,9 +129,6 @@ public partial class RPenguinTarget : BmSDK.BmGame.RBreakablePickupPenguinBase, 
     }
 
     private static BmSDK.Function __fn_IsBatarangable;
-    /// <summary>
-    /// Function: IsBatarangable
-    /// </summary>
     public unsafe virtual bool IsBatarangable()
     {
         if (__fn_IsBatarangable?.IsValid != true) __fn_IsBatarangable = this.FindFunction("IsBatarangable", true);
@@ -165,9 +139,6 @@ public partial class RPenguinTarget : BmSDK.BmGame.RBreakablePickupPenguinBase, 
     }
 
     private static BmSDK.Function __fn_GetBatarangSpeedBoost;
-    /// <summary>
-    /// Function: GetBatarangSpeedBoost
-    /// </summary>
     public unsafe virtual float GetBatarangSpeedBoost()
     {
         if (__fn_GetBatarangSpeedBoost?.IsValid != true) __fn_GetBatarangSpeedBoost = this.FindFunction("GetBatarangSpeedBoost", true);
@@ -178,9 +149,6 @@ public partial class RPenguinTarget : BmSDK.BmGame.RBreakablePickupPenguinBase, 
     }
 
     private static BmSDK.Function __fn_ForceHitAtEndOfFlight;
-    /// <summary>
-    /// Function: ForceHitAtEndOfFlight
-    /// </summary>
     public unsafe virtual bool ForceHitAtEndOfFlight()
     {
         if (__fn_ForceHitAtEndOfFlight?.IsValid != true) __fn_ForceHitAtEndOfFlight = this.FindFunction("ForceHitAtEndOfFlight", true);
@@ -191,9 +159,6 @@ public partial class RPenguinTarget : BmSDK.BmGame.RBreakablePickupPenguinBase, 
     }
 
     private static BmSDK.Function __fn_GetBatarangPriority;
-    /// <summary>
-    /// Function: GetBatarangPriority
-    /// </summary>
     public unsafe virtual float GetBatarangPriority()
     {
         if (__fn_GetBatarangPriority?.IsValid != true) __fn_GetBatarangPriority = this.FindFunction("GetBatarangPriority", true);
@@ -204,9 +169,6 @@ public partial class RPenguinTarget : BmSDK.BmGame.RBreakablePickupPenguinBase, 
     }
 
     private static BmSDK.Function __fn_GetBatarangTargetPosition;
-    /// <summary>
-    /// Function: GetBatarangTargetPosition
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetBatarangTargetPosition(System.Numerics.Vector3 AimLocation, System.Numerics.Vector3 AimDirection, bool bDuringTargetPhase = default)
     {
         if (__fn_GetBatarangTargetPosition?.IsValid != true) __fn_GetBatarangTargetPosition = this.FindFunction("GetBatarangTargetPosition", true);
@@ -219,36 +181,24 @@ public partial class RPenguinTarget : BmSDK.BmGame.RBreakablePickupPenguinBase, 
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 28);
     }
 
-    /// <summary>
-    /// ObjectProperty: Locator
-    /// </summary>
     public unsafe BmSDK.Engine.Actor Locator
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 532); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 532); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDestroyed
-    /// </summary>
     public unsafe bool bDestroyed
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 536) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 536); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 536); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDestroyedByBats
-    /// </summary>
     public unsafe bool bDestroyedByBats
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 536) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 536); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 536); }
     }
 
-    /// <summary>
-    /// StructProperty: BatarangOffset
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 BatarangOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 540);
 }

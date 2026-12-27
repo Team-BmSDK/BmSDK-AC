@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RStealthTakedownStage_JammerSilentTakedown<br/>
-/// (size = 1032)
-/// (flags = 8388626)
-/// </summary>
 public partial class RStealthTakedownStage_JammerSilentTakedown : BmSDK.BmGame.RStealthTakeDownStage_GrabFromCrouch, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RStealthTakedownStage_JammerSilentTakedown : BmSDK.BmGame.R
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -93,9 +82,6 @@ public partial class RStealthTakedownStage_JammerSilentTakedown : BmSDK.BmGame.R
     }
 
     private static BmSDK.FName __name_ChooseVictimAnimSet;
-    /// <summary>
-    /// Function: ChooseVictimAnimSet
-    /// </summary>
     public unsafe override BmSDK.Engine.AnimSet ChooseVictimAnimSet(BmSDK.BmGame.RPawnPlayer Attacker)
     {
         if (__name_ChooseVictimAnimSet.Index == 0) __name_ChooseVictimAnimSet = new("ChooseVictimAnimSet");
@@ -107,9 +93,6 @@ public partial class RStealthTakedownStage_JammerSilentTakedown : BmSDK.BmGame.R
     }
 
     private static BmSDK.FName __name_GetPlayerAnimset;
-    /// <summary>
-    /// Function: GetPlayerAnimset
-    /// </summary>
     public unsafe override BmSDK.Engine.AnimSet GetPlayerAnimset(BmSDK.BmGame.RPawnPlayer Attacker)
     {
         if (__name_GetPlayerAnimset.Index == 0) __name_GetPlayerAnimset = new("GetPlayerAnimset");
@@ -121,9 +104,6 @@ public partial class RStealthTakedownStage_JammerSilentTakedown : BmSDK.BmGame.R
     }
 
     private static BmSDK.FName __name_OverrideChosenAnim;
-    /// <summary>
-    /// Function: OverrideChosenAnim
-    /// </summary>
     public unsafe override void OverrideChosenAnim(out int Anim)
     {
         if (__name_OverrideChosenAnim.Index == 0) __name_OverrideChosenAnim = new("OverrideChosenAnim");

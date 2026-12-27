@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSeqAct_SetMadHatterMask<br/>
-/// (size = 252)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_SetMadHatterMask : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_SetMadHatterMask : BmSDK.Engine.SequenceAction, BmS
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RSeqAct_SetMadHatterMask : BmSDK.Engine.SequenceAction, BmS
     }
 
     private static BmSDK.Function __fn_GetRequiredMeshIndex;
-    /// <summary>
-    /// Function: GetRequiredMeshIndex
-    /// </summary>
     public unsafe virtual int GetRequiredMeshIndex()
     {
         if (__fn_GetRequiredMeshIndex?.IsValid != true) __fn_GetRequiredMeshIndex = this.FindFunction("GetRequiredMeshIndex", true);
@@ -105,9 +91,6 @@ public partial class RSeqAct_SetMadHatterMask : BmSDK.Engine.SequenceAction, BmS
     }
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -117,105 +100,66 @@ public partial class RSeqAct_SetMadHatterMask : BmSDK.Engine.SequenceAction, BmS
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: varLinkToSet
-    /// </summary>
     public unsafe BmSDK.BmGame.RSkeletalMeshActor varLinkToSet
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSkeletalMeshActor>(Ptr + 204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// InlineArray{ObjectProperty}: maskMeshes
-    /// </summary>
     public InlineArray<BmSDK.Engine.SkeletalMesh> maskMeshes => new(9, Ptr + 208, 4, this);
 
-    /// <summary>
-    /// ObjectProperty: maskMeshes
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMesh maskMeshes_0
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMesh>(Ptr + 208); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 208); }
     }
-    /// <summary>
-    /// ObjectProperty: maskMeshes
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMesh maskMeshes_1
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMesh>(Ptr + 212); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 212); }
     }
-    /// <summary>
-    /// ObjectProperty: maskMeshes
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMesh maskMeshes_2
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMesh>(Ptr + 216); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 216); }
     }
-    /// <summary>
-    /// ObjectProperty: maskMeshes
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMesh maskMeshes_3
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMesh>(Ptr + 220); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 220); }
     }
-    /// <summary>
-    /// ObjectProperty: maskMeshes
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMesh maskMeshes_4
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMesh>(Ptr + 224); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 224); }
     }
-    /// <summary>
-    /// ObjectProperty: maskMeshes
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMesh maskMeshes_5
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMesh>(Ptr + 228); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 228); }
     }
-    /// <summary>
-    /// ObjectProperty: maskMeshes
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMesh maskMeshes_6
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMesh>(Ptr + 232); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 232); }
     }
-    /// <summary>
-    /// ObjectProperty: maskMeshes
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMesh maskMeshes_7
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMesh>(Ptr + 236); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 236); }
     }
-    /// <summary>
-    /// ObjectProperty: maskMeshes
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMesh maskMeshes_8
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMesh>(Ptr + 240); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 240); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PC
-    /// </summary>
     public unsafe BmSDK.BmGame.RPlayerController PC
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPlayerController>(Ptr + 244); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 244); }
     }
 
-    /// <summary>
-    /// ObjectProperty: BM
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnPlayerBmBase BM
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnPlayerBmBase>(Ptr + 248); }

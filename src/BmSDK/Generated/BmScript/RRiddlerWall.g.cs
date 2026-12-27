@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RRiddlerWall<br/>
-/// (size = 476)
-/// (flags = 8389138)
-/// </summary>
 public partial class RRiddlerWall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractInterface, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RRiddlerWall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -92,9 +81,6 @@ public partial class RRiddlerWall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_CheckForRevealing;
-    /// <summary>
-    /// Function: CheckForRevealing
-    /// </summary>
     public unsafe virtual void CheckForRevealing()
     {
         if (__fn_CheckForRevealing?.IsValid != true) __fn_CheckForRevealing = this.FindFunction("CheckForRevealing", true);
@@ -105,9 +91,6 @@ public partial class RRiddlerWall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_CanReachItem;
-    /// <summary>
-    /// Function: CanReachItem
-    /// </summary>
     public unsafe virtual bool CanReachItem(BmSDK.Engine.Pawn CheckingPawn)
     {
         if (__fn_CanReachItem?.IsValid != true) __fn_CanReachItem = this.FindFunction("CanReachItem", true);
@@ -119,9 +102,6 @@ public partial class RRiddlerWall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_OverridesRun;
-    /// <summary>
-    /// Function: OverridesRun
-    /// </summary>
     public unsafe virtual float OverridesRun(BmSDK.BmGame.RPlayerController PC)
     {
         if (__fn_OverridesRun?.IsValid != true) __fn_OverridesRun = this.FindFunction("OverridesRun", true);
@@ -133,9 +113,6 @@ public partial class RRiddlerWall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_UsesAttackButton;
-    /// <summary>
-    /// Function: UsesAttackButton
-    /// </summary>
     public unsafe virtual bool UsesAttackButton()
     {
         if (__fn_UsesAttackButton?.IsValid != true) __fn_UsesAttackButton = this.FindFunction("UsesAttackButton", true);
@@ -146,9 +123,6 @@ public partial class RRiddlerWall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_GetLocationOffset;
-    /// <summary>
-    /// Function: GetLocationOffset
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetLocationOffset()
     {
         if (__fn_GetLocationOffset?.IsValid != true) __fn_GetLocationOffset = this.FindFunction("GetLocationOffset", true);
@@ -159,9 +133,6 @@ public partial class RRiddlerWall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_CanUseInCinematicMode;
-    /// <summary>
-    /// Function: CanUseInCinematicMode
-    /// </summary>
     public unsafe virtual bool CanUseInCinematicMode()
     {
         if (__fn_CanUseInCinematicMode?.IsValid != true) __fn_CanUseInCinematicMode = this.FindFunction("CanUseInCinematicMode", true);
@@ -172,9 +143,6 @@ public partial class RRiddlerWall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_MustBeCrouched;
-    /// <summary>
-    /// Function: MustBeCrouched
-    /// </summary>
     public unsafe virtual bool MustBeCrouched()
     {
         if (__fn_MustBeCrouched?.IsValid != true) __fn_MustBeCrouched = this.FindFunction("MustBeCrouched", true);
@@ -185,9 +153,6 @@ public partial class RRiddlerWall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_IsCounterButton;
-    /// <summary>
-    /// Function: IsCounterButton
-    /// </summary>
     public unsafe virtual bool IsCounterButton()
     {
         if (__fn_IsCounterButton?.IsValid != true) __fn_IsCounterButton = this.FindFunction("IsCounterButton", true);
@@ -198,9 +163,6 @@ public partial class RRiddlerWall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_EitherButtonAllowed;
-    /// <summary>
-    /// Function: EitherButtonAllowed
-    /// </summary>
     public unsafe virtual bool EitherButtonAllowed()
     {
         if (__fn_EitherButtonAllowed?.IsValid != true) __fn_EitherButtonAllowed = this.FindFunction("EitherButtonAllowed", true);
@@ -211,9 +173,6 @@ public partial class RRiddlerWall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_IsActive;
-    /// <summary>
-    /// Function: IsActive
-    /// </summary>
     public unsafe virtual bool IsActive(BmSDK.BmGame.RPlayerController PC)
     {
         if (__fn_IsActive?.IsValid != true) __fn_IsActive = this.FindFunction("IsActive", true);
@@ -225,9 +184,6 @@ public partial class RRiddlerWall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_GetPriority;
-    /// <summary>
-    /// Function: GetPriority
-    /// </summary>
     public unsafe virtual float GetPriority()
     {
         if (__fn_GetPriority?.IsValid != true) __fn_GetPriority = this.FindFunction("GetPriority", true);
@@ -238,9 +194,6 @@ public partial class RRiddlerWall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_GetFOVDegrees;
-    /// <summary>
-    /// Function: GetFOVDegrees
-    /// </summary>
     public unsafe virtual float GetFOVDegrees()
     {
         if (__fn_GetFOVDegrees?.IsValid != true) __fn_GetFOVDegrees = this.FindFunction("GetFOVDegrees", true);
@@ -251,9 +204,6 @@ public partial class RRiddlerWall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_GetHeightRange;
-    /// <summary>
-    /// Function: GetHeightRange
-    /// </summary>
     public unsafe virtual float GetHeightRange()
     {
         if (__fn_GetHeightRange?.IsValid != true) __fn_GetHeightRange = this.FindFunction("GetHeightRange", true);
@@ -264,9 +214,6 @@ public partial class RRiddlerWall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_GetRange;
-    /// <summary>
-    /// Function: GetRange
-    /// </summary>
     public unsafe virtual float GetRange()
     {
         if (__fn_GetRange?.IsValid != true) __fn_GetRange = this.FindFunction("GetRange", true);
@@ -277,9 +224,6 @@ public partial class RRiddlerWall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_GetPrompt;
-    /// <summary>
-    /// Function: GetPrompt
-    /// </summary>
     public unsafe virtual BmSDK.FString GetPrompt(BmSDK.Engine.PlayerController PC)
     {
         if (__fn_GetPrompt?.IsValid != true) __fn_GetPrompt = this.FindFunction("GetPrompt", true);
@@ -291,9 +235,6 @@ public partial class RRiddlerWall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_GetCombatLockType;
-    /// <summary>
-    /// Function: GetCombatLockType
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RGameInfo.ECombatLockType GetCombatLockType(BmSDK.BmGame.RPlayerController PC)
     {
         if (__fn_GetCombatLockType?.IsValid != true) __fn_GetCombatLockType = this.FindFunction("GetCombatLockType", true);
@@ -305,9 +246,6 @@ public partial class RRiddlerWall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_IsButtonPrompt;
-    /// <summary>
-    /// Function: IsButtonPrompt
-    /// </summary>
     public unsafe virtual bool IsButtonPrompt()
     {
         if (__fn_IsButtonPrompt?.IsValid != true) __fn_IsButtonPrompt = this.FindFunction("IsButtonPrompt", true);
@@ -318,9 +256,6 @@ public partial class RRiddlerWall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_DisableInvisibleForHelicopters;
-    /// <summary>
-    /// Function: DisableInvisibleForHelicopters
-    /// </summary>
     public unsafe virtual void DisableInvisibleForHelicopters()
     {
         if (__fn_DisableInvisibleForHelicopters?.IsValid != true) __fn_DisableInvisibleForHelicopters = this.FindFunction("DisableInvisibleForHelicopters", true);
@@ -331,9 +266,6 @@ public partial class RRiddlerWall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_SecondBreak;
-    /// <summary>
-    /// Function: SecondBreak
-    /// </summary>
     public unsafe virtual void SecondBreak()
     {
         if (__fn_SecondBreak?.IsValid != true) __fn_SecondBreak = this.FindFunction("SecondBreak", true);
@@ -344,9 +276,6 @@ public partial class RRiddlerWall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_GetUpperPrompt;
-    /// <summary>
-    /// Function: GetUpperPrompt
-    /// </summary>
     public unsafe virtual BmSDK.FString GetUpperPrompt()
     {
         if (__fn_GetUpperPrompt?.IsValid != true) __fn_GetUpperPrompt = this.FindFunction("GetUpperPrompt", true);
@@ -357,9 +286,6 @@ public partial class RRiddlerWall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_FirstBreak;
-    /// <summary>
-    /// Function: FirstBreak
-    /// </summary>
     public unsafe virtual void FirstBreak()
     {
         if (__fn_FirstBreak?.IsValid != true) __fn_FirstBreak = this.FindFunction("FirstBreak", true);
@@ -370,9 +296,6 @@ public partial class RRiddlerWall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_SetBrokenWallCollision;
-    /// <summary>
-    /// Function: SetBrokenWallCollision
-    /// </summary>
     public unsafe virtual void SetBrokenWallCollision()
     {
         if (__fn_SetBrokenWallCollision?.IsValid != true) __fn_SetBrokenWallCollision = this.FindFunction("SetBrokenWallCollision", true);
@@ -383,9 +306,6 @@ public partial class RRiddlerWall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_Interact;
-    /// <summary>
-    /// Function: Interact
-    /// </summary>
     public unsafe virtual void Interact(BmSDK.BmGame.RPlayerController PC)
     {
         if (__fn_Interact?.IsValid != true) __fn_Interact = this.FindFunction("Interact", true);
@@ -397,9 +317,6 @@ public partial class RRiddlerWall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
     }
 
     private static BmSDK.Function __fn_ShouldReveal;
-    /// <summary>
-    /// Function: ShouldReveal
-    /// </summary>
     public unsafe virtual bool ShouldReveal()
     {
         if (__fn_ShouldReveal?.IsValid != true) __fn_ShouldReveal = this.FindFunction("ShouldReveal", true);
@@ -409,81 +326,54 @@ public partial class RRiddlerWall : BmSDK.Engine.Actor, BmSDK.BmGame.RInteractIn
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// NameProperty: ConditionalFlag
-    /// </summary>
     public unsafe BmSDK.FName ConditionalFlag
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// ComponentProperty: Mesh
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMeshComponent Mesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMeshComponent>(Ptr + 436); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 436); }
     }
 
-    /// <summary>
-    /// ComponentProperty: BrokenWallCollision
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent BrokenWallCollision
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMeshComponent>(Ptr + 440); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 440); }
     }
 
-    /// <summary>
-    /// ObjectProperty: WallMaterial
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInstanceConstant WallMaterial
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInstanceConstant>(Ptr + 444); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 444); }
     }
 
-    /// <summary>
-    /// StrProperty: ConditionalFlagAsString
-    /// </summary>
     public unsafe BmSDK.FString ConditionalFlagAsString
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 448); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 448); }
     }
 
-    /// <summary>
-    /// BoolProperty: bShouldReveal
-    /// </summary>
     public unsafe bool bShouldReveal
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 460) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 460); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 460); }
     }
 
-    /// <summary>
-    /// BoolProperty: bBroken
-    /// </summary>
     public unsafe bool bBroken
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 460) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 460); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 460); }
     }
 
-    /// <summary>
-    /// BoolProperty: ShowClearTheAreaText
-    /// </summary>
     public unsafe bool ShowClearTheAreaText
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 460) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 460); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 460); }
     }
 
-    /// <summary>
-    /// StrProperty: ClearTheAreaText
-    /// </summary>
     public unsafe BmSDK.FString ClearTheAreaText
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 464); }

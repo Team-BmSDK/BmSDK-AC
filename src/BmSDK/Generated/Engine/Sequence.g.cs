@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: Sequence<br/>
-/// (size = 272)
-/// (flags = 134217874)
+/// Container object for all sequence objects, also responsible for execution of objects. Can contain nested Sequence objects as well.
 /// </summary>
 public partial class Sequence : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
 {
@@ -80,7 +75,7 @@ public partial class Sequence : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
 
     private static BmSDK.FName __name_Reset;
     /// <summary>
-    /// Function: Reset
+    /// Reset() - reset to initial state - used when restarting level without reloading
     /// </summary>
     public unsafe override void Reset()
     {
@@ -93,7 +88,7 @@ public partial class Sequence : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_FindSeqObjectsByClass;
     /// <summary>
-    /// Function: FindSeqObjectsByClass
+    /// Fills supplied array with all sequence objects of the specified type.
     /// </summary>
     public unsafe virtual void FindSeqObjectsByClass(BmSDK.Class DesiredClass, bool bRecursive, out BmSDK.TArray<BmSDK.Engine.SequenceObject> OutputObjects)
     {
@@ -115,50 +110,35 @@ public partial class Sequence : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FQueuedActivationInfo
+    /// Matches the SequenceEvent::ActivateEvent parms, for storing multiple activations per frame
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 28)]
     public partial record struct FQueuedActivationInfo
     {
-        /// <summary>
-        /// ObjectProperty: ActivatedEvent
-        /// </summary>
         public unsafe BmSDK.Engine.SequenceEvent ActivatedEvent
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SequenceEvent>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: InOriginator
-        /// </summary>
         public unsafe BmSDK.Engine.Actor InOriginator
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: InInstigator
-        /// </summary>
         public unsafe BmSDK.Engine.Actor InInstigator
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// ArrayProperty: ActivateIndices
-        /// </summary>
         public unsafe BmSDK.TArray<int> ActivateIndices
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bPushTop
-        /// </summary>
         public unsafe bool bPushTop
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 24) & 1) != 0; }; }
@@ -167,13 +147,13 @@ public partial class Sequence : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FActivateOp
+    /// Used to save an op to activate and the impulse index.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FActivateOp
     {
         /// <summary>
-        /// ObjectProperty: ActivatorOp
+        /// the sequecne op that last activated the sequence op referenced by 'Op'
         /// </summary>
         public unsafe BmSDK.Engine.SequenceOp ActivatorOp
         {
@@ -182,7 +162,7 @@ public partial class Sequence : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ObjectProperty: Op
+        /// Op pending activation
         /// </summary>
         public unsafe BmSDK.Engine.SequenceOp Op
         {
@@ -191,7 +171,7 @@ public partial class Sequence : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: InputIdx
+        /// Input link idx to activate on Op
         /// </summary>
         public unsafe int InputIdx
         {
@@ -200,7 +180,7 @@ public partial class Sequence : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: RemainingDelay
+        /// Remaining delay (for use with DelayedActivatedOps)
         /// </summary>
         public unsafe float RemainingDelay
         {
@@ -210,7 +190,7 @@ public partial class Sequence : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: LogFile
+    /// Dedicated file log for tracking all script execution
     /// </summary>
     public unsafe System.IntPtr LogFile
     {
@@ -219,7 +199,7 @@ public partial class Sequence : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: SequenceObjects
+    /// List of all scripting objects contained in this sequence
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.SequenceObject> SequenceObjects
     {
@@ -228,7 +208,7 @@ public partial class Sequence : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: ActiveSequenceOps
+    /// List of all currently active sequence objects (events, latent actions, etc)
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.SequenceOp> ActiveSequenceOps
     {
@@ -237,7 +217,8 @@ public partial class Sequence : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: NestedSequences
+    /// List of any nested sequences, to recursively execute in UpdateOp
+    /// <br/>Do not rely on this in the editor - it is really built and accuracte only when play begins.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Sequence> NestedSequences
     {
@@ -246,7 +227,7 @@ public partial class Sequence : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: UnregisteredEvents
+    /// List of events that failed to register on first pass
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.SequenceEvent> UnregisteredEvents
     {
@@ -255,7 +236,7 @@ public partial class Sequence : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: DelayedActivatedOps
+    /// List of impulses that are currently delayed
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Sequence.FActivateOp> DelayedActivatedOps
     {
@@ -264,7 +245,7 @@ public partial class Sequence : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bEnabled
+    /// Is this sequence currently enabled?
     /// </summary>
     public unsafe bool bEnabled
     {
@@ -272,9 +253,6 @@ public partial class Sequence : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 244); }
     }
 
-    /// <summary>
-    /// ArrayProperty: QueuedActivations
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Sequence.FQueuedActivationInfo> QueuedActivations
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.Sequence.FQueuedActivationInfo>>(Ptr + 248); }
@@ -282,7 +260,7 @@ public partial class Sequence : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: DefaultViewX
+    /// Default position of origin when opening this sequence in Kismet.
     /// </summary>
     public unsafe int DefaultViewX
     {
@@ -290,18 +268,12 @@ public partial class Sequence : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 260); }
     }
 
-    /// <summary>
-    /// IntProperty: DefaultViewY
-    /// </summary>
     public unsafe int DefaultViewY
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 264); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 264); }
     }
 
-    /// <summary>
-    /// FloatProperty: DefaultViewZoom
-    /// </summary>
     public unsafe float DefaultViewZoom
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 268); }

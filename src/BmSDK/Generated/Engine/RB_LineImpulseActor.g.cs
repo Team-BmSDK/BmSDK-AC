@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: RB_LineImpulseActor<br/>
-/// (size = 445)
-/// (flags = 142606994)
-/// </summary>
 public partial class RB_LineImpulseActor : BmSDK.Engine.RigidBodyBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RB_LineImpulseActor : BmSDK.Engine.RigidBodyBase, BmSDK.IGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ReplicatedEvent;
-    /// <summary>
-    /// Function: ReplicatedEvent
-    /// </summary>
     public unsafe override void ReplicatedEvent(BmSDK.FName VarName)
     {
         if (__name_ReplicatedEvent.Index == 0) __name_ReplicatedEvent = new("ReplicatedEvent");
@@ -94,7 +83,7 @@ public partial class RB_LineImpulseActor : BmSDK.Engine.RigidBodyBase, BmSDK.IGa
 
     private static BmSDK.Function __fn_OnToggle;
     /// <summary>
-    /// Function: OnToggle
+    /// Handling Toggle event from Kismet.
     /// </summary>
     public unsafe virtual void OnToggle(BmSDK.Engine.SeqAct_Toggle inAction)
     {
@@ -108,7 +97,7 @@ public partial class RB_LineImpulseActor : BmSDK.Engine.RigidBodyBase, BmSDK.IGa
 
     private static BmSDK.Function __fn_FireLineImpulse;
     /// <summary>
-    /// Function: FireLineImpulse
+    /// Do the line check and apply impulse now.
     /// </summary>
     public unsafe virtual void FireLineImpulse()
     {
@@ -127,7 +116,7 @@ public partial class RB_LineImpulseActor : BmSDK.Engine.RigidBodyBase, BmSDK.IGa
     }
 
     /// <summary>
-    /// FloatProperty: ImpulseStrength
+    /// Strength of impulse to apply to actors hit by the line check.
     /// </summary>
     public unsafe float ImpulseStrength
     {
@@ -136,7 +125,7 @@ public partial class RB_LineImpulseActor : BmSDK.Engine.RigidBodyBase, BmSDK.IGa
     }
 
     /// <summary>
-    /// FloatProperty: ImpulseRange
+    /// Length of line to check along.
     /// </summary>
     public unsafe float ImpulseRange
     {
@@ -145,7 +134,7 @@ public partial class RB_LineImpulseActor : BmSDK.Engine.RigidBodyBase, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bVelChange
+    /// If true, the Strength is taken as a change in velocity instead of an impulse (ie. mass will have no affect).
     /// </summary>
     public unsafe bool bVelChange
     {
@@ -154,7 +143,7 @@ public partial class RB_LineImpulseActor : BmSDK.Engine.RigidBodyBase, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bStopAtFirstHit
+    /// If an impulse should only be applied to the first thing the line hits, or all things in the lines path.
     /// </summary>
     public unsafe bool bStopAtFirstHit
     {
@@ -163,7 +152,7 @@ public partial class RB_LineImpulseActor : BmSDK.Engine.RigidBodyBase, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bCauseFracture
+    /// If true, will cause FracturedStaticMeshActor fragment hit by ray to break.
     /// </summary>
     public unsafe bool bCauseFracture
     {
@@ -171,18 +160,12 @@ public partial class RB_LineImpulseActor : BmSDK.Engine.RigidBodyBase, BmSDK.IGa
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 436); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 436); }
     }
 
-    /// <summary>
-    /// ComponentProperty: Arrow
-    /// </summary>
     public unsafe BmSDK.Engine.ArrowComponent Arrow
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ArrowComponent>(Ptr + 440); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 440); }
     }
 
-    /// <summary>
-    /// ByteProperty: ImpulseCount
-    /// </summary>
     public unsafe byte ImpulseCount
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 444); }

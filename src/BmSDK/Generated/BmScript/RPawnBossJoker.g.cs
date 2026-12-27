@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RPawnBossJoker<br/>
-/// (size = 3604)
-/// (flags = 10486326)
-/// </summary>
 public partial class RPawnBossJoker : BmSDK.BmGame.RPawnVillain, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPawnBossJoker : BmSDK.BmGame.RPawnVillain, BmSDK.IGameObje
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ShouldMagBlastLockOn;
-    /// <summary>
-    /// Function: ShouldMagBlastLockOn
-    /// </summary>
     public unsafe override bool ShouldMagBlastLockOn()
     {
         if (__name_ShouldMagBlastLockOn.Index == 0) __name_ShouldMagBlastLockOn = new("ShouldMagBlastLockOn");
@@ -92,9 +81,6 @@ public partial class RPawnBossJoker : BmSDK.BmGame.RPawnVillain, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_CreateBasicWeaponConfig;
-    /// <summary>
-    /// Function: CreateBasicWeaponConfig
-    /// </summary>
     public unsafe override BmSDK.BmGame.RWeaponConfig CreateBasicWeaponConfig(BmSDK.GameObject NewOwner, BmSDK.TArray<BmSDK.Engine.AnimSet> AnimSets, BmSDK.Engine.AnimSet TurnAnimSet = default)
     {
         if (__name_CreateBasicWeaponConfig.Index == 0) __name_CreateBasicWeaponConfig = new("CreateBasicWeaponConfig");
@@ -108,9 +94,6 @@ public partial class RPawnBossJoker : BmSDK.BmGame.RPawnVillain, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_StartBomb;
-    /// <summary>
-    /// Function: StartBomb
-    /// </summary>
     public unsafe virtual void StartBomb()
     {
         if (__fn_StartBomb?.IsValid != true) __fn_StartBomb = this.FindFunction("StartBomb", true);
@@ -121,9 +104,6 @@ public partial class RPawnBossJoker : BmSDK.BmGame.RPawnVillain, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_BatmanAimingAtMe;
-    /// <summary>
-    /// Function: BatmanAimingAtMe
-    /// </summary>
     public unsafe virtual bool BatmanAimingAtMe()
     {
         if (__name_BatmanAimingAtMe.Index == 0) __name_BatmanAimingAtMe = new("BatmanAimingAtMe");
@@ -134,9 +114,6 @@ public partial class RPawnBossJoker : BmSDK.BmGame.RPawnVillain, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_AllowAttackerTracking;
-    /// <summary>
-    /// Function: AllowAttackerTracking
-    /// </summary>
     public unsafe override bool AllowAttackerTracking()
     {
         if (__name_AllowAttackerTracking.Index == 0) __name_AllowAttackerTracking = new("AllowAttackerTracking");
@@ -147,9 +124,6 @@ public partial class RPawnBossJoker : BmSDK.BmGame.RPawnVillain, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_DamagedBy;
-    /// <summary>
-    /// Function: DamagedBy
-    /// </summary>
     public unsafe override BmSDK.BmGame.RPawnCombat.DamageResult DamagedBy(BmSDK.BmGame.RPawnCombat.FDamageInfo DmgInfo)
     {
         if (__name_DamagedBy.Index == 0) __name_DamagedBy = new("DamagedBy");
@@ -161,9 +135,6 @@ public partial class RPawnBossJoker : BmSDK.BmGame.RPawnVillain, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_IsAwareOfPlayer;
-    /// <summary>
-    /// Function: IsAwareOfPlayer
-    /// </summary>
     public unsafe override bool IsAwareOfPlayer(BmSDK.BmGame.RPawnPlayer PlayerPawn, BmSDK.Class dmgType = default)
     {
         if (__name_IsAwareOfPlayer.Index == 0) __name_IsAwareOfPlayer = new("IsAwareOfPlayer");
@@ -176,9 +147,6 @@ public partial class RPawnBossJoker : BmSDK.BmGame.RPawnVillain, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_GetDodgeClass;
-    /// <summary>
-    /// Function: GetDodgeClass
-    /// </summary>
     public unsafe override BmSDK.Class GetDodgeClass()
     {
         if (__name_GetDodgeClass.Index == 0) __name_GetDodgeClass = new("GetDodgeClass");
@@ -189,9 +157,6 @@ public partial class RPawnBossJoker : BmSDK.BmGame.RPawnVillain, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_BossCanTakeGooHit;
-    /// <summary>
-    /// Function: BossCanTakeGooHit
-    /// </summary>
     public unsafe override bool BossCanTakeGooHit()
     {
         if (__name_BossCanTakeGooHit.Index == 0) __name_BossCanTakeGooHit = new("BossCanTakeGooHit");
@@ -202,9 +167,6 @@ public partial class RPawnBossJoker : BmSDK.BmGame.RPawnVillain, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_CanBeGlideKicked;
-    /// <summary>
-    /// Function: CanBeGlideKicked
-    /// </summary>
     public unsafe override bool CanBeGlideKicked()
     {
         if (__name_CanBeGlideKicked.Index == 0) __name_CanBeGlideKicked = new("CanBeGlideKicked");
@@ -215,9 +177,6 @@ public partial class RPawnBossJoker : BmSDK.BmGame.RPawnVillain, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_IsVulnerableToTakedown;
-    /// <summary>
-    /// Function: IsVulnerableToTakedown
-    /// </summary>
     public unsafe override bool IsVulnerableToTakedown(BmSDK.FString takedown)
     {
         if (__name_IsVulnerableToTakedown.Index == 0) __name_IsVulnerableToTakedown = new("IsVulnerableToTakedown");
@@ -229,9 +188,6 @@ public partial class RPawnBossJoker : BmSDK.BmGame.RPawnVillain, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_IsBoss;
-    /// <summary>
-    /// Function: IsBoss
-    /// </summary>
     public unsafe override bool IsBoss()
     {
         if (__name_IsBoss.Index == 0) __name_IsBoss = new("IsBoss");
@@ -242,9 +198,6 @@ public partial class RPawnBossJoker : BmSDK.BmGame.RPawnVillain, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -255,9 +208,6 @@ public partial class RPawnBossJoker : BmSDK.BmGame.RPawnVillain, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_SetHealth;
-    /// <summary>
-    /// Function: SetHealth
-    /// </summary>
     public unsafe override void SetHealth()
     {
         if (__name_SetHealth.Index == 0) __name_SetHealth = new("SetHealth");
@@ -268,9 +218,6 @@ public partial class RPawnBossJoker : BmSDK.BmGame.RPawnVillain, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_GenericUpdates;
-    /// <summary>
-    /// Function: GenericUpdates
-    /// </summary>
     public unsafe virtual void GenericUpdates(float UpdateTime)
     {
         if (__name_GenericUpdates.Index == 0) __name_GenericUpdates = new("GenericUpdates");
@@ -282,9 +229,6 @@ public partial class RPawnBossJoker : BmSDK.BmGame.RPawnVillain, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float UpdateTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -295,57 +239,36 @@ public partial class RPawnBossJoker : BmSDK.BmGame.RPawnVillain, BmSDK.IGameObje
         return;
     }
 
-    /// <summary>
-    /// IntProperty: DifficultyLevel
-    /// </summary>
     public unsafe int DifficultyLevel
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3560); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3560); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeBetweenTeeth
-    /// </summary>
     public unsafe float TimeBetweenTeeth
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 3564); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3564); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeSinceLastTeeth
-    /// </summary>
     public unsafe float TimeSinceLastTeeth
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 3568); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3568); }
     }
 
-    /// <summary>
-    /// StructProperty: StartLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 StartLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 3572);
 
-    /// <summary>
-    /// StructProperty: StartRotation
-    /// </summary>
     public unsafe ref BmSDK.Rotator StartRotation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 3584);
 
-    /// <summary>
-    /// BoolProperty: bInTransOut
-    /// </summary>
     public unsafe bool bInTransOut
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3596) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3596); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 3596); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Clayface
-    /// </summary>
     public unsafe BmSDK.BmScript.RPawnBossClayface Clayface
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RPawnBossClayface>(Ptr + 3600); }

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: StringsTag<br/>
-/// (size = 52)
-/// (flags = 134217874)
+/// Translates tags of the form &lt;Strings:Blah.Foo.Bar/&gt; via the localization system.
 /// </summary>
 public partial class StringsTag : BmSDK.Engine.TranslatorTag, BmSDK.IGameObject
 {

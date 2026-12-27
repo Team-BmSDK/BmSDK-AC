@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RStealthTakeDownStage_GrabFromCrouch2<br/>
-/// (size = 1060)
-/// (flags = 8388626)
-/// </summary>
 public partial class RStealthTakeDownStage_GrabFromCrouch2 : BmSDK.BmGame.RStealthTakedownStageQuickBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RStealthTakeDownStage_GrabFromCrouch2 : BmSDK.BmGame.RSteal
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_CantGrappleOutOfTakedown;
-    /// <summary>
-    /// Function: CantGrappleOutOfTakedown
-    /// </summary>
     public unsafe virtual void CantGrappleOutOfTakedown()
     {
         if (__fn_CantGrappleOutOfTakedown?.IsValid != true) __fn_CantGrappleOutOfTakedown = this.FindFunction("CantGrappleOutOfTakedown", true);
@@ -92,9 +81,6 @@ public partial class RStealthTakeDownStage_GrabFromCrouch2 : BmSDK.BmGame.RSteal
     }
 
     private static BmSDK.FName __name_CanGrappleOutOfTakedown;
-    /// <summary>
-    /// Function: CanGrappleOutOfTakedown
-    /// </summary>
     public unsafe virtual void CanGrappleOutOfTakedown()
     {
         if (__name_CanGrappleOutOfTakedown.Index == 0) __name_CanGrappleOutOfTakedown = new("CanGrappleOutOfTakedown");
@@ -105,9 +91,6 @@ public partial class RStealthTakeDownStage_GrabFromCrouch2 : BmSDK.BmGame.RSteal
     }
 
     private static BmSDK.FName __name_FinishAttackVictim;
-    /// <summary>
-    /// Function: FinishAttackVictim
-    /// </summary>
     public unsafe override bool FinishAttackVictim()
     {
         if (__name_FinishAttackVictim.Index == 0) __name_FinishAttackVictim = new("FinishAttackVictim");
@@ -118,9 +101,6 @@ public partial class RStealthTakeDownStage_GrabFromCrouch2 : BmSDK.BmGame.RSteal
     }
 
     private static BmSDK.FName __name_CanAimGrapple;
-    /// <summary>
-    /// Function: CanAimGrapple
-    /// </summary>
     public unsafe override bool CanAimGrapple()
     {
         if (__name_CanAimGrapple.Index == 0) __name_CanAimGrapple = new("CanAimGrapple");
@@ -131,9 +111,6 @@ public partial class RStealthTakeDownStage_GrabFromCrouch2 : BmSDK.BmGame.RSteal
     }
 
     private static BmSDK.FName __name_End;
-    /// <summary>
-    /// Function: End
-    /// </summary>
     public unsafe override void End(bool bLastStage = default)
     {
         if (__name_End.Index == 0) __name_End = new("End");
@@ -145,9 +122,6 @@ public partial class RStealthTakeDownStage_GrabFromCrouch2 : BmSDK.BmGame.RSteal
     }
 
     private static BmSDK.FName __name_Begin;
-    /// <summary>
-    /// Function: Begin
-    /// </summary>
     public unsafe override void Begin()
     {
         if (__name_Begin.Index == 0) __name_Begin = new("Begin");
@@ -158,9 +132,6 @@ public partial class RStealthTakeDownStage_GrabFromCrouch2 : BmSDK.BmGame.RSteal
     }
 
     private static BmSDK.FName __name_GetReferencePosition;
-    /// <summary>
-    /// Function: GetReferencePosition
-    /// </summary>
     public unsafe override void GetReferencePosition(out System.Numerics.Vector3 ReferencePosition, out BmSDK.Rotator ReferenceRotation)
     {
         if (__name_GetReferencePosition.Index == 0) __name_GetReferencePosition = new("GetReferencePosition");
@@ -173,9 +144,6 @@ public partial class RStealthTakeDownStage_GrabFromCrouch2 : BmSDK.BmGame.RSteal
     }
 
     private static BmSDK.FName __name_OverrideChosenAnim;
-    /// <summary>
-    /// Function: OverrideChosenAnim
-    /// </summary>
     public unsafe override void OverrideChosenAnim(out int Anim)
     {
         if (__name_OverrideChosenAnim.Index == 0) __name_OverrideChosenAnim = new("OverrideChosenAnim");
@@ -186,18 +154,12 @@ public partial class RStealthTakeDownStage_GrabFromCrouch2 : BmSDK.BmGame.RSteal
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bCanGrappleOutOfTakedown
-    /// </summary>
     public unsafe bool bCanGrappleOutOfTakedown
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1056) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1056); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1056); }
     }
 
-    /// <summary>
-    /// BoolProperty: bGrateGrab
-    /// </summary>
     public unsafe bool bGrateGrab
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1056) & 2) != 0; }

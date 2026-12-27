@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: FaceFXAsset<br/>
-/// (size = 144)
-/// (flags = 134217874)
-/// </summary>
 public partial class FaceFXAsset : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class FaceFXAsset : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ObjectProperty: DefaultSkelMesh
+    /// Default skeletal mesh to use when previewing this FaceFXAsset etc. Is the one that was used as the basis for creating this Asset.
     /// </summary>
     public unsafe BmSDK.Engine.SkeletalMesh DefaultSkelMesh
     {
@@ -88,7 +80,7 @@ public partial class FaceFXAsset : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: FaceFXActor
+    /// Internal use. FaceFX representation of this asset.
     /// </summary>
     public unsafe System.IntPtr FaceFXActor
     {
@@ -97,7 +89,7 @@ public partial class FaceFXAsset : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: RawFaceFXActorBytes
+    /// Internal use. Raw bytes of the FaceFX Actor for this asset. This only stays loaded in the editor.
     /// </summary>
     public unsafe BmSDK.TArray<byte> RawFaceFXActorBytes
     {
@@ -106,7 +98,7 @@ public partial class FaceFXAsset : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: RawFaceFXSessionBytes
+    /// Internal use. Raw bytes of the FaceFX Studio session for this asset. This only stays loaded in the editor.
     /// </summary>
     public unsafe BmSDK.TArray<byte> RawFaceFXSessionBytes
     {
@@ -115,7 +107,7 @@ public partial class FaceFXAsset : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: PreviewMorphSets
+    /// MorphTargetSets used when previewing this FaceFXAsset in FaceFX Studio. Note that these are only valid in the editor.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.MorphTargetSet> PreviewMorphSets
     {
@@ -124,7 +116,8 @@ public partial class FaceFXAsset : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: MountedFaceFXAnimSets
+    /// Array of currently mounted FaceFXAnimSets.
+    /// <br/>We only track this if GIsEditor!
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.FaceFXAnimSet> MountedFaceFXAnimSets
     {
@@ -132,9 +125,6 @@ public partial class FaceFXAsset : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 88); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ReferencedDialogueCues
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.RDialogueEvent> ReferencedDialogueCues
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.RDialogueEvent>>(Ptr + 100); }
@@ -142,7 +132,7 @@ public partial class FaceFXAsset : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: NumLoadErrors
+    /// Internal use. The number of errors generated during load.
     /// </summary>
     public unsafe int NumLoadErrors
     {
@@ -150,36 +140,24 @@ public partial class FaceFXAsset : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 112); }
     }
 
-    /// <summary>
-    /// BoolProperty: RequiresRefBoneClientIndexCleanup
-    /// </summary>
     public unsafe bool RequiresRefBoneClientIndexCleanup
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 116) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 116); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 116); }
     }
 
-    /// <summary>
-    /// BoolProperty: RequiresMirrorTableUpdate
-    /// </summary>
     public unsafe bool RequiresMirrorTableUpdate
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 116) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 116); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 116); }
     }
 
-    /// <summary>
-    /// ArrayProperty: MirrorSwapTable
-    /// </summary>
     public unsafe BmSDK.TArray<int> MirrorSwapTable
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 120); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 120); }
     }
 
-    /// <summary>
-    /// ArrayProperty: MirrorFlipTable
-    /// </summary>
     public unsafe BmSDK.TArray<float> MirrorFlipTable
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<float>>(Ptr + 132); }

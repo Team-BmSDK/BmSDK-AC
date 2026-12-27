@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RBMPathNode_VariablePositionTraverseProxy<br/>
-/// (size = 680)
-/// (flags = 142606995)
-/// </summary>
 public partial class RBMPathNode_VariablePositionTraverseProxy : BmSDK.BmGame.RBMPathNode_SpecialMove, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RBMPathNode_VariablePositionTraverseProxy : BmSDK.BmGame.RB
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_UnlockSlot;
-    /// <summary>
-    /// Function: UnlockSlot
-    /// </summary>
     public unsafe override void UnlockSlot(BmSDK.BmGame.RPawn User)
     {
         if (__name_UnlockSlot.Index == 0) __name_UnlockSlot = new("UnlockSlot");
@@ -88,9 +77,6 @@ public partial class RBMPathNode_VariablePositionTraverseProxy : BmSDK.BmGame.RB
     }
 
     private static BmSDK.FName __name_GetDynamicMoveSlotFor;
-    /// <summary>
-    /// Function: GetDynamicMoveSlotFor
-    /// </summary>
     public unsafe override bool GetDynamicMoveSlotFor(BmSDK.BmGame.RPawn User, System.Numerics.Vector3 DestPoint, out System.Numerics.Vector3 SlotLocation)
     {
         if (__name_GetDynamicMoveSlotFor.Index == 0) __name_GetDynamicMoveSlotFor = new("GetDynamicMoveSlotFor");
@@ -104,9 +90,6 @@ public partial class RBMPathNode_VariablePositionTraverseProxy : BmSDK.BmGame.RB
     }
 
     private static BmSDK.Function __fn_GetIntersectionPoint;
-    /// <summary>
-    /// Function: GetIntersectionPoint
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetIntersectionPoint(System.Numerics.Vector3 PawnLoc, System.Numerics.Vector3 DestLoc)
     {
         if (__fn_GetIntersectionPoint?.IsValid != true) __fn_GetIntersectionPoint = this.FindFunction("GetIntersectionPoint", true);
@@ -125,9 +108,6 @@ public partial class RBMPathNode_VariablePositionTraverseProxy : BmSDK.BmGame.RB
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 24);
     }
 
-    /// <summary>
-    /// ObjectProperty: FenceJumpNode
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMPathNode_VariablePositionTraverse FenceJumpNode
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMPathNode_VariablePositionTraverse>(Ptr + 676); }

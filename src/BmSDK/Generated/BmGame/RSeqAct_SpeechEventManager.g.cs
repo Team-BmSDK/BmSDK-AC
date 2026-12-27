@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqAct_SpeechEventManager<br/>
-/// (size = 380)
-/// (flags = 142614674)
-/// </summary>
 public partial class RSeqAct_SpeechEventManager : BmSDK.BmGame.RSeqAct_SpeechEventManagerBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_SpeechEventManager : BmSDK.BmGame.RSeqAct_SpeechEve
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RSeqAct_SpeechEventManager : BmSDK.BmGame.RSeqAct_SpeechEve
     }
 
     private static BmSDK.FName __name_Update;
-    /// <summary>
-    /// Function: Update
-    /// </summary>
     public unsafe override bool Update(float DeltaTime)
     {
         if (__name_Update.Index == 0) __name_Update = new("Update");
@@ -106,9 +92,6 @@ public partial class RSeqAct_SpeechEventManager : BmSDK.BmGame.RSeqAct_SpeechEve
     }
 
     private static BmSDK.Function __fn_CheckPlayerClose;
-    /// <summary>
-    /// Function: CheckPlayerClose
-    /// </summary>
     public unsafe virtual void CheckPlayerClose(float DeltaTime)
     {
         if (__fn_CheckPlayerClose?.IsValid != true) __fn_CheckPlayerClose = this.FindFunction("CheckPlayerClose", true);
@@ -120,9 +103,6 @@ public partial class RSeqAct_SpeechEventManager : BmSDK.BmGame.RSeqAct_SpeechEve
     }
 
     private static BmSDK.Function __fn_QueuePlayerCloseLines;
-    /// <summary>
-    /// Function: QueuePlayerCloseLines
-    /// </summary>
     public unsafe virtual void QueuePlayerCloseLines(BmSDK.BmGame.RPlayerController PC)
     {
         if (__fn_QueuePlayerCloseLines?.IsValid != true) __fn_QueuePlayerCloseLines = this.FindFunction("QueuePlayerCloseLines", true);
@@ -134,9 +114,6 @@ public partial class RSeqAct_SpeechEventManager : BmSDK.BmGame.RSeqAct_SpeechEve
     }
 
     private static BmSDK.FName __name_InputActivated;
-    /// <summary>
-    /// Function: InputActivated
-    /// </summary>
     public unsafe override void InputActivated(int InputID)
     {
         if (__name_InputActivated.Index == 0) __name_InputActivated = new("InputActivated");
@@ -147,48 +124,30 @@ public partial class RSeqAct_SpeechEventManager : BmSDK.BmGame.RSeqAct_SpeechEve
         return;
     }
 
-    /// <summary>
-    /// ArrayProperty: SpeechEvents
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RSeqAct_SpeechEventManagerBase.FSpeechEvent> SpeechEvents
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RSeqAct_SpeechEventManagerBase.FSpeechEvent>>(Ptr + 284); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 284); }
     }
 
-    /// <summary>
-    /// StructProperty: SpeechEventPlayerClose
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RSeqAct_SpeechEventManagerBase.FSpeechEvent SpeechEventPlayerClose
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RSeqAct_SpeechEventManagerBase.FSpeechEvent>(Ptr + 296);
 
-    /// <summary>
-    /// StructProperty: SpeechEventPlayerBlocking
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RSeqAct_SpeechEventManagerBase.FSpeechEvent SpeechEventPlayerBlocking
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RSeqAct_SpeechEventManagerBase.FSpeechEvent>(Ptr + 332);
 
-    /// <summary>
-    /// BoolProperty: bPlayerAlreadyClose
-    /// </summary>
     public unsafe bool bPlayerAlreadyClose
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 368) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 368); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 368); }
     }
 
-    /// <summary>
-    /// FloatProperty: PlayerCloseTime
-    /// </summary>
     public unsafe float PlayerCloseTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 372); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 372); }
     }
 
-    /// <summary>
-    /// FloatProperty: PlayerCloseDelay
-    /// </summary>
     public unsafe float PlayerCloseDelay
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 376); }

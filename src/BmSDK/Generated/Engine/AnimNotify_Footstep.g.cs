@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: AnimNotify_Footstep<br/>
-/// (size = 48)
-/// (flags = 167784594)
-/// </summary>
 public partial class AnimNotify_Footstep : BmSDK.Engine.AnimNotify, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class AnimNotify_Footstep : BmSDK.Engine.AnimNotify, BmSDK.IGameO
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// IntProperty: FootDown
+    /// 0=left 1=right.
     /// </summary>
     public unsafe int FootDown
     {

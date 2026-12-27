@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionAppendVector<br/>
-/// (size = 148)
-/// (flags = 134226066)
-/// </summary>
 public partial class MaterialExpressionAppendVector : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,15 +70,9 @@ public partial class MaterialExpressionAppendVector : BmSDK.Engine.MaterialExpre
         where TComponent : class, Framework.IScriptComponent<MaterialExpressionAppendVector>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: A
-    /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput A
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 92);
 
-    /// <summary>
-    /// StructProperty: B
-    /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput B
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 120);
 }

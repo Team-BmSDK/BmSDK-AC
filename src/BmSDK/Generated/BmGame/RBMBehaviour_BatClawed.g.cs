@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMBehaviour_BatClawed<br/>
-/// (size = 716)
-/// (flags = 142614674)
-/// </summary>
 public partial class RBMBehaviour_BatClawed : BmSDK.BmGame.RBMBehaviour_HitReaction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMBehaviour_BatClawed : BmSDK.BmGame.RBMBehaviour_HitReact
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_CancelBatclawed;
-    /// <summary>
-    /// Function: CancelBatclawed
-    /// </summary>
     public unsafe virtual void CancelBatclawed()
     {
         if (__fn_CancelBatclawed?.IsValid != true) __fn_CancelBatclawed = this.FindFunction("CancelBatclawed", true);
@@ -92,9 +81,6 @@ public partial class RBMBehaviour_BatClawed : BmSDK.BmGame.RBMBehaviour_HitReact
     }
 
     private static BmSDK.FName __name_CanRepel;
-    /// <summary>
-    /// Function: CanRepel
-    /// </summary>
     public unsafe override bool CanRepel()
     {
         if (__name_CanRepel.Index == 0) __name_CanRepel = new("CanRepel");
@@ -105,9 +91,6 @@ public partial class RBMBehaviour_BatClawed : BmSDK.BmGame.RBMBehaviour_HitReact
     }
 
     private static BmSDK.FName __name_OnDeactivate;
-    /// <summary>
-    /// Function: OnDeactivate
-    /// </summary>
     public unsafe override void OnDeactivate()
     {
         if (__name_OnDeactivate.Index == 0) __name_OnDeactivate = new("OnDeactivate");
@@ -118,9 +101,6 @@ public partial class RBMBehaviour_BatClawed : BmSDK.BmGame.RBMBehaviour_HitReact
     }
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -131,9 +111,6 @@ public partial class RBMBehaviour_BatClawed : BmSDK.BmGame.RBMBehaviour_HitReact
     }
 
     private static BmSDK.Function __fn_YankTarget;
-    /// <summary>
-    /// Function: YankTarget
-    /// </summary>
     public unsafe virtual void YankTarget()
     {
         if (__fn_YankTarget?.IsValid != true) __fn_YankTarget = this.FindFunction("YankTarget", true);
@@ -144,9 +121,6 @@ public partial class RBMBehaviour_BatClawed : BmSDK.BmGame.RBMBehaviour_HitReact
     }
 
     private static BmSDK.Function __fn_FallOffLedge;
-    /// <summary>
-    /// Function: FallOffLedge
-    /// </summary>
     public unsafe virtual void FallOffLedge()
     {
         if (__fn_FallOffLedge?.IsValid != true) __fn_FallOffLedge = this.FindFunction("FallOffLedge", true);
@@ -157,9 +131,6 @@ public partial class RBMBehaviour_BatClawed : BmSDK.BmGame.RBMBehaviour_HitReact
     }
 
     private static BmSDK.Function __fn_TripTargetInvisibleCollision;
-    /// <summary>
-    /// Function: TripTargetInvisibleCollision
-    /// </summary>
     public unsafe virtual void TripTargetInvisibleCollision()
     {
         if (__fn_TripTargetInvisibleCollision?.IsValid != true) __fn_TripTargetInvisibleCollision = this.FindFunction("TripTargetInvisibleCollision", true);
@@ -170,9 +141,6 @@ public partial class RBMBehaviour_BatClawed : BmSDK.BmGame.RBMBehaviour_HitReact
     }
 
     private static BmSDK.Function __fn_UpdateTripAndFall;
-    /// <summary>
-    /// Function: UpdateTripAndFall
-    /// </summary>
     public unsafe virtual void UpdateTripAndFall(float DeltaTime)
     {
         if (__fn_UpdateTripAndFall?.IsValid != true) __fn_UpdateTripAndFall = this.FindFunction("UpdateTripAndFall", true);
@@ -191,9 +159,6 @@ public partial class RBMBehaviour_BatClawed : BmSDK.BmGame.RBMBehaviour_HitReact
     }
 
     private static BmSDK.FName __name_BumpedIntoPlayer;
-    /// <summary>
-    /// Function: BumpedIntoPlayer
-    /// </summary>
     public unsafe virtual void BumpedIntoPlayer()
     {
         if (__name_BumpedIntoPlayer.Index == 0) __name_BumpedIntoPlayer = new("BumpedIntoPlayer");
@@ -204,9 +169,6 @@ public partial class RBMBehaviour_BatClawed : BmSDK.BmGame.RBMBehaviour_HitReact
     }
 
     private static BmSDK.Function __fn_PushOverWithImpulse;
-    /// <summary>
-    /// Function: PushOverWithImpulse
-    /// </summary>
     public unsafe virtual void PushOverWithImpulse(System.Numerics.Vector3 PushImpulse, BmSDK.BmGame.RPawnCombat Attacker)
     {
         if (__fn_PushOverWithImpulse?.IsValid != true) __fn_PushOverWithImpulse = this.FindFunction("PushOverWithImpulse", true);
@@ -218,9 +180,6 @@ public partial class RBMBehaviour_BatClawed : BmSDK.BmGame.RBMBehaviour_HitReact
         return;
     }
 
-    /// <summary>
-    /// FloatProperty: StumbleTime
-    /// </summary>
     public unsafe float StumbleTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 712); }

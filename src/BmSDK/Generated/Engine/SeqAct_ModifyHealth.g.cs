@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqAct_ModifyHealth<br/>
-/// (size = 228)
-/// (flags = 134226066)
-/// </summary>
 public partial class SeqAct_ModifyHealth : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,8 +72,11 @@ public partial class SeqAct_ModifyHealth : BmSDK.Engine.SequenceAction, BmSDK.IG
 
     private static BmSDK.Function __fn_GetObjClassVersion;
     /// <summary>
-    /// Function: GetObjClassVersion
+    /// Return the version number for this class. Child classes should increment this method by calling Super then adding a individual class version to the result. When a class is first created, the number should be 0; each time one of the link arrays is modified (VariableLinks, OutputLinks, InputLinks, etc.), the number that is added to the result of Super.GetObjClassVersion() should be incremented by 1.
     /// </summary>
+    /// <returns>
+    /// the version number for this specific class.
+    /// </returns>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,7 +87,7 @@ public partial class SeqAct_ModifyHealth : BmSDK.Engine.SequenceAction, BmSDK.IG
     }
 
     /// <summary>
-    /// ClassProperty: DamageType
+    /// Type of damage to apply
     /// </summary>
     public unsafe BmSDK.Class DamageType
     {
@@ -101,7 +96,7 @@ public partial class SeqAct_ModifyHealth : BmSDK.Engine.SequenceAction, BmSDK.IG
     }
 
     /// <summary>
-    /// FloatProperty: Momentum
+    /// Amount of momentum to apply
     /// </summary>
     public unsafe float Momentum
     {
@@ -110,7 +105,7 @@ public partial class SeqAct_ModifyHealth : BmSDK.Engine.SequenceAction, BmSDK.IG
     }
 
     /// <summary>
-    /// FloatProperty: Amount
+    /// Change in health
     /// </summary>
     public unsafe float Amount
     {
@@ -119,7 +114,7 @@ public partial class SeqAct_ModifyHealth : BmSDK.Engine.SequenceAction, BmSDK.IG
     }
 
     /// <summary>
-    /// FloatProperty: Radius
+    /// Distance to Instigator within which to damage actors
     /// </summary>
     public unsafe float Radius
     {
@@ -128,7 +123,7 @@ public partial class SeqAct_ModifyHealth : BmSDK.Engine.SequenceAction, BmSDK.IG
     }
 
     /// <summary>
-    /// BoolProperty: bHeal
+    /// If true, Amount will be healed
     /// </summary>
     public unsafe bool bHeal
     {
@@ -137,7 +132,7 @@ public partial class SeqAct_ModifyHealth : BmSDK.Engine.SequenceAction, BmSDK.IG
     }
 
     /// <summary>
-    /// BoolProperty: bRadial
+    /// If true, health change will be radial
     /// </summary>
     public unsafe bool bRadial
     {
@@ -146,7 +141,7 @@ public partial class SeqAct_ModifyHealth : BmSDK.Engine.SequenceAction, BmSDK.IG
     }
 
     /// <summary>
-    /// BoolProperty: bFalloff
+    /// Whether amount should decay linearly based on distance from the target.
     /// </summary>
     public unsafe bool bFalloff
     {
@@ -154,18 +149,12 @@ public partial class SeqAct_ModifyHealth : BmSDK.Engine.SequenceAction, BmSDK.IG
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 220); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSetHealth
-    /// </summary>
     public unsafe bool bSetHealth
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 220); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSetInstantly
-    /// </summary>
     public unsafe bool bSetInstantly
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220) & 16) != 0; }
@@ -173,7 +162,7 @@ public partial class SeqAct_ModifyHealth : BmSDK.Engine.SequenceAction, BmSDK.IG
     }
 
     /// <summary>
-    /// ObjectProperty: Instigator
+    /// Player that should take credit for the health change (Controller or Pawn)
     /// </summary>
     public unsafe BmSDK.Engine.Actor Instigator
     {

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAnimNode_ScalePlayRateToLength<br/>
-/// (size = 232)
-/// (flags = 144703634)
-/// </summary>
 public partial class RAnimNode_ScalePlayRateToLength : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class RAnimNode_ScalePlayRateToLength : BmSDK.Engine.AnimNodeBlen
         where TComponent : class, Framework.IScriptComponent<RAnimNode_ScalePlayRateToLength>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// FloatProperty: ScaledAnimLength
-    /// </summary>
     public unsafe float ScaledAnimLength
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 228); }

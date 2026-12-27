@@ -1,17 +1,13 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Interface: Interface_NavigationHandle<br/>
-/// (size = 44)
-/// (flags = 134234259)
+/// Interface for actors that use NavigationHandle
+/// <br/>implementations of this interface describe what constraints and parameters to use when searching for a path across the nav mesh
 /// </summary>
 public partial interface Interface_NavigationHandle : BmSDK.Interface
 {
     /// <summary>
-    /// Function: NotifyPathChanged
+    /// this event is called when an edge is deleted that this handle is actively using
     /// </summary>
     public unsafe void NotifyPathChanged();
 }

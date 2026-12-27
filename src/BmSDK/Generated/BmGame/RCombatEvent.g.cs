@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RCombatEvent<br/>
-/// (size = 228)
-/// (flags = 19)
-/// </summary>
 public partial class RCombatEvent : BmSDK.Engine.SequenceEvent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RCombatEvent : BmSDK.Engine.SequenceEvent, BmSDK.IGameObjec
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_RegisterEvent;
-    /// <summary>
-    /// Function: RegisterEvent
-    /// </summary>
     public unsafe override void RegisterEvent()
     {
         if (__name_RegisterEvent.Index == 0) __name_RegisterEvent = new("RegisterEvent");

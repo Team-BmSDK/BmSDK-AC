@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RLevelTransitionDoorBunkerBase<br/>
-/// (size = 629)
-/// (flags = 8388626)
-/// </summary>
 public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransitionDoorBunkerNativeBase, BmSDK.BmGame.RInteractInterface, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -93,9 +82,6 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -106,9 +92,6 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     }
 
     private static BmSDK.FName __name_DetachVisibleComponents;
-    /// <summary>
-    /// Function: DetachVisibleComponents
-    /// </summary>
     public unsafe override void DetachVisibleComponents()
     {
         if (__name_DetachVisibleComponents.Index == 0) __name_DetachVisibleComponents = new("DetachVisibleComponents");
@@ -119,9 +102,6 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     }
 
     private static BmSDK.FName __name_AttachVisibleComponents;
-    /// <summary>
-    /// Function: AttachVisibleComponents
-    /// </summary>
     public unsafe override void AttachVisibleComponents()
     {
         if (__name_AttachVisibleComponents.Index == 0) __name_AttachVisibleComponents = new("AttachVisibleComponents");
@@ -132,9 +112,6 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     }
 
     private static BmSDK.FName __name_ExitPlayerFromTransition;
-    /// <summary>
-    /// Function: ExitPlayerFromTransition
-    /// </summary>
     public unsafe override void ExitPlayerFromTransition()
     {
         if (__name_ExitPlayerFromTransition.Index == 0) __name_ExitPlayerFromTransition = new("ExitPlayerFromTransition");
@@ -145,9 +122,6 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     }
 
     private static BmSDK.FName __name_HandleKismetAction;
-    /// <summary>
-    /// Function: HandleKismetAction
-    /// </summary>
     public unsafe override void HandleKismetAction(int Index, BmSDK.BmGame.RSeqAct_LockDown Action)
     {
         if (__name_HandleKismetAction.Index == 0) __name_HandleKismetAction = new("HandleKismetAction");
@@ -160,9 +134,6 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     }
 
     private static BmSDK.FName __name_ResetStreaming;
-    /// <summary>
-    /// Function: ResetStreaming
-    /// </summary>
     public unsafe override void ResetStreaming()
     {
         if (__name_ResetStreaming.Index == 0) __name_ResetStreaming = new("ResetStreaming");
@@ -173,9 +144,6 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     }
 
     private static BmSDK.FName __name_PassedThroughDoor;
-    /// <summary>
-    /// Function: PassedThroughDoor
-    /// </summary>
     public unsafe override void PassedThroughDoor(BmSDK.BmGame.RPlayerController PC)
     {
         if (__name_PassedThroughDoor.Index == 0) __name_PassedThroughDoor = new("PassedThroughDoor");
@@ -187,9 +155,6 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     }
 
     private static BmSDK.FName __name_FinishedClosingDoor;
-    /// <summary>
-    /// Function: FinishedClosingDoor
-    /// </summary>
     public unsafe override void FinishedClosingDoor()
     {
         if (__name_FinishedClosingDoor.Index == 0) __name_FinishedClosingDoor = new("FinishedClosingDoor");
@@ -200,9 +165,6 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     }
 
     private static BmSDK.FName __name_AttemptToCloseDoor;
-    /// <summary>
-    /// Function: AttemptToCloseDoor
-    /// </summary>
     public unsafe override bool AttemptToCloseDoor(bool Instantly = default)
     {
         if (__name_AttemptToCloseDoor.Index == 0) __name_AttemptToCloseDoor = new("AttemptToCloseDoor");
@@ -214,9 +176,6 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     }
 
     private static BmSDK.FName __name_AttemptToOpenDoor;
-    /// <summary>
-    /// Function: AttemptToOpenDoor
-    /// </summary>
     public unsafe override void AttemptToOpenDoor(BmSDK.BmGame.RPlayerController PC)
     {
         if (__name_AttemptToOpenDoor.Index == 0) __name_AttemptToOpenDoor = new("AttemptToOpenDoor");
@@ -228,9 +187,6 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     }
 
     private static BmSDK.Function __fn_DoorsClosed;
-    /// <summary>
-    /// Function: DoorsClosed
-    /// </summary>
     public unsafe virtual void DoorsClosed()
     {
         if (__fn_DoorsClosed?.IsValid != true) __fn_DoorsClosed = this.FindFunction("DoorsClosed", true);
@@ -241,9 +197,6 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     }
 
     private static BmSDK.Function __fn_DoorOpen;
-    /// <summary>
-    /// Function: DoorOpen
-    /// </summary>
     public unsafe virtual void DoorOpen()
     {
         if (__fn_DoorOpen?.IsValid != true) __fn_DoorOpen = this.FindFunction("DoorOpen", true);
@@ -254,9 +207,6 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     }
 
     private static BmSDK.Function __fn_UpdateLockedLight;
-    /// <summary>
-    /// Function: UpdateLockedLight
-    /// </summary>
     public unsafe virtual void UpdateLockedLight()
     {
         if (__fn_UpdateLockedLight?.IsValid != true) __fn_UpdateLockedLight = this.FindFunction("UpdateLockedLight", true);
@@ -267,9 +217,6 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     }
 
     private static BmSDK.FName __name_UpdatePadlock;
-    /// <summary>
-    /// Function: UpdatePadlock
-    /// </summary>
     public unsafe virtual void UpdatePadlock()
     {
         if (__name_UpdatePadlock.Index == 0) __name_UpdatePadlock = new("UpdatePadlock");
@@ -280,9 +227,6 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     }
 
     private static BmSDK.FName __name_SetInvestigateHighlighted;
-    /// <summary>
-    /// Function: SetInvestigateHighlighted
-    /// </summary>
     public unsafe override void SetInvestigateHighlighted(BmSDK.Engine.MaterialInstanceConstant highMat, bool On)
     {
         if (__name_SetInvestigateHighlighted.Index == 0) __name_SetInvestigateHighlighted = new("SetInvestigateHighlighted");
@@ -295,9 +239,6 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     }
 
     private static BmSDK.FName __name_StartLevelFromHere;
-    /// <summary>
-    /// Function: StartLevelFromHere
-    /// </summary>
     public unsafe override void StartLevelFromHere(bool LevelStart = default)
     {
         if (__name_StartLevelFromHere.Index == 0) __name_StartLevelFromHere = new("StartLevelFromHere");
@@ -309,9 +250,6 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     }
 
     private static BmSDK.FName __name_MovePlayerHere;
-    /// <summary>
-    /// Function: MovePlayerHere
-    /// </summary>
     public unsafe override void MovePlayerHere()
     {
         if (__name_MovePlayerHere.Index == 0) __name_MovePlayerHere = new("MovePlayerHere");
@@ -322,9 +260,6 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     }
 
     private static BmSDK.Function __fn_CanReachItem;
-    /// <summary>
-    /// Function: CanReachItem
-    /// </summary>
     public unsafe virtual bool CanReachItem(BmSDK.Engine.Pawn CheckingPawn)
     {
         if (__fn_CanReachItem?.IsValid != true) __fn_CanReachItem = this.FindFunction("CanReachItem", true);
@@ -336,9 +271,6 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     }
 
     private static BmSDK.Function __fn_OverridesRun;
-    /// <summary>
-    /// Function: OverridesRun
-    /// </summary>
     public unsafe virtual float OverridesRun(BmSDK.BmGame.RPlayerController PC)
     {
         if (__fn_OverridesRun?.IsValid != true) __fn_OverridesRun = this.FindFunction("OverridesRun", true);
@@ -350,9 +282,6 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     }
 
     private static BmSDK.Function __fn_UsesAttackButton;
-    /// <summary>
-    /// Function: UsesAttackButton
-    /// </summary>
     public unsafe virtual bool UsesAttackButton()
     {
         if (__fn_UsesAttackButton?.IsValid != true) __fn_UsesAttackButton = this.FindFunction("UsesAttackButton", true);
@@ -363,9 +292,6 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     }
 
     private static BmSDK.Function __fn_CanUseInCinematicMode;
-    /// <summary>
-    /// Function: CanUseInCinematicMode
-    /// </summary>
     public unsafe virtual bool CanUseInCinematicMode()
     {
         if (__fn_CanUseInCinematicMode?.IsValid != true) __fn_CanUseInCinematicMode = this.FindFunction("CanUseInCinematicMode", true);
@@ -376,9 +302,6 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     }
 
     private static BmSDK.Function __fn_MustBeCrouched;
-    /// <summary>
-    /// Function: MustBeCrouched
-    /// </summary>
     public unsafe virtual bool MustBeCrouched()
     {
         if (__fn_MustBeCrouched?.IsValid != true) __fn_MustBeCrouched = this.FindFunction("MustBeCrouched", true);
@@ -389,9 +312,6 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     }
 
     private static BmSDK.Function __fn_IsCounterButton;
-    /// <summary>
-    /// Function: IsCounterButton
-    /// </summary>
     public unsafe virtual bool IsCounterButton()
     {
         if (__fn_IsCounterButton?.IsValid != true) __fn_IsCounterButton = this.FindFunction("IsCounterButton", true);
@@ -402,9 +322,6 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     }
 
     private static BmSDK.Function __fn_IsButtonPrompt;
-    /// <summary>
-    /// Function: IsButtonPrompt
-    /// </summary>
     public unsafe virtual bool IsButtonPrompt()
     {
         if (__fn_IsButtonPrompt?.IsValid != true) __fn_IsButtonPrompt = this.FindFunction("IsButtonPrompt", true);
@@ -415,9 +332,6 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     }
 
     private static BmSDK.Function __fn_EitherButtonAllowed;
-    /// <summary>
-    /// Function: EitherButtonAllowed
-    /// </summary>
     public unsafe virtual bool EitherButtonAllowed()
     {
         if (__fn_EitherButtonAllowed?.IsValid != true) __fn_EitherButtonAllowed = this.FindFunction("EitherButtonAllowed", true);
@@ -428,9 +342,6 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     }
 
     private static BmSDK.Function __fn_GetPriority;
-    /// <summary>
-    /// Function: GetPriority
-    /// </summary>
     public unsafe virtual float GetPriority()
     {
         if (__fn_GetPriority?.IsValid != true) __fn_GetPriority = this.FindFunction("GetPriority", true);
@@ -441,9 +352,6 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     }
 
     private static BmSDK.Function __fn_GetFOVDegrees;
-    /// <summary>
-    /// Function: GetFOVDegrees
-    /// </summary>
     public unsafe virtual float GetFOVDegrees()
     {
         if (__fn_GetFOVDegrees?.IsValid != true) __fn_GetFOVDegrees = this.FindFunction("GetFOVDegrees", true);
@@ -454,9 +362,6 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     }
 
     private static BmSDK.Function __fn_GetHeightRange;
-    /// <summary>
-    /// Function: GetHeightRange
-    /// </summary>
     public unsafe virtual float GetHeightRange()
     {
         if (__fn_GetHeightRange?.IsValid != true) __fn_GetHeightRange = this.FindFunction("GetHeightRange", true);
@@ -467,9 +372,6 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     }
 
     private static BmSDK.Function __fn_GetRange;
-    /// <summary>
-    /// Function: GetRange
-    /// </summary>
     public unsafe virtual float GetRange()
     {
         if (__fn_GetRange?.IsValid != true) __fn_GetRange = this.FindFunction("GetRange", true);
@@ -480,9 +382,6 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     }
 
     private static BmSDK.Function __fn_GetLocationOffset;
-    /// <summary>
-    /// Function: GetLocationOffset
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetLocationOffset()
     {
         if (__fn_GetLocationOffset?.IsValid != true) __fn_GetLocationOffset = this.FindFunction("GetLocationOffset", true);
@@ -493,9 +392,6 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     }
 
     private static BmSDK.FName __name_Interact;
-    /// <summary>
-    /// Function: Interact
-    /// </summary>
     public unsafe virtual void Interact(BmSDK.BmGame.RPlayerController PC)
     {
         if (__name_Interact.Index == 0) __name_Interact = new("Interact");
@@ -507,9 +403,6 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     }
 
     private static BmSDK.Function __fn_IsActive;
-    /// <summary>
-    /// Function: IsActive
-    /// </summary>
     public unsafe virtual bool IsActive(BmSDK.BmGame.RPlayerController PC)
     {
         if (__fn_IsActive?.IsValid != true) __fn_IsActive = this.FindFunction("IsActive", true);
@@ -521,9 +414,6 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     }
 
     private static BmSDK.FName __name_OnDoorSideAffectedByGlobalLock;
-    /// <summary>
-    /// Function: OnDoorSideAffectedByGlobalLock
-    /// </summary>
     public unsafe virtual bool OnDoorSideAffectedByGlobalLock(BmSDK.BmGame.RPlayerController PC)
     {
         if (__name_OnDoorSideAffectedByGlobalLock.Index == 0) __name_OnDoorSideAffectedByGlobalLock = new("OnDoorSideAffectedByGlobalLock");
@@ -535,9 +425,6 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     }
 
     private static BmSDK.Function __fn_GetUpperPrompt;
-    /// <summary>
-    /// Function: GetUpperPrompt
-    /// </summary>
     public unsafe virtual BmSDK.FString GetUpperPrompt()
     {
         if (__fn_GetUpperPrompt?.IsValid != true) __fn_GetUpperPrompt = this.FindFunction("GetUpperPrompt", true);
@@ -548,9 +435,6 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     }
 
     private static BmSDK.Function __fn_GetPrompt;
-    /// <summary>
-    /// Function: GetPrompt
-    /// </summary>
     public unsafe virtual BmSDK.FString GetPrompt(BmSDK.Engine.PlayerController PC)
     {
         if (__fn_GetPrompt?.IsValid != true) __fn_GetPrompt = this.FindFunction("GetPrompt", true);
@@ -561,153 +445,102 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 4);
     }
 
-    /// <summary>
-    /// BoolProperty: StartedStreamingWait
-    /// </summary>
     public unsafe bool StartedStreamingWait
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 544) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 544); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 544); }
     }
 
-    /// <summary>
-    /// BoolProperty: SupportsSlowOpen
-    /// </summary>
     public unsafe bool SupportsSlowOpen
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 544) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 544); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 544); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIsSlowOpening
-    /// </summary>
     public unsafe bool bIsSlowOpening
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 544) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 544); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 544); }
     }
 
-    /// <summary>
-    /// BoolProperty: bBlockVillains
-    /// </summary>
     public unsafe bool bBlockVillains
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 544) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 544); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 544); }
     }
 
-    /// <summary>
-    /// NameProperty: AnimOpen
-    /// </summary>
     public unsafe BmSDK.FName AnimOpen
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 548); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 548); }
     }
 
-    /// <summary>
-    /// NameProperty: AnimClose
-    /// </summary>
     public unsafe BmSDK.FName AnimClose
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 556); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 556); }
     }
 
-    /// <summary>
-    /// NameProperty: AnimOpenSlowStart
-    /// </summary>
     public unsafe BmSDK.FName AnimOpenSlowStart
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 564); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 564); }
     }
 
-    /// <summary>
-    /// NameProperty: AnimOpenSlowLoop
-    /// </summary>
     public unsafe BmSDK.FName AnimOpenSlowLoop
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 572); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 572); }
     }
 
-    /// <summary>
-    /// NameProperty: AnimOpenSlowEnd
-    /// </summary>
     public unsafe BmSDK.FName AnimOpenSlowEnd
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 580); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 580); }
     }
 
-    /// <summary>
-    /// NameProperty: AnimOpenSlowClose
-    /// </summary>
     public unsafe BmSDK.FName AnimOpenSlowClose
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 588); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 588); }
     }
 
-    /// <summary>
-    /// ComponentProperty: PathGate
-    /// </summary>
     public unsafe BmSDK.BmGame.RPathGateComponent PathGate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPathGateComponent>(Ptr + 596); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 596); }
     }
 
-    /// <summary>
-    /// ObjectProperty: DoorMaterial
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInstanceConstant DoorMaterial
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInstanceConstant>(Ptr + 600); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 600); }
     }
 
-    /// <summary>
-    /// ArrayProperty: OldMaterials
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.MaterialInterface> OldMaterials
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.MaterialInterface>>(Ptr + 604); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 604); }
     }
 
-    /// <summary>
-    /// ComponentProperty: InvestigationMesh1
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent InvestigationMesh1
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMeshComponent>(Ptr + 616); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 616); }
     }
 
-    /// <summary>
-    /// ComponentProperty: InvestigationMesh2
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent InvestigationMesh2
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMeshComponent>(Ptr + 620); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 620); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PlayerBlocker
-    /// </summary>
     public unsafe BmSDK.BmGame.RBunkerDoorVillainBlocker PlayerBlocker
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBunkerDoorVillainBlocker>(Ptr + 624); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 624); }
     }
 
-    /// <summary>
-    /// ByteProperty: CombatLockSides
-    /// </summary>
     public unsafe BmSDK.BmGame.RLevelTransitionDoorBase.ECombatLockSides CombatLockSides
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RLevelTransitionDoorBase.ECombatLockSides>(Ptr + 628); }

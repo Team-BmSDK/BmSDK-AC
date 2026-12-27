@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: DynamicPylon<br/>
-/// (size = 800)
-/// (flags = 142606994)
+/// Represents a navigation mesh which is based on a moveable actor
 /// </summary>
 public partial class DynamicPylon : BmSDK.Engine.Pylon, BmSDK.IGameObject
 {
@@ -79,9 +74,6 @@ public partial class DynamicPylon : BmSDK.Engine.Pylon, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_StoppedMoving;
-    /// <summary>
-    /// Function: StoppedMoving
-    /// </summary>
     public unsafe virtual void StoppedMoving()
     {
         if (__fn_StoppedMoving?.IsValid != true) __fn_StoppedMoving = this.FindFunction("StoppedMoving", true);
@@ -92,9 +84,6 @@ public partial class DynamicPylon : BmSDK.Engine.Pylon, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_StartedMoving;
-    /// <summary>
-    /// Function: StartedMoving
-    /// </summary>
     public unsafe virtual void StartedMoving()
     {
         if (__fn_StartedMoving?.IsValid != true) __fn_StartedMoving = this.FindFunction("StartedMoving", true);
@@ -106,7 +95,7 @@ public partial class DynamicPylon : BmSDK.Engine.Pylon, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_FlushDynamicEdges;
     /// <summary>
-    /// Function: FlushDynamicEdges
+    /// will remove all dynamic edges associated with this pylon
     /// </summary>
     public unsafe virtual void FlushDynamicEdges()
     {
@@ -126,7 +115,7 @@ public partial class DynamicPylon : BmSDK.Engine.Pylon, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_RebuildDynamicEdges;
     /// <summary>
-    /// Function: RebuildDynamicEdges
+    /// will wipe all dynamic edges for this pylon, and rebuild them from the currently position (use this sparingly, it's not cheap) good time to call this is after the pylon is finished moving, or comes to rest
     /// </summary>
     public unsafe virtual void RebuildDynamicEdges()
     {
@@ -145,9 +134,6 @@ public partial class DynamicPylon : BmSDK.Engine.Pylon, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -158,7 +144,7 @@ public partial class DynamicPylon : BmSDK.Engine.Pylon, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bMoving
+    /// indicates this Pylon is moving (and thus not connected to the rest of the mesh)
     /// </summary>
     public unsafe bool bMoving
     {

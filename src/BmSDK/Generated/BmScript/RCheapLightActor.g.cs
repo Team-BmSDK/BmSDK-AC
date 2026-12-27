@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RCheapLightActor<br/>
-/// (size = 468)
-/// (flags = 8389138)
-/// </summary>
 public partial class RCheapLightActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCheapLightActor : BmSDK.Engine.Actor, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_UpdateFlashing;
-    /// <summary>
-    /// Function: UpdateFlashing
-    /// </summary>
     public unsafe virtual void UpdateFlashing()
     {
         if (__fn_UpdateFlashing?.IsValid != true) __fn_UpdateFlashing = this.FindFunction("UpdateFlashing", true);
@@ -92,9 +81,6 @@ public partial class RCheapLightActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_OnToggleHidden;
-    /// <summary>
-    /// Function: OnToggleHidden
-    /// </summary>
     public unsafe override void OnToggleHidden(BmSDK.Engine.SeqAct_ToggleHidden Action)
     {
         if (__name_OnToggleHidden.Index == 0) __name_OnToggleHidden = new("OnToggleHidden");
@@ -106,9 +92,6 @@ public partial class RCheapLightActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float UpdateTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -120,9 +103,6 @@ public partial class RCheapLightActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -132,69 +112,45 @@ public partial class RCheapLightActor : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// FloatProperty: Radius
-    /// </summary>
     public unsafe float Radius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// StructProperty: LightColor
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FLinearColor LightColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FLinearColor>(Ptr + 432);
 
-    /// <summary>
-    /// ComponentProperty: CheapLightComponent
-    /// </summary>
     public unsafe BmSDK.Engine.PointLightComponent CheapLightComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PointLightComponent>(Ptr + 448); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 448); }
     }
 
-    /// <summary>
-    /// FloatProperty: flashTimeOn
-    /// </summary>
     public unsafe float flashTimeOn
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 452); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
 
-    /// <summary>
-    /// FloatProperty: flashTimeOff
-    /// </summary>
     public unsafe float flashTimeOff
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 456); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 456); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDrawDebug
-    /// </summary>
     public unsafe bool bDrawDebug
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 460) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 460); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 460); }
     }
 
-    /// <summary>
-    /// BoolProperty: bFlashOn
-    /// </summary>
     public unsafe bool bFlashOn
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 460) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 460); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 460); }
     }
 
-    /// <summary>
-    /// FloatProperty: lastFlashChangeTime
-    /// </summary>
     public unsafe float lastFlashChangeTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 464); }

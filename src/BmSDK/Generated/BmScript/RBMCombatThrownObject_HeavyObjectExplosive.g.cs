@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMCombatThrownObject_HeavyObjectExplosive<br/>
-/// (size = 748)
-/// (flags = 8389138)
-/// </summary>
 public partial class RBMCombatThrownObject_HeavyObjectExplosive : BmSDK.BmScript.RBMCombatThrownObject_HeavyObject, BmSDK.BmGame.RBatarangableInterface, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMCombatThrownObject_HeavyObjectExplosive : BmSDK.BmScript
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_BeingPickedUp;
-    /// <summary>
-    /// Function: BeingPickedUp
-    /// </summary>
     public unsafe override void BeingPickedUp(BmSDK.BmGame.RBMPawnAI NewUser)
     {
         if (__name_BeingPickedUp.Index == 0) __name_BeingPickedUp = new("BeingPickedUp");
@@ -93,9 +82,6 @@ public partial class RBMCombatThrownObject_HeavyObjectExplosive : BmSDK.BmScript
     }
 
     private static BmSDK.FName __name_CanBePickedUpBy;
-    /// <summary>
-    /// Function: CanBePickedUpBy
-    /// </summary>
     public unsafe override bool CanBePickedUpBy(BmSDK.BmGame.RBMPawnAI NewUser, bool bInCombat, bool bTaunting)
     {
         if (__name_CanBePickedUpBy.Index == 0) __name_CanBePickedUpBy = new("CanBePickedUpBy");
@@ -109,9 +95,6 @@ public partial class RBMCombatThrownObject_HeavyObjectExplosive : BmSDK.BmScript
     }
 
     private static BmSDK.Function __fn_DamageNearbyThugs;
-    /// <summary>
-    /// Function: DamageNearbyThugs
-    /// </summary>
     public unsafe virtual void DamageNearbyThugs(BmSDK.BmGame.RPawnCombat HitPawn)
     {
         if (__fn_DamageNearbyThugs?.IsValid != true) __fn_DamageNearbyThugs = this.FindFunction("DamageNearbyThugs", true);
@@ -123,9 +106,6 @@ public partial class RBMCombatThrownObject_HeavyObjectExplosive : BmSDK.BmScript
     }
 
     private static BmSDK.Function __fn_ExplodePawn;
-    /// <summary>
-    /// Function: ExplodePawn
-    /// </summary>
     public unsafe virtual void ExplodePawn(BmSDK.BmGame.RPawnVillain TargetPawn, BmSDK.BmGame.RPawnCombat HitPawn = default)
     {
         if (__fn_ExplodePawn?.IsValid != true) __fn_ExplodePawn = this.FindFunction("ExplodePawn", true);
@@ -138,9 +118,6 @@ public partial class RBMCombatThrownObject_HeavyObjectExplosive : BmSDK.BmScript
     }
 
     private static BmSDK.Function __fn_Detonate;
-    /// <summary>
-    /// Function: Detonate
-    /// </summary>
     public unsafe virtual void Detonate(BmSDK.BmGame.RPawnCombat HitPawn = default)
     {
         if (__fn_Detonate?.IsValid != true) __fn_Detonate = this.FindFunction("Detonate", true);
@@ -152,9 +129,6 @@ public partial class RBMCombatThrownObject_HeavyObjectExplosive : BmSDK.BmScript
     }
 
     private static BmSDK.FName __name_TakeDamage;
-    /// <summary>
-    /// Function: TakeDamage
-    /// </summary>
     public unsafe override void TakeDamage(int Damage, BmSDK.Engine.Controller InstigatedBy, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 Momentum, BmSDK.Class dmgType, BmSDK.Engine.Actor.FTraceHitInfo HitInfo = default, BmSDK.Engine.Actor DamageCauser = default)
     {
         if (__name_TakeDamage.Index == 0) __name_TakeDamage = new("TakeDamage");
@@ -172,9 +146,6 @@ public partial class RBMCombatThrownObject_HeavyObjectExplosive : BmSDK.BmScript
     }
 
     private static BmSDK.FName __name_HitCombatPawn;
-    /// <summary>
-    /// Function: HitCombatPawn
-    /// </summary>
     public unsafe override void HitCombatPawn(BmSDK.BmGame.RPawnCombat HitPawn, float Speed)
     {
         if (__name_HitCombatPawn.Index == 0) __name_HitCombatPawn = new("HitCombatPawn");
@@ -187,9 +158,6 @@ public partial class RBMCombatThrownObject_HeavyObjectExplosive : BmSDK.BmScript
     }
 
     private static BmSDK.FName __name_HitSomething;
-    /// <summary>
-    /// Function: HitSomething
-    /// </summary>
     public unsafe override void HitSomething(BmSDK.BmGame.RPawnCombat HitPawn, float Speed)
     {
         if (__name_HitSomething.Index == 0) __name_HitSomething = new("HitSomething");
@@ -202,9 +170,6 @@ public partial class RBMCombatThrownObject_HeavyObjectExplosive : BmSDK.BmScript
     }
 
     private static BmSDK.Function __fn_GetBatarangSpeedBoost;
-    /// <summary>
-    /// Function: GetBatarangSpeedBoost
-    /// </summary>
     public unsafe virtual float GetBatarangSpeedBoost()
     {
         if (__fn_GetBatarangSpeedBoost?.IsValid != true) __fn_GetBatarangSpeedBoost = this.FindFunction("GetBatarangSpeedBoost", true);
@@ -215,9 +180,6 @@ public partial class RBMCombatThrownObject_HeavyObjectExplosive : BmSDK.BmScript
     }
 
     private static BmSDK.Function __fn_ForceHitAtEndOfFlight;
-    /// <summary>
-    /// Function: ForceHitAtEndOfFlight
-    /// </summary>
     public unsafe virtual bool ForceHitAtEndOfFlight()
     {
         if (__fn_ForceHitAtEndOfFlight?.IsValid != true) __fn_ForceHitAtEndOfFlight = this.FindFunction("ForceHitAtEndOfFlight", true);
@@ -228,9 +190,6 @@ public partial class RBMCombatThrownObject_HeavyObjectExplosive : BmSDK.BmScript
     }
 
     private static BmSDK.Function __fn_GetBatarangPriority;
-    /// <summary>
-    /// Function: GetBatarangPriority
-    /// </summary>
     public unsafe virtual float GetBatarangPriority()
     {
         if (__fn_GetBatarangPriority?.IsValid != true) __fn_GetBatarangPriority = this.FindFunction("GetBatarangPriority", true);
@@ -241,9 +200,6 @@ public partial class RBMCombatThrownObject_HeavyObjectExplosive : BmSDK.BmScript
     }
 
     private static BmSDK.Function __fn_IsBatarangable;
-    /// <summary>
-    /// Function: IsBatarangable
-    /// </summary>
     public unsafe virtual bool IsBatarangable()
     {
         if (__fn_IsBatarangable?.IsValid != true) __fn_IsBatarangable = this.FindFunction("IsBatarangable", true);
@@ -254,9 +210,6 @@ public partial class RBMCombatThrownObject_HeavyObjectExplosive : BmSDK.BmScript
     }
 
     private static BmSDK.Function __fn_GetBatarangTargetPosition;
-    /// <summary>
-    /// Function: GetBatarangTargetPosition
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetBatarangTargetPosition(System.Numerics.Vector3 AimLocation, System.Numerics.Vector3 AimDirection, bool bDuringTargetPhase = default)
     {
         if (__fn_GetBatarangTargetPosition?.IsValid != true) __fn_GetBatarangTargetPosition = this.FindFunction("GetBatarangTargetPosition", true);
@@ -269,27 +222,18 @@ public partial class RBMCombatThrownObject_HeavyObjectExplosive : BmSDK.BmScript
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 28);
     }
 
-    /// <summary>
-    /// ObjectProperty: ExplodeEvent
-    /// </summary>
     public unsafe BmSDK.Engine.AkEvent ExplodeEvent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 728); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 728); }
     }
 
-    /// <summary>
-    /// ComponentProperty: Interactions
-    /// </summary>
     public unsafe BmSDK.Engine.RInteractionComponent Interactions
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RInteractionComponent>(Ptr + 732); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 732); }
     }
 
-    /// <summary>
-    /// StructProperty: BatarangOffset
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 BatarangOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 736);
 }

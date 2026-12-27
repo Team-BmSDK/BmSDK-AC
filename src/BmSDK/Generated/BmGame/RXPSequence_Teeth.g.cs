@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RXPSequence_Teeth<br/>
-/// (size = 512)
-/// (flags = 8388626)
-/// </summary>
 public partial class RXPSequence_Teeth : BmSDK.BmGame.RXPSequence, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RXPSequence_Teeth : BmSDK.BmGame.RXPSequence, BmSDK.IGameOb
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetIsTeeth;
-    /// <summary>
-    /// Function: GetIsTeeth
-    /// </summary>
     public unsafe override bool GetIsTeeth()
     {
         if (__name_GetIsTeeth.Index == 0) __name_GetIsTeeth = new("GetIsTeeth");

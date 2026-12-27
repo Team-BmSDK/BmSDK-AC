@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: TriggeredPath<br/>
-/// (size = 636)
-/// (flags = 8389138)
+/// a path that opens and closes via some trigger, usually Kismet controlled this differs from triggering a normal NavigationPoint in that the AI considers these to always be traversible, but may need to do something before using them, whereas normal NavigationPoints are considered off limits when Kismet toggles them off
 /// </summary>
 public partial class TriggeredPath : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
 {
@@ -79,9 +74,6 @@ public partial class TriggeredPath : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_SuggestMovePreparation;
-    /// <summary>
-    /// Function: SuggestMovePreparation
-    /// </summary>
     public unsafe override bool SuggestMovePreparation(BmSDK.Engine.Pawn Other)
     {
         if (__name_SuggestMovePreparation.Index == 0) __name_SuggestMovePreparation = new("SuggestMovePreparation");
@@ -93,9 +85,6 @@ public partial class TriggeredPath : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
     }
 
     private static BmSDK.FName __name_SpecialHandling;
-    /// <summary>
-    /// Function: SpecialHandling
-    /// </summary>
     public unsafe override BmSDK.Engine.Actor SpecialHandling(BmSDK.Engine.Pawn Other)
     {
         if (__name_SpecialHandling.Index == 0) __name_SpecialHandling = new("SpecialHandling");
@@ -107,9 +96,6 @@ public partial class TriggeredPath : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
     }
 
     private static BmSDK.FName __name_OnToggle;
-    /// <summary>
-    /// Function: OnToggle
-    /// </summary>
     public unsafe override void OnToggle(BmSDK.Engine.SeqAct_Toggle inAction)
     {
         if (__name_OnToggle.Index == 0) __name_OnToggle = new("OnToggle");
@@ -121,7 +107,7 @@ public partial class TriggeredPath : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: bOpen
+    /// whether the path is currently usable
     /// </summary>
     public unsafe bool bOpen
     {
@@ -130,7 +116,7 @@ public partial class TriggeredPath : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// ObjectProperty: MyTrigger
+    /// the trigger, button, etc that will make this path usable
     /// </summary>
     public unsafe BmSDK.Engine.Actor MyTrigger
     {

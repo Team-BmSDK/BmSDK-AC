@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ActorFactorySkeletalMesh<br/>
-/// (size = 108)
-/// (flags = 134230166)
-/// </summary>
 public partial class ActorFactorySkeletalMesh : BmSDK.Engine.ActorFactory, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,27 +70,18 @@ public partial class ActorFactorySkeletalMesh : BmSDK.Engine.ActorFactory, BmSDK
         where TComponent : class, Framework.IScriptComponent<ActorFactorySkeletalMesh>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ObjectProperty: SkeletalMesh
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMesh SkeletalMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMesh>(Ptr + 92); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 92); }
     }
 
-    /// <summary>
-    /// ObjectProperty: AnimSet
-    /// </summary>
     public unsafe BmSDK.Engine.AnimSet AnimSet
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(Ptr + 96); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 96); }
     }
 
-    /// <summary>
-    /// NameProperty: AnimSequenceName
-    /// </summary>
     public unsafe BmSDK.FName AnimSequenceName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 100); }

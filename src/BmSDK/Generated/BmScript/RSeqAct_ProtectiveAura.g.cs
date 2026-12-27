@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSeqAct_ProtectiveAura<br/>
-/// (size = 256)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_ProtectiveAura : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_ProtectiveAura : BmSDK.Engine.SeqAct_Latent, BmSDK.
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RSeqAct_ProtectiveAura : BmSDK.Engine.SeqAct_Latent, BmSDK.
     }
 
     private static BmSDK.FName __name_Update;
-    /// <summary>
-    /// Function: Update
-    /// </summary>
     public unsafe override bool Update(float DeltaTime)
     {
         if (__name_Update.Index == 0) __name_Update = new("Update");
@@ -106,9 +92,6 @@ public partial class RSeqAct_ProtectiveAura : BmSDK.Engine.SeqAct_Latent, BmSDK.
     }
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -119,9 +102,6 @@ public partial class RSeqAct_ProtectiveAura : BmSDK.Engine.SeqAct_Latent, BmSDK.
     }
 
     private static BmSDK.Function __fn_AttemptToInitialise;
-    /// <summary>
-    /// Function: AttemptToInitialise
-    /// </summary>
     public unsafe virtual void AttemptToInitialise(bool bForceNewTarget = default)
     {
         if (__fn_AttemptToInitialise?.IsValid != true) __fn_AttemptToInitialise = this.FindFunction("AttemptToInitialise", true);
@@ -133,9 +113,6 @@ public partial class RSeqAct_ProtectiveAura : BmSDK.Engine.SeqAct_Latent, BmSDK.
     }
 
     private static BmSDK.Function __fn_SetNextTarget;
-    /// <summary>
-    /// Function: SetNextTarget
-    /// </summary>
     public unsafe virtual void SetNextTarget()
     {
         if (__fn_SetNextTarget?.IsValid != true) __fn_SetNextTarget = this.FindFunction("SetNextTarget", true);
@@ -146,9 +123,6 @@ public partial class RSeqAct_ProtectiveAura : BmSDK.Engine.SeqAct_Latent, BmSDK.
     }
 
     private static BmSDK.Function __fn_IsValidTarget;
-    /// <summary>
-    /// Function: IsValidTarget
-    /// </summary>
     public unsafe virtual bool IsValidTarget(int TestPawnID)
     {
         if (__fn_IsValidTarget?.IsValid != true) __fn_IsValidTarget = this.FindFunction("IsValidTarget", true);
@@ -160,9 +134,6 @@ public partial class RSeqAct_ProtectiveAura : BmSDK.Engine.SeqAct_Latent, BmSDK.
     }
 
     private static BmSDK.Function __fn_UpdateTargetList;
-    /// <summary>
-    /// Function: UpdateTargetList
-    /// </summary>
     public unsafe virtual void UpdateTargetList()
     {
         if (__fn_UpdateTargetList?.IsValid != true) __fn_UpdateTargetList = this.FindFunction("UpdateTargetList", true);
@@ -173,9 +144,6 @@ public partial class RSeqAct_ProtectiveAura : BmSDK.Engine.SeqAct_Latent, BmSDK.
     }
 
     private static BmSDK.Function __fn_AddAuraToTarget;
-    /// <summary>
-    /// Function: AddAuraToTarget
-    /// </summary>
     public unsafe virtual void AddAuraToTarget(BmSDK.BmGame.RPawnCombat TargetPawn)
     {
         if (__fn_AddAuraToTarget?.IsValid != true) __fn_AddAuraToTarget = this.FindFunction("AddAuraToTarget", true);
@@ -187,9 +155,6 @@ public partial class RSeqAct_ProtectiveAura : BmSDK.Engine.SeqAct_Latent, BmSDK.
     }
 
     private static BmSDK.Function __fn_ClearAuras;
-    /// <summary>
-    /// Function: ClearAuras
-    /// </summary>
     public unsafe virtual void ClearAuras(BmSDK.BmGame.RPawnCombat IgnorePawn = default)
     {
         if (__fn_ClearAuras?.IsValid != true) __fn_ClearAuras = this.FindFunction("ClearAuras", true);
@@ -200,72 +165,48 @@ public partial class RSeqAct_ProtectiveAura : BmSDK.Engine.SeqAct_Latent, BmSDK.
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: AuraMat
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface AuraMat
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 220); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 220); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeBetweenSwitch
-    /// </summary>
     public unsafe float TimeBetweenSwitch
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 224); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 224); }
     }
 
-    /// <summary>
-    /// BoolProperty: bRandomiseTarget
-    /// </summary>
     public unsafe bool bRandomiseTarget
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 228) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 228); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 228); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSuccessfullyInitialised
-    /// </summary>
     public unsafe bool bSuccessfullyInitialised
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 228) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 228); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 228); }
     }
 
-    /// <summary>
-    /// IntProperty: CurrTargetID
-    /// </summary>
     public unsafe int CurrTargetID
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 232); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 232); }
     }
 
-    /// <summary>
-    /// FloatProperty: CurrSwitchTime
-    /// </summary>
     public unsafe float CurrSwitchTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 236); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 236); }
     }
 
-    /// <summary>
-    /// ObjectProperty: RPC
-    /// </summary>
     public unsafe BmSDK.BmGame.RPlayerController RPC
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPlayerController>(Ptr + 240); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 240); }
     }
 
-    /// <summary>
-    /// ArrayProperty: TargetList
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RPawnVillain> TargetList
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RPawnVillain>>(Ptr + 244); }

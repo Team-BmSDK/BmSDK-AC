@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RGooSprayRb<br/>
-/// (size = 1104)
-/// (flags = 8388658)
-/// </summary>
 public partial class RGooSprayRb : BmSDK.BmGame.RGooSpray, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RGooSprayRb : BmSDK.BmGame.RGooSpray, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PlayedHostageInDangerLine;
-    /// <summary>
-    /// Function: PlayedHostageInDangerLine
-    /// </summary>
     public unsafe virtual void PlayedHostageInDangerLine()
     {
         if (__name_PlayedHostageInDangerLine.Index == 0) __name_PlayedHostageInDangerLine = new("PlayedHostageInDangerLine");
@@ -92,9 +81,6 @@ public partial class RGooSprayRb : BmSDK.BmGame.RGooSpray, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_StartGelSpray;
-    /// <summary>
-    /// Function: StartGelSpray
-    /// </summary>
     public unsafe override void StartGelSpray()
     {
         if (__name_StartGelSpray.Index == 0) __name_StartGelSpray = new("StartGelSpray");
@@ -105,9 +91,6 @@ public partial class RGooSprayRb : BmSDK.BmGame.RGooSpray, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PlayHostageInDangerLine;
-    /// <summary>
-    /// Function: PlayHostageInDangerLine
-    /// </summary>
     public unsafe override void PlayHostageInDangerLine()
     {
         if (__name_PlayHostageInDangerLine.Index == 0) __name_PlayHostageInDangerLine = new("PlayHostageInDangerLine");
@@ -118,9 +101,6 @@ public partial class RGooSprayRb : BmSDK.BmGame.RGooSpray, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PlayDetonateAudio;
-    /// <summary>
-    /// Function: PlayDetonateAudio
-    /// </summary>
     public unsafe override void PlayDetonateAudio()
     {
         if (__name_PlayDetonateAudio.Index == 0) __name_PlayDetonateAudio = new("PlayDetonateAudio");

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCombatMove_VillainBlock<br/>
-/// (size = 500)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_VillainBlock : BmSDK.BmGame.RCombatMove, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_VillainBlock : BmSDK.BmGame.RCombatMove, BmSDK.
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ExitMove;
-    /// <summary>
-    /// Function: ExitMove
-    /// </summary>
     public unsafe override void ExitMove()
     {
         if (__name_ExitMove.Index == 0) __name_ExitMove = new("ExitMove");
@@ -92,9 +81,6 @@ public partial class RCombatMove_VillainBlock : BmSDK.BmGame.RCombatMove, BmSDK.
     }
 
     private static BmSDK.Function __fn_BlockAttack;
-    /// <summary>
-    /// Function: BlockAttack
-    /// </summary>
     public unsafe virtual void BlockAttack(BmSDK.BmGame.RPawnCombat NewAttacker, BmSDK.Class dmgType)
     {
         if (__fn_BlockAttack?.IsValid != true) __fn_BlockAttack = this.FindFunction("BlockAttack", true);
@@ -107,9 +93,6 @@ public partial class RCombatMove_VillainBlock : BmSDK.BmGame.RCombatMove, BmSDK.
     }
 
     private static BmSDK.Function __fn_BlockedStun;
-    /// <summary>
-    /// Function: BlockedStun
-    /// </summary>
     public unsafe virtual bool BlockedStun()
     {
         if (__fn_BlockedStun?.IsValid != true) __fn_BlockedStun = this.FindFunction("BlockedStun", true);
@@ -120,9 +103,6 @@ public partial class RCombatMove_VillainBlock : BmSDK.BmGame.RCombatMove, BmSDK.
     }
 
     private static BmSDK.FName __name_CanPrepareToBlock;
-    /// <summary>
-    /// Function: CanPrepareToBlock
-    /// </summary>
     public unsafe override bool CanPrepareToBlock()
     {
         if (__name_CanPrepareToBlock.Index == 0) __name_CanPrepareToBlock = new("CanPrepareToBlock");
@@ -133,9 +113,6 @@ public partial class RCombatMove_VillainBlock : BmSDK.BmGame.RCombatMove, BmSDK.
     }
 
     private static BmSDK.FName __name_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe override void Initialise()
     {
         if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");
@@ -145,78 +122,51 @@ public partial class RCombatMove_VillainBlock : BmSDK.BmGame.RCombatMove, BmSDK.
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: Blocker
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnVillain Blocker
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnVillain>(Ptr + 464); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 464); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Attacker
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnCombat Attacker
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnCombat>(Ptr + 468); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 468); }
     }
 
-    /// <summary>
-    /// ClassProperty: HitByDmgType
-    /// </summary>
     public unsafe BmSDK.Class HitByDmgType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(Ptr + 472); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 472); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHitByAttacker
-    /// </summary>
     public unsafe bool bHitByAttacker
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 476) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 476); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 476); }
     }
 
-    /// <summary>
-    /// StructProperty: BlockID
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId BlockID
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 480);
 
-    /// <summary>
-    /// FloatProperty: TimeoutTimer
-    /// </summary>
     public unsafe float TimeoutTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 484); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 484); }
     }
 
-    /// <summary>
-    /// IntProperty: ImpactNumber
-    /// </summary>
     public unsafe int ImpactNumber
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 488); }
     }
 
-    /// <summary>
-    /// ObjectProperty: BlockAnimset
-    /// </summary>
     public unsafe BmSDK.Engine.AnimSet BlockAnimset
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(Ptr + 492); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 492); }
     }
 
-    /// <summary>
-    /// ObjectProperty: BlockerBehaviour
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMBehaviour_CombatMoveControlled BlockerBehaviour
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMBehaviour_CombatMoveControlled>(Ptr + 496); }

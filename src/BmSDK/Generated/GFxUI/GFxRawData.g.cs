@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.GFxUI;
 
-/// <summary>
-/// Class: GFxRawData<br/>
-/// (size = 92)
-/// (flags = 134221970)
-/// </summary>
 public partial class GFxRawData : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class GFxRawData : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<GFxRawData>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ArrayProperty: RawData
-    /// </summary>
     public unsafe BmSDK.TArray<byte> RawData
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<byte>>(Ptr + 44); }
@@ -88,7 +77,7 @@ public partial class GFxRawData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: ReferencedSwfs
+    /// A list of weak references to Swfs needed by this SwfMovie
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> ReferencedSwfs
     {
@@ -96,18 +85,12 @@ public partial class GFxRawData : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 56); }
     }
 
-    /// <summary>
-    /// ArrayProperty: References
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.GameObject> References
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.GameObject>>(Ptr + 68); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 68); }
     }
 
-    /// <summary>
-    /// ArrayProperty: UserReferences
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.GameObject> UserReferences
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.GameObject>>(Ptr + 80); }

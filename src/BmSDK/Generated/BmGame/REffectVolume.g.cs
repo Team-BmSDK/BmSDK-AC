@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: REffectVolume<br/>
-/// (size = 628)
-/// (flags = 142606995)
-/// </summary>
 public partial class REffectVolume : BmSDK.Engine.PhysicsVolume, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class REffectVolume : BmSDK.Engine.PhysicsVolume, BmSDK.IGameObje
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -87,9 +76,6 @@ public partial class REffectVolume : BmSDK.Engine.PhysicsVolume, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_InitSections;
-    /// <summary>
-    /// Function: InitSections
-    /// </summary>
     public unsafe virtual void InitSections()
     {
         if (__fn_InitSections?.IsValid != true) __fn_InitSections = this.FindFunction("InitSections", true);
@@ -100,9 +86,6 @@ public partial class REffectVolume : BmSDK.Engine.PhysicsVolume, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_InitSection;
-    /// <summary>
-    /// Function: InitSection
-    /// </summary>
     public unsafe virtual void InitSection(BmSDK.Engine.ParticleSystemComponent P, BmSDK.Engine.ParticleSystemComponent Q, System.Numerics.Vector3 pos)
     {
         if (__name_InitSection.Index == 0) __name_InitSection = new("InitSection");
@@ -116,9 +99,6 @@ public partial class REffectVolume : BmSDK.Engine.PhysicsVolume, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_GetSectionDivision;
-    /// <summary>
-    /// Function: GetSectionDivision
-    /// </summary>
     public unsafe virtual void GetSectionDivision(float Size, out int SectionCount, out float SectionSize)
     {
         if (__fn_GetSectionDivision?.IsValid != true) __fn_GetSectionDivision = this.FindFunction("GetSectionDivision", true);
@@ -132,9 +112,6 @@ public partial class REffectVolume : BmSDK.Engine.PhysicsVolume, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float Delta)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -145,81 +122,54 @@ public partial class REffectVolume : BmSDK.Engine.PhysicsVolume, BmSDK.IGameObje
         return;
     }
 
-    /// <summary>
-    /// IntProperty: MaxSectionSize
-    /// </summary>
     public unsafe int MaxSectionSize
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 560); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 560); }
     }
 
-    /// <summary>
-    /// NameProperty: ParticleLocationParamName
-    /// </summary>
     public unsafe BmSDK.FName ParticleLocationParamName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 564); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 564); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ParticleSystem
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystem ParticleSystem
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystem>(Ptr + 572); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 572); }
     }
 
-    /// <summary>
-    /// BoolProperty: bFlatOnGround
-    /// </summary>
     public unsafe bool bFlatOnGround
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 576) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 576); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 576); }
     }
 
-    /// <summary>
-    /// BoolProperty: SetOther
-    /// </summary>
     public unsafe bool SetOther
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 576) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 576); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 576); }
     }
 
-    /// <summary>
-    /// ArrayProperty: SectionParticles
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ParticleSystemComponent> SectionParticles
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.ParticleSystemComponent>>(Ptr + 580); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 580); }
     }
 
-    /// <summary>
-    /// ArrayProperty: OtherSectionParticles
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ParticleSystemComponent> OtherSectionParticles
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.ParticleSystemComponent>>(Ptr + 592); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 592); }
     }
 
-    /// <summary>
-    /// ArrayProperty: SectionPositions
-    /// </summary>
     public unsafe BmSDK.TArray<System.Numerics.Vector3> SectionPositions
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<System.Numerics.Vector3>>(Ptr + 604); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 604); }
     }
 
-    /// <summary>
-    /// StructProperty: SectionHalfSize
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 SectionHalfSize
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 616);
 }

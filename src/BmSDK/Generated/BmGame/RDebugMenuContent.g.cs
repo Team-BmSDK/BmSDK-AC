@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RDebugMenuContent<br/>
-/// (size = 720)
-/// (flags = 8388630)
-/// </summary>
 public partial class RDebugMenuContent : BmSDK.BmGame.RDebugMenu, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RDebugMenuContent : BmSDK.BmGame.RDebugMenu, BmSDK.IGameObj
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_OnMenuClosed;
-    /// <summary>
-    /// Function: OnMenuClosed
-    /// </summary>
     public unsafe override void OnMenuClosed()
     {
         if (__name_OnMenuClosed.Index == 0) __name_OnMenuClosed = new("OnMenuClosed");
@@ -92,9 +81,6 @@ public partial class RDebugMenuContent : BmSDK.BmGame.RDebugMenu, BmSDK.IGameObj
     }
 
     private static BmSDK.FName __name_OnMenuOpened;
-    /// <summary>
-    /// Function: OnMenuOpened
-    /// </summary>
     public unsafe override void OnMenuOpened()
     {
         if (__name_OnMenuOpened.Index == 0) __name_OnMenuOpened = new("OnMenuOpened");
@@ -105,9 +91,6 @@ public partial class RDebugMenuContent : BmSDK.BmGame.RDebugMenu, BmSDK.IGameObj
     }
 
     private static BmSDK.FName __name_ShowVersionInfo;
-    /// <summary>
-    /// Function: ShowVersionInfo
-    /// </summary>
     public unsafe override void ShowVersionInfo()
     {
         if (__name_ShowVersionInfo.Index == 0) __name_ShowVersionInfo = new("ShowVersionInfo");
@@ -118,9 +101,6 @@ public partial class RDebugMenuContent : BmSDK.BmGame.RDebugMenu, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_ShowEventInfo;
-    /// <summary>
-    /// Function: ShowEventInfo
-    /// </summary>
     public unsafe virtual void ShowEventInfo(BmSDK.BmGame.RAlertEventCoordinatorBase AEC, int IndentDepth = default)
     {
         if (__fn_ShowEventInfo?.IsValid != true) __fn_ShowEventInfo = this.FindFunction("ShowEventInfo", true);
@@ -133,9 +113,6 @@ public partial class RDebugMenuContent : BmSDK.BmGame.RDebugMenu, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_DoDifficultyProgressionMenu;
-    /// <summary>
-    /// Function: DoDifficultyProgressionMenu
-    /// </summary>
     public unsafe virtual void DoDifficultyProgressionMenu()
     {
         if (__fn_DoDifficultyProgressionMenu?.IsValid != true) __fn_DoDifficultyProgressionMenu = this.FindFunction("DoDifficultyProgressionMenu", true);
@@ -146,9 +123,6 @@ public partial class RDebugMenuContent : BmSDK.BmGame.RDebugMenu, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_DoSideStoryDebugMenu;
-    /// <summary>
-    /// Function: DoSideStoryDebugMenu
-    /// </summary>
     public unsafe virtual void DoSideStoryDebugMenu()
     {
         if (__fn_DoSideStoryDebugMenu?.IsValid != true) __fn_DoSideStoryDebugMenu = this.FindFunction("DoSideStoryDebugMenu", true);
@@ -159,9 +133,6 @@ public partial class RDebugMenuContent : BmSDK.BmGame.RDebugMenu, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_DoGadgetsMenu;
-    /// <summary>
-    /// Function: DoGadgetsMenu
-    /// </summary>
     public unsafe virtual void DoGadgetsMenu()
     {
         if (__fn_DoGadgetsMenu?.IsValid != true) __fn_DoGadgetsMenu = this.FindFunction("DoGadgetsMenu", true);
@@ -172,9 +143,6 @@ public partial class RDebugMenuContent : BmSDK.BmGame.RDebugMenu, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_DoBossMenu;
-    /// <summary>
-    /// Function: DoBossMenu
-    /// </summary>
     public unsafe virtual void DoBossMenu()
     {
         if (__fn_DoBossMenu?.IsValid != true) __fn_DoBossMenu = this.FindFunction("DoBossMenu", true);
@@ -185,9 +153,6 @@ public partial class RDebugMenuContent : BmSDK.BmGame.RDebugMenu, BmSDK.IGameObj
     }
 
     private static BmSDK.FName __name_DoMenuItems;
-    /// <summary>
-    /// Function: DoMenuItems
-    /// </summary>
     public unsafe override void DoMenuItems()
     {
         if (__name_DoMenuItems.Index == 0) __name_DoMenuItems = new("DoMenuItems");
@@ -198,9 +163,6 @@ public partial class RDebugMenuContent : BmSDK.BmGame.RDebugMenu, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_SetLevelVisible;
-    /// <summary>
-    /// Function: SetLevelVisible
-    /// </summary>
     public unsafe virtual void SetLevelVisible(BmSDK.FString LevelName, BmSDK.FString LevelType, bool bVisible)
     {
         if (__fn_SetLevelVisible?.IsValid != true) __fn_SetLevelVisible = this.FindFunction("SetLevelVisible", true);
@@ -214,9 +176,6 @@ public partial class RDebugMenuContent : BmSDK.BmGame.RDebugMenu, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_DoCapeMenuItems;
-    /// <summary>
-    /// Function: DoCapeMenuItems
-    /// </summary>
     public unsafe virtual void DoCapeMenuItems(BmSDK.Engine.Actor BatmanActor)
     {
         if (__fn_DoCapeMenuItems?.IsValid != true) __fn_DoCapeMenuItems = this.FindFunction("DoCapeMenuItems", true);
@@ -228,9 +187,6 @@ public partial class RDebugMenuContent : BmSDK.BmGame.RDebugMenu, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_DoCapeDebugStateChangeMenu;
-    /// <summary>
-    /// Function: DoCapeDebugStateChangeMenu
-    /// </summary>
     public unsafe virtual void DoCapeDebugStateChangeMenu(BmSDK.BmGame.RCapeComponent CapeComponent)
     {
         if (__fn_DoCapeDebugStateChangeMenu?.IsValid != true) __fn_DoCapeDebugStateChangeMenu = this.FindFunction("DoCapeDebugStateChangeMenu", true);
@@ -242,9 +198,6 @@ public partial class RDebugMenuContent : BmSDK.BmGame.RDebugMenu, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_GetCapeComponentFromActor;
-    /// <summary>
-    /// Function: GetCapeComponentFromActor
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RCapeComponent GetCapeComponentFromActor(BmSDK.Engine.Actor BatmanActor)
     {
         if (__fn_GetCapeComponentFromActor?.IsValid != true) __fn_GetCapeComponentFromActor = this.FindFunction("GetCapeComponentFromActor", true);
@@ -256,9 +209,6 @@ public partial class RDebugMenuContent : BmSDK.BmGame.RDebugMenu, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_DoBatmanStrikeListMenu;
-    /// <summary>
-    /// Function: DoBatmanStrikeListMenu
-    /// </summary>
     public unsafe virtual void DoBatmanStrikeListMenu()
     {
         if (__fn_DoBatmanStrikeListMenu?.IsValid != true) __fn_DoBatmanStrikeListMenu = this.FindFunction("DoBatmanStrikeListMenu", true);
@@ -269,9 +219,6 @@ public partial class RDebugMenuContent : BmSDK.BmGame.RDebugMenu, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_DoPSCMenu;
-    /// <summary>
-    /// Function: DoPSCMenu
-    /// </summary>
     public unsafe virtual void DoPSCMenu()
     {
         if (__fn_DoPSCMenu?.IsValid != true) __fn_DoPSCMenu = this.FindFunction("DoPSCMenu", true);
@@ -282,9 +229,6 @@ public partial class RDebugMenuContent : BmSDK.BmGame.RDebugMenu, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_DoPerCharacterTypeAudioItems;
-    /// <summary>
-    /// Function: DoPerCharacterTypeAudioItems
-    /// </summary>
     public unsafe virtual void DoPerCharacterTypeAudioItems(out BmSDK.BmGame.RPersistentDebugData.FPerCharacterTypeAnimDebug Options, BmSDK.FString CharacterName)
     {
         if (__fn_DoPerCharacterTypeAudioItems?.IsValid != true) __fn_DoPerCharacterTypeAudioItems = this.FindFunction("DoPerCharacterTypeAudioItems", true);
@@ -297,9 +241,6 @@ public partial class RDebugMenuContent : BmSDK.BmGame.RDebugMenu, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_DoPerCharacterTypeAnimItems;
-    /// <summary>
-    /// Function: DoPerCharacterTypeAnimItems
-    /// </summary>
     public unsafe virtual void DoPerCharacterTypeAnimItems(out BmSDK.BmGame.RPersistentDebugData.FPerCharacterTypeAnimDebug Options, BmSDK.FString CharacterName)
     {
         if (__fn_DoPerCharacterTypeAnimItems?.IsValid != true) __fn_DoPerCharacterTypeAnimItems = this.FindFunction("DoPerCharacterTypeAnimItems", true);
@@ -312,9 +253,6 @@ public partial class RDebugMenuContent : BmSDK.BmGame.RDebugMenu, BmSDK.IGameObj
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -324,126 +262,84 @@ public partial class RDebugMenuContent : BmSDK.BmGame.RDebugMenu, BmSDK.IGameObj
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: GameInfo
-    /// </summary>
     public unsafe BmSDK.BmGame.RGameInfo GameInfo
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RGameInfo>(Ptr + 632); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 632); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ConsoleEvents
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> ConsoleEvents
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 636); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 636); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ConsoleEventDescs
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> ConsoleEventDescs
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 648); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 648); }
     }
 
-    /// <summary>
-    /// IntProperty: ConsoleEventIndex
-    /// </summary>
     public unsafe int ConsoleEventIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 660); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 660); }
     }
 
-    /// <summary>
-    /// ArrayProperty: LevelStreamingTypes
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> LevelStreamingTypes
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 664); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 664); }
     }
 
-    /// <summary>
-    /// ArrayProperty: CharacterClasses
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Class> CharacterClasses
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Class>>(Ptr + 676); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 676); }
     }
 
-    /// <summary>
-    /// ArrayProperty: SoundCues
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.SoundCue> SoundCues
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.SoundCue>>(Ptr + 688); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 688); }
     }
 
-    /// <summary>
-    /// ComponentProperty: AudioComponent
-    /// </summary>
     public unsafe BmSDK.Engine.AudioComponent AudioComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AudioComponent>(Ptr + 700); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 700); }
     }
 
-    /// <summary>
-    /// IntProperty: AngleAudioComponent
-    /// </summary>
     public unsafe int AngleAudioComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 704); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 704); }
     }
 
-    /// <summary>
-    /// BoolProperty: bEnableSharedCapeOptions
-    /// </summary>
     public unsafe bool bEnableSharedCapeOptions
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 708) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 708); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 708); }
     }
 
-    /// <summary>
-    /// BoolProperty: RopeOptions
-    /// </summary>
     public unsafe bool RopeOptions
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 708) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 708); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 708); }
     }
 
-    /// <summary>
-    /// BoolProperty: PhysicsOptions
-    /// </summary>
     public unsafe bool PhysicsOptions
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 708) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 708); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 708); }
     }
 
-    /// <summary>
-    /// IntProperty: LevelStreamingOptions
-    /// </summary>
     public unsafe int LevelStreamingOptions
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 712); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 712); }
     }
 
-    /// <summary>
-    /// IntProperty: CurrDebugCapeStateChangeSetting
-    /// </summary>
     public unsafe int CurrDebugCapeStateChangeSetting
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 716); }

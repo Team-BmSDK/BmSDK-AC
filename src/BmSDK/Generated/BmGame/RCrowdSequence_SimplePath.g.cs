@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCrowdSequence_SimplePath<br/>
-/// (size = 476)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCrowdSequence_SimplePath : BmSDK.BmGame.RCrowdSequence, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCrowdSequence_SimplePath : BmSDK.BmGame.RCrowdSequence, Bm
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_EndSequence;
-    /// <summary>
-    /// Function: EndSequence
-    /// </summary>
     public unsafe override void EndSequence()
     {
         if (__name_EndSequence.Index == 0) __name_EndSequence = new("EndSequence");
@@ -92,9 +81,6 @@ public partial class RCrowdSequence_SimplePath : BmSDK.BmGame.RCrowdSequence, Bm
     }
 
     private static BmSDK.FName __name_UpdateAttractors;
-    /// <summary>
-    /// Function: UpdateAttractors
-    /// </summary>
     public unsafe override void UpdateAttractors(float DeltaTime)
     {
         if (__name_UpdateAttractors.Index == 0) __name_UpdateAttractors = new("UpdateAttractors");
@@ -106,9 +92,6 @@ public partial class RCrowdSequence_SimplePath : BmSDK.BmGame.RCrowdSequence, Bm
     }
 
     private static BmSDK.FName __name_CreateAttractors;
-    /// <summary>
-    /// Function: CreateAttractors
-    /// </summary>
     public unsafe override void CreateAttractors()
     {
         if (__name_CreateAttractors.Index == 0) __name_CreateAttractors = new("CreateAttractors");
@@ -119,9 +102,6 @@ public partial class RCrowdSequence_SimplePath : BmSDK.BmGame.RCrowdSequence, Bm
     }
 
     private static BmSDK.FName __name_GetSpawnLocation;
-    /// <summary>
-    /// Function: GetSpawnLocation
-    /// </summary>
     public unsafe override System.Numerics.Vector3 GetSpawnLocation()
     {
         if (__name_GetSpawnLocation.Index == 0) __name_GetSpawnLocation = new("GetSpawnLocation");
@@ -131,54 +111,36 @@ public partial class RCrowdSequence_SimplePath : BmSDK.BmGame.RCrowdSequence, Bm
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// ObjectProperty: StartActor
-    /// </summary>
     public unsafe BmSDK.Engine.Actor StartActor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 452); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
 
-    /// <summary>
-    /// ObjectProperty: EndActor
-    /// </summary>
     public unsafe BmSDK.Engine.Actor EndActor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 456); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 456); }
     }
 
-    /// <summary>
-    /// FloatProperty: AttractionStrength
-    /// </summary>
     public unsafe float AttractionStrength
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 460); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 460); }
     }
 
-    /// <summary>
-    /// FloatProperty: AttractionRadius
-    /// </summary>
     public unsafe float AttractionRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 464); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 464); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Attractor
-    /// </summary>
     public unsafe BmSDK.BmGame.RCrowdAttractor Attractor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RCrowdAttractor>(Ptr + 468); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 468); }
     }
 
-    /// <summary>
-    /// FloatProperty: AttractorClearTimer
-    /// </summary>
     public unsafe float AttractorClearTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 472); }

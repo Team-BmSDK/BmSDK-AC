@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSpecialMoveConfig_RelativeAnimWithAlignment<br/>
-/// (size = 360)
-/// (flags = 4114)
-/// </summary>
 public partial class RSpecialMoveConfig_RelativeAnimWithAlignment : BmSDK.BmGame.RSpecialMoveConfig_RelativeAnimMove, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,18 +70,12 @@ public partial class RSpecialMoveConfig_RelativeAnimWithAlignment : BmSDK.BmGame
         where TComponent : class, Framework.IScriptComponent<RSpecialMoveConfig_RelativeAnimWithAlignment>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// NameProperty: StartMovementStance
-    /// </summary>
     public unsafe BmSDK.FName StartMovementStance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 348); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 348); }
     }
 
-    /// <summary>
-    /// FloatProperty: AnimationStartRadius
-    /// </summary>
     public unsafe float AnimationStartRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 356); }

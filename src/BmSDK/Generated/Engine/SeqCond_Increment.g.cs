@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqCond_Increment<br/>
-/// (size = 192)
-/// (flags = 134217874)
-/// </summary>
 public partial class SeqCond_Increment : BmSDK.Engine.SequenceCondition, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,27 +70,18 @@ public partial class SeqCond_Increment : BmSDK.Engine.SequenceCondition, BmSDK.I
         where TComponent : class, Framework.IScriptComponent<SeqCond_Increment>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// IntProperty: IncrementAmount
-    /// </summary>
     public unsafe int IncrementAmount
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 180); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 180); }
     }
 
-    /// <summary>
-    /// IntProperty: ValueA
-    /// </summary>
     public unsafe int ValueA
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 184); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 184); }
     }
 
-    /// <summary>
-    /// IntProperty: ValueB
-    /// </summary>
     public unsafe int ValueB
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 188); }

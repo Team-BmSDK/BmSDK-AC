@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RCatwomanXRayViewPostProcess<br/>
-/// (size = 128)
-/// (flags = 18)
-/// </summary>
 public partial class RCatwomanXRayViewPostProcess : BmSDK.BmGame.RXRayViewPostProcess, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

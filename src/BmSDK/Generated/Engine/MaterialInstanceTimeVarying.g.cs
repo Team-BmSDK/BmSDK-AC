@@ -1,12 +1,25 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: MaterialInstanceTimeVarying<br/>
-/// (size = 232)
-/// (flags = 134217874)
+/// When adding new functionality to this you will (sadly) need to touch a number of places:
+/// <para/>
+/// MaterialInstanceTimeVarying.uc for the actual data that will be used in the game
+/// <br/>MaterialEditorInstanceTimeVarying.uc for the editor property dialog that will be used to edit the data you just added
+/// <para/>
+/// MaterialInstanceTimeVaryingHelpers.h void UMaterialEditorInstanceTimeVarying::CopyToSourceInstance()
+/// <br/>template&lt; typename MI_TYPE, typename ARRAY_TYPE &gt; (this copies
+/// <br/>void UpdateParameterValueOverTimeValues(
+/// <para/>
+/// MaterialInstanceTimeVaryingEditor.cpp void UMaterialEditorInstanceTimeVarying::RegenerateArrays() (each of the different types when it sets each param (ughh!))
+/// <para/>
+/// MaterialInstanceTimeVarying.cpp void UMaterialInstanceTimeVarying::Set___ (to set the default values)
+/// <para/>
+/// MaterialInstanceConstant.cpp static void UpdateMICResources(UMaterialInstanceTimeVarying* Instance) (to send the data over to the rendering thread (if it needs it) (hopefully most data can be encapsulated in the 'struct native ParameterValueOverTime' which all of the specialized data structs derrive from
+/// <para/>
+/// MaterialInstance.h struct FTimeVaryingDataTypeBase
+/// <para/>
+/// BaseEditior.ini need to look at the [UnrealEd.CustomPropertyItemBindings] and add a new entry for any new types that you create
+/// <br/>(i.e. if you want a specialized PropertySheet view/editing)
 /// </summary>
 public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance, BmSDK.IGameObject
 {
@@ -79,9 +92,6 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_SetVectorParameterValue;
-    /// <summary>
-    /// Function: SetVectorParameterValue
-    /// </summary>
     public unsafe override void SetVectorParameterValue(BmSDK.FName ParameterName, out BmSDK.GameObject.FLinearColor Value)
     {
         if (__name_SetVectorParameterValue.Index == 0) __name_SetVectorParameterValue = new("SetVectorParameterValue");
@@ -101,9 +111,6 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
     }
 
     private static BmSDK.FName __name_SetTextureParameterValue;
-    /// <summary>
-    /// Function: SetTextureParameterValue
-    /// </summary>
     public unsafe override void SetTextureParameterValue(BmSDK.FName ParameterName, BmSDK.Engine.Texture Value)
     {
         if (__name_SetTextureParameterValue.Index == 0) __name_SetTextureParameterValue = new("SetTextureParameterValue");
@@ -124,7 +131,7 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
 
     private static BmSDK.Function __fn_SetDuration;
     /// <summary>
-    /// Function: SetDuration
+    /// This sets how long the MITV will be around (i.e. this MITV is owned by a decal which lasts N seconds)
     /// </summary>
     public unsafe virtual void SetDuration(float Value)
     {
@@ -145,7 +152,9 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
 
     private static BmSDK.FName __name_SetScalarParameterValue;
     /// <summary>
-    /// Function: SetScalarParameterValue
+    /// For MITVs you can utilize both single Scalar values and InterpCurve values.
+    /// <para/>
+    /// If there is any data in the InterpCurve, then the MITV will utilize that. Else it will utilize the Scalar value of the same name.
     /// </summary>
     public unsafe override void SetScalarParameterValue(BmSDK.FName ParameterName, float Value)
     {
@@ -166,9 +175,6 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
     }
 
     private static BmSDK.FName __name_SetParent;
-    /// <summary>
-    /// Function: SetParent
-    /// </summary>
     public unsafe override void SetParent(BmSDK.Engine.MaterialInterface NewParent)
     {
         if (__name_SetParent.Index == 0) __name_SetParent = new("SetParent");
@@ -187,7 +193,7 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
     }
 
     /// <summary>
-    /// BoolProperty: bAutoActivateAll
+    /// causes all parameters to start playing immediately
     /// </summary>
     public unsafe bool bAutoActivateAll
     {
@@ -196,7 +202,7 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
     }
 
     /// <summary>
-    /// FloatProperty: Duration
+    /// This sets how long the MITV will be around (i.e. this MITV is owned by a decal which lasts N seconds). It is used for bOffsetFromEnd functionality
     /// </summary>
     public unsafe float Duration
     {
@@ -204,51 +210,33 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 180); }
     }
 
-    /// <summary>
-    /// ArrayProperty: FontParameterValues
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.MaterialInstanceTimeVarying.FFontParameterValueOverTime> FontParameterValues
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.MaterialInstanceTimeVarying.FFontParameterValueOverTime>>(Ptr + 184); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 184); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ScalarParameterValues
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.MaterialInstanceTimeVarying.FScalarParameterValueOverTime> ScalarParameterValues
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.MaterialInstanceTimeVarying.FScalarParameterValueOverTime>>(Ptr + 196); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 196); }
     }
 
-    /// <summary>
-    /// ArrayProperty: TextureParameterValues
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.MaterialInstanceTimeVarying.FTextureParameterValueOverTime> TextureParameterValues
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.MaterialInstanceTimeVarying.FTextureParameterValueOverTime>>(Ptr + 208); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 208); }
     }
 
-    /// <summary>
-    /// ArrayProperty: VectorParameterValues
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.MaterialInstanceTimeVarying.FVectorParameterValueOverTime> VectorParameterValues
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.MaterialInstanceTimeVarying.FVectorParameterValueOverTime>>(Ptr + 220); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 220); }
     }
 
-    /// <summary>
-    /// Struct: FVectorParameterValueOverTime
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 68)]
     public partial record struct FVectorParameterValueOverTime
     {
-        /// <summary>
-        /// StructProperty: ExpressionGUID
-        /// </summary>
         public unsafe BmSDK.GameObject.FGuid ExpressionGUID
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FGuid>(Ptr + 0); }; }
@@ -256,7 +244,7 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         }
 
         /// <summary>
-        /// FloatProperty: StartTime
+        /// when this is parameter is to start "ticking" then this value will be set to the current game time
         /// </summary>
         public unsafe float StartTime
         {
@@ -264,9 +252,6 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// NameProperty: ParameterName
-        /// </summary>
         public unsafe BmSDK.FName ParameterName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 8); }; }
@@ -274,7 +259,7 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         }
 
         /// <summary>
-        /// BoolProperty: bLoop
+        /// if true, then the CycleTime is the loop time and time loops
         /// </summary>
         public unsafe bool bLoop
         {
@@ -283,7 +268,7 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         }
 
         /// <summary>
-        /// BoolProperty: bAutoActivate
+        /// This will auto activate this param
         /// </summary>
         public unsafe bool bAutoActivate
         {
@@ -292,7 +277,7 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         }
 
         /// <summary>
-        /// FloatProperty: CycleTime
+        /// this controls time normalization and the loop time
         /// </summary>
         public unsafe float CycleTime
         {
@@ -301,7 +286,7 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         }
 
         /// <summary>
-        /// BoolProperty: bNormalizeTime
+        /// if true, then the CycleTime is used to scale time so all keys are between zero and one
         /// </summary>
         public unsafe bool bNormalizeTime
         {
@@ -310,7 +295,7 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         }
 
         /// <summary>
-        /// FloatProperty: OffsetTime
+        /// How much time this will wait before actually firing off. This is useful for keeping the curves being just the data for controlling the param and not a bunch of slack in the beginning (e.g. to wait N seconds then start fading)
         /// </summary>
         public unsafe float OffsetTime
         {
@@ -319,7 +304,7 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         }
 
         /// <summary>
-        /// BoolProperty: bOffsetFromEnd
+        /// When using OffsetTime it is nice to be able to offset from the end of the decal's lifetime (e.g. you want to fade out the decal, you want to change the color of the decal before it fades away etc.)
         /// </summary>
         public unsafe bool bOffsetFromEnd
         {
@@ -327,9 +312,6 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 32); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 32); }; }
         }
 
-        /// <summary>
-        /// StructProperty: ParameterValue
-        /// </summary>
         public unsafe BmSDK.GameObject.FLinearColor ParameterValue
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FLinearColor>(Ptr + 36); }; }
@@ -337,7 +319,7 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         }
 
         /// <summary>
-        /// StructProperty: ParameterValueCurve
+        /// This will automatically be used if there are any values in this Curve
         /// </summary>
         public unsafe BmSDK.GameObject.FInterpCurveVector ParameterValueCurve
         {
@@ -346,15 +328,9 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         }
     }
 
-    /// <summary>
-    /// Struct: FTextureParameterValueOverTime
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 40)]
     public partial record struct FTextureParameterValueOverTime
     {
-        /// <summary>
-        /// StructProperty: ExpressionGUID
-        /// </summary>
         public unsafe BmSDK.GameObject.FGuid ExpressionGUID
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FGuid>(Ptr + 0); }; }
@@ -362,7 +338,7 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         }
 
         /// <summary>
-        /// FloatProperty: StartTime
+        /// when this is parameter is to start "ticking" then this value will be set to the current game time
         /// </summary>
         public unsafe float StartTime
         {
@@ -370,9 +346,6 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// NameProperty: ParameterName
-        /// </summary>
         public unsafe BmSDK.FName ParameterName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 8); }; }
@@ -380,7 +353,7 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         }
 
         /// <summary>
-        /// BoolProperty: bLoop
+        /// if true, then the CycleTime is the loop time and time loops
         /// </summary>
         public unsafe bool bLoop
         {
@@ -389,7 +362,7 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         }
 
         /// <summary>
-        /// BoolProperty: bAutoActivate
+        /// This will auto activate this param
         /// </summary>
         public unsafe bool bAutoActivate
         {
@@ -398,7 +371,7 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         }
 
         /// <summary>
-        /// FloatProperty: CycleTime
+        /// this controls time normalization and the loop time
         /// </summary>
         public unsafe float CycleTime
         {
@@ -407,7 +380,7 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         }
 
         /// <summary>
-        /// BoolProperty: bNormalizeTime
+        /// if true, then the CycleTime is used to scale time so all keys are between zero and one
         /// </summary>
         public unsafe bool bNormalizeTime
         {
@@ -416,7 +389,7 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         }
 
         /// <summary>
-        /// FloatProperty: OffsetTime
+        /// How much time this will wait before actually firing off. This is useful for keeping the curves being just the data for controlling the param and not a bunch of slack in the beginning (e.g. to wait N seconds then start fading)
         /// </summary>
         public unsafe float OffsetTime
         {
@@ -425,7 +398,7 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         }
 
         /// <summary>
-        /// BoolProperty: bOffsetFromEnd
+        /// When using OffsetTime it is nice to be able to offset from the end of the decal's lifetime (e.g. you want to fade out the decal, you want to change the color of the decal before it fades away etc.)
         /// </summary>
         public unsafe bool bOffsetFromEnd
         {
@@ -433,9 +406,6 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 32); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 32); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: ParameterValue
-        /// </summary>
         public unsafe BmSDK.Engine.Texture ParameterValue
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Texture>(Ptr + 36); }; }
@@ -443,15 +413,9 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         }
     }
 
-    /// <summary>
-    /// Struct: FScalarParameterValueOverTime
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 56)]
     public partial record struct FScalarParameterValueOverTime
     {
-        /// <summary>
-        /// StructProperty: ExpressionGUID
-        /// </summary>
         public unsafe BmSDK.GameObject.FGuid ExpressionGUID
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FGuid>(Ptr + 0); }; }
@@ -459,7 +423,7 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         }
 
         /// <summary>
-        /// FloatProperty: StartTime
+        /// when this is parameter is to start "ticking" then this value will be set to the current game time
         /// </summary>
         public unsafe float StartTime
         {
@@ -467,9 +431,6 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// NameProperty: ParameterName
-        /// </summary>
         public unsafe BmSDK.FName ParameterName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 8); }; }
@@ -477,7 +438,7 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         }
 
         /// <summary>
-        /// BoolProperty: bLoop
+        /// if true, then the CycleTime is the loop time and time loops
         /// </summary>
         public unsafe bool bLoop
         {
@@ -486,7 +447,7 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         }
 
         /// <summary>
-        /// BoolProperty: bAutoActivate
+        /// This will auto activate this param
         /// </summary>
         public unsafe bool bAutoActivate
         {
@@ -495,7 +456,7 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         }
 
         /// <summary>
-        /// FloatProperty: CycleTime
+        /// this controls time normalization and the loop time
         /// </summary>
         public unsafe float CycleTime
         {
@@ -504,7 +465,7 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         }
 
         /// <summary>
-        /// BoolProperty: bNormalizeTime
+        /// if true, then the CycleTime is used to scale time so all keys are between zero and one
         /// </summary>
         public unsafe bool bNormalizeTime
         {
@@ -513,7 +474,7 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         }
 
         /// <summary>
-        /// FloatProperty: OffsetTime
+        /// How much time this will wait before actually firing off. This is useful for keeping the curves being just the data for controlling the param and not a bunch of slack in the beginning (e.g. to wait N seconds then start fading)
         /// </summary>
         public unsafe float OffsetTime
         {
@@ -522,7 +483,7 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         }
 
         /// <summary>
-        /// BoolProperty: bOffsetFromEnd
+        /// When using OffsetTime it is nice to be able to offset from the end of the decal's lifetime (e.g. you want to fade out the decal, you want to change the color of the decal before it fades away etc.)
         /// </summary>
         public unsafe bool bOffsetFromEnd
         {
@@ -531,7 +492,7 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         }
 
         /// <summary>
-        /// FloatProperty: ParameterValue
+        /// This allows MITVs to have both single scalar and curve values
         /// </summary>
         public unsafe float ParameterValue
         {
@@ -540,7 +501,7 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         }
 
         /// <summary>
-        /// StructProperty: ParameterValueCurve
+        /// This will automatically be used if there are any values in this Curve
         /// </summary>
         public unsafe BmSDK.GameObject.FInterpCurveFloat ParameterValueCurve
         {
@@ -549,15 +510,9 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         }
     }
 
-    /// <summary>
-    /// Struct: FFontParameterValueOverTime
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 44)]
     public partial record struct FFontParameterValueOverTime
     {
-        /// <summary>
-        /// StructProperty: ExpressionGUID
-        /// </summary>
         public unsafe BmSDK.GameObject.FGuid ExpressionGUID
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FGuid>(Ptr + 0); }; }
@@ -565,7 +520,7 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         }
 
         /// <summary>
-        /// FloatProperty: StartTime
+        /// when this is parameter is to start "ticking" then this value will be set to the current game time
         /// </summary>
         public unsafe float StartTime
         {
@@ -573,9 +528,6 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// NameProperty: ParameterName
-        /// </summary>
         public unsafe BmSDK.FName ParameterName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 8); }; }
@@ -583,7 +535,7 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         }
 
         /// <summary>
-        /// BoolProperty: bLoop
+        /// if true, then the CycleTime is the loop time and time loops
         /// </summary>
         public unsafe bool bLoop
         {
@@ -592,7 +544,7 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         }
 
         /// <summary>
-        /// BoolProperty: bAutoActivate
+        /// This will auto activate this param
         /// </summary>
         public unsafe bool bAutoActivate
         {
@@ -601,7 +553,7 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         }
 
         /// <summary>
-        /// FloatProperty: CycleTime
+        /// this controls time normalization and the loop time
         /// </summary>
         public unsafe float CycleTime
         {
@@ -610,7 +562,7 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         }
 
         /// <summary>
-        /// BoolProperty: bNormalizeTime
+        /// if true, then the CycleTime is used to scale time so all keys are between zero and one
         /// </summary>
         public unsafe bool bNormalizeTime
         {
@@ -619,7 +571,7 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         }
 
         /// <summary>
-        /// FloatProperty: OffsetTime
+        /// How much time this will wait before actually firing off. This is useful for keeping the curves being just the data for controlling the param and not a bunch of slack in the beginning (e.g. to wait N seconds then start fading)
         /// </summary>
         public unsafe float OffsetTime
         {
@@ -628,7 +580,7 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         }
 
         /// <summary>
-        /// BoolProperty: bOffsetFromEnd
+        /// When using OffsetTime it is nice to be able to offset from the end of the decal's lifetime (e.g. you want to fade out the decal, you want to change the color of the decal before it fades away etc.)
         /// </summary>
         public unsafe bool bOffsetFromEnd
         {
@@ -636,18 +588,12 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 32); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 32); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: FontValue
-        /// </summary>
         public unsafe BmSDK.Engine.Font FontValue
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Font>(Ptr + 36); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 36); }; }
         }
 
-        /// <summary>
-        /// IntProperty: FontPage
-        /// </summary>
         public unsafe int FontPage
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 40); }; }
@@ -655,15 +601,9 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         }
     }
 
-    /// <summary>
-    /// Struct: FParameterValueOverTime
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 36)]
     public partial record struct FParameterValueOverTime
     {
-        /// <summary>
-        /// StructProperty: ExpressionGUID
-        /// </summary>
         public unsafe BmSDK.GameObject.FGuid ExpressionGUID
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FGuid>(Ptr + 0); }; }
@@ -671,7 +611,7 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         }
 
         /// <summary>
-        /// FloatProperty: StartTime
+        /// when this is parameter is to start "ticking" then this value will be set to the current game time
         /// </summary>
         public unsafe float StartTime
         {
@@ -679,9 +619,6 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// NameProperty: ParameterName
-        /// </summary>
         public unsafe BmSDK.FName ParameterName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 8); }; }
@@ -689,7 +626,7 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         }
 
         /// <summary>
-        /// BoolProperty: bLoop
+        /// if true, then the CycleTime is the loop time and time loops
         /// </summary>
         public unsafe bool bLoop
         {
@@ -698,7 +635,7 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         }
 
         /// <summary>
-        /// BoolProperty: bAutoActivate
+        /// This will auto activate this param
         /// </summary>
         public unsafe bool bAutoActivate
         {
@@ -707,7 +644,7 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         }
 
         /// <summary>
-        /// FloatProperty: CycleTime
+        /// this controls time normalization and the loop time
         /// </summary>
         public unsafe float CycleTime
         {
@@ -716,7 +653,7 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         }
 
         /// <summary>
-        /// BoolProperty: bNormalizeTime
+        /// if true, then the CycleTime is used to scale time so all keys are between zero and one
         /// </summary>
         public unsafe bool bNormalizeTime
         {
@@ -725,7 +662,7 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         }
 
         /// <summary>
-        /// FloatProperty: OffsetTime
+        /// How much time this will wait before actually firing off. This is useful for keeping the curves being just the data for controlling the param and not a bunch of slack in the beginning (e.g. to wait N seconds then start fading)
         /// </summary>
         public unsafe float OffsetTime
         {
@@ -734,7 +671,7 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         }
 
         /// <summary>
-        /// BoolProperty: bOffsetFromEnd
+        /// When using OffsetTime it is nice to be able to offset from the end of the decal's lifetime (e.g. you want to fade out the decal, you want to change the color of the decal before it fades away etc.)
         /// </summary>
         public unsafe bool bOffsetFromEnd
         {

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: ActorFactoryApexDestructible<br/>
-/// (size = 120)
-/// (flags = 134230166)
+/// Apex integration for Destructible Assets
 /// </summary>
 public partial class ActorFactoryApexDestructible : BmSDK.Engine.ActorFactory, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class ActorFactoryApexDestructible : BmSDK.Engine.ActorFactory, B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// BoolProperty: bStartAwake
+    /// Starts the actor in an awake(dynamic) state
     /// </summary>
     public unsafe bool bStartAwake
     {
@@ -88,7 +83,7 @@ public partial class ActorFactoryApexDestructible : BmSDK.Engine.ActorFactory, B
     }
 
     /// <summary>
-    /// ByteProperty: RBChannel
+    /// Allows setting the RBChannel flag on the spawned rigid body's StaticMeshComponent.
     /// </summary>
     public unsafe BmSDK.Engine.PrimitiveComponent.ERBCollisionChannel RBChannel
     {
@@ -96,30 +91,21 @@ public partial class ActorFactoryApexDestructible : BmSDK.Engine.ActorFactory, B
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 96); }
     }
 
-    /// <summary>
-    /// ByteProperty: RBDominanceGroup
-    /// </summary>
     public unsafe byte RBDominanceGroup
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 97); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 97); }
     }
 
-    /// <summary>
-    /// StructProperty: DrawScale3D
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 DrawScale3D
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 100);
 
     /// <summary>
-    /// StructProperty: CollideWithChannels
+    /// Define the channels with which this actor will collide.
     /// </summary>
     public unsafe ref BmSDK.Engine.PrimitiveComponent.FRBCollisionChannelContainer CollideWithChannels
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.PrimitiveComponent.FRBCollisionChannelContainer>(Ptr + 112);
 
-    /// <summary>
-    /// ObjectProperty: DestructibleAsset
-    /// </summary>
     public unsafe BmSDK.Engine.ApexDestructibleAsset DestructibleAsset
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ApexDestructibleAsset>(Ptr + 116); }

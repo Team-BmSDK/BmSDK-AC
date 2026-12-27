@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RDmgType_Throw<br/>
-/// (size = 140)
-/// (flags = 134217874)
-/// </summary>
 public partial class RDmgType_Throw : BmSDK.BmGame.RDmgType_Strike, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

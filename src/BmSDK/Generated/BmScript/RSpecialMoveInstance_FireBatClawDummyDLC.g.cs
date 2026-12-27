@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSpecialMoveInstance_FireBatClawDummyDLC<br/>
-/// (size = 580)
-/// (flags = 8388626)
-/// </summary>
 public partial class RSpecialMoveInstance_FireBatClawDummyDLC : BmSDK.BmGame.RSpecialMoveInstance_FireBatClaw, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSpecialMoveInstance_FireBatClawDummyDLC : BmSDK.BmGame.RSp
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_FireBatClawFastProjectile;
-    /// <summary>
-    /// Function: FireBatClawFastProjectile
-    /// </summary>
     public unsafe virtual void FireBatClawFastProjectile()
     {
         if (__name_FireBatClawFastProjectile.Index == 0) __name_FireBatClawFastProjectile = new("FireBatClawFastProjectile");

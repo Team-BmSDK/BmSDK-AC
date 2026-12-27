@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqAct_PlayFaceFXAnim<br/>
-/// (size = 236)
-/// (flags = 134226066)
-/// </summary>
 public partial class SeqAct_PlayFaceFXAnim : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class SeqAct_PlayFaceFXAnim : BmSDK.Engine.SequenceAction, BmSDK.
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ObjectProperty: FaceFXAnimSetRef
+    /// Reference to FaceFX AnimSet package the animation is in
     /// </summary>
     public unsafe BmSDK.Engine.FaceFXAnimSet FaceFXAnimSetRef
     {
@@ -88,7 +80,7 @@ public partial class SeqAct_PlayFaceFXAnim : BmSDK.Engine.SequenceAction, BmSDK.
     }
 
     /// <summary>
-    /// StrProperty: FaceFXGroupName
+    /// Name of group within the FaceFXAsset to find the animation in. Case sensitive.
     /// </summary>
     public unsafe BmSDK.FString FaceFXGroupName
     {
@@ -97,7 +89,7 @@ public partial class SeqAct_PlayFaceFXAnim : BmSDK.Engine.SequenceAction, BmSDK.
     }
 
     /// <summary>
-    /// StrProperty: FaceFXAnimName
+    /// Name of FaceFX animation within the specified group to play. Case sensitive.
     /// </summary>
     public unsafe BmSDK.FString FaceFXAnimName
     {
@@ -105,9 +97,6 @@ public partial class SeqAct_PlayFaceFXAnim : BmSDK.Engine.SequenceAction, BmSDK.
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 220); }
     }
 
-    /// <summary>
-    /// ObjectProperty: DialogueEvent
-    /// </summary>
     public unsafe BmSDK.Engine.RDialogueEvent DialogueEvent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RDialogueEvent>(Ptr + 232); }

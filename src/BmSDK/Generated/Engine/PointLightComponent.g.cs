@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: PointLightComponent<br/>
-/// (size = 516)
-/// (flags = 144707730)
-/// </summary>
 public partial class PointLightComponent : BmSDK.Engine.LightComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,7 +72,7 @@ public partial class PointLightComponent : BmSDK.Engine.LightComponent, BmSDK.IG
 
     private static BmSDK.FName __name_OnUpdatePropertyBrightness;
     /// <summary>
-    /// Function: OnUpdatePropertyBrightness
+    /// Called from matinee code when Brightness property changes.
     /// </summary>
     public unsafe override void OnUpdatePropertyBrightness()
     {
@@ -93,7 +85,7 @@ public partial class PointLightComponent : BmSDK.Engine.LightComponent, BmSDK.IG
 
     private static BmSDK.FName __name_OnUpdatePropertyLightColor;
     /// <summary>
-    /// Function: OnUpdatePropertyLightColor
+    /// Called from matinee code when LightColor property changes.
     /// </summary>
     public unsafe override void OnUpdatePropertyLightColor()
     {
@@ -105,7 +97,7 @@ public partial class PointLightComponent : BmSDK.Engine.LightComponent, BmSDK.IG
     }
 
     /// <summary>
-    /// FloatProperty: ShadowRadiusMultiplier
+    /// used to control when point light shadow mapping goes to a hack mode, the ShadowRadiusMultiplier is multiplied by the radius of object's bounding sphere
     /// </summary>
     public unsafe float ShadowRadiusMultiplier
     {
@@ -113,9 +105,6 @@ public partial class PointLightComponent : BmSDK.Engine.LightComponent, BmSDK.IG
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 408); }
     }
 
-    /// <summary>
-    /// FloatProperty: Radius
-    /// </summary>
     public unsafe float Radius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 412); }
@@ -123,7 +112,7 @@ public partial class PointLightComponent : BmSDK.Engine.LightComponent, BmSDK.IG
     }
 
     /// <summary>
-    /// FloatProperty: FalloffExponent
+    /// Controls the radial falloff of the light
     /// </summary>
     public unsafe float FalloffExponent
     {
@@ -132,7 +121,7 @@ public partial class PointLightComponent : BmSDK.Engine.LightComponent, BmSDK.IG
     }
 
     /// <summary>
-    /// FloatProperty: ShadowFalloffExponent
+    /// falloff for shadow when using LightShadow_Modulate
     /// </summary>
     public unsafe float ShadowFalloffExponent
     {
@@ -141,7 +130,7 @@ public partial class PointLightComponent : BmSDK.Engine.LightComponent, BmSDK.IG
     }
 
     /// <summary>
-    /// FloatProperty: MinShadowFalloffRadius
+    /// The minimum radius at which the point light's shadow begins to attenuate.
     /// </summary>
     public unsafe float MinShadowFalloffRadius
     {
@@ -149,30 +138,18 @@ public partial class PointLightComponent : BmSDK.Engine.LightComponent, BmSDK.IG
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 424); }
     }
 
-    /// <summary>
-    /// StructProperty: CachedParentToWorld
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FMatrix CachedParentToWorld
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FMatrix>(Ptr + 432);
 
-    /// <summary>
-    /// StructProperty: Translation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 Translation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 496);
 
-    /// <summary>
-    /// ComponentProperty: PreviewLightRadius
-    /// </summary>
     public unsafe BmSDK.Engine.DrawLightRadiusComponent PreviewLightRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.DrawLightRadiusComponent>(Ptr + 508); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 508); }
     }
 
-    /// <summary>
-    /// ComponentProperty: PreviewLightSourceRadius
-    /// </summary>
     public unsafe BmSDK.Engine.DrawLightRadiusComponent PreviewLightSourceRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.DrawLightRadiusComponent>(Ptr + 512); }

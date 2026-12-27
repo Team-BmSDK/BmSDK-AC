@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: OnlineRecentPlayersList<br/>
-/// (size = 116)
-/// (flags = 22)
+/// This class holds a list of players met online that the players on this PC/console encountered. It does not persist the list. Both parties and individuals are tracked with the individuals containing all party members. Note that it only holds the unique ids of the players.
 /// </summary>
 public partial class OnlineRecentPlayersList : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -80,8 +75,11 @@ public partial class OnlineRecentPlayersList : BmSDK.GameObject, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_AddPlayerToRecentPlayers;
     /// <summary>
-    /// Function: AddPlayerToRecentPlayers
+    /// Adds a player to the recent players list
     /// </summary>
+    /// <param name="NewPlayer">
+    /// the player being added
+    /// </param>
     public unsafe virtual void AddPlayerToRecentPlayers(BmSDK.Engine.OnlineSubsystem.FUniqueNetId NewPlayer)
     {
         if (__fn_AddPlayerToRecentPlayers?.IsValid != true) __fn_AddPlayerToRecentPlayers = this.FindFunction("AddPlayerToRecentPlayers", true);
@@ -93,13 +91,13 @@ public partial class OnlineRecentPlayersList : BmSDK.GameObject, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// Struct: FCurrentPlayerMet
+    /// The set of people that the player/PC/console are currently playing with/against
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FCurrentPlayerMet
     {
         /// <summary>
-        /// IntProperty: TeamNum
+        /// The team the player is on
         /// </summary>
         public unsafe int TeamNum
         {
@@ -108,7 +106,7 @@ public partial class OnlineRecentPlayersList : BmSDK.GameObject, BmSDK.IGameObje
         }
 
         /// <summary>
-        /// IntProperty: Skill
+        /// The skill rating of the player
         /// </summary>
         public unsafe int Skill
         {
@@ -117,7 +115,7 @@ public partial class OnlineRecentPlayersList : BmSDK.GameObject, BmSDK.IGameObje
         }
 
         /// <summary>
-        /// StructProperty: NetId
+        /// The unique net id for the player
         /// </summary>
         public unsafe BmSDK.Engine.OnlineSubsystem.FUniqueNetId NetId
         {
@@ -127,13 +125,13 @@ public partial class OnlineRecentPlayersList : BmSDK.GameObject, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// Struct: FRecentParty
+    /// Holds a set of players that made up a party
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 20)]
     public partial record struct FRecentParty
     {
         /// <summary>
-        /// StructProperty: PartyLeader
+        /// The player that was the party leader
         /// </summary>
         public unsafe BmSDK.Engine.OnlineSubsystem.FUniqueNetId PartyLeader
         {
@@ -142,7 +140,7 @@ public partial class OnlineRecentPlayersList : BmSDK.GameObject, BmSDK.IGameObje
         }
 
         /// <summary>
-        /// ArrayProperty: PartyMembers
+        /// The list of players that comprise the party (should include the leader)
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.OnlineSubsystem.FUniqueNetId> PartyMembers
         {
@@ -152,7 +150,7 @@ public partial class OnlineRecentPlayersList : BmSDK.GameObject, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ArrayProperty: RecentPlayers
+    /// The set of players that players on this PC/console have recently encountered
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.OnlineSubsystem.FUniqueNetId> RecentPlayers
     {
@@ -161,7 +159,7 @@ public partial class OnlineRecentPlayersList : BmSDK.GameObject, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ArrayProperty: RecentParties
+    /// The list of recent parties that the players on this PC/console has encountered
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.OnlineRecentPlayersList.FRecentParty> RecentParties
     {
@@ -170,13 +168,13 @@ public partial class OnlineRecentPlayersList : BmSDK.GameObject, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// StructProperty: LastParty
+    /// Holds the information about the last party that a player on this pc/console was in
     /// </summary>
     public unsafe ref BmSDK.Engine.OnlineRecentPlayersList.FRecentParty LastParty
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.OnlineRecentPlayersList.FRecentParty>(Ptr + 68);
 
     /// <summary>
-    /// IntProperty: MaxRecentPlayers
+    /// The size of the recent player list to allow before losing the oldest entries
     /// </summary>
     public unsafe int MaxRecentPlayers
     {
@@ -185,7 +183,7 @@ public partial class OnlineRecentPlayersList : BmSDK.GameObject, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// IntProperty: MaxRecentParties
+    /// The size of the recent party list to allow before losing the oldest entries
     /// </summary>
     public unsafe int MaxRecentParties
     {
@@ -194,7 +192,7 @@ public partial class OnlineRecentPlayersList : BmSDK.GameObject, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// IntProperty: RecentPlayersAddIndex
+    /// The position in the array that new players should be added at
     /// </summary>
     public unsafe int RecentPlayersAddIndex
     {
@@ -203,7 +201,7 @@ public partial class OnlineRecentPlayersList : BmSDK.GameObject, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// IntProperty: RecentPartiesAddIndex
+    /// The position in the array that new parties should be added at
     /// </summary>
     public unsafe int RecentPartiesAddIndex
     {
@@ -212,7 +210,7 @@ public partial class OnlineRecentPlayersList : BmSDK.GameObject, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ArrayProperty: CurrentPlayers
+    /// Holds the list of current players (the set of players currently in a session
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.OnlineRecentPlayersList.FCurrentPlayerMet> CurrentPlayers
     {

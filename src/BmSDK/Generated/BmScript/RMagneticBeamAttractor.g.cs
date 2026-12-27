@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RMagneticBeamAttractor<br/>
-/// (size = 465)
-/// (flags = 8389138)
-/// </summary>
 public partial class RMagneticBeamAttractor : BmSDK.BmGame.RDummyTarget, BmSDK.BmGame.RMagneticBlastInterface, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RMagneticBeamAttractor : BmSDK.BmGame.RDummyTarget, BmSDK.B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetMagTargetTangent;
-    /// <summary>
-    /// Function: GetMagTargetTangent
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetMagTargetTangent()
     {
         if (__fn_GetMagTargetTangent?.IsValid != true) __fn_GetMagTargetTangent = this.FindFunction("GetMagTargetTangent", true);
@@ -92,9 +81,6 @@ public partial class RMagneticBeamAttractor : BmSDK.BmGame.RDummyTarget, BmSDK.B
     }
 
     private static BmSDK.Function __fn_IsSecondaryTarget;
-    /// <summary>
-    /// Function: IsSecondaryTarget
-    /// </summary>
     public unsafe virtual bool IsSecondaryTarget()
     {
         if (__fn_IsSecondaryTarget?.IsValid != true) __fn_IsSecondaryTarget = this.FindFunction("IsSecondaryTarget", true);
@@ -105,9 +91,6 @@ public partial class RMagneticBeamAttractor : BmSDK.BmGame.RDummyTarget, BmSDK.B
     }
 
     private static BmSDK.Function __fn_IsMagActive;
-    /// <summary>
-    /// Function: IsMagActive
-    /// </summary>
     public unsafe virtual bool IsMagActive()
     {
         if (__fn_IsMagActive?.IsValid != true) __fn_IsMagActive = this.FindFunction("IsMagActive", true);
@@ -118,9 +101,6 @@ public partial class RMagneticBeamAttractor : BmSDK.BmGame.RDummyTarget, BmSDK.B
     }
 
     private static BmSDK.FName __name_UnlinkToActor;
-    /// <summary>
-    /// Function: UnlinkToActor
-    /// </summary>
     public unsafe override bool UnlinkToActor(BmSDK.Engine.Actor LinkTarget)
     {
         if (__name_UnlinkToActor.Index == 0) __name_UnlinkToActor = new("UnlinkToActor");
@@ -132,9 +112,6 @@ public partial class RMagneticBeamAttractor : BmSDK.BmGame.RDummyTarget, BmSDK.B
     }
 
     private static BmSDK.FName __name_LinkToActor;
-    /// <summary>
-    /// Function: LinkToActor
-    /// </summary>
     public unsafe override bool LinkToActor(BmSDK.Engine.Actor LinkTarget)
     {
         if (__name_LinkToActor.Index == 0) __name_LinkToActor = new("LinkToActor");
@@ -146,9 +123,6 @@ public partial class RMagneticBeamAttractor : BmSDK.BmGame.RDummyTarget, BmSDK.B
     }
 
     private static BmSDK.Function __fn_GetActor;
-    /// <summary>
-    /// Function: GetActor
-    /// </summary>
     public unsafe virtual BmSDK.Engine.Actor GetActor()
     {
         if (__fn_GetActor?.IsValid != true) __fn_GetActor = this.FindFunction("GetActor", true);
@@ -159,9 +133,6 @@ public partial class RMagneticBeamAttractor : BmSDK.BmGame.RDummyTarget, BmSDK.B
     }
 
     private static BmSDK.Function __fn_GetMagLocation;
-    /// <summary>
-    /// Function: GetMagLocation
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetMagLocation()
     {
         if (__fn_GetMagLocation?.IsValid != true) __fn_GetMagLocation = this.FindFunction("GetMagLocation", true);
@@ -172,9 +143,6 @@ public partial class RMagneticBeamAttractor : BmSDK.BmGame.RDummyTarget, BmSDK.B
     }
 
     private static BmSDK.Function __fn_SetMagnetStrength;
-    /// <summary>
-    /// Function: SetMagnetStrength
-    /// </summary>
     public unsafe virtual float SetMagnetStrength(BmSDK.BmGame.RMagneticBlastReceiver REC, float MagStr, System.Numerics.Vector3 MagPos, float DeltaTime, bool bInitialImpulse = default, BmSDK.BmGame.RMagneticSurfaceSMBase Surface = default)
     {
         if (__fn_SetMagnetStrength?.IsValid != true) __fn_SetMagnetStrength = this.FindFunction("SetMagnetStrength", true);
@@ -191,9 +159,6 @@ public partial class RMagneticBeamAttractor : BmSDK.BmGame.RDummyTarget, BmSDK.B
     }
 
     private static BmSDK.Function __fn_Unlink;
-    /// <summary>
-    /// Function: Unlink
-    /// </summary>
     public unsafe virtual void Unlink()
     {
         if (__fn_Unlink?.IsValid != true) __fn_Unlink = this.FindFunction("Unlink", true);
@@ -203,9 +168,6 @@ public partial class RMagneticBeamAttractor : BmSDK.BmGame.RDummyTarget, BmSDK.B
         return;
     }
 
-    /// <summary>
-    /// Enum: EBeamDirection
-    /// </summary>
     public enum EBeamDirection : byte
     {
         BD_Any = 0,
@@ -213,90 +175,60 @@ public partial class RMagneticBeamAttractor : BmSDK.BmGame.RDummyTarget, BmSDK.B
         BD_MAX = 2,
     }
 
-    /// <summary>
-    /// ObjectProperty: Parent
-    /// </summary>
     public unsafe BmSDK.BmScript.RMagneticBeamAttractor Parent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RMagneticBeamAttractor>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Child
-    /// </summary>
     public unsafe BmSDK.BmScript.RMagneticBeamAttractor Child
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RMagneticBeamAttractor>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// FloatProperty: CurrentDist
-    /// </summary>
     public unsafe float CurrentDist
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 436); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 436); }
     }
 
-    /// <summary>
-    /// FloatProperty: LastUpdateTime
-    /// </summary>
     public unsafe float LastUpdateTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 440); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 440); }
     }
 
-    /// <summary>
-    /// FloatProperty: LastSwitchTime
-    /// </summary>
     public unsafe float LastSwitchTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 444); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 444); }
     }
 
-    /// <summary>
-    /// FloatProperty: CurrentSpeed
-    /// </summary>
     public unsafe float CurrentSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 448); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 448); }
     }
 
-    /// <summary>
-    /// BoolProperty: Active
-    /// </summary>
     public unsafe bool Active
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 452) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 452); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 452); }
     }
 
-    /// <summary>
-    /// FloatProperty: MinSpeed
-    /// </summary>
     public unsafe float MinSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 456); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 456); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaxSpeed
-    /// </summary>
     public unsafe float MaxSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 460); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 460); }
     }
 
-    /// <summary>
-    /// ByteProperty: BeamDirection
-    /// </summary>
     public unsafe BmSDK.BmScript.RMagneticBeamAttractor.EBeamDirection BeamDirection
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RMagneticBeamAttractor.EBeamDirection>(Ptr + 464); }

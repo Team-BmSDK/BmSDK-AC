@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RAudioHarleyHeadPoint_NonCollectable<br/>
-/// (size = 584)
-/// (flags = 8389138)
-/// </summary>
 public partial class RAudioHarleyHeadPoint_NonCollectable : BmSDK.BmGame.RAudioPoint, BmSDK.BmGame.RInteractInterface, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RAudioHarleyHeadPoint_NonCollectable : BmSDK.BmGame.RAudioP
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_TakeDamage;
-    /// <summary>
-    /// Function: TakeDamage
-    /// </summary>
     public unsafe override void TakeDamage(int DamageAmount, BmSDK.Engine.Controller EventInstigator, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 Momentum, BmSDK.Class DamageType, BmSDK.Engine.Actor.FTraceHitInfo HitInfo = default, BmSDK.Engine.Actor DamageCauser = default)
     {
         if (__name_TakeDamage.Index == 0) __name_TakeDamage = new("TakeDamage");
@@ -99,9 +88,6 @@ public partial class RAudioHarleyHeadPoint_NonCollectable : BmSDK.BmGame.RAudioP
     }
 
     private static BmSDK.FName __name_DestroyHead;
-    /// <summary>
-    /// Function: DestroyHead
-    /// </summary>
     public unsafe virtual void DestroyHead(bool bSilent = default)
     {
         if (__name_DestroyHead.Index == 0) __name_DestroyHead = new("DestroyHead");
@@ -113,9 +99,6 @@ public partial class RAudioHarleyHeadPoint_NonCollectable : BmSDK.BmGame.RAudioP
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float UpdateTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -127,9 +110,6 @@ public partial class RAudioHarleyHeadPoint_NonCollectable : BmSDK.BmGame.RAudioP
     }
 
     private static BmSDK.FName __name_CanReachItem;
-    /// <summary>
-    /// Function: CanReachItem
-    /// </summary>
     public unsafe virtual bool CanReachItem(BmSDK.Engine.Pawn CheckingPawn)
     {
         if (__name_CanReachItem.Index == 0) __name_CanReachItem = new("CanReachItem");
@@ -141,9 +121,6 @@ public partial class RAudioHarleyHeadPoint_NonCollectable : BmSDK.BmGame.RAudioP
     }
 
     private static BmSDK.FName __name_OverridesRun;
-    /// <summary>
-    /// Function: OverridesRun
-    /// </summary>
     public unsafe virtual float OverridesRun(BmSDK.BmGame.RPlayerController PC)
     {
         if (__name_OverridesRun.Index == 0) __name_OverridesRun = new("OverridesRun");
@@ -155,9 +132,6 @@ public partial class RAudioHarleyHeadPoint_NonCollectable : BmSDK.BmGame.RAudioP
     }
 
     private static BmSDK.FName __name_UsesAttackButton;
-    /// <summary>
-    /// Function: UsesAttackButton
-    /// </summary>
     public unsafe virtual bool UsesAttackButton()
     {
         if (__name_UsesAttackButton.Index == 0) __name_UsesAttackButton = new("UsesAttackButton");
@@ -168,9 +142,6 @@ public partial class RAudioHarleyHeadPoint_NonCollectable : BmSDK.BmGame.RAudioP
     }
 
     private static BmSDK.FName __name_GetLocationOffset;
-    /// <summary>
-    /// Function: GetLocationOffset
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetLocationOffset()
     {
         if (__name_GetLocationOffset.Index == 0) __name_GetLocationOffset = new("GetLocationOffset");
@@ -181,9 +152,6 @@ public partial class RAudioHarleyHeadPoint_NonCollectable : BmSDK.BmGame.RAudioP
     }
 
     private static BmSDK.FName __name_CanUseInCinematicMode;
-    /// <summary>
-    /// Function: CanUseInCinematicMode
-    /// </summary>
     public unsafe virtual bool CanUseInCinematicMode()
     {
         if (__name_CanUseInCinematicMode.Index == 0) __name_CanUseInCinematicMode = new("CanUseInCinematicMode");
@@ -194,9 +162,6 @@ public partial class RAudioHarleyHeadPoint_NonCollectable : BmSDK.BmGame.RAudioP
     }
 
     private static BmSDK.FName __name_GetUpperPrompt;
-    /// <summary>
-    /// Function: GetUpperPrompt
-    /// </summary>
     public unsafe virtual BmSDK.FString GetUpperPrompt()
     {
         if (__name_GetUpperPrompt.Index == 0) __name_GetUpperPrompt = new("GetUpperPrompt");
@@ -207,9 +172,6 @@ public partial class RAudioHarleyHeadPoint_NonCollectable : BmSDK.BmGame.RAudioP
     }
 
     private static BmSDK.FName __name_OnToggle;
-    /// <summary>
-    /// Function: OnToggle
-    /// </summary>
     public unsafe virtual void OnToggle(BmSDK.Engine.SeqAct_Toggle Action)
     {
         if (__name_OnToggle.Index == 0) __name_OnToggle = new("OnToggle");
@@ -221,9 +183,6 @@ public partial class RAudioHarleyHeadPoint_NonCollectable : BmSDK.BmGame.RAudioP
     }
 
     private static BmSDK.FName __name_EnablePrompt;
-    /// <summary>
-    /// Function: EnablePrompt
-    /// </summary>
     public unsafe virtual void EnablePrompt()
     {
         if (__name_EnablePrompt.Index == 0) __name_EnablePrompt = new("EnablePrompt");
@@ -234,9 +193,6 @@ public partial class RAudioHarleyHeadPoint_NonCollectable : BmSDK.BmGame.RAudioP
     }
 
     private static BmSDK.FName __name_TriggerSpeechEvent;
-    /// <summary>
-    /// Function: TriggerSpeechEvent
-    /// </summary>
     public unsafe virtual void TriggerSpeechEvent(bool bStopAudio)
     {
         if (__name_TriggerSpeechEvent.Index == 0) __name_TriggerSpeechEvent = new("TriggerSpeechEvent");
@@ -248,9 +204,6 @@ public partial class RAudioHarleyHeadPoint_NonCollectable : BmSDK.BmGame.RAudioP
     }
 
     private static BmSDK.FName __name_Interact;
-    /// <summary>
-    /// Function: Interact
-    /// </summary>
     public unsafe virtual void Interact(BmSDK.BmGame.RPlayerController PC)
     {
         if (__name_Interact.Index == 0) __name_Interact = new("Interact");
@@ -262,9 +215,6 @@ public partial class RAudioHarleyHeadPoint_NonCollectable : BmSDK.BmGame.RAudioP
     }
 
     private static BmSDK.FName __name_MustBeCrouched;
-    /// <summary>
-    /// Function: MustBeCrouched
-    /// </summary>
     public unsafe virtual bool MustBeCrouched()
     {
         if (__name_MustBeCrouched.Index == 0) __name_MustBeCrouched = new("MustBeCrouched");
@@ -275,9 +225,6 @@ public partial class RAudioHarleyHeadPoint_NonCollectable : BmSDK.BmGame.RAudioP
     }
 
     private static BmSDK.FName __name_IsButtonPrompt;
-    /// <summary>
-    /// Function: IsButtonPrompt
-    /// </summary>
     public unsafe virtual bool IsButtonPrompt()
     {
         if (__name_IsButtonPrompt.Index == 0) __name_IsButtonPrompt = new("IsButtonPrompt");
@@ -288,9 +235,6 @@ public partial class RAudioHarleyHeadPoint_NonCollectable : BmSDK.BmGame.RAudioP
     }
 
     private static BmSDK.FName __name_IsCounterButton;
-    /// <summary>
-    /// Function: IsCounterButton
-    /// </summary>
     public unsafe virtual bool IsCounterButton()
     {
         if (__name_IsCounterButton.Index == 0) __name_IsCounterButton = new("IsCounterButton");
@@ -301,9 +245,6 @@ public partial class RAudioHarleyHeadPoint_NonCollectable : BmSDK.BmGame.RAudioP
     }
 
     private static BmSDK.FName __name_EitherButtonAllowed;
-    /// <summary>
-    /// Function: EitherButtonAllowed
-    /// </summary>
     public unsafe virtual bool EitherButtonAllowed()
     {
         if (__name_EitherButtonAllowed.Index == 0) __name_EitherButtonAllowed = new("EitherButtonAllowed");
@@ -314,9 +255,6 @@ public partial class RAudioHarleyHeadPoint_NonCollectable : BmSDK.BmGame.RAudioP
     }
 
     private static BmSDK.FName __name_IsActive;
-    /// <summary>
-    /// Function: IsActive
-    /// </summary>
     public unsafe virtual bool IsActive(BmSDK.BmGame.RPlayerController PC)
     {
         if (__name_IsActive.Index == 0) __name_IsActive = new("IsActive");
@@ -328,9 +266,6 @@ public partial class RAudioHarleyHeadPoint_NonCollectable : BmSDK.BmGame.RAudioP
     }
 
     private static BmSDK.FName __name_GetPriority;
-    /// <summary>
-    /// Function: GetPriority
-    /// </summary>
     public unsafe virtual float GetPriority()
     {
         if (__name_GetPriority.Index == 0) __name_GetPriority = new("GetPriority");
@@ -341,9 +276,6 @@ public partial class RAudioHarleyHeadPoint_NonCollectable : BmSDK.BmGame.RAudioP
     }
 
     private static BmSDK.FName __name_GetFOVDegrees;
-    /// <summary>
-    /// Function: GetFOVDegrees
-    /// </summary>
     public unsafe virtual float GetFOVDegrees()
     {
         if (__name_GetFOVDegrees.Index == 0) __name_GetFOVDegrees = new("GetFOVDegrees");
@@ -354,9 +286,6 @@ public partial class RAudioHarleyHeadPoint_NonCollectable : BmSDK.BmGame.RAudioP
     }
 
     private static BmSDK.FName __name_GetHeightRange;
-    /// <summary>
-    /// Function: GetHeightRange
-    /// </summary>
     public unsafe virtual float GetHeightRange()
     {
         if (__name_GetHeightRange.Index == 0) __name_GetHeightRange = new("GetHeightRange");
@@ -367,9 +296,6 @@ public partial class RAudioHarleyHeadPoint_NonCollectable : BmSDK.BmGame.RAudioP
     }
 
     private static BmSDK.FName __name_GetRange;
-    /// <summary>
-    /// Function: GetRange
-    /// </summary>
     public unsafe virtual float GetRange()
     {
         if (__name_GetRange.Index == 0) __name_GetRange = new("GetRange");
@@ -380,9 +306,6 @@ public partial class RAudioHarleyHeadPoint_NonCollectable : BmSDK.BmGame.RAudioP
     }
 
     private static BmSDK.FName __name_GetPrompt;
-    /// <summary>
-    /// Function: GetPrompt
-    /// </summary>
     public unsafe virtual BmSDK.FString GetPrompt(BmSDK.Engine.PlayerController PC)
     {
         if (__name_GetPrompt.Index == 0) __name_GetPrompt = new("GetPrompt");
@@ -393,87 +316,57 @@ public partial class RAudioHarleyHeadPoint_NonCollectable : BmSDK.BmGame.RAudioP
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 4);
     }
 
-    /// <summary>
-    /// ObjectProperty: HeadlessHarley
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMesh HeadlessHarley
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMesh>(Ptr + 516); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 516); }
     }
 
-    /// <summary>
-    /// ArrayProperty: HeadBits
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.StaticMesh> HeadBits
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.StaticMesh>>(Ptr + 520); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 520); }
     }
 
-    /// <summary>
-    /// FloatProperty: ExplosionStrength
-    /// </summary>
     public unsafe float ExplosionStrength
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 532); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 532); }
     }
 
-    /// <summary>
-    /// StructProperty: ExplosionOffset
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 ExplosionOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 536);
 
-    /// <summary>
-    /// BoolProperty: bDestroyed
-    /// </summary>
     public unsafe bool bDestroyed
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 548) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 548); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 548); }
     }
 
-    /// <summary>
-    /// BoolProperty: bShowPrompt
-    /// </summary>
     public unsafe bool bShowPrompt
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 548) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 548); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 548); }
     }
 
-    /// <summary>
-    /// ComponentProperty: Interactions
-    /// </summary>
     public unsafe BmSDK.Engine.RInteractionComponent Interactions
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RInteractionComponent>(Ptr + 552); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 552); }
     }
 
-    /// <summary>
-    /// StrProperty: pickupUniqueName
-    /// </summary>
     public unsafe BmSDK.FString pickupUniqueName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 556); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 556); }
     }
 
-    /// <summary>
-    /// StrProperty: locatedFlagName
-    /// </summary>
     public unsafe BmSDK.FString locatedFlagName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 568); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 568); }
     }
 
-    /// <summary>
-    /// IntProperty: Index
-    /// </summary>
     public unsafe int Index
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580); }

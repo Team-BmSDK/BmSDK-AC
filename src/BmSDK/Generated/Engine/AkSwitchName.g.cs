@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: AkSwitchName<br/>
-/// (size = 60)
-/// (flags = 134217874)
-/// </summary>
 public partial class AkSwitchName : BmSDK.Engine.AkAsset, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class AkSwitchName : BmSDK.Engine.AkAsset, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<AkSwitchName>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ObjectProperty: ParentSwitchGroup
-    /// </summary>
     public unsafe BmSDK.Engine.AkSwitchGroupName ParentSwitchGroup
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkSwitchGroupName>(Ptr + 56); }

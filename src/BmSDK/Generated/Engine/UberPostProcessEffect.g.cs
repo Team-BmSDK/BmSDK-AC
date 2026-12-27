@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: UberPostProcessEffect<br/>
-/// (size = 288)
-/// (flags = 134217874)
+/// Uber post process effect
 /// </summary>
 public partial class UberPostProcessEffect : BmSDK.Engine.DOFBloomMotionBlurEffect, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class UberPostProcessEffect : BmSDK.Engine.DOFBloomMotionBlurEffe
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// Enum: ETonemapperType
+    /// Allows to specify the tone mapper function which maps HDR colors into the LDR color range.
     /// </summary>
     public enum ETonemapperType : byte
     {
@@ -89,41 +84,26 @@ public partial class UberPostProcessEffect : BmSDK.Engine.DOFBloomMotionBlurEffe
         Tonemapper_MAX = 3,
     }
 
-    /// <summary>
-    /// StructProperty: SceneShadows
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 SceneShadows
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 180);
 
-    /// <summary>
-    /// StructProperty: SceneHighLights
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 SceneHighLights
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 192);
 
-    /// <summary>
-    /// StructProperty: SceneMidTones
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 SceneMidTones
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 204);
 
-    /// <summary>
-    /// FloatProperty: SceneDesaturation
-    /// </summary>
     public unsafe float SceneDesaturation
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 216); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 216); }
     }
 
-    /// <summary>
-    /// StructProperty: SceneColorize
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 SceneColorize
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 220);
 
     /// <summary>
-    /// ByteProperty: TonemapperType
+    /// Allows to specify the tone mapper function which maps HDR colors into the LDR color range.
     /// </summary>
     public unsafe BmSDK.Engine.UberPostProcessEffect.ETonemapperType TonemapperType
     {
@@ -132,7 +112,7 @@ public partial class UberPostProcessEffect : BmSDK.Engine.DOFBloomMotionBlurEffe
     }
 
     /// <summary>
-    /// FloatProperty: TonemapperRange
+    /// This tonemapper property allows to specify the HDR brightness value that is mapping to the maximum LDR value. Brighter values will be mapped to white (good values are in the range 2 to 16). Only affects the "Customizable" tonemapper.
     /// </summary>
     public unsafe float TonemapperRange
     {
@@ -141,7 +121,8 @@ public partial class UberPostProcessEffect : BmSDK.Engine.DOFBloomMotionBlurEffe
     }
 
     /// <summary>
-    /// FloatProperty: TonemapperToeFactor
+    /// This tonemapper property allows to adjust the mapping of the darker colors (tonemapper toe). As the adjustment is independent per color channel it can introduce slight shifts color and saturation changes. Only affects the "Customizable" tonemapper.
+    /// <br/>0=linear .. 1=crushed darks (more filmic)
     /// </summary>
     public unsafe float TonemapperToeFactor
     {
@@ -150,7 +131,8 @@ public partial class UberPostProcessEffect : BmSDK.Engine.DOFBloomMotionBlurEffe
     }
 
     /// <summary>
-    /// FloatProperty: TonemapperScale
+    /// Scale the input for the tonemapper. Only used if a tonemapper is specified.
+    /// <br/>&gt;=0, 0:black, 1(default), &gt;1 brighter
     /// </summary>
     public unsafe float TonemapperScale
     {
@@ -159,7 +141,7 @@ public partial class UberPostProcessEffect : BmSDK.Engine.DOFBloomMotionBlurEffe
     }
 
     /// <summary>
-    /// FloatProperty: MotionBlurSoftEdgeKernelSize
+    /// The radius of the soft edge for motion blur. A value bigger than 0 enables the soft edge motion blur. The method improves motion blur by blurring the silhuette of moving objects. The method works in screen space. Therefore the performance of the method only depends on screen size, not on the object/vertex/triangle count.
     /// </summary>
     public unsafe float MotionBlurSoftEdgeKernelSize
     {
@@ -168,7 +150,7 @@ public partial class UberPostProcessEffect : BmSDK.Engine.DOFBloomMotionBlurEffe
     }
 
     /// <summary>
-    /// BoolProperty: bEnableImageGrain
+    /// Whether the image grain (noise) is enabled, to fight 8 bit quantization artifacts and to simulate film grain (scaled by SceneImageGrainScale)
     /// </summary>
     public unsafe bool bEnableImageGrain
     {
@@ -176,9 +158,6 @@ public partial class UberPostProcessEffect : BmSDK.Engine.DOFBloomMotionBlurEffe
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 252); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 252); }
     }
 
-    /// <summary>
-    /// BoolProperty: bEnableHDRTonemapper
-    /// </summary>
     public unsafe bool bEnableHDRTonemapper
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 252) & 2) != 0; }
@@ -186,7 +165,7 @@ public partial class UberPostProcessEffect : BmSDK.Engine.DOFBloomMotionBlurEffe
     }
 
     /// <summary>
-    /// FloatProperty: SceneImageGrainScale
+    /// Image grain scale, only affects the darks, &gt;=0, 0:none, 1(strong) should be less than 1
     /// </summary>
     public unsafe float SceneImageGrainScale
     {
@@ -195,7 +174,9 @@ public partial class UberPostProcessEffect : BmSDK.Engine.DOFBloomMotionBlurEffe
     }
 
     /// <summary>
-    /// FloatProperty: BloomWeightSmall
+    /// To adjust the bloom to get an extra inner, more sharp glow.
+    /// <br/>0=off
+    /// <br/>If this feature is used, it might costs additional performance depending on the bloom radius. However in some cases it might get faster as the bigger radius is done in lower resolution. The actual weight is computed as the ratio between all bloom weights.
     /// </summary>
     public unsafe float BloomWeightSmall
     {
@@ -204,7 +185,8 @@ public partial class UberPostProcessEffect : BmSDK.Engine.DOFBloomMotionBlurEffe
     }
 
     /// <summary>
-    /// FloatProperty: BloomWeightMedium
+    /// To adjust the bloom shape to reduce the extra inner and outer weight. Should be bigger than 0.
+    /// <br/>However in some cases it might get faster as the bigger radius is done in lower resolution. The actual weight is computed as the ratio between all bloom weights.
     /// </summary>
     public unsafe float BloomWeightMedium
     {
@@ -213,7 +195,9 @@ public partial class UberPostProcessEffect : BmSDK.Engine.DOFBloomMotionBlurEffe
     }
 
     /// <summary>
-    /// FloatProperty: BloomWeightLarge
+    /// To adjust the bloom to get an extra outer, more wide spread glow.
+    /// <br/>0=off
+    /// <br/>If this feature is used, it might costs additional performance depending on the bloom radius. However in some cases it might get faster as the bigger radius is done in lower resolution. The actual weight is computed as the ratio between all bloom weights.
     /// </summary>
     public unsafe float BloomWeightLarge
     {
@@ -222,7 +206,7 @@ public partial class UberPostProcessEffect : BmSDK.Engine.DOFBloomMotionBlurEffe
     }
 
     /// <summary>
-    /// FloatProperty: BloomSizeScaleSmall
+    /// Scales the small kernel size. A good number is in the range from 0.1 to 0.5. This property is only used if BloomWeightSmall specifies some weight.
     /// </summary>
     public unsafe float BloomSizeScaleSmall
     {
@@ -231,7 +215,7 @@ public partial class UberPostProcessEffect : BmSDK.Engine.DOFBloomMotionBlurEffe
     }
 
     /// <summary>
-    /// FloatProperty: BloomSizeScaleMedium
+    /// Scales the medium kernel size. A good number is in the range from 0.5 to 1.5.
     /// </summary>
     public unsafe float BloomSizeScaleMedium
     {
@@ -240,7 +224,7 @@ public partial class UberPostProcessEffect : BmSDK.Engine.DOFBloomMotionBlurEffe
     }
 
     /// <summary>
-    /// FloatProperty: BloomSizeScaleLarge
+    /// Scales the large kernel size. A good number is in the range from 2 to 4. This property is only used if BloomWeightLarge specifies some weight.
     /// </summary>
     public unsafe float BloomSizeScaleLarge
     {
@@ -248,9 +232,6 @@ public partial class UberPostProcessEffect : BmSDK.Engine.DOFBloomMotionBlurEffe
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 280); }
     }
 
-    /// <summary>
-    /// FloatProperty: SceneHDRTonemapperScale
-    /// </summary>
     public unsafe float SceneHDRTonemapperScale
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 284); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RMultiNavHandleWrapper_DisarmedSearch<br/>
-/// (size = 96)
-/// (flags = 18)
-/// </summary>
 public partial class RMultiNavHandleWrapper_DisarmedSearch : BmSDK.BmGame.RMultiNavHandleWrapper, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RMultiNavHandleWrapper_DisarmedSearch : BmSDK.BmGame.RMulti
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_FreeAllHandles;
-    /// <summary>
-    /// Function: FreeAllHandles
-    /// </summary>
     public unsafe override void FreeAllHandles()
     {
         if (__name_FreeAllHandles.Index == 0) __name_FreeAllHandles = new("FreeAllHandles");
@@ -92,9 +81,6 @@ public partial class RMultiNavHandleWrapper_DisarmedSearch : BmSDK.BmGame.RMulti
     }
 
     private static BmSDK.FName __name_GetShortestPath;
-    /// <summary>
-    /// Function: GetShortestPath
-    /// </summary>
     public unsafe override bool GetShortestPath(out float bestDist, out int BestPath)
     {
         if (__name_GetShortestPath.Index == 0) __name_GetShortestPath = new("GetShortestPath");
@@ -107,9 +93,6 @@ public partial class RMultiNavHandleWrapper_DisarmedSearch : BmSDK.BmGame.RMulti
     }
 
     private static BmSDK.Function __fn_AddDestActor;
-    /// <summary>
-    /// Function: AddDestActor
-    /// </summary>
     public unsafe virtual void AddDestActor(System.Numerics.Vector3 NewLoc, BmSDK.Engine.Actor NewActor, int NewIndex)
     {
         if (__fn_AddDestActor?.IsValid != true) __fn_AddDestActor = this.FindFunction("AddDestActor", true);
@@ -122,9 +105,6 @@ public partial class RMultiNavHandleWrapper_DisarmedSearch : BmSDK.BmGame.RMulti
         return;
     }
 
-    /// <summary>
-    /// ArrayProperty: GunSourceActorList
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Actor> GunSourceActorList
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.Actor>>(Ptr + 84); }

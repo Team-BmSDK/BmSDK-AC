@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCombatMove_BatmanStrikeVenomBeatUp<br/>
-/// (size = 1052)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_BatmanStrikeVenomBeatUp : BmSDK.BmGame.RCombatMove_BatmanStrike, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_BatmanStrikeVenomBeatUp : BmSDK.BmGame.RCombatM
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetStrikeTargetLocation;
-    /// <summary>
-    /// Function: GetStrikeTargetLocation
-    /// </summary>
     public unsafe override System.Numerics.Vector3 GetStrikeTargetLocation()
     {
         if (__name_GetStrikeTargetLocation.Index == 0) __name_GetStrikeTargetLocation = new("GetStrikeTargetLocation");
@@ -92,9 +81,6 @@ public partial class RCombatMove_BatmanStrikeVenomBeatUp : BmSDK.BmGame.RCombatM
     }
 
     private static BmSDK.FName __name_SetStrikeInfo;
-    /// <summary>
-    /// Function: SetStrikeInfo
-    /// </summary>
     public unsafe override int SetStrikeInfo()
     {
         if (__name_SetStrikeInfo.Index == 0) __name_SetStrikeInfo = new("SetStrikeInfo");
@@ -105,9 +91,6 @@ public partial class RCombatMove_BatmanStrikeVenomBeatUp : BmSDK.BmGame.RCombatM
     }
 
     private static BmSDK.FName __name_AllowNextStrike;
-    /// <summary>
-    /// Function: AllowNextStrike
-    /// </summary>
     public unsafe override void AllowNextStrike()
     {
         if (__name_AllowNextStrike.Index == 0) __name_AllowNextStrike = new("AllowNextStrike");
@@ -118,9 +101,6 @@ public partial class RCombatMove_BatmanStrikeVenomBeatUp : BmSDK.BmGame.RCombatM
     }
 
     private static BmSDK.FName __name_TriggerStunAttempted;
-    /// <summary>
-    /// Function: TriggerStunAttempted
-    /// </summary>
     public unsafe override void TriggerStunAttempted()
     {
         if (__name_TriggerStunAttempted.Index == 0) __name_TriggerStunAttempted = new("TriggerStunAttempted");
@@ -131,9 +111,6 @@ public partial class RCombatMove_BatmanStrikeVenomBeatUp : BmSDK.BmGame.RCombatM
     }
 
     private static BmSDK.FName __name_TriggerCounterAttempted;
-    /// <summary>
-    /// Function: TriggerCounterAttempted
-    /// </summary>
     public unsafe override void TriggerCounterAttempted()
     {
         if (__name_TriggerCounterAttempted.Index == 0) __name_TriggerCounterAttempted = new("TriggerCounterAttempted");
@@ -144,9 +121,6 @@ public partial class RCombatMove_BatmanStrikeVenomBeatUp : BmSDK.BmGame.RCombatM
     }
 
     private static BmSDK.FName __name_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe override void Initialise()
     {
         if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");
@@ -156,27 +130,18 @@ public partial class RCombatMove_BatmanStrikeVenomBeatUp : BmSDK.BmGame.RCombatM
         return;
     }
 
-    /// <summary>
-    /// ArrayProperty: StageSpeedMultiplier
-    /// </summary>
     public unsafe BmSDK.TArray<float> StageSpeedMultiplier
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<float>>(Ptr + 1036); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1036); }
     }
 
-    /// <summary>
-    /// BoolProperty: bQueueCounter
-    /// </summary>
     public unsafe bool bQueueCounter
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1048) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1048); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1048); }
     }
 
-    /// <summary>
-    /// BoolProperty: bQueueStun
-    /// </summary>
     public unsafe bool bQueueStun
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1048) & 2) != 0; }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMCombatThrownObject_HeavyObjectStool<br/>
-/// (size = 728)
-/// (flags = 8389138)
-/// </summary>
 public partial class RBMCombatThrownObject_HeavyObjectStool : BmSDK.BmScript.RBMCombatThrownObject_HeavyObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

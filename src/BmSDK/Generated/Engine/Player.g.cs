@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: Player<br/>
-/// (size = 80)
-/// (flags = 134217886)
+/// Corresponds to a real player (a local camera or remote net player).
 /// </summary>
 public partial class Player : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -80,8 +75,11 @@ public partial class Player : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SwitchController;
     /// <summary>
-    /// Function: SwitchController
+    /// Dynamically assign Controller to Player and set viewport.
     /// </summary>
+    /// <param name="PC">
+    /// new player controller to assign to player
+    /// </param>
     public unsafe virtual void SwitchController(BmSDK.Engine.PlayerController PC)
     {
         if (__fn_SwitchController?.IsValid != true) __fn_SwitchController = this.FindFunction("SwitchController", true);
@@ -99,9 +97,6 @@ public partial class Player : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// StructProperty: VfTable_FExec
-    /// </summary>
     public unsafe System.IntPtr VfTable_FExec
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 44); }
@@ -109,7 +104,7 @@ public partial class Player : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: Actor
+    /// The actor this player controls.
     /// </summary>
     public unsafe BmSDK.Engine.PlayerController Actor
     {
@@ -117,27 +112,18 @@ public partial class Player : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 48); }
     }
 
-    /// <summary>
-    /// IntProperty: CurrentNetSpeed
-    /// </summary>
     public unsafe int CurrentNetSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 52); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 52); }
     }
 
-    /// <summary>
-    /// IntProperty: ConfiguredInternetSpeed
-    /// </summary>
     public unsafe int ConfiguredInternetSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 56); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 56); }
     }
 
-    /// <summary>
-    /// IntProperty: ConfiguredLanSpeed
-    /// </summary>
     public unsafe int ConfiguredLanSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 60); }
@@ -145,7 +131,7 @@ public partial class Player : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: PP_DesaturationMultiplier
+    /// Global multiplier for scene desaturation PP effect.
     /// </summary>
     public unsafe float PP_DesaturationMultiplier
     {
@@ -154,7 +140,7 @@ public partial class Player : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: PP_HighlightsMultiplier
+    /// Global multiplier for scene highlights PP effect.
     /// </summary>
     public unsafe float PP_HighlightsMultiplier
     {
@@ -163,7 +149,7 @@ public partial class Player : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: PP_MidTonesMultiplier
+    /// Global multiplier for scene midtones PP effect.
     /// </summary>
     public unsafe float PP_MidTonesMultiplier
     {
@@ -172,7 +158,7 @@ public partial class Player : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: PP_ShadowsMultiplier
+    /// Global multiplier for scene shadows PP effect.
     /// </summary>
     public unsafe float PP_ShadowsMultiplier
     {

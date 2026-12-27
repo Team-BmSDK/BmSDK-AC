@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSpecialMoveConfig_RunningRelativeAnimMove<br/>
-/// (size = 372)
-/// (flags = 4114)
-/// </summary>
 public partial class RSpecialMoveConfig_RunningRelativeAnimMove : BmSDK.BmGame.RSpecialMoveConfig_RelativeAnimMove, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,72 +70,48 @@ public partial class RSpecialMoveConfig_RunningRelativeAnimMove : BmSDK.BmGame.R
         where TComponent : class, Framework.IScriptComponent<RSpecialMoveConfig_RunningRelativeAnimMove>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ByteProperty: AnimationLaunchFoot
-    /// </summary>
     public unsafe BmSDK.BmGame.RSpecialMoveConfig_RunningRelativeAnimMove.RelativeAnimLaunchFoot AnimationLaunchFoot
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSpecialMoveConfig_RunningRelativeAnimMove.RelativeAnimLaunchFoot>(Ptr + 348); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 348); }
     }
 
-    /// <summary>
-    /// FloatProperty: AnimDistScale
-    /// </summary>
     public unsafe float AnimDistScale
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 352); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 352); }
     }
 
-    /// <summary>
-    /// FloatProperty: FootFastFwdThreshold
-    /// </summary>
     public unsafe float FootFastFwdThreshold
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 356); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 356); }
     }
 
-    /// <summary>
-    /// FloatProperty: FootFastFwdScale
-    /// </summary>
     public unsafe float FootFastFwdScale
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 360); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 360); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIgnoreFootPlacement
-    /// </summary>
     public unsafe bool bIgnoreFootPlacement
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 364) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 364); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 364); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUse3dPosForPickingAnim
-    /// </summary>
     public unsafe bool bUse3dPosForPickingAnim
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 364) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 364); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 364); }
     }
 
-    /// <summary>
-    /// ObjectProperty: CapeGlideOverrideMove
-    /// </summary>
     public unsafe BmSDK.BmGame.RSpecialMoveConfig CapeGlideOverrideMove
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSpecialMoveConfig>(Ptr + 368); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 368); }
     }
 
-    /// <summary>
-    /// Enum: RelativeAnimLaunchFoot
-    /// </summary>
     public enum RelativeAnimLaunchFoot : byte
     {
         RALF_LeftFoot = 0,

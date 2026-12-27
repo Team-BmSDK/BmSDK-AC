@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RNavMeshPath_AvoidPathObjects<br/>
-/// (size = 76)
-/// (flags = 134217874)
-/// </summary>
 public partial class RNavMeshPath_AvoidPathObjects : BmSDK.Engine.NavMeshPathConstraint, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RNavMeshPath_AvoidPathObjects : BmSDK.Engine.NavMeshPathCon
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_AvoidPathObjectArray;
-    /// <summary>
-    /// Function: AvoidPathObjectArray
-    /// </summary>
     public unsafe static bool AvoidPathObjectArray(BmSDK.BmGame.RNavigationHandle NewNavHandle, BmSDK.TArray<BmSDK.Engine.Actor> AvoidObjectList)
     {
         if (__fn_AvoidPathObjectArray?.IsValid != true) __fn_AvoidPathObjectArray = StaticClass().DefaultObject.FindFunction("AvoidPathObjectArray", true);
@@ -93,9 +82,6 @@ public partial class RNavMeshPath_AvoidPathObjects : BmSDK.Engine.NavMeshPathCon
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 16);
     }
 
-    /// <summary>
-    /// ArrayProperty: AvoidObjects
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Actor> AvoidObjects
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.Actor>>(Ptr + 64); }

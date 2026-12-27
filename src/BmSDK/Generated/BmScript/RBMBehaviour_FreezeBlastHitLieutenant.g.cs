@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMBehaviour_FreezeBlastHitLieutenant<br/>
-/// (size = 436)
-/// (flags = 8210)
-/// </summary>
 public partial class RBMBehaviour_FreezeBlastHitLieutenant : BmSDK.BmGame.RBMBehaviour_FreezeBlastHit, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMBehaviour_FreezeBlastHitLieutenant : BmSDK.BmGame.RBMBeh
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_LieutenantHit;
-    /// <summary>
-    /// Function: LieutenantHit
-    /// </summary>
     public unsafe virtual void LieutenantHit()
     {
         if (__fn_LieutenantHit?.IsValid != true) __fn_LieutenantHit = this.FindFunction("LieutenantHit", true);
@@ -92,9 +81,6 @@ public partial class RBMBehaviour_FreezeBlastHitLieutenant : BmSDK.BmGame.RBMBeh
     }
 
     private static BmSDK.Function __fn_BreakTorso;
-    /// <summary>
-    /// Function: BreakTorso
-    /// </summary>
     public unsafe virtual void BreakTorso()
     {
         if (__fn_BreakTorso?.IsValid != true) __fn_BreakTorso = this.FindFunction("BreakTorso", true);
@@ -105,9 +91,6 @@ public partial class RBMBehaviour_FreezeBlastHitLieutenant : BmSDK.BmGame.RBMBeh
     }
 
     private static BmSDK.Function __fn_BreakRight;
-    /// <summary>
-    /// Function: BreakRight
-    /// </summary>
     public unsafe virtual void BreakRight()
     {
         if (__fn_BreakRight?.IsValid != true) __fn_BreakRight = this.FindFunction("BreakRight", true);
@@ -118,9 +101,6 @@ public partial class RBMBehaviour_FreezeBlastHitLieutenant : BmSDK.BmGame.RBMBeh
     }
 
     private static BmSDK.Function __fn_BreakLeft;
-    /// <summary>
-    /// Function: BreakLeft
-    /// </summary>
     public unsafe virtual void BreakLeft()
     {
         if (__fn_BreakLeft?.IsValid != true) __fn_BreakLeft = this.FindFunction("BreakLeft", true);
@@ -131,9 +111,6 @@ public partial class RBMBehaviour_FreezeBlastHitLieutenant : BmSDK.BmGame.RBMBeh
     }
 
     private static BmSDK.FName __name_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe override void Initialise(BmSDK.BmGame.RPawnPlayer Instigator, System.Numerics.Vector3 HitNorm, bool bInstantFreeze = default, BmSDK.BmGame.RFreezeSprayProjectile Proj = default, bool bShouldAlwaysRagdoll = default)
     {
         if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");

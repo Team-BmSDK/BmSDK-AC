@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMDeathCutscene_360Spin<br/>
-/// (size = 332)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMDeathCutscene_360Spin : BmSDK.BmGame.RBMDeathCutscene_ShoulderCam, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMDeathCutscene_360Spin : BmSDK.BmGame.RBMDeathCutscene_Sh
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_MoveCam_Linear;
-    /// <summary>
-    /// Function: MoveCam_Linear
-    /// </summary>
     public unsafe override void MoveCam_Linear(float DeltaTime)
     {
         if (__name_MoveCam_Linear.Index == 0) __name_MoveCam_Linear = new("MoveCam_Linear");
@@ -93,9 +82,6 @@ public partial class RBMDeathCutscene_360Spin : BmSDK.BmGame.RBMDeathCutscene_Sh
     }
 
     private static BmSDK.FName __name_SetSpeed;
-    /// <summary>
-    /// Function: SetSpeed
-    /// </summary>
     public unsafe override void SetSpeed(float DeltaTime)
     {
         if (__name_SetSpeed.Index == 0) __name_SetSpeed = new("SetSpeed");
@@ -107,9 +93,6 @@ public partial class RBMDeathCutscene_360Spin : BmSDK.BmGame.RBMDeathCutscene_Sh
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override bool OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -120,9 +103,6 @@ public partial class RBMDeathCutscene_360Spin : BmSDK.BmGame.RBMDeathCutscene_Sh
     }
 
     private static BmSDK.FName __name_SetViewTarget;
-    /// <summary>
-    /// Function: SetViewTarget
-    /// </summary>
     public unsafe override void SetViewTarget()
     {
         if (__name_SetViewTarget.Index == 0) __name_SetViewTarget = new("SetViewTarget");
@@ -132,24 +112,15 @@ public partial class RBMDeathCutscene_360Spin : BmSDK.BmGame.RBMDeathCutscene_Sh
         return;
     }
 
-    /// <summary>
-    /// FloatProperty: HangTime
-    /// </summary>
     public unsafe float HangTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 312); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 312); }
     }
 
-    /// <summary>
-    /// StructProperty: HangTimeRotator
-    /// </summary>
     public unsafe ref BmSDK.Rotator HangTimeRotator
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 316);
 
-    /// <summary>
-    /// FloatProperty: HangTimeDist
-    /// </summary>
     public unsafe float HangTimeDist
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 328); }

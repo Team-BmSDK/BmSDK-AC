@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionDepthBiasBlend<br/>
-/// (size = 160)
-/// (flags = 134226066)
-/// </summary>
 public partial class MaterialExpressionDepthBiasBlend : BmSDK.Engine.MaterialExpressionTextureSample, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class MaterialExpressionDepthBiasBlend : BmSDK.Engine.MaterialExp
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// BoolProperty: bNormalize
+    /// normalize the depth values to [near,far] -&gt; [0,1]
     /// </summary>
     public unsafe bool bNormalize
     {
@@ -88,7 +80,7 @@ public partial class MaterialExpressionDepthBiasBlend : BmSDK.Engine.MaterialExp
     }
 
     /// <summary>
-    /// FloatProperty: BiasScale
+    /// The bias scale value
     /// </summary>
     public unsafe float BiasScale
     {
@@ -97,7 +89,10 @@ public partial class MaterialExpressionDepthBiasBlend : BmSDK.Engine.MaterialExp
     }
 
     /// <summary>
-    /// StructProperty: Bias
+    /// The depth bias input
+    /// <br/>This can be a constant, texture sample, etc.
+    /// <para/>
+    /// NOTE: No bias expression indicates a bias of 1.0f.
     /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput Bias
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 132);

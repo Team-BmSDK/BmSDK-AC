@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RAnimNotify_BeginEnd<br/>
-/// (size = 45)
-/// (flags = 134230163)
-/// </summary>
 public partial class RAnimNotify_BeginEnd : BmSDK.Engine.AnimNotify, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -73,18 +65,12 @@ public partial class RAnimNotify_BeginEnd : BmSDK.Engine.AnimNotify, BmSDK.IGame
         where TComponent : class, Framework.IScriptComponent<RAnimNotify_BeginEnd>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ByteProperty: Type
-    /// </summary>
     public unsafe BmSDK.BmGame.RAnimNotify_BeginEnd.EBeginEndType Type
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAnimNotify_BeginEnd.EBeginEndType>(Ptr + 44); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// Enum: EBeginEndType
-    /// </summary>
     public enum EBeginEndType : byte
     {
         BET_Begin = 0,

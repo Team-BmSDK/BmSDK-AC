@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: LevelStreamingDistance<br/>
-/// (size = 180)
-/// (flags = 134221970)
+/// Distance based streaming implementation.
 /// </summary>
 public partial class LevelStreamingDistance : BmSDK.Engine.LevelStreaming, BmSDK.IGameObject
 {
@@ -79,13 +74,13 @@ public partial class LevelStreamingDistance : BmSDK.Engine.LevelStreaming, BmSDK
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: Origin
+    /// Origin of level used for distance calculation to viewer
     /// </summary>
     public unsafe ref System.Numerics.Vector3 Origin
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 164);
 
     /// <summary>
-    /// FloatProperty: MaxDistance
+    /// Maximum distance to viewer at which the level still is streamed in
     /// </summary>
     public unsafe float MaxDistance
     {

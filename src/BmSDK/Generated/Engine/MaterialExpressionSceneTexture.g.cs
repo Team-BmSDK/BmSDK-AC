@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionSceneTexture<br/>
-/// (size = 128)
-/// (flags = 134226066)
-/// </summary>
 public partial class MaterialExpressionSceneTexture : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,24 +70,21 @@ public partial class MaterialExpressionSceneTexture : BmSDK.Engine.MaterialExpre
         where TComponent : class, Framework.IScriptComponent<MaterialExpressionSceneTexture>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// Enum: ESceneTextureType
-    /// </summary>
     public enum ESceneTextureType : byte
     {
+        /// <summary>
+        /// 16bit component lighting target
+        /// </summary>
         SceneTex_Lighting = 0,
         SceneTex_MAX = 1,
     }
 
     /// <summary>
-    /// StructProperty: Coordinates
+    /// texture coordinate inputt expression for this node
     /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput Coordinates
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 92);
 
-    /// <summary>
-    /// ByteProperty: SceneTextureType
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialExpressionSceneTexture.ESceneTextureType SceneTextureType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialExpressionSceneTexture.ESceneTextureType>(Ptr + 120); }
@@ -103,7 +92,7 @@ public partial class MaterialExpressionSceneTexture : BmSDK.Engine.MaterialExpre
     }
 
     /// <summary>
-    /// BoolProperty: ScreenAlign
+    /// Matches [0,1] UVs to the view within the back buffer.
     /// </summary>
     public unsafe bool ScreenAlign
     {

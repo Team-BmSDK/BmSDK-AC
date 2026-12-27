@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: RB_CylindricalForceActor<br/>
-/// (size = 476)
-/// (flags = 142606994)
+/// DO NOT USE, try the NxForceField classes instead!
 /// </summary>
 public partial class RB_CylindricalForceActor : BmSDK.Engine.RigidBodyBase, BmSDK.IGameObject
 {
@@ -80,7 +75,7 @@ public partial class RB_CylindricalForceActor : BmSDK.Engine.RigidBodyBase, BmSD
 
     private static BmSDK.Function __fn_OnToggle;
     /// <summary>
-    /// Function: OnToggle
+    /// Handling Toggle event from Kismet.
     /// </summary>
     public unsafe virtual void OnToggle(BmSDK.Engine.SeqAct_Toggle inAction)
     {
@@ -93,7 +88,7 @@ public partial class RB_CylindricalForceActor : BmSDK.Engine.RigidBodyBase, BmSD
     }
 
     /// <summary>
-    /// ComponentProperty: RenderComponent
+    /// Used to preview the radius of the force.
     /// </summary>
     public unsafe BmSDK.Engine.DrawCylinderComponent RenderComponent
     {
@@ -102,7 +97,7 @@ public partial class RB_CylindricalForceActor : BmSDK.Engine.RigidBodyBase, BmSD
     }
 
     /// <summary>
-    /// FloatProperty: RadialStrength
+    /// Strength of the force applied by this actor.
     /// </summary>
     public unsafe float RadialStrength
     {
@@ -111,7 +106,7 @@ public partial class RB_CylindricalForceActor : BmSDK.Engine.RigidBodyBase, BmSD
     }
 
     /// <summary>
-    /// FloatProperty: RotationalStrength
+    /// Rotational strength of the force applied around the cylinder axis.
     /// </summary>
     public unsafe float RotationalStrength
     {
@@ -120,7 +115,7 @@ public partial class RB_CylindricalForceActor : BmSDK.Engine.RigidBodyBase, BmSD
     }
 
     /// <summary>
-    /// FloatProperty: LiftStrength
+    /// Strength of the force applied along the cylinder axis
     /// </summary>
     public unsafe float LiftStrength
     {
@@ -129,7 +124,7 @@ public partial class RB_CylindricalForceActor : BmSDK.Engine.RigidBodyBase, BmSD
     }
 
     /// <summary>
-    /// FloatProperty: LiftFalloffHeight
+    /// Lift falloff height, 0-1, lift starts to fall off in a linear way above this height
     /// </summary>
     public unsafe float LiftFalloffHeight
     {
@@ -138,7 +133,7 @@ public partial class RB_CylindricalForceActor : BmSDK.Engine.RigidBodyBase, BmSD
     }
 
     /// <summary>
-    /// FloatProperty: EscapeVelocity
+    /// Velocity above which the radial force is ignored.
     /// </summary>
     public unsafe float EscapeVelocity
     {
@@ -147,7 +142,7 @@ public partial class RB_CylindricalForceActor : BmSDK.Engine.RigidBodyBase, BmSD
     }
 
     /// <summary>
-    /// FloatProperty: ForceRadius
+    /// Radius of influence of the force at the bottom of the cylinder.
     /// </summary>
     public unsafe float ForceRadius
     {
@@ -156,7 +151,7 @@ public partial class RB_CylindricalForceActor : BmSDK.Engine.RigidBodyBase, BmSD
     }
 
     /// <summary>
-    /// FloatProperty: ForceTopRadius
+    /// Radius of the force field at the top
     /// </summary>
     public unsafe float ForceTopRadius
     {
@@ -165,7 +160,7 @@ public partial class RB_CylindricalForceActor : BmSDK.Engine.RigidBodyBase, BmSD
     }
 
     /// <summary>
-    /// FloatProperty: ForceHeight
+    /// Height of force cylinder
     /// </summary>
     public unsafe float ForceHeight
     {
@@ -174,7 +169,7 @@ public partial class RB_CylindricalForceActor : BmSDK.Engine.RigidBodyBase, BmSD
     }
 
     /// <summary>
-    /// FloatProperty: HeightOffset
+    /// Offset from the actor base to the center of the force field
     /// </summary>
     public unsafe float HeightOffset
     {
@@ -183,7 +178,7 @@ public partial class RB_CylindricalForceActor : BmSDK.Engine.RigidBodyBase, BmSD
     }
 
     /// <summary>
-    /// BoolProperty: bForceActive
+    /// Indicates whether the force is active at the moment.
     /// </summary>
     public unsafe bool bForceActive
     {
@@ -192,7 +187,7 @@ public partial class RB_CylindricalForceActor : BmSDK.Engine.RigidBodyBase, BmSD
     }
 
     /// <summary>
-    /// BoolProperty: bForceApplyToCloth
+    /// Apply force field to cloth
     /// </summary>
     public unsafe bool bForceApplyToCloth
     {
@@ -201,7 +196,7 @@ public partial class RB_CylindricalForceActor : BmSDK.Engine.RigidBodyBase, BmSD
     }
 
     /// <summary>
-    /// BoolProperty: bForceApplyToFluid
+    /// Apply force field to fluid
     /// </summary>
     public unsafe bool bForceApplyToFluid
     {
@@ -210,7 +205,7 @@ public partial class RB_CylindricalForceActor : BmSDK.Engine.RigidBodyBase, BmSD
     }
 
     /// <summary>
-    /// BoolProperty: bForceApplyToRigidBodies
+    /// Apply force field to rigid bodies
     /// </summary>
     public unsafe bool bForceApplyToRigidBodies
     {
@@ -219,7 +214,7 @@ public partial class RB_CylindricalForceActor : BmSDK.Engine.RigidBodyBase, BmSD
     }
 
     /// <summary>
-    /// BoolProperty: bForceApplyToProjectiles
+    /// Apply force field to projectiles like rockets
     /// </summary>
     public unsafe bool bForceApplyToProjectiles
     {
@@ -228,7 +223,7 @@ public partial class RB_CylindricalForceActor : BmSDK.Engine.RigidBodyBase, BmSD
     }
 
     /// <summary>
-    /// StructProperty: CollideWithChannels
+    /// Which types of object to apply this force field to
     /// </summary>
     public unsafe ref BmSDK.Engine.PrimitiveComponent.FRBCollisionChannelContainer CollideWithChannels
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.PrimitiveComponent.FRBCollisionChannelContainer>(Ptr + 472);

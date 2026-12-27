@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RPawnVillainNinjaChase<br/>
-/// (size = 3624)
-/// (flags = 10485814)
-/// </summary>
 public partial class RPawnVillainNinjaChase : BmSDK.BmScript.RPawnVillainNinja, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPawnVillainNinjaChase : BmSDK.BmScript.RPawnVillainNinja, 
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_AllowGooInGodMode;
-    /// <summary>
-    /// Function: AllowGooInGodMode
-    /// </summary>
     public unsafe override bool AllowGooInGodMode()
     {
         if (__name_AllowGooInGodMode.Index == 0) __name_AllowGooInGodMode = new("AllowGooInGodMode");
@@ -92,9 +81,6 @@ public partial class RPawnVillainNinjaChase : BmSDK.BmScript.RPawnVillainNinja, 
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -106,9 +92,6 @@ public partial class RPawnVillainNinjaChase : BmSDK.BmScript.RPawnVillainNinja, 
     }
 
     private static BmSDK.FName __name_CheckBossCounter;
-    /// <summary>
-    /// Function: CheckBossCounter
-    /// </summary>
     public unsafe override bool CheckBossCounter(BmSDK.BmGame.RPawnVillain targ)
     {
         if (__name_CheckBossCounter.Index == 0) __name_CheckBossCounter = new("CheckBossCounter");
@@ -120,9 +103,6 @@ public partial class RPawnVillainNinjaChase : BmSDK.BmScript.RPawnVillainNinja, 
     }
 
     private static BmSDK.FName __name_ModifyDamageAmount;
-    /// <summary>
-    /// Function: ModifyDamageAmount
-    /// </summary>
     public unsafe override void ModifyDamageAmount(BmSDK.Class dmgType, out float DmgAmount)
     {
         if (__name_ModifyDamageAmount.Index == 0) __name_ModifyDamageAmount = new("ModifyDamageAmount");
@@ -135,9 +115,6 @@ public partial class RPawnVillainNinjaChase : BmSDK.BmScript.RPawnVillainNinja, 
     }
 
     private static BmSDK.FName __name_DamagedBy;
-    /// <summary>
-    /// Function: DamagedBy
-    /// </summary>
     public unsafe override BmSDK.BmGame.RPawnCombat.DamageResult DamagedBy(BmSDK.BmGame.RPawnCombat.FDamageInfo DmgInfo)
     {
         if (__name_DamagedBy.Index == 0) __name_DamagedBy = new("DamagedBy");
@@ -149,9 +126,6 @@ public partial class RPawnVillainNinjaChase : BmSDK.BmScript.RPawnVillainNinja, 
     }
 
     private static BmSDK.FName __name_ExitIfHit;
-    /// <summary>
-    /// Function: ExitIfHit
-    /// </summary>
     public unsafe virtual void ExitIfHit()
     {
         if (__name_ExitIfHit.Index == 0) __name_ExitIfHit = new("ExitIfHit");
@@ -162,9 +136,6 @@ public partial class RPawnVillainNinjaChase : BmSDK.BmScript.RPawnVillainNinja, 
     }
 
     private static BmSDK.Function __fn_BackToNormalCamera;
-    /// <summary>
-    /// Function: BackToNormalCamera
-    /// </summary>
     public unsafe virtual void BackToNormalCamera()
     {
         if (__fn_BackToNormalCamera?.IsValid != true) __fn_BackToNormalCamera = this.FindFunction("BackToNormalCamera", true);
@@ -175,9 +146,6 @@ public partial class RPawnVillainNinjaChase : BmSDK.BmScript.RPawnVillainNinja, 
     }
 
     private static BmSDK.FName __name_CombatAnimHit;
-    /// <summary>
-    /// Function: CombatAnimHit
-    /// </summary>
     public unsafe override void CombatAnimHit()
     {
         if (__name_CombatAnimHit.Index == 0) __name_CombatAnimHit = new("CombatAnimHit");
@@ -188,9 +156,6 @@ public partial class RPawnVillainNinjaChase : BmSDK.BmScript.RPawnVillainNinja, 
     }
 
     private static BmSDK.FName __name_CanBeGlideKicked;
-    /// <summary>
-    /// Function: CanBeGlideKicked
-    /// </summary>
     public unsafe override bool CanBeGlideKicked()
     {
         if (__name_CanBeGlideKicked.Index == 0) __name_CanBeGlideKicked = new("CanBeGlideKicked");
@@ -201,9 +166,6 @@ public partial class RPawnVillainNinjaChase : BmSDK.BmScript.RPawnVillainNinja, 
     }
 
     private static BmSDK.FName __name_DamageCollisionWith;
-    /// <summary>
-    /// Function: DamageCollisionWith
-    /// </summary>
     public unsafe override void DamageCollisionWith(BmSDK.BmGame.RPawnCombat OtherPawn, System.Numerics.Vector3 DamageDir = default)
     {
         if (__name_DamageCollisionWith.Index == 0) __name_DamageCollisionWith = new("DamageCollisionWith");
@@ -216,9 +178,6 @@ public partial class RPawnVillainNinjaChase : BmSDK.BmScript.RPawnVillainNinja, 
     }
 
     private static BmSDK.FName __name_CreateWeapon;
-    /// <summary>
-    /// Function: CreateWeapon
-    /// </summary>
     public unsafe override BmSDK.BmGame.RBMWeapon CreateWeapon()
     {
         if (__name_CreateWeapon.Index == 0) __name_CreateWeapon = new("CreateWeapon");
@@ -229,9 +188,6 @@ public partial class RPawnVillainNinjaChase : BmSDK.BmScript.RPawnVillainNinja, 
     }
 
     private static BmSDK.FName __name_CanRecieveSuperStun;
-    /// <summary>
-    /// Function: CanRecieveSuperStun
-    /// </summary>
     public unsafe override bool CanRecieveSuperStun()
     {
         if (__name_CanRecieveSuperStun.Index == 0) __name_CanRecieveSuperStun = new("CanRecieveSuperStun");
@@ -241,36 +197,24 @@ public partial class RPawnVillainNinjaChase : BmSDK.BmScript.RPawnVillainNinja, 
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// BoolProperty: bDoSpecialCounter
-    /// </summary>
     public unsafe bool bDoSpecialCounter
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3612) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3612); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 3612); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAttackingNow
-    /// </summary>
     public unsafe bool bAttackingNow
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3612) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3612); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 3612); }
     }
 
-    /// <summary>
-    /// ObjectProperty: NinjaBMCounterAnimset
-    /// </summary>
     public unsafe BmSDK.Engine.AnimSet NinjaBMCounterAnimset
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(Ptr + 3616); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3616); }
     }
 
-    /// <summary>
-    /// ObjectProperty: NinjaCounterAnimset
-    /// </summary>
     public unsafe BmSDK.Engine.AnimSet NinjaCounterAnimset
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(Ptr + 3620); }

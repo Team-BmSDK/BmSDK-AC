@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: AnimNotify_ViewShake<br/>
-/// (size = 124)
-/// (flags = 136327314)
-/// </summary>
 public partial class AnimNotify_ViewShake : BmSDK.Engine.AnimNotify_Scripted, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,8 +72,11 @@ public partial class AnimNotify_ViewShake : BmSDK.Engine.AnimNotify_Scripted, Bm
 
     private static BmSDK.FName __name_Notify;
     /// <summary>
-    /// Function: Notify
+    /// Trigger the view shake
     /// </summary>
+    /// <param name="Owner">
+    /// the actor that is playing this animation
+    /// </param>
     public unsafe override void Notify(BmSDK.Engine.Actor Owner, BmSDK.Engine.SkeletalMeshComponent SkelComponent)
     {
         if (__name_Notify.Index == 0) __name_Notify = new("Notify");
@@ -94,7 +89,7 @@ public partial class AnimNotify_ViewShake : BmSDK.Engine.AnimNotify_Scripted, Bm
     }
 
     /// <summary>
-    /// FloatProperty: Duration
+    /// Duration in seconds of shake
     /// </summary>
     public unsafe float Duration
     {
@@ -103,31 +98,31 @@ public partial class AnimNotify_ViewShake : BmSDK.Engine.AnimNotify_Scripted, Bm
     }
 
     /// <summary>
-    /// StructProperty: RotAmplitude
+    /// view rotation amplitude (pitch,yaw,roll)
     /// </summary>
     public unsafe ref System.Numerics.Vector3 RotAmplitude
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 48);
 
     /// <summary>
-    /// StructProperty: RotFrequency
+    /// frequency of rotation shake
     /// </summary>
     public unsafe ref System.Numerics.Vector3 RotFrequency
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 60);
 
     /// <summary>
-    /// StructProperty: LocAmplitude
+    /// relative view offset amplitude (x,y,z)
     /// </summary>
     public unsafe ref System.Numerics.Vector3 LocAmplitude
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 72);
 
     /// <summary>
-    /// StructProperty: LocFrequency
+    /// frequency of view offset shake
     /// </summary>
     public unsafe ref System.Numerics.Vector3 LocFrequency
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 84);
 
     /// <summary>
-    /// FloatProperty: FOVAmplitude
+    /// fov shake amplitude
     /// </summary>
     public unsafe float FOVAmplitude
     {
@@ -136,7 +131,7 @@ public partial class AnimNotify_ViewShake : BmSDK.Engine.AnimNotify_Scripted, Bm
     }
 
     /// <summary>
-    /// FloatProperty: FOVFrequency
+    /// fov shake frequency
     /// </summary>
     public unsafe float FOVFrequency
     {
@@ -144,9 +139,6 @@ public partial class AnimNotify_ViewShake : BmSDK.Engine.AnimNotify_Scripted, Bm
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 100); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDoControllerVibration
-    /// </summary>
     public unsafe bool bDoControllerVibration
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 104) & 1) != 0; }
@@ -154,7 +146,7 @@ public partial class AnimNotify_ViewShake : BmSDK.Engine.AnimNotify_Scripted, Bm
     }
 
     /// <summary>
-    /// BoolProperty: bUseBoneLocation
+    /// Should use a bone location as the shake's epicenter?
     /// </summary>
     public unsafe bool bUseBoneLocation
     {
@@ -163,7 +155,7 @@ public partial class AnimNotify_ViewShake : BmSDK.Engine.AnimNotify_Scripted, Bm
     }
 
     /// <summary>
-    /// FloatProperty: ShakeRadius
+    /// Radius within which to shake player views. If 0 only plays on the animated player
     /// </summary>
     public unsafe float ShakeRadius
     {
@@ -172,7 +164,7 @@ public partial class AnimNotify_ViewShake : BmSDK.Engine.AnimNotify_Scripted, Bm
     }
 
     /// <summary>
-    /// NameProperty: BoneName
+    /// if so, bone name to use
     /// </summary>
     public unsafe BmSDK.FName BoneName
     {
@@ -180,9 +172,6 @@ public partial class AnimNotify_ViewShake : BmSDK.Engine.AnimNotify_Scripted, Bm
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 112); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ShakeParams
-    /// </summary>
     public unsafe BmSDK.Engine.CameraShake ShakeParams
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.CameraShake>(Ptr + 120); }

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: AdvancedReachSpec<br/>
-/// (size = 104)
-/// (flags = 134217874)
+/// An AdvancedReachspec can only be used by Controllers with bCanDoSpecial==true
 /// </summary>
 public partial class AdvancedReachSpec : BmSDK.Engine.ReachSpec, BmSDK.IGameObject
 {

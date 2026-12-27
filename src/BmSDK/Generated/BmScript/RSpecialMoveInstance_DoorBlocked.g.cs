@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSpecialMoveInstance_DoorBlocked<br/>
-/// (size = 680)
-/// (flags = 8388626)
-/// </summary>
 public partial class RSpecialMoveInstance_DoorBlocked : BmSDK.BmGame.RSpecialMoveInstance_RelativeAnimWithAlignment, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

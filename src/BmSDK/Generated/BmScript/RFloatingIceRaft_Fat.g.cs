@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RFloatingIceRaft_Fat<br/>
-/// (size = 1300)
-/// (flags = 8389138)
-/// </summary>
 public partial class RFloatingIceRaft_Fat : BmSDK.BmScript.RFloatingIceRaft, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

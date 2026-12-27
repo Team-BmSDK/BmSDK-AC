@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: DmgType_Suicided<br/>
-/// (size = 84)
-/// (flags = 19)
-/// </summary>
 public partial class DmgType_Suicided : BmSDK.Engine.KillZDamageType, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

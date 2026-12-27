@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCombatMove_VenomThrowAttack<br/>
-/// (size = 568)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_VenomThrowAttack : BmSDK.BmGame.RCombatMove_VillainAttack, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_VenomThrowAttack : BmSDK.BmGame.RCombatMove_Vil
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ExitMove;
-    /// <summary>
-    /// Function: ExitMove
-    /// </summary>
     public unsafe override void ExitMove()
     {
         if (__name_ExitMove.Index == 0) __name_ExitMove = new("ExitMove");
@@ -92,9 +81,6 @@ public partial class RCombatMove_VenomThrowAttack : BmSDK.BmGame.RCombatMove_Vil
     }
 
     private static BmSDK.Function __fn_IsBatmanInteruptable;
-    /// <summary>
-    /// Function: IsBatmanInteruptable
-    /// </summary>
     public unsafe virtual bool IsBatmanInteruptable()
     {
         if (__fn_IsBatmanInteruptable?.IsValid != true) __fn_IsBatmanInteruptable = this.FindFunction("IsBatmanInteruptable", true);
@@ -105,9 +91,6 @@ public partial class RCombatMove_VenomThrowAttack : BmSDK.BmGame.RCombatMove_Vil
     }
 
     private static BmSDK.Function __fn_IsBatmanTooClose;
-    /// <summary>
-    /// Function: IsBatmanTooClose
-    /// </summary>
     public unsafe virtual bool IsBatmanTooClose()
     {
         if (__fn_IsBatmanTooClose?.IsValid != true) __fn_IsBatmanTooClose = this.FindFunction("IsBatmanTooClose", true);
@@ -118,9 +101,6 @@ public partial class RCombatMove_VenomThrowAttack : BmSDK.BmGame.RCombatMove_Vil
     }
 
     private static BmSDK.FName __name_DamageCollisionWithObject;
-    /// <summary>
-    /// Function: DamageCollisionWithObject
-    /// </summary>
     public unsafe override void DamageCollisionWithObject(BmSDK.Engine.Actor Object)
     {
         if (__name_DamageCollisionWithObject.Index == 0) __name_DamageCollisionWithObject = new("DamageCollisionWithObject");
@@ -132,9 +112,6 @@ public partial class RCombatMove_VenomThrowAttack : BmSDK.BmGame.RCombatMove_Vil
     }
 
     private static BmSDK.FName __name_GetHitPS;
-    /// <summary>
-    /// Function: GetHitPS
-    /// </summary>
     public unsafe override BmSDK.Engine.ParticleSystem GetHitPS()
     {
         if (__name_GetHitPS.Index == 0) __name_GetHitPS = new("GetHitPS");
@@ -145,9 +122,6 @@ public partial class RCombatMove_VenomThrowAttack : BmSDK.BmGame.RCombatMove_Vil
     }
 
     private static BmSDK.FName __name_DamageCollisionBetween;
-    /// <summary>
-    /// Function: DamageCollisionBetween
-    /// </summary>
     public unsafe override void DamageCollisionBetween(BmSDK.BmGame.RPawnCombat Pawn1, BmSDK.BmGame.RPawnCombat Pawn2, System.Numerics.Vector3 DamageDir)
     {
         if (__name_DamageCollisionBetween.Index == 0) __name_DamageCollisionBetween = new("DamageCollisionBetween");
@@ -161,9 +135,6 @@ public partial class RCombatMove_VenomThrowAttack : BmSDK.BmGame.RCombatMove_Vil
     }
 
     private static BmSDK.FName __name_IsAttacking;
-    /// <summary>
-    /// Function: IsAttacking
-    /// </summary>
     public unsafe override bool IsAttacking()
     {
         if (__name_IsAttacking.Index == 0) __name_IsAttacking = new("IsAttacking");
@@ -174,9 +145,6 @@ public partial class RCombatMove_VenomThrowAttack : BmSDK.BmGame.RCombatMove_Vil
     }
 
     private static BmSDK.Function __fn_EnableRedirect;
-    /// <summary>
-    /// Function: EnableRedirect
-    /// </summary>
     public unsafe virtual void EnableRedirect()
     {
         if (__fn_EnableRedirect?.IsValid != true) __fn_EnableRedirect = this.FindFunction("EnableRedirect", true);
@@ -187,9 +155,6 @@ public partial class RCombatMove_VenomThrowAttack : BmSDK.BmGame.RCombatMove_Vil
     }
 
     private static BmSDK.Function __fn_GetClampedThrowDirection;
-    /// <summary>
-    /// Function: GetClampedThrowDirection
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetClampedThrowDirection(System.Numerics.Vector3 ThrowPos, System.Numerics.Vector3 Heading, System.Numerics.Vector3 TargetPos)
     {
         if (__fn_GetClampedThrowDirection?.IsValid != true) __fn_GetClampedThrowDirection = this.FindFunction("GetClampedThrowDirection", true);
@@ -203,9 +168,6 @@ public partial class RCombatMove_VenomThrowAttack : BmSDK.BmGame.RCombatMove_Vil
     }
 
     private static BmSDK.Function __fn_SetAimingOff;
-    /// <summary>
-    /// Function: SetAimingOff
-    /// </summary>
     public unsafe virtual void SetAimingOff()
     {
         if (__fn_SetAimingOff?.IsValid != true) __fn_SetAimingOff = this.FindFunction("SetAimingOff", true);
@@ -216,9 +178,6 @@ public partial class RCombatMove_VenomThrowAttack : BmSDK.BmGame.RCombatMove_Vil
     }
 
     private static BmSDK.Function __fn_SetAimingOn;
-    /// <summary>
-    /// Function: SetAimingOn
-    /// </summary>
     public unsafe virtual void SetAimingOn()
     {
         if (__fn_SetAimingOn?.IsValid != true) __fn_SetAimingOn = this.FindFunction("SetAimingOn", true);
@@ -229,9 +188,6 @@ public partial class RCombatMove_VenomThrowAttack : BmSDK.BmGame.RCombatMove_Vil
     }
 
     private static BmSDK.Function __fn_OnAbortRelease;
-    /// <summary>
-    /// Function: OnAbortRelease
-    /// </summary>
     public unsafe virtual void OnAbortRelease()
     {
         if (__fn_OnAbortRelease?.IsValid != true) __fn_OnAbortRelease = this.FindFunction("OnAbortRelease", true);
@@ -242,9 +198,6 @@ public partial class RCombatMove_VenomThrowAttack : BmSDK.BmGame.RCombatMove_Vil
     }
 
     private static BmSDK.Function __fn_OnThrowRelease;
-    /// <summary>
-    /// Function: OnThrowRelease
-    /// </summary>
     public unsafe virtual void OnThrowRelease()
     {
         if (__fn_OnThrowRelease?.IsValid != true) __fn_OnThrowRelease = this.FindFunction("OnThrowRelease", true);
@@ -255,9 +208,6 @@ public partial class RCombatMove_VenomThrowAttack : BmSDK.BmGame.RCombatMove_Vil
     }
 
     private static BmSDK.FName __name_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe override void Initialise()
     {
         if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");
@@ -268,9 +218,6 @@ public partial class RCombatMove_VenomThrowAttack : BmSDK.BmGame.RCombatMove_Vil
     }
 
     private static BmSDK.Function __fn_CanBeUsed;
-    /// <summary>
-    /// Function: CanBeUsed
-    /// </summary>
     public unsafe static bool CanBeUsed(BmSDK.BmGame.RBMCombatManager CombatManager, BmSDK.BmGame.RPawnCombat User, BmSDK.BmGame.RPawnCombat NewTarget)
     {
         if (__fn_CanBeUsed?.IsValid != true) __fn_CanBeUsed = StaticClass().DefaultObject.FindFunction("CanBeUsed", true);
@@ -283,132 +230,84 @@ public partial class RCombatMove_VenomThrowAttack : BmSDK.BmGame.RCombatMove_Vil
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 12);
     }
 
-    /// <summary>
-    /// ObjectProperty: TargetThug
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnCombat TargetThug
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnCombat>(Ptr + 484); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 484); }
     }
 
-    /// <summary>
-    /// ArrayProperty: HitTargets
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RPawnCombat> HitTargets
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RPawnCombat>>(Ptr + 488); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 488); }
     }
 
-    /// <summary>
-    /// StructProperty: TransitionId
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId TransitionId
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 500);
 
-    /// <summary>
-    /// StructProperty: ThugPickUpPoint
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 ThugPickUpPoint
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 504);
 
-    /// <summary>
-    /// StructProperty: VenomFacing
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 VenomFacing
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 516);
 
-    /// <summary>
-    /// ObjectProperty: Venom
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnBossVenomBase Venom
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnBossVenomBase>(Ptr + 528); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 528); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAiming
-    /// </summary>
     public unsafe bool bAiming
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 532); }
     }
 
-    /// <summary>
-    /// BoolProperty: bTurnLeftThrow
-    /// </summary>
     public unsafe bool bTurnLeftThrow
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 532); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCanRedirect
-    /// </summary>
     public unsafe bool bCanRedirect
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 532); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIsAttacking
-    /// </summary>
     public unsafe bool bIsAttacking
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 532); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIsThrowAligned
-    /// </summary>
     public unsafe bool bIsThrowAligned
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 532); }
     }
 
-    /// <summary>
-    /// BoolProperty: bTurnStarted
-    /// </summary>
     public unsafe bool bTurnStarted
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532) & 32) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 532); }
     }
 
-    /// <summary>
-    /// FloatProperty: AnimTurnYaw
-    /// </summary>
     public unsafe float AnimTurnYaw
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 536); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 536); }
     }
 
-    /// <summary>
-    /// FloatProperty: ThrowYawOffset
-    /// </summary>
     public unsafe float ThrowYawOffset
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 540); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 540); }
     }
 
-    /// <summary>
-    /// StructProperty: ThrowVelocity
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 ThrowVelocity
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 544);
 
-    /// <summary>
-    /// StructProperty: TargetLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 TargetLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 556);
 }

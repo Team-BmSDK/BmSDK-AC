@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RGrappleGunBm<br/>
-/// (size = 1732)
-/// (flags = 8388658)
-/// </summary>
 public partial class RGrappleGunBm : BmSDK.BmGame.RGrappleGun, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RGrappleGunBm : BmSDK.BmGame.RGrappleGun, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_SucceedBoost;
-    /// <summary>
-    /// Function: SucceedBoost
-    /// </summary>
     public unsafe override void SucceedBoost()
     {
         if (__name_SucceedBoost.Index == 0) __name_SucceedBoost = new("SucceedBoost");
@@ -92,9 +81,6 @@ public partial class RGrappleGunBm : BmSDK.BmGame.RGrappleGun, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_GrappleBoostFailTimeout;
-    /// <summary>
-    /// Function: GrappleBoostFailTimeout
-    /// </summary>
     public unsafe virtual void GrappleBoostFailTimeout()
     {
         if (__name_GrappleBoostFailTimeout.Index == 0) __name_GrappleBoostFailTimeout = new("GrappleBoostFailTimeout");
@@ -105,9 +91,6 @@ public partial class RGrappleGunBm : BmSDK.BmGame.RGrappleGun, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_FailedBoost;
-    /// <summary>
-    /// Function: FailedBoost
-    /// </summary>
     public unsafe override void FailedBoost()
     {
         if (__name_FailedBoost.Index == 0) __name_FailedBoost = new("FailedBoost");
@@ -118,9 +101,6 @@ public partial class RGrappleGunBm : BmSDK.BmGame.RGrappleGun, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_AttachToHand;
-    /// <summary>
-    /// Function: AttachToHand
-    /// </summary>
     public unsafe override void AttachToHand(BmSDK.FName CustomBone = default)
     {
         if (__name_AttachToHand.Index == 0) __name_AttachToHand = new("AttachToHand");
@@ -131,9 +111,6 @@ public partial class RGrappleGunBm : BmSDK.BmGame.RGrappleGun, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: BoostedGrappleGunMesh
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMesh BoostedGrappleGunMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMesh>(Ptr + 1728); }

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: CheatManager<br/>
-/// (size = 76)
-/// (flags = 134217906)
+/// Object within playercontroller that manages "cheat" commands only spawned in single player mode
 /// </summary>
 public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -80,7 +75,7 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_DumpCoverStats;
     /// <summary>
-    /// Function: DumpCoverStats
+    /// debug command which prints out stats about memory usage by covernodes
     /// </summary>
     public unsafe virtual void DumpCoverStats()
     {
@@ -100,7 +95,7 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ToggleAILogging;
     /// <summary>
-    /// Function: ToggleAILogging
+    /// toggles AI logging
     /// </summary>
     public unsafe virtual void ToggleAILogging()
     {
@@ -113,7 +108,7 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_PrintNavMeshObstacles;
     /// <summary>
-    /// Function: PrintNavMeshObstacles
+    /// debug command, prints all active navmesh obstaces
     /// </summary>
     public unsafe virtual void PrintNavMeshObstacles()
     {
@@ -133,7 +128,7 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_NavMeshVerification;
     /// <summary>
-    /// Function: NavMeshVerification
+    /// enables a timer to do periodic navmesh verification
     /// </summary>
     public unsafe virtual void NavMeshVerification(float interval = default)
     {
@@ -147,7 +142,7 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_DrawUnsupportingEdges;
     /// <summary>
-    /// Function: DrawUnsupportingEdges
+    /// debug command, will draw all edges that are not supported for the passed pawn class
     /// </summary>
     public unsafe virtual void DrawUnsupportingEdges(BmSDK.FString PawnClassName)
     {
@@ -168,7 +163,7 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_VerifyNavMeshObjects;
     /// <summary>
-    /// Function: VerifyNavMeshObjects
+    /// debug command, verifies that all path objects and path obstacls are valid (E.G.) that they haven't been deleted, but left registered
     /// </summary>
     public unsafe virtual void VerifyNavMeshObjects()
     {
@@ -188,7 +183,7 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_LogParticleActivateSystemCalls;
     /// <summary>
-    /// Function: LogParticleActivateSystemCalls
+    /// This will have all ActivateSystem function calls emit a warnf so you can see that name of the particlesystem being played.
     /// </summary>
     public unsafe virtual void LogParticleActivateSystemCalls(bool bShouldLog)
     {
@@ -209,7 +204,7 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_LogPlaySoundCalls;
     /// <summary>
-    /// Function: LogPlaySoundCalls
+    /// This will have all PlaySound function calls emit a warnf so you can see that name of the soundcue being played.
     /// </summary>
     public unsafe virtual void LogPlaySoundCalls(bool bShouldLog)
     {
@@ -230,7 +225,7 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_InitCheatManager;
     /// <summary>
-    /// Function: InitCheatManager
+    /// This is not an actor, so we need a stand in for PostBeginPlay
     /// </summary>
     public unsafe virtual void InitCheatManager()
     {
@@ -242,9 +237,6 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_VerbosePathDebug;
-    /// <summary>
-    /// Function: VerbosePathDebug
-    /// </summary>
     public unsafe virtual void VerbosePathDebug()
     {
         if (__fn_VerbosePathDebug?.IsValid != true) __fn_VerbosePathDebug = this.FindFunction("VerbosePathDebug", true);
@@ -256,7 +248,7 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_TestNavMeshPath;
     /// <summary>
-    /// Function: TestNavMeshPath
+    /// tries to path from the player's current position to the position the player is looking at
     /// </summary>
     public unsafe virtual void TestNavMeshPath(bool bDrawPath = default)
     {
@@ -269,9 +261,6 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_CE;
-    /// <summary>
-    /// Function: CE
-    /// </summary>
     public unsafe virtual void CE(BmSDK.FName EventName = default)
     {
         if (__fn_CE?.IsValid != true) __fn_CE = this.FindFunction("CE", true);
@@ -283,9 +272,6 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_CauseEvent;
-    /// <summary>
-    /// Function: CauseEvent
-    /// </summary>
     public unsafe virtual void CauseEvent(BmSDK.FName EventName = default)
     {
         if (__fn_CauseEvent?.IsValid != true) __fn_CauseEvent = this.FindFunction("CauseEvent", true);
@@ -297,9 +283,6 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Online;
-    /// <summary>
-    /// Function: Online
-    /// </summary>
     public unsafe virtual void Online(int Command, int Parameter = default)
     {
         if (__fn_Online?.IsValid != true) __fn_Online = this.FindFunction("Online", true);
@@ -313,8 +296,11 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetOnlineDebugLevel;
     /// <summary>
-    /// Function: SetOnlineDebugLevel
+    /// Changes the OS specific logging level
     /// </summary>
+    /// <param name="DebugLevel">
+    /// the new debug level to use
+    /// </param>
     public unsafe virtual void SetOnlineDebugLevel(int DebugLevel)
     {
         if (__fn_SetOnlineDebugLevel?.IsValid != true) __fn_SetOnlineDebugLevel = this.FindFunction("SetOnlineDebugLevel", true);
@@ -327,7 +313,7 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_DumpOnlineSessionState;
     /// <summary>
-    /// Function: DumpOnlineSessionState
+    /// Logs the current session state for the game type and online layer
     /// </summary>
     public unsafe virtual void DumpOnlineSessionState()
     {
@@ -339,9 +325,6 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_TestLevel;
-    /// <summary>
-    /// Function: TestLevel
-    /// </summary>
     public unsafe virtual void TestLevel()
     {
         if (__fn_TestLevel?.IsValid != true) __fn_TestLevel = this.FindFunction("TestLevel", true);
@@ -353,7 +336,7 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_EnableDebugCamera;
     /// <summary>
-    /// Function: EnableDebugCamera
+    /// Switch controller to debug camera without locking gameplay and with locking local player controller input
     /// </summary>
     public unsafe virtual void EnableDebugCamera()
     {
@@ -366,7 +349,7 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ToggleDebugCamera;
     /// <summary>
-    /// Function: ToggleDebugCamera
+    /// Toggle between debug camera/player camera without locking gameplay and with locking local player controller input.
     /// </summary>
     public unsafe virtual void ToggleDebugCamera(bool bDestroy = default)
     {
@@ -379,9 +362,6 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_StreamLevelOut;
-    /// <summary>
-    /// Function: StreamLevelOut
-    /// </summary>
     public unsafe virtual void StreamLevelOut(BmSDK.FName PackageName)
     {
         if (__fn_StreamLevelOut?.IsValid != true) __fn_StreamLevelOut = this.FindFunction("StreamLevelOut", true);
@@ -393,9 +373,6 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_OnlyLoadLevel;
-    /// <summary>
-    /// Function: OnlyLoadLevel
-    /// </summary>
     public unsafe virtual void OnlyLoadLevel(BmSDK.FName PackageName)
     {
         if (__fn_OnlyLoadLevel?.IsValid != true) __fn_OnlyLoadLevel = this.FindFunction("OnlyLoadLevel", true);
@@ -407,9 +384,6 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_StreamLevelIn;
-    /// <summary>
-    /// Function: StreamLevelIn
-    /// </summary>
     public unsafe virtual void StreamLevelIn(BmSDK.FName PackageName)
     {
         if (__fn_StreamLevelIn?.IsValid != true) __fn_StreamLevelIn = this.FindFunction("StreamLevelIn", true);
@@ -422,7 +396,7 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetLevelStreamingStatus;
     /// <summary>
-    /// Function: SetLevelStreamingStatus
+    /// streaming level debugging
     /// </summary>
     public unsafe virtual void SetLevelStreamingStatus(BmSDK.FName PackageName, bool bShouldBeLoaded, bool bShouldBeVisible)
     {
@@ -438,7 +412,7 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_AllWeapons;
     /// <summary>
-    /// Function: AllWeapons
+    /// Give player all available weapons
     /// </summary>
     public unsafe virtual void AllWeapons()
     {
@@ -450,9 +424,6 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ViewActor;
-    /// <summary>
-    /// Function: ViewActor
-    /// </summary>
     public unsafe virtual void ViewActor(BmSDK.FName actorName)
     {
         if (__fn_ViewActor?.IsValid != true) __fn_ViewActor = this.FindFunction("ViewActor", true);
@@ -464,9 +435,6 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ViewPlayer;
-    /// <summary>
-    /// Function: ViewPlayer
-    /// </summary>
     public unsafe virtual void ViewPlayer(BmSDK.FString S)
     {
         if (__fn_ViewPlayer?.IsValid != true) __fn_ViewPlayer = this.FindFunction("ViewPlayer", true);
@@ -478,9 +446,6 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ViewSelf;
-    /// <summary>
-    /// Function: ViewSelf
-    /// </summary>
     public unsafe virtual void ViewSelf(bool bQuiet = default)
     {
         if (__fn_ViewSelf?.IsValid != true) __fn_ViewSelf = this.FindFunction("ViewSelf", true);
@@ -493,7 +458,7 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_RememberSpot;
     /// <summary>
-    /// Function: RememberSpot
+    /// remember spot for path testing (display path using ShowDebug)
     /// </summary>
     public unsafe virtual void RememberSpot()
     {
@@ -506,7 +471,7 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_FractureAllMeshesToMaximizeMemoryUsage;
     /// <summary>
-    /// Function: FractureAllMeshesToMaximizeMemoryUsage
+    /// This will break all Fractured meshes in the map in a way to maximize memory usage
     /// </summary>
     public unsafe virtual void FractureAllMeshesToMaximizeMemoryUsage()
     {
@@ -519,7 +484,7 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_FractureAllMeshes;
     /// <summary>
-    /// Function: FractureAllMeshes
+    /// Util for ensuring at least one piece is broken of each FSM in level
     /// </summary>
     public unsafe virtual void FractureAllMeshes()
     {
@@ -532,7 +497,7 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_DestroyFractures;
     /// <summary>
-    /// Function: DestroyFractures
+    /// Util for fracturing meshes within an area of the player.
     /// </summary>
     public unsafe virtual void DestroyFractures(float Radius = default)
     {
@@ -545,9 +510,6 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_PlayersOnly;
-    /// <summary>
-    /// Function: PlayersOnly
-    /// </summary>
     public unsafe virtual void PlayersOnly()
     {
         if (__fn_PlayersOnly?.IsValid != true) __fn_PlayersOnly = this.FindFunction("PlayersOnly", true);
@@ -559,7 +521,8 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GiveWeapon;
     /// <summary>
-    /// Function: GiveWeapon
+    /// Give a specified weapon to the Pawn.
+    /// <br/>If weapon is not carried by player, then it is created. Weapon given is returned as the function's return parmater.
     /// </summary>
     public unsafe virtual BmSDK.Engine.Weapon GiveWeapon(BmSDK.FString WeaponClassStr)
     {
@@ -572,9 +535,6 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Summon;
-    /// <summary>
-    /// Function: Summon
-    /// </summary>
     public unsafe virtual void Summon(BmSDK.FString ClassName)
     {
         if (__fn_Summon?.IsValid != true) __fn_Summon = this.FindFunction("Summon", true);
@@ -586,9 +546,6 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_KillPawns;
-    /// <summary>
-    /// Function: KillPawns
-    /// </summary>
     public unsafe virtual void KillPawns()
     {
         if (__fn_KillPawns?.IsValid != true) __fn_KillPawns = this.FindFunction("KillPawns", true);
@@ -600,7 +557,7 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_KillAllPawns;
     /// <summary>
-    /// Function: KillAllPawns
+    /// Kill non-player pawns and their controllers
     /// </summary>
     public unsafe virtual void KillAllPawns(BmSDK.Class aClass)
     {
@@ -613,9 +570,6 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_KillAll;
-    /// <summary>
-    /// Function: KillAll
-    /// </summary>
     public unsafe virtual void KillAll(BmSDK.Class aClass)
     {
         if (__fn_KillAll?.IsValid != true) __fn_KillAll = this.FindFunction("KillAll", true);
@@ -627,9 +581,6 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetSpeed;
-    /// <summary>
-    /// Function: SetSpeed
-    /// </summary>
     public unsafe virtual void SetSpeed(float F)
     {
         if (__fn_SetSpeed?.IsValid != true) __fn_SetSpeed = this.FindFunction("SetSpeed", true);
@@ -641,9 +592,6 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetGravity;
-    /// <summary>
-    /// Function: SetGravity
-    /// </summary>
     public unsafe virtual void SetGravity(float F)
     {
         if (__fn_SetGravity?.IsValid != true) __fn_SetGravity = this.FindFunction("SetGravity", true);
@@ -655,9 +603,6 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetJumpZ;
-    /// <summary>
-    /// Function: SetJumpZ
-    /// </summary>
     public unsafe virtual void SetJumpZ(float F)
     {
         if (__fn_SetJumpZ?.IsValid != true) __fn_SetJumpZ = this.FindFunction("SetJumpZ", true);
@@ -669,9 +614,6 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_Slomo;
-    /// <summary>
-    /// Function: Slomo
-    /// </summary>
     public unsafe virtual void Slomo(float T)
     {
         if (__name_Slomo.Index == 0) __name_Slomo = new("Slomo");
@@ -683,9 +625,6 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_God;
-    /// <summary>
-    /// Function: God
-    /// </summary>
     public unsafe virtual void God()
     {
         if (__fn_God?.IsValid != true) __fn_God = this.FindFunction("God", true);
@@ -697,7 +636,7 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_AllAmmo;
     /// <summary>
-    /// Function: AllAmmo
+    /// Sets maximum ammo on all weapons
     /// </summary>
     public unsafe virtual void AllAmmo()
     {
@@ -709,9 +648,6 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Ghost;
-    /// <summary>
-    /// Function: Ghost
-    /// </summary>
     public unsafe virtual void Ghost()
     {
         if (__fn_Ghost?.IsValid != true) __fn_Ghost = this.FindFunction("Ghost", true);
@@ -722,9 +658,6 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Walk;
-    /// <summary>
-    /// Function: Walk
-    /// </summary>
     public unsafe virtual void Walk()
     {
         if (__fn_Walk?.IsValid != true) __fn_Walk = this.FindFunction("Walk", true);
@@ -735,9 +668,6 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Fly;
-    /// <summary>
-    /// Function: Fly
-    /// </summary>
     public unsafe virtual void Fly()
     {
         if (__fn_Fly?.IsValid != true) __fn_Fly = this.FindFunction("Fly", true);
@@ -748,9 +678,6 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Amphibious;
-    /// <summary>
-    /// Function: Amphibious
-    /// </summary>
     public unsafe virtual void Amphibious()
     {
         if (__fn_Amphibious?.IsValid != true) __fn_Amphibious = this.FindFunction("Amphibious", true);
@@ -762,7 +689,7 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_EndPath;
     /// <summary>
-    /// Function: EndPath
+    /// Stop interpolation
     /// </summary>
     public unsafe virtual void EndPath()
     {
@@ -775,7 +702,7 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ChangeSize;
     /// <summary>
-    /// Function: ChangeSize
+    /// Scale the player's size to be F * default size
     /// </summary>
     public unsafe virtual void ChangeSize(float F)
     {
@@ -789,7 +716,7 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_Teleport;
     /// <summary>
-    /// Function: Teleport
+    /// Teleport to surface player is looking at
     /// </summary>
     public unsafe virtual void Teleport()
     {
@@ -801,9 +728,6 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_KillViewedActor;
-    /// <summary>
-    /// Function: KillViewedActor
-    /// </summary>
     public unsafe virtual void KillViewedActor()
     {
         if (__fn_KillViewedActor?.IsValid != true) __fn_KillViewedActor = this.FindFunction("KillViewedActor", true);
@@ -814,9 +738,6 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_WriteToLog;
-    /// <summary>
-    /// Function: WriteToLog
-    /// </summary>
     public unsafe virtual void WriteToLog(BmSDK.FString Param)
     {
         if (__fn_WriteToLog?.IsValid != true) __fn_WriteToLog = this.FindFunction("WriteToLog", true);
@@ -828,9 +749,6 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_FreezeFrame;
-    /// <summary>
-    /// Function: FreezeFrame
-    /// </summary>
     public unsafe virtual void FreezeFrame(float Delay)
     {
         if (__fn_FreezeFrame?.IsValid != true) __fn_FreezeFrame = this.FindFunction("FreezeFrame", true);
@@ -842,9 +760,6 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_ListDynamicActors;
-    /// <summary>
-    /// Function: ListDynamicActors
-    /// </summary>
     public unsafe virtual void ListDynamicActors()
     {
         if (__name_ListDynamicActors.Index == 0) __name_ListDynamicActors = new("ListDynamicActors");
@@ -856,7 +771,7 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_DebugPause;
     /// <summary>
-    /// Function: DebugPause
+    /// Dumps the pause state of the game
     /// </summary>
     public unsafe virtual void DebugPause()
     {
@@ -868,9 +783,6 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_DebugAI;
-    /// <summary>
-    /// Function: DebugAI
-    /// </summary>
     public unsafe virtual void DebugAI(BmSDK.FName Category = default)
     {
         if (__name_DebugAI.Index == 0) __name_DebugAI = new("DebugAI");
@@ -882,7 +794,7 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: DebugCameraControllerRef
+    /// Debug camera - used to have independent camera without stopping gameplay
     /// </summary>
     public unsafe BmSDK.Engine.DebugCameraController DebugCameraControllerRef
     {
@@ -890,27 +802,18 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// ClassProperty: DebugCameraControllerClass
-    /// </summary>
     public unsafe BmSDK.Class DebugCameraControllerClass
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(Ptr + 48); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 48); }
     }
 
-    /// <summary>
-    /// StrProperty: ViewingFrom
-    /// </summary>
     public unsafe BmSDK.FString ViewingFrom
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 52); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 52); }
     }
 
-    /// <summary>
-    /// StrProperty: OwnCamera
-    /// </summary>
     public unsafe BmSDK.FString OwnCamera
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 64); }

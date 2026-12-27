@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RPawnVillainGunPredLiteInformantDLC<br/>
-/// (size = 3612)
-/// (flags = 10485814)
-/// </summary>
 public partial class RPawnVillainGunPredLiteInformantDLC : BmSDK.BmScript.RPawnVillainGunPredLite, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPawnVillainGunPredLiteInformantDLC : BmSDK.BmScript.RPawnV
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ChangeXrayColour;
-    /// <summary>
-    /// Function: ChangeXrayColour
-    /// </summary>
     public unsafe override void ChangeXrayColour(bool bBlue)
     {
         if (__name_ChangeXrayColour.Index == 0) __name_ChangeXrayColour = new("ChangeXrayColour");
@@ -93,9 +82,6 @@ public partial class RPawnVillainGunPredLiteInformantDLC : BmSDK.BmScript.RPawnV
     }
 
     private static BmSDK.FName __name_SetInterrogatableHack;
-    /// <summary>
-    /// Function: SetInterrogatableHack
-    /// </summary>
     public unsafe virtual void SetInterrogatableHack(bool bNewValue)
     {
         if (__name_SetInterrogatableHack.Index == 0) __name_SetInterrogatableHack = new("SetInterrogatableHack");
@@ -107,9 +93,6 @@ public partial class RPawnVillainGunPredLiteInformantDLC : BmSDK.BmScript.RPawnV
     }
 
     private static BmSDK.FName __name_RemoveMultiplayerAura;
-    /// <summary>
-    /// Function: RemoveMultiplayerAura
-    /// </summary>
     public unsafe override void RemoveMultiplayerAura()
     {
         if (__name_RemoveMultiplayerAura.Index == 0) __name_RemoveMultiplayerAura = new("RemoveMultiplayerAura");
@@ -120,9 +103,6 @@ public partial class RPawnVillainGunPredLiteInformantDLC : BmSDK.BmScript.RPawnV
     }
 
     private static BmSDK.FName __name_ActivateMultiplayerAura;
-    /// <summary>
-    /// Function: ActivateMultiplayerAura
-    /// </summary>
     public unsafe override void ActivateMultiplayerAura(BmSDK.Engine.MaterialInterface AuraMat)
     {
         if (__name_ActivateMultiplayerAura.Index == 0) __name_ActivateMultiplayerAura = new("ActivateMultiplayerAura");

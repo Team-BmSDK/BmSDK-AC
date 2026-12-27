@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: AnimationCompressionAlgorithm<br/>
-/// (size = 62)
-/// (flags = 134217875)
+/// Baseclass for animation compression algorithms.
 /// </summary>
 public partial class AnimationCompressionAlgorithm : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -74,7 +69,7 @@ public partial class AnimationCompressionAlgorithm : BmSDK.GameObject, BmSDK.IGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StrProperty: Description
+    /// A human-readable name for this modifier; appears in editor UI.
     /// </summary>
     public unsafe BmSDK.FString Description
     {
@@ -83,7 +78,7 @@ public partial class AnimationCompressionAlgorithm : BmSDK.GameObject, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bNeedsSkeleton
+    /// Compression algorithms requiring a skeleton should set this value to TRUE.
     /// </summary>
     public unsafe bool bNeedsSkeleton
     {
@@ -92,7 +87,7 @@ public partial class AnimationCompressionAlgorithm : BmSDK.GameObject, BmSDK.IGa
     }
 
     /// <summary>
-    /// ByteProperty: TranslationCompressionFormat
+    /// Format for bitwise compression of translation data.
     /// </summary>
     public unsafe BmSDK.Engine.AnimSequence.AnimationCompressionFormat TranslationCompressionFormat
     {
@@ -101,7 +96,7 @@ public partial class AnimationCompressionAlgorithm : BmSDK.GameObject, BmSDK.IGa
     }
 
     /// <summary>
-    /// ByteProperty: RotationCompressionFormat
+    /// Format for bitwise compression of rotation data.
     /// </summary>
     public unsafe BmSDK.Engine.AnimSequence.AnimationCompressionFormat RotationCompressionFormat
     {

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAEC_Casualty_Sub_Centre<br/>
-/// (size = 460)
-/// (flags = 8388626)
-/// </summary>
 public partial class RAEC_Casualty_Sub_Centre : BmSDK.BmGame.RAlertEventCoordinatorBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RAEC_Casualty_Sub_Centre : BmSDK.BmGame.RAlertEventCoordina
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_IsReadyToDisperse;
-    /// <summary>
-    /// Function: IsReadyToDisperse
-    /// </summary>
     public unsafe virtual bool IsReadyToDisperse()
     {
         if (__name_IsReadyToDisperse.Index == 0) __name_IsReadyToDisperse = new("IsReadyToDisperse");
@@ -92,9 +81,6 @@ public partial class RAEC_Casualty_Sub_Centre : BmSDK.BmGame.RAlertEventCoordina
     }
 
     private static BmSDK.FName __name_StartDisperse;
-    /// <summary>
-    /// Function: StartDisperse
-    /// </summary>
     public unsafe virtual void StartDisperse()
     {
         if (__name_StartDisperse.Index == 0) __name_StartDisperse = new("StartDisperse");
@@ -105,9 +91,6 @@ public partial class RAEC_Casualty_Sub_Centre : BmSDK.BmGame.RAlertEventCoordina
     }
 
     private static BmSDK.FName __name_HasDoneConsole;
-    /// <summary>
-    /// Function: HasDoneConsole
-    /// </summary>
     public unsafe virtual bool HasDoneConsole()
     {
         if (__name_HasDoneConsole.Index == 0) __name_HasDoneConsole = new("HasDoneConsole");
@@ -118,9 +101,6 @@ public partial class RAEC_Casualty_Sub_Centre : BmSDK.BmGame.RAlertEventCoordina
     }
 
     private static BmSDK.FName __name_IsAtCasualty;
-    /// <summary>
-    /// Function: IsAtCasualty
-    /// </summary>
     public unsafe virtual bool IsAtCasualty()
     {
         if (__name_IsAtCasualty.Index == 0) __name_IsAtCasualty = new("IsAtCasualty");
@@ -131,9 +111,6 @@ public partial class RAEC_Casualty_Sub_Centre : BmSDK.BmGame.RAlertEventCoordina
     }
 
     private static BmSDK.FName __name_HasDoneDiscoverGesture;
-    /// <summary>
-    /// Function: HasDoneDiscoverGesture
-    /// </summary>
     public unsafe virtual bool HasDoneDiscoverGesture()
     {
         if (__name_HasDoneDiscoverGesture.Index == 0) __name_HasDoneDiscoverGesture = new("HasDoneDiscoverGesture");
@@ -144,9 +121,6 @@ public partial class RAEC_Casualty_Sub_Centre : BmSDK.BmGame.RAlertEventCoordina
     }
 
     private static BmSDK.FName __name_AssignCasualty;
-    /// <summary>
-    /// Function: AssignCasualty
-    /// </summary>
     public unsafe virtual void AssignCasualty(BmSDK.BmGame.RPawnVillain NewCas)
     {
         if (__name_AssignCasualty.Index == 0) __name_AssignCasualty = new("AssignCasualty");
@@ -158,9 +132,6 @@ public partial class RAEC_Casualty_Sub_Centre : BmSDK.BmGame.RAlertEventCoordina
     }
 
     private static BmSDK.Function __fn_StartChild;
-    /// <summary>
-    /// Function: StartChild
-    /// </summary>
     public unsafe virtual bool StartChild(BmSDK.BmGame.RBMAIController NewCon, int NewPriority, bool bForceClaim = default)
     {
         if (__fn_StartChild?.IsValid != true) __fn_StartChild = this.FindFunction("StartChild", true);
@@ -174,9 +145,6 @@ public partial class RAEC_Casualty_Sub_Centre : BmSDK.BmGame.RAlertEventCoordina
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -188,9 +156,6 @@ public partial class RAEC_Casualty_Sub_Centre : BmSDK.BmGame.RAlertEventCoordina
     }
 
     private static BmSDK.FName __name_VillainStolen;
-    /// <summary>
-    /// Function: VillainStolen
-    /// </summary>
     public unsafe override void VillainStolen(BmSDK.BmGame.RBMAIController Stolen)
     {
         if (__name_VillainStolen.Index == 0) __name_VillainStolen = new("VillainStolen");
@@ -201,18 +166,12 @@ public partial class RAEC_Casualty_Sub_Centre : BmSDK.BmGame.RAlertEventCoordina
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: CheckCasCon
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMAIController CheckCasCon
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMAIController>(Ptr + 452); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Casualty
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnVillain Casualty
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnVillain>(Ptr + 456); }

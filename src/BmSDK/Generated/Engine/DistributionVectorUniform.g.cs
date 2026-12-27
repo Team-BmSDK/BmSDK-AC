@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: DistributionVectorUniform<br/>
-/// (size = 96)
-/// (flags = 134230162)
-/// </summary>
 public partial class DistributionVectorUniform : BmSDK.DistributionVector, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,19 +71,19 @@ public partial class DistributionVectorUniform : BmSDK.DistributionVector, BmSDK
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: Max
+    /// Upper end of vector magnitude range.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 Max
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 64);
 
     /// <summary>
-    /// StructProperty: Min
+    /// Lower end of vector magnitude range.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 Min
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 76);
 
     /// <summary>
-    /// BoolProperty: bLockAxes
+    /// If true, X == Y == Z ie. only one degree of freedom. If false, each axis is picked independently.
     /// </summary>
     public unsafe bool bLockAxes
     {
@@ -99,48 +91,30 @@ public partial class DistributionVectorUniform : BmSDK.DistributionVector, BmSDK
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 88); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 88); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUseExtremes
-    /// </summary>
     public unsafe bool bUseExtremes
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 88) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 88); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 88); }
     }
 
-    /// <summary>
-    /// ByteProperty: LockedAxes
-    /// </summary>
     public unsafe BmSDK.DistributionVector.EDistributionVectorLockFlags LockedAxes
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.DistributionVector.EDistributionVectorLockFlags>(Ptr + 92); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 92); }
     }
 
-    /// <summary>
-    /// InlineArray{ByteProperty}: MirrorFlags
-    /// </summary>
     public InlineArray<BmSDK.DistributionVector.EDistributionVectorMirrorFlags> MirrorFlags => new(3, Ptr + 93, 1, this);
 
-    /// <summary>
-    /// ByteProperty: MirrorFlags
-    /// </summary>
     public unsafe BmSDK.DistributionVector.EDistributionVectorMirrorFlags MirrorFlags_0
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.DistributionVector.EDistributionVectorMirrorFlags>(Ptr + 93); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 93); }
     }
-    /// <summary>
-    /// ByteProperty: MirrorFlags
-    /// </summary>
     public unsafe BmSDK.DistributionVector.EDistributionVectorMirrorFlags MirrorFlags_1
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.DistributionVector.EDistributionVectorMirrorFlags>(Ptr + 94); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 94); }
     }
-    /// <summary>
-    /// ByteProperty: MirrorFlags
-    /// </summary>
     public unsafe BmSDK.DistributionVector.EDistributionVectorMirrorFlags MirrorFlags_2
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.DistributionVector.EDistributionVectorMirrorFlags>(Ptr + 95); }

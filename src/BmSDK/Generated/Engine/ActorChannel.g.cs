@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: ActorChannel<br/>
-/// (size = 180)
-/// (flags = 268435592)
+/// A channel for exchanging actor properties.
 /// </summary>
 public partial class ActorChannel : BmSDK.Engine.Channel, BmSDK.IGameObject
 {

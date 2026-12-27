@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBatmanForensicsDevice<br/>
-/// (size = 1120)
-/// (flags = 10485778)
-/// </summary>
 public partial class RBatmanForensicsDevice : BmSDK.BmGame.RForensicsDevice, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

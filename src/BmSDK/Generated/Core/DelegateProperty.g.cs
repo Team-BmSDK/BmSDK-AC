@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK;
 
 /// <summary>
-/// Class: DelegateProperty<br/>
-/// (size = 96)
-/// (flags = 268435584)
+/// Describes a pointer to a function bound to an Object.
 /// </summary>
 public partial class DelegateProperty : BmSDK.Property, BmSDK.IGameObject
 {

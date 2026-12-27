@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCombatMove_VenomCloseAttack<br/>
-/// (size = 504)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_VenomCloseAttack : BmSDK.BmGame.RCombatMove_VillainAttack, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_VenomCloseAttack : BmSDK.BmGame.RCombatMove_Vil
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_CanRedirect;
-    /// <summary>
-    /// Function: CanRedirect
-    /// </summary>
     public unsafe override bool CanRedirect()
     {
         if (__name_CanRedirect.Index == 0) __name_CanRedirect = new("CanRedirect");
@@ -92,9 +81,6 @@ public partial class RCombatMove_VenomCloseAttack : BmSDK.BmGame.RCombatMove_Vil
     }
 
     private static BmSDK.Function __fn_GetAttackTransition;
-    /// <summary>
-    /// Function: GetAttackTransition
-    /// </summary>
     public unsafe virtual BmSDK.FName GetAttackTransition()
     {
         if (__fn_GetAttackTransition?.IsValid != true) __fn_GetAttackTransition = this.FindFunction("GetAttackTransition", true);
@@ -105,9 +91,6 @@ public partial class RCombatMove_VenomCloseAttack : BmSDK.BmGame.RCombatMove_Vil
     }
 
     private static BmSDK.FName __name_ExitMove;
-    /// <summary>
-    /// Function: ExitMove
-    /// </summary>
     public unsafe override void ExitMove()
     {
         if (__name_ExitMove.Index == 0) __name_ExitMove = new("ExitMove");
@@ -118,9 +101,6 @@ public partial class RCombatMove_VenomCloseAttack : BmSDK.BmGame.RCombatMove_Vil
     }
 
     private static BmSDK.FName __name_GetHitPS;
-    /// <summary>
-    /// Function: GetHitPS
-    /// </summary>
     public unsafe override BmSDK.Engine.ParticleSystem GetHitPS()
     {
         if (__name_GetHitPS.Index == 0) __name_GetHitPS = new("GetHitPS");
@@ -131,9 +111,6 @@ public partial class RCombatMove_VenomCloseAttack : BmSDK.BmGame.RCombatMove_Vil
     }
 
     private static BmSDK.FName __name_DamageCollisionWithObject;
-    /// <summary>
-    /// Function: DamageCollisionWithObject
-    /// </summary>
     public unsafe override void DamageCollisionWithObject(BmSDK.Engine.Actor Object)
     {
         if (__name_DamageCollisionWithObject.Index == 0) __name_DamageCollisionWithObject = new("DamageCollisionWithObject");
@@ -145,9 +122,6 @@ public partial class RCombatMove_VenomCloseAttack : BmSDK.BmGame.RCombatMove_Vil
     }
 
     private static BmSDK.FName __name_DamageCollisionBetween;
-    /// <summary>
-    /// Function: DamageCollisionBetween
-    /// </summary>
     public unsafe override void DamageCollisionBetween(BmSDK.BmGame.RPawnCombat Pawn1, BmSDK.BmGame.RPawnCombat Pawn2, System.Numerics.Vector3 DamageDir)
     {
         if (__name_DamageCollisionBetween.Index == 0) __name_DamageCollisionBetween = new("DamageCollisionBetween");
@@ -161,9 +135,6 @@ public partial class RCombatMove_VenomCloseAttack : BmSDK.BmGame.RCombatMove_Vil
     }
 
     private static BmSDK.Function __fn_EnableRedirect;
-    /// <summary>
-    /// Function: EnableRedirect
-    /// </summary>
     public unsafe virtual void EnableRedirect()
     {
         if (__fn_EnableRedirect?.IsValid != true) __fn_EnableRedirect = this.FindFunction("EnableRedirect", true);
@@ -174,9 +145,6 @@ public partial class RCombatMove_VenomCloseAttack : BmSDK.BmGame.RCombatMove_Vil
     }
 
     private static BmSDK.FName __name_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe override void Initialise()
     {
         if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");
@@ -187,9 +155,6 @@ public partial class RCombatMove_VenomCloseAttack : BmSDK.BmGame.RCombatMove_Vil
     }
 
     private static BmSDK.Function __fn_PassedStumbleLimit;
-    /// <summary>
-    /// Function: PassedStumbleLimit
-    /// </summary>
     public unsafe virtual void PassedStumbleLimit()
     {
         if (__fn_PassedStumbleLimit?.IsValid != true) __fn_PassedStumbleLimit = this.FindFunction("PassedStumbleLimit", true);
@@ -200,9 +165,6 @@ public partial class RCombatMove_VenomCloseAttack : BmSDK.BmGame.RCombatMove_Vil
     }
 
     private static BmSDK.Function __fn_CanBeUsed;
-    /// <summary>
-    /// Function: CanBeUsed
-    /// </summary>
     public unsafe static bool CanBeUsed(BmSDK.BmGame.RBMCombatManager CombatManager, BmSDK.BmGame.RPawnCombat User, BmSDK.BmGame.RPawnCombat NewTarget)
     {
         if (__fn_CanBeUsed?.IsValid != true) __fn_CanBeUsed = StaticClass().DefaultObject.FindFunction("CanBeUsed", true);
@@ -215,36 +177,24 @@ public partial class RCombatMove_VenomCloseAttack : BmSDK.BmGame.RCombatMove_Vil
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 12);
     }
 
-    /// <summary>
-    /// ArrayProperty: HitTargets
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RPawnCombat> HitTargets
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RPawnCombat>>(Ptr + 484); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 484); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Venom
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnBossVenomBase Venom
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnBossVenomBase>(Ptr + 496); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 496); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCanRedirect
-    /// </summary>
     public unsafe bool bCanRedirect
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 500) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 500); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 500); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHasPassedStumbleLimit
-    /// </summary>
     public unsafe bool bHasPassedStumbleLimit
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 500) & 2) != 0; }

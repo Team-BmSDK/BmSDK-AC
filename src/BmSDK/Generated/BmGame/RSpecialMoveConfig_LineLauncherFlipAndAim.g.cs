@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSpecialMoveConfig_LineLauncherFlipAndAim<br/>
-/// (size = 304)
-/// (flags = 4114)
-/// </summary>
 public partial class RSpecialMoveConfig_LineLauncherFlipAndAim : BmSDK.BmGame.RSpecialMoveConfig, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class RSpecialMoveConfig_LineLauncherFlipAndAim : BmSDK.BmGame.RS
         where TComponent : class, Framework.IScriptComponent<RSpecialMoveConfig_LineLauncherFlipAndAim>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// NameProperty: FlipAndAimAnimationName
-    /// </summary>
     public unsafe BmSDK.FName FlipAndAimAnimationName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 296); }

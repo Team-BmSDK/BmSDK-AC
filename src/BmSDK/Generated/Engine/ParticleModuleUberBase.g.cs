@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: ParticleModuleUberBase<br/>
-/// (size = 68)
-/// (flags = 134230163)
+/// Base-class for 'uber' modules, which combine other modules together.
 /// </summary>
 public partial class ParticleModuleUberBase : BmSDK.Engine.ParticleModule, BmSDK.IGameObject
 {
@@ -74,7 +69,7 @@ public partial class ParticleModuleUberBase : BmSDK.Engine.ParticleModule, BmSDK
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ArrayProperty: RequiredModules
+    /// Required modules
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> RequiredModules
     {

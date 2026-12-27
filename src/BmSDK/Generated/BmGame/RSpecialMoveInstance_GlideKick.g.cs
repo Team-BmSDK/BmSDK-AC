@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSpecialMoveInstance_GlideKick<br/>
-/// (size = 656)
-/// (flags = 8388626)
-/// </summary>
 public partial class RSpecialMoveInstance_GlideKick : BmSDK.BmGame.RSpecialMoveInstance_RelativeAnimMove, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSpecialMoveInstance_GlideKick : BmSDK.BmGame.RSpecialMoveI
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_IsInteruptable;
-    /// <summary>
-    /// Function: IsInteruptable
-    /// </summary>
     public unsafe override bool IsInteruptable()
     {
         if (__name_IsInteruptable.Index == 0) __name_IsInteruptable = new("IsInteruptable");
@@ -92,9 +81,6 @@ public partial class RSpecialMoveInstance_GlideKick : BmSDK.BmGame.RSpecialMoveI
     }
 
     private static BmSDK.FName __name_NotifyTouch;
-    /// <summary>
-    /// Function: NotifyTouch
-    /// </summary>
     public unsafe override void NotifyTouch(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
         if (__name_NotifyTouch.Index == 0) __name_NotifyTouch = new("NotifyTouch");
@@ -109,9 +95,6 @@ public partial class RSpecialMoveInstance_GlideKick : BmSDK.BmGame.RSpecialMoveI
     }
 
     private static BmSDK.FName __name_NotifyBump;
-    /// <summary>
-    /// Function: NotifyBump
-    /// </summary>
     public unsafe override void NotifyBump(BmSDK.Engine.Actor Other, System.Numerics.Vector3 HitNormal)
     {
         if (__name_NotifyBump.Index == 0) __name_NotifyBump = new("NotifyBump");
@@ -124,9 +107,6 @@ public partial class RSpecialMoveInstance_GlideKick : BmSDK.BmGame.RSpecialMoveI
     }
 
     private static BmSDK.FName __name_CancelSpecialMove;
-    /// <summary>
-    /// Function: CancelSpecialMove
-    /// </summary>
     public unsafe override void CancelSpecialMove(BmSDK.BmGame.RSpecialMoveConfig NewMove)
     {
         if (__name_CancelSpecialMove.Index == 0) __name_CancelSpecialMove = new("CancelSpecialMove");
@@ -138,9 +118,6 @@ public partial class RSpecialMoveInstance_GlideKick : BmSDK.BmGame.RSpecialMoveI
     }
 
     private static BmSDK.FName __name_FinishSpecialMove;
-    /// <summary>
-    /// Function: FinishSpecialMove
-    /// </summary>
     public unsafe override void FinishSpecialMove()
     {
         if (__name_FinishSpecialMove.Index == 0) __name_FinishSpecialMove = new("FinishSpecialMove");
@@ -151,9 +128,6 @@ public partial class RSpecialMoveInstance_GlideKick : BmSDK.BmGame.RSpecialMoveI
     }
 
     private static BmSDK.Function __fn_TriggerGlideKick;
-    /// <summary>
-    /// Function: TriggerGlideKick
-    /// </summary>
     public unsafe virtual void TriggerGlideKick()
     {
         if (__fn_TriggerGlideKick?.IsValid != true) __fn_TriggerGlideKick = this.FindFunction("TriggerGlideKick", true);
@@ -164,9 +138,6 @@ public partial class RSpecialMoveInstance_GlideKick : BmSDK.BmGame.RSpecialMoveI
     }
 
     private static BmSDK.FName __name_TriggerSpecialMove;
-    /// <summary>
-    /// Function: TriggerSpecialMove
-    /// </summary>
     public unsafe override void TriggerSpecialMove(BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator MoveLocation)
     {
         if (__name_TriggerSpecialMove.Index == 0) __name_TriggerSpecialMove = new("TriggerSpecialMove");
@@ -178,9 +149,6 @@ public partial class RSpecialMoveInstance_GlideKick : BmSDK.BmGame.RSpecialMoveI
     }
 
     private static BmSDK.Function __fn_GlideKickSmash;
-    /// <summary>
-    /// Function: GlideKickSmash
-    /// </summary>
     public unsafe virtual void GlideKickSmash()
     {
         if (__fn_GlideKickSmash?.IsValid != true) __fn_GlideKickSmash = this.FindFunction("GlideKickSmash", true);
@@ -190,9 +158,6 @@ public partial class RSpecialMoveInstance_GlideKick : BmSDK.BmGame.RSpecialMoveI
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bKickFailed
-    /// </summary>
     public unsafe bool bKickFailed
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 652) & 1) != 0; }

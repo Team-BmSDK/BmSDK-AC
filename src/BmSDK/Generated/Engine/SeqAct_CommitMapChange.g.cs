@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SeqAct_CommitMapChange<br/>
-/// (size = 204)
-/// (flags = 134226066)
+/// Kismet action commiting pending map change
 /// </summary>
 public partial class SeqAct_CommitMapChange : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {

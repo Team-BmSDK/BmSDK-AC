@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// ABSTRACT Class: RBMCombatPoint_GunDispenser<br/>
-/// (size = 556)
-/// (flags = 8389139)
-/// </summary>
 public partial class RBMCombatPoint_GunDispenser : BmSDK.BmGame.RBMCombatPoint_GunDispenserBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RBMCombatPoint_GunDispenser : BmSDK.BmGame.RBMCombatPoint_G
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_AlarmOff;
-    /// <summary>
-    /// Function: AlarmOff
-    /// </summary>
     public unsafe virtual void AlarmOff()
     {
         if (__name_AlarmOff.Index == 0) __name_AlarmOff = new("AlarmOff");
@@ -87,9 +76,6 @@ public partial class RBMCombatPoint_GunDispenser : BmSDK.BmGame.RBMCombatPoint_G
     }
 
     private static BmSDK.FName __name_AlarmOn;
-    /// <summary>
-    /// Function: AlarmOn
-    /// </summary>
     public unsafe virtual void AlarmOn()
     {
         if (__name_AlarmOn.Index == 0) __name_AlarmOn = new("AlarmOn");
@@ -100,9 +86,6 @@ public partial class RBMCombatPoint_GunDispenser : BmSDK.BmGame.RBMCombatPoint_G
     }
 
     private static BmSDK.FName __name_HideGun;
-    /// <summary>
-    /// Function: HideGun
-    /// </summary>
     public unsafe virtual void HideGun()
     {
         if (__name_HideGun.Index == 0) __name_HideGun = new("HideGun");
@@ -113,9 +96,6 @@ public partial class RBMCombatPoint_GunDispenser : BmSDK.BmGame.RBMCombatPoint_G
     }
 
     private static BmSDK.FName __name_SwapGun;
-    /// <summary>
-    /// Function: SwapGun
-    /// </summary>
     public unsafe virtual void SwapGun()
     {
         if (__name_SwapGun.Index == 0) __name_SwapGun = new("SwapGun");
@@ -126,9 +106,6 @@ public partial class RBMCombatPoint_GunDispenser : BmSDK.BmGame.RBMCombatPoint_G
     }
 
     private static BmSDK.FName __name_RemoveDoor;
-    /// <summary>
-    /// Function: RemoveDoor
-    /// </summary>
     public unsafe virtual void RemoveDoor()
     {
         if (__name_RemoveDoor.Index == 0) __name_RemoveDoor = new("RemoveDoor");
@@ -139,9 +116,6 @@ public partial class RBMCombatPoint_GunDispenser : BmSDK.BmGame.RBMCombatPoint_G
     }
 
     private static BmSDK.FName __name_UsedByPawn;
-    /// <summary>
-    /// Function: UsedByPawn
-    /// </summary>
     public unsafe override void UsedByPawn(BmSDK.BmGame.RPawnCombat NewUser, BmSDK.BmGame.RPawnCombat NewTarget = default, bool bUsedDuringTaunt = default)
     {
         if (__name_UsedByPawn.Index == 0) __name_UsedByPawn = new("UsedByPawn");
@@ -155,9 +129,6 @@ public partial class RBMCombatPoint_GunDispenser : BmSDK.BmGame.RBMCombatPoint_G
     }
 
     private static BmSDK.FName __name_CanBeUsedByPawn;
-    /// <summary>
-    /// Function: CanBeUsedByPawn
-    /// </summary>
     public unsafe override bool CanBeUsedByPawn(BmSDK.BmGame.RPawnCombat NewUser, BmSDK.BmGame.RPawnCombat NewTarget, bool bTaunting)
     {
         if (__name_CanBeUsedByPawn.Index == 0) __name_CanBeUsedByPawn = new("CanBeUsedByPawn");
@@ -171,9 +142,6 @@ public partial class RBMCombatPoint_GunDispenser : BmSDK.BmGame.RBMCombatPoint_G
     }
 
     private static BmSDK.FName __name_GetMoveToPoint;
-    /// <summary>
-    /// Function: GetMoveToPoint
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetMoveToPoint()
     {
         if (__name_GetMoveToPoint.Index == 0) __name_GetMoveToPoint = new("GetMoveToPoint");
@@ -184,9 +152,6 @@ public partial class RBMCombatPoint_GunDispenser : BmSDK.BmGame.RBMCombatPoint_G
     }
 
     private static BmSDK.Function __fn_GetAnimRefYaw;
-    /// <summary>
-    /// Function: GetAnimRefYaw
-    /// </summary>
     public unsafe virtual int GetAnimRefYaw()
     {
         if (__fn_GetAnimRefYaw?.IsValid != true) __fn_GetAnimRefYaw = this.FindFunction("GetAnimRefYaw", true);
@@ -197,9 +162,6 @@ public partial class RBMCombatPoint_GunDispenser : BmSDK.BmGame.RBMCombatPoint_G
     }
 
     private static BmSDK.FName __name_GetAnimRefPoint;
-    /// <summary>
-    /// Function: GetAnimRefPoint
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetAnimRefPoint()
     {
         if (__name_GetAnimRefPoint.Index == 0) __name_GetAnimRefPoint = new("GetAnimRefPoint");
@@ -210,9 +172,6 @@ public partial class RBMCombatPoint_GunDispenser : BmSDK.BmGame.RBMCombatPoint_G
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -224,9 +183,6 @@ public partial class RBMCombatPoint_GunDispenser : BmSDK.BmGame.RBMCombatPoint_G
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -236,99 +192,66 @@ public partial class RBMCombatPoint_GunDispenser : BmSDK.BmGame.RBMCombatPoint_G
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bOpen
-    /// </summary>
     public unsafe bool bOpen
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 500) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 500); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 500); }
     }
 
-    /// <summary>
-    /// BoolProperty: bGunInLocker
-    /// </summary>
     public unsafe bool bGunInLocker
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 500) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 500); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 500); }
     }
 
-    /// <summary>
-    /// FloatProperty: OpenTime
-    /// </summary>
     public unsafe float OpenTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 504); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 504); }
     }
 
-    /// <summary>
-    /// IntProperty: AnimYaw
-    /// </summary>
     public unsafe int AnimYaw
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 508); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 508); }
     }
 
-    /// <summary>
-    /// ObjectProperty: AnimNode
-    /// </summary>
     public unsafe BmSDK.Engine.AnimNodeSequence AnimNode
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimNodeSequence>(Ptr + 512); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 512); }
     }
 
-    /// <summary>
-    /// ComponentProperty: LightEnvironment
-    /// </summary>
     public unsafe BmSDK.Engine.LightEnvironmentComponent LightEnvironment
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.LightEnvironmentComponent>(Ptr + 516); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 516); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ThugAnimSet
-    /// </summary>
     public unsafe BmSDK.Engine.AnimSet ThugAnimSet
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(Ptr + 520); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 520); }
     }
 
-    /// <summary>
-    /// NameProperty: ThugAnim_In
-    /// </summary>
     public unsafe BmSDK.FName ThugAnim_In
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 524); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 524); }
     }
 
-    /// <summary>
-    /// NameProperty: ThugAnim_Loop
-    /// </summary>
     public unsafe BmSDK.FName ThugAnim_Loop
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 532); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 532); }
     }
 
-    /// <summary>
-    /// NameProperty: ThugAnim_Open
-    /// </summary>
     public unsafe BmSDK.FName ThugAnim_Open
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 540); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 540); }
     }
 
-    /// <summary>
-    /// NameProperty: ThugAnim_GetGun
-    /// </summary>
     public unsafe BmSDK.FName ThugAnim_GetGun
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 548); }

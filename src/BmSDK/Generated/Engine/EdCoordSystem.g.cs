@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: EdCoordSystem<br/>
-/// (size = 124)
-/// (flags = 134221970)
+/// A custom coordinate system used by the editor.
 /// </summary>
 public partial class EdCoordSystem : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -79,13 +74,13 @@ public partial class EdCoordSystem : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: M
+    /// The matrix that defines this coordinate system.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FMatrix M
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FMatrix>(Ptr + 48);
 
     /// <summary>
-    /// StrProperty: Desc
+    /// A human readable description for use in the editor UI.
     /// </summary>
     public unsafe BmSDK.FString Desc
     {

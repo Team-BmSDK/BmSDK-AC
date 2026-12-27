@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: AICommandNodeBase<br/>
-/// (size = 84)
-/// (flags = 134217874)
-/// </summary>
 public partial class AICommandNodeBase : BmSDK.Engine.K2NodeBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,18 +70,12 @@ public partial class AICommandNodeBase : BmSDK.Engine.K2NodeBase, BmSDK.IGameObj
         where TComponent : class, Framework.IScriptComponent<AICommandNodeBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ClassProperty: CommandClass
-    /// </summary>
     public unsafe BmSDK.Class CommandClass
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(Ptr + 76); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 76); }
     }
 
-    /// <summary>
-    /// ObjectProperty: UtilityDMC
-    /// </summary>
     public unsafe BmSDK.Engine.DMC_Prototype UtilityDMC
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.DMC_Prototype>(Ptr + 80); }

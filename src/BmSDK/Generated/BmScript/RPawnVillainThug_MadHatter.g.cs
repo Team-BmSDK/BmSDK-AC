@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RPawnVillainThug_MadHatter<br/>
-/// (size = 2764)
-/// (flags = 10485814)
-/// </summary>
 public partial class RPawnVillainThug_MadHatter : BmSDK.BmGame.RPawnFriendly, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPawnVillainThug_MadHatter : BmSDK.BmGame.RPawnFriendly, Bm
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -93,9 +82,6 @@ public partial class RPawnVillainThug_MadHatter : BmSDK.BmGame.RPawnFriendly, Bm
     }
 
     private static BmSDK.FName __name_AttachProps;
-    /// <summary>
-    /// Function: AttachProps
-    /// </summary>
     public unsafe override void AttachProps()
     {
         if (__name_AttachProps.Index == 0) __name_AttachProps = new("AttachProps");
@@ -105,15 +91,9 @@ public partial class RPawnVillainThug_MadHatter : BmSDK.BmGame.RPawnFriendly, Bm
         return;
     }
 
-    /// <summary>
-    /// StructProperty: maskTranslation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 maskTranslation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 2748);
 
-    /// <summary>
-    /// ComponentProperty: maskComp
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMeshComponent maskComp
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMeshComponent>(Ptr + 2760); }

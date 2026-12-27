@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionRefract<br/>
-/// (size = 180)
-/// (flags = 134226066)
-/// </summary>
 public partial class MaterialExpressionRefract : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,27 +70,15 @@ public partial class MaterialExpressionRefract : BmSDK.Engine.MaterialExpression
         where TComponent : class, Framework.IScriptComponent<MaterialExpressionRefract>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: Ray
-    /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput Ray
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 92);
 
-    /// <summary>
-    /// StructProperty: Normal
-    /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput Normal
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 120);
 
-    /// <summary>
-    /// StructProperty: IOR
-    /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput IOR
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 148);
 
-    /// <summary>
-    /// FloatProperty: DefaultIOR
-    /// </summary>
     public unsafe float DefaultIOR
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 176); }

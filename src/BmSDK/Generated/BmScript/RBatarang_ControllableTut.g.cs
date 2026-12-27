@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBatarang_ControllableTut<br/>
-/// (size = 1364)
-/// (flags = 8388658)
-/// </summary>
 public partial class RBatarang_ControllableTut : BmSDK.BmScript.RBatarang_Controllable, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBatarang_ControllableTut : BmSDK.BmScript.RBatarang_Contro
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_Done;
-    /// <summary>
-    /// Function: Done
-    /// </summary>
     public unsafe virtual void Done()
     {
         if (__fn_Done?.IsValid != true) __fn_Done = this.FindFunction("Done", true);
@@ -92,9 +81,6 @@ public partial class RBatarang_ControllableTut : BmSDK.BmScript.RBatarang_Contro
     }
 
     private static BmSDK.FName __name_GetHelpPrompt;
-    /// <summary>
-    /// Function: GetHelpPrompt
-    /// </summary>
     public unsafe override void GetHelpPrompt(BmSDK.BmGame.RHUDPrompt HelpPrompt, bool bKismetHelpOn)
     {
         if (__name_GetHelpPrompt.Index == 0) __name_GetHelpPrompt = new("GetHelpPrompt");
@@ -107,9 +93,6 @@ public partial class RBatarang_ControllableTut : BmSDK.BmScript.RBatarang_Contro
     }
 
     private static BmSDK.Function __fn_GetPromptName;
-    /// <summary>
-    /// Function: GetPromptName
-    /// </summary>
     public unsafe static BmSDK.FName GetPromptName()
     {
         if (__fn_GetPromptName?.IsValid != true) __fn_GetPromptName = StaticClass().DefaultObject.FindFunction("GetPromptName", true);
@@ -119,27 +102,18 @@ public partial class RBatarang_ControllableTut : BmSDK.BmScript.RBatarang_Contro
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// BoolProperty: bLaunched
-    /// </summary>
     public unsafe bool bLaunched
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1352) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1352); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1352); }
     }
 
-    /// <summary>
-    /// FloatProperty: Range
-    /// </summary>
     public unsafe float Range
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1356); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1356); }
     }
 
-    /// <summary>
-    /// ObjectProperty: BmWeapon
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMWeapon BmWeapon
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMWeapon>(Ptr + 1360); }

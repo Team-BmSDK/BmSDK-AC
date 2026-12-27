@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RPerimeterData<br/>
-/// (size = 68)
-/// (flags = 18)
-/// </summary>
 public partial class RPerimeterData : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPerimeterData : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_ThugAtStandPoint;
-    /// <summary>
-    /// Function: ThugAtStandPoint
-    /// </summary>
     public unsafe virtual void ThugAtStandPoint(BmSDK.BmGame.RAEC_Casualty_Sub_Perim Arrivee)
     {
         if (__fn_ThugAtStandPoint?.IsValid != true) __fn_ThugAtStandPoint = this.FindFunction("ThugAtStandPoint", true);
@@ -93,9 +82,6 @@ public partial class RPerimeterData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetFirstOccupiedAntiClockwise;
-    /// <summary>
-    /// Function: GetFirstOccupiedAntiClockwise
-    /// </summary>
     public unsafe virtual int GetFirstOccupiedAntiClockwise(int StartIndex)
     {
         if (__fn_GetFirstOccupiedAntiClockwise?.IsValid != true) __fn_GetFirstOccupiedAntiClockwise = this.FindFunction("GetFirstOccupiedAntiClockwise", true);
@@ -107,9 +93,6 @@ public partial class RPerimeterData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetWatchList;
-    /// <summary>
-    /// Function: GetWatchList
-    /// </summary>
     public unsafe virtual BmSDK.TArray<System.Numerics.Vector3> GetWatchList(int StandPointIndex)
     {
         if (__fn_GetWatchList?.IsValid != true) __fn_GetWatchList = this.FindFunction("GetWatchList", true);
@@ -121,9 +104,6 @@ public partial class RPerimeterData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetWatcherAtIndex;
-    /// <summary>
-    /// Function: GetWatcherAtIndex
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RAEC_Casualty_Sub_Perim GetWatcherAtIndex(int StandPointIndex)
     {
         if (__fn_GetWatcherAtIndex?.IsValid != true) __fn_GetWatcherAtIndex = this.FindFunction("GetWatcherAtIndex", true);
@@ -135,9 +115,6 @@ public partial class RPerimeterData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_HasWatcher;
-    /// <summary>
-    /// Function: HasWatcher
-    /// </summary>
     public unsafe virtual bool HasWatcher(int StandPointIndex)
     {
         if (__fn_HasWatcher?.IsValid != true) __fn_HasWatcher = this.FindFunction("HasWatcher", true);
@@ -149,9 +126,6 @@ public partial class RPerimeterData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_FreeWatcher;
-    /// <summary>
-    /// Function: FreeWatcher
-    /// </summary>
     public unsafe virtual void FreeWatcher(BmSDK.BmGame.RAEC_Casualty_Sub_Perim Watcher)
     {
         if (__fn_FreeWatcher?.IsValid != true) __fn_FreeWatcher = this.FindFunction("FreeWatcher", true);
@@ -163,9 +137,6 @@ public partial class RPerimeterData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetWatcher;
-    /// <summary>
-    /// Function: SetWatcher
-    /// </summary>
     public unsafe virtual void SetWatcher(int StandPointIndex, BmSDK.BmGame.RAEC_Casualty_Sub_Perim Watcher)
     {
         if (__fn_SetWatcher?.IsValid != true) __fn_SetWatcher = this.FindFunction("SetWatcher", true);
@@ -178,9 +149,6 @@ public partial class RPerimeterData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_InitFromPathResults;
-    /// <summary>
-    /// Function: InitFromPathResults
-    /// </summary>
     public unsafe virtual void InitFromPathResults(BmSDK.BmGame.RExitPoints ExitPoints)
     {
         if (__fn_InitFromPathResults?.IsValid != true) __fn_InitFromPathResults = this.FindFunction("InitFromPathResults", true);
@@ -191,42 +159,27 @@ public partial class RPerimeterData : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// Struct: FStandPoint
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 32)]
     public partial record struct FStandPoint
     {
-        /// <summary>
-        /// ArrayProperty: WatchPoint
-        /// </summary>
         public unsafe BmSDK.TArray<System.Numerics.Vector3> WatchPoint
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<System.Numerics.Vector3>>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: Watcher
-        /// </summary>
         public unsafe BmSDK.BmGame.RAEC_Casualty_Sub_Perim Watcher
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAEC_Casualty_Sub_Perim>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: LastUsedTime
-        /// </summary>
         public unsafe float LastUsedTime
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 16); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
 
-        /// <summary>
-        /// StructProperty: Location
-        /// </summary>
         public unsafe System.Numerics.Vector3 Location
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 20); }; }
@@ -234,15 +187,9 @@ public partial class RPerimeterData : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// StructProperty: EventCentre
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 EventCentre
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 44);
 
-    /// <summary>
-    /// ArrayProperty: StandPointList
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RPerimeterData.FStandPoint> StandPointList
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RPerimeterData.FStandPoint>>(Ptr + 56); }

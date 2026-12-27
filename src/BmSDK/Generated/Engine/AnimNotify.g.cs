@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: AnimNotify<br/>
-/// (size = 44)
-/// (flags = 134230163)
-/// </summary>
 public partial class AnimNotify : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -73,9 +65,6 @@ public partial class AnimNotify : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<AnimNotify>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// Enum: ENotifyCategory
-    /// </summary>
     public enum ENotifyCategory : byte
     {
         NOTIFYCATEGORY_Misc = 0,
@@ -86,33 +75,21 @@ public partial class AnimNotify : BmSDK.GameObject, BmSDK.IGameObject
         NOTIFYCATEGORY_MAX = 5,
     }
 
-    /// <summary>
-    /// Struct: FNotifierInfo
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FNotifierInfo
     {
-        /// <summary>
-        /// ComponentProperty: SkelComponent
-        /// </summary>
         public unsafe BmSDK.Engine.SkeletalMeshComponent SkelComponent
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMeshComponent>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: AnimMirrored
-        /// </summary>
         public unsafe bool AnimMirrored
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 4) & 1) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 4); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: AnimSequence
-        /// </summary>
         public unsafe BmSDK.Engine.AnimSequence AnimSequence
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSequence>(Ptr + 8); }; }

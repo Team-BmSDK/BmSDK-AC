@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: RFlapsAsset<br/>
-/// (size = 132)
-/// (flags = 136315026)
-/// </summary>
 public partial class RFlapsAsset : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,33 +70,21 @@ public partial class RFlapsAsset : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RFlapsAsset>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ObjectProperty: Owner
-    /// </summary>
     public unsafe BmSDK.Engine.PhysicsAsset Owner
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PhysicsAsset>(Ptr + 44); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// StructProperty: BodySetupIndexMap
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FMap_Mirror BodySetupIndexMap
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FMap_Mirror>(Ptr + 48);
 
-    /// <summary>
-    /// ArrayProperty: BodySetup
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.RFlaps_BodySetup> BodySetup
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.RFlaps_BodySetup>>(Ptr + 108); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 108); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ConstraintSetup
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.RFlaps_ConstraintSetup> ConstraintSetup
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.RFlaps_ConstraintSetup>>(Ptr + 120); }

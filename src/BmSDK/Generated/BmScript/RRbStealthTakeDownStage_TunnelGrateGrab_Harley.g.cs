@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RRbStealthTakeDownStage_TunnelGrateGrab_Harley<br/>
-/// (size = 1032)
-/// (flags = 8388626)
-/// </summary>
 public partial class RRbStealthTakeDownStage_TunnelGrateGrab_Harley : BmSDK.BmGame.RStealthTakeDownStage_TunnelGrateGrab, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: LocalMessage<br/>
-/// (size = 64)
-/// (flags = 19)
+/// LocalMessages are abstract classes which contain an array of localized text. The PlayerController function ReceiveLocalizedMessage() is used to send messages to a specific player by specifying the LocalMessage class and index. This allows the message to be localized on the client side, and saves network bandwidth since the text is not sent. Actors (such as the GameInfo) use one or more LocalMessage classes to send messages. The BroadcastHandler function BroadcastLocalizedMessage() is used to broadcast localized messages to all the players.
 /// </summary>
 public partial class LocalMessage : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -75,7 +70,7 @@ public partial class LocalMessage : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_PartiallyDuplicates;
     /// <summary>
-    /// Function: PartiallyDuplicates
+    /// RETURNS true if messages are similar enough to trigger "partially unique" check for HUD display
     /// </summary>
     public unsafe static bool PartiallyDuplicates(int Switch1, int Switch2, BmSDK.GameObject OptionalObject1, BmSDK.GameObject OptionalObject2)
     {
@@ -91,9 +86,6 @@ public partial class LocalMessage : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IsConsoleMessage;
-    /// <summary>
-    /// Function: IsConsoleMessage
-    /// </summary>
     public unsafe static bool IsConsoleMessage(int Switch)
     {
         if (__fn_IsConsoleMessage?.IsValid != true) __fn_IsConsoleMessage = StaticClass().DefaultObject.FindFunction("IsConsoleMessage", true);
@@ -105,9 +97,6 @@ public partial class LocalMessage : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetLifeTime;
-    /// <summary>
-    /// Function: GetLifeTime
-    /// </summary>
     public unsafe static float GetLifeTime(int Switch)
     {
         if (__fn_GetLifeTime?.IsValid != true) __fn_GetLifeTime = StaticClass().DefaultObject.FindFunction("GetLifeTime", true);
@@ -119,9 +108,6 @@ public partial class LocalMessage : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetFontSize;
-    /// <summary>
-    /// Function: GetFontSize
-    /// </summary>
     public unsafe static int GetFontSize(int Switch, BmSDK.Engine.PlayerReplicationInfo RelatedPRI1, BmSDK.Engine.PlayerReplicationInfo RelatedPRI2, BmSDK.Engine.PlayerReplicationInfo LocalPlayer)
     {
         if (__fn_GetFontSize?.IsValid != true) __fn_GetFontSize = StaticClass().DefaultObject.FindFunction("GetFontSize", true);
@@ -136,9 +122,6 @@ public partial class LocalMessage : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetPos;
-    /// <summary>
-    /// Function: GetPos
-    /// </summary>
     public unsafe static float GetPos(int Switch, BmSDK.Engine.HUD myHUD)
     {
         if (__fn_GetPos?.IsValid != true) __fn_GetPos = StaticClass().DefaultObject.FindFunction("GetPos", true);
@@ -151,9 +134,6 @@ public partial class LocalMessage : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetColor;
-    /// <summary>
-    /// Function: GetColor
-    /// </summary>
     public unsafe static BmSDK.GameObject.FColor GetColor(int Switch = default, BmSDK.Engine.PlayerReplicationInfo RelatedPRI_1 = default, BmSDK.Engine.PlayerReplicationInfo RelatedPRI_2 = default, BmSDK.GameObject OptionalObject = default)
     {
         if (__fn_GetColor?.IsValid != true) __fn_GetColor = StaticClass().DefaultObject.FindFunction("GetColor", true);
@@ -168,9 +148,6 @@ public partial class LocalMessage : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetConsoleColor;
-    /// <summary>
-    /// Function: GetConsoleColor
-    /// </summary>
     public unsafe static BmSDK.GameObject.FColor GetConsoleColor(BmSDK.Engine.PlayerReplicationInfo RelatedPRI_1)
     {
         if (__fn_GetConsoleColor?.IsValid != true) __fn_GetConsoleColor = StaticClass().DefaultObject.FindFunction("GetConsoleColor", true);
@@ -182,9 +159,6 @@ public partial class LocalMessage : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetString;
-    /// <summary>
-    /// Function: GetString
-    /// </summary>
     public unsafe static BmSDK.FString GetString(int Switch = default, bool bPRI1HUD = default, BmSDK.Engine.PlayerReplicationInfo RelatedPRI_1 = default, BmSDK.Engine.PlayerReplicationInfo RelatedPRI_2 = default, BmSDK.GameObject OptionalObject = default)
     {
         if (__fn_GetString?.IsValid != true) __fn_GetString = StaticClass().DefaultObject.FindFunction("GetString", true);
@@ -200,9 +174,6 @@ public partial class LocalMessage : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ClientReceive;
-    /// <summary>
-    /// Function: ClientReceive
-    /// </summary>
     public unsafe static void ClientReceive(BmSDK.Engine.PlayerController P, int Switch = default, BmSDK.Engine.PlayerReplicationInfo RelatedPRI_1 = default, BmSDK.Engine.PlayerReplicationInfo RelatedPRI_2 = default, BmSDK.GameObject OptionalObject = default)
     {
         if (__fn_ClientReceive?.IsValid != true) __fn_ClientReceive = StaticClass().DefaultObject.FindFunction("ClientReceive", true);
@@ -218,7 +189,7 @@ public partial class LocalMessage : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bIsSpecial
+    /// If true, don't add to normal queue.
     /// </summary>
     public unsafe bool bIsSpecial
     {
@@ -227,7 +198,7 @@ public partial class LocalMessage : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bIsUnique
+    /// If true and special, only one can be in the HUD queue at a time.
     /// </summary>
     public unsafe bool bIsUnique
     {
@@ -236,7 +207,7 @@ public partial class LocalMessage : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bIsPartiallyUnique
+    /// If true and special, only one can be in the HUD queue with the same switch value
     /// </summary>
     public unsafe bool bIsPartiallyUnique
     {
@@ -245,7 +216,7 @@ public partial class LocalMessage : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bIsConsoleMessage
+    /// If true, put a GetString on the console.
     /// </summary>
     public unsafe bool bIsConsoleMessage
     {
@@ -254,7 +225,7 @@ public partial class LocalMessage : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bBeep
+    /// If true, beep!
     /// </summary>
     public unsafe bool bBeep
     {
@@ -263,7 +234,7 @@ public partial class LocalMessage : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bCountInstances
+    /// if true, if sent to HUD multiple times, count up instances (only if bIsUnique)
     /// </summary>
     public unsafe bool bCountInstances
     {
@@ -272,7 +243,7 @@ public partial class LocalMessage : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: Lifetime
+    /// # of seconds to stay in HUD message queue.
     /// </summary>
     public unsafe float Lifetime
     {
@@ -280,15 +251,9 @@ public partial class LocalMessage : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 48); }
     }
 
-    /// <summary>
-    /// StructProperty: DrawColor
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FColor DrawColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 52);
 
-    /// <summary>
-    /// FloatProperty: PosY
-    /// </summary>
     public unsafe float PosY
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 56); }
@@ -296,7 +261,7 @@ public partial class LocalMessage : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: FontSize
+    /// Tiny to Huge ( see HUD::GetFontSizeIndex )
     /// </summary>
     public unsafe int FontSize
     {

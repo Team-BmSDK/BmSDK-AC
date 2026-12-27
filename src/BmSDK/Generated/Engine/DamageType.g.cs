@@ -1,12 +1,10 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: DamageType<br/>
-/// (size = 84)
-/// (flags = 134217875)
+/// DamageType, the base class of all damagetypes.
+/// <br/>this and its subclasses are never spawned, just used as information holders
+/// <para/>
+/// NOTE: we can not do: HideDropDown on this class as we need to be able to use it in SeqEvent_TakeDamage for objects taking damage from any DamageType!
 /// </summary>
 public partial class DamageType : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -74,7 +72,7 @@ public partial class DamageType : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// BoolProperty: bArmorStops
+    /// does regular armor provide protection against this damage
     /// </summary>
     public unsafe bool bArmorStops
     {
@@ -83,7 +81,7 @@ public partial class DamageType : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bCausedByWorld
+    /// this damage was caused by the world (falling off level, into lava, etc)
     /// </summary>
     public unsafe bool bCausedByWorld
     {
@@ -92,7 +90,7 @@ public partial class DamageType : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bExtraMomentumZ
+    /// Add extra Z to momentum on walking pawns to throw them up into the air
     /// </summary>
     public unsafe bool bExtraMomentumZ
     {
@@ -101,7 +99,7 @@ public partial class DamageType : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bCausesFracture
+    /// Can break bits off FracturedStaticMeshActors.
     /// </summary>
     public unsafe bool bCausesFracture
     {
@@ -110,7 +108,7 @@ public partial class DamageType : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bRadialDamageVelChange
+    /// When applying radial impulses, whether to treat as impulse or velocity change.
     /// </summary>
     public unsafe bool bRadialDamageVelChange
     {
@@ -119,7 +117,7 @@ public partial class DamageType : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: KDamageImpulse
+    /// magnitude of impulse applied to KActor due to this damage type.
     /// </summary>
     public unsafe float KDamageImpulse
     {
@@ -128,7 +126,7 @@ public partial class DamageType : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: KDeathVel
+    /// How fast ragdoll moves upon death
     /// </summary>
     public unsafe float KDeathVel
     {
@@ -137,7 +135,7 @@ public partial class DamageType : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: KDeathUpKick
+    /// Amount of upwards kick ragdolls get when they die
     /// </summary>
     public unsafe float KDeathUpKick
     {
@@ -146,7 +144,7 @@ public partial class DamageType : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: RadialDamageImpulse
+    /// Size of impulse to apply when doing radial damage.
     /// </summary>
     public unsafe float RadialDamageImpulse
     {
@@ -155,7 +153,7 @@ public partial class DamageType : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: VehicleDamageScaling
+    /// multiply damage by this for vehicles
     /// </summary>
     public unsafe float VehicleDamageScaling
     {
@@ -164,7 +162,7 @@ public partial class DamageType : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: VehicleMomentumScaling
+    /// multiply momentum by this for vehicles
     /// </summary>
     public unsafe float VehicleMomentumScaling
     {
@@ -173,7 +171,7 @@ public partial class DamageType : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: DamagedFFWaveform
+    /// The forcefeedback waveform to play when you take damage
     /// </summary>
     public unsafe BmSDK.Engine.ForceFeedbackWaveform DamagedFFWaveform
     {
@@ -182,7 +180,7 @@ public partial class DamageType : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: KilledFFWaveform
+    /// The forcefeedback waveform to play when you are killed by this damage type
     /// </summary>
     public unsafe BmSDK.Engine.ForceFeedbackWaveform KilledFFWaveform
     {
@@ -191,7 +189,7 @@ public partial class DamageType : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: FracturedMeshDamage
+    /// Damage imparted by this damage type to fracturable meshes. Scaled by config WorldInfo.FracturedMeshWeaponDamage.
     /// </summary>
     public unsafe float FracturedMeshDamage
     {

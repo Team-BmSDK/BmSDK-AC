@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCombatMove_BatmanRunningStrike<br/>
-/// (size = 1036)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_BatmanRunningStrike : BmSDK.BmGame.RCombatMove_BatmanStrike, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_BatmanRunningStrike : BmSDK.BmGame.RCombatMove_
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ShouldStartFinalBlowCam;
-    /// <summary>
-    /// Function: ShouldStartFinalBlowCam
-    /// </summary>
     public unsafe override bool ShouldStartFinalBlowCam()
     {
         if (__name_ShouldStartFinalBlowCam.Index == 0) __name_ShouldStartFinalBlowCam = new("ShouldStartFinalBlowCam");
@@ -92,9 +81,6 @@ public partial class RCombatMove_BatmanRunningStrike : BmSDK.BmGame.RCombatMove_
     }
 
     private static BmSDK.FName __name_SetDamageInfo;
-    /// <summary>
-    /// Function: SetDamageInfo
-    /// </summary>
     public unsafe override BmSDK.BmGame.RPawnCombat.FDamageInfo SetDamageInfo(BmSDK.BmGame.RPawnCombat DamageReceiver, float DmgAmount)
     {
         if (__name_SetDamageInfo.Index == 0) __name_SetDamageInfo = new("SetDamageInfo");
@@ -107,9 +93,6 @@ public partial class RCombatMove_BatmanRunningStrike : BmSDK.BmGame.RCombatMove_
     }
 
     private static BmSDK.FName __name_GetValidTargetStrikeRange;
-    /// <summary>
-    /// Function: GetValidTargetStrikeRange
-    /// </summary>
     public unsafe override BmSDK.BmGame.RPawnPlayerCombat.StrikeRange GetValidTargetStrikeRange()
     {
         if (__name_GetValidTargetStrikeRange.Index == 0) __name_GetValidTargetStrikeRange = new("GetValidTargetStrikeRange");
@@ -120,9 +103,6 @@ public partial class RCombatMove_BatmanRunningStrike : BmSDK.BmGame.RCombatMove_
     }
 
     private static BmSDK.FName __name_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe override void Initialise()
     {
         if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");
@@ -133,9 +113,6 @@ public partial class RCombatMove_BatmanRunningStrike : BmSDK.BmGame.RCombatMove_
     }
 
     private static BmSDK.Function __fn_RegisterHit;
-    /// <summary>
-    /// Function: RegisterHit
-    /// </summary>
     public unsafe virtual void RegisterHit()
     {
         if (__fn_RegisterHit?.IsValid != true) __fn_RegisterHit = this.FindFunction("RegisterHit", true);
@@ -146,9 +123,6 @@ public partial class RCombatMove_BatmanRunningStrike : BmSDK.BmGame.RCombatMove_
     }
 
     private static BmSDK.FName __name_ProcessDamageResult;
-    /// <summary>
-    /// Function: ProcessDamageResult
-    /// </summary>
     public unsafe override void ProcessDamageResult(BmSDK.BmGame.RPawnCombat.DamageResult DmgResult, BmSDK.BmGame.RPawnCombat DamageReceiver)
     {
         if (__name_ProcessDamageResult.Index == 0) __name_ProcessDamageResult = new("ProcessDamageResult");
@@ -161,9 +135,6 @@ public partial class RCombatMove_BatmanRunningStrike : BmSDK.BmGame.RCombatMove_
     }
 
     private static BmSDK.FName __name_GetDamagePower;
-    /// <summary>
-    /// Function: GetDamagePower
-    /// </summary>
     public unsafe override float GetDamagePower()
     {
         if (__name_GetDamagePower.Index == 0) __name_GetDamagePower = new("GetDamagePower");
@@ -174,9 +145,6 @@ public partial class RCombatMove_BatmanRunningStrike : BmSDK.BmGame.RCombatMove_
     }
 
     private static BmSDK.FName __name_GetComboIncrease;
-    /// <summary>
-    /// Function: GetComboIncrease
-    /// </summary>
     public unsafe override void GetComboIncrease(out int ComboIncrease, out int SpecialMoveCountIncrease)
     {
         if (__name_GetComboIncrease.Index == 0) __name_GetComboIncrease = new("GetComboIncrease");

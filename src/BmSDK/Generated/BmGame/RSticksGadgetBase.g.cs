@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSticksGadgetBase<br/>
-/// (size = 968)
-/// (flags = 142606514)
-/// </summary>
 public partial class RSticksGadgetBase : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

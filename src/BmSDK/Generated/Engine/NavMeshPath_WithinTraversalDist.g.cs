@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: NavMeshPath_WithinTraversalDist<br/>
-/// (size = 76)
-/// (flags = 134217874)
-/// </summary>
 public partial class NavMeshPath_WithinTraversalDist : BmSDK.Engine.NavMeshPathConstraint, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class NavMeshPath_WithinTraversalDist : BmSDK.Engine.NavMeshPathC
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Recycle;
-    /// <summary>
-    /// Function: Recycle
-    /// </summary>
     public unsafe override void Recycle()
     {
         if (__name_Recycle.Index == 0) __name_Recycle = new("Recycle");
@@ -92,7 +81,7 @@ public partial class NavMeshPath_WithinTraversalDist : BmSDK.Engine.NavMeshPathC
     }
 
     /// <summary>
-    /// FloatProperty: MaxTraversalDist
+    /// Maximum distance to traverse along a branch
     /// </summary>
     public unsafe float MaxTraversalDist
     {
@@ -101,7 +90,7 @@ public partial class NavMeshPath_WithinTraversalDist : BmSDK.Engine.NavMeshPathC
     }
 
     /// <summary>
-    /// BoolProperty: bSoft
+    /// if this is on instead of throwing out nodes outside traversal distance they will be gradiently penalized the further out they are
     /// </summary>
     public unsafe bool bSoft
     {
@@ -110,7 +99,7 @@ public partial class NavMeshPath_WithinTraversalDist : BmSDK.Engine.NavMeshPathC
     }
 
     /// <summary>
-    /// FloatProperty: SoftStartPenalty
+    /// when a path exceeds specified traversal distance this penantly will be applied, and scaled up depending on how far outside the dist it is
     /// </summary>
     public unsafe float SoftStartPenalty
     {

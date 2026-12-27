@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqAct_ToggleConstraintDrive<br/>
-/// (size = 208)
-/// (flags = 8210)
-/// </summary>
 public partial class SeqAct_ToggleConstraintDrive : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class SeqAct_ToggleConstraintDrive : BmSDK.Engine.SequenceAction,
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// BoolProperty: bEnableAngularPositionDrive
+    /// If TRUE, when the Enable Drive input is fired, will enable angular position drive on the attached constraint actor
     /// </summary>
     public unsafe bool bEnableAngularPositionDrive
     {
@@ -88,7 +80,7 @@ public partial class SeqAct_ToggleConstraintDrive : BmSDK.Engine.SequenceAction,
     }
 
     /// <summary>
-    /// BoolProperty: bEnableAngularVelocityDrive
+    /// If TRUE, when the Enable Drive input is fired, will enable angular velocity drive on the attached constraint actor
     /// </summary>
     public unsafe bool bEnableAngularVelocityDrive
     {
@@ -97,7 +89,7 @@ public partial class SeqAct_ToggleConstraintDrive : BmSDK.Engine.SequenceAction,
     }
 
     /// <summary>
-    /// BoolProperty: bEnableLinearPositionDrive
+    /// If TRUE, when the Enable Drive input is fired, will enable linear position drive on the attached constraint actor
     /// </summary>
     public unsafe bool bEnableLinearPositionDrive
     {
@@ -106,7 +98,7 @@ public partial class SeqAct_ToggleConstraintDrive : BmSDK.Engine.SequenceAction,
     }
 
     /// <summary>
-    /// BoolProperty: bEnableLinearvelocityDrive
+    /// If TRUE, when the Enable Drive input is fired, will enable linear velocity drive on the attached constraint actor
     /// </summary>
     public unsafe bool bEnableLinearvelocityDrive
     {

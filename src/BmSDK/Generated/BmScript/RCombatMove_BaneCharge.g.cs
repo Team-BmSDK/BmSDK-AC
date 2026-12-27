@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RCombatMove_BaneCharge<br/>
-/// (size = 500)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_BaneCharge : BmSDK.BmScript.RCombatMove_BaneAttack, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_BaneCharge : BmSDK.BmScript.RCombatMove_BaneAtt
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_DamagePawn;
-    /// <summary>
-    /// Function: DamagePawn
-    /// </summary>
     public unsafe override BmSDK.BmGame.RPawnCombat.DamageResult DamagePawn(BmSDK.BmGame.RPawnCombat DamageReceiver)
     {
         if (__name_DamagePawn.Index == 0) __name_DamagePawn = new("DamagePawn");
@@ -93,9 +82,6 @@ public partial class RCombatMove_BaneCharge : BmSDK.BmScript.RCombatMove_BaneAtt
     }
 
     private static BmSDK.Function __fn_MovementOn;
-    /// <summary>
-    /// Function: MovementOn
-    /// </summary>
     public unsafe virtual void MovementOn()
     {
         if (__fn_MovementOn?.IsValid != true) __fn_MovementOn = this.FindFunction("MovementOn", true);
@@ -106,9 +92,6 @@ public partial class RCombatMove_BaneCharge : BmSDK.BmScript.RCombatMove_BaneAtt
     }
 
     private static BmSDK.FName __name_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe override void Initialise()
     {
         if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");
@@ -118,15 +101,9 @@ public partial class RCombatMove_BaneCharge : BmSDK.BmScript.RCombatMove_BaneAtt
         return;
     }
 
-    /// <summary>
-    /// StructProperty: ChargeDir
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 ChargeDir
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 484);
 
-    /// <summary>
-    /// BoolProperty: bIsRunning
-    /// </summary>
     public unsafe bool bIsRunning
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 496) & 1) != 0; }

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SeqEvent_PickupStatusChange<br/>
-/// (size = 228)
-/// (flags = 18)
+/// event that is triggered when a PickupFactory's status changes
 /// </summary>
 public partial class SeqEvent_PickupStatusChange : BmSDK.Engine.SequenceEvent, BmSDK.IGameObject
 {

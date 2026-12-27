@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqAct_ActivateElectrifiedFloorPanels<br/>
-/// (size = 281)
-/// (flags = 134226066)
-/// </summary>
 public partial class RSeqAct_ActivateElectrifiedFloorPanels : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_ActivateElectrifiedFloorPanels : BmSDK.Engine.SeqAc
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RSeqAct_ActivateElectrifiedFloorPanels : BmSDK.Engine.SeqAc
     }
 
     private static BmSDK.FName __name_Update;
-    /// <summary>
-    /// Function: Update
-    /// </summary>
     public unsafe override bool Update(float DeltaTime)
     {
         if (__name_Update.Index == 0) __name_Update = new("Update");
@@ -106,9 +92,6 @@ public partial class RSeqAct_ActivateElectrifiedFloorPanels : BmSDK.Engine.SeqAc
     }
 
     private static BmSDK.Function __fn_NativeUpdate;
-    /// <summary>
-    /// Function: NativeUpdate
-    /// </summary>
     public unsafe virtual bool NativeUpdate(float DeltaTime)
     {
         if (__fn_NativeUpdate?.IsValid != true) __fn_NativeUpdate = this.FindFunction("NativeUpdate", true);
@@ -127,9 +110,6 @@ public partial class RSeqAct_ActivateElectrifiedFloorPanels : BmSDK.Engine.SeqAc
     }
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -140,9 +120,6 @@ public partial class RSeqAct_ActivateElectrifiedFloorPanels : BmSDK.Engine.SeqAc
     }
 
     private static BmSDK.FName __name_GetFloorPanels;
-    /// <summary>
-    /// Function: GetFloorPanels
-    /// </summary>
     public unsafe virtual void GetFloorPanels()
     {
         if (__name_GetFloorPanels.Index == 0) __name_GetFloorPanels = new("GetFloorPanels");
@@ -152,9 +129,6 @@ public partial class RSeqAct_ActivateElectrifiedFloorPanels : BmSDK.Engine.SeqAc
         return;
     }
 
-    /// <summary>
-    /// Enum: StartUpType
-    /// </summary>
     public enum StartUpType : byte
     {
         SUT_DistFromBats = 0,
@@ -162,105 +136,69 @@ public partial class RSeqAct_ActivateElectrifiedFloorPanels : BmSDK.Engine.SeqAc
         SUT_MAX = 2,
     }
 
-    /// <summary>
-    /// ObjectProperty: RPC
-    /// </summary>
     public unsafe BmSDK.BmGame.RPlayerController RPC
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPlayerController>(Ptr + 220); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 220); }
     }
 
-    /// <summary>
-    /// ArrayProperty: Panels
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RElectrifiedFloorPanel> Panels
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RElectrifiedFloorPanel>>(Ptr + 224); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 224); }
     }
 
-    /// <summary>
-    /// FloatProperty: FullActivationTime
-    /// </summary>
     public unsafe float FullActivationTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 236); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 236); }
     }
 
-    /// <summary>
-    /// FloatProperty: CurrentActivationTime
-    /// </summary>
     public unsafe float CurrentActivationTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 240); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 240); }
     }
 
-    /// <summary>
-    /// BoolProperty: Paused
-    /// </summary>
     public unsafe bool Paused
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 244); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPaused
-    /// </summary>
     public unsafe bool bPaused
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 244); }
     }
 
-    /// <summary>
-    /// FloatProperty: FurthestPanelDistFromBats
-    /// </summary>
     public unsafe float FurthestPanelDistFromBats
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 248); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 248); }
     }
 
-    /// <summary>
-    /// FloatProperty: NearestPanelDistFromBats
-    /// </summary>
     public unsafe float NearestPanelDistFromBats
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 252); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 252); }
     }
 
-    /// <summary>
-    /// StructProperty: BatsLocAtStart
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 BatsLocAtStart
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 256);
 
-    /// <summary>
-    /// IntProperty: NearestPanelIndex
-    /// </summary>
     public unsafe int NearestPanelIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 268); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 268); }
     }
 
-    /// <summary>
-    /// NameProperty: PercentName
-    /// </summary>
     public unsafe BmSDK.FName PercentName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 272); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 272); }
     }
 
-    /// <summary>
-    /// ByteProperty: StartUpOrder
-    /// </summary>
     public unsafe BmSDK.BmGame.RSeqAct_ActivateElectrifiedFloorPanels.StartUpType StartUpOrder
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSeqAct_ActivateElectrifiedFloorPanels.StartUpType>(Ptr + 280); }

@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK;
 
 /// <summary>
-/// ABSTRACT Class: GameObject<br/>
-/// (size = 44)
-/// (flags = 403)
+/// The base class all objects.
+/// <br/>This is a built-in Unreal class and it shouldn't be modified by mod authors
 /// </summary>
 public partial class GameObject : BmSDK.IGameObject
 {
@@ -74,9 +70,6 @@ public partial class GameObject : BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_IsCapturingMovie;
-    /// <summary>
-    /// Function: IsCapturingMovie
-    /// </summary>
     public unsafe virtual bool IsCapturingMovie()
     {
         if (__fn_IsCapturingMovie?.IsValid != true) __fn_IsCapturingMovie = this.FindFunction("IsCapturingMovie", true);
@@ -94,9 +87,9 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetPackageName;
-    /// <summary>
-    /// Function: GetPackageName
-    /// </summary>
+    /// <returns>
+    /// the name of the package this object resides in
+    /// </returns>
     public unsafe virtual BmSDK.FName GetPackageName()
     {
         if (__fn_GetPackageName?.IsValid != true) __fn_GetPackageName = this.FindFunction("GetPackageName", true);
@@ -108,8 +101,11 @@ public partial class GameObject : BmSDK.IGameObject
 
     private static BmSDK.Function __fn_IsPendingKill;
     /// <summary>
-    /// Function: IsPendingKill
+    /// Returns whether the object is pending kill and about to have references to it NULLed by the garbage collector.
     /// </summary>
+    /// <returns>
+    /// TRUE if object is pending kill, FALSE otherwise
+    /// </returns>
     public unsafe virtual bool IsPendingKill()
     {
         if (__fn_IsPendingKill?.IsValid != true) __fn_IsPendingKill = this.FindFunction("IsPendingKill", true);
@@ -128,8 +124,14 @@ public partial class GameObject : BmSDK.IGameObject
 
     private static BmSDK.Function __fn_FindDeltaAngle;
     /// <summary>
-    /// Function: FindDeltaAngle
+    /// Gets the difference in world space angles in [-PI,PI] range
     /// </summary>
+    /// <param name="A1">
+    /// First angle
+    /// </param>
+    /// <param name="A2">
+    /// Second angle
+    /// </param>
     public unsafe static float FindDeltaAngle(float A1, float A2)
     {
         if (__fn_FindDeltaAngle?.IsValid != true) __fn_FindDeltaAngle = StaticClass().DefaultObject.FindFunction("FindDeltaAngle", true);
@@ -142,9 +144,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_PointDistSquaredToLineSegment;
-    /// <summary>
-    /// Function: PointDistSquaredToLineSegment
-    /// </summary>
     public unsafe virtual float PointDistSquaredToLineSegment(System.Numerics.Vector3 Point, System.Numerics.Vector3 Line, System.Numerics.Vector3 Origin)
     {
         if (__fn_PointDistSquaredToLineSegment?.IsValid != true) __fn_PointDistSquaredToLineSegment = this.FindFunction("PointDistSquaredToLineSegment", true);
@@ -165,9 +164,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_PointDistAlongLineSegment;
-    /// <summary>
-    /// Function: PointDistAlongLineSegment
-    /// </summary>
     public unsafe virtual float PointDistAlongLineSegment(System.Numerics.Vector3 Point, System.Numerics.Vector3 Line, System.Numerics.Vector3 Origin)
     {
         if (__fn_PointDistAlongLineSegment?.IsValid != true) __fn_PointDistAlongLineSegment = this.FindFunction("PointDistAlongLineSegment", true);
@@ -188,9 +184,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_PointDistAlongLine;
-    /// <summary>
-    /// Function: PointDistAlongLine
-    /// </summary>
     public unsafe virtual float PointDistAlongLine(System.Numerics.Vector3 Point, System.Numerics.Vector3 Line, System.Numerics.Vector3 Origin)
     {
         if (__fn_PointDistAlongLine?.IsValid != true) __fn_PointDistAlongLine = this.FindFunction("PointDistAlongLine", true);
@@ -212,8 +205,23 @@ public partial class GameObject : BmSDK.IGameObject
 
     private static BmSDK.Function __fn_PointDistToLine;
     /// <summary>
-    /// Function: PointDistToLine
+    /// Calculates the distance of a given Point in world space to a given line, defined by the vector couple (Origin, Direction).
     /// </summary>
+    /// <param name="Point">
+    /// point to check distance to Axis
+    /// </param>
+    /// <param name="Line">
+    /// unit vector indicating the direction to check against
+    /// </param>
+    /// <param name="Origin">
+    /// point of reference used to calculate distance
+    /// </param>
+    /// <param name="OutClosestPoint">
+    /// optional point that represents the closest point projected onto Axis
+    /// </param>
+    /// <returns>
+    /// distance of Point from line defined by (Origin, Direction)
+    /// </returns>
     public unsafe virtual float PointDistToLine(System.Numerics.Vector3 Point, System.Numerics.Vector3 Line, System.Numerics.Vector3 Origin, out System.Numerics.Vector3 OutClosestPoint)
     {
         if (__fn_PointDistToLine?.IsValid != true) __fn_PointDistToLine = this.FindFunction("PointDistToLine", true);
@@ -236,7 +244,7 @@ public partial class GameObject : BmSDK.IGameObject
 
     private static BmSDK.Function __fn_StaticSaveConfig;
     /// <summary>
-    /// Function: StaticSaveConfig
+    /// Saves the default values for all configurable properties in this object's class to the .ini file. The values for any global config properties will be propagated to all child classes.
     /// </summary>
     public unsafe static void StaticSaveConfig()
     {
@@ -256,7 +264,7 @@ public partial class GameObject : BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SaveConfig;
     /// <summary>
-    /// Function: SaveConfig
+    /// Saves the current value for all configurable properties in this object to the .ini file. The values for any global config properties will be propagated to all child classes.
     /// </summary>
     public unsafe virtual void SaveConfig()
     {
@@ -275,9 +283,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_FindObject;
-    /// <summary>
-    /// Function: FindObject
-    /// </summary>
     public unsafe static BmSDK.GameObject FindObject(BmSDK.FString ObjectName, BmSDK.Class ObjectClass)
     {
         if (__fn_FindObject?.IsValid != true) __fn_FindObject = StaticClass().DefaultObject.FindFunction("FindObject", true);
@@ -297,9 +302,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DynamicLoadObject;
-    /// <summary>
-    /// Function: DynamicLoadObject
-    /// </summary>
     public unsafe static BmSDK.GameObject DynamicLoadObject(BmSDK.FString ObjectName, BmSDK.Class ObjectClass, bool MayFail = default)
     {
         if (__fn_DynamicLoadObject?.IsValid != true) __fn_DynamicLoadObject = StaticClass().DefaultObject.FindFunction("DynamicLoadObject", true);
@@ -320,9 +322,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetEnum;
-    /// <summary>
-    /// Function: GetEnum
-    /// </summary>
     public unsafe static BmSDK.FName GetEnum(BmSDK.GameObject E, int I)
     {
         if (__fn_GetEnum?.IsValid != true) __fn_GetEnum = StaticClass().DefaultObject.FindFunction("GetEnum", true);
@@ -343,7 +342,7 @@ public partial class GameObject : BmSDK.IGameObject
 
     private static BmSDK.Function __fn_IsUTracing;
     /// <summary>
-    /// Function: IsUTracing
+    /// Returns whether script function call trace logging is currently enabled.
     /// </summary>
     public unsafe static bool IsUTracing()
     {
@@ -363,7 +362,7 @@ public partial class GameObject : BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetUTracing;
     /// <summary>
-    /// Function: SetUTracing
+    /// Enables/disables script function call trace logging.
     /// </summary>
     public unsafe static void SetUTracing(bool bShouldUTrace)
     {
@@ -384,7 +383,7 @@ public partial class GameObject : BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetFuncName;
     /// <summary>
-    /// Function: GetFuncName
+    /// Returns the current calling function's name, useful for debugging.
     /// </summary>
     public unsafe static BmSDK.FName GetFuncName()
     {
@@ -404,7 +403,7 @@ public partial class GameObject : BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ScriptTrace;
     /// <summary>
-    /// Function: ScriptTrace
+    /// Dumps the current script function stack to the log file, useful for debugging.
     /// </summary>
     public unsafe static void ScriptTrace()
     {
@@ -423,9 +422,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_LogInternalBoss;
-    /// <summary>
-    /// Function: LogInternalBoss
-    /// </summary>
     public unsafe static void LogInternalBoss(BmSDK.FString S, BmSDK.FName Tag = default)
     {
         if (__fn_LogInternalBoss?.IsValid != true) __fn_LogInternalBoss = StaticClass().DefaultObject.FindFunction("LogInternalBoss", true);
@@ -445,9 +441,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_LogInternalPlayer;
-    /// <summary>
-    /// Function: LogInternalPlayer
-    /// </summary>
     public unsafe static void LogInternalPlayer(BmSDK.FString S, BmSDK.FName Tag = default)
     {
         if (__fn_LogInternalPlayer?.IsValid != true) __fn_LogInternalPlayer = StaticClass().DefaultObject.FindFunction("LogInternalPlayer", true);
@@ -467,9 +460,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_LogInternalAI;
-    /// <summary>
-    /// Function: LogInternalAI
-    /// </summary>
     public unsafe static void LogInternalAI(BmSDK.FString S, BmSDK.FName Tag = default)
     {
         if (__fn_LogInternalAI?.IsValid != true) __fn_LogInternalAI = StaticClass().DefaultObject.FindFunction("LogInternalAI", true);
@@ -489,9 +479,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_LogInternalAudio;
-    /// <summary>
-    /// Function: LogInternalAudio
-    /// </summary>
     public unsafe static void LogInternalAudio(BmSDK.FString S, BmSDK.FName Tag = default)
     {
         if (__fn_LogInternalAudio?.IsValid != true) __fn_LogInternalAudio = StaticClass().DefaultObject.FindFunction("LogInternalAudio", true);
@@ -511,9 +498,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DoesLocalisedStringExist;
-    /// <summary>
-    /// Function: DoesLocalisedStringExist
-    /// </summary>
     public unsafe static bool DoesLocalisedStringExist(BmSDK.FString PackageName, BmSDK.FString SectionName, BmSDK.FString KeyName)
     {
         if (__fn_DoesLocalisedStringExist?.IsValid != true) __fn_DoesLocalisedStringExist = StaticClass().DefaultObject.FindFunction("DoesLocalisedStringExist", true);
@@ -534,9 +518,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DoesLocalisedExist;
-    /// <summary>
-    /// Function: DoesLocalisedExist
-    /// </summary>
     public unsafe static bool DoesLocalisedExist(BmSDK.FString PackageSectionKeyName)
     {
         if (__fn_DoesLocalisedExist?.IsValid != true) __fn_DoesLocalisedExist = StaticClass().DefaultObject.FindFunction("DoesLocalisedExist", true);
@@ -555,9 +536,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetLocalised;
-    /// <summary>
-    /// Function: GetLocalised
-    /// </summary>
     public unsafe static BmSDK.FString GetLocalised(BmSDK.FString PackageSectionKeyName)
     {
         if (__fn_GetLocalised?.IsValid != true) __fn_GetLocalised = StaticClass().DefaultObject.FindFunction("GetLocalised", true);
@@ -576,9 +554,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetLocalisedString;
-    /// <summary>
-    /// Function: GetLocalisedString
-    /// </summary>
     public unsafe static BmSDK.FString GetLocalisedString(BmSDK.FString PackageName, BmSDK.FString SectionName, BmSDK.FString KeyName)
     {
         if (__fn_GetLocalisedString?.IsValid != true) __fn_GetLocalisedString = StaticClass().DefaultObject.FindFunction("GetLocalisedString", true);
@@ -599,9 +574,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Localize;
-    /// <summary>
-    /// Function: Localize
-    /// </summary>
     public unsafe static BmSDK.FString Localize(BmSDK.FString SectionName, BmSDK.FString KeyName, BmSDK.FString PackageName)
     {
         if (__fn_Localize?.IsValid != true) __fn_Localize = StaticClass().DefaultObject.FindFunction("Localize", true);
@@ -623,7 +595,9 @@ public partial class GameObject : BmSDK.IGameObject
 
     private static BmSDK.Function __fn_WarnInternal;
     /// <summary>
-    /// Function: WarnInternal
+    /// Same as calling LogInternal(SomeMsg, 'Warning'); This function should never be called directly - use the `warn macro instead, which has the following signature:
+    /// <para/>
+    /// warn( coerce string Msg, optional bool bCondition=true );
     /// </summary>
     public unsafe static void WarnInternal(BmSDK.FString S)
     {
@@ -644,7 +618,9 @@ public partial class GameObject : BmSDK.IGameObject
 
     private static BmSDK.Function __fn_LogInternal;
     /// <summary>
-    /// Function: LogInternal
+    /// Writes a message to the log. This function should never be called directly - use the `log macro instead, which has the following signature:
+    /// <para/>
+    /// log( coerce string Msg, optional bool bCondition=true, optional name LogTag='ScriptLog' );
     /// </summary>
     public unsafe static void LogInternal(BmSDK.FString S, BmSDK.FName Tag = default)
     {
@@ -666,7 +642,7 @@ public partial class GameObject : BmSDK.IGameObject
 
     private static BmSDK.Function __fn_MakeLinearColor;
     /// <summary>
-    /// Function: MakeLinearColor
+    /// Create a LinearColor from independant RGBA components.
     /// </summary>
     public unsafe static BmSDK.GameObject.FLinearColor MakeLinearColor(float R, float G, float B, float A)
     {
@@ -683,7 +659,7 @@ public partial class GameObject : BmSDK.IGameObject
 
     private static BmSDK.Function __fn_MakeColor;
     /// <summary>
-    /// Function: MakeColor
+    /// Create a Color from independant RGBA components
     /// </summary>
     public unsafe static BmSDK.GameObject.FColor MakeColor(byte R, byte G, byte B, byte A = default)
     {
@@ -699,9 +675,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_QuatToRotator;
-    /// <summary>
-    /// Function: QuatToRotator
-    /// </summary>
     public unsafe static BmSDK.Rotator QuatToRotator(BmSDK.GameObject.FQuat A)
     {
         if (__fn_QuatToRotator?.IsValid != true) __fn_QuatToRotator = StaticClass().DefaultObject.FindFunction("QuatToRotator", true);
@@ -720,9 +693,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_QuatFromRotator;
-    /// <summary>
-    /// Function: QuatFromRotator
-    /// </summary>
     public unsafe static BmSDK.GameObject.FQuat QuatFromRotator(BmSDK.Rotator A)
     {
         if (__fn_QuatFromRotator?.IsValid != true) __fn_QuatFromRotator = StaticClass().DefaultObject.FindFunction("QuatFromRotator", true);
@@ -741,9 +711,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_QuatFromAxisAndAngle;
-    /// <summary>
-    /// Function: QuatFromAxisAndAngle
-    /// </summary>
     public unsafe static BmSDK.GameObject.FQuat QuatFromAxisAndAngle(System.Numerics.Vector3 Axis, float Angle)
     {
         if (__fn_QuatFromAxisAndAngle?.IsValid != true) __fn_QuatFromAxisAndAngle = StaticClass().DefaultObject.FindFunction("QuatFromAxisAndAngle", true);
@@ -763,9 +730,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_QuatRotateVector;
-    /// <summary>
-    /// Function: QuatRotateVector
-    /// </summary>
     public unsafe static System.Numerics.Vector3 QuatRotateVector(BmSDK.GameObject.FQuat A, System.Numerics.Vector3 B)
     {
         if (__fn_QuatRotateVector?.IsValid != true) __fn_QuatRotateVector = StaticClass().DefaultObject.FindFunction("QuatRotateVector", true);
@@ -785,9 +749,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_QuatInvert;
-    /// <summary>
-    /// Function: QuatInvert
-    /// </summary>
     public unsafe static BmSDK.GameObject.FQuat QuatInvert(BmSDK.GameObject.FQuat A)
     {
         if (__fn_QuatInvert?.IsValid != true) __fn_QuatInvert = StaticClass().DefaultObject.FindFunction("QuatInvert", true);
@@ -806,9 +767,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_QuatProduct;
-    /// <summary>
-    /// Function: QuatProduct
-    /// </summary>
     public unsafe static BmSDK.GameObject.FQuat QuatProduct(BmSDK.GameObject.FQuat A, BmSDK.GameObject.FQuat B)
     {
         if (__fn_QuatProduct?.IsValid != true) __fn_QuatProduct = StaticClass().DefaultObject.FindFunction("QuatProduct", true);
@@ -828,9 +786,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_MatrixGetOrigin;
-    /// <summary>
-    /// Function: MatrixGetOrigin
-    /// </summary>
     public unsafe static System.Numerics.Vector3 MatrixGetOrigin(BmSDK.GameObject.FMatrix TM)
     {
         if (__fn_MatrixGetOrigin?.IsValid != true) __fn_MatrixGetOrigin = StaticClass().DefaultObject.FindFunction("MatrixGetOrigin", true);
@@ -849,9 +804,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_MatrixGetRotator;
-    /// <summary>
-    /// Function: MatrixGetRotator
-    /// </summary>
     public unsafe static BmSDK.Rotator MatrixGetRotator(BmSDK.GameObject.FMatrix TM)
     {
         if (__fn_MatrixGetRotator?.IsValid != true) __fn_MatrixGetRotator = StaticClass().DefaultObject.FindFunction("MatrixGetRotator", true);
@@ -870,9 +822,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_MakeRotationMatrix;
-    /// <summary>
-    /// Function: MakeRotationMatrix
-    /// </summary>
     public unsafe static BmSDK.GameObject.FMatrix MakeRotationMatrix(BmSDK.Rotator Rotation)
     {
         if (__fn_MakeRotationMatrix?.IsValid != true) __fn_MakeRotationMatrix = StaticClass().DefaultObject.FindFunction("MakeRotationMatrix", true);
@@ -891,9 +840,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_TransformNormal;
-    /// <summary>
-    /// Function: TransformNormal
-    /// </summary>
     public unsafe static System.Numerics.Vector3 TransformNormal(BmSDK.GameObject.FMatrix TM, System.Numerics.Vector3 A)
     {
         if (__fn_TransformNormal?.IsValid != true) __fn_TransformNormal = StaticClass().DefaultObject.FindFunction("TransformNormal", true);
@@ -913,9 +859,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_InverseTransformVector;
-    /// <summary>
-    /// Function: InverseTransformVector
-    /// </summary>
     public unsafe static System.Numerics.Vector3 InverseTransformVector(BmSDK.GameObject.FMatrix TM, System.Numerics.Vector3 A)
     {
         if (__fn_InverseTransformVector?.IsValid != true) __fn_InverseTransformVector = StaticClass().DefaultObject.FindFunction("InverseTransformVector", true);
@@ -935,9 +878,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_TransformVector;
-    /// <summary>
-    /// Function: TransformVector
-    /// </summary>
     public unsafe static System.Numerics.Vector3 TransformVector(BmSDK.GameObject.FMatrix TM, System.Numerics.Vector3 A)
     {
         if (__fn_TransformVector?.IsValid != true) __fn_TransformVector = StaticClass().DefaultObject.FindFunction("TransformVector", true);
@@ -957,9 +897,9 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IsA;
-    /// <summary>
-    /// Function: IsA
-    /// </summary>
+    /// <returns>
+    /// TRUE if this object is of the specified type.
+    /// </returns>
     public unsafe virtual bool IsA(BmSDK.FName ClassName)
     {
         if (__fn_IsA?.IsValid != true) __fn_IsA = this.FindFunction("IsA", true);
@@ -979,8 +919,11 @@ public partial class GameObject : BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ClassIsChildOf;
     /// <summary>
-    /// Function: ClassIsChildOf
+    /// Determine if a class is a child of another class.
     /// </summary>
+    /// <returns>
+    /// TRUE if TestClass == ParentClass, or if TestClass is a child of ParentClass; FALSE otherwise, or if either the value for either parameter is 'None'.
+    /// </returns>
     public unsafe static bool ClassIsChildOf(BmSDK.Class TestClass, BmSDK.Class ParentClass)
     {
         if (__fn_ClassIsChildOf?.IsValid != true) __fn_ClassIsChildOf = StaticClass().DefaultObject.FindFunction("ClassIsChildOf", true);
@@ -1001,7 +944,7 @@ public partial class GameObject : BmSDK.IGameObject
 
     private static BmSDK.Function __fn_PathName;
     /// <summary>
-    /// Function: PathName
+    /// Returns the full path name of the specified object (including package and groups), ie CheckObject::GetPathName().
     /// </summary>
     public unsafe static BmSDK.FString PathName(BmSDK.GameObject CheckObject)
     {
@@ -1022,7 +965,7 @@ public partial class GameObject : BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SplitString;
     /// <summary>
-    /// Function: SplitString
+    /// Wrapper for splitting a string into an array of strings using a single expression.
     /// </summary>
     public unsafe static BmSDK.TArray<BmSDK.FString> SplitString(BmSDK.FString Source, BmSDK.FString Delimiter = default, bool bCullEmpty = default)
     {
@@ -1038,8 +981,20 @@ public partial class GameObject : BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ParseStringIntoArray;
     /// <summary>
-    /// Function: ParseStringIntoArray
+    /// Breaks up a delimited string into elements of a string array.
     /// </summary>
+    /// <param name="BaseString">
+    /// The string to break up
+    /// </param>
+    /// <param name="Pieces">
+    /// The array to fill with the string pieces
+    /// </param>
+    /// <param name="delim">
+    /// The string to delimit on
+    /// </param>
+    /// <param name="bCullEmpty">
+    /// If true, empty strings are not added to the array
+    /// </param>
     public unsafe static void ParseStringIntoArray(BmSDK.FString BaseString, out BmSDK.TArray<BmSDK.FString> Pieces, BmSDK.FString delim, bool bCullEmpty)
     {
         if (__fn_ParseStringIntoArray?.IsValid != true) __fn_ParseStringIntoArray = StaticClass().DefaultObject.FindFunction("ParseStringIntoArray", true);
@@ -1061,9 +1016,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Repl;
-    /// <summary>
-    /// Function: Repl
-    /// </summary>
     public unsafe static BmSDK.FString Repl(BmSDK.FString Src, BmSDK.FString Match, BmSDK.FString With, bool bCaseSensitive = default)
     {
         if (__fn_Repl?.IsValid != true) __fn_Repl = StaticClass().DefaultObject.FindFunction("Repl", true);
@@ -1085,9 +1037,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Asc;
-    /// <summary>
-    /// Function: Asc
-    /// </summary>
     public unsafe static int Asc(BmSDK.FString S)
     {
         if (__fn_Asc?.IsValid != true) __fn_Asc = StaticClass().DefaultObject.FindFunction("Asc", true);
@@ -1106,9 +1055,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Chr;
-    /// <summary>
-    /// Function: Chr
-    /// </summary>
     public unsafe static BmSDK.FString Chr(int I)
     {
         if (__fn_Chr?.IsValid != true) __fn_Chr = StaticClass().DefaultObject.FindFunction("Chr", true);
@@ -1127,9 +1073,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Locs;
-    /// <summary>
-    /// Function: Locs
-    /// </summary>
     public unsafe static BmSDK.FString Locs(BmSDK.FString S)
     {
         if (__fn_Locs?.IsValid != true) __fn_Locs = StaticClass().DefaultObject.FindFunction("Locs", true);
@@ -1148,9 +1091,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Caps;
-    /// <summary>
-    /// Function: Caps
-    /// </summary>
     public unsafe static BmSDK.FString Caps(BmSDK.FString S)
     {
         if (__fn_Caps?.IsValid != true) __fn_Caps = StaticClass().DefaultObject.FindFunction("Caps", true);
@@ -1169,9 +1109,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Right;
-    /// <summary>
-    /// Function: Right
-    /// </summary>
     public unsafe static BmSDK.FString Right(BmSDK.FString S, int I)
     {
         if (__fn_Right?.IsValid != true) __fn_Right = StaticClass().DefaultObject.FindFunction("Right", true);
@@ -1191,9 +1128,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Left;
-    /// <summary>
-    /// Function: Left
-    /// </summary>
     public unsafe static BmSDK.FString Left(BmSDK.FString S, int I)
     {
         if (__fn_Left?.IsValid != true) __fn_Left = StaticClass().DefaultObject.FindFunction("Left", true);
@@ -1213,9 +1147,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Mid;
-    /// <summary>
-    /// Function: Mid
-    /// </summary>
     public unsafe static BmSDK.FString Mid(BmSDK.FString S, int I, int J = default)
     {
         if (__fn_Mid?.IsValid != true) __fn_Mid = StaticClass().DefaultObject.FindFunction("Mid", true);
@@ -1236,9 +1167,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_InStr;
-    /// <summary>
-    /// Function: InStr
-    /// </summary>
     public unsafe static int InStr(BmSDK.FString S, BmSDK.FString T, bool bSearchFromRight = default, bool bIgnoreCase = default, int StartPos = default)
     {
         if (__fn_InStr?.IsValid != true) __fn_InStr = StaticClass().DefaultObject.FindFunction("InStr", true);
@@ -1261,9 +1189,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Len;
-    /// <summary>
-    /// Function: Len
-    /// </summary>
     public unsafe static int Len(BmSDK.FString S)
     {
         if (__fn_Len?.IsValid != true) __fn_Len = StaticClass().DefaultObject.FindFunction("Len", true);
@@ -1283,7 +1208,7 @@ public partial class GameObject : BmSDK.IGameObject
 
     private static BmSDK.Function __fn_RDiff;
     /// <summary>
-    /// Function: RDiff
+    /// Gives the rotation difference between two Rotators, taking the shortest route between them (in degrees).
     /// </summary>
     public unsafe static float RDiff(BmSDK.Rotator A, BmSDK.Rotator B)
     {
@@ -1305,8 +1230,23 @@ public partial class GameObject : BmSDK.IGameObject
 
     private static BmSDK.Function __fn_RInterpTo;
     /// <summary>
-    /// Function: RInterpTo
+    /// Tries to reach Target based on distance from Current position, giving a nice smooth feeling when tracking a position. (Doesn't work well when target teleports)
     /// </summary>
+    /// <param name="Current">
+    /// Actual position
+    /// </param>
+    /// <param name="Target">
+    /// Target position
+    /// </param>
+    /// <param name="DeltaTime">
+    /// time since last tick
+    /// </param>
+    /// <param name="InterpSpeed">
+    /// Interpolation speed, if !bConstantInterpSpeed will perform a continuous lerp, otherwise will interp at constant speed
+    /// </param>
+    /// <returns>
+    /// new interpolated position
+    /// </returns>
     public unsafe static BmSDK.Rotator RInterpTo(BmSDK.Rotator Current, BmSDK.Rotator Target, float DeltaTime, float InterpSpeed, bool bConstantInterpSpeed = default)
     {
         if (__fn_RInterpTo?.IsValid != true) __fn_RInterpTo = StaticClass().DefaultObject.FindFunction("RInterpTo", true);
@@ -1330,7 +1270,7 @@ public partial class GameObject : BmSDK.IGameObject
 
     private static BmSDK.Function __fn_RTransform;
     /// <summary>
-    /// Function: RTransform
+    /// Given rotation R in the space defined by RBasis, return R in "world" space
     /// </summary>
     public unsafe static BmSDK.Rotator RTransform(BmSDK.Rotator R, BmSDK.Rotator RBasis)
     {
@@ -1351,9 +1291,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_RLerp;
-    /// <summary>
-    /// Function: RLerp
-    /// </summary>
     public unsafe static BmSDK.Rotator RLerp(BmSDK.Rotator A, BmSDK.Rotator B, float Alpha, bool bShortestPath = default)
     {
         if (__fn_RLerp?.IsValid != true) __fn_RLerp = StaticClass().DefaultObject.FindFunction("RLerp", true);
@@ -1375,9 +1312,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Normalize;
-    /// <summary>
-    /// Function: Normalize
-    /// </summary>
     public unsafe static BmSDK.Rotator Normalize(BmSDK.Rotator Rot)
     {
         if (__fn_Normalize?.IsValid != true) __fn_Normalize = StaticClass().DefaultObject.FindFunction("Normalize", true);
@@ -1396,9 +1330,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_RotRand;
-    /// <summary>
-    /// Function: RotRand
-    /// </summary>
     public unsafe static BmSDK.Rotator RotRand(bool bRoll = default)
     {
         if (__fn_RotRand?.IsValid != true) __fn_RotRand = StaticClass().DefaultObject.FindFunction("RotRand", true);
@@ -1417,9 +1348,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetAxes;
-    /// <summary>
-    /// Function: GetAxes
-    /// </summary>
     public unsafe static void GetAxes(BmSDK.Rotator A, out System.Numerics.Vector3 X, out System.Numerics.Vector3 Y, out System.Numerics.Vector3 Z)
     {
         if (__fn_GetAxes?.IsValid != true) __fn_GetAxes = StaticClass().DefaultObject.FindFunction("GetAxes", true);
@@ -1442,7 +1370,7 @@ public partial class GameObject : BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ClampLength;
     /// <summary>
-    /// Function: ClampLength
+    /// Clamps a vector to not be longer than MaxLength.
     /// </summary>
     public unsafe static System.Numerics.Vector3 ClampLength(System.Numerics.Vector3 V, float MaxLength)
     {
@@ -1464,8 +1392,23 @@ public partial class GameObject : BmSDK.IGameObject
 
     private static BmSDK.Function __fn_VInterpTo;
     /// <summary>
-    /// Function: VInterpTo
+    /// Tries to reach Target based on distance from Current position, giving a nice smooth feeling when tracking a location. (Doesn't work well when target teleports)
     /// </summary>
+    /// <param name="Current">
+    /// Actual location
+    /// </param>
+    /// <param name="Target">
+    /// Target location
+    /// </param>
+    /// <param name="DeltaTime">
+    /// time since last tick
+    /// </param>
+    /// <param name="InterpSpeed">
+    /// Interpolation speed
+    /// </param>
+    /// <returns>
+    /// new interpolated position
+    /// </returns>
     public unsafe static System.Numerics.Vector3 VInterpTo(System.Numerics.Vector3 Current, System.Numerics.Vector3 Target, float DeltaTime, float InterpSpeed)
     {
         if (__fn_VInterpTo?.IsValid != true) __fn_VInterpTo = StaticClass().DefaultObject.FindFunction("VInterpTo", true);
@@ -1487,9 +1430,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetYawFromDirection;
-    /// <summary>
-    /// Function: GetYawFromDirection
-    /// </summary>
     public unsafe virtual int GetYawFromDirection(System.Numerics.Vector3 Direction)
     {
         if (__fn_GetYawFromDirection?.IsValid != true) __fn_GetYawFromDirection = this.FindFunction("GetYawFromDirection", true);
@@ -1501,9 +1441,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_VRandRange;
-    /// <summary>
-    /// Function: VRandRange
-    /// </summary>
     public unsafe static System.Numerics.Vector3 VRandRange(System.Numerics.Vector3 MinRange, System.Numerics.Vector3 MaxRange)
     {
         if (__fn_VRandRange?.IsValid != true) __fn_VRandRange = StaticClass().DefaultObject.FindFunction("VRandRange", true);
@@ -1523,9 +1460,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IsZero;
-    /// <summary>
-    /// Function: IsZero
-    /// </summary>
     public unsafe static bool IsZero(System.Numerics.Vector3 A)
     {
         if (__fn_IsZero?.IsValid != true) __fn_IsZero = StaticClass().DefaultObject.FindFunction("IsZero", true);
@@ -1544,9 +1478,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_VRandCone;
-    /// <summary>
-    /// Function: VRandCone
-    /// </summary>
     public unsafe static System.Numerics.Vector3 VRandCone(System.Numerics.Vector3 Dir, float ConeHalfAngleRadians)
     {
         if (__fn_VRandCone?.IsValid != true) __fn_VRandCone = StaticClass().DefaultObject.FindFunction("VRandCone", true);
@@ -1566,9 +1497,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_VRand;
-    /// <summary>
-    /// Function: VRand
-    /// </summary>
     public unsafe static System.Numerics.Vector3 VRand()
     {
         if (__fn_VRand?.IsValid != true) __fn_VRand = StaticClass().DefaultObject.FindFunction("VRand", true);
@@ -1586,9 +1514,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_VLerp;
-    /// <summary>
-    /// Function: VLerp
-    /// </summary>
     public unsafe static System.Numerics.Vector3 VLerp(System.Numerics.Vector3 A, System.Numerics.Vector3 B, float Alpha)
     {
         if (__fn_VLerp?.IsValid != true) __fn_VLerp = StaticClass().DefaultObject.FindFunction("VLerp", true);
@@ -1609,9 +1534,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Normal;
-    /// <summary>
-    /// Function: Normal
-    /// </summary>
     public unsafe static System.Numerics.Vector3 Normal(System.Numerics.Vector3 A)
     {
         if (__fn_Normal?.IsValid != true) __fn_Normal = StaticClass().DefaultObject.FindFunction("Normal", true);
@@ -1630,9 +1552,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_VSizeSq2D;
-    /// <summary>
-    /// Function: VSizeSq2D
-    /// </summary>
     public unsafe static float VSizeSq2D(System.Numerics.Vector3 A)
     {
         if (__fn_VSizeSq2D?.IsValid != true) __fn_VSizeSq2D = StaticClass().DefaultObject.FindFunction("VSizeSq2D", true);
@@ -1651,9 +1570,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_VSizeSq;
-    /// <summary>
-    /// Function: VSizeSq
-    /// </summary>
     public unsafe static float VSizeSq(System.Numerics.Vector3 A)
     {
         if (__fn_VSizeSq?.IsValid != true) __fn_VSizeSq = StaticClass().DefaultObject.FindFunction("VSizeSq", true);
@@ -1672,9 +1588,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_VSize2D;
-    /// <summary>
-    /// Function: VSize2D
-    /// </summary>
     public unsafe static float VSize2D(System.Numerics.Vector3 A)
     {
         if (__fn_VSize2D?.IsValid != true) __fn_VSize2D = StaticClass().DefaultObject.FindFunction("VSize2D", true);
@@ -1693,9 +1606,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_VSize;
-    /// <summary>
-    /// Function: VSize
-    /// </summary>
     public unsafe static float VSize(System.Numerics.Vector3 A)
     {
         if (__fn_VSize?.IsValid != true) __fn_VSize = StaticClass().DefaultObject.FindFunction("VSize", true);
@@ -1715,8 +1625,23 @@ public partial class GameObject : BmSDK.IGameObject
 
     private static BmSDK.Function __fn_FInterpTo;
     /// <summary>
-    /// Function: FInterpTo
+    /// Tries to reach Target based on distance from Current position, giving a nice smooth feeling when tracking a position. (Doesn't work well when target teleports)
     /// </summary>
+    /// <param name="Current">
+    /// Actual position
+    /// </param>
+    /// <param name="Target">
+    /// Target position
+    /// </param>
+    /// <param name="DeltaTime">
+    /// time since last tick
+    /// </param>
+    /// <param name="InterpSpeed">
+    /// Interpolation speed
+    /// </param>
+    /// <returns>
+    /// new interpolated position
+    /// </returns>
     public unsafe static float FInterpTo(float Current, float Target, float DeltaTime, float InterpSpeed)
     {
         if (__fn_FInterpTo?.IsValid != true) __fn_FInterpTo = StaticClass().DefaultObject.FindFunction("FInterpTo", true);
@@ -1739,8 +1664,19 @@ public partial class GameObject : BmSDK.IGameObject
 
     private static BmSDK.Function __fn_FPctByRange;
     /// <summary>
-    /// Function: FPctByRange
+    /// Returns the relative percentage position Value is in the range [Min,Max]. Examples:
+    /// <list type="bullet">
+    /// <item>GetRangeValueByPct( 2, 4, 2 ) == 0</item>
+    /// <item>GetRangeValueByPct( 2, 4, 4 ) == 1</item>
+    /// <item>GetRangeValueByPct( 2, 4, 3 ) == 0.5</item>
+    /// </list>
     /// </summary>
+    /// <param name="Value">
+    /// Value between Range.
+    /// </param>
+    /// <returns>
+    /// relative percentage position Value is in the range [Min,Max].
+    /// </returns>
     public unsafe static float FPctByRange(float Value, float InMin, float InMax)
     {
         if (__fn_FPctByRange?.IsValid != true) __fn_FPctByRange = StaticClass().DefaultObject.FindFunction("FPctByRange", true);
@@ -1755,7 +1691,7 @@ public partial class GameObject : BmSDK.IGameObject
 
     private static BmSDK.Function __fn_RandRange;
     /// <summary>
-    /// Function: RandRange
+    /// Return a random number within the given range.
     /// </summary>
     public unsafe static float RandRange(float InMin, float InMax)
     {
@@ -1770,8 +1706,23 @@ public partial class GameObject : BmSDK.IGameObject
 
     private static BmSDK.Function __fn_FInterpEaseInOut;
     /// <summary>
-    /// Function: FInterpEaseInOut
+    /// Interpolates with both ease-in and ease-out (smoothly departs A, smoothly approaches B).
     /// </summary>
+    /// <param name="A">
+    /// Value to interpolate from.
+    /// </param>
+    /// <param name="B">
+    /// Value to interpolate to.
+    /// </param>
+    /// <param name="Alpha">
+    /// Interpolant.
+    /// </param>
+    /// <param name="Exp">
+    /// Exponent. Higher values result in more rapid acceleration adn deceleration.
+    /// </param>
+    /// <returns>
+    /// Interpolated value.
+    /// </returns>
     public unsafe static float FInterpEaseInOut(float A, float B, float Alpha, float Exp)
     {
         if (__fn_FInterpEaseInOut?.IsValid != true) __fn_FInterpEaseInOut = StaticClass().DefaultObject.FindFunction("FInterpEaseInOut", true);
@@ -1794,8 +1745,23 @@ public partial class GameObject : BmSDK.IGameObject
 
     private static BmSDK.Function __fn_FInterpEaseOut;
     /// <summary>
-    /// Function: FInterpEaseOut
+    /// Interpolates with ease-out (smoothly departs A).
     /// </summary>
+    /// <param name="A">
+    /// Value to interpolate from.
+    /// </param>
+    /// <param name="B">
+    /// Value to interpolate to.
+    /// </param>
+    /// <param name="Alpha">
+    /// Interpolant.
+    /// </param>
+    /// <param name="Exp">
+    /// Exponent. Higher values result in more rapid acceleration.
+    /// </param>
+    /// <returns>
+    /// Interpolated value.
+    /// </returns>
     public unsafe static float FInterpEaseOut(float A, float B, float Alpha, float Exp)
     {
         if (__fn_FInterpEaseOut?.IsValid != true) __fn_FInterpEaseOut = StaticClass().DefaultObject.FindFunction("FInterpEaseOut", true);
@@ -1811,8 +1777,23 @@ public partial class GameObject : BmSDK.IGameObject
 
     private static BmSDK.Function __fn_FInterpEaseIn;
     /// <summary>
-    /// Function: FInterpEaseIn
+    /// Interpolates with ease-in (smoothly approaches B).
     /// </summary>
+    /// <param name="A">
+    /// Value to interpolate from.
+    /// </param>
+    /// <param name="B">
+    /// Value to interpolate to.
+    /// </param>
+    /// <param name="Alpha">
+    /// Interpolant.
+    /// </param>
+    /// <param name="Exp">
+    /// Exponent. Higher values result in more rapid deceleration.
+    /// </param>
+    /// <returns>
+    /// Interpolated value.
+    /// </returns>
     public unsafe static float FInterpEaseIn(float A, float B, float Alpha, float Exp)
     {
         if (__fn_FInterpEaseIn?.IsValid != true) __fn_FInterpEaseIn = StaticClass().DefaultObject.FindFunction("FInterpEaseIn", true);
@@ -1828,8 +1809,11 @@ public partial class GameObject : BmSDK.IGameObject
 
     private static BmSDK.Function __fn_FCubicInterp;
     /// <summary>
-    /// Function: FCubicInterp
+    /// Cubic Spline interpolation.
     /// </summary>
+    /// <returns>
+    /// evaluated value.
+    /// </returns>
     public unsafe static float FCubicInterp(float P0, float T0, float P1, float T1, float A)
     {
         if (__fn_FCubicInterp?.IsValid != true) __fn_FCubicInterp = StaticClass().DefaultObject.FindFunction("FCubicInterp", true);
@@ -1852,9 +1836,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Lerp;
-    /// <summary>
-    /// Function: Lerp
-    /// </summary>
     public unsafe static float Lerp(float A, float B, float Alpha)
     {
         if (__fn_Lerp?.IsValid != true) __fn_Lerp = StaticClass().DefaultObject.FindFunction("Lerp", true);
@@ -1875,9 +1856,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_FClamp;
-    /// <summary>
-    /// Function: FClamp
-    /// </summary>
     public unsafe static float FClamp(float V, float A, float B)
     {
         if (__fn_FClamp?.IsValid != true) __fn_FClamp = StaticClass().DefaultObject.FindFunction("FClamp", true);
@@ -1898,9 +1876,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_FMax;
-    /// <summary>
-    /// Function: FMax
-    /// </summary>
     public unsafe static float FMax(float A, float B)
     {
         if (__fn_FMax?.IsValid != true) __fn_FMax = StaticClass().DefaultObject.FindFunction("FMax", true);
@@ -1920,9 +1895,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_FMin;
-    /// <summary>
-    /// Function: FMin
-    /// </summary>
     public unsafe static float FMin(float A, float B)
     {
         if (__fn_FMin?.IsValid != true) __fn_FMin = StaticClass().DefaultObject.FindFunction("FMin", true);
@@ -1942,9 +1914,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_FRand;
-    /// <summary>
-    /// Function: FRand
-    /// </summary>
     public unsafe static float FRand()
     {
         if (__fn_FRand?.IsValid != true) __fn_FRand = StaticClass().DefaultObject.FindFunction("FRand", true);
@@ -1962,9 +1931,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Square;
-    /// <summary>
-    /// Function: Square
-    /// </summary>
     public unsafe static float Square(float A)
     {
         if (__fn_Square?.IsValid != true) __fn_Square = StaticClass().DefaultObject.FindFunction("Square", true);
@@ -1983,9 +1949,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Sqrt;
-    /// <summary>
-    /// Function: Sqrt
-    /// </summary>
     public unsafe static float Sqrt(float A)
     {
         if (__fn_Sqrt?.IsValid != true) __fn_Sqrt = StaticClass().DefaultObject.FindFunction("Sqrt", true);
@@ -2004,9 +1967,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Pow;
-    /// <summary>
-    /// Function: Pow
-    /// </summary>
     public unsafe static float Pow(float Base, float Exp)
     {
         if (__fn_Pow?.IsValid != true) __fn_Pow = StaticClass().DefaultObject.FindFunction("Pow", true);
@@ -2026,9 +1986,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Exp;
-    /// <summary>
-    /// Function: Exp
-    /// </summary>
     public unsafe static float Exp(float A)
     {
         if (__fn_Exp?.IsValid != true) __fn_Exp = StaticClass().DefaultObject.FindFunction("Exp", true);
@@ -2047,9 +2004,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Atan2;
-    /// <summary>
-    /// Function: Atan2
-    /// </summary>
     public unsafe static float Atan2(float A, float B)
     {
         if (__fn_Atan2?.IsValid != true) __fn_Atan2 = StaticClass().DefaultObject.FindFunction("Atan2", true);
@@ -2069,9 +2023,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Atan;
-    /// <summary>
-    /// Function: Atan
-    /// </summary>
     public unsafe static float Atan(float A)
     {
         if (__fn_Atan?.IsValid != true) __fn_Atan = StaticClass().DefaultObject.FindFunction("Atan", true);
@@ -2090,9 +2041,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Acos;
-    /// <summary>
-    /// Function: Acos
-    /// </summary>
     public unsafe static float Acos(float A)
     {
         if (__fn_Acos?.IsValid != true) __fn_Acos = StaticClass().DefaultObject.FindFunction("Acos", true);
@@ -2111,9 +2059,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Cos;
-    /// <summary>
-    /// Function: Cos
-    /// </summary>
     public unsafe static float Cos(float A)
     {
         if (__fn_Cos?.IsValid != true) __fn_Cos = StaticClass().DefaultObject.FindFunction("Cos", true);
@@ -2132,9 +2077,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Sin;
-    /// <summary>
-    /// Function: Sin
-    /// </summary>
     public unsafe static float Sin(float A)
     {
         if (__fn_Sin?.IsValid != true) __fn_Sin = StaticClass().DefaultObject.FindFunction("Sin", true);
@@ -2153,9 +2095,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Abs;
-    /// <summary>
-    /// Function: Abs
-    /// </summary>
     public unsafe static float Abs(float A)
     {
         if (__fn_Abs?.IsValid != true) __fn_Abs = StaticClass().DefaultObject.FindFunction("Abs", true);
@@ -2174,9 +2113,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Clamp;
-    /// <summary>
-    /// Function: Clamp
-    /// </summary>
     public unsafe static int Clamp(int V, int A, int B)
     {
         if (__fn_Clamp?.IsValid != true) __fn_Clamp = StaticClass().DefaultObject.FindFunction("Clamp", true);
@@ -2197,9 +2133,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Max;
-    /// <summary>
-    /// Function: Max
-    /// </summary>
     public unsafe static int Max(int A, int B)
     {
         if (__fn_Max?.IsValid != true) __fn_Max = StaticClass().DefaultObject.FindFunction("Max", true);
@@ -2219,9 +2152,6 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Min;
-    /// <summary>
-    /// Function: Min
-    /// </summary>
     public unsafe static int Min(int A, int B)
     {
         if (__fn_Min?.IsValid != true) __fn_Min = StaticClass().DefaultObject.FindFunction("Min", true);
@@ -2242,7 +2172,7 @@ public partial class GameObject : BmSDK.IGameObject
 
     private static BmSDK.Function __fn_Rand;
     /// <summary>
-    /// Function: Rand
+    /// Rand will give you a value between 0 and Max -1
     /// </summary>
     public unsafe static int Rand(int Max)
     {
@@ -2262,18 +2192,24 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: EDebugBreakType
+    /// Different modes for the DebugBreak() method.
     /// </summary>
     public enum EDebugBreakType : byte
     {
         DEBUGGER_NativeOnly = 0,
+        /// <summary>
+        /// not yet implemented
+        /// </summary>
         DEBUGGER_ScriptOnly = 1,
+        /// <summary>
+        /// not yet implemented
+        /// </summary>
         DEBUGGER_Both = 2,
         DEBUGGER_MAX = 3,
     }
 
     /// <summary>
-    /// Enum: EAutomatedRunResult
+    /// These are the types of PerfMem RunResults you the system understands and can achieve. They are stored in the table as we will get "valid" numbers but we ran OOM. We want to list the numbers in the OOM case because there is probably something that jumped up to cause the OOM (e.g. vertex lighting).
     /// </summary>
     public enum EAutomatedRunResult : byte
     {
@@ -2284,46 +2220,52 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: ETickingGroup
+    /// Determines which ticking group an Actor/Component belongs to
     /// </summary>
     public enum ETickingGroup : byte
     {
+        /// <summary>
+        /// Any item that needs to be updated before asynchronous work is done
+        /// </summary>
         TG_PreAsyncWork = 0,
         TG_PreAsyncWork2 = 1,
+        /// <summary>
+        /// Any item that can be run in parallel of our async work
+        /// </summary>
         TG_DuringAsyncWork = 2,
+        /// <summary>
+        /// Any item that needs the async work to be done before being updated
+        /// </summary>
         TG_PostAsyncWork = 3,
+        /// <summary>
+        /// Any item that needs the update work to be done before being ticked
+        /// </summary>
         TG_PostUpdateWork = 4,
+        /// <summary>
+        /// Special effects that need to be updated last
+        /// </summary>
         TG_EffectsUpdateWork = 5,
         TG_MAX = 6,
     }
 
     /// <summary>
-    /// Struct: FBoneAtom
+    /// Bone Atom definition
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 32)]
     public partial record struct FBoneAtom
     {
-        /// <summary>
-        /// StructProperty: Rotation
-        /// </summary>
         public unsafe BmSDK.GameObject.FQuat Rotation
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FQuat>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: Translation
-        /// </summary>
         public unsafe System.Numerics.Vector3 Translation
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 16); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: Scale
-        /// </summary>
         public unsafe float Scale
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 28); }; }
@@ -2332,23 +2274,17 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FOctreeElementId
+    /// Mirror for FElementId used in generic Octree
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FOctreeElementId
     {
-        /// <summary>
-        /// StructProperty: Node
-        /// </summary>
         public unsafe System.IntPtr Node
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// IntProperty: ElementIndex
-        /// </summary>
         public unsafe int ElementIndex
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 4); }; }
@@ -2357,14 +2293,11 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FRenderCommandFence
+    /// A fence used to track rendering thread command execution.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 4)]
     public partial record struct FRenderCommandFence
     {
-        /// <summary>
-        /// IntProperty: NumPendingFences
-        /// </summary>
         public unsafe int NumPendingFences
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); }; }
@@ -2372,294 +2305,195 @@ public partial class GameObject : BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FRChannel32
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 4)]
     public partial record struct FRChannel32
     {
-        /// <summary>
-        /// BoolProperty: Channel_0
-        /// </summary>
         public unsafe bool Channel_0
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 1) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Channel_1
-        /// </summary>
         public unsafe bool Channel_1
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 2) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Channel_2
-        /// </summary>
         public unsafe bool Channel_2
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 4) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Channel_3
-        /// </summary>
         public unsafe bool Channel_3
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 8) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Channel_4
-        /// </summary>
         public unsafe bool Channel_4
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 16) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Channel_5
-        /// </summary>
         public unsafe bool Channel_5
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 32) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Channel_6
-        /// </summary>
         public unsafe bool Channel_6
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 64) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 64) : (currentMask & ~64); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Channel_7
-        /// </summary>
         public unsafe bool Channel_7
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 128) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 128) : (currentMask & ~128); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Channel_8
-        /// </summary>
         public unsafe bool Channel_8
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 256) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 256) : (currentMask & ~256); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Channel_9
-        /// </summary>
         public unsafe bool Channel_9
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 512) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 512) : (currentMask & ~512); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Channel_10
-        /// </summary>
         public unsafe bool Channel_10
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 1024) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 1024) : (currentMask & ~1024); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Channel_11
-        /// </summary>
         public unsafe bool Channel_11
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 2048) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 2048) : (currentMask & ~2048); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Channel_12
-        /// </summary>
         public unsafe bool Channel_12
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 4096) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 4096) : (currentMask & ~4096); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Channel_13
-        /// </summary>
         public unsafe bool Channel_13
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 8192) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 8192) : (currentMask & ~8192); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Channel_14
-        /// </summary>
         public unsafe bool Channel_14
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 16384) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 16384) : (currentMask & ~16384); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Channel_15
-        /// </summary>
         public unsafe bool Channel_15
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 32768) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 32768) : (currentMask & ~32768); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Channel_16
-        /// </summary>
         public unsafe bool Channel_16
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 65536) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 65536) : (currentMask & ~65536); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Channel_17
-        /// </summary>
         public unsafe bool Channel_17
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 131072) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 131072) : (currentMask & ~131072); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Channel_18
-        /// </summary>
         public unsafe bool Channel_18
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 262144) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 262144) : (currentMask & ~262144); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Channel_19
-        /// </summary>
         public unsafe bool Channel_19
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 524288) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 524288) : (currentMask & ~524288); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Channel_20
-        /// </summary>
         public unsafe bool Channel_20
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 1048576) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 1048576) : (currentMask & ~1048576); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Channel_21
-        /// </summary>
         public unsafe bool Channel_21
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 2097152) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 2097152) : (currentMask & ~2097152); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Channel_22
-        /// </summary>
         public unsafe bool Channel_22
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 4194304) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 4194304) : (currentMask & ~4194304); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Channel_23
-        /// </summary>
         public unsafe bool Channel_23
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 8388608) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 8388608) : (currentMask & ~8388608); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Channel_24
-        /// </summary>
         public unsafe bool Channel_24
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 16777216) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 16777216) : (currentMask & ~16777216); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Channel_25
-        /// </summary>
         public unsafe bool Channel_25
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 33554432) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 33554432) : (currentMask & ~33554432); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Channel_26
-        /// </summary>
         public unsafe bool Channel_26
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 67108864) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 67108864) : (currentMask & ~67108864); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Channel_27
-        /// </summary>
         public unsafe bool Channel_27
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 134217728) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 134217728) : (currentMask & ~134217728); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Channel_28
-        /// </summary>
         public unsafe bool Channel_28
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 268435456) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 268435456) : (currentMask & ~268435456); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Channel_29
-        /// </summary>
         public unsafe bool Channel_29
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 536870912) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 536870912) : (currentMask & ~536870912); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Channel_30
-        /// </summary>
         public unsafe bool Channel_30
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 1073741824) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 1073741824) : (currentMask & ~1073741824); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Channel_31
-        /// </summary>
         public unsafe bool Channel_31
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & -2147483648) != 0; }; }
@@ -2667,78 +2501,51 @@ public partial class GameObject : BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FRChannel8
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 4)]
     public partial record struct FRChannel8
     {
-        /// <summary>
-        /// BoolProperty: Channel_0
-        /// </summary>
         public unsafe bool Channel_0
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 1) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Channel_1
-        /// </summary>
         public unsafe bool Channel_1
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 2) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Channel_2
-        /// </summary>
         public unsafe bool Channel_2
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 4) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Channel_3
-        /// </summary>
         public unsafe bool Channel_3
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 8) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Channel_4
-        /// </summary>
         public unsafe bool Channel_4
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 16) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Channel_5
-        /// </summary>
         public unsafe bool Channel_5
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 32) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Channel_6
-        /// </summary>
         public unsafe bool Channel_6
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 64) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 64) : (currentMask & ~64); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Channel_7
-        /// </summary>
         public unsafe bool Channel_7
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 128) != 0; }; }
@@ -2747,68 +2554,47 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FRawDistribution
+    /// Base class for raw (baked out) Distribution type
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FRawDistribution
     {
-        /// <summary>
-        /// ByteProperty: Type
-        /// </summary>
         public unsafe byte Type
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: Op
-        /// </summary>
         public unsafe byte Op
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 1); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: LookupTableNumElements
-        /// </summary>
         public unsafe byte LookupTableNumElements
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 2); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 2); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: LookupTableChunkSize
-        /// </summary>
         public unsafe byte LookupTableChunkSize
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 3); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3); }; }
         }
 
-        /// <summary>
-        /// ArrayProperty: LookupTable
-        /// </summary>
         public unsafe BmSDK.TArray<float> LookupTable
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<float>>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: LookupTableTimeScale
-        /// </summary>
         public unsafe float LookupTableTimeScale
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 16); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: LookupTableStartTime
-        /// </summary>
         public unsafe float LookupTableStartTime
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 20); }; }
@@ -2816,24 +2602,15 @@ public partial class GameObject : BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FInterpCurveLinearColor
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FInterpCurveLinearColor
     {
-        /// <summary>
-        /// ArrayProperty: Points
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.GameObject.FInterpCurvePointLinearColor> Points
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.GameObject.FInterpCurvePointLinearColor>>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: InterpMethod
-        /// </summary>
         public unsafe BmSDK.GameObject.EInterpMethodType InterpMethod
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.EInterpMethodType>(Ptr + 12); }; }
@@ -2841,51 +2618,33 @@ public partial class GameObject : BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FInterpCurvePointLinearColor
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 56)]
     public partial record struct FInterpCurvePointLinearColor
     {
-        /// <summary>
-        /// FloatProperty: InVal
-        /// </summary>
         public unsafe float InVal
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: OutVal
-        /// </summary>
         public unsafe BmSDK.GameObject.FLinearColor OutVal
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FLinearColor>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// StructProperty: ArriveTangent
-        /// </summary>
         public unsafe BmSDK.GameObject.FLinearColor ArriveTangent
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FLinearColor>(Ptr + 20); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 20); }; }
         }
 
-        /// <summary>
-        /// StructProperty: LeaveTangent
-        /// </summary>
         public unsafe BmSDK.GameObject.FLinearColor LeaveTangent
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FLinearColor>(Ptr + 36); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 36); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: InterpMode
-        /// </summary>
         public unsafe BmSDK.GameObject.EInterpCurveMode InterpMode
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.EInterpCurveMode>(Ptr + 52); }; }
@@ -2893,24 +2652,15 @@ public partial class GameObject : BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FInterpCurveQuat
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FInterpCurveQuat
     {
-        /// <summary>
-        /// ArrayProperty: Points
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.GameObject.FInterpCurvePointQuat> Points
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.GameObject.FInterpCurvePointQuat>>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: InterpMethod
-        /// </summary>
         public unsafe BmSDK.GameObject.EInterpMethodType InterpMethod
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.EInterpMethodType>(Ptr + 12); }; }
@@ -2918,51 +2668,33 @@ public partial class GameObject : BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FInterpCurvePointQuat
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 80)]
     public partial record struct FInterpCurvePointQuat
     {
-        /// <summary>
-        /// FloatProperty: InVal
-        /// </summary>
         public unsafe float InVal
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: OutVal
-        /// </summary>
         public unsafe BmSDK.GameObject.FQuat OutVal
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FQuat>(Ptr + 16); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
 
-        /// <summary>
-        /// StructProperty: ArriveTangent
-        /// </summary>
         public unsafe BmSDK.GameObject.FQuat ArriveTangent
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FQuat>(Ptr + 32); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 32); }; }
         }
 
-        /// <summary>
-        /// StructProperty: LeaveTangent
-        /// </summary>
         public unsafe BmSDK.GameObject.FQuat LeaveTangent
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FQuat>(Ptr + 48); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 48); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: InterpMode
-        /// </summary>
         public unsafe BmSDK.GameObject.EInterpCurveMode InterpMode
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.EInterpCurveMode>(Ptr + 64); }; }
@@ -2970,24 +2702,15 @@ public partial class GameObject : BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FInterpCurveTwoVectors
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FInterpCurveTwoVectors
     {
-        /// <summary>
-        /// ArrayProperty: Points
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.GameObject.FInterpCurvePointTwoVectors> Points
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.GameObject.FInterpCurvePointTwoVectors>>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: InterpMethod
-        /// </summary>
         public unsafe BmSDK.GameObject.EInterpMethodType InterpMethod
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.EInterpMethodType>(Ptr + 12); }; }
@@ -2995,51 +2718,33 @@ public partial class GameObject : BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FInterpCurvePointTwoVectors
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 80)]
     public partial record struct FInterpCurvePointTwoVectors
     {
-        /// <summary>
-        /// FloatProperty: InVal
-        /// </summary>
         public unsafe float InVal
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: OutVal
-        /// </summary>
         public unsafe BmSDK.GameObject.FTwoVectors OutVal
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FTwoVectors>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// StructProperty: ArriveTangent
-        /// </summary>
         public unsafe BmSDK.GameObject.FTwoVectors ArriveTangent
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FTwoVectors>(Ptr + 28); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 28); }; }
         }
 
-        /// <summary>
-        /// StructProperty: LeaveTangent
-        /// </summary>
         public unsafe BmSDK.GameObject.FTwoVectors LeaveTangent
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FTwoVectors>(Ptr + 52); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 52); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: InterpMode
-        /// </summary>
         public unsafe BmSDK.GameObject.EInterpCurveMode InterpMode
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.EInterpCurveMode>(Ptr + 76); }; }
@@ -3047,24 +2752,15 @@ public partial class GameObject : BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FInterpCurveVector
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FInterpCurveVector
     {
-        /// <summary>
-        /// ArrayProperty: Points
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.GameObject.FInterpCurvePointVector> Points
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.GameObject.FInterpCurvePointVector>>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: InterpMethod
-        /// </summary>
         public unsafe BmSDK.GameObject.EInterpMethodType InterpMethod
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.EInterpMethodType>(Ptr + 12); }; }
@@ -3072,51 +2768,33 @@ public partial class GameObject : BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FInterpCurvePointVector
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 44)]
     public partial record struct FInterpCurvePointVector
     {
-        /// <summary>
-        /// FloatProperty: InVal
-        /// </summary>
         public unsafe float InVal
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: OutVal
-        /// </summary>
         public unsafe System.Numerics.Vector3 OutVal
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// StructProperty: ArriveTangent
-        /// </summary>
         public unsafe System.Numerics.Vector3 ArriveTangent
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 16); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
 
-        /// <summary>
-        /// StructProperty: LeaveTangent
-        /// </summary>
         public unsafe System.Numerics.Vector3 LeaveTangent
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 28); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 28); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: InterpMode
-        /// </summary>
         public unsafe BmSDK.GameObject.EInterpCurveMode InterpMode
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.EInterpCurveMode>(Ptr + 40); }; }
@@ -3124,24 +2802,15 @@ public partial class GameObject : BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FInterpCurveVector2D
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FInterpCurveVector2D
     {
-        /// <summary>
-        /// ArrayProperty: Points
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.GameObject.FInterpCurvePointVector2D> Points
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.GameObject.FInterpCurvePointVector2D>>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: InterpMethod
-        /// </summary>
         public unsafe BmSDK.GameObject.EInterpMethodType InterpMethod
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.EInterpMethodType>(Ptr + 12); }; }
@@ -3149,51 +2818,33 @@ public partial class GameObject : BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FInterpCurvePointVector2D
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 32)]
     public partial record struct FInterpCurvePointVector2D
     {
-        /// <summary>
-        /// FloatProperty: InVal
-        /// </summary>
         public unsafe float InVal
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: OutVal
-        /// </summary>
         public unsafe System.Numerics.Vector2 OutVal
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector2>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// StructProperty: ArriveTangent
-        /// </summary>
         public unsafe System.Numerics.Vector2 ArriveTangent
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector2>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// StructProperty: LeaveTangent
-        /// </summary>
         public unsafe System.Numerics.Vector2 LeaveTangent
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector2>(Ptr + 20); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 20); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: InterpMode
-        /// </summary>
         public unsafe BmSDK.GameObject.EInterpCurveMode InterpMode
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.EInterpCurveMode>(Ptr + 28); }; }
@@ -3201,24 +2852,15 @@ public partial class GameObject : BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FInterpCurveFloat
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FInterpCurveFloat
     {
-        /// <summary>
-        /// ArrayProperty: Points
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.GameObject.FInterpCurvePointFloat> Points
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.GameObject.FInterpCurvePointFloat>>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: InterpMethod
-        /// </summary>
         public unsafe BmSDK.GameObject.EInterpMethodType InterpMethod
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.EInterpMethodType>(Ptr + 12); }; }
@@ -3226,51 +2868,33 @@ public partial class GameObject : BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FInterpCurvePointFloat
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 20)]
     public partial record struct FInterpCurvePointFloat
     {
-        /// <summary>
-        /// FloatProperty: InVal
-        /// </summary>
         public unsafe float InVal
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: OutVal
-        /// </summary>
         public unsafe float OutVal
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: ArriveTangent
-        /// </summary>
         public unsafe float ArriveTangent
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: LeaveTangent
-        /// </summary>
         public unsafe float LeaveTangent
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: InterpMode
-        /// </summary>
         public unsafe BmSDK.GameObject.EInterpCurveMode InterpMode
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.EInterpCurveMode>(Ptr + 16); }; }
@@ -3279,7 +2903,7 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: EInterpMethodType
+    /// Interpolation data types.
     /// </summary>
     public enum EInterpMethodType : byte
     {
@@ -3290,7 +2914,7 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: EInterpCurveMode
+    /// Interpolation data types.
     /// </summary>
     public enum EInterpCurveMode : byte
     {
@@ -3303,24 +2927,15 @@ public partial class GameObject : BmSDK.IGameObject
         CIM_MAX = 6,
     }
 
-    /// <summary>
-    /// Struct: FCylinder
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FCylinder
     {
-        /// <summary>
-        /// FloatProperty: Radius
-        /// </summary>
         public unsafe float Radius
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: Height
-        /// </summary>
         public unsafe float Height
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 4); }; }
@@ -3329,41 +2944,29 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FMatrix
+    /// a 4x4 matrix
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 64)]
     public partial record struct FMatrix
     {
-        /// <summary>
-        /// StructProperty: XPlane
-        /// </summary>
         public unsafe BmSDK.GameObject.FPlane XPlane
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FPlane>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: YPlane
-        /// </summary>
         public unsafe BmSDK.GameObject.FPlane YPlane
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FPlane>(Ptr + 16); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
 
-        /// <summary>
-        /// StructProperty: ZPlane
-        /// </summary>
         public unsafe BmSDK.GameObject.FPlane ZPlane
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FPlane>(Ptr + 32); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 32); }; }
         }
 
-        /// <summary>
-        /// StructProperty: WPlane
-        /// </summary>
         public unsafe BmSDK.GameObject.FPlane WPlane
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FPlane>(Ptr + 48); }; }
@@ -3372,32 +2975,23 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FBoxSphereBounds
+    /// A bounding box and bounding sphere with the same origin.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 28)]
     public partial record struct FBoxSphereBounds
     {
-        /// <summary>
-        /// StructProperty: Origin
-        /// </summary>
         public unsafe System.Numerics.Vector3 Origin
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: BoxExtent
-        /// </summary>
         public unsafe System.Numerics.Vector3 BoxExtent
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: SphereRadius
-        /// </summary>
         public unsafe float SphereRadius
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 24); }; }
@@ -3405,24 +2999,15 @@ public partial class GameObject : BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FSimpleBox
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FSimpleBox
     {
-        /// <summary>
-        /// StructProperty: Min
-        /// </summary>
         public unsafe System.Numerics.Vector3 Min
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: Max
-        /// </summary>
         public unsafe System.Numerics.Vector3 Max
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 12); }; }
@@ -3431,32 +3016,23 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FBox
+    /// A bounding box.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 28)]
     public partial record struct FBox
     {
-        /// <summary>
-        /// StructProperty: Min
-        /// </summary>
         public unsafe System.Numerics.Vector3 Min
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: Max
-        /// </summary>
         public unsafe System.Numerics.Vector3 Max
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: IsValid
-        /// </summary>
         public unsafe byte IsValid
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 24); }; }
@@ -3465,41 +3041,29 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FLinearColor
+    /// A linear color.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FLinearColor
     {
-        /// <summary>
-        /// FloatProperty: R
-        /// </summary>
         public unsafe float R
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: G
-        /// </summary>
         public unsafe float G
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: B
-        /// </summary>
         public unsafe float B
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: A
-        /// </summary>
         public unsafe float A
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 12); }; }
@@ -3508,41 +3072,29 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FColor
+    /// A color.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 4)]
     public partial record struct FColor
     {
-        /// <summary>
-        /// ByteProperty: B
-        /// </summary>
         public unsafe byte B
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: G
-        /// </summary>
         public unsafe byte G
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 1); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: R
-        /// </summary>
         public unsafe byte R
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 2); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 2); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: A
-        /// </summary>
         public unsafe byte A
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 3); }; }
@@ -3550,9 +3102,6 @@ public partial class GameObject : BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Enum: EAspectRatioAxisConstraint
-    /// </summary>
     public enum EAspectRatioAxisConstraint : byte
     {
         AspectRatio_MaintainYFOV = 0,
@@ -3561,9 +3110,6 @@ public partial class GameObject : BmSDK.IGameObject
         AspectRatio_MAX = 3,
     }
 
-    /// <summary>
-    /// Enum: EInputEvent
-    /// </summary>
     public enum EInputEvent : byte
     {
         IE_Pressed = 0,
@@ -3575,26 +3121,29 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: EAxis
+    /// Generic axis enum.
     /// </summary>
     public enum EAxis : byte
     {
         AXIS_NONE = 0,
         AXIS_X = 1,
         AXIS_Y = 2,
+        /// <summary>
+        /// = 3. Need this because AXIS enum is used as bitfield in C++...
+        /// </summary>
         AXIS_BLANK = 3,
         AXIS_Z = 4,
         AXIS_MAX = 5,
     }
 
     /// <summary>
-    /// Struct: FTAlphaBlend
+    /// Structure to encompass Alpha Interpolation.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FTAlphaBlend
     {
         /// <summary>
-        /// FloatProperty: AlphaIn
+        /// Internal Lerped value for Alpha
         /// </summary>
         public unsafe float AlphaIn
         {
@@ -3603,7 +3152,7 @@ public partial class GameObject : BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: AlphaOut
+        /// Resulting Alpha value, between 0.f and 1.f
         /// </summary>
         public unsafe float AlphaOut
         {
@@ -3612,7 +3161,7 @@ public partial class GameObject : BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: AlphaTarget
+        /// Target to reach
         /// </summary>
         public unsafe float AlphaTarget
         {
@@ -3621,7 +3170,7 @@ public partial class GameObject : BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: BlendTime
+        /// Default blend time
         /// </summary>
         public unsafe float BlendTime
         {
@@ -3630,7 +3179,7 @@ public partial class GameObject : BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: BlendTimeToGo
+        /// Time left to reach target
         /// </summary>
         public unsafe float BlendTimeToGo
         {
@@ -3639,7 +3188,7 @@ public partial class GameObject : BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ByteProperty: BlendType
+        /// Type of blending used (Linear, Cubic, etc.)
         /// </summary>
         public unsafe BmSDK.GameObject.AlphaBlendType BlendType
         {
@@ -3649,7 +3198,7 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: AlphaBlendType
+    /// Various ways to interpolate TAlphaBlend.
     /// </summary>
     public enum AlphaBlendType : byte
     {
@@ -3664,23 +3213,17 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FTPOV
+    /// Point Of View type.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 28)]
     public partial record struct FTPOV
     {
-        /// <summary>
-        /// StructProperty: Location
-        /// </summary>
         public unsafe System.Numerics.Vector3 Location
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: Rotation
-        /// </summary>
         public unsafe BmSDK.Rotator Rotation
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Rotator>(Ptr + 12); }; }
@@ -3688,7 +3231,7 @@ public partial class GameObject : BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: FOV
+        /// FOV angle
         /// </summary>
         public unsafe float FOV
         {
@@ -3698,32 +3241,23 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FSHVectorRGB
+    /// A vector of spherical harmonic coefficients for each color component.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 144)]
     public partial record struct FSHVectorRGB
     {
-        /// <summary>
-        /// StructProperty: R
-        /// </summary>
         public unsafe BmSDK.GameObject.FSHVector R
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FSHVector>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: G
-        /// </summary>
         public unsafe BmSDK.GameObject.FSHVector G
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FSHVector>(Ptr + 48); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 48); }; }
         }
 
-        /// <summary>
-        /// StructProperty: B
-        /// </summary>
         public unsafe BmSDK.GameObject.FSHVector B
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FSHVector>(Ptr + 96); }; }
@@ -3732,103 +3266,67 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FSHVector
+    /// A vector of spherical harmonic coefficients.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 48)]
     public partial record struct FSHVector
     {
-        /// <summary>
-        /// FloatProperty: V
-        /// </summary>
         public unsafe float V_0
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
-        /// <summary>
-        /// FloatProperty: V
-        /// </summary>
         public unsafe float V_1
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
-        /// <summary>
-        /// FloatProperty: V
-        /// </summary>
         public unsafe float V_2
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
-        /// <summary>
-        /// FloatProperty: V
-        /// </summary>
         public unsafe float V_3
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
-        /// <summary>
-        /// FloatProperty: V
-        /// </summary>
         public unsafe float V_4
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 16); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
-        /// <summary>
-        /// FloatProperty: V
-        /// </summary>
         public unsafe float V_5
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 20); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 20); }; }
         }
-        /// <summary>
-        /// FloatProperty: V
-        /// </summary>
         public unsafe float V_6
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 24); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 24); }; }
         }
-        /// <summary>
-        /// FloatProperty: V
-        /// </summary>
         public unsafe float V_7
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 28); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 28); }; }
         }
-        /// <summary>
-        /// FloatProperty: V
-        /// </summary>
         public unsafe float V_8
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 32); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 32); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: Padding
-        /// </summary>
         public unsafe float Padding_0
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 36); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 36); }; }
         }
-        /// <summary>
-        /// FloatProperty: Padding
-        /// </summary>
         public unsafe float Padding_1
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 40); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 40); }; }
         }
-        /// <summary>
-        /// FloatProperty: Padding
-        /// </summary>
         public unsafe float Padding_2
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 44); }; }
@@ -3837,23 +3335,17 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FIntPoint
+    /// Screen coordinates
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FIntPoint
     {
-        /// <summary>
-        /// IntProperty: X
-        /// </summary>
         public unsafe int X
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// IntProperty: Y
-        /// </summary>
         public unsafe int Y
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 4); }; }
@@ -3862,41 +3354,29 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FQuat
+    /// Quaternion
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FQuat
     {
-        /// <summary>
-        /// FloatProperty: X
-        /// </summary>
         public unsafe float X
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: Y
-        /// </summary>
         public unsafe float Y
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: Z
-        /// </summary>
         public unsafe float Z
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: W
-        /// </summary>
         public unsafe float W
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 12); }; }
@@ -3905,32 +3385,23 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FRotator
+    /// An orthogonal rotation in 3d space.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FRotator
     {
-        /// <summary>
-        /// IntProperty: Pitch
-        /// </summary>
         public unsafe int Pitch
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// IntProperty: Yaw
-        /// </summary>
         public unsafe int Yaw
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// IntProperty: Roll
-        /// </summary>
         public unsafe int Roll
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 8); }; }
@@ -3939,41 +3410,29 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FPlane
+    /// A plane definition in 3d space.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FPlane
     {
-        /// <summary>
-        /// FloatProperty: X
-        /// </summary>
         public unsafe float X
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: Y
-        /// </summary>
         public unsafe float Y
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: Z
-        /// </summary>
         public unsafe float Z
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: W
-        /// </summary>
         public unsafe float W
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 12); }; }
@@ -3981,24 +3440,15 @@ public partial class GameObject : BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FTwoVectors
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FTwoVectors
     {
-        /// <summary>
-        /// StructProperty: v1
-        /// </summary>
         public unsafe System.Numerics.Vector3 v1
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: v2
-        /// </summary>
         public unsafe System.Numerics.Vector3 v2
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 12); }; }
@@ -4006,24 +3456,15 @@ public partial class GameObject : BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FVector2D
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FVector2D
     {
-        /// <summary>
-        /// FloatProperty: X
-        /// </summary>
         public unsafe float X
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: Y
-        /// </summary>
         public unsafe float Y
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 4); }; }
@@ -4031,42 +3472,27 @@ public partial class GameObject : BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FVector4
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FVector4
     {
-        /// <summary>
-        /// FloatProperty: X
-        /// </summary>
         public unsafe float X
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: Y
-        /// </summary>
         public unsafe float Y
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: Z
-        /// </summary>
         public unsafe float Z
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: W
-        /// </summary>
         public unsafe float W
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 12); }; }
@@ -4075,32 +3501,23 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FVector
+    /// A point or direction vector in 3d space.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FVector
     {
-        /// <summary>
-        /// FloatProperty: X
-        /// </summary>
         public unsafe float X
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: Y
-        /// </summary>
         public unsafe float Y
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: Z
-        /// </summary>
         public unsafe float Z
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 8); }; }
@@ -4109,14 +3526,11 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FGuid
+    /// A globally unique identifier.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 4)]
     public partial record struct FGuid
     {
-        /// <summary>
-        /// StructProperty: A
-        /// </summary>
         public unsafe System.IntPtr A
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 0); }; }
@@ -4124,42 +3538,27 @@ public partial class GameObject : BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FGuidImplementation
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FGuidImplementation
     {
-        /// <summary>
-        /// IntProperty: A
-        /// </summary>
         public unsafe int A
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// IntProperty: B
-        /// </summary>
         public unsafe int B
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// IntProperty: C
-        /// </summary>
         public unsafe int C
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// IntProperty: D
-        /// </summary>
         public unsafe int D
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 12); }; }
@@ -4168,23 +3567,17 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FInlinePointerArray_Mirror
+    /// Structure mirroring an array of pointers using an inline allocator.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FInlinePointerArray_Mirror
     {
-        /// <summary>
-        /// StructProperty: InlineData
-        /// </summary>
         public unsafe System.IntPtr InlineData
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: SecondaryData
-        /// </summary>
         public unsafe BmSDK.GameObject.FArray_Mirror SecondaryData
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FArray_Mirror>(Ptr + 4); }; }
@@ -4192,33 +3585,21 @@ public partial class GameObject : BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FArray_Mirror
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FArray_Mirror
     {
-        /// <summary>
-        /// StructProperty: Data
-        /// </summary>
         public unsafe System.IntPtr Data
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// IntProperty: ArrayNum
-        /// </summary>
         public unsafe int ArrayNum
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// IntProperty: ArrayMax
-        /// </summary>
         public unsafe int ArrayMax
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 8); }; }
@@ -4226,33 +3607,21 @@ public partial class GameObject : BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FIndirectArray_Mirror
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FIndirectArray_Mirror
     {
-        /// <summary>
-        /// StructProperty: Data
-        /// </summary>
         public unsafe System.IntPtr Data
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// IntProperty: ArrayNum
-        /// </summary>
         public unsafe int ArrayNum
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// IntProperty: ArrayMax
-        /// </summary>
         public unsafe int ArrayMax
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 8); }; }
@@ -4261,50 +3630,35 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FFColorVertexBuffer_Mirror
+    /// needs to match FColorVertexBuffer in C++
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 20)]
     public partial record struct FFColorVertexBuffer_Mirror
     {
-        /// <summary>
-        /// StructProperty: VfTable
-        /// </summary>
         public unsafe System.IntPtr VfTable
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: VertexData
-        /// </summary>
         public unsafe System.IntPtr VertexData
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// IntProperty: Data
-        /// </summary>
         public unsafe int Data
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// IntProperty: Stride
-        /// </summary>
         public unsafe int Stride
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// IntProperty: NumVertices
-        /// </summary>
         public unsafe int NumVertices
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 16); }; }
@@ -4312,15 +3666,9 @@ public partial class GameObject : BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FRenderCommandFence_Mirror
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 4)]
     public partial record struct FRenderCommandFence_Mirror
     {
-        /// <summary>
-        /// IntProperty: NumPendingFences
-        /// </summary>
         public unsafe int NumPendingFences
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); }; }
@@ -4328,105 +3676,69 @@ public partial class GameObject : BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FUntypedBulkData_Mirror
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 44)]
     public partial record struct FUntypedBulkData_Mirror
     {
-        /// <summary>
-        /// StructProperty: VfTable
-        /// </summary>
         public unsafe System.IntPtr VfTable
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// IntProperty: BulkDataFlags_LockStatus_ShouldFreeOnEmpty
-        /// </summary>
         public unsafe int BulkDataFlags_LockStatus_ShouldFreeOnEmpty
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// IntProperty: ElementCount
-        /// </summary>
         public unsafe int ElementCount
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// IntProperty: BulkDataOffsetInFile
-        /// </summary>
         public unsafe int BulkDataOffsetInFile
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// IntProperty: BulkDataSizeOnDisk
-        /// </summary>
         public unsafe int BulkDataSizeOnDisk
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 16); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
 
-        /// <summary>
-        /// IntProperty: SavedBulkDataFlags
-        /// </summary>
         public unsafe int SavedBulkDataFlags
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 20); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 20); }; }
         }
 
-        /// <summary>
-        /// IntProperty: SavedElementCount
-        /// </summary>
         public unsafe int SavedElementCount
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 24); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 24); }; }
         }
 
-        /// <summary>
-        /// IntProperty: SavedBulkDataOffsetInFile
-        /// </summary>
         public unsafe int SavedBulkDataOffsetInFile
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 28); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 28); }; }
         }
 
-        /// <summary>
-        /// IntProperty: SavedBulkDataSizeOnDisk
-        /// </summary>
         public unsafe int SavedBulkDataSizeOnDisk
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 32); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 32); }; }
         }
 
-        /// <summary>
-        /// StructProperty: BulkData
-        /// </summary>
         public unsafe System.IntPtr BulkData
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 36); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 36); }; }
         }
 
-        /// <summary>
-        /// StructProperty: AttachedAr
-        /// </summary>
         public unsafe System.IntPtr AttachedAr
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 40); }; }
@@ -4434,15 +3746,9 @@ public partial class GameObject : BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FMultiMap_Mirror
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 60)]
     public partial record struct FMultiMap_Mirror
     {
-        /// <summary>
-        /// StructProperty: Pairs
-        /// </summary>
         public unsafe BmSDK.GameObject.FSet_Mirror Pairs
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FSet_Mirror>(Ptr + 0); }; }
@@ -4450,15 +3756,9 @@ public partial class GameObject : BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FMap_Mirror
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 60)]
     public partial record struct FMap_Mirror
     {
-        /// <summary>
-        /// StructProperty: Pairs
-        /// </summary>
         public unsafe BmSDK.GameObject.FSet_Mirror Pairs
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FSet_Mirror>(Ptr + 0); }; }
@@ -4466,42 +3766,27 @@ public partial class GameObject : BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FSet_Mirror
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 60)]
     public partial record struct FSet_Mirror
     {
-        /// <summary>
-        /// StructProperty: Elements
-        /// </summary>
         public unsafe BmSDK.GameObject.FSparseArray_Mirror Elements
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FSparseArray_Mirror>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: Hash
-        /// </summary>
         public unsafe System.IntPtr Hash
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 48); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 48); }; }
         }
 
-        /// <summary>
-        /// IntProperty: InlineHash
-        /// </summary>
         public unsafe int InlineHash
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 52); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 52); }; }
         }
 
-        /// <summary>
-        /// IntProperty: HashSize
-        /// </summary>
         public unsafe int HashSize
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 56); }; }
@@ -4509,42 +3794,27 @@ public partial class GameObject : BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FSparseArray_Mirror
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 48)]
     public partial record struct FSparseArray_Mirror
     {
-        /// <summary>
-        /// ArrayProperty: Elements
-        /// </summary>
         public unsafe BmSDK.TArray<int> Elements
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: AllocationFlags
-        /// </summary>
         public unsafe BmSDK.GameObject.FBitArray_Mirror AllocationFlags
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FBitArray_Mirror>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// IntProperty: FirstFreeIndex
-        /// </summary>
         public unsafe int FirstFreeIndex
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 40); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 40); }; }
         }
 
-        /// <summary>
-        /// IntProperty: NumFreeIndices
-        /// </summary>
         public unsafe int NumFreeIndices
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 44); }; }
@@ -4552,66 +3822,42 @@ public partial class GameObject : BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FBitArray_Mirror
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 28)]
     public partial record struct FBitArray_Mirror
     {
-        /// <summary>
-        /// StructProperty: IndirectData
-        /// </summary>
         public unsafe System.IntPtr IndirectData
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// IntProperty: InlineData
-        /// </summary>
         public unsafe int InlineData_0
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
-        /// <summary>
-        /// IntProperty: InlineData
-        /// </summary>
         public unsafe int InlineData_1
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
-        /// <summary>
-        /// IntProperty: InlineData
-        /// </summary>
         public unsafe int InlineData_2
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
-        /// <summary>
-        /// IntProperty: InlineData
-        /// </summary>
         public unsafe int InlineData_3
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 16); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
 
-        /// <summary>
-        /// IntProperty: NumBits
-        /// </summary>
         public unsafe int NumBits
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 20); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 20); }; }
         }
 
-        /// <summary>
-        /// IntProperty: MaxBits
-        /// </summary>
         public unsafe int MaxBits
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 24); }; }
@@ -4619,15 +3865,9 @@ public partial class GameObject : BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FThreadSafeCounter
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 4)]
     public partial record struct FThreadSafeCounter
     {
-        /// <summary>
-        /// IntProperty: Value
-        /// </summary>
         public unsafe int Value
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); }; }
@@ -4635,24 +3875,15 @@ public partial class GameObject : BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FDouble
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FDouble
     {
-        /// <summary>
-        /// IntProperty: A
-        /// </summary>
         public unsafe int A
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// IntProperty: B
-        /// </summary>
         public unsafe int B
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 4); }; }
@@ -4660,18 +3891,12 @@ public partial class GameObject : BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// StructProperty: VfTableObject
-    /// </summary>
     public unsafe System.IntPtr VfTableObject
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 0); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }
     }
 
-    /// <summary>
-    /// StructProperty: ObjectInternalInteger
-    /// </summary>
     public unsafe System.IntPtr ObjectInternalInteger
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 4); }
@@ -4679,7 +3904,7 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: ObjectFlags
+    /// This needs to be 8-byte aligned in 32-bit!
     /// </summary>
     public unsafe BmSDK.GameObject.EObjectFlags ObjectFlags
     {
@@ -4687,9 +3912,6 @@ public partial class GameObject : BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }
     }
 
-    /// <summary>
-    /// IntProperty: EditorObjectFlags
-    /// </summary>
     public unsafe int EditorObjectFlags
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 12); }
@@ -4697,7 +3919,7 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: HashNext
+    /// Next object in this hash bin.
     /// </summary>
     public unsafe System.IntPtr HashNext
     {
@@ -4706,7 +3928,7 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: HashOuterNext
+    /// Next object in the hash bin that includes outers
     /// </summary>
     public unsafe System.IntPtr HashOuterNext
     {
@@ -4715,7 +3937,7 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: Outer
+    /// Object this object resides in.
     /// </summary>
     public unsafe BmSDK.GameObject Outer
     {
@@ -4724,7 +3946,7 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     /// <summary>
-    /// NameProperty: Name
+    /// Name of the object.
     /// </summary>
     public unsafe BmSDK.FName Name
     {
@@ -4733,7 +3955,7 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ClassProperty: Class
+    /// Class the object belongs to.
     /// </summary>
     public unsafe BmSDK.Class Class
     {
@@ -4742,7 +3964,7 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: ObjectArchetype
+    /// Object this object is based on - defaults from ObjectArchetype are copied onto this object at creation, prior to loading this object's data from disk.
     /// </summary>
     public unsafe BmSDK.GameObject ObjectArchetype
     {
@@ -4750,24 +3972,15 @@ public partial class GameObject : BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 40); }
     }
 
-    /// <summary>
-    /// Struct: FQWord
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FQWord
     {
-        /// <summary>
-        /// IntProperty: A
-        /// </summary>
         public unsafe int A
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// IntProperty: B
-        /// </summary>
         public unsafe int B
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 4); }; }
@@ -4775,15 +3988,9 @@ public partial class GameObject : BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FPointer
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 4)]
     public partial record struct FPointer
     {
-        /// <summary>
-        /// IntProperty: Dummy
-        /// </summary>
         public unsafe int Dummy
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); }; }

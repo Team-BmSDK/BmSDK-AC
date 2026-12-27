@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RProjectile<br/>
-/// (size = 504)
-/// (flags = 142606483)
-/// </summary>
 public partial class RProjectile : BmSDK.Engine.Projectile, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RProjectile : BmSDK.Engine.Projectile, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_SpawnHitEffects;
-    /// <summary>
-    /// Function: SpawnHitEffects
-    /// </summary>
     public unsafe virtual void SpawnHitEffects(System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitVelocity, BmSDK.FName ImpactType, bool bPlaySound = default)
     {
         if (__fn_SpawnHitEffects?.IsValid != true) __fn_SpawnHitEffects = this.FindFunction("SpawnHitEffects", true);
@@ -91,9 +80,6 @@ public partial class RProjectile : BmSDK.Engine.Projectile, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetImpactMaterial;
-    /// <summary>
-    /// Function: GetImpactMaterial
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RPhysicalMaterialProperty GetImpactMaterial(BmSDK.Engine.Actor.FImpactInfo Impact)
     {
         if (__fn_GetImpactMaterial?.IsValid != true) __fn_GetImpactMaterial = this.FindFunction("GetImpactMaterial", true);
@@ -104,36 +90,24 @@ public partial class RProjectile : BmSDK.Engine.Projectile, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPhysicalMaterialProperty>(paramsPtr + 88);
     }
 
-    /// <summary>
-    /// ObjectProperty: TrackingSoundPlay
-    /// </summary>
     public unsafe BmSDK.Engine.AkEvent TrackingSoundPlay
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 488); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 488); }
     }
 
-    /// <summary>
-    /// ObjectProperty: TrackingSoundLoop
-    /// </summary>
     public unsafe BmSDK.Engine.AkEvent TrackingSoundLoop
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 492); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 492); }
     }
 
-    /// <summary>
-    /// ObjectProperty: TrackingSoundStop
-    /// </summary>
     public unsafe BmSDK.Engine.AkEvent TrackingSoundStop
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 496); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 496); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUnderWater
-    /// </summary>
     public unsafe bool bUnderWater
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 500) & 1) != 0; }

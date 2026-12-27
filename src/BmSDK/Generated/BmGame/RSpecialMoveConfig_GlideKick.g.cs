@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSpecialMoveConfig_GlideKick<br/>
-/// (size = 504)
-/// (flags = 4114)
-/// </summary>
 public partial class RSpecialMoveConfig_GlideKick : BmSDK.BmGame.RSpecialMoveConfig_RelativeAnimMove, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,42 +70,27 @@ public partial class RSpecialMoveConfig_GlideKick : BmSDK.BmGame.RSpecialMoveCon
         where TComponent : class, Framework.IScriptComponent<RSpecialMoveConfig_GlideKick>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// Enum: EGlideKickMoveExtraInfo
-    /// </summary>
     public enum EGlideKickMoveExtraInfo : byte
     {
         GKMEI_GlideVelocity = 0,
         GKMEI_MAX = 1,
     }
 
-    /// <summary>
-    /// FloatProperty: SmashRadius
-    /// </summary>
     public unsafe float SmashRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 348); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 348); }
     }
 
-    /// <summary>
-    /// StructProperty: SmashScreenShake
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RBMScreenShakeModifier.FBMScreenShakeStruct SmashScreenShake
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RBMScreenShakeModifier.FBMScreenShakeStruct>(Ptr + 352);
 
-    /// <summary>
-    /// ClassProperty: SmashDamageType
-    /// </summary>
     public unsafe BmSDK.Class SmashDamageType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(Ptr + 496); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 496); }
     }
 
-    /// <summary>
-    /// FloatProperty: ContinueCombatTimer
-    /// </summary>
     public unsafe float ContinueCombatTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 500); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAEC_Search<br/>
-/// (size = 452)
-/// (flags = 8388626)
-/// </summary>
 public partial class RAEC_Search : BmSDK.BmGame.RAEC_SearchBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RAEC_Search : BmSDK.BmGame.RAEC_SearchBase, BmSDK.IGameObje
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_ReassignToPredatorPoint;
-    /// <summary>
-    /// Function: ReassignToPredatorPoint
-    /// </summary>
     public unsafe virtual void ReassignToPredatorPoint(BmSDK.BmGame.RAEC_Search_Sub PointLeader, BmSDK.BmGame.RPredatorSpecialMovePointBase PredatorPoint)
     {
         if (__fn_ReassignToPredatorPoint?.IsValid != true) __fn_ReassignToPredatorPoint = this.FindFunction("ReassignToPredatorPoint", true);
@@ -94,9 +83,6 @@ public partial class RAEC_Search : BmSDK.BmGame.RAEC_SearchBase, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_ReassignToCornerTerrified;
-    /// <summary>
-    /// Function: ReassignToCornerTerrified
-    /// </summary>
     public unsafe virtual void ReassignToCornerTerrified(BmSDK.BmGame.RAEC_Search_Sub_Terrified CornerLeader, BmSDK.BmGame.RCornerWallMarker StartCorner, BmSDK.BmGame.RCornerWallMarker EndCorner)
     {
         if (__fn_ReassignToCornerTerrified?.IsValid != true) __fn_ReassignToCornerTerrified = this.FindFunction("ReassignToCornerTerrified", true);
@@ -110,9 +96,6 @@ public partial class RAEC_Search : BmSDK.BmGame.RAEC_SearchBase, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_ReassignToRailPeek;
-    /// <summary>
-    /// Function: ReassignToRailPeek
-    /// </summary>
     public unsafe virtual void ReassignToRailPeek(BmSDK.BmGame.RAEC_Search_Sub PeekLeader, BmSDK.BmGame.RBMPathNode_FenceJump FenceNode, System.Numerics.Vector3 StartPoint)
     {
         if (__fn_ReassignToRailPeek?.IsValid != true) __fn_ReassignToRailPeek = this.FindFunction("ReassignToRailPeek", true);
@@ -126,9 +109,6 @@ public partial class RAEC_Search : BmSDK.BmGame.RAEC_SearchBase, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_ReassignToCorner;
-    /// <summary>
-    /// Function: ReassignToCorner
-    /// </summary>
     public unsafe virtual void ReassignToCorner(BmSDK.BmGame.RAEC_Search_Sub CornerLeader, BmSDK.BmGame.RCornerWallMarker StartCorner, BmSDK.BmGame.RCornerWallMarker EndCorner)
     {
         if (__fn_ReassignToCorner?.IsValid != true) __fn_ReassignToCorner = this.FindFunction("ReassignToCorner", true);
@@ -142,9 +122,6 @@ public partial class RAEC_Search : BmSDK.BmGame.RAEC_SearchBase, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_AssignFromTerrorCorner;
-    /// <summary>
-    /// Function: AssignFromTerrorCorner
-    /// </summary>
     public unsafe virtual void AssignFromTerrorCorner(BmSDK.BmGame.RBMAIController NewMember, BmSDK.BmGame.RAEC_Search_Sub.FRestoreSearchState OldState)
     {
         if (__fn_AssignFromTerrorCorner?.IsValid != true) __fn_AssignFromTerrorCorner = this.FindFunction("AssignFromTerrorCorner", true);
@@ -157,9 +134,6 @@ public partial class RAEC_Search : BmSDK.BmGame.RAEC_SearchBase, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_AssignFromFollow;
-    /// <summary>
-    /// Function: AssignFromFollow
-    /// </summary>
     public unsafe override void AssignFromFollow(BmSDK.BmGame.RBMAIController NewMember, BmSDK.BmGame.RAEC_Search_Sub.FRestoreSearchState OldState)
     {
         if (__name_AssignFromFollow.Index == 0) __name_AssignFromFollow = new("AssignFromFollow");
@@ -172,9 +146,6 @@ public partial class RAEC_Search : BmSDK.BmGame.RAEC_SearchBase, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_AssignToSniperPoint;
-    /// <summary>
-    /// Function: AssignToSniperPoint
-    /// </summary>
     public unsafe virtual void AssignToSniperPoint(BmSDK.BmGame.RBMAIController NewMember)
     {
         if (__fn_AssignToSniperPoint?.IsValid != true) __fn_AssignToSniperPoint = this.FindFunction("AssignToSniperPoint", true);
@@ -186,9 +157,6 @@ public partial class RAEC_Search : BmSDK.BmGame.RAEC_SearchBase, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_AssignToSmashGenerators;
-    /// <summary>
-    /// Function: AssignToSmashGenerators
-    /// </summary>
     public unsafe virtual void AssignToSmashGenerators(BmSDK.BmGame.RBMAIController NewMember)
     {
         if (__fn_AssignToSmashGenerators?.IsValid != true) __fn_AssignToSmashGenerators = this.FindFunction("AssignToSmashGenerators", true);
@@ -200,9 +168,6 @@ public partial class RAEC_Search : BmSDK.BmGame.RAEC_SearchBase, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_AssignToSmashGargoyles;
-    /// <summary>
-    /// Function: AssignToSmashGargoyles
-    /// </summary>
     public unsafe virtual void AssignToSmashGargoyles(BmSDK.BmGame.RBMAIController NewMember)
     {
         if (__fn_AssignToSmashGargoyles?.IsValid != true) __fn_AssignToSmashGargoyles = this.FindFunction("AssignToSmashGargoyles", true);
@@ -214,9 +179,6 @@ public partial class RAEC_Search : BmSDK.BmGame.RAEC_SearchBase, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_AssignFromThermalFail;
-    /// <summary>
-    /// Function: AssignFromThermalFail
-    /// </summary>
     public unsafe virtual void AssignFromThermalFail(BmSDK.BmGame.RBMAIController NewMember)
     {
         if (__fn_AssignFromThermalFail?.IsValid != true) __fn_AssignFromThermalFail = this.FindFunction("AssignFromThermalFail", true);
@@ -228,9 +190,6 @@ public partial class RAEC_Search : BmSDK.BmGame.RAEC_SearchBase, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_Assign;
-    /// <summary>
-    /// Function: Assign
-    /// </summary>
     public unsafe override void Assign(BmSDK.BmGame.RBMAIController NewMember, bool bFirstAttempt = default, bool bHasHintLoc = default, System.Numerics.Vector3 HintLoc = default)
     {
         if (__name_Assign.Index == 0) __name_Assign = new("Assign");
@@ -245,9 +204,6 @@ public partial class RAEC_Search : BmSDK.BmGame.RAEC_SearchBase, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_AssignToImmiediateSmash;
-    /// <summary>
-    /// Function: AssignToImmiediateSmash
-    /// </summary>
     public unsafe virtual void AssignToImmiediateSmash(BmSDK.BmGame.RBMAIController NewMember)
     {
         if (__fn_AssignToImmiediateSmash?.IsValid != true) __fn_AssignToImmiediateSmash = this.FindFunction("AssignToImmiediateSmash", true);
@@ -259,9 +215,6 @@ public partial class RAEC_Search : BmSDK.BmGame.RAEC_SearchBase, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_AssignToGuard;
-    /// <summary>
-    /// Function: AssignToGuard
-    /// </summary>
     public unsafe virtual void AssignToGuard(BmSDK.BmGame.RBMAIController NewMember)
     {
         if (__fn_AssignToGuard?.IsValid != true) __fn_AssignToGuard = this.FindFunction("AssignToGuard", true);
@@ -273,9 +226,6 @@ public partial class RAEC_Search : BmSDK.BmGame.RAEC_SearchBase, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_SendToGuardPoint;
-    /// <summary>
-    /// Function: SendToGuardPoint
-    /// </summary>
     public unsafe virtual void SendToGuardPoint(BmSDK.BmGame.RBMAIController NewGuardCon, BmSDK.BmGame.RGuardPoint GuardPoint)
     {
         if (__fn_SendToGuardPoint?.IsValid != true) __fn_SendToGuardPoint = this.FindFunction("SendToGuardPoint", true);
@@ -288,9 +238,6 @@ public partial class RAEC_Search : BmSDK.BmGame.RAEC_SearchBase, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_CanSnipe;
-    /// <summary>
-    /// Function: CanSnipe
-    /// </summary>
     public unsafe override bool CanSnipe()
     {
         if (__name_CanSnipe.Index == 0) __name_CanSnipe = new("CanSnipe");
@@ -301,9 +248,6 @@ public partial class RAEC_Search : BmSDK.BmGame.RAEC_SearchBase, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_SetNewFearLevel;
-    /// <summary>
-    /// Function: SetNewFearLevel
-    /// </summary>
     public unsafe override void SetNewFearLevel(BmSDK.BmGame.RBMRoomAIState.VillainFearLevel FearLevel)
     {
         if (__name_SetNewFearLevel.Index == 0) __name_SetNewFearLevel = new("SetNewFearLevel");

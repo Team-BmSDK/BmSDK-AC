@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RUninformedTreeEndPathWrapper<br/>
-/// (size = 96)
-/// (flags = 18)
-/// </summary>
 public partial class RUninformedTreeEndPathWrapper : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RUninformedTreeEndPathWrapper : BmSDK.GameObject, BmSDK.IGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_IsSearching;
-    /// <summary>
-    /// Function: IsSearching
-    /// </summary>
     public unsafe virtual bool IsSearching()
     {
         if (__fn_IsSearching?.IsValid != true) __fn_IsSearching = this.FindFunction("IsSearching", true);
@@ -92,9 +81,6 @@ public partial class RUninformedTreeEndPathWrapper : BmSDK.GameObject, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_FreeAllHandles;
-    /// <summary>
-    /// Function: FreeAllHandles
-    /// </summary>
     public unsafe virtual void FreeAllHandles()
     {
         if (__fn_FreeAllHandles?.IsValid != true) __fn_FreeAllHandles = this.FindFunction("FreeAllHandles", true);
@@ -105,9 +91,6 @@ public partial class RUninformedTreeEndPathWrapper : BmSDK.GameObject, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_GetAllOpenEnds;
-    /// <summary>
-    /// Function: GetAllOpenEnds
-    /// </summary>
     public unsafe virtual void GetAllOpenEnds(out BmSDK.TArray<BmSDK.BmGame.RChasePoint> UsableEnds)
     {
         if (__fn_GetAllOpenEnds?.IsValid != true) __fn_GetAllOpenEnds = this.FindFunction("GetAllOpenEnds", true);
@@ -119,9 +102,6 @@ public partial class RUninformedTreeEndPathWrapper : BmSDK.GameObject, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_GetShortestPath;
-    /// <summary>
-    /// Function: GetShortestPath
-    /// </summary>
     public unsafe virtual bool GetShortestPath(out float bestDist, out BmSDK.BmGame.RChasePoint BestTreeEnd)
     {
         if (__fn_GetShortestPath?.IsValid != true) __fn_GetShortestPath = this.FindFunction("GetShortestPath", true);
@@ -134,9 +114,6 @@ public partial class RUninformedTreeEndPathWrapper : BmSDK.GameObject, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_AddRequest;
-    /// <summary>
-    /// Function: AddRequest
-    /// </summary>
     public unsafe virtual void AddRequest(BmSDK.BmGame.RChasePoint NewTreeEnd)
     {
         if (__fn_AddRequest?.IsValid != true) __fn_AddRequest = this.FindFunction("AddRequest", true);
@@ -148,9 +125,6 @@ public partial class RUninformedTreeEndPathWrapper : BmSDK.GameObject, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_SetDestPoint;
-    /// <summary>
-    /// Function: SetDestPoint
-    /// </summary>
     public unsafe virtual void SetDestPoint(System.Numerics.Vector3 NewDestPoint, BmSDK.BmGame.RNavigationManager NewNavMan, BmSDK.FName NewClaimName = default)
     {
         if (__fn_SetDestPoint?.IsValid != true) __fn_SetDestPoint = this.FindFunction("SetDestPoint", true);
@@ -163,24 +137,15 @@ public partial class RUninformedTreeEndPathWrapper : BmSDK.GameObject, BmSDK.IGa
         return;
     }
 
-    /// <summary>
-    /// Struct: FTreeEndHandleCombo
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FTreeEndHandleCombo
     {
-        /// <summary>
-        /// ObjectProperty: NavHandle
-        /// </summary>
         public unsafe BmSDK.BmGame.RNavigationHandle NavHandle
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RNavigationHandle>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: TreeEnd
-        /// </summary>
         public unsafe BmSDK.BmGame.RChasePoint TreeEnd
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RChasePoint>(Ptr + 4); }; }
@@ -188,51 +153,33 @@ public partial class RUninformedTreeEndPathWrapper : BmSDK.GameObject, BmSDK.IGa
         }
     }
 
-    /// <summary>
-    /// ObjectProperty: NavMan
-    /// </summary>
     public unsafe BmSDK.BmGame.RNavigationManager NavMan
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RNavigationManager>(Ptr + 44); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// ObjectProperty: BlockPolyPylon
-    /// </summary>
     public unsafe BmSDK.Engine.Pylon BlockPolyPylon
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Pylon>(Ptr + 48); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 48); }
     }
 
-    /// <summary>
-    /// ArrayProperty: BlockedPolyList
-    /// </summary>
     public unsafe BmSDK.TArray<int> BlockedPolyList
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 52); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 52); }
     }
 
-    /// <summary>
-    /// ArrayProperty: Path
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RUninformedTreeEndPathWrapper.FTreeEndHandleCombo> Path
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RUninformedTreeEndPathWrapper.FTreeEndHandleCombo>>(Ptr + 64); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 64); }
     }
 
-    /// <summary>
-    /// StructProperty: DestPoint
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 DestPoint
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 76);
 
-    /// <summary>
-    /// NameProperty: ClaimName
-    /// </summary>
     public unsafe BmSDK.FName ClaimName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 88); }

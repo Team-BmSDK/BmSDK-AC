@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMWeaponSniperDLC<br/>
-/// (size = 1124)
-/// (flags = 8388658)
-/// </summary>
 public partial class RBMWeaponSniperDLC : BmSDK.BmScript.RBMWeaponSniper, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMWeaponSniperDLC : BmSDK.BmScript.RBMWeaponSniper, BmSDK.
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -93,9 +82,6 @@ public partial class RBMWeaponSniperDLC : BmSDK.BmScript.RBMWeaponSniper, BmSDK.
     }
 
     private static BmSDK.FName __name_TurnOffVisibleSight;
-    /// <summary>
-    /// Function: TurnOffVisibleSight
-    /// </summary>
     public unsafe override void TurnOffVisibleSight()
     {
         if (__name_TurnOffVisibleSight.Index == 0) __name_TurnOffVisibleSight = new("TurnOffVisibleSight");
@@ -106,9 +92,6 @@ public partial class RBMWeaponSniperDLC : BmSDK.BmScript.RBMWeaponSniper, BmSDK.
     }
 
     private static BmSDK.FName __name_TurnOnVisibleSight;
-    /// <summary>
-    /// Function: TurnOnVisibleSight
-    /// </summary>
     public unsafe override void TurnOnVisibleSight()
     {
         if (__name_TurnOnVisibleSight.Index == 0) __name_TurnOnVisibleSight = new("TurnOnVisibleSight");
@@ -118,9 +101,6 @@ public partial class RBMWeaponSniperDLC : BmSDK.BmScript.RBMWeaponSniper, BmSDK.
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bShowVisibleLaserSightDLC
-    /// </summary>
     public unsafe bool bShowVisibleLaserSightDLC
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1120) & 1) != 0; }

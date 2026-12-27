@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SkelControlFootPlacement<br/>
-/// (size = 272)
-/// (flags = 142606482)
-/// </summary>
 public partial class SkelControlFootPlacement : BmSDK.Engine.SkelControlLimb, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class SkelControlFootPlacement : BmSDK.Engine.SkelControlLimb, Bm
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// FloatProperty: FootOffset
+    /// Vertical offset to apply to foot bone. This is applied along the vector between the hip position and the foot bone position.
     /// </summary>
     public unsafe float FootOffset
     {
@@ -88,7 +80,7 @@ public partial class SkelControlFootPlacement : BmSDK.Engine.SkelControlLimb, Bm
     }
 
     /// <summary>
-    /// ByteProperty: FootUpAxis
+    /// Axis of the foot bone to align to ground normal (if bOrientFootToGround is true).
     /// </summary>
     public unsafe BmSDK.GameObject.EAxis FootUpAxis
     {
@@ -97,13 +89,13 @@ public partial class SkelControlFootPlacement : BmSDK.Engine.SkelControlLimb, Bm
     }
 
     /// <summary>
-    /// StructProperty: FootRotOffset
+    /// Rotation offset applied to foot matrix before taking the FootUpAxis.
     /// </summary>
     public unsafe ref BmSDK.Rotator FootRotOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 244);
 
     /// <summary>
-    /// BoolProperty: bInvertFootUpAxis
+    /// If we should invert the axis used for aligning the foot to the floor, defined by FootUpAxis.
     /// </summary>
     public unsafe bool bInvertFootUpAxis
     {
@@ -112,7 +104,7 @@ public partial class SkelControlFootPlacement : BmSDK.Engine.SkelControlLimb, Bm
     }
 
     /// <summary>
-    /// BoolProperty: bOrientFootToGround
+    /// If we should attempt to align the foot bone with the surface normal of the ground.
     /// </summary>
     public unsafe bool bOrientFootToGround
     {
@@ -121,7 +113,7 @@ public partial class SkelControlFootPlacement : BmSDK.Engine.SkelControlLimb, Bm
     }
 
     /// <summary>
-    /// BoolProperty: bOnlyEnableForUpAdjustment
+    /// This control should be completely disabled if we are not doing an upwards adjustment on the foot.
     /// </summary>
     public unsafe bool bOnlyEnableForUpAdjustment
     {
@@ -130,7 +122,7 @@ public partial class SkelControlFootPlacement : BmSDK.Engine.SkelControlLimb, Bm
     }
 
     /// <summary>
-    /// FloatProperty: MaxUpAdjustment
+    /// Maximum distance from animated post that foot will be moved up.
     /// </summary>
     public unsafe float MaxUpAdjustment
     {
@@ -139,7 +131,7 @@ public partial class SkelControlFootPlacement : BmSDK.Engine.SkelControlLimb, Bm
     }
 
     /// <summary>
-    /// FloatProperty: MaxDownAdjustment
+    /// Maximum distance from animated post that foot will be moved down.
     /// </summary>
     public unsafe float MaxDownAdjustment
     {
@@ -148,7 +140,7 @@ public partial class SkelControlFootPlacement : BmSDK.Engine.SkelControlLimb, Bm
     }
 
     /// <summary>
-    /// FloatProperty: MaxFootOrientAdjust
+    /// Maximum angle (in degrees) that we will rotate the foot from the animated orientation in an attempt to match the ground normal.
     /// </summary>
     public unsafe float MaxFootOrientAdjust
     {

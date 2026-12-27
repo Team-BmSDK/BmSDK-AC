@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSeqAct_UpdateRadioStation<br/>
-/// (size = 232)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_UpdateRadioStation : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_UpdateRadioStation : BmSDK.Engine.SequenceAction, B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RSeqAct_UpdateRadioStation : BmSDK.Engine.SequenceAction, B
     }
 
     private static BmSDK.Function __fn_ActivateForPlayer;
-    /// <summary>
-    /// Function: ActivateForPlayer
-    /// </summary>
     public unsafe virtual void ActivateForPlayer(BmSDK.BmGame.RPlayerController RPC)
     {
         if (__fn_ActivateForPlayer?.IsValid != true) __fn_ActivateForPlayer = this.FindFunction("ActivateForPlayer", true);
@@ -106,9 +92,6 @@ public partial class RSeqAct_UpdateRadioStation : BmSDK.Engine.SequenceAction, B
     }
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -118,45 +101,30 @@ public partial class RSeqAct_UpdateRadioStation : BmSDK.Engine.SequenceAction, B
         return;
     }
 
-    /// <summary>
-    /// StrProperty: RadioStationName
-    /// </summary>
     public unsafe BmSDK.FString RadioStationName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// ByteProperty: NewSequenceIfAny
-    /// </summary>
     public unsafe byte NewSequenceIfAny
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 216); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 216); }
     }
 
-    /// <summary>
-    /// IntProperty: NewTransmissionStrengthIfAny
-    /// </summary>
     public unsafe int NewTransmissionStrengthIfAny
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 220); }
     }
 
-    /// <summary>
-    /// ObjectProperty: NewAudioStateBaseIfAny
-    /// </summary>
     public unsafe BmSDK.Engine.AkStateName NewAudioStateBaseIfAny
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkStateName>(Ptr + 224); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 224); }
     }
 
-    /// <summary>
-    /// ObjectProperty: NewAudioStateSequenceIfAny
-    /// </summary>
     public unsafe BmSDK.Engine.AkStateName NewAudioStateSequenceIfAny
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkStateName>(Ptr + 228); }

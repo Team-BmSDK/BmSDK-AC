@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: UIDataProvider_OnlinePlayerDataBase<br/>
-/// (size = 80)
-/// (flags = 134217883)
+/// This class is responsible for retrieving the friends list from the online subsystem and populating the UI with that data.
 /// </summary>
 public partial class UIDataProvider_OnlinePlayerDataBase : BmSDK.Engine.UIDataProvider, BmSDK.IGameObject
 {
@@ -75,7 +70,7 @@ public partial class UIDataProvider_OnlinePlayerDataBase : BmSDK.Engine.UIDataPr
 
     private static BmSDK.FName __name_OnUnregister;
     /// <summary>
-    /// Function: OnUnregister
+    /// Tells the provider that the player is no longer valid
     /// </summary>
     public unsafe virtual void OnUnregister()
     {
@@ -88,8 +83,11 @@ public partial class UIDataProvider_OnlinePlayerDataBase : BmSDK.Engine.UIDataPr
 
     private static BmSDK.FName __name_OnRegister;
     /// <summary>
-    /// Function: OnRegister
+    /// Binds the player to this provider
     /// </summary>
+    /// <param name="InPlayer">
+    /// the player that is being bound to the provider
+    /// </param>
     public unsafe virtual void OnRegister(BmSDK.Engine.LocalPlayer InPlayer)
     {
         if (__name_OnRegister.Index == 0) __name_OnRegister = new("OnRegister");
@@ -101,7 +99,7 @@ public partial class UIDataProvider_OnlinePlayerDataBase : BmSDK.Engine.UIDataPr
     }
 
     /// <summary>
-    /// IntProperty: PlayerControllerId
+    /// Holds the player that this provider is getting friends for
     /// </summary>
     public unsafe int PlayerControllerId
     {

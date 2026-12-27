@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RCinematicCatwoman<br/>
-/// (size = 604)
-/// (flags = 8389138)
-/// </summary>
 public partial class RCinematicCatwoman : BmSDK.BmGame.RCinematicPlayerCharacter, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

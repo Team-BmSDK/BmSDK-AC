@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAddContentGadget<br/>
-/// (size = 60)
-/// (flags = 18)
-/// </summary>
 public partial class RAddContentGadget : BmSDK.BmGame.RAdditionalContent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,27 +70,18 @@ public partial class RAddContentGadget : BmSDK.BmGame.RAdditionalContent, BmSDK.
         where TComponent : class, Framework.IScriptComponent<RAddContentGadget>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ClassProperty: GadgetClass
-    /// </summary>
     public unsafe BmSDK.Class GadgetClass
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(Ptr + 48); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 48); }
     }
 
-    /// <summary>
-    /// ObjectProperty: HudIcon
-    /// </summary>
     public unsafe BmSDK.Engine.Texture2D HudIcon
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Texture2D>(Ptr + 52); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 52); }
     }
 
-    /// <summary>
-    /// ObjectProperty: GadgetSFXs
-    /// </summary>
     public unsafe BmSDK.Engine.SoundCue GadgetSFXs
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SoundCue>(Ptr + 56); }

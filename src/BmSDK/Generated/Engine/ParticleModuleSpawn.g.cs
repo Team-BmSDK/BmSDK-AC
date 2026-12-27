@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ParticleModuleSpawn<br/>
-/// (size = 144)
-/// (flags = 142610578)
-/// </summary>
 public partial class ParticleModuleSpawn : BmSDK.Engine.ParticleModuleSpawnBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,19 +71,19 @@ public partial class ParticleModuleSpawn : BmSDK.Engine.ParticleModuleSpawnBase,
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: Rate
+    /// The rate at which to spawn particles.
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat Rate
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 60);
 
     /// <summary>
-    /// StructProperty: RateScale
+    /// The scalar to apply to the rate.
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat RateScale
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 88);
 
     /// <summary>
-    /// ByteProperty: ParticleBurstMethod
+    /// The method to utilize when burst-emitting particles.
     /// </summary>
     public unsafe BmSDK.Engine.ParticleEmitter.EParticleBurstMethod ParticleBurstMethod
     {
@@ -100,7 +92,7 @@ public partial class ParticleModuleSpawn : BmSDK.Engine.ParticleModuleSpawnBase,
     }
 
     /// <summary>
-    /// ArrayProperty: BurstList
+    /// The array of burst entries.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ParticleEmitter.FParticleBurst> BurstList
     {
@@ -108,27 +100,18 @@ public partial class ParticleModuleSpawn : BmSDK.Engine.ParticleModuleSpawnBase,
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 120); }
     }
 
-    /// <summary>
-    /// ObjectProperty: BurstSoundEvent
-    /// </summary>
     public unsafe BmSDK.Engine.AkEvent BurstSoundEvent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 132); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 132); }
     }
 
-    /// <summary>
-    /// ObjectProperty: SpawnSoundEvent
-    /// </summary>
     public unsafe BmSDK.Engine.AkEvent SpawnSoundEvent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 136); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 136); }
     }
 
-    /// <summary>
-    /// BoolProperty: SpawnSoundLoops
-    /// </summary>
     public unsafe bool SpawnSoundLoops
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 140) & 1) != 0; }

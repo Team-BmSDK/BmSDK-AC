@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: DecalManager<br/>
-/// (size = 476)
-/// (flags = 142606486)
-/// </summary>
 public partial class DecalManager : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,7 +72,8 @@ public partial class DecalManager : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_DecalFinished;
     /// <summary>
-    /// Function: DecalFinished
+    /// Called when the given decal's lifetime has run out
+    /// <br/>Note: caller responsible for removing from ActiveDecals array (this is to prevent code iterating the array from having dependencies on this function)
     /// </summary>
     public unsafe virtual void DecalFinished(BmSDK.Engine.DecalComponent Decal)
     {
@@ -93,23 +86,17 @@ public partial class DecalManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FActiveDecalInfo
+    /// components currently active in the world and how much longer they will be
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FActiveDecalInfo
     {
-        /// <summary>
-        /// ComponentProperty: Decal
-        /// </summary>
         public unsafe BmSDK.Engine.DecalComponent Decal
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.DecalComponent>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: LifetimeRemaining
-        /// </summary>
         public unsafe float LifetimeRemaining
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 4); }; }
@@ -118,7 +105,7 @@ public partial class DecalManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ComponentProperty: DecalTemplate
+    /// template to base pool components off of - should not be used for decals or attached to anything
     /// </summary>
     public unsafe BmSDK.Engine.DecalComponent DecalTemplate
     {
@@ -127,7 +114,7 @@ public partial class DecalManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: PoolDecals
+    /// components currently in the pool
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.DecalComponent> PoolDecals
     {
@@ -136,7 +123,7 @@ public partial class DecalManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: MaxActiveDecals
+    /// maximum allowed active components - if this is greater than 0 and is exceeded, the oldest active decal is taken
     /// </summary>
     public unsafe int MaxActiveDecals
     {
@@ -145,7 +132,7 @@ public partial class DecalManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: DecalLifeSpan
+    /// default lifetime for decals
     /// </summary>
     public unsafe float DecalLifeSpan
     {
@@ -154,7 +141,7 @@ public partial class DecalManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: DecalDepthBias
+    /// default depth bias offset
     /// </summary>
     public unsafe float DecalDepthBias
     {
@@ -163,14 +150,11 @@ public partial class DecalManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: DecalBlendRange
+    /// default decal blend range
     /// </summary>
     public unsafe ref System.Numerics.Vector2 DecalBlendRange
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector2>(Ptr + 456);
 
-    /// <summary>
-    /// ArrayProperty: ActiveDecals
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.DecalManager.FActiveDecalInfo> ActiveDecals
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.DecalManager.FActiveDecalInfo>>(Ptr + 464); }

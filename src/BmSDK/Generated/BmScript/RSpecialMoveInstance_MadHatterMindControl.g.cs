@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSpecialMoveInstance_MadHatterMindControl<br/>
-/// (size = 584)
-/// (flags = 8388626)
-/// </summary>
 public partial class RSpecialMoveInstance_MadHatterMindControl : BmSDK.BmGame.RSpecialMoveInstance, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSpecialMoveInstance_MadHatterMindControl : BmSDK.BmGame.RS
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_PutHatOn;
-    /// <summary>
-    /// Function: PutHatOn
-    /// </summary>
     public unsafe virtual void PutHatOn()
     {
         if (__fn_PutHatOn?.IsValid != true) __fn_PutHatOn = this.FindFunction("PutHatOn", true);
@@ -92,9 +81,6 @@ public partial class RSpecialMoveInstance_MadHatterMindControl : BmSDK.BmGame.RS
     }
 
     private static BmSDK.Function __fn_ThugsLookAtBM;
-    /// <summary>
-    /// Function: ThugsLookAtBM
-    /// </summary>
     public unsafe virtual void ThugsLookAtBM()
     {
         if (__fn_ThugsLookAtBM?.IsValid != true) __fn_ThugsLookAtBM = this.FindFunction("ThugsLookAtBM", true);
@@ -105,9 +91,6 @@ public partial class RSpecialMoveInstance_MadHatterMindControl : BmSDK.BmGame.RS
     }
 
     private static BmSDK.FName __name_HandleAction;
-    /// <summary>
-    /// Function: HandleAction
-    /// </summary>
     public unsafe override void HandleAction(BmSDK.FName ActionName)
     {
         if (__name_HandleAction.Index == 0) __name_HandleAction = new("HandleAction");
@@ -119,9 +102,6 @@ public partial class RSpecialMoveInstance_MadHatterMindControl : BmSDK.BmGame.RS
     }
 
     private static BmSDK.FName __name_GetHelpPrompt;
-    /// <summary>
-    /// Function: GetHelpPrompt
-    /// </summary>
     public unsafe override void GetHelpPrompt(BmSDK.BmGame.RHUDPrompt HelpPrompt, bool bKismetHelpOn)
     {
         if (__name_GetHelpPrompt.Index == 0) __name_GetHelpPrompt = new("GetHelpPrompt");
@@ -134,9 +114,6 @@ public partial class RSpecialMoveInstance_MadHatterMindControl : BmSDK.BmGame.RS
     }
 
     private static BmSDK.FName __name_CancelSpecialMove;
-    /// <summary>
-    /// Function: CancelSpecialMove
-    /// </summary>
     public unsafe override void CancelSpecialMove(BmSDK.BmGame.RSpecialMoveConfig NextSpecialMove)
     {
         if (__name_CancelSpecialMove.Index == 0) __name_CancelSpecialMove = new("CancelSpecialMove");
@@ -148,9 +125,6 @@ public partial class RSpecialMoveInstance_MadHatterMindControl : BmSDK.BmGame.RS
     }
 
     private static BmSDK.FName __name_FinishSpecialMove;
-    /// <summary>
-    /// Function: FinishSpecialMove
-    /// </summary>
     public unsafe override void FinishSpecialMove()
     {
         if (__name_FinishSpecialMove.Index == 0) __name_FinishSpecialMove = new("FinishSpecialMove");
@@ -161,9 +135,6 @@ public partial class RSpecialMoveInstance_MadHatterMindControl : BmSDK.BmGame.RS
     }
 
     private static BmSDK.FName __name_UpdateSpecialMove;
-    /// <summary>
-    /// Function: UpdateSpecialMove
-    /// </summary>
     public unsafe override bool UpdateSpecialMove(float DeltaTime)
     {
         if (__name_UpdateSpecialMove.Index == 0) __name_UpdateSpecialMove = new("UpdateSpecialMove");
@@ -175,9 +146,6 @@ public partial class RSpecialMoveInstance_MadHatterMindControl : BmSDK.BmGame.RS
     }
 
     private static BmSDK.FName __name_TriggerSpecialMove;
-    /// <summary>
-    /// Function: TriggerSpecialMove
-    /// </summary>
     public unsafe override void TriggerSpecialMove(BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator MoveLocation)
     {
         if (__name_TriggerSpecialMove.Index == 0) __name_TriggerSpecialMove = new("TriggerSpecialMove");
@@ -189,9 +157,6 @@ public partial class RSpecialMoveInstance_MadHatterMindControl : BmSDK.BmGame.RS
     }
 
     private static BmSDK.Function __fn_setSeqAct;
-    /// <summary>
-    /// Function: setSeqAct
-    /// </summary>
     public unsafe virtual void setSeqAct(BmSDK.BmScript.RSeqAct_MadHatterMindControl Seq)
     {
         if (__fn_setSeqAct?.IsValid != true) __fn_setSeqAct = this.FindFunction("setSeqAct", true);
@@ -202,18 +167,12 @@ public partial class RSpecialMoveInstance_MadHatterMindControl : BmSDK.BmGame.RS
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: SeqAct
-    /// </summary>
     public unsafe BmSDK.BmScript.RSeqAct_MadHatterMindControl SeqAct
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RSeqAct_MadHatterMindControl>(Ptr + 576); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 576); }
     }
 
-    /// <summary>
-    /// BoolProperty: bFinishedScreaming
-    /// </summary>
     public unsafe bool bFinishedScreaming
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580) & 1) != 0; }

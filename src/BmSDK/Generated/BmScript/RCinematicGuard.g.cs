@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// ABSTRACT Class: RCinematicGuard<br/>
-/// (size = 580)
-/// (flags = 8389139)
-/// </summary>
 public partial class RCinematicGuard : BmSDK.BmGame.RCinematicActor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

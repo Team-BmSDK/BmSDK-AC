@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqVar_CurrentLevel<br/>
-/// (size = 140)
-/// (flags = 134217874)
-/// </summary>
 public partial class RSeqVar_CurrentLevel : BmSDK.Engine.SeqVar_String, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

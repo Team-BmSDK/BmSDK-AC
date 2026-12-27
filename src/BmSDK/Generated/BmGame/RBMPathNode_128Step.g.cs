@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMPathNode_128Step<br/>
-/// (size = 752)
-/// (flags = 142606994)
-/// </summary>
 public partial class RBMPathNode_128Step : BmSDK.BmGame.RBMPathNode_VariablePositionTraverse, BmSDK.Engine.Interface_NavMeshPathObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMPathNode_128Step : BmSDK.BmGame.RBMPathNode_VariablePosi
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_Use128Step;
-    /// <summary>
-    /// Function: Use128Step
-    /// </summary>
     public unsafe virtual void Use128Step(BmSDK.BmGame.RBMPawnAI User, int EdgeType, System.Numerics.Vector3 JumpDirection, System.Numerics.Vector3 JumpLocation)
     {
         if (__fn_Use128Step?.IsValid != true) __fn_Use128Step = this.FindFunction("Use128Step", true);
@@ -95,27 +84,18 @@ public partial class RBMPathNode_128Step : BmSDK.BmGame.RBMPathNode_VariablePosi
         return;
     }
 
-    /// <summary>
-    /// StructProperty: VfTable_IInterface_NavMeshPathObject
-    /// </summary>
     public unsafe System.IntPtr VfTable_IInterface_NavMeshPathObject
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 732); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 732); }
     }
 
-    /// <summary>
-    /// FloatProperty: LastLockTime
-    /// </summary>
     public unsafe float LastLockTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 736); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 736); }
     }
 
-    /// <summary>
-    /// StructProperty: StepLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 StepLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 740);
 }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMAIController_Friendly<br/>
-/// (size = 1068)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMAIController_Friendly : BmSDK.BmGame.RBMAIController, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

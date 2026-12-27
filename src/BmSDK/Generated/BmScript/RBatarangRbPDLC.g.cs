@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBatarangRbPDLC<br/>
-/// (size = 1292)
-/// (flags = 8388658)
-/// </summary>
 public partial class RBatarangRbPDLC : BmSDK.BmScript.RBatarangRb, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBatarangRbPDLC : BmSDK.BmScript.RBatarangRb, BmSDK.IGameOb
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetGadgetClassNameForHUD;
-    /// <summary>
-    /// Function: GetGadgetClassNameForHUD
-    /// </summary>
     public unsafe override BmSDK.FName GetGadgetClassNameForHUD()
     {
         if (__name_GetGadgetClassNameForHUD.Index == 0) __name_GetGadgetClassNameForHUD = new("GetGadgetClassNameForHUD");
@@ -92,9 +81,6 @@ public partial class RBatarangRbPDLC : BmSDK.BmScript.RBatarangRb, BmSDK.IGameOb
     }
 
     private static BmSDK.FName __name_DoAffectCombo;
-    /// <summary>
-    /// Function: DoAffectCombo
-    /// </summary>
     public unsafe override void DoAffectCombo(BmSDK.BmGame.RPlayerControllerCombat PC, BmSDK.BmGame.RBatarangProjectile Projectile, BmSDK.Engine.Actor ThisTarget, bool bDodged)
     {
         if (__name_DoAffectCombo.Index == 0) __name_DoAffectCombo = new("DoAffectCombo");
@@ -109,9 +95,6 @@ public partial class RBatarangRbPDLC : BmSDK.BmScript.RBatarangRb, BmSDK.IGameOb
     }
 
     private static BmSDK.FName __name_FireGadgetCombat;
-    /// <summary>
-    /// Function: FireGadgetCombat
-    /// </summary>
     public unsafe override bool FireGadgetCombat()
     {
         if (__name_FireGadgetCombat.Index == 0) __name_FireGadgetCombat = new("FireGadgetCombat");

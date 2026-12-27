@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMBehaviour_DodgeProjectile<br/>
-/// (size = 428)
-/// (flags = 8210)
-/// </summary>
 public partial class RBMBehaviour_DodgeProjectile : BmSDK.BmGame.RBMBehaviour, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMBehaviour_DodgeProjectile : BmSDK.BmGame.RBMBehaviour, B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_OnDeactivate;
-    /// <summary>
-    /// Function: OnDeactivate
-    /// </summary>
     public unsafe override void OnDeactivate()
     {
         if (__name_OnDeactivate.Index == 0) __name_OnDeactivate = new("OnDeactivate");
@@ -92,9 +81,6 @@ public partial class RBMBehaviour_DodgeProjectile : BmSDK.BmGame.RBMBehaviour, B
     }
 
     private static BmSDK.FName __name_CanDodgeProjectile;
-    /// <summary>
-    /// Function: CanDodgeProjectile
-    /// </summary>
     public unsafe override bool CanDodgeProjectile(System.Numerics.Vector3 ThrownFromPos, int CheckBatarangID)
     {
         if (__name_CanDodgeProjectile.Index == 0) __name_CanDodgeProjectile = new("CanDodgeProjectile");
@@ -107,9 +93,6 @@ public partial class RBMBehaviour_DodgeProjectile : BmSDK.BmGame.RBMBehaviour, B
     }
 
     private static BmSDK.Function __fn_CanDodgeToPoint;
-    /// <summary>
-    /// Function: CanDodgeToPoint
-    /// </summary>
     public unsafe virtual bool CanDodgeToPoint(System.Numerics.Vector3 DodgePoint)
     {
         if (__fn_CanDodgeToPoint?.IsValid != true) __fn_CanDodgeToPoint = this.FindFunction("CanDodgeToPoint", true);
@@ -121,9 +104,6 @@ public partial class RBMBehaviour_DodgeProjectile : BmSDK.BmGame.RBMBehaviour, B
     }
 
     private static BmSDK.Function __fn_AlreadyDodging;
-    /// <summary>
-    /// Function: AlreadyDodging
-    /// </summary>
     public unsafe virtual bool AlreadyDodging()
     {
         if (__fn_AlreadyDodging?.IsValid != true) __fn_AlreadyDodging = this.FindFunction("AlreadyDodging", true);
@@ -134,9 +114,6 @@ public partial class RBMBehaviour_DodgeProjectile : BmSDK.BmGame.RBMBehaviour, B
     }
 
     private static BmSDK.FName __name_CanDodgeLineLaunchKick;
-    /// <summary>
-    /// Function: CanDodgeLineLaunchKick
-    /// </summary>
     public unsafe override bool CanDodgeLineLaunchKick(BmSDK.BmGame.RPawnPlayer Attacker, System.Numerics.Vector3 KickDirection)
     {
         if (__name_CanDodgeLineLaunchKick.Index == 0) __name_CanDodgeLineLaunchKick = new("CanDodgeLineLaunchKick");
@@ -149,9 +126,6 @@ public partial class RBMBehaviour_DodgeProjectile : BmSDK.BmGame.RBMBehaviour, B
     }
 
     private static BmSDK.Function __fn_CanDodgeAgain;
-    /// <summary>
-    /// Function: CanDodgeAgain
-    /// </summary>
     public unsafe virtual void CanDodgeAgain()
     {
         if (__fn_CanDodgeAgain?.IsValid != true) __fn_CanDodgeAgain = this.FindFunction("CanDodgeAgain", true);
@@ -162,9 +136,6 @@ public partial class RBMBehaviour_DodgeProjectile : BmSDK.BmGame.RBMBehaviour, B
     }
 
     private static BmSDK.Function __fn_SetThrower;
-    /// <summary>
-    /// Function: SetThrower
-    /// </summary>
     public unsafe virtual void SetThrower(BmSDK.BmGame.RPawn NewThrower, BmSDK.FName NewTargetBone, int NewBatarangID, bool bNewPredAttackOnFinish)
     {
         if (__fn_SetThrower?.IsValid != true) __fn_SetThrower = this.FindFunction("SetThrower", true);
@@ -178,87 +149,57 @@ public partial class RBMBehaviour_DodgeProjectile : BmSDK.BmGame.RBMBehaviour, B
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: Thrower
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawn Thrower
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawn>(Ptr + 396); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 396); }
     }
 
-    /// <summary>
-    /// StructProperty: DodgeId
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId DodgeId
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 400);
 
-    /// <summary>
-    /// NameProperty: TargetBone
-    /// </summary>
     public unsafe BmSDK.FName TargetBone
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 404); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 404); }
     }
 
-    /// <summary>
-    /// FloatProperty: CanRedodgeTimer
-    /// </summary>
     public unsafe float CanRedodgeTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 412); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 412); }
     }
 
-    /// <summary>
-    /// IntProperty: BatarangID
-    /// </summary>
     public unsafe int BatarangID
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 416); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 416); }
     }
 
-    /// <summary>
-    /// FloatProperty: WaitTime
-    /// </summary>
     public unsafe float WaitTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 420); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 420); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPredAttackOnFinish
-    /// </summary>
     public unsafe bool bPredAttackOnFinish
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 424) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 424); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 424); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCanDodgeAgain
-    /// </summary>
     public unsafe bool bCanDodgeAgain
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 424) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 424); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 424); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAllowDodgeAgain
-    /// </summary>
     public unsafe bool bAllowDodgeAgain
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 424) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 424); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 424); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDodgeLineLauncher
-    /// </summary>
     public unsafe bool bDodgeLineLauncher
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 424) & 8) != 0; }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RChasePoint<br/>
-/// (size = 132)
-/// (flags = 134217874)
-/// </summary>
 public partial class RChasePoint : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RChasePoint : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_ShowChaseBranch;
-    /// <summary>
-    /// Function: ShowChaseBranch
-    /// </summary>
     public unsafe virtual void ShowChaseBranch(BmSDK.Engine.Actor DrawActor, System.Numerics.Vector3 Offset, float ChaseDist, float ChaseTime, BmSDK.Engine.Actor TestActor = default)
     {
         if (__fn_ShowChaseBranch?.IsValid != true) __fn_ShowChaseBranch = this.FindFunction("ShowChaseBranch", true);
@@ -97,9 +86,6 @@ public partial class RChasePoint : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_RecursiveHasChecked;
-    /// <summary>
-    /// Function: RecursiveHasChecked
-    /// </summary>
     public unsafe virtual bool RecursiveHasChecked()
     {
         if (__fn_RecursiveHasChecked?.IsValid != true) __fn_RecursiveHasChecked = this.FindFunction("RecursiveHasChecked", true);
@@ -110,9 +96,6 @@ public partial class RChasePoint : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_FindNextBranchChild;
-    /// <summary>
-    /// Function: FindNextBranchChild
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RChasePoint FindNextBranchChild(float TimeSinceStart)
     {
         if (__fn_FindNextBranchChild?.IsValid != true) __fn_FindNextBranchChild = this.FindFunction("FindNextBranchChild", true);
@@ -124,9 +107,6 @@ public partial class RChasePoint : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_FindTipsFromCompletelyUncheckedBranches;
-    /// <summary>
-    /// Function: FindTipsFromCompletelyUncheckedBranches
-    /// </summary>
     public unsafe virtual void FindTipsFromCompletelyUncheckedBranches(out BmSDK.TArray<BmSDK.BmGame.RChasePoint> UncheckedTips)
     {
         if (__fn_FindTipsFromCompletelyUncheckedBranches?.IsValid != true) __fn_FindTipsFromCompletelyUncheckedBranches = this.FindFunction("FindTipsFromCompletelyUncheckedBranches", true);
@@ -138,9 +118,6 @@ public partial class RChasePoint : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetNumAvailableAtBranch;
-    /// <summary>
-    /// Function: GetNumAvailableAtBranch
-    /// </summary>
     public unsafe virtual int GetNumAvailableAtBranch()
     {
         if (__fn_GetNumAvailableAtBranch?.IsValid != true) __fn_GetNumAvailableAtBranch = this.FindFunction("GetNumAvailableAtBranch", true);
@@ -151,9 +128,6 @@ public partial class RChasePoint : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetNumDownBranchRecursive;
-    /// <summary>
-    /// Function: GetNumDownBranchRecursive
-    /// </summary>
     public unsafe virtual int GetNumDownBranchRecursive()
     {
         if (__fn_GetNumDownBranchRecursive?.IsValid != true) __fn_GetNumDownBranchRecursive = this.FindFunction("GetNumDownBranchRecursive", true);
@@ -164,9 +138,6 @@ public partial class RChasePoint : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_UnregisterChaser;
-    /// <summary>
-    /// Function: UnregisterChaser
-    /// </summary>
     public unsafe virtual void UnregisterChaser(BmSDK.BmGame.RAEC_Attack_Sub_Chase ExChaser)
     {
         if (__fn_UnregisterChaser?.IsValid != true) __fn_UnregisterChaser = this.FindFunction("UnregisterChaser", true);
@@ -178,9 +149,6 @@ public partial class RChasePoint : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_RegisterChaser;
-    /// <summary>
-    /// Function: RegisterChaser
-    /// </summary>
     public unsafe virtual void RegisterChaser(BmSDK.BmGame.RAEC_Attack_Sub_Chase NewChaser)
     {
         if (__fn_RegisterChaser?.IsValid != true) __fn_RegisterChaser = this.FindFunction("RegisterChaser", true);
@@ -192,9 +160,6 @@ public partial class RChasePoint : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_BranchContainsLocation;
-    /// <summary>
-    /// Function: BranchContainsLocation
-    /// </summary>
     public unsafe virtual bool BranchContainsLocation(System.Numerics.Vector3 TestLocation)
     {
         if (__fn_BranchContainsLocation?.IsValid != true) __fn_BranchContainsLocation = this.FindFunction("BranchContainsLocation", true);
@@ -213,9 +178,6 @@ public partial class RChasePoint : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetIntersectionWithHandlePath;
-    /// <summary>
-    /// Function: GetIntersectionWithHandlePath
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RChasePoint GetIntersectionWithHandlePath(BmSDK.BmGame.RNavigationHandle TestHandle)
     {
         if (__fn_GetIntersectionWithHandlePath?.IsValid != true) __fn_GetIntersectionWithHandlePath = this.FindFunction("GetIntersectionWithHandlePath", true);
@@ -233,24 +195,15 @@ public partial class RChasePoint : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RChasePoint>(paramsPtr + 4);
     }
 
-    /// <summary>
-    /// Struct: FVertRef
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FVertRef
     {
-        /// <summary>
-        /// ObjectProperty: VertPylon
-        /// </summary>
         public unsafe BmSDK.Engine.Pylon VertPylon
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Pylon>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// IntProperty: VertID
-        /// </summary>
         public unsafe int VertID
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 4); }; }
@@ -258,159 +211,105 @@ public partial class RChasePoint : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// StructProperty: Location
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 Location
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 44);
 
-    /// <summary>
-    /// ObjectProperty: Pylon
-    /// </summary>
     public unsafe BmSDK.Engine.Pylon Pylon
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Pylon>(Ptr + 56); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 56); }
     }
 
-    /// <summary>
-    /// IntProperty: Vert1
-    /// </summary>
     public unsafe int Vert1
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 60); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 60); }
     }
 
-    /// <summary>
-    /// IntProperty: Vert2
-    /// </summary>
     public unsafe int Vert2
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 64); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 64); }
     }
 
-    /// <summary>
-    /// IntProperty: PrevPoly
-    /// </summary>
     public unsafe int PrevPoly
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 68); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 68); }
     }
 
-    /// <summary>
-    /// IntProperty: NextPoly
-    /// </summary>
     public unsafe int NextPoly
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 72); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 72); }
     }
 
-    /// <summary>
-    /// ArrayProperty: VisibleVerts
-    /// </summary>
     public unsafe BmSDK.TArray<int> VisibleVerts
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 76); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 76); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDeadEnd
-    /// </summary>
     public unsafe bool bDeadEnd
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 88) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 88); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 88); }
     }
 
-    /// <summary>
-    /// BoolProperty: bBeenChecked
-    /// </summary>
     public unsafe bool bBeenChecked
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 88) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 88); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 88); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIsVisibleFromRoot
-    /// </summary>
     public unsafe bool bIsVisibleFromRoot
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 88) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 88); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 88); }
     }
 
-    /// <summary>
-    /// ByteProperty: NumBranches
-    /// </summary>
     public unsafe byte NumBranches
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 92); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 92); }
     }
 
-    /// <summary>
-    /// ByteProperty: NumAssigned
-    /// </summary>
     public unsafe byte NumAssigned
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 93); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 93); }
     }
 
-    /// <summary>
-    /// ByteProperty: AbstractChasers
-    /// </summary>
     public unsafe byte AbstractChasers
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 94); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 94); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ParentPoint
-    /// </summary>
     public unsafe BmSDK.BmGame.RChasePoint ParentPoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RChasePoint>(Ptr + 96); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 96); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ChildPoints
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RChasePoint> ChildPoints
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RChasePoint>>(Ptr + 100); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 100); }
     }
 
-    /// <summary>
-    /// FloatProperty: DistFromSearchStart
-    /// </summary>
     public unsafe float DistFromSearchStart
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 112); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 112); }
     }
 
-    /// <summary>
-    /// ArrayProperty: AssignedChaser
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RAEC_Attack_Sub_Chase> AssignedChaser
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RAEC_Attack_Sub_Chase>>(Ptr + 116); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 116); }
     }
 
-    /// <summary>
-    /// IntProperty: DebugID
-    /// </summary>
     public unsafe int DebugID
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 128); }

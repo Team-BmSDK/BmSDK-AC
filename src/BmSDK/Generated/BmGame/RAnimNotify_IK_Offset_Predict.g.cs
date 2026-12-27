@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAnimNotify_IK_Offset_Predict<br/>
-/// (size = 48)
-/// (flags = 134230162)
-/// </summary>
 public partial class RAnimNotify_IK_Offset_Predict : BmSDK.BmGame.RAnimNotify_IK, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

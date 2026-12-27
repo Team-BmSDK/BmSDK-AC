@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RGIChallenge<br/>
-/// (size = 1456)
-/// (flags = 142606518)
-/// </summary>
 public partial class RGIChallenge : BmSDK.BmGame.RGameInfo, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RGIChallenge : BmSDK.BmGame.RGameInfo, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ShowLobby;
-    /// <summary>
-    /// Function: ShowLobby
-    /// </summary>
     public unsafe override bool ShowLobby(BmSDK.BmGame.RPlayerController LobbyTarget)
     {
         if (__name_ShowLobby.Index == 0) __name_ShowLobby = new("ShowLobby");
@@ -93,9 +82,6 @@ public partial class RGIChallenge : BmSDK.BmGame.RGameInfo, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_Game_ExitToFrontend;
-    /// <summary>
-    /// Function: Game_ExitToFrontend
-    /// </summary>
     public unsafe override void Game_ExitToFrontend()
     {
         if (__name_Game_ExitToFrontend.Index == 0) __name_Game_ExitToFrontend = new("Game_ExitToFrontend");
@@ -106,9 +92,6 @@ public partial class RGIChallenge : BmSDK.BmGame.RGameInfo, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_Game_PauseExitToFrontend;
-    /// <summary>
-    /// Function: Game_PauseExitToFrontend
-    /// </summary>
     public unsafe override void Game_PauseExitToFrontend()
     {
         if (__name_Game_PauseExitToFrontend.Index == 0) __name_Game_PauseExitToFrontend = new("Game_PauseExitToFrontend");
@@ -119,9 +102,6 @@ public partial class RGIChallenge : BmSDK.BmGame.RGameInfo, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_Game_Retry;
-    /// <summary>
-    /// Function: Game_Retry
-    /// </summary>
     public unsafe override void Game_Retry()
     {
         if (__name_Game_Retry.Index == 0) __name_Game_Retry = new("Game_Retry");
@@ -132,9 +112,6 @@ public partial class RGIChallenge : BmSDK.BmGame.RGameInfo, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_Game_Restart;
-    /// <summary>
-    /// Function: Game_Restart
-    /// </summary>
     public unsafe override void Game_Restart()
     {
         if (__name_Game_Restart.Index == 0) __name_Game_Restart = new("Game_Restart");
@@ -145,9 +122,6 @@ public partial class RGIChallenge : BmSDK.BmGame.RGameInfo, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_Game_ExitGame;
-    /// <summary>
-    /// Function: Game_ExitGame
-    /// </summary>
     public unsafe override void Game_ExitGame()
     {
         if (__name_Game_ExitGame.Index == 0) __name_Game_ExitGame = new("Game_ExitGame");
@@ -158,9 +132,6 @@ public partial class RGIChallenge : BmSDK.BmGame.RGameInfo, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_FlushStats;
-    /// <summary>
-    /// Function: FlushStats
-    /// </summary>
     public unsafe virtual void FlushStats()
     {
         if (__fn_FlushStats?.IsValid != true) __fn_FlushStats = this.FindFunction("FlushStats", true);
@@ -171,9 +142,6 @@ public partial class RGIChallenge : BmSDK.BmGame.RGameInfo, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_WriteOnlineStats;
-    /// <summary>
-    /// Function: WriteOnlineStats
-    /// </summary>
     public unsafe override void WriteOnlineStats()
     {
         if (__name_WriteOnlineStats.Index == 0) __name_WriteOnlineStats = new("WriteOnlineStats");
@@ -184,9 +152,6 @@ public partial class RGIChallenge : BmSDK.BmGame.RGameInfo, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PreBeginPlay;
-    /// <summary>
-    /// Function: PreBeginPlay
-    /// </summary>
     public unsafe override void PreBeginPlay()
     {
         if (__name_PreBeginPlay.Index == 0) __name_PreBeginPlay = new("PreBeginPlay");
@@ -197,9 +162,6 @@ public partial class RGIChallenge : BmSDK.BmGame.RGameInfo, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_GetChapterNumber;
-    /// <summary>
-    /// Function: GetChapterNumber
-    /// </summary>
     public unsafe override int GetChapterNumber()
     {
         if (__name_GetChapterNumber.Index == 0) __name_GetChapterNumber = new("GetChapterNumber");

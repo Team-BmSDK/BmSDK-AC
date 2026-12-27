@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RDisruptableItem<br/>
-/// (size = 568)
-/// (flags = 8388626)
-/// </summary>
 public partial class RDisruptableItem : BmSDK.BmGame.RDisruptableObjectBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RDisruptableItem : BmSDK.BmGame.RDisruptableObjectBase, BmS
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -92,9 +81,6 @@ public partial class RDisruptableItem : BmSDK.BmGame.RDisruptableObjectBase, BmS
     }
 
     private static BmSDK.Function __fn_Recharged;
-    /// <summary>
-    /// Function: Recharged
-    /// </summary>
     public unsafe virtual void Recharged()
     {
         if (__fn_Recharged?.IsValid != true) __fn_Recharged = this.FindFunction("Recharged", true);
@@ -105,9 +91,6 @@ public partial class RDisruptableItem : BmSDK.BmGame.RDisruptableObjectBase, BmS
     }
 
     private static BmSDK.FName __name_SuccessfullyDisrupted;
-    /// <summary>
-    /// Function: SuccessfullyDisrupted
-    /// </summary>
     public unsafe override void SuccessfullyDisrupted()
     {
         if (__name_SuccessfullyDisrupted.Index == 0) __name_SuccessfullyDisrupted = new("SuccessfullyDisrupted");
@@ -117,9 +100,6 @@ public partial class RDisruptableItem : BmSDK.BmGame.RDisruptableObjectBase, BmS
         return;
     }
 
-    /// <summary>
-    /// FloatProperty: RechargeTime
-    /// </summary>
     public unsafe float RechargeTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 564); }

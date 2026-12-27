@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ParticleModuleSubUVMovie<br/>
-/// (size = 120)
-/// (flags = 142610578)
-/// </summary>
 public partial class ParticleModuleSubUVMovie : BmSDK.Engine.ParticleModuleSubUV, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,8 @@ public partial class ParticleModuleSubUVMovie : BmSDK.Engine.ParticleModuleSubUV
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// BoolProperty: bUseEmitterTime
+    /// If TRUE, use the emitter time to look up the frame rate.
+    /// <br/>If FALSE (default), use the particle relative time.
     /// </summary>
     public unsafe bool bUseEmitterTime
     {
@@ -88,13 +81,15 @@ public partial class ParticleModuleSubUVMovie : BmSDK.Engine.ParticleModuleSubUV
     }
 
     /// <summary>
-    /// StructProperty: FrameRate
+    /// The frame rate the SubUV images should be 'flipped' thru at.
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat FrameRate
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 88);
 
     /// <summary>
-    /// IntProperty: StartingFrame
+    /// The starting image index for the SubUV (1 = the first frame). Assumes order of Left-&gt;Right, Top-&gt;Bottom
+    /// <br/>If greater than the last frame, it will clamp to the last one.
+    /// <br/>If 0, then randomly selects a starting frame.
     /// </summary>
     public unsafe int StartingFrame
     {

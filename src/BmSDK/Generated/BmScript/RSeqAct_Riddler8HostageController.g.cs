@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSeqAct_Riddler8HostageController<br/>
-/// (size = 304)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_Riddler8HostageController : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_Riddler8HostageController : BmSDK.Engine.SeqAct_Lat
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RSeqAct_Riddler8HostageController : BmSDK.Engine.SeqAct_Lat
     }
 
     private static BmSDK.FName __name_Update;
-    /// <summary>
-    /// Function: Update
-    /// </summary>
     public unsafe override bool Update(float DeltaTime)
     {
         if (__name_Update.Index == 0) __name_Update = new("Update");
@@ -106,9 +92,6 @@ public partial class RSeqAct_Riddler8HostageController : BmSDK.Engine.SeqAct_Lat
     }
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -118,99 +101,66 @@ public partial class RSeqAct_Riddler8HostageController : BmSDK.Engine.SeqAct_Lat
         return;
     }
 
-    /// <summary>
-    /// FloatProperty: IdealDistFromChain
-    /// </summary>
     public unsafe float IdealDistFromChain
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 220); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 220); }
     }
 
-    /// <summary>
-    /// FloatProperty: SpeedPercIncPerUnit
-    /// </summary>
     public unsafe float SpeedPercIncPerUnit
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 224); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 224); }
     }
 
-    /// <summary>
-    /// FloatProperty: RopeMinDist
-    /// </summary>
     public unsafe float RopeMinDist
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 228); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 228); }
     }
 
-    /// <summary>
-    /// FloatProperty: RopeMaxDist
-    /// </summary>
     public unsafe float RopeMaxDist
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 232); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 232); }
     }
 
-    /// <summary>
-    /// ArrayProperty: Hostages
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RBMPawnAI> Hostages
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RBMPawnAI>>(Ptr + 236); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 236); }
     }
 
-    /// <summary>
-    /// ArrayProperty: CurrentDestination
-    /// </summary>
     public unsafe BmSDK.TArray<System.Numerics.Vector3> CurrentDestination
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<System.Numerics.Vector3>>(Ptr + 248); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 248); }
     }
 
-    /// <summary>
-    /// ArrayProperty: Chains
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.SkeletalMeshActor> Chains
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.SkeletalMeshActor>>(Ptr + 260); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 260); }
     }
 
-    /// <summary>
-    /// ArrayProperty: HangRope
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RRopeBaseSpawnable> HangRope
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RRopeBaseSpawnable>>(Ptr + 272); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 272); }
     }
 
-    /// <summary>
-    /// ObjectProperty: RopeMat
-    /// </summary>
     public unsafe BmSDK.Engine.Material RopeMat
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Material>(Ptr + 284); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 284); }
     }
 
-    /// <summary>
-    /// IntProperty: NumFramesForRopeUpdate
-    /// </summary>
     public unsafe int NumFramesForRopeUpdate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 288); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 288); }
     }
 
-    /// <summary>
-    /// StructProperty: ChainForwardDir
-    /// </summary>
     public unsafe ref BmSDK.Rotator ChainForwardDir
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 292);
 }

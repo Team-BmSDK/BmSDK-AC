@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: UISoundTheme<br/>
-/// (size = 56)
-/// (flags = 134217874)
-/// </summary>
 public partial class UISoundTheme : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,7 +72,7 @@ public partial class UISoundTheme : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ProcessSoundEvent;
     /// <summary>
-    /// Function: ProcessSoundEvent
+    /// Called when an event (focus change, click, etc) is fired from the UI
     /// </summary>
     public unsafe virtual void ProcessSoundEvent(BmSDK.FName SoundEventName, BmSDK.Engine.PlayerController SoundOwner = default)
     {
@@ -94,7 +86,7 @@ public partial class UISoundTheme : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: SoundEventBindings
+    /// List of the event bindings for this sound theme. Usually, these will be specified by a designer in an archetype in the editor, or in the defaultproperties
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.UISoundTheme.FSoundEventMapping> SoundEventBindings
     {
@@ -103,13 +95,13 @@ public partial class UISoundTheme : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FSoundEventMapping
+    /// Maps an event name to a sound. When an event comes in to the UISceneTheme, if it can be found in the bindings array, then the corresponding SoundCue will be played
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FSoundEventMapping
     {
         /// <summary>
-        /// NameProperty: SoundEventName
+        /// Name of the event that corresponds to the sound cue below.
         /// </summary>
         public unsafe BmSDK.FName SoundEventName
         {
@@ -118,7 +110,7 @@ public partial class UISoundTheme : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ObjectProperty: SoundToPlay
+        /// Sound cue to play when the the above event is received.
         /// </summary>
         public unsafe BmSDK.Engine.SoundCue SoundToPlay
         {

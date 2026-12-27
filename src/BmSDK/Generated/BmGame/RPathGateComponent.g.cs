@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RPathGateComponent<br/>
-/// (size = 84)
-/// (flags = 134217874)
-/// </summary>
 public partial class RPathGateComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPathGateComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_OpenGate;
-    /// <summary>
-    /// Function: OpenGate
-    /// </summary>
     public unsafe virtual void OpenGate()
     {
         if (__fn_OpenGate?.IsValid != true) __fn_OpenGate = this.FindFunction("OpenGate", true);
@@ -99,9 +88,6 @@ public partial class RPathGateComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_CloseGate;
-    /// <summary>
-    /// Function: CloseGate
-    /// </summary>
     public unsafe virtual void CloseGate()
     {
         if (__fn_CloseGate?.IsValid != true) __fn_CloseGate = this.FindFunction("CloseGate", true);
@@ -118,33 +104,21 @@ public partial class RPathGateComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         return;
     }
 
-    /// <summary>
-    /// ArrayProperty: ReachSpecRefs
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RPathGateComponent.FReachSpecRef> ReachSpecRefs
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RPathGateComponent.FReachSpecRef>>(Ptr + 72); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 72); }
     }
 
-    /// <summary>
-    /// Struct: FReachSpecRef
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FReachSpecRef
     {
-        /// <summary>
-        /// StructProperty: Start
-        /// </summary>
         public unsafe BmSDK.Engine.Actor.FActorReference Start
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor.FActorReference>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: End
-        /// </summary>
         public unsafe BmSDK.Engine.Actor.FActorReference End
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor.FActorReference>(Ptr + 8); }; }

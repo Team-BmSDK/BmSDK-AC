@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: InterpTrackVisibility<br/>
-/// (size = 128)
-/// (flags = 134226066)
-/// </summary>
 public partial class InterpTrackVisibility : BmSDK.Engine.InterpTrack, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class InterpTrackVisibility : BmSDK.Engine.InterpTrack, BmSDK.IGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ArrayProperty: VisibilityTrack
+    /// Array of events to fire off.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.InterpTrackVisibility.FVisibilityTrackKey> VisibilityTrack
     {
@@ -88,7 +80,7 @@ public partial class InterpTrackVisibility : BmSDK.Engine.InterpTrack, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bFireEventsWhenForwards
+    /// If events should be fired when passed playing the sequence forwards.
     /// </summary>
     public unsafe bool bFireEventsWhenForwards
     {
@@ -97,7 +89,7 @@ public partial class InterpTrackVisibility : BmSDK.Engine.InterpTrack, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bFireEventsWhenBackwards
+    /// If events should be fired when passed playing the sequence backwards.
     /// </summary>
     public unsafe bool bFireEventsWhenBackwards
     {
@@ -106,7 +98,7 @@ public partial class InterpTrackVisibility : BmSDK.Engine.InterpTrack, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bFireEventsWhenJumpingForwards
+    /// If true, events on this track are fired even when jumping forwads through a sequence - for example, skipping a cinematic.
     /// </summary>
     public unsafe bool bFireEventsWhenJumpingForwards
     {
@@ -115,23 +107,17 @@ public partial class InterpTrackVisibility : BmSDK.Engine.InterpTrack, BmSDK.IGa
     }
 
     /// <summary>
-    /// Struct: FVisibilityTrackKey
+    /// Information for one toggle in the track.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FVisibilityTrackKey
     {
-        /// <summary>
-        /// FloatProperty: Time
-        /// </summary>
         public unsafe float Time
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: Action
-        /// </summary>
         public unsafe BmSDK.Engine.InterpTrackVisibility.EVisibilityTrackAction Action
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.InterpTrackVisibility.EVisibilityTrackAction>(Ptr + 4); }; }
@@ -139,7 +125,7 @@ public partial class InterpTrackVisibility : BmSDK.Engine.InterpTrack, BmSDK.IGa
         }
 
         /// <summary>
-        /// ByteProperty: ActiveCondition
+        /// Condition that must be satisfied for this key event to fire
         /// </summary>
         public unsafe BmSDK.Engine.InterpTrackVisibility.EVisibilityTrackCondition ActiveCondition
         {
@@ -149,23 +135,41 @@ public partial class InterpTrackVisibility : BmSDK.Engine.InterpTrack, BmSDK.IGa
     }
 
     /// <summary>
-    /// Enum: EVisibilityTrackCondition
+    /// Required condition for firing this event
     /// </summary>
     public enum EVisibilityTrackCondition : byte
     {
+        /// <summary>
+        /// Always play this event
+        /// </summary>
         EVTC_Always = 0,
+        /// <summary>
+        /// Only play this event when extreme content (gore) is enabled
+        /// </summary>
         EVTC_GoreEnabled = 1,
+        /// <summary>
+        /// Only play this event when extreme content (gore) is disabled
+        /// </summary>
         EVTC_GoreDisabled = 2,
         EVTC_MAX = 3,
     }
 
     /// <summary>
-    /// Enum: EVisibilityTrackAction
+    /// Visibility track actions
     /// </summary>
     public enum EVisibilityTrackAction : byte
     {
+        /// <summary>
+        /// Hides the object
+        /// </summary>
         EVTA_Hide = 0,
+        /// <summary>
+        /// Shows the object
+        /// </summary>
         EVTA_Show = 1,
+        /// <summary>
+        /// Toggles visibility of the object
+        /// </summary>
         EVTA_Toggle = 2,
         EVTA_MAX = 3,
     }
