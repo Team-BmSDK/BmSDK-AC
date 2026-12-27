@@ -23,7 +23,8 @@ internal static class Loader
         null;
     private static GameFunctions.AddObjectDelegate? _AddObjectDelegateDetourBase = null;
     private static GameFunctions.ConditionalPostLoadDelegate? _ConditionalPostLoadDetourBase = null;
-    private static GameFunctions.ConditionalDestroyDelegate? _ConditionalDestroyDetourBase = null;
+    private static GameFunctions.ConditionalBeginDestroyDelegate? _ConditionalBeginDestroyDetourBase =
+        null;
 
     /// <summary>
     /// Main .NET entry point, called from BmSDK.Host.
@@ -76,10 +77,10 @@ internal static class Loader
                 ConditionalPostLoadDetour
             );
 
-        _ConditionalDestroyDetourBase =
-            DetourUtil.NewDetour<GameFunctions.ConditionalDestroyDelegate>(
-                GameDefine.Current.ConditionalDestroy,
-                ConditionalDestroyDetour
+        _ConditionalBeginDestroyDetourBase =
+            DetourUtil.NewDetour<GameFunctions.ConditionalBeginDestroyDelegate>(
+                GameDefine.Current.ConditionalBeginDestroy,
+                ConditionalBeginDestroyDetour
             );
     }
 
@@ -102,6 +103,14 @@ internal static class Loader
             FFrame* stackPtr = (FFrame*)Stack.ToPointer();
             var selfObj = MarshalUtil.ToManaged<GameObject>(&selfPtr);
             var funcObj = MarshalUtil.ToManaged<Function>(&stackPtr->Node);
+
+            // Objects that are being destroyed have no wrapper, so they can't be redirected
+            if (selfObj is null || funcObj is null)
+            {
+                _ProcessInternalDetourBase!.Invoke(self, Stack, Result);
+                return;
+            }
+
             var funcName = funcObj.GetPathName();
 
             // Notify scripts of game init
@@ -216,7 +225,7 @@ internal static class Loader
 
         RunGuarded(() =>
         {
-            var obj = MarshalUtil.GetOrCreateWrapper(self);
+            var obj = Guard.NotNull(MarshalUtil.GetOrCreateWrapper(self));
 
             // Auto-attach script components to non-serialized objs
             if (!obj.IsClassDefaultObject && ScriptComponentManager.HasAutoAttachTypes())
@@ -236,6 +245,11 @@ internal static class Loader
         RunGuarded(() =>
         {
             var obj = MarshalUtil.GetOrCreateWrapper(self);
+            if (obj is null)
+            {
+                return;
+            }
+
             if (obj is Function func)
             {
                 RedirectManager.TryConfigureFunction(func);
@@ -253,14 +267,14 @@ internal static class Loader
         });
     }
 
-    // Detour for UObject::ConditionalDestroy()
-    private static void ConditionalDestroyDetour(IntPtr self)
+    // Detour for UObject::ConditionalBeginDestroy()
+    private static int ConditionalBeginDestroyDetour(IntPtr self)
     {
-        // Destroy this object's managed instance
+        // Destroy this object's managed instance before the engine starts tearing it down
         RunGuarded(() => MarshalUtil.DestroyManagedWrapper(self));
 
         // Call base impl
-        _ConditionalDestroyDetourBase!.Invoke(self);
+        return _ConditionalBeginDestroyDetourBase!.Invoke(self);
     }
 
     private static void RunGuarded(Action action)

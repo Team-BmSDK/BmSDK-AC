@@ -14,13 +14,14 @@ public partial class GameObject
     {
         RF_ClassDefaultObject = 0x80,
         RF_RootSet = 0x400,
+        RF_BeginDestroyed = 0x800,
         RF_NeedPostLoad = 0x4000000,
     }
 
     public IntPtr Ptr { get; internal set; } = IntPtr.Zero;
 
     /// <summary>
-    /// Returns true if this object is "alive", false if it has been destroyed or garbage collected on the UE3 side.
+    /// Returns true if this object is "alive", false once the engine has started to destroy or garbage collect it.
     /// If false, this object is unsafe to access or call any methods on.
     /// </summary>
     public bool IsValid => Ptr != IntPtr.Zero;

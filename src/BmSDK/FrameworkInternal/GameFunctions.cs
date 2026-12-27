@@ -65,9 +65,9 @@ internal static class GameFunctions
     [UnmanagedFunctionPointer(CallingConvention.ThisCall)]
     public delegate void AddObjectDelegate(IntPtr self, int InIndex);
 
-    // UObject::~UObject()
+    // UObject::ConditionalBeginDestroy()
     [UnmanagedFunctionPointer(CallingConvention.ThisCall)]
-    public delegate void ConditionalDestroyDelegate(IntPtr self);
+    public delegate int ConditionalBeginDestroyDelegate(IntPtr self);
 
     // UObject::FindFunction()
     [UnmanagedFunctionPointer(CallingConvention.ThisCall)]
@@ -131,7 +131,7 @@ internal static class GameFunctions
     private static ProcessInternalDelegate? _ProcessInternal = null;
     private static CallFunctionDelegate? _CallFunction = null;
     private static AddObjectDelegate? _AddObject = null;
-    private static ConditionalDestroyDelegate? _ConditionalDestroy = null;
+    private static ConditionalBeginDestroyDelegate? _ConditionalBeginDestroy = null;
     private static FindFunctionDelegate? _FindFunction = null;
     private static GetDefaultObjectDelegate? _GetDefaultObject = null;
     private static SpawnActorDelegate? _SpawnActor = null;
@@ -182,10 +182,11 @@ internal static class GameFunctions
             MemUtil.GetIntPointer(GameDefine.Current.AddObject)
         );
 
-    public static ConditionalDestroyDelegate ConditionalDestroy =>
-        _ConditionalDestroy ??= Marshal.GetDelegateForFunctionPointer<ConditionalDestroyDelegate>(
-            MemUtil.GetIntPointer(GameDefine.Current.ConditionalDestroy)
-        );
+    public static ConditionalBeginDestroyDelegate ConditionalBeginDestroy =>
+        _ConditionalBeginDestroy ??=
+            Marshal.GetDelegateForFunctionPointer<ConditionalBeginDestroyDelegate>(
+                MemUtil.GetIntPointer(GameDefine.Current.ConditionalBeginDestroy)
+            );
 
     public static FindFunctionDelegate FindFunction =>
         _FindFunction ??= Marshal.GetDelegateForFunctionPointer<FindFunctionDelegate>(
