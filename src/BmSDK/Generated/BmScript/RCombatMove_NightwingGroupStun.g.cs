@@ -209,9 +209,9 @@ public partial class RCombatMove_NightwingGroupStun : BmSDK.BmGame.RCombatMove_P
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TimeScale, paramsPtr + 36);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(isLeftList, paramsPtr + 40);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        Targets = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RPawn>>(paramsPtr + 0);
-        Times = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<float>>(paramsPtr + 12);
-        locations = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<System.Numerics.Vector3>>(paramsPtr + 24);
+        Targets = BmSDK.TArray<BmSDK.BmGame.RPawn>.TakeResult(paramsPtr + 0);
+        Times = BmSDK.TArray<float>.TakeResult(paramsPtr + 12);
+        locations = BmSDK.TArray<System.Numerics.Vector3>.TakeResult(paramsPtr + 24);
         return;
     }
 
@@ -222,9 +222,9 @@ public partial class RCombatMove_NightwingGroupStun : BmSDK.BmGame.RCombatMove_P
         var funcManaged = __fn_SortTargetsOnTime;
         byte* paramsPtr = stackalloc byte[64];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        Targets = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RPawn>>(paramsPtr + 0);
-        Times = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<float>>(paramsPtr + 12);
-        locations = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<System.Numerics.Vector3>>(paramsPtr + 24);
+        Targets = BmSDK.TArray<BmSDK.BmGame.RPawn>.TakeResult(paramsPtr + 0);
+        Times = BmSDK.TArray<float>.TakeResult(paramsPtr + 12);
+        locations = BmSDK.TArray<System.Numerics.Vector3>.TakeResult(paramsPtr + 24);
         return;
     }
 

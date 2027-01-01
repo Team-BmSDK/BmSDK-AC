@@ -146,7 +146,7 @@ public partial class FracturedBaseComponent : BmSDK.Engine.StaticMeshComponent, 
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         funcManaged.iNative = oldNative;
         funcManaged.FunctionFlags = oldFlags;
-        return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<byte>>(paramsPtr + 0);
+        return BmSDK.TArray<byte>.TakeResult(paramsPtr + 0);
     }
 
     private static BmSDK.FName __name_SetStaticMesh;

@@ -561,7 +561,7 @@ public partial class RBMRoomAIState : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         var funcManaged = __fn_GetBestDestroyGeneratorPointsFromAPS;
         byte* paramsPtr = stackalloc byte[40];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        BestPoints = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<System.Numerics.Vector3>>(paramsPtr + 0);
+        BestPoints = BmSDK.TArray<System.Numerics.Vector3>.TakeResult(paramsPtr + 0);
         return;
     }
 
@@ -604,7 +604,7 @@ public partial class RBMRoomAIState : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         var funcManaged = __fn_GetBestDestroyVantagePointsFromAPS;
         byte* paramsPtr = stackalloc byte[40];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        BestPoints = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<System.Numerics.Vector3>>(paramsPtr + 0);
+        BestPoints = BmSDK.TArray<System.Numerics.Vector3>.TakeResult(paramsPtr + 0);
         return;
     }
 

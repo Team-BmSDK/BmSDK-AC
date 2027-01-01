@@ -116,7 +116,7 @@ public partial class DataStoreClient : BmSDK.Engine.UIRoot, BmSDK.IGameObject
         var funcManaged = __fn_GetPlayerDataStoreClasses;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        out_DataStoreClasses = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Class>>(paramsPtr + 0);
+        out_DataStoreClasses = BmSDK.TArray<BmSDK.Class>.TakeResult(paramsPtr + 0);
         return;
     }
 

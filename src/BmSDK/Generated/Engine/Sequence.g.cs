@@ -105,7 +105,7 @@ public partial class Sequence : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         funcManaged.iNative = oldNative;
         funcManaged.FunctionFlags = oldFlags;
-        OutputObjects = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.SequenceObject>>(paramsPtr + 8);
+        OutputObjects = BmSDK.TArray<BmSDK.Engine.SequenceObject>.TakeResult(paramsPtr + 8);
         return;
     }
 

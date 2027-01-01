@@ -77,7 +77,7 @@ public partial class RPredatorVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
         var funcManaged = __fn_GetPylons;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.Pylon>>(paramsPtr + 0);
+        return BmSDK.TArray<BmSDK.Engine.Pylon>.TakeResult(paramsPtr + 0);
     }
 
     private static BmSDK.FName __name_UnTouch;

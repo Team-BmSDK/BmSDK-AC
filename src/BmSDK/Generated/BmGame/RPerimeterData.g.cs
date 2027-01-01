@@ -100,7 +100,7 @@ public partial class RPerimeterData : BmSDK.GameObject, BmSDK.IGameObject
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(StandPointIndex, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<System.Numerics.Vector3>>(paramsPtr + 4);
+        return BmSDK.TArray<System.Numerics.Vector3>.TakeResult(paramsPtr + 4);
     }
 
     private static BmSDK.Function __fn_GetWatcherAtIndex;

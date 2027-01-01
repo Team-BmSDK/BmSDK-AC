@@ -325,7 +325,7 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
         BmSDK.Framework.MarshalUtil.ToUnmanaged(EndTrace, paramsPtr + 12);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Extent, paramsPtr + 36);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        ImpactList = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.Actor.FImpactInfo>>(paramsPtr + 24);
+        ImpactList = BmSDK.TArray<BmSDK.Engine.Actor.FImpactInfo>.TakeResult(paramsPtr + 24);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor.FImpactInfo>(paramsPtr + 48);
     }
 
@@ -1004,7 +1004,7 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
         var funcManaged = __fn_GetWeaponDebug;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        DebugInfo = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(paramsPtr + 0);
+        DebugInfo = BmSDK.TArray<BmSDK.FString>.TakeResult(paramsPtr + 0);
         return;
     }
 

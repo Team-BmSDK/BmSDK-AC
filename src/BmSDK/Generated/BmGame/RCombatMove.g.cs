@@ -208,7 +208,7 @@ public partial class RCombatMove : BmSDK.Engine.Actor, BmSDK.IGameObject
         var funcManaged = this.FindFunction(__name_GetTeleportPawnList, false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RPawnCombat>>(paramsPtr + 0);
+        return BmSDK.TArray<BmSDK.BmGame.RPawnCombat>.TakeResult(paramsPtr + 0);
     }
 
     private static BmSDK.FName __name_DrawHUD;
@@ -260,7 +260,7 @@ public partial class RCombatMove : BmSDK.Engine.Actor, BmSDK.IGameObject
         var funcManaged = this.FindFunction(__name_GetThoughts, false);
         byte* paramsPtr = stackalloc byte[44];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        ThoughtList = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.Actor.FThought>>(paramsPtr + 0);
+        ThoughtList = BmSDK.TArray<BmSDK.Engine.Actor.FThought>.TakeResult(paramsPtr + 0);
         return;
     }
 

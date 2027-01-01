@@ -87,8 +87,8 @@ public partial class RSeqAct_FlashTextureMovieControl : BmSDK.Engine.SequenceAct
         var funcManaged = __fn_FetchAudioSource;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        pos = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<float>>(paramsPtr + 0);
-        Rot = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<float>>(paramsPtr + 12);
+        pos = BmSDK.TArray<float>.TakeResult(paramsPtr + 0);
+        Rot = BmSDK.TArray<float>.TakeResult(paramsPtr + 12);
         return;
     }
 

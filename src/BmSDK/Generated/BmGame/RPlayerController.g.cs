@@ -1817,8 +1817,8 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         funcManaged.iNative = oldNative;
         funcManaged.FunctionFlags = oldFlags;
-        LeftStrings = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(paramsPtr + 12);
-        RightStrings = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(paramsPtr + 24);
+        LeftStrings = BmSDK.TArray<BmSDK.FString>.TakeResult(paramsPtr + 12);
+        RightStrings = BmSDK.TArray<BmSDK.FString>.TakeResult(paramsPtr + 24);
         return;
     }
 
@@ -1837,9 +1837,9 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         funcManaged.iNative = oldNative;
         funcManaged.FunctionFlags = oldFlags;
-        OutCredits = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(paramsPtr + 0);
-        Refs = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(paramsPtr + 24);
-        RefIndex = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(paramsPtr + 36);
+        OutCredits = BmSDK.TArray<BmSDK.FString>.TakeResult(paramsPtr + 0);
+        Refs = BmSDK.TArray<BmSDK.FString>.TakeResult(paramsPtr + 24);
+        RefIndex = BmSDK.TArray<int>.TakeResult(paramsPtr + 36);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 48);
     }
 
@@ -1857,7 +1857,7 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         funcManaged.iNative = oldNative;
         funcManaged.FunctionFlags = oldFlags;
-        FlagNames = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(paramsPtr + 0);
+        FlagNames = BmSDK.TArray<BmSDK.FString>.TakeResult(paramsPtr + 0);
         return;
     }
 
@@ -1933,7 +1933,7 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         byte* paramsPtr = stackalloc byte[128];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bOutputDebug, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(paramsPtr + 4);
+        return BmSDK.TArray<BmSDK.FString>.TakeResult(paramsPtr + 4);
     }
 
     private static BmSDK.Function __fn_CountIntsMatching;
@@ -2906,7 +2906,7 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MedalTotal, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         MedalTotal = BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
-        MedalCounts = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(paramsPtr + 4);
+        MedalCounts = BmSDK.TArray<int>.TakeResult(paramsPtr + 4);
         return;
     }
 
@@ -2946,7 +2946,7 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         var funcManaged = __fn_GetMedalsTotals;
         byte* paramsPtr = stackalloc byte[60];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        MedalData = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RChallengeManager.FCountsByCharacter>>(paramsPtr + 0);
+        MedalData = BmSDK.TArray<BmSDK.BmGame.RChallengeManager.FCountsByCharacter>.TakeResult(paramsPtr + 0);
         return;
     }
 

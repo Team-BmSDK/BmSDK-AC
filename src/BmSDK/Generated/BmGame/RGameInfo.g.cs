@@ -132,7 +132,7 @@ public partial class RGameInfo : BmSDK.BmGame.RGameInfoBase, BmSDK.IGameObject
         BmSDK.Framework.MarshalUtil.ToUnmanaged(atZ, paramsPtr + 20);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MaxWanted, paramsPtr + 24);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RGameInfo.FIndexDistItem>>(paramsPtr + 28);
+        return BmSDK.TArray<BmSDK.BmGame.RGameInfo.FIndexDistItem>.TakeResult(paramsPtr + 28);
     }
 
     private static BmSDK.Function __fn_RiddlerIcons_GetIndexListForNearestToLoc;
@@ -148,7 +148,7 @@ public partial class RGameInfo : BmSDK.BmGame.RGameInfoBase, BmSDK.IGameObject
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MaxWanted, paramsPtr + 24);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bHiddenOnly, paramsPtr + 28);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RGameInfo.FIndexDistItem>>(paramsPtr + 32);
+        return BmSDK.TArray<BmSDK.BmGame.RGameInfo.FIndexDistItem>.TakeResult(paramsPtr + 32);
     }
 
     private static BmSDK.Function __fn_SortByIndexDist;

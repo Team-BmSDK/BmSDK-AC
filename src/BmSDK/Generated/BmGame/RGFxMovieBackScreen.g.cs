@@ -369,7 +369,7 @@ public partial class RGFxMovieBackScreen : BmSDK.BmGame.RGFxMovie, BmSDK.IGameOb
         var funcManaged = __fn_PrepBatmanChallengeRequirements;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        AreNotPossible = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(paramsPtr + 0);
+        AreNotPossible = BmSDK.TArray<int>.TakeResult(paramsPtr + 0);
         return;
     }
 
@@ -591,8 +591,8 @@ public partial class RGFxMovieBackScreen : BmSDK.BmGame.RGFxMovie, BmSDK.IGameOb
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PData, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PShared, paramsPtr + 4);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        CharList = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(paramsPtr + 8);
-        BioUnlockedList = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(paramsPtr + 20);
+        CharList = BmSDK.TArray<BmSDK.FString>.TakeResult(paramsPtr + 8);
+        BioUnlockedList = BmSDK.TArray<int>.TakeResult(paramsPtr + 20);
         return;
     }
 
@@ -827,7 +827,7 @@ public partial class RGFxMovieBackScreen : BmSDK.BmGame.RGFxMovie, BmSDK.IGameOb
         var funcManaged = __fn_GetBioCharacterList;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        CharList = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(paramsPtr + 0);
+        CharList = BmSDK.TArray<BmSDK.FString>.TakeResult(paramsPtr + 0);
         return;
     }
 
