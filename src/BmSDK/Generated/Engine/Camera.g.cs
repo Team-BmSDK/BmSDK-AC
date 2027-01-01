@@ -300,6 +300,10 @@ public partial class Camera : BmSDK.Engine.Actor, BmSDK.IGameObject
         var funcManaged = this.FindFunction(__name_DisplayDebug, false);
         byte* paramsPtr = stackalloc byte[40];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HUD, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out out_YL);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(out_YL, paramsPtr + 4);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out out_YPos);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(out_YPos, paramsPtr + 8);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         out_YL = BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 4);
         out_YPos = BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 8);
@@ -316,6 +320,10 @@ public partial class Camera : BmSDK.Engine.Actor, BmSDK.IGameObject
         var funcManaged = this.FindFunction(__name_ProcessViewRotation, false);
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out OutViewRotation);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(OutViewRotation, paramsPtr + 4);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out OutDeltaRot);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(OutDeltaRot, paramsPtr + 16);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         OutViewRotation = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Rotator>(paramsPtr + 4);
         OutDeltaRot = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Rotator>(paramsPtr + 16);
@@ -359,6 +367,8 @@ public partial class Camera : BmSDK.Engine.Actor, BmSDK.IGameObject
         if (__name_UpdateViewTarget.Index == 0) __name_UpdateViewTarget = new("UpdateViewTarget");
         var funcManaged = this.FindFunction(__name_UpdateViewTarget, false);
         byte* paramsPtr = stackalloc byte[152];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out OutVT);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(OutVT, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 44);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         OutVT = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Camera.FTViewTarget>(paramsPtr + 0);
@@ -374,6 +384,8 @@ public partial class Camera : BmSDK.Engine.Actor, BmSDK.IGameObject
         if (__fn_CheckViewTarget?.IsValid != true) __fn_CheckViewTarget = this.FindFunction("CheckViewTarget", true);
         var funcManaged = __fn_CheckViewTarget;
         byte* paramsPtr = stackalloc byte[44];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out VT);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(VT, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
         funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
@@ -395,8 +407,9 @@ public partial class Camera : BmSDK.Engine.Actor, BmSDK.IGameObject
         if (__name_FillCameraCache.Index == 0) __name_FillCameraCache = new("FillCameraCache");
         var funcManaged = this.FindFunction(__name_FillCameraCache, false);
         byte* paramsPtr = stackalloc byte[28];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out NewPOV);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(NewPOV, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        NewPOV = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FTPOV>(paramsPtr + 0);
         return;
     }
 
@@ -418,10 +431,12 @@ public partial class Camera : BmSDK.Engine.Actor, BmSDK.IGameObject
         if (__name_BlendViewTargets.Index == 0) __name_BlendViewTargets = new("BlendViewTargets");
         var funcManaged = this.FindFunction(__name_BlendViewTargets, false);
         byte* paramsPtr = stackalloc byte[148];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out A);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(A, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out B);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(B, paramsPtr + 44);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Alpha, paramsPtr + 88);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        A = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Camera.FTViewTarget>(paramsPtr + 0);
-        B = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Camera.FTViewTarget>(paramsPtr + 44);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FTPOV>(paramsPtr + 92);
     }
 
@@ -471,6 +486,10 @@ public partial class Camera : BmSDK.Engine.Actor, BmSDK.IGameObject
         if (__fn_GetCameraViewPoint?.IsValid != true) __fn_GetCameraViewPoint = this.FindFunction("GetCameraViewPoint", true);
         var funcManaged = __fn_GetCameraViewPoint;
         byte* paramsPtr = stackalloc byte[24];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out OutCamLoc);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(OutCamLoc, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out OutCamRot);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(OutCamRot, paramsPtr + 12);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         OutCamLoc = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
         OutCamRot = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Rotator>(paramsPtr + 12);
@@ -538,6 +557,8 @@ public partial class Camera : BmSDK.Engine.Actor, BmSDK.IGameObject
         var funcManaged = this.FindFunction(__name_ApplyCameraModifiers, false);
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out OutPOV);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(OutPOV, paramsPtr + 4);
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
         funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;

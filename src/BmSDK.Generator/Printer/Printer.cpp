@@ -570,10 +570,17 @@ void Printer::PrintFunction(const FunctionInfo& func, const json& docs, bool isI
         {
             auto& param = func.Params[i];
 
-            // Don't marshal in 'out' params
             if (param.IsOutParam)
             {
-                continue;
+                // Assigning to a string or array frees its old memory, which the mod may still use elsewhere.
+                if (param.OwnsMemory && !param.IsConstParam)
+                {
+                    continue;
+                }
+
+                // UnrealScript reads out params too, but C# only allows that once they're assigned.
+                Printer::Indent(out) << "System.Runtime.CompilerServices.Unsafe.SkipInit(out "
+                    << param.ManagedName << ");" << endl;
             }
 
             // Print
@@ -605,12 +612,12 @@ void Printer::PrintFunction(const FunctionInfo& func, const json& docs, bool isI
             Printer::Indent(out) << "funcManaged.FunctionFlags = oldFlags;" << endl;
         }
 
-        // Marshal/assign out params
+        // Marshal/assign out params. The callee can't change const ones, so the caller keeps its value.
         for (auto i = 0u; i < func.Params.size(); i++)
         {
             auto& param = func.Params[i];
 
-            if (param.IsOutParam)
+            if (param.IsOutParam && !param.IsConstParam)
             {
                 Printer::Indent(out)
                     << param.ManagedName << " = BmSDK.Framework.MarshalUtil.ToManaged<"

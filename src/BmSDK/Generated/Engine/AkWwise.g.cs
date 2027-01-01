@@ -218,6 +218,8 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
         if (__fn_IsSoundHandleValid?.IsValid != true) __fn_IsSoundHandleValid = StaticClass().DefaultObject.FindFunction("IsSoundHandleValid", true);
         var funcManaged = __fn_IsSoundHandleValid;
         byte* paramsPtr = stackalloc byte[16];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out SoundHandleToTest);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(SoundHandleToTest, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
         funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
@@ -338,6 +340,8 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
         if (__fn_StopGlobalAudioEvent?.IsValid != true) __fn_StopGlobalAudioEvent = StaticClass().DefaultObject.FindFunction("StopGlobalAudioEvent", true);
         var funcManaged = __fn_StopGlobalAudioEvent;
         byte* paramsPtr = stackalloc byte[16];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out SoundHandle);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(SoundHandle, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(QuickStop, paramsPtr + 12);
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

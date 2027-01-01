@@ -113,6 +113,8 @@ public partial class RFreezeProjectileGrenade : BmSDK.BmScript.RFreezeProjectile
         byte* paramsPtr = stackalloc byte[72];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Origin, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Target, paramsPtr + 12);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out EstimatedTimeToTarget);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(EstimatedTimeToTarget, paramsPtr + 24);
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         EstimatedTimeToTarget = BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 24);
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 28);

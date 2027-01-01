@@ -105,6 +105,10 @@ public partial class REffectVolume : BmSDK.Engine.PhysicsVolume, BmSDK.IGameObje
         var funcManaged = __fn_GetSectionDivision;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Size, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out SectionCount);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(SectionCount, paramsPtr + 4);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out SectionSize);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(SectionSize, paramsPtr + 8);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         SectionCount = BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 4);
         SectionSize = BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 8);

@@ -148,6 +148,10 @@ public partial class RBM2Behaviour_IdleConfig : BmSDK.BmGame.RBMBehaviour_MoveTo
         if (__fn_GetDialogueLookFinalPosAndRot?.IsValid != true) __fn_GetDialogueLookFinalPosAndRot = this.FindFunction("GetDialogueLookFinalPosAndRot", true);
         var funcManaged = __fn_GetDialogueLookFinalPosAndRot;
         byte* paramsPtr = stackalloc byte[44];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out OutLoc);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(OutLoc, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out OutRot);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(OutRot, paramsPtr + 12);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         OutLoc = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
         OutRot = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Rotator>(paramsPtr + 12);

@@ -76,6 +76,8 @@ public partial class RCombatMove_BatmanThrownObjectCounterClayface : BmSDK.BmGam
         if (__fn_FindFire?.IsValid != true) __fn_FindFire = this.FindFunction("FindFire", true);
         var funcManaged = __fn_FindFire;
         byte* paramsPtr = stackalloc byte[56];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out TestThrowDir);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(TestThrowDir, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         TestThrowDir = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
         return;

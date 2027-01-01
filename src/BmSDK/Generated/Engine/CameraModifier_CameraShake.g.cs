@@ -146,8 +146,9 @@ public partial class CameraModifier_CameraShake : BmSDK.Engine.CameraModifier, B
         if (__fn_InitializeOffset?.IsValid != true) __fn_InitializeOffset = StaticClass().DefaultObject.FindFunction("InitializeOffset", true);
         var funcManaged = __fn_InitializeOffset;
         byte* paramsPtr = stackalloc byte[16];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out Param);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(Param, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        Param = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.CameraShake.FFOscillator>(paramsPtr + 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 12);
     }
 

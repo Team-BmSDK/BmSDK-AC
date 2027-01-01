@@ -76,6 +76,8 @@ public partial class RProjectile_Grenade : BmSDK.BmGame.RProjectile_GrenadeBase,
         if (__fn_GetBounceLandLoc?.IsValid != true) __fn_GetBounceLandLoc = this.FindFunction("GetBounceLandLoc", true);
         var funcManaged = __fn_GetBounceLandLoc;
         byte* paramsPtr = stackalloc byte[88];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out Result);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(Result, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(StartPos, paramsPtr + 12);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BounceVel, paramsPtr + 24);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

@@ -437,6 +437,8 @@ public partial class RDebugCameraController : BmSDK.Engine.DebugCameraController
         if (__fn_Set360ShotFileName?.IsValid != true) __fn_Set360ShotFileName = this.FindFunction("Set360ShotFileName", true);
         var funcManaged = __fn_Set360ShotFileName;
         byte* paramsPtr = stackalloc byte[12];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out Series);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(Series, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Index, paramsPtr + 4);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bOrbit, paramsPtr + 8);
         var oldFlags = funcManaged.FunctionFlags;

@@ -110,6 +110,8 @@ public partial class RPawnBossGrundyBase : BmSDK.BmGame.RPawnVillain, BmSDK.BmGa
         var funcManaged = __fn_GetLandingNotifyTime;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(inAnim, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out landingTime);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(landingTime, paramsPtr + 4);
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
         funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
@@ -129,6 +131,14 @@ public partial class RPawnBossGrundyBase : BmSDK.BmGame.RPawnVillain, BmSDK.BmGa
         var funcManaged = __fn_GetChainSmashNotifyTimes;
         byte* paramsPtr = stackalloc byte[40];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(inAnim, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out beginExtendTime);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(beginExtendTime, paramsPtr + 20);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out endExtendTime);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(endExtendTime, paramsPtr + 24);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out beginRetractTime);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(beginRetractTime, paramsPtr + 28);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out endRetractTime);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(endRetractTime, paramsPtr + 32);
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
         funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
@@ -393,6 +403,8 @@ public partial class RPawnBossGrundyBase : BmSDK.BmGame.RPawnVillain, BmSDK.BmGa
         var funcManaged = __fn_GetWeightCoM;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(applicationSide, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out CoM);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(CoM, paramsPtr + 4);
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
         funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;

@@ -145,6 +145,10 @@ public partial class RInGameCinematicCam : BmSDK.BmGame.RCameraActor, BmSDK.IGam
         if (__fn_IsCameraBlockedFromTarget?.IsValid != true) __fn_IsCameraBlockedFromTarget = this.FindFunction("IsCameraBlockedFromTarget", true);
         var funcManaged = __fn_IsCameraBlockedFromTarget;
         byte* paramsPtr = stackalloc byte[28];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out BlockActor);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(BlockActor, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out BlockTime);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(BlockTime, paramsPtr + 4);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TestTarget, paramsPtr + 8);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NormalisedTime, paramsPtr + 20);
         var oldFlags = funcManaged.FunctionFlags;
@@ -166,6 +170,10 @@ public partial class RInGameCinematicCam : BmSDK.BmGame.RCameraActor, BmSDK.IGam
         if (__fn_FindCameraLocationAtTime?.IsValid != true) __fn_FindCameraLocationAtTime = this.FindFunction("FindCameraLocationAtTime", true);
         var funcManaged = __fn_FindCameraLocationAtTime;
         byte* paramsPtr = stackalloc byte[32];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out CameraLocation);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(CameraLocation, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out CameraRotation);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(CameraRotation, paramsPtr + 12);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NormalisedTime, paramsPtr + 24);
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

@@ -515,6 +515,10 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
         if (__fn_UpdateButtonBashDDA?.IsValid != true) __fn_UpdateButtonBashDDA = this.FindFunction("UpdateButtonBashDDA", true);
         var funcManaged = __fn_UpdateButtonBashDDA;
         byte* paramsPtr = stackalloc byte[8];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out TimeAtMinSpeed);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(TimeAtMinSpeed, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out TimeAtMaxSpeed);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(TimeAtMaxSpeed, paramsPtr + 4);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         TimeAtMinSpeed = BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 0);
         TimeAtMaxSpeed = BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 4);

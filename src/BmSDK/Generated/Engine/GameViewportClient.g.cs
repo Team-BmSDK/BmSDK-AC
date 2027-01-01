@@ -340,6 +340,10 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
         if (__fn_GetSubtitleRegion?.IsValid != true) __fn_GetSubtitleRegion = this.FindFunction("GetSubtitleRegion", true);
         var funcManaged = __fn_GetSubtitleRegion;
         byte* paramsPtr = stackalloc byte[16];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out MinPos);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(MinPos, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out MaxPos);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(MaxPos, paramsPtr + 8);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         MinPos = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector2>(paramsPtr + 0);
         MaxPos = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector2>(paramsPtr + 8);
@@ -609,6 +613,8 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
         if (__fn_GetViewportSize?.IsValid != true) __fn_GetViewportSize = this.FindFunction("GetViewportSize", true);
         var funcManaged = __fn_GetViewportSize;
         byte* paramsPtr = stackalloc byte[8];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out out_ViewportSize);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(out_ViewportSize, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
         funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;

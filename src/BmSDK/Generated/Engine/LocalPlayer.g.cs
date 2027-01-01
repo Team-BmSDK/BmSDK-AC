@@ -104,6 +104,10 @@ public partial class LocalPlayer : BmSDK.Engine.Player, BmSDK.IGameObject
         var funcManaged = __fn_ProjectStaticMeshBounds;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MeshComponent, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out Min);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(Min, paramsPtr + 4);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out Max);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(Max, paramsPtr + 12);
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
         funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
