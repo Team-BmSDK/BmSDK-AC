@@ -6,9 +6,12 @@ using BmSDK.Framework;
 
 namespace BmSDK;
 
-internal interface IArray
+internal unsafe interface IArray
 {
-    IntPtr Ptr { get; }
+    /// <summary>
+    /// Writes the array's pointer and size to a native TArray, which then shares its elements.
+    /// </summary>
+    void CopyHeader(void* destination);
 }
 
 /// <summary>
@@ -18,22 +21,45 @@ internal interface IArray
 /// Should be either a managed primitive or a managed type.</typeparam>
 public unsafe class TArray<TManaged> : IArray, IList<TManaged>, IDisposable
 {
+    /// <summary>
+    /// The native TArray as it is laid out in the game.
+    /// </summary>
     [StructLayout(LayoutKind.Sequential)]
-    internal struct NativeData
+    public struct NativeData
     {
+        /// <summary>
+        /// Pointer to the elements on the game's heap.
+        /// </summary>
         public IntPtr AllocatorInstance;
+
+        /// <summary>
+        /// Amount of elements.
+        /// </summary>
         public int Num;
+
+        /// <summary>
+        /// Slots reserved for this collection. May be greater than Num.
+        /// </summary>
         public int Max;
     }
 
-    internal ref NativeData Data => ref *(NativeData*)Ptr.ToPointer();
+    private ref NativeData Data => ref (_ptr is null ? ref _ownData : ref *_ptr);
 
-    public IntPtr Ptr { get; private set; } = IntPtr.Zero;
-
-    private readonly bool _ownsMemory;
+    // The game's array, or null if this wrapper owns the array and keeps it in _ownData
+    private readonly NativeData* _ptr;
+    private NativeData _ownData;
 
     public int Count => Data.Num;
+
+    /// <summary>
+    /// Slots reserved for this collection. May be greater than <see cref="Count"/>.
+    /// Adding once the capacity is reached makes the collection allocate a new array.
+    /// </summary>
     public int Capacity => Data.Max;
+
+    /// <summary>
+    /// The size in bytes of each element in the array.
+    /// </summary>
     public int Stride { get; } = MarshalUtil.GetSizeUnmanaged<TManaged>();
 
     public bool IsReadOnly => false;
@@ -44,9 +70,6 @@ public unsafe class TArray<TManaged> : IArray, IList<TManaged>, IDisposable
     public TArray(int capacity = 4)
     {
         Guard.Require(capacity >= 0, "Capacity cannot be negative");
-
-        Ptr = Marshal.AllocHGlobal(sizeof(NativeData));
-        _ownsMemory = true;
 
         Data.Num = 0;
         Data.Max = capacity;
@@ -61,9 +84,27 @@ public unsafe class TArray<TManaged> : IArray, IList<TManaged>, IDisposable
     /// </summary>
     internal TArray(IntPtr ptr)
     {
-        Ptr = ptr;
-        _ownsMemory = false;
+        _ptr = (NativeData*)ptr;
     }
+
+    private TArray(NativeData data)
+    {
+        _ownData = data;
+    }
+
+    /// <summary>
+    /// Takes over an array that a function call left in its parameter buffer, which is gone once the
+    /// binding returns. The engine copies arrays on assignment, so nothing else uses the elements.
+    /// </summary>
+    internal static TArray<TManaged> TakeResult(void* data) => new(*(NativeData*)data);
+
+    /// <summary>
+    /// Lets <c>fixed (void* ptr = array)</c> get the address of the native TArray, e.g. to pass it to a
+    /// native function. Only use the pointer inside the <c>fixed</c> block.
+    /// </summary>
+    public ref readonly NativeData GetPinnableReference() => ref Data;
+
+    void IArray.CopyHeader(void* destination) => *(NativeData*)destination = Data;
 
     public TManaged this[int idx]
     {
@@ -154,17 +195,20 @@ public unsafe class TArray<TManaged> : IArray, IList<TManaged>, IDisposable
         }
     }
 
+    /// <summary>
+    /// Frees the elements of an array that was created in C# or returned by a function. Does nothing for
+    /// arrays that belong to a game object.
+    /// </summary>
+    /// <remarks>
+    /// Don't call this after assigning the array to a game object or returning it from a redirect,
+    /// because the game then uses the same elements.
+    /// </remarks>
     public void Dispose()
     {
-        if (_ownsMemory && Ptr != IntPtr.Zero)
+        if (_ownData.AllocatorInstance != IntPtr.Zero)
         {
-            if (Data.AllocatorInstance != IntPtr.Zero)
-            {
-                GameFunctions.AppFree(Data.AllocatorInstance);
-            }
-
-            Marshal.FreeHGlobal(Ptr);
-            Ptr = IntPtr.Zero;
+            GameFunctions.AppFree(_ownData.AllocatorInstance);
+            _ownData = default;
         }
     }
 
@@ -288,6 +332,6 @@ public static unsafe class TArrayExtensions
         where T : unmanaged
     {
         Guard.Require(array.Stride == sizeof(T), "Managed and unmanaged element sizes disagree");
-        return new Span<T>((void*)array.Data.AllocatorInstance, array.Count);
+        return new Span<T>((void*)array.GetPinnableReference().AllocatorInstance, array.Count);
     }
 }
