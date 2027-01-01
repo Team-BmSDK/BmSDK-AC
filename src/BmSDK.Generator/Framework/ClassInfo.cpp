@@ -87,6 +87,34 @@ string GetFieldPathNameManaged(UField* field)
     return managedName;
 }
 
+/// Whether values of this property point to heap memory: strings, arrays, maps and structs that contain one.
+static bool OwnsHeapMemory(UProperty* prop)
+{
+    auto type = prop->Class->GetName();
+    if (type == "StrProperty" || type == "ArrayProperty" || type == "MapProperty")
+    {
+        return true;
+    }
+
+    if (!prop->IsA(UStructProperty::StaticClass()))
+    {
+        return false;
+    }
+
+    for (UStruct* _struct = ((UStructProperty*)prop)->Struct; _struct; _struct = _struct->SuperStruct)
+    {
+        for (auto field = _struct->Children; field; field = field->Next)
+        {
+            if (field->IsA(UProperty::StaticClass()) && OwnsHeapMemory((UProperty*)field))
+            {
+                return true;
+            }
+        }
+    }
+
+    return false;
+}
+
 PropertyInfo::PropertyInfo(UProperty* prop, bool isInStruct)
 {
     Name = prop->GetName();
@@ -101,8 +129,10 @@ PropertyInfo::PropertyInfo(UProperty* prop, bool isInStruct)
     IsParam = Flags & (uint64_t)EPropertyFlags::CPF_Parm;
     IsOptionalParam = Flags & (uint64_t)EPropertyFlags::CPF_OptionalParm;
     IsOutParam = Flags & (uint64_t)EPropertyFlags::CPF_OutParm;
+    IsConstParam = Flags & (uint64_t)EPropertyFlags::CPF_Const;
     IsReturnParam = Flags & (uint64_t)EPropertyFlags::CPF_ReturnParm;
     ShouldReturnByRef = prop->ShouldReturnByRef() && !IsInStruct;
+    OwnsMemory = OwnsHeapMemory(prop);
 
     if (IsBool)
     {
