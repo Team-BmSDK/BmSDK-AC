@@ -81,6 +81,8 @@ public partial class RBatarangProjectile_Controllable : BmSDK.BmGame.RBatarangPr
         if (__fn_TraceLaserSight?.IsValid != true) __fn_TraceLaserSight = this.FindFunction("TraceLaserSight", true);
         var funcManaged = __fn_TraceLaserSight;
         byte* paramsPtr = stackalloc byte[12];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out ForwardCheckLocation);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(ForwardCheckLocation, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
         funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;

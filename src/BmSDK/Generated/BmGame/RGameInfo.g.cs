@@ -202,6 +202,8 @@ public partial class RGameInfo : BmSDK.BmGame.RGameInfoBase, BmSDK.IGameObject
         var funcManaged = __fn_GetSmokeScreenCoverValue;
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(WorldPos, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out bFireExtinguisher);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(bFireExtinguisher, paramsPtr + 12);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         bFireExtinguisher = BmSDK.Framework.MarshalUtil.ToManaged<byte>(paramsPtr + 12);
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 16);
@@ -325,6 +327,8 @@ public partial class RGameInfo : BmSDK.BmGame.RGameInfoBase, BmSDK.IGameObject
         if (__name_HandleSeamlessTravelPlayer.Index == 0) __name_HandleSeamlessTravelPlayer = new("HandleSeamlessTravelPlayer");
         var funcManaged = this.FindFunction(__name_HandleSeamlessTravelPlayer, false);
         byte* paramsPtr = stackalloc byte[8];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out C);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(C, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         C = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Controller>(paramsPtr + 0);
         return;
@@ -1041,6 +1045,10 @@ public partial class RGameInfo : BmSDK.BmGame.RGameInfoBase, BmSDK.IGameObject
         var funcManaged = __fn_FindProjectileArc;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TraceActor, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out ThrowVelocity);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(ThrowVelocity, paramsPtr + 4);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out FlightTime);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(FlightTime, paramsPtr + 16);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(StartPoint, paramsPtr + 20);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Target, paramsPtr + 32);
         var oldFlags = funcManaged.FunctionFlags;
@@ -1221,6 +1229,8 @@ public partial class RGameInfo : BmSDK.BmGame.RGameInfoBase, BmSDK.IGameObject
         if (__fn_IsAStoryAvailable?.IsValid != true) __fn_IsAStoryAvailable = this.FindFunction("IsAStoryAvailable", true);
         var funcManaged = __fn_IsAStoryAvailable;
         byte* paramsPtr = stackalloc byte[16];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out Count);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(Count, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         Count = BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);

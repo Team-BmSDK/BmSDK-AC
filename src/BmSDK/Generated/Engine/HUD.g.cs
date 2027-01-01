@@ -153,6 +153,10 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(I, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PosY, paramsPtr + 4);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out DX);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(DX, paramsPtr + 8);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out DY);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(DY, paramsPtr + 12);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         DX = BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 8);
         DY = BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 12);
@@ -166,6 +170,10 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
         var funcManaged = __fn_GetScreenCoords;
         byte* paramsPtr = stackalloc byte[76];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PosY, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out ScreenX);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(ScreenX, paramsPtr + 4);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out ScreenY);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(ScreenY, paramsPtr + 8);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         ScreenX = BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 4);
         ScreenY = BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 8);
@@ -353,6 +361,10 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
         if (__fn_ShowDebugInfo?.IsValid != true) __fn_ShowDebugInfo = this.FindFunction("ShowDebugInfo", true);
         var funcManaged = __fn_ShowDebugInfo;
         byte* paramsPtr = stackalloc byte[8];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out out_YL);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(out_YL, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out out_YPos);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(out_YPos, paramsPtr + 4);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         out_YL = BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 0);
         out_YPos = BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 4);

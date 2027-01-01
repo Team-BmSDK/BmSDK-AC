@@ -76,6 +76,8 @@ public partial class RAudioPointController : BmSDK.BmGame.RPawnCharacter, BmSDK.
         if (__name_GetInterceptHudLocation.Index == 0) __name_GetInterceptHudLocation = new("GetInterceptHudLocation");
         var funcManaged = this.FindFunction(__name_GetInterceptHudLocation, false);
         byte* paramsPtr = stackalloc byte[16];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out HudLocation);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(HudLocation, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         HudLocation = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 12);

@@ -86,6 +86,12 @@ public partial class RCombatMove_VenomHit : BmSDK.BmGame.RCombatMove, BmSDK.IGam
         if (__fn_GetRotatedStrikeHitReaction?.IsValid != true) __fn_GetRotatedStrikeHitReaction = this.FindFunction("GetRotatedStrikeHitReaction", true);
         var funcManaged = __fn_GetRotatedStrikeHitReaction;
         byte* paramsPtr = stackalloc byte[72];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out Pose);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(Pose, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out HitReaction);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(HitReaction, paramsPtr + 8);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out Yaw);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(Yaw, paramsPtr + 16);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         Pose = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);
         HitReaction = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 8);
@@ -99,6 +105,14 @@ public partial class RCombatMove_VenomHit : BmSDK.BmGame.RCombatMove, BmSDK.IGam
         if (__fn_GetHitReaction?.IsValid != true) __fn_GetHitReaction = this.FindFunction("GetHitReaction", true);
         var funcManaged = __fn_GetHitReaction;
         byte* paramsPtr = stackalloc byte[88];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out MovementStance);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(MovementStance, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out WeaponStance);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(WeaponStance, paramsPtr + 8);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out HitReaction);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(HitReaction, paramsPtr + 16);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out Yaw);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(Yaw, paramsPtr + 24);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         MovementStance = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);
         WeaponStance = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 8);

@@ -76,6 +76,10 @@ public partial class RTunnelGrateBase : BmSDK.BmGame.RSpecialMoveEnvironmentObje
         if (__fn_GetFinalGrateRotAndTrans?.IsValid != true) __fn_GetFinalGrateRotAndTrans = this.FindFunction("GetFinalGrateRotAndTrans", true);
         var funcManaged = __fn_GetFinalGrateRotAndTrans;
         byte* paramsPtr = stackalloc byte[24];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out GrateRot);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(GrateRot, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out GrateTrans);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(GrateTrans, paramsPtr + 12);
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
         funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
@@ -112,6 +116,8 @@ public partial class RTunnelGrateBase : BmSDK.BmGame.RSpecialMoveEnvironmentObje
         if (__fn_GetCwClimbDownLocator?.IsValid != true) __fn_GetCwClimbDownLocator = this.FindFunction("GetCwClimbDownLocator", true);
         var funcManaged = __fn_GetCwClimbDownLocator;
         byte* paramsPtr = stackalloc byte[128];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out Locator);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(Locator, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Player, paramsPtr + 112);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bRotateGrate, paramsPtr + 116);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(YawOffset, paramsPtr + 120);
@@ -126,6 +132,8 @@ public partial class RTunnelGrateBase : BmSDK.BmGame.RSpecialMoveEnvironmentObje
         if (__fn_GetCwClimbUpLocator?.IsValid != true) __fn_GetCwClimbUpLocator = this.FindFunction("GetCwClimbUpLocator", true);
         var funcManaged = __fn_GetCwClimbUpLocator;
         byte* paramsPtr = stackalloc byte[128];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out Locator);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(Locator, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Player, paramsPtr + 112);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bRotateGrate, paramsPtr + 116);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(YawOffset, paramsPtr + 120);
@@ -140,6 +148,8 @@ public partial class RTunnelGrateBase : BmSDK.BmGame.RSpecialMoveEnvironmentObje
         if (__fn_GetCwClimbLocator?.IsValid != true) __fn_GetCwClimbLocator = this.FindFunction("GetCwClimbLocator", true);
         var funcManaged = __fn_GetCwClimbLocator;
         byte* paramsPtr = stackalloc byte[196];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out Locator);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(Locator, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Player, paramsPtr + 112);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bCheckDown, paramsPtr + 116);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bRotateGrate, paramsPtr + 120);

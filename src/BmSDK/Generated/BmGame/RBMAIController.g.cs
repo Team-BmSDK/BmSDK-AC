@@ -573,6 +573,8 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
         if (__fn_AddFlagsForNumberOfGargs?.IsValid != true) __fn_AddFlagsForNumberOfGargs = this.FindFunction("AddFlagsForNumberOfGargs", true);
         var funcManaged = __fn_AddFlagsForNumberOfGargs;
         byte* paramsPtr = stackalloc byte[20];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out ContextFlags);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(ContextFlags, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         ContextFlags = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBarkFlagBase>(paramsPtr + 0);
         return;
@@ -584,6 +586,8 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
         if (__fn_SetEnvironmentFlags?.IsValid != true) __fn_SetEnvironmentFlags = this.FindFunction("SetEnvironmentFlags", true);
         var funcManaged = __fn_SetEnvironmentFlags;
         byte* paramsPtr = stackalloc byte[16];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out FB);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(FB, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         FB = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBarkFlagBase>(paramsPtr + 0);
         return;
@@ -1257,6 +1261,12 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
         var funcManaged = __fn_GetLOSText;
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TestActor, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out R);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(R, paramsPtr + 16);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out G);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(G, paramsPtr + 17);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out B);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(B, paramsPtr + 18);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         LOSString = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 4);
         R = BmSDK.Framework.MarshalUtil.ToManaged<byte>(paramsPtr + 16);
@@ -1653,6 +1663,8 @@ public partial class RBMAIController : BmSDK.Engine.AIController, BmSDK.IGameObj
         var funcManaged = __fn_FindRailingForPoint;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LockPoint, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out LockPosition);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(LockPosition, paramsPtr + 12);
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
         funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;

@@ -98,6 +98,10 @@ public partial class RSpecialMoveInstance_ResonateObject : BmSDK.BmGame.RSpecial
         if (__fn_GetLeftAndRightAngles?.IsValid != true) __fn_GetLeftAndRightAngles = this.FindFunction("GetLeftAndRightAngles", true);
         var funcManaged = __fn_GetLeftAndRightAngles;
         byte* paramsPtr = stackalloc byte[24];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out LeftAngle);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(LeftAngle, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out RightAngle);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(RightAngle, paramsPtr + 4);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RawLeftX, paramsPtr + 8);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RawLeftY, paramsPtr + 12);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RawRightX, paramsPtr + 16);

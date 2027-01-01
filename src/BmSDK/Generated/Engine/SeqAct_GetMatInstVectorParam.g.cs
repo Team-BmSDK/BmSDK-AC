@@ -86,6 +86,8 @@ public partial class SeqAct_GetMatInstVectorParam : BmSDK.Engine.SequenceAction,
         if (__fn_GetColour?.IsValid != true) __fn_GetColour = this.FindFunction("GetColour", true);
         var funcManaged = __fn_GetColour;
         byte* paramsPtr = stackalloc byte[16];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out Colour);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(Colour, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
         funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;

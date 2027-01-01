@@ -220,6 +220,10 @@ public partial class RGFxMovie : BmSDK.GFxUI.GFxMoviePlayer, BmSDK.IGameObject
         if (__fn_GetSubAudioTrackID?.IsValid != true) __fn_GetSubAudioTrackID = this.FindFunction("GetSubAudioTrackID", true);
         var funcManaged = __fn_GetSubAudioTrackID;
         byte* paramsPtr = stackalloc byte[8];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out SubAudioTrackId);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(SubAudioTrackId, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out SubtitleTrackId);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(SubtitleTrackId, paramsPtr + 4);
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
         funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;

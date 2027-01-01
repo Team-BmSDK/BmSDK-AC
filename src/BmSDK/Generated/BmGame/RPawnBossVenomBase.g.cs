@@ -136,6 +136,10 @@ public partial class RPawnBossVenomBase : BmSDK.BmGame.RPawnVillain, BmSDK.IGame
         if (__name_GetRightStrikeHitReaction.Index == 0) __name_GetRightStrikeHitReaction = new("GetRightStrikeHitReaction");
         var funcManaged = this.FindFunction(__name_GetRightStrikeHitReaction, false);
         byte* paramsPtr = stackalloc byte[20];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out HitReaction);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(HitReaction, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out PoseName);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(PoseName, paramsPtr + 8);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(dmgType, paramsPtr + 16);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         HitReaction = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);
@@ -149,6 +153,10 @@ public partial class RPawnBossVenomBase : BmSDK.BmGame.RPawnVillain, BmSDK.IGame
         if (__name_GetLeftStrikeHitReaction.Index == 0) __name_GetLeftStrikeHitReaction = new("GetLeftStrikeHitReaction");
         var funcManaged = this.FindFunction(__name_GetLeftStrikeHitReaction, false);
         byte* paramsPtr = stackalloc byte[20];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out HitReaction);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(HitReaction, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out PoseName);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(PoseName, paramsPtr + 8);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(dmgType, paramsPtr + 16);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         HitReaction = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);
@@ -162,6 +170,10 @@ public partial class RPawnBossVenomBase : BmSDK.BmGame.RPawnVillain, BmSDK.IGame
         if (__name_GetRearStrikeHitReaction.Index == 0) __name_GetRearStrikeHitReaction = new("GetRearStrikeHitReaction");
         var funcManaged = this.FindFunction(__name_GetRearStrikeHitReaction, false);
         byte* paramsPtr = stackalloc byte[20];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out HitReaction);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(HitReaction, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out PoseName);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(PoseName, paramsPtr + 8);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(dmgType, paramsPtr + 16);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         HitReaction = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);
@@ -175,6 +187,10 @@ public partial class RPawnBossVenomBase : BmSDK.BmGame.RPawnVillain, BmSDK.IGame
         if (__name_GetFrontStrikeHitReaction.Index == 0) __name_GetFrontStrikeHitReaction = new("GetFrontStrikeHitReaction");
         var funcManaged = this.FindFunction(__name_GetFrontStrikeHitReaction, false);
         byte* paramsPtr = stackalloc byte[20];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out HitReaction);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(HitReaction, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out PoseName);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(PoseName, paramsPtr + 8);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(dmgType, paramsPtr + 16);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         HitReaction = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);
@@ -189,6 +205,10 @@ public partial class RPawnBossVenomBase : BmSDK.BmGame.RPawnVillain, BmSDK.IGame
         var funcManaged = this.FindFunction(__name_GetRightExplosionHitReaction, false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bThresholdReached, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out HitReaction);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(HitReaction, paramsPtr + 4);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out PoseName);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(PoseName, paramsPtr + 12);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         HitReaction = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 4);
         PoseName = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 12);
@@ -202,6 +222,10 @@ public partial class RPawnBossVenomBase : BmSDK.BmGame.RPawnVillain, BmSDK.IGame
         var funcManaged = this.FindFunction(__name_GetLeftExplosionHitReaction, false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bThresholdReached, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out HitReaction);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(HitReaction, paramsPtr + 4);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out PoseName);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(PoseName, paramsPtr + 12);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         HitReaction = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 4);
         PoseName = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 12);
@@ -215,6 +239,10 @@ public partial class RPawnBossVenomBase : BmSDK.BmGame.RPawnVillain, BmSDK.IGame
         var funcManaged = this.FindFunction(__name_GetRearExplosionHitReaction, false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bThresholdReached, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out HitReaction);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(HitReaction, paramsPtr + 4);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out PoseName);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(PoseName, paramsPtr + 12);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         HitReaction = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 4);
         PoseName = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 12);
@@ -228,6 +256,10 @@ public partial class RPawnBossVenomBase : BmSDK.BmGame.RPawnVillain, BmSDK.IGame
         var funcManaged = this.FindFunction(__name_GetFrontExplosionHitReaction, false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bThresholdReached, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out HitReaction);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(HitReaction, paramsPtr + 4);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out PoseName);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(PoseName, paramsPtr + 12);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         HitReaction = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 4);
         PoseName = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 12);
@@ -241,6 +273,10 @@ public partial class RPawnBossVenomBase : BmSDK.BmGame.RPawnVillain, BmSDK.IGame
         var funcManaged = this.FindFunction(__name_GetWallHitReaction, false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bThresholdReached, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out HitReaction);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(HitReaction, paramsPtr + 4);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out PoseName);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(PoseName, paramsPtr + 12);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         HitReaction = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 4);
         PoseName = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 12);
@@ -645,6 +681,10 @@ public partial class RPawnBossVenomBase : BmSDK.BmGame.RPawnVillain, BmSDK.IGame
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FromPoint, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(EndPoint, paramsPtr + 12);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Radius, paramsPtr + 24);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out CollidePoint);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(CollidePoint, paramsPtr + 28);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out CollideNormal);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(CollideNormal, paramsPtr + 40);
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
         funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
@@ -664,6 +704,8 @@ public partial class RPawnBossVenomBase : BmSDK.BmGame.RPawnVillain, BmSDK.IGame
         if (__fn_GetCollideFreePosition?.IsValid != true) __fn_GetCollideFreePosition = this.FindFunction("GetCollideFreePosition", true);
         var funcManaged = __fn_GetCollideFreePosition;
         byte* paramsPtr = stackalloc byte[16];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out Position);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(Position, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
         funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;

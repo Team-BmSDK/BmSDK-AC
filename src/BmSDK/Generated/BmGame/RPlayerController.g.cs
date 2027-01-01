@@ -425,6 +425,8 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         if (__fn_RailingModeModifyPlayerMovement?.IsValid != true) __fn_RailingModeModifyPlayerMovement = this.FindFunction("RailingModeModifyPlayerMovement", true);
         var funcManaged = __fn_RailingModeModifyPlayerMovement;
         byte* paramsPtr = stackalloc byte[24];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out MoveDirection);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(MoveDirection, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 12);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HoldingRun, paramsPtr + 16);
         var oldFlags = funcManaged.FunctionFlags;
@@ -825,6 +827,16 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         var funcManaged = __fn_FetchRiddlerDataFor;
         byte* paramsPtr = stackalloc byte[56];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MapName, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out Count_Trophy);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(Count_Trophy, paramsPtr + 12);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out Count_Riddles);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(Count_Riddles, paramsPtr + 16);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out Count_CWTrophy);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(Count_CWTrophy, paramsPtr + 20);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out Count_Breakables);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(Count_Breakables, paramsPtr + 24);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out Count_Crate);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(Count_Crate, paramsPtr + 28);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         Count_Trophy = BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 12);
         Count_Riddles = BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 16);
@@ -2877,6 +2889,8 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         if (__fn_GetUnlockedChallengeCount?.IsValid != true) __fn_GetUnlockedChallengeCount = this.FindFunction("GetUnlockedChallengeCount", true);
         var funcManaged = __fn_GetUnlockedChallengeCount;
         byte* paramsPtr = stackalloc byte[28];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out Count);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(Count, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         Count = BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
@@ -2888,6 +2902,8 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         if (__fn_GetMedalTotalsByCharacter?.IsValid != true) __fn_GetMedalTotalsByCharacter = this.FindFunction("GetMedalTotalsByCharacter", true);
         var funcManaged = __fn_GetMedalTotalsByCharacter;
         byte* paramsPtr = stackalloc byte[36];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out MedalTotal);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(MedalTotal, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         MedalTotal = BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
         MedalCounts = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(paramsPtr + 4);
@@ -2900,6 +2916,18 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         if (__fn_GetMedalsTotalsByType?.IsValid != true) __fn_GetMedalsTotalsByType = this.FindFunction("GetMedalsTotalsByType", true);
         var funcManaged = __fn_GetMedalsTotalsByType;
         byte* paramsPtr = stackalloc byte[48];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out RankedGot);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(RankedGot, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out RankedTotal);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(RankedTotal, paramsPtr + 4);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out CustomGot);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(CustomGot, paramsPtr + 8);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out CustomTotal);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(CustomTotal, paramsPtr + 12);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out CampaignGot);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(CampaignGot, paramsPtr + 16);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out CampaignTotal);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(CampaignTotal, paramsPtr + 20);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ForCharacter, paramsPtr + 24);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         RankedGot = BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
@@ -3194,6 +3222,12 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         if (__fn_GetDownloadedContentCounts?.IsValid != true) __fn_GetDownloadedContentCounts = this.FindFunction("GetDownloadedContentCounts", true);
         var funcManaged = __fn_GetDownloadedContentCounts;
         byte* paramsPtr = stackalloc byte[44];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out NumNewDownloads);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(NumNewDownloads, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out NumGotDownloads);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(NumGotDownloads, paramsPtr + 4);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out NumTotalDownloads);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(NumTotalDownloads, paramsPtr + 8);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         NumNewDownloads = BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
         NumGotDownloads = BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 4);
@@ -4670,6 +4704,8 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         if (__fn_StealthModeModifyPlayerMovement?.IsValid != true) __fn_StealthModeModifyPlayerMovement = this.FindFunction("StealthModeModifyPlayerMovement", true);
         var funcManaged = __fn_StealthModeModifyPlayerMovement;
         byte* paramsPtr = stackalloc byte[20];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out MoveDirection);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(MoveDirection, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 12);
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -4757,6 +4793,8 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         var funcManaged = __fn_CheckSpaceToJump;
         byte* paramsPtr = stackalloc byte[25];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(StickDirection, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out JumpDir);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(JumpDir, paramsPtr + 12);
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
         funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
@@ -4908,6 +4946,8 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         if (__fn_CheckSpaceForGrappleLaunch?.IsValid != true) __fn_CheckSpaceForGrappleLaunch = this.FindFunction("CheckSpaceForGrappleLaunch", true);
         var funcManaged = __fn_CheckSpaceForGrappleLaunch;
         byte* paramsPtr = stackalloc byte[116];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out Loc);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(Loc, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
         funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
@@ -4916,7 +4956,6 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         funcManaged.iNative = oldNative;
         funcManaged.FunctionFlags = oldFlags;
-        Loc = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator>(paramsPtr + 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 112);
     }
 
@@ -5222,6 +5261,8 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         var funcManaged = __fn_ShouldIReallyLand;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HitFloor, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out HitNormal);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(HitNormal, paramsPtr + 4);
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
         funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
@@ -5230,7 +5271,6 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         funcManaged.iNative = oldNative;
         funcManaged.FunctionFlags = oldFlags;
-        HitNormal = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 4);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 16);
     }
 
@@ -5539,6 +5579,8 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FeatureType, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Distance, paramsPtr + 8);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out FeatureNormal);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(FeatureNormal, paramsPtr + 12);
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
         funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
@@ -5638,6 +5680,8 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         if (__name_ModifyPlayerMovement.Index == 0) __name_ModifyPlayerMovement = new("ModifyPlayerMovement");
         var funcManaged = this.FindFunction(__name_ModifyPlayerMovement, false);
         byte* paramsPtr = stackalloc byte[16];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out MoveDirection);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(MoveDirection, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 12);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         MoveDirection = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -6013,6 +6057,10 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         if (__fn_CheckSpaceOnEithSide?.IsValid != true) __fn_CheckSpaceOnEithSide = this.FindFunction("CheckSpaceOnEithSide", true);
         var funcManaged = __fn_CheckSpaceOnEithSide;
         byte* paramsPtr = stackalloc byte[8];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out LeftClear);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(LeftClear, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out RightClear);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(RightClear, paramsPtr + 4);
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
         funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
@@ -6246,6 +6294,8 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         if (__fn_TraceKillVolume?.IsValid != true) __fn_TraceKillVolume = this.FindFunction("TraceKillVolume", true);
         var funcManaged = __fn_TraceKillVolume;
         byte* paramsPtr = stackalloc byte[44];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out HitLocation);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(HitLocation, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(End, paramsPtr + 12);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Start, paramsPtr + 24);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(VolumeActor, paramsPtr + 36);
@@ -6267,6 +6317,8 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         if (__fn_TraceWaterVolume?.IsValid != true) __fn_TraceWaterVolume = this.FindFunction("TraceWaterVolume", true);
         var funcManaged = __fn_TraceWaterVolume;
         byte* paramsPtr = stackalloc byte[40];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out HitLocation);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(HitLocation, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(End, paramsPtr + 12);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Start, paramsPtr + 24);
         var oldFlags = funcManaged.FunctionFlags;
@@ -6563,6 +6615,10 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         if (__name_GetPlayerViewPoint.Index == 0) __name_GetPlayerViewPoint = new("GetPlayerViewPoint");
         var funcManaged = this.FindFunction(__name_GetPlayerViewPoint, false);
         byte* paramsPtr = stackalloc byte[28];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out out_Location);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(out_Location, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out out_Rotation);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(out_Rotation, paramsPtr + 12);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         out_Location = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
         out_Rotation = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Rotator>(paramsPtr + 12);
@@ -6669,6 +6725,8 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         if (__fn_GetRailingAlignedAimDir?.IsValid != true) __fn_GetRailingAlignedAimDir = this.FindFunction("GetRailingAlignedAimDir", true);
         var funcManaged = __fn_GetRailingAlignedAimDir;
         byte* paramsPtr = stackalloc byte[16];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out AimDirection);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(AimDirection, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
         funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
@@ -6922,8 +6980,9 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         var funcManaged = this.FindFunction(__name_ReplicateLastMove, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out MoveVelocity);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(MoveVelocity, paramsPtr + 4);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        MoveVelocity = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 4);
         return;
     }
 
@@ -7091,6 +7150,8 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         if (__fn_GetGroundTakedownPromptPriority?.IsValid != true) __fn_GetGroundTakedownPromptPriority = this.FindFunction("GetGroundTakedownPromptPriority", true);
         var funcManaged = __fn_GetGroundTakedownPromptPriority;
         byte* paramsPtr = stackalloc byte[16];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out TempTutorial);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(TempTutorial, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         TempTutorial = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPersistentData.ETutorialType>(paramsPtr + 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 4);
@@ -7552,6 +7613,8 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         if (__fn_GetLeftRightAxis?.IsValid != true) __fn_GetLeftRightAxis = this.FindFunction("GetLeftRightAxis", true);
         var funcManaged = __fn_GetLeftRightAxis;
         byte* paramsPtr = stackalloc byte[28];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out MoveDirection);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(MoveDirection, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NumDirections, paramsPtr + 12);
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -7561,7 +7624,6 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         funcManaged.iNative = oldNative;
         funcManaged.FunctionFlags = oldFlags;
-        MoveDirection = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 16);
     }
 
@@ -8498,6 +8560,8 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         if (__fn_IsFreeSpot?.IsValid != true) __fn_IsFreeSpot = this.FindFunction("IsFreeSpot", true);
         var funcManaged = __fn_IsFreeSpot;
         byte* paramsPtr = stackalloc byte[68];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out Loc);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(Loc, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Rot, paramsPtr + 12);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Bounds, paramsPtr + 24);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FindFreeSpot, paramsPtr + 52);
@@ -8539,6 +8603,10 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         if (__fn_GetAnimSpaceToWorldSpaceTransform?.IsValid != true) __fn_GetAnimSpaceToWorldSpaceTransform = this.FindFunction("GetAnimSpaceToWorldSpaceTransform", true);
         var funcManaged = __fn_GetAnimSpaceToWorldSpaceTransform;
         byte* paramsPtr = stackalloc byte[60];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out animLoc);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(animLoc, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out AnimRot);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(AnimRot, paramsPtr + 12);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SkelMeshComp, paramsPtr + 24);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AnimSeq, paramsPtr + 28);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Mirrored, paramsPtr + 32);
@@ -8584,6 +8652,8 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         var funcManaged = __fn_FindFreeSpot;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BoxExtent, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out SpotLocation);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(SpotLocation, paramsPtr + 12);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bCheckActors, paramsPtr + 24);
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -8644,9 +8714,13 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NeedsReachCheck, paramsPtr + 12);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bAllowedToAttackFlooredEnemies, paramsPtr + 16);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bAllowAwareEnemies, paramsPtr + 20);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out AttackCheckPos);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(AttackCheckPos, paramsPtr + 24);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TakedownDamageType, paramsPtr + 36);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ReachCheckRadius, paramsPtr + 40);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bCheckVillainInFrontLookAway, paramsPtr + 44);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out FractureWall);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(FractureWall, paramsPtr + 48);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Debug, paramsPtr + 52);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DisallowSilentTakedowns, paramsPtr + 56);
         var oldFlags = funcManaged.FunctionFlags;
@@ -8657,7 +8731,6 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         funcManaged.iNative = oldNative;
         funcManaged.FunctionFlags = oldFlags;
-        AttackCheckPos = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 24);
         FractureWall = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(paramsPtr + 48);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 60);
     }
@@ -8668,12 +8741,22 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         if (__fn_FindDoubleStealthAttackTargetNative?.IsValid != true) __fn_FindDoubleStealthAttackTargetNative = this.FindFunction("FindDoubleStealthAttackTargetNative", true);
         var funcManaged = __fn_FindDoubleStealthAttackTargetNative;
         byte* paramsPtr = stackalloc byte[60];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out AttackSearchPos);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(AttackSearchPos, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AttackSearchRadius, paramsPtr + 12);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Attack2ndTargetSearchRadius, paramsPtr + 16);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AttackDoubleTakedownDistance, paramsPtr + 20);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out AttackCheckPos);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(AttackCheckPos, paramsPtr + 24);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NeedsReachCheck, paramsPtr + 36);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bAllowedToAttackFlooredEnemies, paramsPtr + 40);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TakedownDamageType, paramsPtr + 44);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out Villain1);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(Villain1, paramsPtr + 48);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out Villain2);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(Villain2, paramsPtr + 52);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out FractureWall);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(FractureWall, paramsPtr + 56);
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
         funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
@@ -8682,8 +8765,6 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         funcManaged.iNative = oldNative;
         funcManaged.FunctionFlags = oldFlags;
-        AttackSearchPos = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
-        AttackCheckPos = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 24);
         Villain1 = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnVillain>(paramsPtr + 48);
         Villain2 = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnVillain>(paramsPtr + 52);
         FractureWall = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(paramsPtr + 56);
@@ -8696,11 +8777,17 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         if (__fn_FindStealthAttackTargetNative?.IsValid != true) __fn_FindStealthAttackTargetNative = this.FindFunction("FindStealthAttackTargetNative", true);
         var funcManaged = __fn_FindStealthAttackTargetNative;
         byte* paramsPtr = stackalloc byte[52];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out AttackSearchPos);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(AttackSearchPos, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AttackSearchRadius, paramsPtr + 12);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out AttackCheckPos);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(AttackCheckPos, paramsPtr + 16);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NeedsReachCheck, paramsPtr + 28);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bAllowedToAttackFlooredEnemies, paramsPtr + 32);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TakedownDamageType, paramsPtr + 36);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bCheckForInterrogation, paramsPtr + 40);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out FractureWall);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(FractureWall, paramsPtr + 44);
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
         funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
@@ -8709,8 +8796,6 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         funcManaged.iNative = oldNative;
         funcManaged.FunctionFlags = oldFlags;
-        AttackSearchPos = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
-        AttackCheckPos = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 16);
         FractureWall = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(paramsPtr + 44);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnVillain>(paramsPtr + 48);
     }
@@ -8722,6 +8807,10 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         var funcManaged = __fn_GetFractureWallBase;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Wall, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out PointA);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(PointA, paramsPtr + 4);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out PointB);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(PointB, paramsPtr + 16);
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
         funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
@@ -8751,6 +8840,10 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         if (__name_FinalFilterOutStealthAttackTargets.Index == 0) __name_FinalFilterOutStealthAttackTargets = new("FinalFilterOutStealthAttackTargets");
         var funcManaged = this.FindFunction(__name_FinalFilterOutStealthAttackTargets, false);
         byte* paramsPtr = stackalloc byte[8];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out Target1);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(Target1, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out Target2);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(Target2, paramsPtr + 4);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         Target1 = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnVillain>(paramsPtr + 0);
         Target2 = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnVillain>(paramsPtr + 4);
@@ -9003,6 +9096,12 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         if (__fn_CountTotalNeededWayneTechPoints?.IsValid != true) __fn_CountTotalNeededWayneTechPoints = this.FindFunction("CountTotalNeededWayneTechPoints", true);
         var funcManaged = __fn_CountTotalNeededWayneTechPoints;
         byte* paramsPtr = stackalloc byte[24];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out Total);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(Total, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out TotalBatman);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(TotalBatman, paramsPtr + 4);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out TotalCatwoman);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(TotalCatwoman, paramsPtr + 8);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         Total = BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
         TotalBatman = BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 4);
@@ -9380,6 +9479,8 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         var funcManaged = this.FindFunction(__name_ProcessViewRotation, false);
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out out_ViewRotation);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(out_ViewRotation, paramsPtr + 4);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaRot, paramsPtr + 16);
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -9400,6 +9501,8 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         var funcManaged = __fn_UpdateControllerRotationFast;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out MoveDirection);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(MoveDirection, paramsPtr + 4);
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
         funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
@@ -9408,7 +9511,6 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         funcManaged.iNative = oldNative;
         funcManaged.FunctionFlags = oldFlags;
-        MoveDirection = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 4);
         return;
     }
 
@@ -9501,6 +9603,12 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         if (__name_GetMovementAxes.Index == 0) __name_GetMovementAxes = new("GetMovementAxes");
         var funcManaged = this.FindFunction(__name_GetMovementAxes, false);
         byte* paramsPtr = stackalloc byte[36];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out X);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(X, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out Y);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(Y, paramsPtr + 12);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out Z);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(Z, paramsPtr + 24);
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
         funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
@@ -9777,6 +9885,8 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         if (__fn_AreAnyCombatPawnsBlockingInterrogation?.IsValid != true) __fn_AreAnyCombatPawnsBlockingInterrogation = this.FindFunction("AreAnyCombatPawnsBlockingInterrogation", true);
         var funcManaged = __fn_AreAnyCombatPawnsBlockingInterrogation;
         byte* paramsPtr = stackalloc byte[28];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out ClosestPawn);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(ClosestPawn, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         ClosestPawn = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnVillain>(paramsPtr + 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
@@ -9806,6 +9916,10 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         var funcManaged = __fn_FindClosestPawnFromList;
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TestPawnList, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out ClosestDist);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(ClosestDist, paramsPtr + 12);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out ClosestPawn);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(ClosestPawn, paramsPtr + 16);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         ClosestDist = BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 12);
         ClosestPawn = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnVillain>(paramsPtr + 16);
@@ -10805,6 +10919,8 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         if (__fn_FindInteractableItem?.IsValid != true) __fn_FindInteractableItem = this.FindFunction("FindInteractableItem", true);
         var funcManaged = __fn_FindInteractableItem;
         byte* paramsPtr = stackalloc byte[16];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out IILocation);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(IILocation, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
         funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
@@ -10835,6 +10951,16 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         var funcManaged = __fn_CheckInteractableItem;
         byte* paramsPtr = stackalloc byte[44];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CheckActor, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out LocationOffset);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(LocationOffset, paramsPtr + 4);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out HeightRange);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(HeightRange, paramsPtr + 16);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out Range2D);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(Range2D, paramsPtr + 20);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out FovRange);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(FovRange, paramsPtr + 24);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out Priority);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(Priority, paramsPtr + 28);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         LocationOffset = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 4);
         HeightRange = BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 16);
@@ -10901,6 +11027,8 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
         if (__fn_GetObjectiveMarkerLocation?.IsValid != true) __fn_GetObjectiveMarkerLocation = this.FindFunction("GetObjectiveMarkerLocation", true);
         var funcManaged = __fn_GetObjectiveMarkerLocation;
         byte* paramsPtr = stackalloc byte[20];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out MarkerLocation);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(MarkerLocation, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RGI, paramsPtr + 12);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         MarkerLocation = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);

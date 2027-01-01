@@ -76,6 +76,12 @@ public partial class RChallengeManager : BmSDK.GameObject, BmSDK.IGameObject
         if (__fn_GetCurrentInfo?.IsValid != true) __fn_GetCurrentInfo = this.FindFunction("GetCurrentInfo", true);
         var funcManaged = __fn_GetCurrentInfo;
         byte* paramsPtr = stackalloc byte[9];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out outCharacter);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(outCharacter, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out outChallengeID);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(outChallengeID, paramsPtr + 4);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out bOutPredator);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(bOutPredator, paramsPtr + 8);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         outCharacter = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RChallengeManager.EPlayableCharacters>(paramsPtr + 0);
         outChallengeID = BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 4);

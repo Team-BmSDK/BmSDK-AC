@@ -106,6 +106,8 @@ public partial class PhysicalMaterial : BmSDK.GameObject, BmSDK.IGameObject
         if (__fn_FindFractureEffect?.IsValid != true) __fn_FindFractureEffect = this.FindFunction("FindFractureEffect", true);
         var funcManaged = __fn_FindFractureEffect;
         byte* paramsPtr = stackalloc byte[8];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out OutEffectExplosion);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(OutEffectExplosion, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         OutEffectExplosion = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystem>(paramsPtr + 0);
         return;
@@ -120,6 +122,10 @@ public partial class PhysicalMaterial : BmSDK.GameObject, BmSDK.IGameObject
         if (__fn_FindFractureSounds?.IsValid != true) __fn_FindFractureSounds = this.FindFunction("FindFractureSounds", true);
         var funcManaged = __fn_FindFractureSounds;
         byte* paramsPtr = stackalloc byte[12];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out OutSoundExplosion);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(OutSoundExplosion, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out OutSoundSingle);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(OutSoundSingle, paramsPtr + 4);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         OutSoundExplosion = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(paramsPtr + 0);
         OutSoundSingle = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(paramsPtr + 4);

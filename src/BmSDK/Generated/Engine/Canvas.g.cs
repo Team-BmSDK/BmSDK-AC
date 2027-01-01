@@ -157,6 +157,8 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         var funcManaged = __fn_WorldToPixel;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InPosition, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out OutPosition);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(OutPosition, paramsPtr + 12);
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
         funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
@@ -212,6 +214,8 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CR, paramsPtr + 12);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(XScale, paramsPtr + 16);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(YScale, paramsPtr + 20);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out RenderInfo);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(RenderInfo, paramsPtr + 24);
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
         funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
@@ -220,7 +224,6 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         funcManaged.iNative = oldNative;
         funcManaged.FunctionFlags = oldFlags;
-        RenderInfo = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Canvas.FFontRenderInfo>(paramsPtr + 24);
         return;
     }
 
@@ -234,6 +237,10 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         var funcManaged = __fn_TextSize;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(String, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out XL);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(XL, paramsPtr + 12);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out YL);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(YL, paramsPtr + 16);
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
         funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
@@ -257,6 +264,10 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         var funcManaged = __fn_StrLen;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(String, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out XL);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(XL, paramsPtr + 12);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out YL);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(YL, paramsPtr + 16);
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
         funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;

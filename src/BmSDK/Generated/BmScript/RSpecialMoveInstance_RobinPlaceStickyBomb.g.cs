@@ -129,6 +129,10 @@ public partial class RSpecialMoveInstance_RobinPlaceStickyBomb : BmSDK.BmGame.RS
         if (__fn_GetCombatAnimName?.IsValid != true) __fn_GetCombatAnimName = this.FindFunction("GetCombatAnimName", true);
         var funcManaged = __fn_GetCombatAnimName;
         byte* paramsPtr = stackalloc byte[28];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out OutAnimSet);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(OutAnimSet, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out rearAttack);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(rearAttack, paramsPtr + 4);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         OutAnimSet = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(paramsPtr + 0);
         rearAttack = BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 4);

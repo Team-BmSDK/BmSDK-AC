@@ -93,6 +93,8 @@ public partial class RGrapplePoint : BmSDK.BmGame.RSnapToPositionActor, BmSDK.IG
         if (__fn_GetHighPriorityGrapplePointsInSphere?.IsValid != true) __fn_GetHighPriorityGrapplePointsInSphere = StaticClass().DefaultObject.FindFunction("GetHighPriorityGrapplePointsInSphere", true);
         var funcManaged = __fn_GetHighPriorityGrapplePointsInSphere;
         byte* paramsPtr = stackalloc byte[28];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out centre);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(centre, paramsPtr + 12);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Radius, paramsPtr + 24);
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -113,6 +115,10 @@ public partial class RGrapplePoint : BmSDK.BmGame.RSnapToPositionActor, BmSDK.IG
         if (__fn_GetGrappleEndPoints?.IsValid != true) __fn_GetGrappleEndPoints = this.FindFunction("GetGrappleEndPoints", true);
         var funcManaged = __fn_GetGrappleEndPoints;
         byte* paramsPtr = stackalloc byte[24];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out OutPointA);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(OutPointA, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out OutPointB);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(OutPointB, paramsPtr + 12);
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
         funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;

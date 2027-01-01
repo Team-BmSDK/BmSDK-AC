@@ -615,6 +615,8 @@ public partial class RDialogueManager : BmSDK.Engine.Actor, BmSDK.IGameObject
         if (__fn_SpeechReadyToStart?.IsValid != true) __fn_SpeechReadyToStart = this.FindFunction("SpeechReadyToStart", true);
         var funcManaged = __fn_SpeechReadyToStart;
         byte* paramsPtr = stackalloc byte[20];
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out Speech);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(Speech, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
         funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
@@ -812,6 +814,8 @@ public partial class RDialogueManager : BmSDK.Engine.Actor, BmSDK.IGameObject
         var funcManaged = __fn_StopSpeaking;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A, paramsPtr + 0);
+        System.Runtime.CompilerServices.Unsafe.SkipInit(out Handle);
+        BmSDK.Framework.MarshalUtil.ToUnmanaged(Handle, paramsPtr + 4);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ActorDelete, paramsPtr + 16);
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
