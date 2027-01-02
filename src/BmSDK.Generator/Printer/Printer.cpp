@@ -294,12 +294,14 @@ void Printer::PrintStruct(const StructInfo& _struct, const json& docs, ostream& 
         for (auto i = 0u; i < _struct.Members.size(); i++)
         {
             Printer::PrintMember(_struct.Members[i], docs, false, out);
-
-            if (i < _struct.Members.size() - 1)
-            {
-                out << endl;
-            }
+            out << endl;
         }
+
+        // The members are properties, so the equality C# generates for records would find no fields to compare.
+        Printer::Indent(out) << "public readonly bool Equals(" << _struct.ManagedName
+            << " other) => BmSDK.Framework.MarshalUtil.StructEquals(in this, in other);" << endl << endl;
+        Printer::Indent(out) << "public override readonly int GetHashCode()"
+            << " => BmSDK.Framework.MarshalUtil.GetStructHashCode(in this);" << endl;
     }
     Printer::PopIndent();
     Printer::Indent(out) << "}" << endl;
