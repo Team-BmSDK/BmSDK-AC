@@ -156,7 +156,7 @@ public partial class ParticleModuleEventGenerator : BmSDK.Engine.ParticleModuleE
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.ParticleModuleEventSendToGame> ParticleModuleEventsToSendToGame
         {
-            get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.ParticleModuleEventSendToGame>>(Ptr + 28); }; }
+            get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.TArray<BmSDK.Engine.ParticleModuleEventSendToGame>.FromStruct(Ptr + 28); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 28); }; }
         }
 
