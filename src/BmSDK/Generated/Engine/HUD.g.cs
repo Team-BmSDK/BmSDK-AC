@@ -523,6 +523,10 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 48); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 48); }; }
         }
+
+        public readonly bool Equals(FKismetDrawTextInfo other) => BmSDK.Framework.MarshalUtil.StructEquals(in this, in other);
+
+        public override readonly int GetHashCode() => BmSDK.Framework.MarshalUtil.GetStructHashCode(in this);
     }
 
     /// <summary>
@@ -614,6 +618,10 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject>(Ptr + 60); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 60); }; }
         }
+
+        public readonly bool Equals(FHudLocalizedMessage other) => BmSDK.Framework.MarshalUtil.StructEquals(in this, in other);
+
+        public override readonly int GetHashCode() => BmSDK.Framework.MarshalUtil.GetStructHashCode(in this);
     }
 
     [StructLayout(LayoutKind.Explicit, Size = 24)]
@@ -642,6 +650,10 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PlayerReplicationInfo>(Ptr + 20); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 20); }; }
         }
+
+        public readonly bool Equals(FConsoleMessage other) => BmSDK.Framework.MarshalUtil.StructEquals(in this, in other);
+
+        public override readonly int GetHashCode() => BmSDK.Framework.MarshalUtil.GetStructHashCode(in this);
     }
 
     public unsafe ref BmSDK.GameObject.FColor WhiteColor

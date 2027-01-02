@@ -88,5 +88,8 @@ public partial class TerrainWeightMapTexture : BmSDK.Engine.Texture2D, BmSDK.IGa
     [StructLayout(LayoutKind.Explicit, Size = 0)]
     public partial record struct FTerrainWeightedMaterial
     {
+        public readonly bool Equals(FTerrainWeightedMaterial other) => BmSDK.Framework.MarshalUtil.StructEquals(in this, in other);
+
+        public override readonly int GetHashCode() => BmSDK.Framework.MarshalUtil.GetStructHashCode(in this);
     }
 }
