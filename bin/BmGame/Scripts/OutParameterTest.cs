@@ -30,6 +30,8 @@ public class OutParameterTest : Script
         s_weaponEvent = GameObject.ConstructObject<RBMSeqEvent_WanderPointActivated>();
         Log("returned array lifetime", TestArrayLifetime(GetEmptySlots));
         s_weaponEvent = null;
+
+        Log("optional string", TestOptionalString());
     }
 
     static void Log(string name, string? failure) =>
@@ -77,6 +79,22 @@ public class OutParameterTest : Script
         var isKept = events.Count == 1 && events[0] == sent;
         events.Dispose();
         return isKept ? null : "the caller's array changed";
+    }
+
+    // The default delimiter is a comma
+    static string? TestOptionalString()
+    {
+        for (var i = 0; i < 1000; i++)
+        {
+            using var pieces = GameObject.SplitString("a|b", "|");
+            var actual = string.Join(" ", pieces);
+            if (actual != "a b")
+            {
+                return $"expected a b, got {actual} in call {i}";
+            }
+        }
+
+        return null;
     }
 
     static TArray<FString> ParseNumbers(int count)

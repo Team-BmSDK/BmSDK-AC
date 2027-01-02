@@ -10,6 +10,7 @@ public sealed class GameDefineSteam : GameDefine
     public override IntPtr GNames => 0x12019C8;
     public override IntPtr GObjObjects => 0x1243CE0;
     public override IntPtr GError => 0x1191328;
+    public override IntPtr GRuntimeUCFlags => 0x1191370;
 
     // app (global)
     public override IntPtr AppRealloc => 0x1FBE0;

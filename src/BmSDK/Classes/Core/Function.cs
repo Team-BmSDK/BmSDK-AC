@@ -16,6 +16,7 @@ public partial class Function
         FUNC_Event = 0x800,
         FUNC_Operator = 0x1000,
         FUNC_Static = 0x2000,
+        FUNC_HasOptionalParms = 0x4000,
         FUNC_NetServer = 0x00200000,
         FUNC_NetClient = 0x01000000,
     }

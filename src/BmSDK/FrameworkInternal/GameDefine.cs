@@ -12,6 +12,7 @@ public abstract class GameDefine
     public abstract IntPtr GNames { get; }
     public abstract IntPtr GObjObjects { get; }
     public abstract IntPtr GError { get; }
+    public abstract IntPtr GRuntimeUCFlags { get; }
 
     // app (global)
     public abstract IntPtr AppRealloc { get; }
@@ -56,6 +57,8 @@ public abstract class GameDefine
         public const IntPtr Object__Name = 28;
         public const IntPtr Object__Class = 36;
         public const IntPtr Struct__SuperStruct = 56;
+        public const IntPtr Function__FunctionFlags = 108;
+        public const IntPtr Function__Func = 136;
         public const IntPtr Class__ClassFlags = 180;
     }
 

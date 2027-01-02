@@ -10,6 +10,7 @@ public sealed class GameDefineEpic : GameDefine
     public override IntPtr GNames => 0x11EC5E8;
     public override IntPtr GObjObjects => 0x122E900;
     public override IntPtr GError => 0x117BF48;
+    public override IntPtr GRuntimeUCFlags => 0x117BF90;
 
     // app (global)
     public override IntPtr AppRealloc => 0x1EC10;

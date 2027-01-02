@@ -162,10 +162,46 @@ internal static class GameFunctions
             MemUtil.GetIntPointer(GameDefine.Current.CollectGarbage)
         );
 
-    public static ProcessEventDelegate ProcessEvent =>
+    /// <summary>
+    /// Calls UObject::ProcessEvent() without evaluating the default values of a script function's parameters.
+    /// </summary>
+    /// <remarks>
+    /// ProcessEvent copies the parameters for the function before it writes the defaults to
+    /// <paramref name="Parms"/>, so the function never sees them. But writing one to a string or array
+    /// frees the memory that the function's copy still points to.
+    /// </remarks>
+    public static unsafe void ProcessEvent(
+        IntPtr self,
+        IntPtr funcPtr,
+        IntPtr Parms,
+        IntPtr UnusedResult
+    )
+    {
+        const uint RUC_SkippedOptionalParm = 0x2;
+
         _ProcessEvent ??= Marshal.GetDelegateForFunctionPointer<ProcessEventDelegate>(
             MemUtil.GetIntPointer(GameDefine.Current.ProcessEvent)
         );
+
+        // Can still be set from the script that is calling us, and would make the function evaluate its defaults.
+        *MemUtil.GetPointer<uint>(GameDefine.Current.GRuntimeUCFlags) &= ~RUC_SkippedOptionalParm;
+
+        ref var flags = ref MarshalUtil.AsRef<Function.EFunctionFlags>(
+            funcPtr + GameDefine.MemberOffsets.Function__FunctionFlags
+        );
+        var func = MarshalUtil.AsRef<IntPtr>(funcPtr + GameDefine.MemberOffsets.Function__Func);
+        var oldFlags = flags;
+
+        // Natives read their parameters with the bytecode that follows the defaults, so they can't skip them.
+        if (func == MemUtil.GetIntPointer(GameDefine.Current.ProcessInternal))
+        {
+            flags &= ~Function.EFunctionFlags.FUNC_HasOptionalParms;
+        }
+
+        _ProcessEvent(self, funcPtr, Parms, UnusedResult);
+
+        flags = oldFlags;
+    }
 
     public static ProcessInternalDelegate ProcessInternal =>
         _ProcessInternal ??= Marshal.GetDelegateForFunctionPointer<ProcessInternalDelegate>(
