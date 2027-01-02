@@ -231,7 +231,7 @@ internal static class RedirectManager
 
     /// <summary>
     /// Calls a redirect method with the arguments of the redirected call,
-    /// then writes the out parameters it changed back to the caller.
+    /// then writes the out parameters back to the caller.
     /// <paramref name="self"/> is passed as the first argument, unless it's null.
     /// </summary>
     public static unsafe object? InvokeRedirect(
@@ -253,11 +253,13 @@ internal static class RedirectManager
         var firstParam = args.Length - values.Length;
         for (var i = 0; i < values.Length; i++)
         {
-            // Skip unchanged values: the redirect may have changed the caller's variable by other means.
-            var newValue = args[firstParam + i];
-            if (paramTypes[i].IsByRef && !Equals(newValue, values[i]))
+            if (paramTypes[i].IsByRef)
             {
-                MarshalUtil.ToUnmanaged(newValue, parameters[i].Address, GetValueType(paramTypes[i]));
+                MarshalUtil.ToUnmanaged(
+                    args[firstParam + i],
+                    parameters[i].Address,
+                    GetValueType(paramTypes[i])
+                );
             }
         }
 
