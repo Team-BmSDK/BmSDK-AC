@@ -19,6 +19,8 @@ internal unsafe interface IArray
 /// </summary>
 /// <remarks>
 /// Arrays read from a struct can't be resized. Assign a new array instead: <c>s.Array = [.. s.Array, item]</c>.
+/// They also don't notice when the game resizes the struct's array, so read them again instead of keeping them,
+/// and don't pass them to native functions that resize them.
 /// </remarks>
 /// <typeparam name="TManaged">The type of elements in the array.
 /// Should be either a managed primitive or a managed type.</typeparam>
