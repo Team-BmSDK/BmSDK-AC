@@ -93,7 +93,7 @@ public partial class InterpCurveEdSetup : BmSDK.GameObject, BmSDK.IGameObject
 
         public unsafe BmSDK.TArray<BmSDK.Engine.InterpCurveEdSetup.FCurveEdEntry> Curves
         {
-            get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.InterpCurveEdSetup.FCurveEdEntry>>(Ptr + 12); }; }
+            get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.TArray<BmSDK.Engine.InterpCurveEdSetup.FCurveEdEntry>.FromStruct(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 

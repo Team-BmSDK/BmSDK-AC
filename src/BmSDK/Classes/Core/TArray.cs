@@ -17,6 +17,11 @@ internal unsafe interface IArray
 /// <summary>
 /// A resizable array of objects. Similar to <see cref="List{T}"/>, but can be used directly by the game.
 /// </summary>
+/// <remarks>
+/// Arrays read from a struct can't be resized. Assign a new array instead: <c>s.Array = [.. s.Array, item]</c>.
+/// They also don't notice when the game resizes the struct's array, so read them again instead of keeping them,
+/// and don't pass them to native functions that resize them.
+/// </remarks>
 /// <typeparam name="TManaged">The type of elements in the array.
 /// Should be either a managed primitive or a managed type.</typeparam>
 public unsafe class TArray<TManaged> : IArray, IList<TManaged>, IDisposable
@@ -45,9 +50,12 @@ public unsafe class TArray<TManaged> : IArray, IList<TManaged>, IDisposable
 
     private ref NativeData Data => ref (_ptr is null ? ref _ownData : ref *_ptr);
 
-    // The game's array, or null if this wrapper owns the array and keeps it in _ownData
+    // The game's array, or null if its data is in _ownData
     private readonly NativeData* _ptr;
     private NativeData _ownData;
+
+    // Whether _ownData was copied from a struct, so a new size or address wouldn't reach the struct
+    private readonly bool _isFromStruct;
 
     public int Count => Data.Num;
 
@@ -87,16 +95,22 @@ public unsafe class TArray<TManaged> : IArray, IList<TManaged>, IDisposable
         _ptr = (NativeData*)ptr;
     }
 
-    private TArray(NativeData data)
+    private TArray(NativeData data, bool isFromStruct)
     {
         _ownData = data;
+        _isFromStruct = isFromStruct;
     }
 
     /// <summary>
     /// Takes over an array that a function call left in its parameter buffer, which is gone once the
     /// binding returns. The engine copies arrays on assignment, so nothing else uses the elements.
     /// </summary>
-    internal static TArray<TManaged> TakeResult(void* data) => new(*(NativeData*)data);
+    internal static TArray<TManaged> TakeResult(void* data) => new(*(NativeData*)data, false);
+
+    /// <summary>
+    /// Reads an array that is a member of a struct. It shares the struct's elements, but can't be resized.
+    /// </summary>
+    internal static TArray<TManaged> FromStruct(IntPtr data) => new(*(NativeData*)data, true);
 
     /// <summary>
     /// Lets <c>fixed (void* ptr = array)</c> get the address of the native TArray, e.g. to pass it to a
@@ -158,6 +172,8 @@ public unsafe class TArray<TManaged> : IArray, IList<TManaged>, IDisposable
     /// </summary>
     private void Resize(int newNum)
     {
+        RequireResizable();
+
         // Nothing to resize
         if (newNum == Data.Num)
         {
@@ -195,9 +211,16 @@ public unsafe class TArray<TManaged> : IArray, IList<TManaged>, IDisposable
         }
     }
 
+    private void RequireResizable() =>
+        Guard.Require(
+            !_isFromStruct,
+            "Can't resize an array that was read from a struct. "
+                + "Assign a new one instead, e.g. s.Array = [.. s.Array, item]"
+        );
+
     /// <summary>
     /// Frees the elements of an array that was created in C# or returned by a function. Does nothing for
-    /// arrays that belong to a game object.
+    /// arrays that belong to a game object or were read from a struct.
     /// </summary>
     /// <remarks>
     /// Don't call this after assigning the array to a game object or returning it from a redirect,
@@ -205,7 +228,7 @@ public unsafe class TArray<TManaged> : IArray, IList<TManaged>, IDisposable
     /// </remarks>
     public void Dispose()
     {
-        if (_ownData.AllocatorInstance != IntPtr.Zero)
+        if (!_isFromStruct && _ownData.AllocatorInstance != IntPtr.Zero)
         {
             GameFunctions.AppFree(_ownData.AllocatorInstance);
             _ownData = default;
@@ -294,6 +317,8 @@ public unsafe class TArray<TManaged> : IArray, IList<TManaged>, IDisposable
         {
             throw new ArgumentOutOfRangeException(nameof(index));
         }
+
+        RequireResizable();
 
         for (var i = index; i < Count - 1; i++)
         {
