@@ -657,6 +657,10 @@ public partial class RFractureWallBase : BmSDK.Engine.FracturedStaticMeshActor, 
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
+
+        public readonly bool Equals(FRBCollisionBreakType other) => BmSDK.Framework.MarshalUtil.StructEquals(in this, in other);
+
+        public override readonly int GetHashCode() => BmSDK.Framework.MarshalUtil.GetStructHashCode(in this);
     }
 
     public enum EFractureWallSide : byte
@@ -700,6 +704,10 @@ public partial class RFractureWallBase : BmSDK.Engine.FracturedStaticMeshActor, 
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 28); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 28); }; }
         }
+
+        public readonly bool Equals(FRFractureWallExplosionTriggerData other) => BmSDK.Framework.MarshalUtil.StructEquals(in this, in other);
+
+        public override readonly int GetHashCode() => BmSDK.Framework.MarshalUtil.GetStructHashCode(in this);
     }
 
     public unsafe System.IntPtr VfTable_IRSpotableInterface

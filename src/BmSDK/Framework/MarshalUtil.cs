@@ -301,6 +301,27 @@ public static unsafe class MarshalUtil
     internal static ref T AsRef<T>(IntPtr data)
         where T : unmanaged => ref *(T*)data.ToPointer();
 
+    /// <summary>
+    /// Compares two generated structs byte by byte. Strings and arrays in them are only equal if they
+    /// share the same memory.
+    /// </summary>
+    internal static bool StructEquals<T>(in T left, in T right)
+        where T : unmanaged => GetBytes(in left).SequenceEqual(GetBytes(in right));
+
+    /// <summary>
+    /// Gets a hash code that matches <see cref="StructEquals{T}"/>.
+    /// </summary>
+    internal static int GetStructHashCode<T>(in T value)
+        where T : unmanaged
+    {
+        var hash = new HashCode();
+        hash.AddBytes(GetBytes(in value));
+        return hash.ToHashCode();
+    }
+
+    private static ReadOnlySpan<byte> GetBytes<T>(in T value)
+        where T : unmanaged => MemoryMarshal.AsBytes(new ReadOnlySpan<T>(in value));
+
     internal static int GetSizeUnmanaged<TManaged>()
     {
         // Try to use managed size directly (for struct, primitive types)

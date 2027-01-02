@@ -25,6 +25,7 @@ public class OutParameterTest : Script
 
         Log("out parameter input", TestInput(pawn));
         Log("const out array", TestConstArray(pawn));
+        Log("out struct from redirect", TestStructFromRedirect(pawn));
         Log("out array lifetime", TestArrayLifetime(ParseNumbers));
 
         s_weaponEvent = GameObject.ConstructObject<RBMSeqEvent_WanderPointActivated>();
@@ -45,6 +46,29 @@ public class OutParameterTest : Script
         var fov = Sent;
         actor.CalcCamera(0, out _, out _, out fov);
         return fov == Sent ? null : $"expected {Sent}, got {fov}";
+    }
+
+    // Actor.RootMotionExtracted is empty, so only the redirect changes the struct
+    static string? TestStructFromRedirect(Actor actor)
+    {
+        var sent = new GameObject.FBoneAtom { Scale = 1 };
+        var received = sent;
+        actor.AttachScriptComponent<OutStructComponent>();
+        try
+        {
+            actor.RootMotionExtracted(null!, out received);
+        }
+        finally
+        {
+            actor.DetachScriptComponents<OutStructComponent>();
+        }
+
+        if (received.Scale != OutStructComponent.Written)
+        {
+            return $"expected {OutStructComponent.Written}, got {received.Scale}";
+        }
+
+        return received != sent ? null : "two different structs compare equal";
     }
 
     static string? TestConstArray(Actor actor)
@@ -151,4 +175,14 @@ public sealed class ConstOutComponent : ScriptComponent<Actor>
         Received = events.Count == 1 ? events[0] : null;
         return false;
     }
+}
+
+[ScriptComponent]
+public sealed class OutStructComponent : ScriptComponent<Actor>
+{
+    public const float Written = 2;
+
+    [ComponentRedirect(nameof(Actor.RootMotionExtracted))]
+    void RootMotionExtracted(SkeletalMeshComponent component, ref GameObject.FBoneAtom delta) =>
+        delta.Scale = Written;
 }
