@@ -1,5 +1,34 @@
 # Changelog
 
+## [0.23.0](https://github.com/Team-BmSDK/BmSDK-AC/compare/v0.22.0...v0.23.0) (2027-01-02)
+
+
+### ⚠ BREAKING CHANGES
+
+* TArray.Ptr is gone, because arrays that belong to C# no longer have a fixed address. Use `fixed (void* ptr = array)` to pass an array to a native function.
+* functions now receive the current value of out arguments instead of zero. Set the variable before the call if the function relies on it being zero.
+
+### Features
+
+* Add UE3 documentation to the generated bindings ([#166](https://github.com/Team-BmSDK/BmSDK-AC/issues/166)) (@Samuil1337) ([15e6790](https://github.com/Team-BmSDK/BmSDK-AC/commit/15e679038ba4ed704ffcbb38f68927f9185b6d68))
+
+
+### Bug Fixes
+
+* Compare generated structs by their contents ([#171](https://github.com/Team-BmSDK/BmSDK-AC/issues/171)) (@Samuil1337) ([645c99a](https://github.com/Team-BmSDK/BmSDK-AC/commit/645c99a48e92118c17df8edcbcd361f3a10e5999))
+* Include inherited members in generated structs ([#159](https://github.com/Team-BmSDK/BmSDK-AC/issues/159)) (@Samuil1337) ([7d94ff1](https://github.com/Team-BmSDK/BmSDK-AC/commit/7d94ff187cfb24a4900235af84173c9a5769f6df))
+* Keep arrays returned by functions valid after the call ([#168](https://github.com/Team-BmSDK/BmSDK-AC/issues/168)) (@Samuil1337) ([d6c640e](https://github.com/Team-BmSDK/BmSDK-AC/commit/d6c640ea458e674c7bb29528823c46fc95905876))
+* Keep optional strings valid during the call ([#170](https://github.com/Team-BmSDK/BmSDK-AC/issues/170)) (@Samuil1337) ([210f3ac](https://github.com/Team-BmSDK/BmSDK-AC/commit/210f3ac07b5bcf11bd5d680ac5ee3c909caea1f3))
+* Keep running when BmSDK.log isn't writable ([#164](https://github.com/Team-BmSDK/BmSDK-AC/issues/164)) (@Samuil1337) ([131a73d](https://github.com/Team-BmSDK/BmSDK-AC/commit/131a73d5a8a8371248cc088dab45493b64ff09b8))
+* Pass the caller's values into out params ([#167](https://github.com/Team-BmSDK/BmSDK-AC/issues/167)) (@Samuil1337) ([80b5709](https://github.com/Team-BmSDK/BmSDK-AC/commit/80b57090c2f1b88304954e77047fb5e527264e3c))
+* Use the aligned size for generated structs ([#156](https://github.com/Team-BmSDK/BmSDK-AC/issues/156)) (@Samuil1337) ([0a6b304](https://github.com/Team-BmSDK/BmSDK-AC/commit/0a6b3044ef4046f33a72dc5daf4b512c7516d807))
+* Wrap objects created before their class is registered ([#162](https://github.com/Team-BmSDK/BmSDK-AC/issues/162)) (@Samuil1337) ([6cfa5e0](https://github.com/Team-BmSDK/BmSDK-AC/commit/6cfa5e0630d2d8961a8496eae983792c8428d127))
+
+
+### Performance Improvements
+
+* Cache function lookups in generated bindings ([#160](https://github.com/Team-BmSDK/BmSDK-AC/issues/160)) (@Samuil1337) ([6f93af4](https://github.com/Team-BmSDK/BmSDK-AC/commit/6f93af49f1089dc34394af3598f4b594f4429ff2))
+
 ## [0.22.0](https://github.com/Team-BmSDK/BmSDK-AC/compare/v0.21.0...v0.22.0) (2026-12-17)
 
 
