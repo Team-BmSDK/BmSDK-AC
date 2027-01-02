@@ -455,6 +455,15 @@ static bool UsesCachedFunction(const FunctionInfo& func)
     return func.IsStatic || func.IsFinal;
 }
 
+/// The expression that reads an out param or the return value after the call.
+static string GetResultExpression(const PropertyInfo& param)
+{
+    // ToManaged() would return an array that points into the params, which are gone once the binding returns.
+    auto isArray = param.TypeName.starts_with("BmSDK.TArray<");
+    auto reader = isArray ? param.TypeName + ".TakeResult" : "BmSDK.Framework.MarshalUtil.ToManaged<" + param.TypeName + ">";
+    return reader + "(paramsPtr + " + to_string(param.Offset) + ")";
+}
+
 void Printer::PrintFunction(const FunctionInfo& func, const json& docs, bool isInInterface, ostream& out)
 {
     if (!isInInterface)
@@ -619,19 +628,14 @@ void Printer::PrintFunction(const FunctionInfo& func, const json& docs, bool isI
 
             if (param.IsOutParam && !param.IsConstParam)
             {
-                Printer::Indent(out)
-                    << param.ManagedName << " = BmSDK.Framework.MarshalUtil.ToManaged<"
-                    << param.TypeName << ">(paramsPtr + " << param.Offset << ");"
-                    << endl;
+                Printer::Indent(out) << param.ManagedName << " = " << GetResultExpression(param) << ";" << endl;
             }
         }
 
         if (func.HasReturnParam)
         {
             // Print return param declaration
-            Printer::Indent(out) << "return BmSDK.Framework.MarshalUtil.ToManaged<"
-                << func.ReturnParam.TypeName << ">(paramsPtr + "
-                << func.ReturnParam.Offset << ");" << endl;
+            Printer::Indent(out) << "return " << GetResultExpression(func.ReturnParam) << ";" << endl;
         }
         else
         {

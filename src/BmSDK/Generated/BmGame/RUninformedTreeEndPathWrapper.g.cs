@@ -97,7 +97,7 @@ public partial class RUninformedTreeEndPathWrapper : BmSDK.GameObject, BmSDK.IGa
         var funcManaged = __fn_GetAllOpenEnds;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        UsableEnds = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RChasePoint>>(paramsPtr + 0);
+        UsableEnds = BmSDK.TArray<BmSDK.BmGame.RChasePoint>.TakeResult(paramsPtr + 0);
         return;
     }
 

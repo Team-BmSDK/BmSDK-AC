@@ -111,9 +111,7 @@ public static unsafe class MarshalUtil
                 return;
             }
 
-            // Copy native struct memory
-            var sourcePtr = ((IArray)value).Ptr;
-            Buffer.MemoryCopy(sourcePtr.ToPointer(), data, dataSize, dataSize);
+            ((IArray)value).CopyHeader(data);
             return;
         }
         else if (typeof(TManaged).IsAssignableTo(typeof(GameObject)))

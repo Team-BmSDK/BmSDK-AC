@@ -113,7 +113,7 @@ public partial class RChasePoint : BmSDK.GameObject, BmSDK.IGameObject
         var funcManaged = __fn_FindTipsFromCompletelyUncheckedBranches;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        UncheckedTips = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RChasePoint>>(paramsPtr + 0);
+        UncheckedTips = BmSDK.TArray<BmSDK.BmGame.RChasePoint>.TakeResult(paramsPtr + 0);
         return;
     }
 

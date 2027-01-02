@@ -77,7 +77,7 @@ public partial class RAEC_SearchLite : BmSDK.BmGame.RAEC_SearchBase, BmSDK.IGame
         var funcManaged = __fn_GetCurrentPatrolIDs;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(paramsPtr + 0);
+        return BmSDK.TArray<int>.TakeResult(paramsPtr + 0);
     }
 
     private static BmSDK.FName __name_AssignFromFollow;

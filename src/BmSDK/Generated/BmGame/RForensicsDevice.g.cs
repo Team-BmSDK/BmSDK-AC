@@ -646,7 +646,7 @@ public partial class RForensicsDevice : BmSDK.Engine.Actor, BmSDK.IGameObject
         var funcManaged = __fn_SortVapourEntryList;
         byte* paramsPtr = stackalloc byte[64];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        Items = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RForensicsDevice.FVapourEntry>>(paramsPtr + 0);
+        Items = BmSDK.TArray<BmSDK.BmGame.RForensicsDevice.FVapourEntry>.TakeResult(paramsPtr + 0);
         return;
     }
 

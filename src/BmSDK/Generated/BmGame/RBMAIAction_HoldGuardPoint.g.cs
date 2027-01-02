@@ -87,7 +87,7 @@ public partial class RBMAIAction_HoldGuardPoint : BmSDK.BmGame.RBMAIAction, BmSD
         var funcManaged = __fn_GetGuardFlags;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RBarkFlagBase.FBarkFlag>>(paramsPtr + 0);
+        return BmSDK.TArray<BmSDK.BmGame.RBarkFlagBase.FBarkFlag>.TakeResult(paramsPtr + 0);
     }
 
     private static BmSDK.Function __fn_SetWatchAim;

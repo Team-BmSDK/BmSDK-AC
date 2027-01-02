@@ -170,7 +170,7 @@ public partial class UIDataProvider : BmSDK.Engine.UIRoot, BmSDK.IGameObject
         var funcManaged = this.FindFunction(__name_GetSupportedScriptFields, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        out_Fields = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.UIDataProvider.FUIDataProviderField>>(paramsPtr + 0);
+        out_Fields = BmSDK.TArray<BmSDK.Engine.UIDataProvider.FUIDataProviderField>.TakeResult(paramsPtr + 0);
         return;
     }
 

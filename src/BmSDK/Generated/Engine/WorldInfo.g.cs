@@ -410,8 +410,8 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         funcManaged.iNative = oldNative;
         funcManaged.FunctionFlags = oldFlags;
-        Navs = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.NavigationPoint>>(paramsPtr + 24);
-        Specs = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.ReachSpec>>(paramsPtr + 36);
+        Navs = BmSDK.TArray<BmSDK.Engine.NavigationPoint>.TakeResult(paramsPtr + 24);
+        Specs = BmSDK.TArray<BmSDK.Engine.ReachSpec>.TakeResult(paramsPtr + 36);
         return;
     }
 

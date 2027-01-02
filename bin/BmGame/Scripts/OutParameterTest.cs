@@ -1,12 +1,15 @@
 using BmSDK;
+using BmSDK.BmGame;
 using BmSDK.Engine;
 
 /// <summary>
-/// Press F10 in a loaded save to test that functions get the values of their out parameters. Logs PASS or FAIL for each.
+/// Press F10 in a loaded save to test what functions get and give back through parameters. Logs PASS or FAIL for each.
 /// </summary>
 [Script]
 public class OutParameterTest : Script
 {
+    static RBMSeqEvent_WanderPointActivated? s_weaponEvent;
+
     public override void OnKeyDown(Keys key)
     {
         if (key != Keys.F10)
@@ -22,6 +25,11 @@ public class OutParameterTest : Script
 
         Log("out parameter input", TestInput(pawn));
         Log("const out array", TestConstArray(pawn));
+        Log("out array lifetime", TestArrayLifetime(ParseNumbers));
+
+        s_weaponEvent = GameObject.ConstructObject<RBMSeqEvent_WanderPointActivated>();
+        Log("returned array lifetime", TestArrayLifetime(GetEmptySlots));
+        s_weaponEvent = null;
     }
 
     static void Log(string name, string? failure) =>
@@ -69,6 +77,41 @@ public class OutParameterTest : Script
         var isKept = events.Count == 1 && events[0] == sent;
         events.Dispose();
         return isKept ? null : "the caller's array changed";
+    }
+
+    static TArray<FString> ParseNumbers(int count)
+    {
+        var numbers = string.Join(",", Enumerable.Range(0, count));
+        GameObject.ParseStringIntoArray(numbers, out var pieces, ",", true);
+        return pieces;
+    }
+
+    // Returns the index of every slot that requires no weapon
+    static TArray<int> GetEmptySlots(int count)
+    {
+        var slots = s_weaponEvent!.RequiredWeapon;
+        slots.Clear();
+        slots.Push(new Class[count]);
+        return s_weaponEvent.GetOutputsForWeapon(null!);
+    }
+
+    // Both functions give an array of the numbers from 0 to count - 1
+    static string? TestArrayLifetime<T>(Func<int, TArray<T>> create)
+    {
+        // The second call reuses the stack of the first
+        var first = create(3);
+        var second = create(1);
+        var actual = (string.Join("|", first), string.Join("|", second));
+
+        // Freeing memory that the game still uses would crash here sooner or later
+        first.Dispose();
+        second.Dispose();
+        for (var i = 0; i < 1000; i++)
+        {
+            create(3).Dispose();
+        }
+
+        return actual == ("0|1|2", "0") ? null : $"expected (0|1|2, 0), got {actual}";
     }
 }
 

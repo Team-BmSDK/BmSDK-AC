@@ -978,7 +978,7 @@ public partial class GameObject : BmSDK.IGameObject
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Delimiter, paramsPtr + 12);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bCullEmpty, paramsPtr + 24);
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(paramsPtr + 28);
+        return BmSDK.TArray<BmSDK.FString>.TakeResult(paramsPtr + 28);
     }
 
     private static BmSDK.Function __fn_ParseStringIntoArray;
@@ -1013,7 +1013,7 @@ public partial class GameObject : BmSDK.IGameObject
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         funcManaged.iNative = oldNative;
         funcManaged.FunctionFlags = oldFlags;
-        Pieces = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(paramsPtr + 12);
+        Pieces = BmSDK.TArray<BmSDK.FString>.TakeResult(paramsPtr + 12);
         return;
     }
 
