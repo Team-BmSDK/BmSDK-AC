@@ -330,6 +330,11 @@ void Printer::PrintEnum(const EnumInfo& _enum, const json& docs, ostream& out)
     Printer::Indent(out) << "}" << endl;
 }
 
+static bool IsArray(const PropertyInfo& prop)
+{
+    return prop.TypeName.starts_with("BmSDK.TArray<");
+}
+
 void Printer::PrintProperty(const PropertyInfo& prop, const json& docs, ostream& out)
 {
     if (!prop.IsInStruct && prop.ArrayDim > 1)
@@ -389,6 +394,11 @@ void Printer::PrintProperty(const PropertyInfo& prop, const json& docs, ostream&
                     {
                         out << "return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + " << propOffset
                             << ") & " << prop.BitMask << ") != 0;";
+                    }
+                    else if (prop.IsInStruct && IsArray(prop))
+                    {
+                        // The struct may be a C# copy that the GC moves, so don't point into it.
+                        out << "return " << prop.TypeName << ".FromStruct(Ptr + " << propOffset << ");";
                     }
                     else
                     {
@@ -461,8 +471,7 @@ static bool UsesCachedFunction(const FunctionInfo& func)
 static string GetResultExpression(const PropertyInfo& param)
 {
     // ToManaged() would return an array that points into the params, which are gone once the binding returns.
-    auto isArray = param.TypeName.starts_with("BmSDK.TArray<");
-    auto reader = isArray ? param.TypeName + ".TakeResult" : "BmSDK.Framework.MarshalUtil.ToManaged<" + param.TypeName + ">";
+    auto reader = IsArray(param) ? param.TypeName + ".TakeResult" : "BmSDK.Framework.MarshalUtil.ToManaged<" + param.TypeName + ">";
     return reader + "(paramsPtr + " + to_string(param.Offset) + ")";
 }
 
